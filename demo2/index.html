@@ -2229,7 +2229,7 @@ function strideRestExtraSetMarkup(a){
  const c=strideRestExtraSetContext(a);
  if(!c)return '';
  const selected=!!strideSelectedRestExtra(a,c),name=esc(strideExerciseTitle(c.k));
- return '<button type="button" class="stride-rest-extra-set" aria-pressed="'+selected+'" aria-label="Ajouter une série à '+name+'" onclick="strideAddSetFromRest()"><b><span class="stride-rest-check" aria-hidden="true">✓</span> '+(selected?'Série ajoutée':'Ajouter une série')+'</b><small>'+name+'</small></button>';
+ return '<button type="button" class="stride-rest-extra-set'+(selected?' primary':'')+'" aria-pressed="'+selected+'" aria-label="Ajouter une série à '+name+'" onclick="strideAddSetFromRest()"><b>'+(selected?'✓ Série ajoutée':'+ Ajouter une série')+'</b><small>'+name+'</small></button><span class="stride-rest-set-status" role="status" hidden></span>';
 }
 function strideRestExtraAdvice(c,now){
  const {a,i,k,completed}=c;
@@ -2241,22 +2241,16 @@ function strideRestExtraAdvice(c,now){
 function strideRenderRestSetChoice(){
  save();render();document.querySelector('.stride-rest-extra-set')?.focus({preventScroll:true});
 }
-function strideAddSetFromRest(approval=null){
+function strideAddSetFromRest(){
  if(page!=='train')return;
  const now=Date.now(),a=d.active,c=strideRestExtraSetContext(a,now);
- if(!c||approval&&(approval.a!==a||approval.i!==c.i||approval.k!==c.k||approval.next!==c.next||approval.completed!==c.completed||approval.until!==c.until))return;
- if(strideSelectedRestExtra(a,c)){
-  if(!approval){delete a.restSetChoice;strideRenderRestSetChoice();}
-  return;
- }
+ if(!c)return;
+ if(strideSelectedRestExtra(a,c)){delete a.restSetChoice;strideRenderRestSetChoice();return;}
  const {i,k,next,completed,until}=c,advice=strideRestExtraAdvice(c,now);
- if(advice.blocked)return alert('Série supplémentaire indisponible : douleur, symptôme inhabituel ou restriction de sécurité. Ne force pas.');
- if(advice.warnings.length&&(!approval||advice.warnings.some(w=>!approval.warnings.includes(w)))){
-  const snapshot={...c,warnings:advice.warnings};
-  return strideQuickModal('Ajouter une série à '+strideExerciseTitle(k)+' ?',advice.warnings.join(' '),[
-   ['Conserver le nombre prévu','Passer à l’exercice suivant après le repos.',()=>{}],
-   ['Je me sens bien · Ajouter une série','Garder le temps de repos restant.',()=>strideAddSetFromRest(snapshot)]
-  ],true);
+ if(advice.blocked){
+  const status=document.querySelector('.stride-rest-set-status');
+  if(status){status.hidden=false;status.textContent='Série supplémentaire indisponible : douleur ou restriction de sécurité.';}
+  return;
  }
  a.restSetChoice={i,k,next,completed,until,warnings:advice.warnings};
  strideRenderRestSetChoice();
