@@ -1,4 +1,4 @@
-import {makeExerciseFrames} from './pose-frame.js?v=1.92.97';
+import {makeExerciseFrames} from './pose-frame.js?v=1.92.99';
 import {bindReviewGestures} from './review-gestures.js?v=1.86';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
@@ -643,8 +643,8 @@ const variants={
  'emerald-h:farmcarry':{"file":"emerald-farmcarry-r1.webp","rev":1,"width":1774,"height":887,"note":"Prends un haltère par main et marche dans un espace dégagé, buste droit et épaules de niveau."},
  'emerald-h:sideplank':{"file":"emerald-sideplank-r1.webp","rev":1,"width":1774,"height":887,"note":"Place le coude sous l’épaule, sur le côté. Décolle les hanches jusqu’à aligner épaules, bassin et chevilles."},
  'emerald-h:rdl':{"file":"emerald-rdl-r1.webp","rev":1,"width":1774,"height":887,"note":"Pousse les hanches vers l’arrière, genoux légèrement fléchis. Garde la barre près des jambes et arrête la descente avant de perdre la position du dos."},
- 'emerald-h:split-squat':{"file":"emerald-split-squat-r1.webp","rev":1,"width":1774,"height":887,"note":"Pose le dessus du pied arrière sur un banc stable. Garde le pied avant à plat et descends en contrôlant."},
- 'emerald-h:reverse-lunge':{"file":"emerald-reverse-lunge-r1.webp","rev":1,"width":1774,"height":887,"note":"Recule un pied. Plie les deux genoux en gardant le pied avant à plat, puis reviens debout."},
+ 'emerald-h:split-squat':{"file":"emerald-split-squat-r1.webp","rev":2,"width":1774,"height":887,"note":"Pose le dessus du pied arrière sur un banc stable. Garde le pied avant à plat et descends en contrôlant.","oppositeFile":"emerald-split-squat-opposite-r2.webp","labels":["Départ côté A","Côté A","Côté B","Centre"],"centreFile":"emerald-split-squat-centre-r2.webp"},
+ 'emerald-h:reverse-lunge':{"file":"emerald-reverse-lunge-r1.webp","rev":2,"width":1774,"height":887,"note":"Recule un pied. Plie les deux genoux en gardant le pied avant à plat, puis reviens debout.","oppositeFile":"emerald-reverse-lunge-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'emerald-h:barpullover':{"file":"emerald-barpullover-r1.webp","rev":1,"width":1774,"height":887,"note":"Allonge-toi sur le banc, les pieds au sol. Garde les coudes légèrement fléchis et accompagne la barre derrière la tête dans une amplitude confortable."},
  'emerald-h:smithsquat':{"file":"emerald-smithsquat-r2.webp","rev":2,"width":1774,"height":887,"columns":2,"note":"Traverse du haut, rails, pieds de la machine et chaussures visibles."},
  'emerald-h:cablelatbar':{file:'emerald-cablelatbar-r4.webp',rev:4,width:1774,height:887,note:"Repère une colonne de poulie haute avec une barre de tirage, sans siège ni cale-cuisses. Variante illustrée à genoux, buste stable, tire la barre devant toi vers le haut de la poitrine."},
@@ -702,7 +702,7 @@ const variants={
  'emerald-h:strideBalance':{"file":"emerald-strideBalance-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Équilibre : deux phases carrées, pieds, mains et tête visibles."},
  'emerald-h:strideDance':{"file":"emerald-strideDance-r2.webp","rev":2,"width":1774,"height":887,"columns":2,"note":"Appuis et gestes des bras lisibles, main et chaussures entières dans les deux scènes."},
  'emerald-h:strideRope':{"file":"emerald-strideRope-r2.webp","rev":2,"width":1774,"height":887,"columns":2,"note":"Corde entière : passage au-dessus de la tête, puis sous les chaussures."},
- 'emerald-h:strideBox':{"file":"emerald-strideBox-r2.webp","rev":2,"width":1774,"height":887,"columns":2,"note":"Garde, puis coup droit dans le vide ; l’autre main reste près du visage."},
+ 'emerald-h:strideBox':{"file":"emerald-strideBox-r2.webp","rev":3,"width":1774,"height":887,"columns":2,"note":"Garde, puis coup droit dans le vide ; l’autre main reste près du visage.","oppositeFile":"emerald-strideBox-opposite-r3.webp","labels":["Centre","Côté A","Côté B"]},
  'emerald-h:ropewaves':{file:'emerald-ropewaves-r1.webp',rev:1,width:1774,height:887,note:"Deux brins attachés au même anneau fixe ; appuis au sol stables."},
  'emerald-h:strideCircuit-3':{"file":"emerald-strideCircuit-3-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Pas du patineur : deux carrés avec réceptions alternées et silhouette entière."},
  'emerald-h:strideAgility':{file:'emerald-strideCoord-2-r2.webp',rev:2,width:2172,height:724,columns:3,note:"Repère du pas latéral uniquement, pas de tout le circuit."},
@@ -1016,13 +1016,13 @@ export function mount(panel){
    const stage=document.createElement('div');stage.className='img-review-stage';
    const frame=document.createElement('div');frame.className='img-review-frame';frame.tabIndex=0;
    const sourceCount=v.columns??2;
-   const count=sourceCount+(v.oppositeFile?1:0);
-   const keys=['left','right','third'].slice(0,count);
+   const count=sourceCount+(v.oppositeFile?1:0)+(v.centreFile?1:0);
+   const keys=['left','right','third','fourth'].slice(0,count);
    const names=count===3?['Avant','Milieu','Après']:['Avant','Après'];
    frame.setAttribute('role','group');
    frame.setAttribute('aria-label',count===1?'Illustration de l’exercice':'Image interactive : toucher pour alterner les poses');
    const width=v.width??1440,height=v.height??720;
-   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count:sourceCount,lockBaseFrom:v.lockBaseFrom,oppositeSrc:v.oppositeFile?'./exercise-images/'+v.oppositeFile:undefined});
+   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count:sourceCount,lockBaseFrom:v.lockBaseFrom,oppositeSrc:v.oppositeFile?'./exercise-images/'+v.oppositeFile:undefined,centreSrc:v.centreFile?'./exercise-images/'+v.centreFile:undefined});
    frame.append(framed.svg);
    const options=count===1?[]:[...keys.map((key,i)=>[key,v.labels?.[i]||names[i]]),['both','Comparer']];
    const selectPose=()=>{
@@ -1034,7 +1034,8 @@ export function mount(panel){
    const loopButton=v.oppositeFile?document.createElement('button'):null;
    if(loopButton){
     loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label','Lire la boucle des deux côtés');
-    const order=['left','right','left','third'];
+    const centre=v.centreFile?'fourth':'left';
+    const order=[centre,'right',centre,'third'];
     const startLoop=()=>{
      stopLoop();let step=0;
      pose=order[step];selectPose();loopButton.setAttribute('aria-pressed','true');
