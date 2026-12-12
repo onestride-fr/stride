@@ -8,7 +8,7 @@
  const forgetDeviceProfile=id=>{seen.delete(id);try{localStorage.removeItem(key+'-'+id)}catch{}};
  const dismissed=id=>{try{return seen.has(id)||localStorage.getItem(key+'-'+id)==='1'}catch{return seen.has(id)}};
  const label={link:'Associer mon profil à un compte',create:'Créer mon compte STRIDE',restore:'Récupérer mon profil','finish-create':'Terminer la création de mon profil','finish-link':'Terminer l’association de mon profil'};
- const choices={google:'Google',apple:'Apple',email:'E-mail et mot de passe'};
+ const choices={google:'Google',email:'E-mail et mot de passe'};
  const button=(name,action,cl='')=>'<button type="button" class="'+cl+'" data-account-action="'+action+'">'+name+'</button>';
  function show(mode='link',auto=false){
   const id=profiles.current;
@@ -22,7 +22,7 @@
    let body='';
    if(step==='select'){
     body=mode==='link'?'<p><strong>Ton profil est déjà sur cet appareil.</strong> Associe-le à un compte pour retrouver ton programme, tes séances et ta progression si tu changes de téléphone. Rien à recréer.</p>':mode==='create'?'<p>Choisis comment te connecter. Tu configureras ton profil, ton avatar et tes objectifs ensuite.</p>':'<p>Utilise le même moyen de connexion que sur ton ancien téléphone. Seul ton propre profil sera récupéré.</p>';
-    body+='<div class="stride-account-choices">'+button('Continuer avec Google','google')+button('Continuer avec Apple','apple')+button(mode==='restore'?'Se connecter avec mon e-mail':'Utiliser mon e-mail et un mot de passe','email')+'</div>';
+    body+='<div class="stride-account-choices">'+button('Continuer avec Google','google')+button(mode==='restore'?'Se connecter avec mon e-mail':'Utiliser mon e-mail et un mot de passe','email')+'</div>';
     body+=button(mode==='link'?'Plus tard':'Annuler','close','stride-account-secondary');
     if(mode==='create')body+=button('J’ai déjà un profil à récupérer','recover','stride-account-secondary');
    }else if(step==='email'){
@@ -57,7 +57,7 @@
     body+=button('Revoir les choix','back','stride-account-secondary');
    }
    dialog.innerHTML='<header class="stride-faq-head"><h2 id="strideBackupPreviewTitle">'+heading+'</h2><button class="stride-faq-close" type="button" aria-label="Fermer" data-account-action="close">×</button></header>'+
-    '<div class="stride-faq-list"><p class="stride-account-banner">'+(livePassword?'<strong>Essai Démo.</strong> Google et e-mail sont testables sur les comptes autorisés. Apple est un aperçu.':window.StrideGooglePilot?'<strong>Essai Démo.</strong> Google est la seule connexion réelle. Apple et e-mail restent des aperçus.':'<strong>Simulation Démo.</strong> Aucun vrai compte n’est créé, aucune donnée n’est envoyée.')+'</p>'+body+'</div>';
+    '<div class="stride-faq-list"><p class="stride-account-banner">'+(livePassword?'<strong>Essai Démo.</strong> Google et e-mail sont testables sur les comptes autorisés.':window.StrideGooglePilot?'<strong>Essai Démo.</strong> Google est la seule connexion réelle. L’e-mail reste un aperçu.':'<strong>Simulation Démo.</strong> Aucun vrai compte n’est créé, aucune donnée n’est envoyée.')+'</p>'+body+'</div>';
    dialog.querySelector('.stride-faq-list').scrollTop=0;
    dialog.querySelector('.stride-faq-close').focus({preventScroll:true});
   }
@@ -72,7 +72,7 @@
    }
    const action=e.target.closest('[data-account-action]')?.dataset.accountAction;
    if(action==='close')dialog.close();
-   if(['google','apple','email'].includes(action)){
+   if(['google','email'].includes(action)){
     if(action==='google'&&window.StrideGooglePilot){dialog.close();window.StrideGooglePilot.start(mode);return;}
     chosen=action;draw(action==='email'?'email':'provider')}
    if(action==='finish'){mode=mode==='link'?'finish-link':'finish-create';draw('email');}

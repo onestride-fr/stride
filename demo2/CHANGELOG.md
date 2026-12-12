@@ -10,7 +10,7 @@ Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/
 - Le menu « Ressenti » est identifié sur les exercices à séries et avec chrono.
 - Catalogue Démo partagé sans code, distinct du catalogue officiel.
 - Machine absente : premier signalement « À vérifier » ; le second confirme l’absence, y compris par la même personne lors d’une autre séance.
-- Essai Google et e-mail/mot de passe dans la Démo, réservé aux comptes autorisés. Apple reste en aperçu.
+- Essai Google et e-mail/mot de passe dans la Démo, réservé aux comptes autorisés.
 
 - La sauvegarde peut conserver une séance en cours. Sur un autre appareil, elle reste en pause jusqu’à ce que tu choisisses de la reprendre.
 
