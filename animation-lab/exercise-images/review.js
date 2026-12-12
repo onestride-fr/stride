@@ -124,7 +124,7 @@ const variants={
  'sapphire-f:shoulder':{"file":"sapphire-f-shoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:sledpush':{"file":"sapphire-f-sledpush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:strideAgility':{"file":"sapphire-f-strideAgility-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
- 'sapphire-f:strideBox':{"file":"sapphire-f-strideBox-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:strideBox':{"file":"sapphire-f-strideBox-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude.","oppositeFile":"sapphire-f-strideBox-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'sapphire-f:strideCircuit-3':{"file":"sapphire-f-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:strideCorePlay-3':{"file":"sapphire-f-strideCorePlay-3-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:strideRope':{"file":"sapphire-f-strideRope-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
@@ -133,14 +133,14 @@ const variants={
  'sapphire-f:triext':{"file":"sapphire-f-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:walkmill':{"file":"sapphire-f-walkmill-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:hip':{"file":"sapphire-f-hip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
- 'sapphire-f:bird':{"file":"sapphire-f-bird-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:bird':{"file":"sapphire-f-bird-r1.webp","rev":2,"width":2172,"height":724,"columns":3,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude.","oppositeFile":"sapphire-f-bird-opposite-r2.webp","labels":["Centre","Côté A","Retour au centre","Côté B"]},
  'sapphire-f:cablecrunch':{"file":"sapphire-f-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:cableone':{"file":"sapphire-f-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
- 'sapphire-f:dead':{"file":"sapphire-f-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:dead':{"file":"sapphire-f-dead-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude.","oppositeFile":"sapphire-f-dead-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'sapphire-f:lat':{"file":"sapphire-f-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:sandbaglift':{"file":"sapphire-f-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:strideBalance':{"file":"sapphire-f-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
- 'sapphire-f:strideCorePlay-2':{"file":"sapphire-f-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:strideCorePlay-2':{"file":"sapphire-f-strideCorePlay-2-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude.","oppositeFile":"sapphire-f-strideCorePlay-2-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'sapphire-f:strideDance':{"file":"sapphire-f-strideDance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:adduct':{"file":"sapphire-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:barpullover':{"file":"sapphire-f-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
@@ -985,7 +985,7 @@ export function mount(panel){
  }
  let poseTimer;
  function render(){
-  clearInterval(poseTimer);
+  clearInterval(poseTimer);poseTimer=undefined;
   const index=rows.findIndex(x=>x.id===move.value),x=rows[index];
   try{localStorage.setItem(POSITION,JSON.stringify({avatar:avatar.value,filter:filter.value,search:search.value,id:x?.id||''}))}catch{}
   const active=!!(filter.value||search.value.trim());
