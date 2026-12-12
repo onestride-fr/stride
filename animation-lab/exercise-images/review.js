@@ -6,6 +6,14 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-f:trxrow':{"file":"rose-f-trxrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage en suspension : sangles tendues, pieds fixes et corps aligné."},
+ 'rose-f:mobilityHip':{"file":"rose-f-mobilityHip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mobilité de hanche : balancier avant et arrière, main en appui."},
+ 'rose-f:strideCoord-2':{"file":"rose-f-strideCoord-2-r1.webp","rev":1,"width":2304,"height":768,"columns":3,"note":"Coordination : pieds rapprochés, ouverture à l’horizontale puis bras en V."},
+ 'rose-f:cablecurl':{"file":"rose-f-cablecurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl unilatéral à la poulie basse : câble continu et appuis fixes."},
+ 'rose-f:hip':{"file":"rose-f-hip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hip thrust machine : même pivot, pieds fixes sur le plateau."},
+ 'rose-f:ham':{"file":"rose-f-ham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl assis : coussinet de cuisse fixe et roller mobile."},
+ 'rose-f:cablebarcurl':{"file":"rose-f-cablebarcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl poulie basse à deux mains : même barre et câble tendu."},
+ 'rose-f:facepull':{"file":"rose-f-facepull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Face pull : corde continue et pieds fixes."},
  'rose-f:smithbench':{"file":"rose-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé Smith : deux butées de sécurité restent fixes, la barre coulisse."},
  'rose-f:cablelatbar':{"file":"rose-f-cablelatbar-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à genoux : même poulie haute, barre devant le buste."},
  'rose-f:pullover':{"file":"rose-f-pullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over machine : mêmes poignées, bassin et pieds fixes."},
