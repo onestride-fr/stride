@@ -85,6 +85,15 @@ body :is(#strideLargeViewer,#strideBikePilotZones)[open]{
  .stride-video-work .stride-yt-frame iframe{min-height:0}
 }
 
+.routeconsole .stride-effort-feel{
+ display:grid;gap:3px;min-width:0;margin:0;
+}
+.routeconsole .stride-effort-feel>span{
+ font-size:.75rem;line-height:1.15;font-weight:650;
+ color:inherit;padding-inline:4px;
+}
+.routeconsole .stride-effort-feel>select{width:100%;min-width:0;margin:0}
+
 /* Phone turned sideways: every live workout control stays inside the viewport.
    Keep the portrait layout, dialog scrolling and larger accessibility text intact. */
 @media (orientation:landscape) and (min-width:550px) and (max-height:540px){
@@ -127,7 +136,8 @@ body :is(#strideLargeViewer,#strideBikePilotZones)[open]{
  body.training .routeconsole .stride-cardio-clock{
   grid-column:1/-1;font-size:clamp(36px,14dvh,65px);padding:0;line-height:1.04;
  }
- body.training .routeconsole>:is(#feel,.primary){
+ body.training .routeconsole>.primary,
+ body.training .routeconsole>.stride-effort-feel>select{
   margin:0;width:100%;min-height:44px;padding:4px 6px;font-size:clamp(.77rem,1.8vw,1.03rem);line-height:1.12;
  }
  body.training .routeconsole>.stride-quick-actions button{
