@@ -67,7 +67,7 @@
   let currentKey='',dashPaint=0;
   let imageModule,silhouetteModule;
   function loadExerciseImages(){
-    return imageModule??=import('./exercise-images/review.js?v=1.92.103').catch(err=>{imageModule=null;throw err});
+    return imageModule??=import('./exercise-images/review.js?v=1.92.104').catch(err=>{imageModule=null;throw err});
   }
   function loadSilhouettes(){
     return silhouetteModule??=import('./zone-avatars/workshop.js?v=1.92.63').catch(err=>{silhouetteModule=null;throw err});

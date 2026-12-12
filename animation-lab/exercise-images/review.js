@@ -195,7 +195,7 @@ const variants={
  'sapphire-h:sandbaglift':{"file":"sapphire-h-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de sac : même écartement des pieds et même prise."},
  'sapphire-h:assistpull':{"file":"sapphire-h-assistpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Traction assistée : même châssis, le coussin coulisse sur son guide."},
  'sapphire-h:cableone':{"file":"sapphire-h-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : tour entière, poignée reliée et appuis fixes."},
- 'sapphire-h:strideCorePlay-2':{"file":"sapphire-h-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog de gainage : extension bras-jambe opposés."},
+ 'sapphire-h:strideCorePlay-2':{"file":"sapphire-h-strideCorePlay-2-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Bird dog de gainage : extension bras-jambe opposés.","oppositeFile":"sapphire-h-strideCorePlay-2-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'sapphire-h:plank':{"file":"sapphire-h-plank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:strideCorePlay-3':{"file":"sapphire-h-strideCorePlay-3-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:highrow':{"file":"sapphire-h-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
@@ -229,15 +229,15 @@ const variants={
  'sapphire-h:overheadtri':{"file":"sapphire-h-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:cablelat':{"file":"sapphire-h-cablelat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:cableflyhigh':{"file":"sapphire-h-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
- 'sapphire-h:dead':{"file":"sapphire-h-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
+ 'sapphire-h:dead':{"file":"sapphire-h-dead-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude.","oppositeFile":"sapphire-h-dead-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'sapphire-h:triext':{"file":"sapphire-h-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
- 'sapphire-h:bird':{"file":"sapphire-h-bird-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
+ 'sapphire-h:bird':{"file":"sapphire-h-bird-r1.webp","rev":2,"width":2172,"height":724,"columns":3,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude.","oppositeFile":"sapphire-h-bird-opposite-r2.webp","labels":["Centre","Côté A","Retour au centre","Côté B"]},
  'sapphire-h:cablepress':{"file":"sapphire-h-cablepress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:cablecrunch':{"file":"sapphire-h-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:strideBalance':{"file":"sapphire-h-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:strideDance':{"file":"sapphire-h-strideDance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:strideRope':{"file":"sapphire-h-strideRope-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
- 'sapphire-h:strideBox':{"file":"sapphire-h-strideBox-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
+ 'sapphire-h:strideBox':{"file":"sapphire-h-strideBox-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude.","oppositeFile":"sapphire-h-strideBox-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'sapphire-h:ropewaves':{"file":"sapphire-h-ropewaves-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:strideCircuit-3':{"file":"sapphire-h-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:strideAgility':{"file":"sapphire-h-strideAgility-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
@@ -1034,8 +1034,8 @@ export function mount(panel){
    const loopButton=v.oppositeFile?document.createElement('button'):null;
    if(loopButton){
     loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label','Lire la boucle des deux côtés');
-    const centre=v.centreFile?'fourth':'left';
-    const order=[centre,'right',centre,'third'];
+    const centre=v.centreFile?keys[sourceCount+1]:keys[0];
+    const order=[centre,keys[1],centre,keys[sourceCount]];
     const startLoop=()=>{
      stopLoop();let step=0;
      pose=order[step];selectPose();loopButton.setAttribute('aria-pressed','true');
