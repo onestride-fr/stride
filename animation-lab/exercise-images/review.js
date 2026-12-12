@@ -6,6 +6,22 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-f:ergrow':{"file":"rose-f-ergrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rameur : pieds sanglés, câble continu et siège sur le rail."},
+ 'rose-f:ergstairs':{"file":"rose-f-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Escalier : image fixe, deux chaussures en appui sur des marches distinctes."},
+ 'rose-f:lyingham':{"file":"rose-f-lyingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl couché : hanches sur le banc et roller derrière les chevilles."},
+ 'rose-f:walkmill':{"file":"rose-f-walkmill-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Tapis de marche : une image fixe, pas naturel sur la bande."},
+ 'rose-f:strideCorePlay-3':{"file":"rose-f-strideCorePlay-3-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Gainage à quatre appuis : mains sous les épaules et genoux sous les hanches."},
+ 'rose-f:highrow':{"file":"rose-f-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage haut : poignée vers le buste et poitrine au support."},
+ 'rose-f:plank':{"file":"rose-f-plank-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Planche : appui avant-bras et orteils, buste aligné."},
+ 'rose-f:cableflylow':{"file":"rose-f-cableflylow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écartés poulies basses : deux câbles tendus, pieds en appui."},
+ 'rose-f:cardio-1':{"file":"rose-f-cardio-1-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Vélo droit : un cadre fixe, les deux pieds dans les sangles."},
+ 'rose-f:mobilityAnkle':{"file":"rose-f-mobilityAnkle-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville assise : pointe en bas, neutre, puis en haut."},
+ 'rose-f:strideAgility':{"file":"rose-f-strideAgility-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Agilité : centre, pas de côté avec bras en croix, puis bras en V."},
+ 'rose-f:mobilityShoulder':{"file":"rose-f-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité d’épaule : bras en croix, en bas et en V."},
+ 'rose-f:strideWarm-3':{"file":"rose-f-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Échauffement de cheville : genou levé fixe, pointe en bas, neutre et en haut."},
+ 'rose-f:strideWarm-2':{"file":"rose-f-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Échauffement épaules : trois poses, avis séparé."},
+ 'rose-f:strideCool-2':{"file":"rose-f-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Retour au calme épaules : trois poses, avis séparé."},
+ 'rose-f:strideCool-3':{"file":"rose-f-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Retour au calme cheville debout : trois poses, avis séparé."},
  'rose-f:barbench':{"file":"rose-f-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé barre : banc, crochets et deux poteaux restent fixes."},
  'rose-f:ergair':{"file":"rose-f-ergair-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Air bike : cadre fixe, deux pieds en appui et mains sur les leviers."},
  'rose-f:strideRope':{"file":"rose-f-strideRope-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Corde à sauter : continuité de la corde, passage dessous et pose d’appui."},
