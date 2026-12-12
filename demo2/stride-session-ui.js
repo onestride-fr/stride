@@ -293,7 +293,7 @@ function strideRestWithinExercise(a){
 }
 function strideRestNextMarkup(a,extraSeries=0){
  const k=a.plan[a.i],same=strideRestWithinExercise(a);
- const title=strideExerciseTitle(k),original=E[k]?.[0],entry=strideMannequinEntry(k),im=extraSeries?null:entry?.images?.[0],video=a.videoMeta?.[k];
+ const title=strideExerciseTitle(k),original=E[k]?.[0],entry=strideMannequinEntry(k),im=entry?.images?.[0],video=a.videoMeta?.[k];
  return '<div class="routenext stride-rest-next">'+(im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir le prochain exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)">'+(im.pose?stridePoseSvg(im.url,im.pose,'aria-hidden="true"'):'<img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true">')+'</button>':'')+'<div><small>'+(same?'APRÈS LE REPOS · MÊME EXERCICE':original==='Fin de séance'?'FIN DE SÉANCE':'REPÈRE LE PROCHAIN EXERCICE')+'</small><b>'+esc(video?.title||title||'Bilan')+'</b>'+
  (!video&&original&&title!==original?'<small>'+esc(original)+'</small>':'')+
  (extraSeries?'<small>Série '+extraSeries+' / '+extraSeries+'</small>':im?'<small>Photo agrandissable</small>':'')+'</div></div>';
