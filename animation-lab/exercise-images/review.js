@@ -6,6 +6,13 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-h:strideBalance':{"file":"rose-h-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Équilibre sur une jambe : bras à hauteur des épaules, un seul appui au sol."},
+ 'rose-h:cardio-1':{"file":"rose-h-cardio-1-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Vélo droit : un cadre fixe, deux pieds sur les pédales."},
+ 'rose-h:mobilityShoulder':{"file":"rose-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : appuis stables dans les trois positions."},
+ 'rose-h:strideWarm-2':{"file":"rose-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Échauffement : trois positions de mobilité des épaules."},
+ 'rose-h:strideCool-2':{"file":"rose-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Retour au calme : trois positions de mobilité des épaules."},
+ 'rose-h:highrow':{"file":"rose-h-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage haut assis : supports et pivot fixes, bras de levier mobiles."},
+ 'rose-h:cableflylow':{"file":"rose-h-cableflylow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies basses : deux câbles tendus, pieds fixes."},
  'rose-h:farmcarry':{"file":"rose-h-farmcarry-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Astor regarde maintenant dans le sens de la marche, avec les deux haltères et les mêmes appuis."},
  'rose-h:sandbaglift':{"file":"rose-h-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Appuis fixes entre le départ et le redressement. Même sac lesté et même poignée."},
  'rose-h:cablecrunch':{"file":"rose-h-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
