@@ -1323,6 +1323,8 @@ function routeFaq(){
  document.getElementById('strideFaq')?.remove();
  const dlg=document.createElement('dialog');
  dlg.id='strideFaq';dlg.className='stride-faq';dlg.setAttribute('aria-labelledby','strideFaqTitle');
+ const cloud=window.StrideGooglePilot?.passwordPilot===true;
+ const demo=location.pathname.includes("/demo2/");
  const sections=[
   ["Le mode d’emploi",[
    ["Comment utiliser STRIDE, de la première ouverture au bilan ?", "1. Crée ton profil, choisis ton avatar et sélectionne ta salle.\n2. Dans Objectifs, indique ce que tu veux travailler, le nombre de semaines et ton rythme. Valide pour créer ton programme.\n3. Sur l’accueil, choisis le temps dont tu disposes aujourd’hui, puis touche « C’est parti ».\n4. Suis les exercices un par un : fais la série ou lance le chrono, enregistre ce que tu as fait, puis passe à la suite.\n5. En fin de séance, enregistre ton bilan. Tu retrouves la séance dans le Journal et la suite de ton programme dans Parcours."],
@@ -1342,6 +1344,10 @@ function routeFaq(){
   ["Pendant la séance",[
    ["Comment suivre un exercice ?", "Regarde le nombre de séries et de répétitions ou la durée à viser. Dans Guide, tu retrouves l’installation, le mouvement et les erreurs à éviter. Les silhouettes, quand elles sont affichées, indiquent les zones travaillées. Touche l’image pour l’agrandir ; glisse vers le bas pour la fermer."],
    ["Que dois-je enregistrer à la fin d’une série ?", "Pour un exercice avec charge, note le poids utilisé et les répétitions réellement faites, puis valide la série. S’il reste une série, le chrono de repos apparaît avant la suite. Pour un exercice chronométré, démarre le chrono et valide quand tu as fini."],
+   ["À quoi sert « Ton ressenti » ?", "Ça sert à noter comment tu as vécu l’effort que tu viens de faire. « Bien dosé » ne change pas la difficulté de la séance. Si un mouvement te fait mal, arrête-le et signale la douleur."],
+   ["J’ai oublié d’ajouter une série. Je peux encore le faire ?", "Oui, pendant le repos qui annonce l’exercice suivant, touche « Ajouter une série ». Le bouton se colore et la photo revient à l’exercice en cours. Un second appui annule l’ajout. Le chrono continue dans les deux cas. Ce bouton n’apparaît pas pendant le repos normal entre deux séries du même exercice."],
+   ["Comment chronométrer la planche ?", "Lance un chrono pour chaque série de planche. Valide la série quand tu as fini : le temps de repos démarre, puis tu lances le chrono de la série suivante."],
+   ["Pourquoi les silhouettes n’apparaissent pas partout ?", "Les exercices illustrés montrent les silhouettes de face et de dos pour identifier les zones travaillées. Elles ne s’affichent pas pendant une vidéo YouTube. Quand on ne peut pas attribuer une zone précise à un mouvement, la silhouette peut rester neutre."],
    ["La machine est occupée. Je fais quoi ?", "Choisis « Occupé » pour reporter l’exercice plus tard dans la séance. Si la machine est encore prise quand il revient, tu peux le signaler à nouveau ou choisir de passer cet exercice. Ne signale pas une absence pour une machine simplement occupée."],
    ["La machine n’existe pas dans ma salle. Comment le signaler ?", "Choisis « Machine absente » si tu ne la trouves pas. Au premier signalement, elle passe « À vérifier ». Au deuxième signalement lors d’une autre séance, même si c’est toi qui le fais, elle passe « Absente » et le coach arrête de la proposer dans cette salle."],
    ["Que signifie le « + » sur un chrono ?", "Quand le temps prévu est atteint, le gros compteur affiche le temps total et le petit « + » indique le bonus. Si l’objectif était 6 minutes et que tu valides à 6 min 35 s, le journal enregistre 6 min 35 s. Le chrono de repos, lui, ne compte pas de bonus."]
@@ -1350,7 +1356,12 @@ function routeFaq(){
    ["Où voir la suite de mon programme ?", "Dans Parcours, tu retrouves ton avancée et peux ouvrir le programme complet. Les séances à venir sont des aperçus : le coach pourra les ajuster quand tu les lanceras."],
    ["Où retrouver mes séances et mes stats ?", "Après avoir enregistré le bilan, ouvre Journal pour revoir la séance. L’onglet Stats permet de suivre tes données enregistrées."],
    ["Quelle différence entre la Démo et l’Officielle ?", "Utilise l’Officielle pour tes vraies séances et la Démo pour tester. Les profils, les séances et les catalogues des salles ne sont pas partagés entre les deux éditions."],
-   ["Comment garder mes données si je change de téléphone ?", "Dans ☰ → Sauvegarde et restauration, exporte ton profil et garde le fichier dans un endroit privé. Sur le nouveau téléphone, importe la sauvegarde dans la même édition de STRIDE. Ne compte pas sur une synchronisation automatique du profil."]
+   ["Comment garder mes données si je change de téléphone ?", cloud ? "Associe ton profil à Google ou à un compte STRIDE avec e-mail et mot de passe, puis vérifie que la sauvegarde est active. Sur le nouveau téléphone, ouvre « Récupérer mon profil » dans la même édition et reprends le même moyen de connexion. Tu retrouves le programme et le journal sauvegardés. Si une séance était en cours lors de la copie, STRIDE te propose de la reprendre ; ne la reprends que sur un appareil." : "Dans ☰ → Sauvegarde et restauration, exporte ton profil et garde le fichier dans un endroit privé. Sur le nouveau téléphone, importe la sauvegarde dans la même édition de STRIDE."],
+   ["Comment retirer un profil d’un téléphone partagé ?", "Dans ☰ → Gestion des profils, choisis « Retirer un profil de cet appareil », puis vérifie le nom avant de confirmer. Le compte en ligne et les données déjà sauvegardées ne sont pas supprimés. Les données présentes uniquement sur le téléphone peuvent être perdues."],
+   ...(cloud?[
+    ["Comment créer ou associer mon compte ?", (demo?"Cet essai dans la Démo est réservé aux comptes autorisés. ":"")+"Choisis Google ou e-mail et mot de passe. Pour l’e-mail, ouvre le message de confirmation, puis reviens dans STRIDE. Si tu as déjà un profil, associe-le plutôt que d’en créer un autre. La connexion Apple n’est pas proposée."],
+    ["Qu’est-ce qui est sauvegardé ?", "La sauvegarde en ligne comprend le profil, le programme, le journal et, si elle a été copiée, une séance en cours. Les photos, mesures et notes libres de cet essai n’y sont pas incluses. STRIDE indique si une sauvegarde existe dans les réglages du profil."]
+   ]:[])
   ]]
  ];
  dlg.innerHTML='<header class="stride-faq-head"><h2 id="strideFaqTitle">Aide / FAQ</h2><button type="button" class="stride-faq-close" aria-label="Fermer l’aide" autofocus>×</button></header>'+

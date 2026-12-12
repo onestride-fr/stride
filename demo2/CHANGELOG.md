@@ -5,6 +5,7 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
 ## V1.0.20
+- La FAQ couvre la connexion et la récupération des profils, les séries supplémentaires et les silhouettes.
 - Le menu des profils permet de retirer un profil de cet appareil sans supprimer son compte en ligne.
 - Entre deux exercices, sélectionne ou annule la série supplémentaire sans interrompre le repos.
 - Le menu « Ressenti » est identifié sur les exercices à séries et avec chrono.
