@@ -6,6 +6,14 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-f:barbench':{"file":"rose-f-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé barre : banc, crochets et deux poteaux restent fixes."},
+ 'rose-f:ergair':{"file":"rose-f-ergair-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Air bike : cadre fixe, deux pieds en appui et mains sur les leviers."},
+ 'rose-f:strideRope':{"file":"rose-f-strideRope-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Corde à sauter : continuité de la corde, passage dessous et pose d’appui."},
+ 'rose-f:strideBalance':{"file":"rose-f-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Équilibre : ouvertures des bras et montée du genou sur un appui stable."},
+ 'rose-f:cablecrunch':{"file":"rose-f-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch à la poulie haute : corde continue et genoux ancrés."},
+ 'rose-f:strideDance':{"file":"rose-f-strideDance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Danse : déplacement du poids et gestes des bras sur les deux temps."},
+ 'rose-f:strideCircuit-3':{"file":"rose-f-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pas du patineur : appuis distincts des deux côtés."},
+ 'rose-f:ropewaves':{"file":"rose-f-ropewaves-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cordes ondulatoires : ancrage et deux câbles continus, appuis stables."},
  'rose-f:pal':{"file":"rose-f-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : câble latéral continu et buste qui résiste à la rotation."},
  'rose-f:cableone':{"file":"rose-f-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : même poignée, appuis constants."},
  'rose-f:cablelat':{"file":"rose-f-cablelat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale : poignée reliée à la poulie basse, appuis stables."},
