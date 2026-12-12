@@ -6,6 +6,17 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-f:smithbench':{"file":"rose-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé Smith : deux butées de sécurité restent fixes, la barre coulisse."},
+ 'rose-f:cablelatbar':{"file":"rose-f-cablelatbar-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à genoux : même poulie haute, barre devant le buste."},
+ 'rose-f:pullover':{"file":"rose-f-pullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over machine : mêmes poignées, bassin et pieds fixes."},
+ 'rose-f:cableezcurl':{"file":"rose-f-cableezcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl barre EZ à la poulie basse : câble continu, coudes stables."},
+ 'rose-f:lowrow':{"file":"rose-f-lowrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal à la poulie : pieds sur le plateau, mêmes appuis."},
+ 'rose-f:ergski':{"file":"rose-f-ergski-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"SkiErg : deux poignées et câbles continus, appuis stables."},
+ 'rose-f:bike':{"file":"rose-f-bike-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Vélo assis : un cadre fixe, les deux pieds dans les sangles des pédales."},
+ 'rose-f:incline':{"file":"rose-f-incline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé incliné à la machine : dossier et pieds fixes."},
+ 'rose-f:dbpress':{"file":"rose-f-dbpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché aux haltères : même banc, pieds en appui."},
+ 'rose-f:ergellip':{"file":"rose-f-ergellip-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Elliptique : cadre fixe, deux pieds en appui et mains sur les leviers."},
+ 'rose-f:cardio-2':{"file":"rose-f-ergellip-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Elliptique : image fixe ; avis indépendant."},
  'rose-f:rdl':{"file":"rose-f-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé roumain : charnière de hanches, pieds stables, nuque et dos alignés."},
  'rose-f:smithsquat':{"file":"rose-f-smithsquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat Smith : mêmes rails et appuis fixes."},
  'rose-f:barpullover':{"file":"rose-f-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over barre : même banc, pieds fixes, barre guidée vers l’arrière."},
