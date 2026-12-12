@@ -118,12 +118,13 @@
  async function startPassword(mode,email,password){
   if(!passwordPilot||busy)throw Error('Une connexion est déjà en cours.');
   if(mode==='link'&&!profiles.items[profiles.current])return;
-  const id=mode==='link'?profiles.current:null;
+  const id=mode==='link'||mode==='finish-link'?profiles.current:null;
+  const login=['restore','finish-create','finish-link'].includes(mode);
   busy=true;
   try{
-   if(mode==='restore'){
+   if(login){
     const auth=await client.signInPassword(email,password);
-    await complete({kind:'password',mode},auth);return true;
+    await complete({kind:'password',id,mode:mode==='finish-create'?'create':mode==='finish-link'?'link':mode},auth);return true;
    }
    const launch=await client.preparePassword(email,password,new URL('backup-return.html',location.href));
    const pending={...launch,id,mode};
@@ -136,7 +137,7 @@
    if(e?.code==='invalid_credentials')throw Error('Adresse ou mot de passe incorrect.');
    if(e?.code==='email_not_confirmed')throw Error('Confirme d’abord ton adresse depuis le mail de STRIDE.');
    if(e?.code==='weak_password')throw Error('Choisis un mot de passe plus solide.');
-   if(e?.status>=500&&mode!=='restore')throw Error('Le service n’a pas pu envoyer le mail de confirmation. Réessaie plus tard.');
+   if(e?.status>=500&&!login)throw Error('Le service n’a pas pu envoyer le mail de confirmation. Réessaie plus tard.');
    throw e;
   }finally{busy=false}
  }
@@ -190,12 +191,17 @@
   const p=readPending();
   if(!p||document.hidden||busy)return;
   busy=true;
+  const expired=()=>{
+   stop();
+   if(p.kind==='password')dialog('Terminer la confirmation',['Si tu as déjà ouvert le lien reçu par e-mail, utilise ton mot de passe pour continuer. Sinon, ouvre le dernier mail de confirmation.'],[['Continuer avec mon mot de passe',()=>{document.getElementById('strideGooglePilotDialog')?.remove();window.StrideBackupPreview?.show(p.mode==='link'?'finish-link':'finish-create');}]]);
+   else failure(Error('La confirmation a expiré. Relance la connexion dans STRIDE.'));
+  };
   try{
-   if(Date.now()>p.expires){stop();throw Error('La confirmation a expiré. Relance la connexion dans STRIDE.');}
+   if(Date.now()>p.expires){expired();return;}
    const auth=await client.finish(p);
    if(!auth)return;
    stop();await complete(p,auth);
-  }catch(e){if(e.status===400||e.status===401)stop();failure(e);}
+  }catch(e){if(p.kind==='password'&&(e.status===422||e.code==='flow_state_expired')){expired();return;}if(e.status===400||e.status===401)stop();failure(e);}
   finally{busy=false;}
  }
  async function refreshBackup(id){
