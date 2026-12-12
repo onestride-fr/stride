@@ -160,9 +160,9 @@ const variants={
  'sapphire-f:reverse-lunge':{"file":"sapphire-f-reverse-lunge-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude.","oppositeFile":"sapphire-f-reverse-lunge-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'sapphire-f:seatedcalf':{"file":"sapphire-f-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:sideplank':{"file":"sapphire-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
- 'sapphire-f:split-squat':{"file":"sapphire-f-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:split-squat':{"file":"sapphire-f-split-squat-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude.","oppositeFile":"sapphire-f-split-squat-opposite-r2.webp","labels":["Départ côté A","Côté A","Côté B","Centre"],"centreFile":"sapphire-f-split-squat-centre-r2.webp"},
  'sapphire-f:standingham':{"file":"sapphire-f-standingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
- 'sapphire-f:stepup':{"file":"sapphire-f-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
+ 'sapphire-f:stepup':{"file":"sapphire-f-stepup-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude.","oppositeFile":"sapphire-f-stepup-opposite-r2.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
  'sapphire-f:straightpull':{"file":"sapphire-f-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:trxpress':{"file":"sapphire-f-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:abduct':{"file":"sapphire-f-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
@@ -218,7 +218,7 @@ const variants={
  'sapphire-h:hammercurl':{"file":"sapphire-h-hammercurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:wallpress':{"file":"sapphire-h-wallpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:decline':{"file":"sapphire-h-decline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
- 'sapphire-h:split-squat':{"file":"sapphire-h-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
+ 'sapphire-h:split-squat':{"file":"sapphire-h-split-squat-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude.","oppositeFile":"sapphire-h-split-squat-opposite-r2.webp","labels":["Départ côté A","Côté A","Côté B","Centre"],"centreFile":"sapphire-h-split-squat-centre-r2.webp"},
  'sapphire-h:strideCoord-2':{"file":"sapphire-h-strideCoord-2-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:straightpull':{"file":"sapphire-h-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:seatedcalf':{"file":"sapphire-h-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
@@ -280,7 +280,7 @@ const variants={
  'sapphire-h:sideplank':{"file":"sapphire-h-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Planche latérale : avant-bras et pieds restent en appui."},
  'sapphire-h:farmcarry':{"file":"sapphire-h-farmcarry-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche du fermier : mêmes haltères, pas contrôlé."},
  'sapphire-h:calf':{"file":"sapphire-h-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout : l’avant des pieds reste en contact pendant la montée des talons."},
- 'sapphire-h:stepup':{"file":"sapphire-h-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Montée sur step : même marche et arrivée debout."},
+ 'sapphire-h:stepup':{"file":"sapphire-h-stepup-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Montée sur step : même marche et arrivée debout.","oppositeFile":"sapphire-h-stepup-opposite-r2.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
  'sapphire-h:adduct':{"file":"sapphire-h-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adduction assise : les cuisses rapprochent les coussins intérieurs."},
  'sapphire-h:strideMarch':{"file":"sapphire-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : alternance bras et genou opposés."},
  'sapphire-h:mobilityShoulder':{"file":"sapphire-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : trois positions de bras, pieds stables."},
@@ -377,7 +377,7 @@ const variants={
  'amethyst-h:strideCircuit-2':{"file":"amethyst-h-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pompe au mur : mains et pieds conservent leurs appuis. Avis indépendant."},
  'amethyst-h:strideCorePlay-1':{"file":"amethyst-h-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pont fessier : pieds et épaules en appui, le bassin s’élève. Avis indépendant."},
  'amethyst-h:calf':{"file":"amethyst-h-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout : l’avant des pieds reste sur la plateforme lorsque les talons montent."},
- 'amethyst-h:stepup':{"file":"amethyst-h-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Montée sur step : même marche, montée contrôlée et arrivée debout."},
+ 'amethyst-h:stepup':{"file":"amethyst-h-stepup-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Montée sur step : même marche, montée contrôlée et arrivée debout.","oppositeFile":"amethyst-h-stepup-opposite-r2.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
  'amethyst-h:adduct':{"file":"amethyst-h-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adduction assise : les cuisses rapprochent les coussins placés à l’intérieur."},
  'amethyst-h:trxpress':{"file":"amethyst-h-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée en suspension : mêmes sangles et mêmes appuis pendant la flexion des coudes."},
  'amethyst-h:standingham':{"file":"amethyst-h-standingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl debout : jambe d’appui stable, le rouleau suit l’autre cheville."},
@@ -478,7 +478,7 @@ const variants={
  'amethyst-f:dbshoulder':{"file":"amethyst-f-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules assis : mêmes haltères, même dossier, épaules puis haut du mouvement."},
  'amethyst-f:ergstairs':{"file":"amethyst-f-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Escalier de cardio : deux marches distinctes et mains sur les rampes, machine entière."},
  'amethyst-f:belt':{"file":"amethyst-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat à la ceinture : même plateforme, ceinture reliée au levier."},
- 'amethyst-f:stepup':{"file":"amethyst-f-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Montée sur step : pied avant en appui, puis les deux pieds sur la marche."},
+ 'amethyst-f:stepup':{"file":"amethyst-f-stepup-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Montée sur step : pied avant en appui, puis les deux pieds sur la marche.","oppositeFile":"amethyst-f-stepup-opposite-r2.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
  'amethyst-f:trxpress':{"file":"amethyst-f-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée en suspension : mêmes ancrages et pieds, coudes fléchis puis tendus."},
  'amethyst-f:adduct':{"file":"amethyst-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs assis : coussins à l’intérieur des cuisses, position ouverte puis rapprochée."},
  'amethyst-f:pal':{"file":"amethyst-f-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : même poignée, buste de face et appuis fixes."},
@@ -529,7 +529,7 @@ const variants={
  'amethyst-f:rdl':{"file":"amethyst-f-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé roumain, déplacement des hanches et barre proche des jambes."},
  'amethyst-f:assistdip':{"file":"amethyst-f-assistdip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dips assistés, barres parallèles et plateforme sous les genoux."},
  'emerald-f:reverse-lunge':{"file":"emerald-f-reverse-lunge-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Fente arrière : une jambe recule tandis que le pied avant reste à plat.","oppositeFile":"emerald-f-reverse-lunge-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
- 'emerald-f:split-squat':{"file":"emerald-f-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat bulgare : pied arrière sur le banc, pied avant à plat."},
+ 'emerald-f:split-squat':{"file":"emerald-f-split-squat-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Squat bulgare : pied arrière sur le banc, pied avant à plat.","oppositeFile":"emerald-f-split-squat-opposite-r2.webp","labels":["Départ côté A","Côté A","Côté B","Centre"],"centreFile":"emerald-f-split-squat-centre-r2.webp"},
  'emerald-f:cableone':{"file":"emerald-f-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras, colonne et câble visibles en entier."},
  'emerald-f:bird':{"file":"emerald-f-bird-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Bird dog : deux carrés, bras et jambe opposés en extension.","oppositeFile":"emerald-f-bird-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'emerald-f:plank':{"file":"emerald-f-plank-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Une pose : avant-bras et pointes de pieds sur le tapis."},
@@ -609,7 +609,7 @@ const variants={
  'emerald-f:strideSquat':{"file":"emerald-f-strideSquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat poids du corps : vue de profil, corps entier et pieds en appui."},
  'emerald-f:strideCircuit-1':{"file":"emerald-f-strideSquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Le même squat du circuit, avec un avis indépendant."},
  'emerald-f:dead':{"file":"emerald-f-dead-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Dead bug : même vue du dessus, retour au centre entre les deux côtés.","oppositeFile":"emerald-f-dead-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
- 'emerald-f:stepup':{"file":"emerald-f-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Step-up : même marche basse, mêmes appuis de référence, deux poses lisibles."},
+ 'emerald-f:stepup':{"file":"emerald-f-stepup-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Step-up : même marche basse, mêmes appuis de référence, deux poses lisibles.","oppositeFile":"emerald-f-stepup-opposite-r2.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
  'emerald-f:barbench':{"file":"emerald-f-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché à la barre libre : rack fixe, mêmes appuis et barre visible."},
  'emerald-f:adduct':{"file":"emerald-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs : coussins à l’intérieur des cuisses, appuis mobiles et poignées fixes."},
  'emerald-f:abduct':{"file":"emerald-f-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abducteurs : coussins côté extérieur, pieds sur les repose-pieds mobiles."},
@@ -678,7 +678,7 @@ const variants={
  'emerald-h:crunch':{file:'emerald-crunch-r3.webp',rev:3,width:1774,height:887,note:"Bassin et pieds stables, le coussin suit l’enroulement du tronc."},
  'emerald-h:lateral':{file:'emerald-lateral-r4.webp',rev:4,width:1774,height:887,note:"Deux coussins relevés à hauteur d’épaules, pivots solidaires du châssis."},
 
- 'emerald-h:stepup':{"file":"emerald-stepup-r7.webp","rev":7,"width":1774,"height":887,"note":"Marche basse et stable. Un pied déjà posé sur la marche ; à la fin les deux pieds sont visibles sur la plateforme."},
+ 'emerald-h:stepup':{"file":"emerald-stepup-r7.webp","rev":8,"width":1774,"height":887,"note":"Marche basse et stable. Un pied déjà posé sur la marche ; à la fin les deux pieds sont visibles sur la plateforme.","oppositeFile":"emerald-h-stepup-opposite-r8.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
  'emerald-h:adduct':{"file":"emerald-adduct-r4.webp","rev":4,"width":1536,"height":768,"columns":2,"note":"Adducteurs : deux carrés, appuis mobiles et poignées fixes, coussins à l’intérieur des genoux."},
  'emerald-h:seatedcalf':{"file":"emerald-seatedcalf-r3.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Mollets assis : avant-pieds en appui ; siège, base et cale-pieds fixes. Le coussin et la charge suivent les talons."},
 
@@ -1034,8 +1034,9 @@ export function mount(panel){
    const loopButton=v.oppositeFile?document.createElement('button'):null;
    if(loopButton){
     loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label','Lire la boucle des deux côtés');
-    const centre=v.centreFile?keys[sourceCount+1]:keys[0];
-    const order=[centre,keys[1],centre,keys[sourceCount]];
+    const centre=v.centreFile?keys[sourceCount+1]:keys[v.centreSource??0];
+    const sideA=keys[v.centreSource===1?0:1];
+    const order=[centre,sideA,centre,keys[sourceCount]];
     const startLoop=()=>{
      stopLoop();let step=0;
      pose=order[step];selectPose();loopButton.setAttribute('aria-pressed','true');
