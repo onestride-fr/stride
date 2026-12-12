@@ -6,6 +6,13 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-f:rdl':{"file":"rose-f-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé roumain : charnière de hanches, pieds stables, nuque et dos alignés."},
+ 'rose-f:smithsquat':{"file":"rose-f-smithsquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat Smith : mêmes rails et appuis fixes."},
+ 'rose-f:barpullover':{"file":"rose-f-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over barre : même banc, pieds fixes, barre guidée vers l’arrière."},
+ 'rose-f:abduct':{"file":"rose-f-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abduction assise : mêmes appuis de pieds et coussinets à l’extérieur des genoux."},
+ 'rose-f:farmcarry':{"file":"rose-f-farmcarry-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche du fermier : regard dans le sens de la marche, deux charges stables."},
+ 'rose-f:sideplank':{"file":"rose-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Planche latérale : coude sous l’épaule, appuis constants."},
+ 'rose-f:hack':{"file":"rose-f-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hack squat : chariot sur ses rails, pieds stables sur le plateau."},
  'rose-f:belt':{"file":"rose-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Belt squat : ceinture reliée à la charge et appuis fixes."},
  'rose-f:hammercurl':{"file":"rose-f-hammercurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl marteau : prise neutre, même position debout et deux haltères."},
  'rose-f:dead':{"file":"rose-f-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dead bug : bras et jambe opposés, avec retour au centre.","oppositeFile":"rose-f-dead-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
