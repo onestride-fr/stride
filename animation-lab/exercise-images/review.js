@@ -1,4 +1,4 @@
-import {makeExerciseFrames} from './pose-frame.js?v=1.92.99';
+import {makeExerciseFrames} from './pose-frame.js?v=1.92.106';
 import {bindReviewGestures} from './review-gestures.js?v=1.86';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
@@ -191,7 +191,7 @@ const variants={
  'sapphire-f:leg':{"file":"sapphire-f-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:press':{"file":"sapphire-f-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:row':{"file":"sapphire-f-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
- 'sapphire-h:reverse-lunge':{"file":"sapphire-h-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : le pied avant reste en place, l’autre recule."},
+ 'sapphire-h:reverse-lunge':{"file":"sapphire-h-reverse-lunge-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Fente arrière : le pied avant reste en place, l’autre recule.","oppositeFile":"sapphire-h-reverse-lunge-opposite-r2.webp","labels":["Centre","Côté A","Côté B"],"sideAFile":"sapphire-h-reverse-lunge-side-a-r2.webp"},
  'sapphire-h:sandbaglift':{"file":"sapphire-h-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de sac : même écartement des pieds et même prise."},
  'sapphire-h:assistpull':{"file":"sapphire-h-assistpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Traction assistée : même châssis, le coussin coulisse sur son guide."},
  'sapphire-h:cableone':{"file":"sapphire-h-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : tour entière, poignée reliée et appuis fixes."},
@@ -528,7 +528,7 @@ const variants={
  'amethyst-f:lat':{"file":"amethyst-f-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à la machine, cuisses sous le coussin et barre devant."},
  'amethyst-f:rdl':{"file":"amethyst-f-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé roumain, déplacement des hanches et barre proche des jambes."},
  'amethyst-f:assistdip':{"file":"amethyst-f-assistdip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dips assistés, barres parallèles et plateforme sous les genoux."},
- 'emerald-f:reverse-lunge':{"file":"emerald-f-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : une jambe recule tandis que le pied avant reste à plat."},
+ 'emerald-f:reverse-lunge':{"file":"emerald-f-reverse-lunge-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Fente arrière : une jambe recule tandis que le pied avant reste à plat.","oppositeFile":"emerald-f-reverse-lunge-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'emerald-f:split-squat':{"file":"emerald-f-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat bulgare : pied arrière sur le banc, pied avant à plat."},
  'emerald-f:cableone':{"file":"emerald-f-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras, colonne et câble visibles en entier."},
  'emerald-f:bird':{"file":"emerald-f-bird-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Bird dog : deux carrés, bras et jambe opposés en extension.","oppositeFile":"emerald-f-bird-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
@@ -1022,7 +1022,7 @@ export function mount(panel){
    frame.setAttribute('role','group');
    frame.setAttribute('aria-label',count===1?'Illustration de l’exercice':'Image interactive : toucher pour alterner les poses');
    const width=v.width??1440,height=v.height??720;
-   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count:sourceCount,lockBaseFrom:v.lockBaseFrom,oppositeSrc:v.oppositeFile?'./exercise-images/'+v.oppositeFile:undefined,centreSrc:v.centreFile?'./exercise-images/'+v.centreFile:undefined});
+   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count:sourceCount,lockBaseFrom:v.lockBaseFrom,sideASrc:v.sideAFile?'./exercise-images/'+v.sideAFile:undefined,oppositeSrc:v.oppositeFile?'./exercise-images/'+v.oppositeFile:undefined,centreSrc:v.centreFile?'./exercise-images/'+v.centreFile:undefined});
    frame.append(framed.svg);
    const options=count===1?[]:[...keys.map((key,i)=>[key,v.labels?.[i]||names[i]]),['both','Comparer']];
    const selectPose=()=>{
