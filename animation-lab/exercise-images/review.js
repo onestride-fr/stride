@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-f:bird':{"file":"rose-f-bird-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : appuis au sol puis bras et jambe opposés.","oppositeFile":"rose-f-bird-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'rose-f:strideCorePlay-2':{"file":"rose-f-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage Bird dog : appuis au sol puis extension croisée.","oppositeFile":"rose-f-bird-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'rose-f:strideBox':{"file":"rose-f-strideBox-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Boxe dans le vide : garde puis coups alternés, pieds stables.","oppositeFile":"rose-f-strideBox-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'rose-f:split-squat':{"file":"rose-f-split-squat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat bulgare : pied arrière sur le banc, pied avant à plat.","oppositeFile":"rose-f-split-squat-opposite-r1.webp","labels":["Départ côté A","Côté A","Côté B","Centre"],"centreFile":"rose-f-split-squat-centre-r1.webp"},
+ 'rose-f:stepup':{"file":"rose-f-stepup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Montée sur step : mêmes appuis de référence et changement de pied.","oppositeFile":"rose-f-stepup-opposite-r1.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
  'rose-f:curl':{"file":"rose-f-curl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rosélia : deux positions du mouvement, avec appuis et matériel contrôlés."},
  'rose-f:pec':{"file":"rose-f-pec-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rosélia : deux positions du mouvement, avec appuis et matériel contrôlés."},
  'rose-f:dbrow':{"file":"rose-f-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rosélia : deux positions du mouvement, avec appuis et matériel contrôlés."},
