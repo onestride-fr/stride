@@ -47,6 +47,11 @@ body :is(#strideLargeViewer,#strideBikePilotZones)[open]{
 .stride-pause-actions{display:grid;gap:5px}
 .stride-pause-actions button{margin:0}
 .stride-pause-actions>.stride-rest-extra-set{min-height:44px;min-width:0;white-space:normal}
+.stride-pause-actions>.stride-rest-extra-set[aria-pressed="true"]{
+ background:color-mix(in srgb,var(--stride-highlight,#a6d9b8) 22%,transparent);
+ border-color:var(--stride-highlight,#a6d9b8);
+ box-shadow:inset 0 0 0 1px var(--stride-highlight,#a6d9b8);
+}
 .stride-rest-extra-set small{display:block;color:inherit;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
 @media (orientation:landscape) and (min-width:550px){
  body:not(.training),body.training{
