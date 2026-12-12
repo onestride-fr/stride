@@ -5,6 +5,7 @@
  const key=window.StrideGooglePilot?'stride-demo-account-google-live-v1':'stride-demo-account-preview-v2';
  const seen=new Set();
  const dismiss=id=>{seen.add(id);try{localStorage.setItem(key+'-'+id,'1')}catch{}};
+ const forgetDeviceProfile=id=>{seen.delete(id);try{localStorage.removeItem(key+'-'+id)}catch{}};
  const dismissed=id=>{try{return seen.has(id)||localStorage.getItem(key+'-'+id)==='1'}catch{return seen.has(id)}};
  const label={link:'Associer mon profil à un compte',create:'Créer mon compte STRIDE',restore:'Récupérer mon profil','finish-create':'Terminer la création de mon profil','finish-link':'Terminer l’association de mon profil'};
  const choices={google:'Google',apple:'Apple',email:'E-mail et mot de passe'};
@@ -120,7 +121,7 @@
   if(!profiles.items[id]?.name||profiles.items[id]?.email||window.StrideGooglePilot?.linked(id))return;
   show('link',true);
  }
- window.StrideBackupPreview={show,check};
+ window.StrideBackupPreview={forgetDeviceProfile,show,check};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
  addEventListener('pageshow',check);
  if(!profiles.current)bootProfile();else check();

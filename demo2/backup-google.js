@@ -231,7 +231,13 @@
   awaitingNew=null;
   try{const id=ids[0];await backup(id,attempt.auth,null);success(id);}catch(e){failure(e)}
  };
- window.StrideGooglePilot={passwordPilot,startPassword,start:mode=>start(mode).catch(failure),queue,savedStatus,resumeWorkout:()=>{try{resumeWorkout();}catch(e){failure(e);}},linked:id=>!!read(key(id))?.revision};
+ function forgetDeviceProfile(id){
+  // Forget only this device's stored credentials; leave the account, cloud copy
+  // and sessions on any other device untouched.
+  if(readPending()?.id===id)stop();
+  localStorage.removeItem(key(id));
+ }
+ window.StrideGooglePilot={forgetDeviceProfile,profileRemovalBusy:()=>busy||syncing,passwordPilot,startPassword,start:mode=>start(mode).catch(failure),queue,savedStatus,resumeWorkout:()=>{try{resumeWorkout();}catch(e){failure(e);}},linked:id=>!!read(key(id))?.revision};
  if(readPending()){retry=setInterval(resume,2300);resume();}
  // Clock ticks are not local save() events. Checkpoint the running effort at a bounded cadence.
  setInterval(()=>{if(!document.hidden&&d.active&&!d.active.partial&&(d.active.cardioTimer||d.active.rest>Date.now()))queue();},30000);
