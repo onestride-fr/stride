@@ -5,6 +5,7 @@
       "version": "1.0.20",
       "displayVersion": "1.0.20",
       "summary": [
+        "Entre deux exercices, tu peux ajouter une série à l’exercice que tu viens de terminer sans relancer le repos.",
         "Le menu « Ressenti » est identifié sur les exercices à séries et avec chrono.",
         "Essai Google et e-mail/mot de passe dans la Démo, réservé aux comptes autorisés. Apple reste en aperçu.",
         "La sauvegarde peut conserver une séance en cours. Sur un autre appareil, elle reste en pause jusqu’à ce que tu choisisses de la reprendre.",

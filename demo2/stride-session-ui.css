@@ -46,6 +46,8 @@ body :is(#strideLargeViewer,#strideBikePilotZones)[open]{
 .stride-busy-return{margin:4px 0;min-height:44px;color:var(--stride-highlight,#a6d9b8)}
 .stride-pause-actions{display:grid;gap:5px}
 .stride-pause-actions button{margin:0}
+.stride-pause-actions>.stride-rest-extra-set{min-height:44px;min-width:0;white-space:normal}
+.stride-rest-extra-set small{display:block;color:inherit;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
 @media (orientation:landscape) and (min-width:550px){
  body:not(.training),body.training{
   width:100%;max-width:1120px;
