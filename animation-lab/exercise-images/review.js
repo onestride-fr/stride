@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-f:press':{"file":"rose-f-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé assis : dossier et pieds fixes, poignées poussées à hauteur de poitrine."},
+ 'rose-f:leg':{"file":"rose-f-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : dossier et pieds stables, plateau mobile sur les rails."},
+ 'rose-f:row':{"file":"rose-f-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal : poitrine au support, poignées ramenées vers le buste."},
+ 'rose-f:lat':{"file":"rose-f-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical : barre de la même poulie descend devant le visage, jusqu’au haut du buste."},
  'rose-h:backext':{"file":"rose-h-backext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : deux positions, cadrage et matériel vérifiés."},
  'rose-h:assistpull':{"file":"rose-h-assistpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : deux positions, cadrage et matériel vérifiés."},
  'rose-h:pec':{"file":"rose-h-pec-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : deux positions, cadrage et matériel vérifiés."},
