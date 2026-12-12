@@ -2229,7 +2229,7 @@ function strideRestExtraSetMarkup(a){
  const c=strideRestExtraSetContext(a);
  if(!c)return '';
  const selected=!!strideSelectedRestExtra(a,c),name=esc(strideExerciseTitle(c.k));
- return '<button type="button" class="stride-rest-extra-set" aria-pressed="'+selected+'" aria-label="Ajouter une série à '+name+'" onclick="strideAddSetFromRest()"><b>'+(selected?'✓ Série ajoutée':'+ Ajouter une série')+'</b><small>'+name+'</small></button>';
+ return '<button type="button" class="stride-rest-extra-set" aria-pressed="'+selected+'" aria-label="Ajouter une série à '+name+'" onclick="strideAddSetFromRest()"><b><span class="stride-rest-check" aria-hidden="true">✓</span> '+(selected?'Série ajoutée':'Ajouter une série')+'</b><small>'+name+'</small></button>';
 }
 function strideRestExtraAdvice(c,now){
  const {a,i,k,completed}=c;
