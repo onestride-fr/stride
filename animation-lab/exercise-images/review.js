@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-f:belt':{"file":"rose-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Belt squat : ceinture reliée à la charge et appuis fixes."},
+ 'rose-f:hammercurl':{"file":"rose-f-hammercurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl marteau : prise neutre, même position debout et deux haltères."},
+ 'rose-f:dead':{"file":"rose-f-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dead bug : bras et jambe opposés, avec retour au centre.","oppositeFile":"rose-f-dead-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'rose-f:reverse-lunge':{"file":"rose-f-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : un pied recule, le pied avant reste à plat et les côtés alternent.","oppositeFile":"rose-f-reverse-lunge-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
  'rose-f:bird':{"file":"rose-f-bird-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : appuis au sol puis bras et jambe opposés.","oppositeFile":"rose-f-bird-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
  'rose-f:strideCorePlay-2':{"file":"rose-f-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage Bird dog : appuis au sol puis extension croisée.","oppositeFile":"rose-f-bird-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
  'rose-f:strideBox':{"file":"rose-f-strideBox-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Boxe dans le vide : garde puis coups alternés, pieds stables.","oppositeFile":"rose-f-strideBox-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
