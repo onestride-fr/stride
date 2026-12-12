@@ -6,6 +6,16 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-f:pal':{"file":"rose-f-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : câble latéral continu et buste qui résiste à la rotation."},
+ 'rose-f:cableone':{"file":"rose-f-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : même poignée, appuis constants."},
+ 'rose-f:cablelat':{"file":"rose-f-cablelat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale : poignée reliée à la poulie basse, appuis stables."},
+ 'rose-f:decline':{"file":"rose-f-decline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse pectorale déclinée : même siège et mouvement des bras."},
+ 'rose-f:standingham':{"file":"rose-f-standingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl jambe debout : appui fixe et même roller de cheville."},
+ 'rose-f:overheadtri':{"file":"rose-f-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps à la corde au-dessus de la tête, pieds stables."},
+ 'rose-f:cableflyhigh':{"file":"rose-f-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écartés poulies hautes : deux câbles tendus et croisement maîtrisé."},
+ 'rose-f:triext':{"file":"rose-f-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps à la machine : appuis et pivots fixes."},
+ 'rose-f:sandbaglift':{"file":"rose-f-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de sac : deux prises, pieds stables, même sac."},
+ 'rose-f:cablepress':{"file":"rose-f-cablepress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé aux câbles : chemins des deux câbles continus, appuis constants."},
  'rose-f:cablekick':{"file":"rose-f-cablekick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la poulie basse : câble continu jusqu’à la cheville."},
  'rose-f:lateral':{"file":"rose-f-lateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévations latérales à la machine : mêmes supports, bras écartés."},
  'rose-f:trxpress':{"file":"rose-f-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pompes en suspension : sangles tendues, pieds fixes et corps aligné."},
