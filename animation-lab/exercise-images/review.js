@@ -6,6 +6,19 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-h:strideCircuit-1':{"file":"rose-h-strideCircuit-1-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : cadrage carré par pose, mouvement et appuis vérifiés sur le gabarit Émeraude."},
+ 'rose-h:strideSquat':{"file":"rose-h-strideCircuit-1-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : mêmes poses vérifiées pour cette variante."},
+ 'rose-h:strideCorePlay-1':{"file":"rose-h-strideCorePlay-1-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : cadrage carré par pose, mouvement et appuis vérifiés sur le gabarit Émeraude."},
+ 'rose-h:glutebridge':{"file":"rose-h-strideCorePlay-1-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : mêmes poses vérifiées pour cette variante."},
+ 'rose-h:strideWallPush':{"file":"rose-h-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : cadrage carré par pose, mouvement et appuis vérifiés sur le gabarit Émeraude."},
+ 'rose-h:strideCircuit-2':{"file":"rose-h-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : mêmes poses vérifiées pour cette variante."},
+ 'rose-h:cablefly':{"file":"rose-h-cablefly-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : cadrage carré par pose, mouvement et appuis vérifiés sur le gabarit Émeraude."},
+ 'rose-h:shoulder':{"file":"rose-h-shoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : cadrage carré par pose, mouvement et appuis vérifiés sur le gabarit Émeraude."},
+ 'rose-h:preacher':{"file":"rose-h-preacher-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : cadrage carré par pose, mouvement et appuis vérifiés sur le gabarit Émeraude."},
+ 'rose-h:hip':{"file":"rose-h-hip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : cadrage carré par pose, mouvement et appuis vérifiés sur le gabarit Émeraude."},
+ 'rose-h:assistdip':{"file":"rose-h-assistdip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : cadrage carré par pose, mouvement et appuis vérifiés sur le gabarit Émeraude."},
+ 'rose-h:sledpush':{"file":"rose-h-sledpush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : cadrage carré par pose, mouvement et appuis vérifiés sur le gabarit Émeraude."},
+ 'rose-h:dbrow':{"file":"rose-h-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : cadrage carré par pose, mouvement et appuis vérifiés sur le gabarit Émeraude."},
  'rose-h:strideBalance':{"file":"rose-h-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Équilibre sur une jambe : bras à hauteur des épaules, un seul appui au sol."},
  'rose-h:cardio-1':{"file":"rose-h-cardio-1-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Vélo droit : un cadre fixe, deux pieds sur les pédales."},
  'rose-h:mobilityShoulder':{"file":"rose-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : appuis stables dans les trois positions."},
