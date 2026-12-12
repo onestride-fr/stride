@@ -6,6 +6,15 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'rose-f:cablekick':{"file":"rose-f-cablekick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la poulie basse : câble continu jusqu’à la cheville."},
+ 'rose-f:lateral':{"file":"rose-f-lateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévations latérales à la machine : mêmes supports, bras écartés."},
+ 'rose-f:trxpress':{"file":"rose-f-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pompes en suspension : sangles tendues, pieds fixes et corps aligné."},
+ 'rose-f:adduct':{"file":"rose-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adduction assise : appuis intérieurs des cuisses et pédales stables."},
+ 'rose-f:seatedcalf':{"file":"rose-f-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets assis : avant-pieds en appui et talons qui montent."},
+ 'rose-f:calf':{"file":"rose-f-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout : appui continu sur l’avant du pied."},
+ 'rose-f:crunch':{"file":"rose-f-crunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch machine : même appareil et appuis fixes."},
+ 'rose-f:kick':{"file":"rose-f-kick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche machine : même pivot, pied d’appui fixe."},
+ 'rose-f:straightpull':{"file":"rose-f-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage bras tendus : poulie haute, pieds stables, barre vers les cuisses."},
  'rose-f:trxrow':{"file":"rose-f-trxrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage en suspension : sangles tendues, pieds fixes et corps aligné."},
  'rose-f:mobilityHip':{"file":"rose-f-mobilityHip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mobilité de hanche : balancier avant et arrière, main en appui."},
  'rose-f:strideCoord-2':{"file":"rose-f-strideCoord-2-r1.webp","rev":1,"width":2304,"height":768,"columns":3,"note":"Coordination : pieds rapprochés, ouverture à l’horizontale puis bras en V."},
