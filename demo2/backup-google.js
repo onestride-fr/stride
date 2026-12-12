@@ -1,6 +1,7 @@
 /* Live Google pilot restricted to STRIDE Démo. Off until both provider and exact callback are verified. */
 (()=>{
 'use strict';
+ const passwordPilot=true; // Turn on only after validating relay, SMTP, confirmation and restricted signup.
  const ready=true; // Google Démo, restricted server-side to the two approved testers.
  if(!ready||location.origin!=='https://kamikazzev2.github.io'||!location.pathname.startsWith('/stride/demo2/'))return;
  const core=window.StrideBackupCore, client=core.client({base:new URL(syncURL).origin,key:syncKey});
@@ -114,9 +115,33 @@
   document.getElementById('strideGooglePilotDialog')?.remove();
   save();show('train');
  }
+ async function startPassword(mode,email,password){
+  if(!passwordPilot||busy)return;
+  if(mode==='link'&&!profiles.items[profiles.current])return;
+  const id=mode==='link'?profiles.current:null;
+  busy=true;
+  try{
+   if(mode==='restore'){
+    const auth=await client.signInPassword(email,password);
+    await complete({kind:'password',mode},auth);return;
+   }
+   const launch=await client.preparePassword(email,password,new URL('backup-return.html',location.href));
+   const pending={...launch,id,mode};
+   put(pendingKey,pending);
+   try{sessionStorage.setItem(pendingKey,JSON.stringify(pending));}catch{}
+   clearInterval(retry);retry=setInterval(resume,2300);
+   dialog('Vérifie ta boîte mail',['Si ton adresse peut être utilisée dans cet essai, tu recevras un lien de confirmation. Ouvre-le, puis reviens ici si ton navigateur ne te ramène pas à STRIDE.','Si tu as déjà un compte, utilise « Récupérer mon profil ».']);
+  }catch(e){
+   if(e?.code==='invalid_credentials')throw Error('Adresse ou mot de passe incorrect.');
+   if(e?.code==='email_not_confirmed')throw Error('Confirme d’abord ton adresse depuis le mail de STRIDE.');
+   if(e?.code==='weak_password')throw Error('Choisis un mot de passe plus solide.');
+   throw e;
+  }finally{busy=false}
+ }
  async function complete(p,auth){
-  if(!auth.user?.id)throw Error('Compte Google non confirmé.');
-  if(await client.allowed(auth.access_token)!==true)throw Error('Ce compte Google ne fait pas partie des deux comptes autorisés pour cet essai.');
+  const provider=p.kind==='password'?'e-mail':'Google';
+  if(!auth.user?.id)throw Error('Compte non confirmé.');
+  if(await client.allowed(auth.access_token)!==true)throw Error('Ce compte ne fait pas partie des comptes autorisés pour cet essai.');
   const list=await client.list(auth.access_token);
   const old=list.find(r=>r.profile_id===auth.user.id);
   if(list.length>1||(list.length&&!old))throw Error('Les sauvegardes de ce compte doivent être vérifiées avant de continuer.');
@@ -131,7 +156,7 @@
    dialog('Aucune sauvegarde Démo',['Compte confirmé : '+auth.user.email,'Vérifie que c’est le compte utilisé sur ton autre appareil.']);return;
   }
   if(p.mode==='create'){
-   dialog('Compte Google confirmé',['Adresse : '+auth.user.email,'Tu peux maintenant créer ton profil Démo.'],
+   dialog(p.kind==='password'?'Compte STRIDE confirmé':'Compte Google confirmé',['Adresse : '+auth.user.email,'Tu peux maintenant créer ton profil Démo.'],
     [['Configurer mon profil',()=>{
      awaitingNew={auth,ids:new Set(Object.keys(profiles.items)),expires:Date.now()+600000};
      document.getElementById('strideGooglePilotDialog')?.remove();document.getElementById('profilepicker')?.remove();
@@ -153,7 +178,7 @@
   }
   if(old&&local?.revision!==old.revision)throw Error('Une sauvegarde plus récente existe. Rien n’a été écrasé.');
   const who=profiles.items[p.id].name;
-  dialog('Confirmer l’association',['Compte Google : '+auth.user.email,'Profil local : '+who,'L’essai copie le programme et le Journal dans la Démo. Pas de photos, de mesures, ni de notes libres.'],
+  dialog('Confirmer l’association',['Compte '+provider+' : '+auth.user.email,'Profil local : '+who,'L’essai copie le programme et le Journal dans la Démo. Pas de photos, de mesures, ni de notes libres.'],
    [['Sauvegarder ce profil',async()=>{
     if(profiles.current!==p.id)throw Error('Le profil a changé.');
     await backup(p.id,auth,old?.revision);success(p.id);
@@ -164,7 +189,7 @@
   if(!p||document.hidden||busy)return;
   busy=true;
   try{
-   if(Date.now()>p.expires){stop();throw Error('La confirmation a expiré. Relance la connexion Google.');}
+   if(Date.now()>p.expires){stop();throw Error('La confirmation a expiré. Relance la connexion dans STRIDE.');}
    const auth=await client.finish(p);
    if(!auth)return;
    stop();await complete(p,auth);
@@ -198,7 +223,7 @@
   awaitingNew=null;
   try{const id=ids[0];await backup(id,attempt.auth,null);success(id);}catch(e){failure(e)}
  };
- window.StrideGooglePilot={start:mode=>start(mode).catch(failure),queue,savedStatus,resumeWorkout:()=>{try{resumeWorkout();}catch(e){failure(e);}},linked:id=>!!read(key(id))?.revision};
+ window.StrideGooglePilot={passwordPilot,startPassword:(mode,email,password)=>startPassword(mode,email,password).catch(failure),start:mode=>start(mode).catch(failure),queue,savedStatus,resumeWorkout:()=>{try{resumeWorkout();}catch(e){failure(e);}},linked:id=>!!read(key(id))?.revision};
  if(readPending()){retry=setInterval(resume,2300);resume();}
  // Clock ticks are not local save() events. Checkpoint the running effort at a bounded cadence.
  setInterval(()=>{if(!document.hidden&&d.active&&!d.active.partial&&(d.active.cardioTimer||d.active.rest>Date.now()))queue();},30000);

@@ -5,7 +5,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
 ## V1.0.20
-- Essai Google réel, réservé aux comptes de test autorisés : associer, créer ou récupérer un profil Démo. Apple et e-mail avec mot de passe restent en aperçu.
+- Catalogue Démo partagé sans code, distinct du catalogue officiel.
+- Machine absente : premier signalement « À vérifier » ; le second confirme l’absence, y compris par la même personne lors d’une autre séance.
+- Essai Google et e-mail/mot de passe dans la Démo, réservé aux comptes autorisés. Apple reste en aperçu.
 
 - La sauvegarde peut conserver une séance en cours. Sur un autre appareil, elle reste en pause jusqu’à ce que tu choisisses de la reprendre.
 

@@ -106,6 +106,23 @@ function client({base,key,fetcher=root.fetch.bind(root)}){
    }
    return {url:endpoint.href,pending:{kind:'google',state,poll,v,expires:Date.now()+570000}};
   },
+  async preparePassword(email,password,returnUrl){
+   const poll=random(),v=random(),state=hex(await digest(poll)),challenge=b64(await digest(v));
+   const redirect=new URL(returnUrl);
+   if(redirect.origin!=='https://kamikazzev2.github.io'||redirect.pathname!=='/stride/demo2/backup-return.html'||redirect.search||redirect.hash)
+    throw Error('Adresse de retour Démo invalide.');
+   if(!await rpc('begin',{p_state:state}))throw Error('Impossible de préparer la confirmation.');
+   redirect.searchParams.set('s',state);
+   const answer=await req('/auth/v1/signup?redirect_to='+encodeURIComponent(redirect.href),{body:{email,password,code_challenge:challenge,code_challenge_method:'s256'}});
+   if(answer?.access_token||answer?.session?.access_token)throw Error('La confirmation par e-mail doit rester obligatoire. Aucune sauvegarde activée.');
+   return {kind:'password',state,poll,v,email,expires:Date.now()+570000};
+  },
+  async signInPassword(email,password){
+   const session=await req('/auth/v1/token?grant_type=password',{body:{email,password}});
+   if(!session?.access_token||!session?.refresh_token||!session?.user?.email_confirmed_at||session.user.app_metadata?.provider!=='email'||session.user.email?.toLowerCase()!==email)
+    throw Error('Adresse non confirmée. Aucune donnée envoyée.');
+   return {access_token:session.access_token,refresh_token:session.refresh_token,expires_at:session.expires_at,user:{id:session.user.id,email}};
+  },
   async prepare(email,returnUrl){
    const poll=random(),v=random(),state=hex(await digest(poll)), challenge=b64(await digest(v));
    if(!await rpc('begin',{p_state:state}))throw Error('Impossible de démarrer la confirmation.');
@@ -126,13 +143,13 @@ function client({base,key,fetcher=root.fetch.bind(root)}){
     throw Error('Adresse non confirmée. Aucune donnée envoyée.');
    if(p.kind==='google'){
     if(!session.user.identities?.some(x=>x.provider==='google'))throw Error('Compte Google non confirmé.');
-   }else if(email.toLowerCase()!==p.email.toLowerCase())throw Error('Adresse non confirmée. Aucune donnée envoyée.');
+   }else if((p.kind==='password'&&session.user.app_metadata?.provider!=='email')||email.toLowerCase()!==p.email.toLowerCase())throw Error('Adresse non confirmée. Aucune donnée envoyée.');
    // Session STRIDE only. Never retain Google access/refresh tokens.
    return {access_token:session.access_token,refresh_token:session.refresh_token,expires_at:session.expires_at,user:{id:session.user.id,email}};
 
   },
   refresh(session){return req('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:session.refresh_token}})},
-  allowed(token){return req('/rest/v1/rpc/stride_backup_demo_google_allowed',{token,body:{}})},
+  allowed(token){return req('/rest/v1/rpc/stride_backup_demo_account_allowed',{token,body:{}})},
   list(token){return req('/rest/v1/stride_demo_profile_backups?select=profile_id,snapshot,updated_at,revision&order=updated_at.desc',{token})},
   async write(id,p,revision,token){
    if(!uuid.test(id))throw Error('Identifiant de sauvegarde invalide.');

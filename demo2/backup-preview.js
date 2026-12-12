@@ -14,6 +14,7 @@
   if((mode==='link'&&!profiles.items[id])||document.getElementById('strideBackupPreview'))return;
   const dialog=document.createElement('dialog');dialog.id='strideBackupPreview';dialog.className='stride-faq stride-account-preview';dialog.setAttribute('aria-labelledby','strideBackupPreviewTitle');
   let chosen=null;
+  const livePassword=window.StrideGooglePilot?.passwordPilot===true;
   function draw(step='select'){
    const heading=step==='success'?(mode==='link'?'Sauvegarde activée':mode==='create'?'Compte créé':'Profil récupéré'):step==='exists'?'Un profil existe déjà':label[mode];
    let body='';
@@ -26,8 +27,13 @@
     body='<p>'+(mode==='restore'?'Connecte-toi avec l’adresse associée au profil à récupérer.':'L’e-mail sert à vérifier ton compte et à te rendre l’accès si tu oublies ton mot de passe.')+'</p>'+
       '<label>Adresse e-mail<input type="email" placeholder="exemple@exemple.fr" disabled></label><label>Mot de passe<input type="password" placeholder="••••••••••" disabled></label>'+
       button(mode==='restore'?'Simuler la connexion':'Simuler avec une adresse de test','success');
-    if(mode==='create')body+=button('Simuler une adresse déjà associée','exists','stride-account-secondary');
-    if(mode==='restore')body+=button('Mot de passe oublié ?','reset','stride-account-secondary');
+    if(livePassword)body='<form data-stride-password><p>'+(mode==='restore'?'Utilise l’adresse du profil à récupérer.':'STRIDE t’enverra un lien pour confirmer ton adresse.')+'</p>'+
+      '<label>Adresse e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>'+
+      '<label>Mot de passe<input name="password" type="password" autocomplete="'+(mode==='restore'?'current-password':'new-password')+'" required maxlength="72" '+(mode==='restore'?'':'minlength="12"')+'></label>'+
+      '<button type="submit">'+(mode==='restore'?'Se connecter':'Envoyer le mail de confirmation')+'</button></form>';
+
+    if(!livePassword&&mode==='create')body+=button('Simuler une adresse déjà associée','exists','stride-account-secondary');
+    if(!livePassword&&mode==='restore')body+=button('Mot de passe oublié ?','reset','stride-account-secondary');
     body+=button('Autre moyen de connexion','back','stride-account-secondary');
    }else if(step==='provider'){
     body='<p>Dans la vraie version, '+choices[chosen]+' te demanderait de confirmer ton identité. STRIDE ne te demande pas le mot de passe de ce compte.</p>'+button('Simuler la connexion '+choices[chosen],'success')+button('Autre moyen de connexion','back','stride-account-secondary');
@@ -42,7 +48,7 @@
     body+=button('Revoir les choix','back','stride-account-secondary');
    }
    dialog.innerHTML='<header class="stride-faq-head"><h2 id="strideBackupPreviewTitle">'+heading+'</h2><button class="stride-faq-close" type="button" aria-label="Fermer" data-account-action="close">×</button></header>'+
-    '<div class="stride-faq-list"><p class="stride-account-banner">'+(window.StrideGooglePilot?'<strong>Essai Démo.</strong> Google est la seule connexion réelle. Apple et e-mail restent des aperçus.':'<strong>Simulation Démo.</strong> Aucun vrai compte n’est créé, aucune donnée n’est envoyée.')+'</p>'+body+'</div>';
+    '<div class="stride-faq-list"><p class="stride-account-banner">'+(livePassword?'<strong>Essai Démo.</strong> Google et e-mail sont testables sur les comptes autorisés. Apple est un aperçu.':window.StrideGooglePilot?'<strong>Essai Démo.</strong> Google est la seule connexion réelle. Apple et e-mail restent des aperçus.':'<strong>Simulation Démo.</strong> Aucun vrai compte n’est créé, aucune donnée n’est envoyée.')+'</p>'+body+'</div>';
    dialog.querySelector('.stride-faq-list').scrollTop=0;
    dialog.querySelector('.stride-faq-close').focus({preventScroll:true});
   }
@@ -55,6 +61,15 @@
    if(['success','exists','reset','back'].includes(action))draw(action==='back'?'select':action);
    if(action==='recover'){mode='restore';draw();}
    if(action==='local'){dialog.remove();document.getElementById('profilepicker')?.remove();newProfile();}
+  });
+  dialog.addEventListener('submit',e=>{
+   const form=e.target;
+   if(!livePassword||!form.matches('[data-stride-password]'))return;
+   e.preventDefault();
+   const email=form.elements.email.value.trim().toLowerCase();
+   const password=form.elements.password.value;
+   form.elements.password.value='';
+   dialog.close();window.StrideGooglePilot.startPassword(mode,email,password);
   });
   const initialMode=mode;
   dialog.addEventListener('close',()=>{if(auto&&initialMode==='link')dismiss(id);dialog.remove()},{once:true});

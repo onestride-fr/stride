@@ -7,13 +7,13 @@
  const client=window.StrideBackupCore.client({base:'https://oukcdxjjwanfdzjertqv.supabase.co',key:'sb_publishable_3tmS3i-EhZZx301ahLRLuQ_VoFO8KY3'});
  try{
   if(!await client.deliver(state,code)){el.textContent='Ce lien a déjà été utilisé ou a expiré. Retourne dans STRIDE Démo.';fallback.hidden=false;return;}
-  el.textContent='Connexion Google confirmée. Retour à STRIDE Démo…';
+  el.textContent='Adresse confirmée. Retour à STRIDE Démo…';
   let sameTab=false;
   try{const p=JSON.parse(sessionStorage.getItem('stride-demo-google-pending-v1')||'null');sameTab=p?.state===state&&p.expires>Date.now();}catch{}
   if(sameTab){location.replace('./');return;}
   if(popup)window.close();
   // Some browser/app containers prevent script-closing or do not share tab storage.
-  setTimeout(()=>{if(!window.closed){el.textContent='Connexion Google confirmée.';fallback.hidden=false;}},450);
+  setTimeout(()=>{if(!window.closed){el.textContent='Adresse confirmée.';fallback.hidden=false;}},450);
  }catch{
   el.textContent='Confirmation indisponible. Retourne dans STRIDE Démo et demande un nouveau lien.';
   fallback.hidden=false;
