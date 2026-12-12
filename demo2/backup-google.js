@@ -116,25 +116,27 @@
   save();show('train');
  }
  async function startPassword(mode,email,password){
-  if(!passwordPilot||busy)return;
+  if(!passwordPilot||busy)throw Error('Une connexion est déjà en cours.');
   if(mode==='link'&&!profiles.items[profiles.current])return;
   const id=mode==='link'?profiles.current:null;
   busy=true;
   try{
    if(mode==='restore'){
     const auth=await client.signInPassword(email,password);
-    await complete({kind:'password',mode},auth);return;
+    await complete({kind:'password',mode},auth);return true;
    }
    const launch=await client.preparePassword(email,password,new URL('backup-return.html',location.href));
    const pending={...launch,id,mode};
    put(pendingKey,pending);
    try{sessionStorage.setItem(pendingKey,JSON.stringify(pending));}catch{}
    clearInterval(retry);retry=setInterval(resume,2300);
-   dialog('Vérifie ta boîte mail',['Si ton adresse peut être utilisée dans cet essai, tu recevras un lien de confirmation. Ouvre-le, puis reviens ici si ton navigateur ne te ramène pas à STRIDE.','Si tu as déjà un compte, utilise « Récupérer mon profil ».']);
+   dialog('Vérifie ta boîte mail',['La demande de confirmation a été acceptée. Ouvre le lien reçu, puis reviens ici si ton navigateur ne te ramène pas à STRIDE.','Si tu ne vois rien, regarde aussi dans les spams.']);
+   return true;
   }catch(e){
    if(e?.code==='invalid_credentials')throw Error('Adresse ou mot de passe incorrect.');
    if(e?.code==='email_not_confirmed')throw Error('Confirme d’abord ton adresse depuis le mail de STRIDE.');
    if(e?.code==='weak_password')throw Error('Choisis un mot de passe plus solide.');
+   if(e?.status>=500&&mode!=='restore')throw Error('Le service n’a pas pu envoyer le mail de confirmation. Réessaie plus tard.');
    throw e;
   }finally{busy=false}
  }
@@ -223,7 +225,7 @@
   awaitingNew=null;
   try{const id=ids[0];await backup(id,attempt.auth,null);success(id);}catch(e){failure(e)}
  };
- window.StrideGooglePilot={passwordPilot,startPassword:(mode,email,password)=>startPassword(mode,email,password).catch(failure),start:mode=>start(mode).catch(failure),queue,savedStatus,resumeWorkout:()=>{try{resumeWorkout();}catch(e){failure(e);}},linked:id=>!!read(key(id))?.revision};
+ window.StrideGooglePilot={passwordPilot,startPassword,start:mode=>start(mode).catch(failure),queue,savedStatus,resumeWorkout:()=>{try{resumeWorkout();}catch(e){failure(e);}},linked:id=>!!read(key(id))?.revision};
  if(readPending()){retry=setInterval(resume,2300);resume();}
  // Clock ticks are not local save() events. Checkpoint the running effort at a bounded cadence.
  setInterval(()=>{if(!document.hidden&&d.active&&!d.active.partial&&(d.active.cardioTimer||d.active.rest>Date.now()))queue();},30000);

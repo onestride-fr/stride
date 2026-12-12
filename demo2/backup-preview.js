@@ -27,10 +27,16 @@
     body='<p>'+(mode==='restore'?'Connecte-toi avec l’adresse associée au profil à récupérer.':'L’e-mail sert à vérifier ton compte et à te rendre l’accès si tu oublies ton mot de passe.')+'</p>'+
       '<label>Adresse e-mail<input type="email" placeholder="exemple@exemple.fr" disabled></label><label>Mot de passe<input type="password" placeholder="••••••••••" disabled></label>'+
       button(mode==='restore'?'Simuler la connexion':'Simuler avec une adresse de test','success');
-    if(livePassword)body='<form data-stride-password><p>'+(mode==='restore'?'Utilise l’adresse du profil à récupérer.':'STRIDE t’enverra un lien pour confirmer ton adresse.')+'</p>'+
+    if(livePassword){
+     const eye='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="21" height="21"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>';
+     const secret=(name,title,autocomplete)=>'<label for="stride-secret-'+name+'">'+title+'</label><div class="stride-secret-row" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;align-items:center"><input id="stride-secret-'+name+'" name="'+name+'" type="password" autocomplete="'+autocomplete+'" required maxlength="72" '+(mode==='restore'?'':'minlength="12"')+'><button type="button" class="stride-secret-toggle" data-secret="'+name+'" aria-label="Afficher '+title.toLowerCase()+'" aria-controls="stride-secret-'+name+'" aria-pressed="false" style="margin:0;min-width:44px;padding:.45rem">'+eye+'</button></div>';
+     body='<form data-stride-password><p>'+(mode==='restore'?'Utilise l’adresse du profil à récupérer.':'STRIDE t’enverra un lien pour confirmer ton adresse.')+'</p>'+
       '<label>Adresse e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>'+
-      '<label>Mot de passe<input name="password" type="password" autocomplete="'+(mode==='restore'?'current-password':'new-password')+'" required maxlength="72" '+(mode==='restore'?'':'minlength="12"')+'></label>'+
+      secret('password','Mot de passe',mode==='restore'?'current-password':'new-password')+
+      (mode==='restore'?'':secret('confirmation','Confirmer le mot de passe','new-password'))+
+      '<p data-stride-password-message aria-live="polite" hidden></p>'+
       '<button type="submit">'+(mode==='restore'?'Se connecter':'Envoyer le mail de confirmation')+'</button></form>';
+    }
 
     if(!livePassword&&mode==='create')body+=button('Simuler une adresse déjà associée','exists','stride-account-secondary');
     if(!livePassword&&mode==='restore')body+=button('Mot de passe oublié ?','reset','stride-account-secondary');
@@ -53,6 +59,14 @@
    dialog.querySelector('.stride-faq-close').focus({preventScroll:true});
   }
   dialog.addEventListener('click',e=>{
+   const toggle=e.target.closest('[data-secret]');
+   if(toggle){
+    const input=toggle.form?.elements[toggle.dataset.secret];
+    if(!input)return;
+    const show=input.type==='password';input.type=show?'text':'password';
+    toggle.setAttribute('aria-pressed',String(show));
+    return;
+   }
    const action=e.target.closest('[data-account-action]')?.dataset.accountAction;
    if(action==='close')dialog.close();
    if(['google','apple','email'].includes(action)){
@@ -62,15 +76,36 @@
    if(action==='recover'){mode='restore';draw();}
    if(action==='local'){dialog.remove();document.getElementById('profilepicker')?.remove();newProfile();}
   });
-  dialog.addEventListener('submit',e=>{
+  dialog.addEventListener('input',e=>{
+   const note=dialog.querySelector('[data-stride-password-message]');
+   if(note&&!e.target.form?.dataset.sending){note.hidden=true;note.textContent='';}
+  });
+  dialog.addEventListener('submit',async e=>{
    const form=e.target;
    if(!livePassword||!form.matches('[data-stride-password]'))return;
    e.preventDefault();
+   if(form.dataset.sending)return;
    const email=form.elements.email.value.trim().toLowerCase();
    const password=form.elements.password.value;
-   form.elements.password.value='';
-   dialog.close();window.StrideGooglePilot.startPassword(mode,email,password);
+   const confirmation=form.elements.confirmation;
+   const note=form.querySelector('[data-stride-password-message]'),submit=form.querySelector('[type=submit]');
+   const say=t=>{note.textContent=t;note.hidden=false;};
+   if(confirmation&&confirmation.value!==password){say('Les deux mots de passe ne correspondent pas.');confirmation.focus();return;}
+   form.dataset.sending='1';submit.disabled=true;
+   say(mode==='restore'?'Connexion en cours…':'Demande d’envoi en cours…');
+   form.elements.password.value='';if(confirmation)confirmation.value='';
+   for(const input of form.querySelectorAll('input'))input.disabled=true;
+   for(const control of dialog.querySelectorAll('button'))if(control!==submit)control.disabled=true;
+   try{
+    if(await window.StrideGooglePilot.startPassword(mode,email,password))dialog.close();
+   }catch(error){if(form.isConnected)say(error?.message||'Réessaie dans un instant. Ton profil local n’a pas été modifié.');}
+   finally{
+    delete form.dataset.sending;
+    for(const input of form.querySelectorAll('input'))input.disabled=false;
+    for(const control of dialog.querySelectorAll('button'))control.disabled=false;
+   }
   });
+  dialog.addEventListener('cancel',e=>{if(dialog.querySelector('[data-sending]'))e.preventDefault();});
   const initialMode=mode;
   dialog.addEventListener('close',()=>{if(auto&&initialMode==='link')dismiss(id);dialog.remove()},{once:true});
   document.body.append(dialog);dialog.showModal();draw();
