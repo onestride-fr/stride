@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-f:lyingham':{"file":"gold-f-lyingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl couché : garde les hanches posées et fléchis les genoux."},
+ 'gold-f:ergski':{"file":"gold-f-ergski-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Ski erg : tire les poignées vers les cuisses, pieds stables."},
+ 'gold-f:farmcarry':{"file":"gold-f-farmcarry-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche du fermier : regarde devant toi et marche en gardant les bras le long du corps."},
+ 'gold-f:trxrow':{"file":"gold-f-trxrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage TRX : ramène les poignées près des côtes, corps aligné."},
  'gold-f:crunch':{"file":"gold-f-crunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch machine : fléchis le buste en gardant les appuis stables."},
  'gold-f:cablecurl':{"file":"gold-f-cablecurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl unilatéral à la poulie basse : monte la poignée sans balancer le buste."},
  'gold-f:bird':{"file":"gold-f-bird-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : tends un bras et la jambe opposée sans tourner le bassin.","oppositeFile":"gold-f-bird-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
