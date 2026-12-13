@@ -6,6 +6,9 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:lateral':{"file":"gold-h-lateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévations latérales à la machine : monte les bras jusqu’à la hauteur des épaules, sans hausser les épaules."},
+ 'gold-h:adduct':{"file":"gold-h-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs à la machine : rapproche les genoux en gardant le dos contre le siège."},
+ 'gold-h:seatedcalf':{"file":"gold-h-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets assis : garde l’avant des pieds sur le support et relève les talons."},
  'gold-h:trxrow':{"file":"gold-h-trxrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage TRX : garde le corps aligné, les pieds fixes et ramène les poignées près des côtes."},
  'gold-h:facepull':{"file":"gold-h-facepull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Face pull : tire la corde vers le visage en écartant les mains."},
  'gold-h:cablekick':{"file":"gold-h-cablekick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la poulie basse : recule la jambe sans cambrer le dos."},
