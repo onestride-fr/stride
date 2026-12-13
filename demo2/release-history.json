@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.38",
+  "currentVersion": "1.0.39",
   "entries": [
+    {
+      "version": "1.0.39",
+      "displayVersion": "1.0.39",
+      "summary": [
+        "Quand les deux semaines diffèrent, compare cardio à la salle ou en dehors. Le Coach conseille, puis tu choisis et valides."
+      ]
+    },
     {
       "version": "1.0.38",
       "displayVersion": "1.0.38",
