@@ -1,8 +1,17 @@
-# STRIDE Démo — Notes de version
+# OneStride Démo — Notes de version
 
 Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.1 à V0.9. V0.9 et V0.9.0 désignent la même étape. Il s’agit d’un classement rétrospectif, pas d’une modification des anciens fichiers ni d’une publication officielle.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
+
+## V1.0.21
+
+- Entraînement guidé, aperçu, partage et Journal harmonisés. Démo sans compte, partage entre profils de cet appareil uniquement.
+- Prépare ta séance avant de la lancer : aperçu 60/90 min selon le temps choisi, groupes musculaires réunis et ordre ajustable par glissement.
+- Le groupe musculaire est affiché dans Parcours, pendant l’exercice et dans le détail du Journal.
+- Une machine occupée est reportée en fin de groupe ; au besoin, choisis un remplacement compatible ou un dernier essai en fin de séance.
+- Partage une séance avec plusieurs personnes en un envoi. Une invitation refusée se retrouve dans le Journal, où le glissement à gauche révèle les actions Accepter et Supprimer.
+- L’aide / FAQ décrit les nouveaux parcours dans chaque édition.
 
 ## V1.0.20
 - La FAQ couvre la connexion et la récupération des profils, les séries supplémentaires et les silhouettes.

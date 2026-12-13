@@ -1,6 +1,18 @@
 {
-  "currentVersion": "1.0.20",
+  "currentVersion": "1.0.21",
   "entries": [
+    {
+      "version": "1.0.21",
+      "displayVersion": "1.0.21",
+      "summary": [
+        "Entraînement guidé, aperçu, partage et Journal harmonisés. Démo sans compte, partage entre profils de cet appareil uniquement.",
+        "Prépare ta séance avant de la lancer : aperçu 60/90 min selon le temps choisi, groupes musculaires réunis et ordre ajustable par glissement.",
+        "Le groupe musculaire est affiché dans Parcours, pendant l’exercice et dans le détail du Journal.",
+        "Une machine occupée est reportée en fin de groupe ; au besoin, choisis un remplacement compatible ou un dernier essai en fin de séance.",
+        "Partage une séance avec plusieurs personnes en un envoi. Une invitation refusée se retrouve dans le Journal, où le glissement à gauche révèle les actions Accepter et Supprimer.",
+        "L’aide / FAQ décrit les nouveaux parcours dans chaque édition."
+      ]
+    },
     {
       "version": "1.0.20",
       "displayVersion": "1.0.20",

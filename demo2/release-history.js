@@ -100,7 +100,7 @@
     const prior=ascending.filter(e=>e!==current);
     const hero=item('header');hero.className='stride-history-hero';
     const last=prior.at(-1) || current;
-    hero.append(item('h3','L’histoire de STRIDE'),item('p',versionLabel(oldest)+' → '+versionLabel(last)+' · '+prior.length+' jalons'));
+    hero.append(item('h3','L’histoire de OneStride'),item('p',versionLabel(oldest)+' → '+versionLabel(last)+' · '+prior.length+' jalons'));
     const controls=item('div');controls.className='stride-history-controls';
     const input=item('input');input.type='search';input.placeholder='Version, fonction…';
     input.setAttribute('aria-label','Rechercher dans les versions');
