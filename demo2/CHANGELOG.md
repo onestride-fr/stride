@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.34
+
+- Coach 0.3.1 : le niveau Expérimenté conserve la base de trois séries en salle adulte lorsque le temps et le volume le permettent, comme Régulier. Programmes et historique conservés.
+
 ## V1.0.33
 
 - Sur iPhone, la barre des onglets est plus compacte sans empiéter sur le geste d’accueil.

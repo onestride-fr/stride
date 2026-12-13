@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.33",
+  "currentVersion": "1.0.34",
   "entries": [
+    {
+      "version": "1.0.34",
+      "displayVersion": "1.0.34",
+      "summary": [
+        "Coach 0.3.1 : le niveau Expérimenté conserve la base de trois séries en salle adulte lorsque le temps et le volume le permettent, comme Régulier. Programmes et historique conservés."
+      ]
+    },
     {
       "version": "1.0.33",
       "displayVersion": "1.0.33",
