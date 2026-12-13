@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-f:sideplank':{"file":"gold-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage latéral : place le coude sous l’épaule, puis soulève le bassin en alignant épaules, hanches et chevilles."},
+ 'gold-f:mobilityHip':{"file":"gold-f-mobilityHip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mobilité de hanche : utilise l’appui et balance la jambe vers l’avant puis l’arrière sans élan."},
+ 'gold-f:adduct':{"file":"gold-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs : rapproche les genoux contre les coussins, en gardant le dos posé."},
+ 'gold-f:cablekick':{"file":"gold-f-cablekick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la poulie : pousse la jambe vers l’arrière sans creuser le dos."},
  'gold-f:lateral':{"file":"gold-f-lateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale : monte les bras jusqu’à hauteur des épaules sans hausser les épaules."},
  'gold-f:facepull':{"file":"gold-f-facepull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Face Pull : tire la corde vers ton visage, coudes ouverts, en gardant les appuis."},
  'gold-f:lyingham':{"file":"gold-f-lyingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl couché : garde les hanches posées et fléchis les genoux."},
