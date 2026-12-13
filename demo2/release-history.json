@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.25",
+  "currentVersion": "1.0.26",
   "entries": [
+    {
+      "version": "1.0.26",
+      "displayVersion": "1.0.26",
+      "summary": [
+        "Le champ de date de naissance reste dans le cadre du profil, même sur les petits écrans iPhone."
+      ]
+    },
     {
       "version": "1.0.25",
       "displayVersion": "1.0.25",
