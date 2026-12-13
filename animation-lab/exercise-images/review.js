@@ -6,6 +6,20 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:strideMarch':{"file":"gold-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : alterne vraiment les jambes, avec le bras opposé."},
+ 'gold-h:strideWarm-3':{"file":"gold-h-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville debout : lève un genou puis fléchis et tends le pied sans bouger la jambe d’appui."},
+ 'gold-h:glutebridge':{"file":"gold-h-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pont fessier : pieds au sol, soulève les hanches sans cambrer."},
+ 'gold-h:strideWarm-1':{"file":"gold-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'gold-h:strideCool-1':{"file":"gold-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'gold-h:strideCoord-1':{"file":"gold-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'gold-h:strideCool-3':{"file":"gold-h-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'gold-h:strideCorePlay-1':{"file":"gold-h-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'gold-h:assistpull':{"file":"gold-h-assistpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tractions assistées : garde les genoux sur le plateau et ramène la poitrine vers la barre."},
+ 'gold-h:hip':{"file":"gold-h-hip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hip thrust à la machine : pieds en appui, soulève les hanches sans cambrer."},
+ 'gold-h:preacher':{"file":"gold-h-preacher-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl au pupitre : garde les bras sur le support et monte la barre sans élan."},
+ 'gold-h:assistdip':{"file":"gold-h-assistdip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dips assistés : garde les genoux sur le plateau et plie les coudes en contrôlant la descente."},
+ 'gold-h:cablefly':{"file":"gold-h-cablefly-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté à la poulie : garde les coudes souples et rapproche les mains devant toi."},
+ 'gold-h:cableflylow':{"file":"gold-h-cableflylow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies basses : rapproche les mains en remontant, coudes souples."},
  'gold-h:highrow':{"file":"gold-h-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage haut à la machine : ramène les poignées vers le torse, épaules basses."},
  'gold-h:cablebarcurl':{"file":"gold-h-cablebarcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl barre à la poulie basse : monte la barre sans décoller les coudes du corps."},
  'gold-h:strideBalance':{"file":"gold-h-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Équilibre : fixe un point, ouvre les bras et lève un genou sans déplacer le pied d’appui."},
