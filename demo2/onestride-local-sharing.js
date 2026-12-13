@@ -48,7 +48,7 @@ function strideDemoSenderSpec(q){
  const plan=q.sharedPlan,error=strideDemoSharedCheck({...plan,noArm:q.noArm,noJump:q.noJump});
  const details=structuredClone(plan.details);
  for(const k of plan.plan){if(Object.hasOwn(q.sharedOwnKg||{},k))details[k].onceKg=q.sharedOwnKg[k]}
- return {...structuredClone(plan),details,valid:!error,warnings:error?[error]:[]};
+ return strideRouteOrdered({...structuredClone(plan),details,valid:!error,warnings:error?[error]:[]},strideRouteOnceKey(q,plan.target),false);
 }
 function strideDemoSharePicker(){
  const q=d.strideOnce;
@@ -140,15 +140,14 @@ function strideDemoPreviewShare(id){
  for(const v of Object.values(x.plan.videoMeta||{}))strideRegisterVideo(v);
  document.getElementById('strideSharePreview')?.remove();
  const dlg=document.createElement('dialog');dlg.id='strideSharePreview';
- const entries=x.plan.plan.map(k=>{
-  const z=x.plan.details[k],secs=x.plan.videoMeta?.[k]?.seconds||Math.round((z?.minutes||0)*60);
-  const label=isTimed(k)?journalDuration(secs):z?.sets?z.sets+' série'+(z.sets>1?'s':'')+(strideTimedSeries(k)?' × '+strideHoldSeconds(z)+' s':z.reps?' × '+z.reps+' rép.':''):'';
-  return E[k]?stridePreviewExercise(k,label):'<p>Exercice non disponible</p>';
- }).join('');
+ const key=strideRouteSharedKey(id,x.plan.target);
+ const spec=strideRouteOrdered({...x.plan,valid:true},key,false);
+ const editable=x.status==='accepted'&&!d.active&&spec.plan.filter(k=>!strideRouteFixed(k)).length>1;
+ const entries=strideRouteList(strideRouteRows(spec,editable),editable);
  dlg.innerHTML='<h2>Séance ponctuelle partagée</h2><p>Par '+esc(x.senderName)+' · ≈ '+Math.round(x.plan.duration)+' min</p>'+entries+
   (x.status==='refused'?btn('Accepter','strideDemoAnswerShare("'+id+'",true)',true):!d.active?btn('Commencer la séance partagée','strideDemoStartShare("'+id+'")',true):'')+
   btn('Fermer','this.closest("dialog").close()');
- dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.append(dlg);dlg.showModal();
+ dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.append(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();
 }
 function strideDemoStartShare(id){
  const x=strideDemoFindShare(id);
@@ -156,7 +155,7 @@ function strideDemoStartShare(id){
  if(d.active)return alert('Termine ta séance en cours avant de lancer celle-ci.');
  if(!confirmInitialCoachScreen())return;
  if(d.strideGymConfirmed!==true||gyms[d.gym]?.archived){document.getElementById('strideSharePreview')?.close();strideConfirmExistingGym();return}
- const spec=x.plan,error=strideDemoSharedCheck(spec);
+ const spec=strideRouteOrdered({...x.plan,valid:true},strideRouteSharedKey(id,x.plan.target),false),error=strideDemoSharedCheck(spec);
  if(error)return alert(error);
  const details=structuredClone(spec.details);
  for(const k of spec.plan){
