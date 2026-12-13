@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.36",
+  "currentVersion": "1.0.37",
   "entries": [
+    {
+      "version": "1.0.37",
+      "displayVersion": "1.0.37",
+      "summary": [
+        "L’aperçu Objectifs explique la répartition proposée en phrases simples et présente chaque séance sur sa ligne."
+      ]
+    },
     {
       "version": "1.0.36",
       "displayVersion": "1.0.36",
