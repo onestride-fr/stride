@@ -688,3 +688,17 @@ body.training .routepause .stride-rest-upcoming b{
   grid-template-rows:auto minmax(min-content,1fr) auto;align-content:stretch;
  }
 }
+
+/* iPhone installed web apps only: keep controls below iOS's top-edge
+   blur. The standalone marker is never set in an ordinary Safari tab. */
+@media (orientation:portrait){
+ html[data-stride-ios-portrait-bar]{
+  --onestride-ios-edge-buffer:clamp(10px,2dvh,16px);
+  --onestride-ios-base-top:max(8px,calc(clamp(var(--stride-portrait-status-floor),env(safe-area-inset-top,0px),var(--stride-portrait-status-ceiling)) - var(--stride-native-status-space,0px)));
+ }
+ html[data-stride-ios-portrait-bar] body[data-page],
+ html[data-stride-ios-portrait-bar] body.training dialog[open]:not(.stride-quick-modal),
+ html[data-stride-ios-portrait-bar] body :is(#strideLargeViewer,#strideBikePilotZones,#machineviewer,#feedbackdialog)[open]{
+  padding-top:calc(var(--onestride-ios-base-top) + var(--onestride-ios-edge-buffer))!important;
+ }
+}

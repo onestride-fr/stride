@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.31",
+  "currentVersion": "1.0.32",
   "entries": [
+    {
+      "version": "1.0.32",
+      "displayVersion": "1.0.32",
+      "summary": [
+        "Sur iPhone, la Démo ouverte depuis son icône réserve un peu plus de place sous la barre d’état pour laisser les titres et commandes nets."
+      ]
+    },
     {
       "version": "1.0.31",
       "displayVersion": "1.0.31",
