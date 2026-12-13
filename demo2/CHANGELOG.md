@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.38
+
+- L’aperçu Objectifs précise si la musculation et un bloc cardio sont réellement prévus pour les objectifs complémentaires. Les séances ne changent pas.
+
 ## V1.0.37
 
 - L’aperçu Objectifs explique la répartition proposée en phrases simples et présente chaque séance sur sa ligne.
