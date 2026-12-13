@@ -6,6 +6,21 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-f:crunch':{"file":"gold-f-crunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch machine : fléchis le buste en gardant les appuis stables."},
+ 'gold-f:cablecurl':{"file":"gold-f-cablecurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl unilatéral à la poulie basse : monte la poignée sans balancer le buste."},
+ 'gold-f:bird':{"file":"gold-f-bird-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : tends un bras et la jambe opposée sans tourner le bassin.","oppositeFile":"gold-f-bird-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'gold-f:strideCorePlay-2':{"file":"gold-f-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : stabilise la main et le genou d’appui.","oppositeFile":"gold-f-bird-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'gold-f:dead':{"file":"gold-f-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dead bug : allonge le bras et la jambe opposée, puis reviens au centre.","oppositeFile":"gold-f-dead-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'gold-f:calf':{"file":"gold-f-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout : avant des pieds en appui, relève les talons."},
+ 'gold-f:ham':{"file":"gold-f-ham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl assis : garde le dos contre le siège et plie les genoux."},
+ 'gold-f:pullover':{"file":"gold-f-pullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over machine : ramène la barre devant toi sans décoller le dos."},
+ 'gold-f:incline':{"file":"gold-f-incline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé incliné : pousse les poignées vers le haut et l’avant."},
+ 'gold-f:rear':{"file":"gold-f-rear-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Oiseau à la machine : ouvre les bras sans hausser les épaules."},
+ 'gold-f:barbench':{"file":"gold-f-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché à la barre : garde les pieds au sol et contrôle la descente."},
+ 'gold-f:cableezcurl':{"file":"gold-f-cableezcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl barre EZ à la poulie basse : monte sans balancer le buste."},
+ 'gold-f:smithbench':{"file":"gold-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé : règle les deux butées à la même hauteur."},
+ 'gold-f:smithsquat':{"file":"gold-f-smithsquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat guidé : règle les deux butées et garde les pieds à plat."},
+ 'gold-f:lowrow':{"file":"gold-f-lowrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal : ramène la poignée près des côtes, buste stable."},
  'gold-f:curl':{"file":"gold-f-curl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl assis à la machine : garde les coudes en appui."},
  'gold-f:hack':{"file":"gold-f-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hack squat : pieds en appui, contrôle la descente du chariot."},
  'gold-f:pec':{"file":"gold-f-pec-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pec deck : rapproche les poignées, avec les coudes souples."},
