@@ -634,3 +634,17 @@ html,body{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
 #strideOnceDialog #onceAI{margin-block:0 .4rem}
 #strideOnceDialog #onceStatus:not([hidden]){font-size:.875rem;line-height:1.35;margin-block:.1rem .5rem}
 #strideOnceDialog .stride-once-check{margin-block:.45rem}
+
+/* Compact look-ahead; the series counter remains on the current exercise. */
+.routepause .stride-rest-upcoming{width:min(100%,520px);box-sizing:border-box;margin:0 auto;text-align:left}
+.stride-rest-upcoming .stride-rest-photo{width:64px;min-width:64px;height:53px}
+.stride-rest-upcoming>div{line-height:1.15}
+.stride-rest-upcoming small{font-weight:750;margin-bottom:3px}
+@media (orientation:landscape) and (min-width:550px){
+ .routepause.stride-gym-pause:has(>.stride-rest-upcoming){grid-template-areas:"upcoming upcoming" "timer next" "actions actions";min-height:0}
+ .routepause .routenext.stride-rest-upcoming{grid-area:upcoming;justify-self:center}
+}
+@media (max-height:620px) and (orientation:portrait){
+ .routepause.stride-gym-pause:has(>.stride-rest-upcoming){gap:6px;padding-block:6px}
+ .routepause:has(>.stride-rest-upcoming) .stride-rest-next{padding:7px}
+}

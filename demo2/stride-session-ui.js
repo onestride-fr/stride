@@ -301,6 +301,16 @@ function strideRestNextMarkup(a,extraSeries=0){
  (!video&&original&&title!==original?'<small>'+esc(original)+'</small>':'')+
  (series?'<small class="stride-rest-series">'+esc(series)+'</small>':'')+'</div></div>';
 }
+function strideRestUpcomingMarkup(a,extra=null){
+ if(!extra&&!strideRestWithinExercise(a))return '';
+ const i=extra?.i??a.i,k=a.plan[i+1];
+ if(!k||E[k]?.[0]==='Fin de séance')return '';
+ const title=a.videoMeta?.[k]?.title||strideExerciseTitle(k);
+ if(!title)return '';
+ const im=a.videoMeta?.[k]?null:strideMannequinEntry(k)?.images?.[0];
+ const photo=im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir la photo du prochain exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)">'+(im.pose?stridePoseSvg(im.url,im.pose,'aria-hidden="true"'):'<img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true">')+'</button>':'';
+ return '<aside class="routenext stride-rest-next stride-rest-upcoming" aria-label="Prochain exercice">'+photo+'<div><small>PROCHAIN EXERCICE · APRÈS TES SÉRIES</small><b>'+esc(title)+'</b></div></aside>';
+}
 function strideOpenRestGallery(button){
  const k=button.dataset.restKey,entry=strideMannequinEntry(k);
  if(!entry?.images?.length)return;

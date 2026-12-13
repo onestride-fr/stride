@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.23",
+  "currentVersion": "1.0.24",
   "entries": [
+    {
+      "version": "1.0.24",
+      "displayVersion": "1.0.24",
+      "summary": [
+        "Entre deux séries, le prochain exercice et sa photo s’affichent au-dessus du chrono, sans remplacer le repère des séries."
+      ]
+    },
     {
       "version": "1.0.23",
       "displayVersion": "1.0.23",
