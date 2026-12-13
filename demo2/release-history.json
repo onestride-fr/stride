@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.45",
+  "currentVersion": "1.0.46",
   "entries": [
+    {
+      "version": "1.0.46",
+      "displayVersion": "1.0.46",
+      "summary": [
+        "Le bouton « Voir l’explication de la semaine type » indique clairement qu’il explique la proposition du Coach."
+      ]
+    },
     {
       "version": "1.0.45",
       "displayVersion": "1.0.45",
