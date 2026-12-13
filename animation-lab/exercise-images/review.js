@@ -6,6 +6,15 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:highrow':{"file":"gold-h-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage haut à la machine : ramène les poignées vers le torse, épaules basses."},
+ 'gold-h:cablebarcurl':{"file":"gold-h-cablebarcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl barre à la poulie basse : monte la barre sans décoller les coudes du corps."},
+ 'gold-h:strideBalance':{"file":"gold-h-strideBalance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Équilibre : fixe un point, ouvre les bras et lève un genou sans déplacer le pied d’appui."},
+ 'gold-h:strideRope':{"file":"gold-h-strideRope-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Corde à sauter : fais tourner la corde avec les poignets et saute légèrement."},
+ 'gold-h:cablepress':{"file":"gold-h-cablepress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse aux câbles : pousse les poignées devant toi, en gardant les appuis stables."},
+ 'gold-h:kbgoblet':{"file":"gold-h-kbgoblet-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Goblet squat : garde le kettlebell près de la poitrine et les talons au sol."},
+ 'gold-h:kbdead':{"file":"gold-h-kbdead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de terre kettlebell : recule les hanches, dos stable, puis redresse-toi."},
+ 'gold-h:wallpress':{"file":"gold-h-wallpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé au ballon lesté : monte le ballon au-dessus de la tête sans cambrer."},
+ 'gold-h:strideWallPush':{"file":"gold-h-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pompes au mur : garde les paumes en place et plie les coudes en gardant le corps aligné."},
  'gold-h:ergrow':{"file":"gold-h-ergrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rameur : pousse d’abord avec les jambes puis ramène la poignée près des côtes."},
  'gold-h:mobilityAnkle':{"file":"gold-h-mobilityAnkle-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville assise : abaisse la pointe du pied, reviens au centre puis remonte-la."},
  'gold-h:ropewaves':{"file":"gold-h-ropewaves-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cordes ondulatoires : garde les jambes souples et fais onduler les deux cordes."},
