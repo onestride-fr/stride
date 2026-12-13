@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:lyingham':{"file":"gold-h-lyingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl couché : le rouleau reste solidaire des chevilles."},
+ 'gold-h:crunch':{"file":"gold-h-crunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch à la machine : pieds fixes, rapprocher doucement le buste."},
+ 'gold-h:cablecurl':{"file":"gold-h-cablecurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl unilatéral à la poulie basse : câble tendu, bras opposé immobile."},
+ 'gold-h:ergellip':{"file":"gold-h-ergellip-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Elliptique : une seule pose stable, pieds et mains en contact avec les supports."},
+ 'gold-h:cardio-2':{"file":"gold-h-ergellip-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Variante cardio du même appareil, avis indépendant."},
  'gold-h:legext':{"file":"gold-h-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des jambes : le coussin suit le bas du tibia, bassin et mains fixes."},
  'gold-h:curl':{"file":"gold-h-curl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl pupitre : coudes stables sur le pupitre, le même levier monte."},
  'gold-h:ham':{"file":"gold-h-ham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl assis : coussin sous les jambes, flexion du genou sans déplacer le buste."},
