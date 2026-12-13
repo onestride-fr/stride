@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:leg':{"file":"gold-h-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : pieds stables, plateau mobile sur les rails."},
+ 'gold-h:strideBox':{"file":"gold-h-strideBox-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cardio boxe : garde et deux coups alternés, pieds stables.","oppositeFile":"gold-h-strideBox-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'gold-h:reverse-lunge':{"file":"gold-h-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : pieds stables et alternance avec retour au centre.","oppositeFile":"gold-h-reverse-lunge-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'gold-h:pec':{"file":"gold-h-pec-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écartés à la machine : amplitude contrôlée et siège stable."},
+ 'gold-h:abduct':{"file":"gold-h-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abduction à la machine : genoux en appui et pieds stables."},
  'gold-h:row':{"file":"gold-h-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal appuyé : pieds et support fixes."},
  'gold-h:press':{"file":"gold-h-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé assis : poignées à hauteur de poitrine et appuis fixes."},
  'gold-h:shoulder':{"file":"gold-h-shoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules : même machine, poignées poussées au-dessus de la tête."},
