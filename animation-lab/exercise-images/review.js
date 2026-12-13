@@ -6,6 +6,7 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:hack':{"file":"gold-h-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hack squat : appuis stables et chariot guidé sur les rails."},
  'gold-h:leg':{"file":"gold-h-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : pieds stables, plateau mobile sur les rails."},
  'gold-h:strideBox':{"file":"gold-h-strideBox-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cardio boxe : garde et deux coups alternés, pieds stables.","oppositeFile":"gold-h-strideBox-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
  'gold-h:reverse-lunge':{"file":"gold-h-reverse-lunge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fente arrière : pieds stables et alternance avec retour au centre.","oppositeFile":"gold-h-reverse-lunge-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
