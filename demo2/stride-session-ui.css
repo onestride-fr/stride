@@ -702,3 +702,15 @@ body.training .routepause .stride-rest-upcoming b{
   padding-top:calc(var(--onestride-ios-base-top) + var(--onestride-ios-edge-buffer))!important;
  }
 }
+
+
+/* Recover space above the tabs without borrowing the iPhone's gesture area. */
+@media (orientation:portrait){
+ html[data-stride-ios-portrait-bar] body:not(.training) nav{
+  padding-top:3px!important;
+ }
+ html[data-stride-ios-portrait-bar] body:not(.training) nav button{
+  padding-block:4px;
+  min-height:48px;
+ }
+}

@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.32",
+  "currentVersion": "1.0.33",
   "entries": [
+    {
+      "version": "1.0.33",
+      "displayVersion": "1.0.33",
+      "summary": [
+        "Sur iPhone, la barre des onglets est plus compacte sans empiéter sur le geste d’accueil."
+      ]
+    },
     {
       "version": "1.0.32",
       "displayVersion": "1.0.32",
