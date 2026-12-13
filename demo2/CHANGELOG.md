@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.41
+
+- Le résumé Force distingue les séries courtes de musculation des exercices de gainage. Aucun exercice ni dosage modifié.
+
 ## V1.0.40
 
 - L’aperçu indique ce que les séances prévoient pour chaque objectif et si un objectif complémentaire change la proposition.

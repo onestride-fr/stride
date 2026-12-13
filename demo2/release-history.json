@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.40",
+  "currentVersion": "1.0.41",
   "entries": [
+    {
+      "version": "1.0.41",
+      "displayVersion": "1.0.41",
+      "summary": [
+        "Le résumé Force distingue les séries courtes de musculation des exercices de gainage. Aucun exercice ni dosage modifié."
+      ]
+    },
     {
       "version": "1.0.40",
       "displayVersion": "1.0.40",
