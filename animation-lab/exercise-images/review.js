@@ -6,6 +6,9 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:pullover':{"file":"gold-h-pullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over machine : abaisse la barre sans décoller le dos du dossier."},
+ 'gold-h:barbench':{"file":"gold-h-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché barre libre : banc et crochets fixes, pieds au sol."},
+ 'gold-h:rear':{"file":"gold-h-rear-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Oiseau à la machine : poitrine au coussin, ouvre les bras sans déplacer le buste."},
  'gold-h:rdl':{"file":"gold-h-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pousse les hanches en arrière et garde la barre près des jambes."},
  'gold-h:farmcarry':{"file":"gold-h-farmcarry-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche droit, regard devant toi et haltères stables à côté des cuisses."},
  'gold-h:sideplank':{"file":"gold-h-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Appui sur l’avant-bras : tends le corps en soulevant le bassin."},
