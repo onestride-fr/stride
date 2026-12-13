@@ -293,10 +293,13 @@ function strideRestWithinExercise(a){
 }
 function strideRestNextMarkup(a,extraSeries=0){
  const k=a.plan[a.i],same=strideRestWithinExercise(a);
+ const total=Number(a.prescription?.[k]?.sets??a.sets??2),completed=Number(a.s);
+ const next=Number.isInteger(total)&&Number.isInteger(completed)&&completed>=1&&completed<total?completed+1:0;
+ const series=extraSeries?'À suivre : série '+extraSeries+' sur '+extraSeries:same&&next?'À suivre : série '+next+' sur '+total:'';
  const title=strideExerciseTitle(k),original=E[k]?.[0],entry=strideMannequinEntry(k),im=entry?.images?.[0],video=a.videoMeta?.[k];
- return '<div class="routenext stride-rest-next">'+(im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir le prochain exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)">'+(im.pose?stridePoseSvg(im.url,im.pose,'aria-hidden="true"'):'<img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true">')+'</button>':'')+'<div><small>'+(same?'APRÈS LE REPOS · MÊME EXERCICE':original==='Fin de séance'?'FIN DE SÉANCE':'REPÈRE LE PROCHAIN EXERCICE')+'</small><b>'+esc(video?.title||title||'Bilan')+'</b>'+
+ return '<div class="routenext stride-rest-next">'+(im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir la photo de l’exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)">'+(im.pose?stridePoseSvg(im.url,im.pose,'aria-hidden="true"'):'<img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true">')+'</button>':'')+'<div><small>'+(same?'APRÈS LE REPOS · MÊME EXERCICE':original==='Fin de séance'?'FIN DE SÉANCE':'REPÈRE LE PROCHAIN EXERCICE')+'</small><b>'+esc(video?.title||title||'Bilan')+'</b>'+
  (!video&&original&&title!==original?'<small>'+esc(original)+'</small>':'')+
- (extraSeries?'<small>Série '+extraSeries+' / '+extraSeries+'</small>':im?'<small>Photo agrandissable</small>':'')+'</div></div>';
+ (series?'<small class="stride-rest-series">'+esc(series)+'</small>':'')+'</div></div>';
 }
 function strideOpenRestGallery(button){
  const k=button.dataset.restKey,entry=strideMannequinEntry(k);

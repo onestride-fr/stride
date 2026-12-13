@@ -1,6 +1,17 @@
 {
-  "currentVersion": "1.0.22",
+  "currentVersion": "1.0.23",
   "entries": [
+    {
+      "version": "1.0.23",
+      "displayVersion": "1.0.23",
+      "summary": [
+        "Repos : la prochaine série et le total remplacent la mention « Photo agrandissable » ; le chrono ne change pas.",
+        "Les dernières charges et répétitions sont proposées série par série, sans changer le nombre de séries prévu.",
+        "Le partage accepté retrouve la carte habituelle et le départ « C’est parti ». Avant le départ, revenir au programme classe le partage dans les refusées du Journal.",
+        "Une séance partagée terminée déclenche aussi l’animation de l’avatar chez l’invité, sans modifier la progression du programme.",
+        "En fin de séance : libellé « Ajouter des exercices de mon programme »."
+      ]
+    },
     {
       "version": "1.0.22",
       "displayVersion": "1.0.22",

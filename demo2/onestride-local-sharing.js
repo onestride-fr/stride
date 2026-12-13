@@ -203,9 +203,9 @@ function strideDemoInvitePrompt(){
  dlg.addEventListener('cancel',e=>e.preventDefault());
  document.body.append(dlg);dlg.showModal();
 }
-function strideDemoAnswerShare(id,accept){
+function strideDemoAnswerShare(id,accept,returnToProgram=false){
  const x=strideDemoFindShare(id);
- if(!x||!['pending','refused'].includes(x.status)||!accept&&x.status==='refused')return;
+ if(!x||d.active&&returnToProgram||(!['pending','refused'].includes(x.status)&&!(returnToProgram&&!accept&&x.status==='accepted'))||!accept&&x.status==='refused')return;
  const previous=structuredClone(x);
  x.status=accept?'accepted':'refused';x.answered=Date.now();
  try{persistProfiles()}catch{Object.assign(x,previous);if(!Object.hasOwn(previous,'answered'))delete x.answered;return alert('Impossible d’enregistrer ta réponse sur cet appareil.')}
