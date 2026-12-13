@@ -6,6 +6,19 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-f:curl':{"file":"gold-f-curl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl assis à la machine : garde les coudes en appui."},
+ 'gold-f:hack':{"file":"gold-f-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hack squat : pieds en appui, contrôle la descente du chariot."},
+ 'gold-f:pec':{"file":"gold-f-pec-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pec deck : rapproche les poignées, avec les coudes souples."},
+ 'gold-f:assistdip':{"file":"gold-f-assistdip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dips assistés : garde les genoux sur le plateau et contrôle la descente."},
+ 'gold-f:rdl':{"file":"gold-f-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de terre roumain : recule les hanches et garde la barre près des jambes."},
+ 'gold-f:dbrow':{"file":"gold-f-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage haltère : garde la main et le genou en appui sur le banc."},
+ 'gold-f:ergellip':{"file":"gold-f-ergellip-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Elliptique : pieds en appui sur les pédales, mains sur les leviers."},
+ 'gold-f:abduct':{"file":"gold-f-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abducteurs assis : ouvre les genoux sans bouger le dos."},
+ 'gold-f:legext':{"file":"gold-f-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des jambes : tends les jambes sans décoller le dos du dossier."},
+ 'gold-f:bike':{"file":"gold-f-bike-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Vélo assis : cale le dos contre le dossier et garde les pieds sur les pédales."},
+ 'gold-f:hip':{"file":"gold-f-hip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hip thrust : pousse avec les pieds et soulève les hanches sans cambrer."},
+ 'gold-f:backext':{"file":"gold-f-backext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension du dos : remonte jusqu’à l’alignement du buste et des jambes."},
+ 'gold-f:cardio-2':{"file":"gold-f-ergellip-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Une seule pose fixe : mains sur les leviers et pieds sur les pédales."},
  'gold-f:press':{"file":"gold-f-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé assis : garde le dos en appui et pousse les deux poignées."},
  'gold-f:leg':{"file":"gold-f-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : pieds à plat sur la plateforme, contrôle la descente."},
  'gold-f:row':{"file":"gold-f-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal : ramène la poignée près des côtes sans élan."},
