@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.29",
+  "currentVersion": "1.0.30",
   "entries": [
+    {
+      "version": "1.0.30",
+      "displayVersion": "1.0.30",
+      "summary": [
+        "Pendant le repos, le prochain exercice apparaît dans un petit bandeau en haut. La prochaine série reste sous le chrono."
+      ]
+    },
     {
       "version": "1.0.29",
       "displayVersion": "1.0.29",
