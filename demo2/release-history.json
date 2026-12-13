@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.39",
+  "currentVersion": "1.0.40",
   "entries": [
+    {
+      "version": "1.0.40",
+      "displayVersion": "1.0.40",
+      "summary": [
+        "L’aperçu indique ce que les séances prévoient pour chaque objectif et si un objectif complémentaire change la proposition."
+      ]
+    },
     {
       "version": "1.0.39",
       "displayVersion": "1.0.39",
