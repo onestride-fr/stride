@@ -45,6 +45,7 @@ jobs:
           git -C source archive --format=tar HEAD index.html STRIDE_Transformations.html demo2 animation-lab | tar -xf - -C site
           rm -rf site/demo2/tests
           python3 source/ops/build-stride-demo-catalogue.py site/demo2
+          python3 source/ops/copy-approved-exercise-art.py source site/demo2
           python3 source/ops/build-stride-lab-cards.py site/demo2 site/animation-lab
           if [[ -f source/ops/stride-official-source.txt ]]; then
             official="$(tr -d '[:space:]' < source/ops/stride-official-source.txt)"

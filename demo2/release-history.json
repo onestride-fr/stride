@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.28",
+  "currentVersion": "1.0.29",
   "entries": [
+    {
+      "version": "1.0.29",
+      "displayVersion": "1.0.29",
+      "summary": [
+        "Les illustrations validées sont intégrées à la Démo : l’affichage ne dépend plus du Lab."
+      ]
+    },
     {
       "version": "1.0.28",
       "displayVersion": "1.0.28",

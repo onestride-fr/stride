@@ -1,6 +1,6 @@
 /* STRIDE Démo: gym session presentation; all state remains in the current local profile. */
 // Use immutable, approved Lab artwork. The selected character is not modified.
-const strideAvatarImageRoot='../animation-lab/exercise-images/';
+const strideAvatarImageRoot='./exercise-art/viren-v1/';
 function strideAvatarAtlasEntry(k){
  const a=window.STRIDE_DEMO_EXERCISE_ATLAS;
  if(!a)return null;
