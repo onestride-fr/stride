@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:ergair':{"file":"gold-h-ergair-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Air bike : garde les pieds sur les pédales et accompagne le mouvement avec les poignées."},
+ 'gold-h:ergstairs':{"file":"gold-h-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Escalier : monte à un rythme régulier, en posant bien le pied sur chaque marche."},
+ 'gold-h:walkmill':{"file":"gold-h-walkmill-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Tapis : marche à ton rythme, le regard vers l’avant."},
+ 'gold-h:plank':{"file":"gold-h-plank-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Planche : appuie-toi sur les avant-bras et les pointes des pieds, corps aligné."},
+ 'gold-h:cardio-1':{"file":"gold-h-cardio-1-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Vélo droit : assieds-toi et garde les pieds en appui sur les pédales."},
  'gold-h:cablelat':{"file":"gold-h-cablelat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale à la poulie basse : monte le bras jusqu’à l’épaule sans pencher le buste."},
  'gold-h:overheadtri':{"file":"gold-h-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des triceps au-dessus de la tête : tends les bras en gardant les coudes orientés vers le haut."},
  'gold-h:cableflyhigh':{"file":"gold-h-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies hautes : rapproche les mains devant toi, coudes souples."},
