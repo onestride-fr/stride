@@ -1,6 +1,17 @@
 {
-  "currentVersion": "1.0.24",
+  "currentVersion": "1.0.25",
   "entries": [
+    {
+      "version": "1.0.25",
+      "displayVersion": "1.0.25",
+      "summary": [
+        "Coach 0.3.0 : les prochaines séances des programmes en cours utilisent les nouvelles règles. Les séances entamées et le Journal restent intacts.",
+        "Régulier : trois séries par défaut, sans baisse automatique fondée sur le délai depuis la dernière séance. Le bilan peut proposer, sans l’imposer, une séance plus légère.",
+        "Récupération conseillée : jusqu’à deux minutes. Le Coach tient compte des charges et répétitions déjà réalisées sans pop-up. Le ressenti précédent reste visible.",
+        "Objectifs : aperçu d’une semaine type, et choix entre adapter le programme actuel ou en commencer un nouveau.",
+        "Nouvelle icône OneStride, avec la mention Démo sur l’écran d’accueil."
+      ]
+    },
     {
       "version": "1.0.24",
       "displayVersion": "1.0.24",

@@ -4,6 +4,14 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.25
+
+- Coach 0.3.0 : les prochaines séances des programmes en cours utilisent les nouvelles règles. Les séances entamées et le Journal restent intacts.
+- Régulier : trois séries par défaut, sans baisse automatique fondée sur le délai depuis la dernière séance. Le bilan peut proposer, sans l’imposer, une séance plus légère.
+- Récupération conseillée : jusqu’à deux minutes. Le Coach tient compte des charges et répétitions déjà réalisées sans pop-up. Le ressenti précédent reste visible.
+- Objectifs : aperçu d’une semaine type, et choix entre adapter le programme actuel ou en commencer un nouveau.
+- Nouvelle icône OneStride, avec la mention Démo sur l’écran d’accueil.
+
 ## V1.0.24
 
 - Entre deux séries, le prochain exercice et sa photo s’affichent au-dessus du chrono, sans remplacer le repère des séries.

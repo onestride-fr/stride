@@ -1,6 +1,6 @@
 {
-  "name": "STRIDE Démo",
-  "short_name": "STRIDE Démo",
+  "name": "OneStride Démo",
+  "short_name": "OneStride Démo",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,13 +9,13 @@
   "theme_color": "#101413",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "onestride-demo-192-r1.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "onestride-demo-512-r1.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
