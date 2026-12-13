@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:trxrow':{"file":"gold-h-trxrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage TRX : garde le corps aligné, les pieds fixes et ramène les poignées près des côtes."},
+ 'gold-h:facepull':{"file":"gold-h-facepull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Face pull : tire la corde vers le visage en écartant les mains."},
+ 'gold-h:cablekick':{"file":"gold-h-cablekick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la poulie basse : recule la jambe sans cambrer le dos."},
+ 'gold-h:mobilityHip':{"file":"gold-h-mobilityHip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mobilité de hanche : balance la jambe d’avant en arrière sans déplacer le pied d’appui."},
  'gold-h:lowrow':{"file":"gold-h-lowrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal : pieds sur la plaque, ramène la poignée près des côtes."},
  'gold-h:ergski':{"file":"gold-h-ergski-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Ski erg : tire les poignées vers les cuisses, pieds stables."},
  'gold-h:cablelatbar':{"file":"gold-h-cablelatbar-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à genoux : ramène la barre devant toi, jusqu’au haut de la poitrine."},
