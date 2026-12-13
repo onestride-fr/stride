@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-f:press':{"file":"gold-f-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé assis : garde le dos en appui et pousse les deux poignées."},
+ 'gold-f:leg':{"file":"gold-f-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : pieds à plat sur la plateforme, contrôle la descente."},
+ 'gold-f:row':{"file":"gold-f-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal : ramène la poignée près des côtes sans élan."},
+ 'gold-f:lat':{"file":"gold-f-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical : ramène la barre devant toi, jusqu’au haut de la poitrine."},
+ 'gold-f:shoulder':{"file":"gold-f-shoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules : pousse les deux poignées au-dessus de la tête, pieds stables."},
  'gold-h:kick':{"file":"gold-h-kick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la machine : repousse le rouleau avec la jambe, sans cambrer."},
  'gold-h:standingham':{"file":"gold-h-standingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl debout : fléchis le genou sans déplacer le pied d’appui."},
  'gold-h:smithsquat':{"file":"gold-h-smithsquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat guidé : vérifie que les deux butées sont à la même hauteur, puis fléchis avec les talons en appui."},
