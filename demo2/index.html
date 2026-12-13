@@ -1042,6 +1042,7 @@ function strideWeeklyTarget(p,m){
  return n;
 }
 function goalCap(p,m){return Math.min(16,strideWeeklyTarget(p,m)+(p.focus==='maintenance'?0:2))}
+function strideRegularSeries(){return d.level==='regular'&&!strideJunior();}
 function plannedSets(p,k,now=Date.now()){
  if(isTimed(k))return 1;
  let ready=readinessState(now),trend=performanceTrend(k,now),m=muscleFor(k),phase=cyclePhase(p).phase;
@@ -1050,10 +1051,12 @@ function plannedSets(p,k,now=Date.now()){
  if(last?.hard)return Math.max(1,Math.min(2,last.sets-1));
  let n=beginner?2:3;
  if(beginner&&phase!=='base'&&last?.sets>=2&&recent.length===2&&recent.every(x=>!x.hard)&&growth)n=3;
+ if(!strideRegularSeries()){
  if(p.focus==='maintenance'&&!priority)n=2;
  if(['fat','sport','endurance','mobility'].includes(p.focus)&&!growth&&!compound)n=2;
  if(!compound&&phase==='base'&&!growth)n=2;
  if(!beginner&&!last&&phase==='base'&&!compound)n=Math.min(n,2);
+ }
  if(last)n=Math.min(n,Math.max(1,last.sets+1));
  let good=recent.length===2&&recent.every(x=>x.good&&!x.hard&&x.sets>=3);
  if(!beginner&&growth&&compound&&good&&phase!=='base'&&phase!=='review'&&ready.factor===1&&!['strength','maintenance'].includes(p.focus))n=4;
@@ -1081,6 +1084,7 @@ function strideSeriesBudget(p,pool,now,opts={}){
   const kinds=weekKinds(p)||[];
   for(let i=0;i<kinds.length;i++){if(['mobility','recovery','endurance'].includes(kinds[i]))continue;const ms=new Set(resolveGymTemplate(sportTemplate(p,i,sessionTemplate(p,i))).filter(k=>!isTimed(k)).flatMap(k=>Object.keys(muscleCredits(k))));for(const m of ms)exposures[m]=(exposures[m]||0)+1}
  }
+ const preferThree=strideRegularSeries()&&factor===1;
  const basePool=new Set(pool),extras=opts.extraPool||[],optionalMax=Math.max(0,opts.optionalMax||0);
  const alloc={},rows=[],seen=new Set();let budget=Math.max(0,opts.budget||0),maxExercises=Math.max(0,opts.maxExercises??pool.length);
  const cap=m=>Math.max(0,Math.min(opts.chooseTraining?Math.max(1,Math.min(16,goalCap(p,m)+2)-(counts[m]||0)):goalCap(p,m)-(counts[m]||0),Math.ceil(strideWeeklyTarget(p,m)/Math.max(1,exposures[m]||1))+2)-(alloc[m]||0));
@@ -1095,11 +1099,13 @@ function strideSeriesBudget(p,pool,now,opts={}){
   if(Object.keys(credits).some(m=>recent.has(m)))desired=Math.min(desired,opts.protectRecent?(opts.chooseTraining?1:0):2);if(opts.chooseTraining&&Object.keys(credits).some(m=>(counts[m]||0)>=goalCap(p,m)))desired=Math.min(desired,1);
   if(!desired)continue;
   let rest=opts.home?60:opts.strength&&compound?180:compound?120:90;
-  const optional=!basePool.has(k);if(optional)desired=Math.min(desired,2);
+  const optional=!basePool.has(k);if(optional)desired=Math.min(desired,preferThree?3:2);
   rows.push({k,n:0,desired,credits,rest,optional,reps:opts.home?'8–10':opts.strength&&compound?'6–8':['core','antiRotate'].includes(movementPatterns[k])?E[k][2]:compound?'8–12':'10–15',score:strideSetPriority(p,primary)*10+(compound?3:0)});
  }
- // Establish exercise coverage before spending remaining time and muscle budget on extra sets.
- for(const row of rows.filter(x=>!x.optional)){if(rows.filter(x=>x.n>0).length>=maxExercises)break;const n=Math.min(2,row.desired);if(fits(row,n))assign(row,n)}
+ // A regular workout prioritizes three sets on its main work over adding more exercises.
+ const main=rows.filter(x=>!x.optional);
+ if(preferThree)for(const row of main){if(main.filter(x=>x.n>0).length>=maxExercises)break;if(row.desired>=3&&fits(row,3))assign(row,3)}
+ for(const row of main){if(main.filter(x=>x.n>0).length>=maxExercises)break;if(row.n)continue;const n=Math.min(2,row.desired);if(fits(row,n))assign(row,n)}
  if(!rows.some(x=>x.n)&&maxExercises>0){const first=rows.find(x=>!x.optional&&fits(x,1));if(first)assign(first,1)}
  let order=rows.filter(x=>x.n).sort((a,b)=>b.score-a.score);
  for(let round=0;round<3;round++)for(const row of order)if(row.n<row.desired&&fits(row,1))assign(row,1);
@@ -1109,8 +1115,9 @@ function strideSeriesBudget(p,pool,now,opts={}){
  let extraCount=0;
  if(usedPatterns.size)for(const row of rows.filter(x=>x.optional).sort((a,b)=>b.score-a.score)){
   if(extraCount>=optionalMax)break;
-  const pattern=movementPatterns[row.k];if(usedPatterns.has(pattern)||row.desired<2||!fits(row,2))continue;
-  assign(row,2);usedPatterns.add(pattern);extraCount++;
+  const pattern=movementPatterns[row.k],n=preferThree?Math.min(row.desired,3):2;
+  if(usedPatterns.has(pattern)||n<2||row.desired<n||!fits(row,n))continue;
+  assign(row,n);usedPatterns.add(pattern);extraCount++;
  }
  return rows.filter(x=>x.n).map(x=>({k:x.k,sets:x.n,rest:x.rest,reps:x.reps,minutes:cost(x.n,x.rest),optional:x.optional}));
 }
