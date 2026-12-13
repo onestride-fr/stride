@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.35",
+  "currentVersion": "1.0.36",
   "entries": [
+    {
+      "version": "1.0.36",
+      "displayVersion": "1.0.36",
+      "summary": [
+        "Le résumé de la nouvelle page Objectifs distingue ta priorité de la liste des séances. Aucun changement dans les programmes."
+      ]
+    },
     {
       "version": "1.0.35",
       "displayVersion": "1.0.35",
