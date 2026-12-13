@@ -5,7 +5,7 @@
   if (!nav) return;
 
   const fragment=document.createDocumentFragment();
-  for(const id of ['labDashboard','labSilhouettes']){
+  for(const id of ['labDashboard','labSilhouettes','labFutureExercises']){
     const el=document.createElement('section');el.id=id;el.className='panel';el.hidden=true;fragment.append(el);
   }
   nav.after(fragment);
@@ -18,6 +18,7 @@
   const modules = [
     { key:'accueil', label:'Accueil du Lab', panel:'labDashboard' },
     { key:'images', label:'Images d’exercices', panel:'labExerciseImages', load:loadExerciseImages },
+    { key:'nouveaux-exercices', label:'Nouveaux exercices à vérifier', panel:'labFutureExercises', load:loadExerciseImages, future:true },
     { key:'silhouettes', label:'Silhouettes', panel:'labSilhouettes', load:loadSilhouettes },
     { key:'animations', label:'Animations', panel:'labAnimations' },
     { key:'avatars', label:'Évolution des avatars', panel:'labAvatars', mount:mountAvatars },
@@ -67,7 +68,7 @@
   let currentKey='',dashPaint=0;
   let imageModule,silhouetteModule;
   function loadExerciseImages(){
-    return imageModule??=import('./exercise-images/review.js?v=1.92.152').catch(err=>{imageModule=null;throw err});
+    return imageModule??=import('./exercise-images/review.js?v=1.92.153').catch(err=>{imageModule=null;throw err});
   }
   function loadSilhouettes(){
     return silhouetteModule??=import('./zone-avatars/workshop.js?v=1.92.63').catch(err=>{silhouetteModule=null;throw err});
@@ -76,7 +77,7 @@
   function activate(key,selection,focus=false){
     const was=currentKey;
     const module=modules.find(m=>m.key===key);if(!module)return;
-    document.documentElement.classList.toggle('lab-image-deck',key==='images');
+    document.documentElement.classList.toggle('lab-image-deck',key==='images'||key==='nouveaux-exercices');
     document.documentElement.classList.toggle('lab-dashboard-mode',key==='accueil');
     for(const item of modules){
       const on=item===module;item.button.tabIndex=on?0:-1;item.button.setAttribute('aria-selected',String(on));item.element.hidden=!on;
@@ -88,7 +89,7 @@
     if(module.load){
       if(!module.api&&!module.loading){
         module.element.textContent='Chargement de l’atelier…';
-        module.loading=module.load().then(file=>{module.api=file.mount(module.element);return module.api}).catch(()=>{
+        module.loading=module.load().then(file=>{module.api=file.mount(module.element,{future:module.future===true});return module.api}).catch(()=>{
           module.element.textContent='Impossible de charger cet atelier. Réessaie ou actualise le Lab.';return null;
         }).finally(()=>{module.loading=null;});
       }

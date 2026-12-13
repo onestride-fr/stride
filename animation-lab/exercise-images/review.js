@@ -5,7 +5,13 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
+const futureCatalogue=[{"id":"future-bench-incline-pushup","ref":"future-bench-incline-pushup","name":"Pompes inclinées sur banc","group":"Pectoraux et triceps","guide":"Garde les mains et les pieds en place. Descends la poitrine vers le banc sans casser l’alignement du corps.","images":[]},{"id":"future-rear-fly-db","ref":"future-rear-fly-db","name":"Oiseau avec haltères","group":"Arrière des épaules","guide":"Garde le buste incliné et les coudes légèrement fléchis. Écarte les bras sans tirer les haltères vers les côtes.","images":[]},{"id":"future-spider-curl-db","ref":"future-spider-curl-db","name":"Curl spider avec haltères","group":"Biceps","guide":"Appuie la poitrine contre le banc incliné. Plie les coudes sans balancer les épaules.","images":[]},{"id":"future-parallel-bar-dips","ref":"future-parallel-bar-dips","name":"Dips aux barres parallèles","group":"Triceps et pectoraux","guide":"Version sans assistance. Contrôle la descente et garde une amplitude où le geste reste maîtrisé.","images":[]},{"id":"future-db-pullover-bench","ref":"future-db-pullover-bench","name":"Pull-over avec un haltère","group":"Dos et pectoraux","guide":"Allonge-toi sur le banc. Garde une légère flexion des coudes et guide l’haltère en arc sans creuser le dos.","images":[]}];
 const variants={
+"emerald-h:future-bench-incline-pushup":{"file":"future-viren-bench-incline-pushup-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Garde les mains et les pieds en place. Descends la poitrine vers le banc sans casser l’alignement du corps."},
+"emerald-h:future-rear-fly-db":{"file":"future-viren-rear-fly-db-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Garde le buste incliné et les coudes légèrement fléchis. Écarte les bras sans tirer les haltères vers les côtes."},
+"emerald-h:future-spider-curl-db":{"file":"future-viren-spider-curl-db-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Appuie la poitrine contre le banc incliné. Plie les coudes sans balancer les épaules."},
+"emerald-h:future-parallel-bar-dips":{"file":"future-viren-parallel-bar-dips-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Version sans assistance. Contrôle la descente et garde une amplitude où le geste reste maîtrisé."},
+"emerald-h:future-db-pullover-bench":{"file":"future-viren-db-pullover-bench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Allonge-toi sur le banc. Garde une légère flexion des coudes et guide l’haltère en arc sans creuser le dos."},
  'gold-f:sideplank':{"file":"gold-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage latéral : place le coude sous l’épaule, puis soulève le bassin en alignant épaules, hanches et chevilles."},
  'gold-f:mobilityHip':{"file":"gold-f-mobilityHip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mobilité de hanche : utilise l’appui et balance la jambe vers l’avant puis l’arrière sans élan."},
  'gold-f:adduct':{"file":"gold-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs : rapproche les genoux contre les coussins, en gardant le dos posé."},
@@ -1099,13 +1105,17 @@ export function getOverview(){
  });
  return {avatars,last:readLocal(POSITION,null)};
 }
-export function mount(panel){
- const catalogue=JSON.parse(document.getElementById('catalog').textContent);
+export function mount(panel,{future=false}={}){
+ const catalogue=future?futureCatalogue:JSON.parse(document.getElementById('catalog').textContent);
+ const localRoster=future?roster.filter(([key])=>key==='emerald-h'):roster;
+ const storageKey=future?KEY+':future':KEY,ownerKey=future?OWNER+':future':OWNER,positionKey=future?POSITION+':future':POSITION;
+ const scoped=rows=>future?Object.fromEntries(Object.entries(rows||{}).filter(([key])=>key.startsWith('emerald-h:future-'))):photoReviews(rows);
  const references=new Set(catalogue.map(x=>x.ref)).size;
  let reviews={};
- try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))reviews=photoReviews(x)}catch{}
+ try{const x=JSON.parse(localStorage.getItem(storageKey)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))reviews=scoped(x)}catch{}
  panel.innerHTML=`
- <div class="img-review-heading"><h2>Images d’exercices</h2><button type="button" data-open-filters>Choisir</button><button type="button" data-open-sync>Synchro</button></div>
+ <div class="img-review-heading"><h2>${future?'Nouveaux exercices à vérifier':'Images d’exercices'}</h2><button type="button" data-open-filters>Choisir</button><button type="button" data-open-sync>Synchro</button></div>
+ ${future?'<p class="muted">Cinq nouveaux gestes à valider séparément. Non disponibles dans OneStride.</p>':''}
  <div class="img-review-summary" aria-label="Bilan du personnage">
  <p data-part="count" class="muted" role="status"></p>
  <div class="img-review-stats" aria-label="Filtrer par décision">
@@ -1153,7 +1163,7 @@ export function mount(panel){
   let result;
   try{
    const getToken=()=>localStorage.getItem('stride-animation-lab-private-token')||'';
-   const token=getToken(),known=localStorage.getItem(OWNER);
+   const token=getToken(),known=localStorage.getItem(ownerKey);
    const paired=/^[a-f0-9]{64}$/.test(token);
    const owner=paired?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join(''):'';
    if((known&&owner&&known!==owner)||getToken()!==token){
@@ -1161,12 +1171,12 @@ export function mount(panel){
    }else{
     result=await syncImageReviews(snapshot,firstSync?{}:{dirty:[...keys]});
     if(getToken()!==token)result={reviews:snapshot,state:'denied',message:'Accès privé modifié · les avis restent sur cet appareil.'};
-    else if(result.state==='synced'&&owner)localStorage.setItem(OWNER,owner);
+    else if(result.state==='synced'&&owner)localStorage.setItem(ownerKey,owner);
    }
   }catch{result={reviews:snapshot,state:'offline',message:'Synchronisation indisponible · les avis restent sur cet appareil.'};}
   if(result.state==='synced'){
-   const current=reviews,merged=mergeImageReviews(current,photoReviews(result.reviews)),before=JSON.stringify(current),after=JSON.stringify(merged);
-   if(before!==after){try{localStorage.setItem(KEY,after);reviews=merged;if(epoch===revision&&!panel.querySelector('.img-fix-dialog[open]')){
+   const current=reviews,merged=mergeImageReviews(current,scoped(result.reviews)),before=JSON.stringify(current),after=JSON.stringify(merged);
+   if(before!==after){try{localStorage.setItem(storageKey,after);reviews=merged;if(epoch===revision&&!panel.querySelector('.img-fix-dialog[open]')){
      if(filter.value==='ready'&&!search.value.trim()&&!hasReady(avatar.value)){const next=nextPending(avatar.value,false);if(next)avatar.value=next;}
      refresh();
     }else updateSummary();}catch{}}
@@ -1183,14 +1193,14 @@ export function mount(panel){
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!panel.hidden)queueSync(0);});
  document.getElementById('lab-tab-images')?.addEventListener('click',()=>queueSync(0));
  for(const name of ['pointerdown','keydown','input'])panel.addEventListener(name,()=>epoch++,{capture:true});
- avatar.replaceChildren(...roster.map(([key,label])=>new Option(label,key)));
+ avatar.replaceChildren(...localRoster.map(([key,label])=>new Option(label,key)));
  const asset=id=>variants[avatar.value+':'+id];
  const reviewKey=(id,v)=>avatar.value+':'+id+':r'+v.rev;
  const state=id=>publishedState(reviews,avatar.value+':'+id,asset(id));
  function hasReady(person){
   return catalogue.some(({id})=>{const key=person+':'+id;return publishedState(reviews,key,variants[key])==='ready'});
  }
- const reviewOrder=roster.map(([person])=>({person,available:catalogue.filter(({id})=>!!variants[person+':'+id]).length})).sort((a,b)=>b.available-a.available);
+ const reviewOrder=localRoster.map(([person])=>({person,available:catalogue.filter(({id})=>!!variants[person+':'+id]).length})).sort((a,b)=>b.available-a.available);
  function nextPending(after='',includeCurrent=true){
   const index=reviewOrder.findIndex(({person})=>person===after);
   const start=index<0?0:index+(includeCurrent?0:1);
@@ -1207,8 +1217,8 @@ export function mount(panel){
   filter.value='ready';search.value='';pose='left';refresh(current?move.value:undefined);
  }
 
- const resume=readLocal(POSITION,null);
- if(resume&&roster.some(([key])=>key===resume.avatar)){
+ const resume=readLocal(positionKey,null);
+ if(resume&&localRoster.some(([key])=>key===resume.avatar)){
   avatar.value=resume.avatar;
   if([...filter.options].some(o=>o.value===resume.filter))filter.value=resume.filter;
   if(typeof resume.search==='string')search.value=resume.search;
@@ -1248,7 +1258,7 @@ export function mount(panel){
  function saveEntry(key,status,note){
   const at=new Date(Math.max(Date.now(),(Date.parse(reviews[key]?.at)||0)+1)).toISOString();
   const updated={...reviews,[key]:{status,note:note.trim(),at}};
-  try{localStorage.setItem(KEY,JSON.stringify(updated));reviews=updated;notice.textContent='Avis enregistré sur cet appareil.';dirty.add(key);queueSync();return true;}
+  try{localStorage.setItem(storageKey,JSON.stringify(updated));reviews=updated;notice.textContent='Avis enregistré sur cet appareil.';dirty.add(key);queueSync();return true;}
   catch{notice.textContent='Enregistrement impossible sur cet appareil.';return false;}
  }
  function vote(x,v,status,note){
@@ -1293,7 +1303,7 @@ export function mount(panel){
  function render(){
   clearInterval(poseTimer);poseTimer=undefined;
   const index=rows.findIndex(x=>x.id===move.value),x=rows[index];
-  try{localStorage.setItem(POSITION,JSON.stringify({avatar:avatar.value,filter:filter.value,search:search.value,id:x?.id||''}))}catch{}
+  try{localStorage.setItem(positionKey,JSON.stringify({avatar:avatar.value,filter:filter.value,search:search.value,id:x?.id||''}))}catch{}
   const active=!!(filter.value||search.value.trim());
   q('.img-review-active-filter').hidden=!(active||loopNotice);
   q('[data-clear-filters]').hidden=!active;
@@ -1396,7 +1406,7 @@ export function mount(panel){
  refresh(resume?.id||'press');queueSync(0);
  return {open(selection={}){
   if(selection.next){openPending();return}
-  if(!roster.some(([key])=>key===selection.avatar))return;
+  if(!localRoster.some(([key])=>key===selection.avatar))return;
   avatar.value=selection.avatar;filter.value=[...filter.options].some(o=>o.value===selection.filter)?selection.filter:'';
   search.value='';pose='left';refresh(selection.id);
  }};
