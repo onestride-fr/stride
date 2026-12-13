@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.41",
+  "currentVersion": "1.0.42",
   "entries": [
+    {
+      "version": "1.0.42",
+      "displayVersion": "1.0.42",
+      "summary": [
+        "L’aperçu indique en une ligne ce que chaque objectif change ou ce qui est déjà inclus. Aucun exercice ni dosage modifié."
+      ]
+    },
     {
       "version": "1.0.41",
       "displayVersion": "1.0.41",
