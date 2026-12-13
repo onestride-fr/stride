@@ -6,6 +6,21 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:sledpush':{"file":"gold-h-sledpush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée de traîneau : pousse sur les jambes, mains fixes sur les montants."},
+ 'gold-h:dbshoulder':{"file":"gold-h-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules aux haltères : pousse au-dessus de la tête, pieds stables."},
+ 'gold-h:strideHinge':{"file":"gold-h-strideHinge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Charnière de hanches : recule les fesses et incline le buste sans arrondir le dos."},
+ 'gold-h:strideSquat':{"file":"gold-h-strideSquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat poids du corps : fléchis les jambes, talons au sol."},
+ 'gold-h:hammercurl':{"file":"gold-h-hammercurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl marteau : paumes face à face, monte sans balancer le buste."},
+ 'gold-h:dblateral':{"file":"gold-h-dblateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévations latérales aux haltères : lève les bras jusqu’à la hauteur des épaules."},
+ 'gold-h:strideCircuit-1':{"file":"gold-h-strideSquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'gold-h:strideCircuit-2':{"file":"gold-h-strideWallPush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Même mouvement que la fiche de référence ; avis indépendant."},
+ 'gold-h:smithbench':{"file":"gold-h-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé : règle les deux butées à la même hauteur avant de commencer."},
+ 'gold-h:dbpress':{"file":"gold-h-dbpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé haltères : garde les pieds au sol et pousse les deux haltères sans élan."},
+ 'gold-h:barpullover':{"file":"gold-h-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over barre EZ : garde les coudes souples et contrôle le mouvement derrière la tête."},
+ 'gold-h:strideCircuit-3':{"file":"gold-h-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pas de patineur : alterne l’appui de gauche à droite."},
+ 'gold-h:trxpress':{"file":"gold-h-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse TRX : corps aligné, fléchis les coudes puis repousse les poignées."},
+ 'gold-h:tri':{"file":"gold-h-tri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension triceps à la corde : tends les bras, coudes près du buste."},
+ 'gold-h:strideCorePlay-3':{"file":"gold-h-strideCorePlay-3-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Gainage à quatre appuis : mains sous les épaules, genoux sous les hanches."},
  'gold-h:strideMarch':{"file":"gold-h-strideMarch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche sur place : alterne vraiment les jambes, avec le bras opposé."},
  'gold-h:strideWarm-3':{"file":"gold-h-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville debout : lève un genou puis fléchis et tends le pied sans bouger la jambe d’appui."},
  'gold-h:glutebridge':{"file":"gold-h-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pont fessier : pieds au sol, soulève les hanches sans cambrer."},
