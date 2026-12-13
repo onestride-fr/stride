@@ -6,6 +6,12 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:cablelat':{"file":"gold-h-cablelat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévation latérale à la poulie basse : monte le bras jusqu’à l’épaule sans pencher le buste."},
+ 'gold-h:overheadtri':{"file":"gold-h-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des triceps au-dessus de la tête : tends les bras en gardant les coudes orientés vers le haut."},
+ 'gold-h:cableflyhigh':{"file":"gold-h-cableflyhigh-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écarté poulies hautes : rapproche les mains devant toi, coudes souples."},
+ 'gold-h:cablecrunch':{"file":"gold-h-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch à la poulie : arrondis le haut du dos, genoux en place."},
+ 'gold-h:triext':{"file":"gold-h-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des triceps à la machine : garde les coudes sur le support et pousse les poignées."},
+ 'gold-h:sandbaglift':{"file":"gold-h-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de sac : garde le sac près du corps et redresse-toi sans élan."},
  'gold-h:straightpull':{"file":"gold-h-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage bras tendus : ramène la barre vers les cuisses, sans élan."},
  'gold-h:pal':{"file":"gold-h-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : tends les bras devant toi sans laisser la poulie faire tourner ton buste."},
  'gold-h:cableone':{"file":"gold-h-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage à un bras à la poulie : conduis le coude vers la hanche, buste stable."},
