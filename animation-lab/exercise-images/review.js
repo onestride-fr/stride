@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:lowrow':{"file":"gold-h-lowrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal : pieds sur la plaque, ramène la poignée près des côtes."},
+ 'gold-h:ergski':{"file":"gold-h-ergski-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Ski erg : tire les poignées vers les cuisses, pieds stables."},
+ 'gold-h:cablelatbar':{"file":"gold-h-cablelatbar-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical à genoux : ramène la barre devant toi, jusqu’au haut de la poitrine."},
+ 'gold-h:cableezcurl':{"file":"gold-h-cableezcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl à la poulie basse avec barre EZ : garde les coudes près du corps."},
  'gold-h:pullover':{"file":"gold-h-pullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over machine : abaisse la barre sans décoller le dos du dossier."},
  'gold-h:barbench':{"file":"gold-h-barbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé couché barre libre : banc et crochets fixes, pieds au sol."},
  'gold-h:rear':{"file":"gold-h-rear-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Oiseau à la machine : poitrine au coussin, ouvre les bras sans déplacer le buste."},
