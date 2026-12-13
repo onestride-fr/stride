@@ -6,6 +6,13 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:ergrow':{"file":"gold-h-ergrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Rameur : pousse d’abord avec les jambes puis ramène la poignée près des côtes."},
+ 'gold-h:mobilityAnkle':{"file":"gold-h-mobilityAnkle-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité de cheville assise : abaisse la pointe du pied, reviens au centre puis remonte-la."},
+ 'gold-h:ropewaves':{"file":"gold-h-ropewaves-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cordes ondulatoires : garde les jambes souples et fais onduler les deux cordes."},
+ 'gold-h:mobilityShoulder':{"file":"gold-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité des épaules : monte les bras dans une amplitude confortable, sans élan."},
+ 'gold-h:strideDance':{"file":"gold-h-strideDance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cardio danse : transfère ton poids d’un côté et tends le bras en diagonale."},
+ 'gold-h:strideWarm-2':{"file":"gold-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité douce des épaules pendant l’échauffement."},
+ 'gold-h:strideCool-2':{"file":"gold-h-mobilityShoulder-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Mobilité douce des épaules pour le retour au calme."},
  'gold-h:ergair':{"file":"gold-h-ergair-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Air bike : garde les pieds sur les pédales et accompagne le mouvement avec les poignées."},
  'gold-h:ergstairs':{"file":"gold-h-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Escalier : monte à un rythme régulier, en posant bien le pied sur chaque marche."},
  'gold-h:walkmill':{"file":"gold-h-walkmill-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Tapis : marche à ton rythme, le regard vers l’avant."},
