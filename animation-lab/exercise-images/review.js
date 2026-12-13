@@ -6,6 +6,9 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:legext':{"file":"gold-h-legext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des jambes : le coussin suit le bas du tibia, bassin et mains fixes."},
+ 'gold-h:curl':{"file":"gold-h-curl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl pupitre : coudes stables sur le pupitre, le même levier monte."},
+ 'gold-h:ham':{"file":"gold-h-ham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl assis : coussin sous les jambes, flexion du genou sans déplacer le buste."},
  'gold-h:backext':{"file":"gold-h-backext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension du dos : pieds calés et banc immobile."},
  'gold-h:dead':{"file":"gold-h-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dead bug : bras et jambe opposés, avec retour au centre.","oppositeFile":"gold-h-dead-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
  'gold-h:strideCorePlay-2':{"file":"gold-h-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage Bird dog : garder le regard vers le tapis et alterner les deux côtés.","oppositeFile":"gold-h-strideCorePlay-2-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
