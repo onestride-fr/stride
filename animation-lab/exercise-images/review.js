@@ -6,6 +6,9 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:bike':{"file":"gold-h-bike-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Vélo semi-allongé : un seul visuel stable, pieds en appui sur les pédales."},
+ 'gold-h:incline':{"file":"gold-h-incline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé incliné à la machine : pieds au sol et dos au dossier."},
+ 'gold-h:dbrow':{"file":"gold-h-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’haltère : garde la main et le genou en appui, rapproche le coude des côtes."},
  'gold-h:lyingham':{"file":"gold-h-lyingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl couché : le rouleau reste solidaire des chevilles."},
  'gold-h:crunch':{"file":"gold-h-crunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Crunch à la machine : pieds fixes, rapprocher doucement le buste."},
  'gold-h:cablecurl':{"file":"gold-h-cablecurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Curl unilatéral à la poulie basse : câble tendu, bras opposé immobile."},
