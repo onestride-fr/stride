@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.47",
+  "currentVersion": "1.0.48",
   "entries": [
+    {
+      "version": "1.0.48",
+      "displayVersion": "1.0.48",
+      "summary": [
+        "Le détail des séances compare les semaines et explique quoi faire évoluer selon tes objectifs. Aucun changement de programme."
+      ]
+    },
     {
       "version": "1.0.47",
       "displayVersion": "1.0.47",
