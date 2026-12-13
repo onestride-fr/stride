@@ -29,13 +29,23 @@ edit('index.html',lambda s:catalogue_index(s,'demo'))
 if (a.stage/'stride-exercise-avatar-atlas.js').is_file():
     def avatar_markup(s):
         s=re.sub(r'(<meta name="application-version" content=")[^"]+',lambda m:m[1]+version,s,count=1)
-        s=s.replace('stride-session-ui.css?v=0.44.52','stride-session-ui.css?v='+asset_version)
-        s=s.replace('<script src="./stride-session-ui.js?v=0.44.53"></script>',
-                    '<script src="./stride-exercise-avatar-atlas.js?v='+asset_version+'"></script><script src="./stride-session-ui.js?v='+asset_version+'"></script>')
+        # Insert the approved atlas before installing the exercise gallery,
+        # regardless of the previous release's query string or refresh tag.
+        s,n=re.subn(r'stride-session-ui\.css(?:\?v=[^"\s]+)?(?=")', 'stride-session-ui.css?v='+asset_version,s)
+        assert n==1, 'Expected exactly one exercise stylesheet'
+        s=re.sub(r'<script src="\./stride-exercise-avatar-atlas\.js(?:\?v=[^"]+)?"\s*></script>', '', s)
+        init=r'<script src="\./stride-session-ui\.js(?:\?v=[^"]+)?"\s*></script>'
+        atlas='<script src="./stride-exercise-avatar-atlas.js?v='+asset_version+'"></script>'
+        ui='<script src="./stride-session-ui.js?v='+asset_version+'"></script>'
+        s,n=re.subn(init,lambda _: atlas+ui,s)
+        assert n==1, 'Expected exactly one script to install the approved exercise gallery'
+        assert s.count(atlas)==1 and atlas+ui in s
+        assert 'stride-muscle-zone-display.js' in s, 'Missing approved fixed side silhouettes'
         s=s.replace('avec des mannequins','avec des illustrations')
         if (a.stage/'stride-gym-expansion.js').is_file():
-            s=s.replace('<script src="./stride-session-ui.js?v='+asset_version+'"></script>',
-                        '<script src="./stride-session-ui.js?v='+asset_version+'"></script><script src="./stride-gym-expansion.js?v='+asset_version+'"></script>')
+            s=re.sub(r'<script src="\./stride-gym-expansion\.js(?:\?v=[^"]+)?"\s*></script>', '', s)
+            s=s.replace(ui,ui+'<script src="./stride-gym-expansion.js?v='+asset_version+'"></script>')
+            # Retain catalogue behaviour wherever this edition intentionally initializes it.
             s=s.replace('strideInstallExerciseGallery();strideBindWakeEvents();bootProfile();',
                         'strideInstallGymExpansion();strideInstallExerciseGallery();strideBindWakeEvents();bootProfile();',1)
 
