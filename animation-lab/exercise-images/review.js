@@ -6,6 +6,14 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:kick':{"file":"gold-h-kick-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension de hanche à la machine : repousse le rouleau avec la jambe, sans cambrer."},
+ 'gold-h:standingham':{"file":"gold-h-standingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Leg curl debout : fléchis le genou sans déplacer le pied d’appui."},
+ 'gold-h:smithsquat':{"file":"gold-h-smithsquat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat guidé : vérifie que les deux butées sont à la même hauteur, puis fléchis avec les talons en appui."},
+ 'gold-h:stepup':{"file":"gold-h-stepup-r1.webp","rev":1,"width":1448,"height":724,"columns":2,"note":"Montée sur step : alterne le pied qui monte en premier ; retrouve les deux appuis sur le step.","oppositeFile":"gold-h-stepup-opposite-r1.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
+ 'gold-h:split-squat':{"file":"gold-h-split-squat-r1.webp","rev":1,"width":1448,"height":724,"columns":2,"note":"Squat bulgare : pied arrière sur le banc, pied avant à plat. Change de jambe en repassant par le centre.","oppositeFile":"gold-h-split-squat-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'gold-h:cablebartri':{"file":"gold-h-cablebartri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension des triceps à la barre droite : tend les bras en gardant les coudes près des côtes."},
+ 'gold-h:strideCoord-2':{"file":"gold-h-strideCoord-2-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Pas latéral sans saut : garde un pied en appui et lève les bras en deux temps."},
+ 'gold-h:strideAgility':{"file":"gold-h-strideAgility-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Pas latéral sans saut : écarte un pied et ouvre les bras sans déplacer l’autre pied."},
  'gold-h:sledpush':{"file":"gold-h-sledpush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée de traîneau : pousse sur les jambes, mains fixes sur les montants."},
  'gold-h:dbshoulder':{"file":"gold-h-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules aux haltères : pousse au-dessus de la tête, pieds stables."},
  'gold-h:strideHinge':{"file":"gold-h-strideHinge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Charnière de hanches : recule les fesses et incline le buste sans arrondir le dos."},
