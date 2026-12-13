@@ -6,6 +6,11 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:straightpull':{"file":"gold-h-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage bras tendus : ramène la barre vers les cuisses, sans élan."},
+ 'gold-h:pal':{"file":"gold-h-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : tends les bras devant toi sans laisser la poulie faire tourner ton buste."},
+ 'gold-h:cableone':{"file":"gold-h-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage à un bras à la poulie : conduis le coude vers la hanche, buste stable."},
+ 'gold-h:decline':{"file":"gold-h-decline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé décliné à la machine : garde le dos en appui et pousse les deux poignées."},
+ 'gold-h:belt':{"file":"gold-h-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Belt squat : attache la ceinture, pose les deux pieds sur la plateforme et fléchis les jambes."},
  'gold-h:lateral':{"file":"gold-h-lateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élévations latérales à la machine : monte les bras jusqu’à la hauteur des épaules, sans hausser les épaules."},
  'gold-h:adduct':{"file":"gold-h-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs à la machine : rapproche les genoux en gardant le dos contre le siège."},
  'gold-h:seatedcalf':{"file":"gold-h-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets assis : garde l’avant des pieds sur le support et relève les talons."},
