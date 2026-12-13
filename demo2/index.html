@@ -401,7 +401,7 @@ body dialog.stride-faq[open]{inset:max(12px,env(safe-area-inset-top)) max(12px,e
 .stride-google-launch{display:block;box-sizing:border-box;min-height:44px;width:100%;margin:12px 0;padding:10px 12px;border:1px solid currentColor;border-radius:20px;text-align:center;color:inherit;font-weight:700}
 .stride-account-preview .stride-faq-list button{display:block;width:100%;margin:7px 0;min-height:44px;text-align:center}.stride-account-banner{padding:9px 10px;border:1px solid #ffffff36;border-radius:10px;font-size:.88rem}.stride-account-preview .stride-account-secondary{opacity:.85}
 .stride-faq-list details p{margin:0;padding:0 10px 12px;line-height:1.44;font-size:.93rem;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="./stride-session-ui.css?v=0.44.52"><link rel="stylesheet" href="./avatar-roster-v1.css?v=0.44.55"><link rel="stylesheet" href="./avatars-monochrome-themes.css?v=0.44.54"><link rel="stylesheet" href="./theme-spectrolite.css?v=0.44.55"><script src="./avatar-roster-v1.js?v=0.44.55"></script><script src="./stride-muscle-zone-data.js?v=2"></script><script src="./stride-muscle-zone-display.js?v=2"></script><script src="./stride-session-ui.js?v=0.44.53"></script><link rel="stylesheet" href="./stride-home-card.css?v=1.0.3"><script src="./stride-home-card-roster.js?v=1.0.3"></script><script src="./stride-home-card.js?v=1.0.3"></script><script src="./onestride-journal-swipe.js?v=3"></script><script src="./onestride-local-sharing.js?v=3"></script><style>
+</style><link rel="stylesheet" href="./stride-session-ui.css?v=0.44.52"><link rel="stylesheet" href="./avatar-roster-v1.css?v=0.44.55"><link rel="stylesheet" href="./avatars-monochrome-themes.css?v=0.44.54"><link rel="stylesheet" href="./theme-spectrolite.css?v=0.44.55"><script src="./avatar-roster-v1.js?v=0.44.55"></script><script src="./stride-muscle-zone-data.js?v=2"></script><script src="./stride-muscle-zone-display.js?v=2"></script><script src="./stride-session-ui.js?v=0.44.53"></script><link rel="stylesheet" href="./stride-home-card.css?v=1.0.3"><script src="./stride-home-card-roster.js?v=1.0.3"></script><script src="./stride-home-card.js?v=1.0.3"></script><script src="./onestride-journal-swipe.js?v=3"></script><script src="./onestride-local-sharing.js?v=4"></script><style>
 .routefinish:has(.stride-end-actions){display:block;max-height:100%;overflow:auto;overscroll-behavior:contain}
 .stride-end-actions{text-align:left;max-width:31rem;margin:.5rem auto 1rem}
 .stride-end-actions section{margin:.65rem 0;padding:.75rem;border-radius:1rem}
@@ -423,7 +423,7 @@ body dialog.stride-faq[open]{inset:max(12px,env(safe-area-inset-top)) max(12px,e
 [data-stride-route-status]:empty{display:none}
 </style><style>
 body :is(.journey-step,.routeinstruction,.exercisehistory) .stride-muscle-label{display:table;margin:.24rem 0 .11rem;padding:.1rem .42rem;border:1px solid currentColor;border-radius:20px;font-size:.81rem;font-weight:700;color:var(--text,inherit);line-height:1.28;opacity:1;overflow-wrap:anywhere}
-</style></head><body><h1>STRIDE</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js"></script><script src="./stride-gym-reports.js"></script><script>
+</style><style>.stride-once-actions .stride-share-mode{white-space:normal!important;text-wrap:balance;min-height:64px}.stride-share-mode b,.stride-share-mode small{display:block}.stride-share-mode small{opacity:.85;font-size:.81em;margin-top:3px}</style></head><body><h1>STRIDE</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
  const root=document.documentElement,portrait=matchMedia('(orientation:portrait)');
  const short=Math.min(screen.width,screen.height),long=Math.max(screen.width,screen.height);
@@ -565,7 +565,7 @@ function strideOnceDialog(){
  '<label>Précisions pour le coach<textarea id="onceNotes" rows="2" maxlength="220" placeholder="Ex. : bas du corps tranquille, sans sauts">'+esc(q.notes||'')+'</textarea></label>'+
  (strideJunior()?'':'<button type="button" id="onceAI" onclick="strideInterpretOnce()">Analyser avec le coach IA</button>')+
  '<p id="onceStatus" role="status" hidden></p></div>'+
- '<div class="stride-once-actions">'+btn('Préparer cette séance','strideSaveOnce()',true)+btn('Retour aux objectifs',"this.closest('dialog').remove();goalEditor()")+'</div>';
+ '<div class="stride-once-actions">'+stridePrepareChoices(Object.keys(profiles.items).some(id=>id!==profiles.current))+btn('Retour aux objectifs',"this.closest('dialog').remove();goalEditor()")+'</div>';
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});
  for(const id of ['onceFocus','onceEffort'])dlg.querySelector('#'+id).addEventListener('change',()=>{dlg.dataset.onceFocusEdited='yes';});
  dlg.querySelector('#onceNotes').addEventListener('input',()=>{dlg.querySelector('#onceStatus').hidden=true;});
@@ -634,14 +634,14 @@ async function strideInterpretOnce(){
  catch(e){unclear();localEngine=null;}
  finally{button.disabled=false;}
 }
-function strideSaveOnce(){
+function strideSaveOnce(share=false){
  const dlg=document.getElementById('strideOnceDialog');if(!dlg||d.active||d.program?.trial)return;
  const field=id=>dlg.querySelector('#'+id), notes=field('onceNotes').value.trim().slice(0,220);
  const q={id:'once-'+Date.now(),focus:field('onceFocus').value,level:strideOnceLevel({level:field('onceLevel')?.value}),effort:field('onceEffort').value,easy:field('onceEffort').value==='easy',noArm:field('onceNoArm').checked,noJump:field('onceNoJump').checked,notes};
  const msg=strideOnceRead(strideOncePlain(notes),q,dlg.dataset.onceFocusEdited!=='yes');
  if(msg){field('onceStatus').hidden=false;field('onceStatus').textContent=msg;return;}
  q.duration=d.strideOnce?.duration||d.lastDuration||((strideAtHome()||strideJunior())?strideDefaultDuration():60);
- d.strideOnce=q;dlg.remove();save();show('home');
+ d.strideOnce=q;dlg.remove();save();show('home');if(share)strideDemoSharePicker();
 }
 function strideReturnFromOnce(){
  if(d.active)return;
@@ -1496,7 +1496,7 @@ function routeFaq(){
    ["Pourquoi le coach change-t-il les exercices vus dans l’aperçu ?", "L’aperçu est indicatif. Au lancement, STRIDE utilise la salle et le temps choisis pour aujourd’hui, ainsi que les infos récentes dont il dispose. Raccourcir la séance ne supprime pas le programme. Une séance peut aussi finir avant la durée choisie s’il n’y a pas assez d’exercices compatibles plutôt que d’en ajouter juste pour remplir."],
    ["Le coach tient-il compte de mes séances passées ?", "Oui. Selon les données enregistrées, il peut tenir compte des charges, des répétitions et de tes retours pour ajuster ses conseils. Une seule série réussie ne veut pas dire que tu dois monter le poids à la séance suivante. Enregistre ce que tu as réellement fait, pas seulement la cible affichée."],
    ["Puis-je faire une séance sans changer mon programme ?", "Ouvre Objectifs, puis « Demander une séance ponctuelle ». Choisis un objectif et une intensité pour cette séance seulement. Tu règles toujours la durée à l’accueil avant « C’est parti ». La séance figure à part dans le Journal et tu reprends ensuite ton programme là où tu l’avais laissé."],
-   ["Comment partager une séance ponctuelle dans la Démo ?", "Ouvre l’aperçu de ta séance, puis « Partager avec un utilisateur ». Recherche son identifiant et choisis le profil. Le partage Démo reste entre les profils du même appareil. Une invitation acceptée apparaît dans Accueil et Parcours, sans modifier ton programme. Si tu as refusé par erreur, glisse la ligne vers la gauche dans Journal puis touche « Accepter »."],
+   ["Comment partager une séance ponctuelle dans la Démo ?", "Ouvre l’aperçu de ta séance, puis « Inviter des utilisateurs OneStride ». Recherche son identifiant et choisis le profil. Le partage Démo reste entre les profils du même appareil. Une invitation acceptée apparaît dans Accueil et Parcours, sans modifier ton programme. Si tu as refusé par erreur, glisse la ligne vers la gauche dans Journal puis touche « Accepter »."],
    ["Est-ce que je dois suivre toutes les recommandations ?", "Ce sont des repères, pas des obligations. Tu peux ajuster la charge ou passer un exercice. Si un mouvement te fait mal, arrête-le et signale-le plutôt que de forcer pour valider la série. Si tu as pour consigne de ne pas faire de sport, ne lance pas de séance."]
   ]],
   ["Pendant la séance",[
@@ -1721,7 +1721,7 @@ function stridePreviewPreparedOnce(){
  '<p>'+esc(strideOnceGoals[q.focus]||'Séance ponctuelle')+' · '+esc(strideOnceEffortLabel(q))+(strideJunior()?'':' · '+esc(strideOnceLevels[strideOnceLevel(q)]))+'</p>'+
  '<p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(spec.valid?' · ≈ '+Math.round(spec.duration)+' min prévues':'')+'</p>'+
  (entries?'<p>La séance n’est pas lancée. Touche un exercice pour voir ses consignes. '+(q.sharedPlan?'La séance est prête à être réalisée telle qu’elle a été partagée.':'Le coach peut ajuster une séance non partagée au départ.')+'</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice compatible avec les réglages actuels.')+'</p>')+
- (spec.valid?btn('Partager avec un utilisateur','strideDemoSharePicker()',true):'')+btn('Fermer','this.closest("dialog").close()');
+ (spec.valid?btn('Inviter des utilisateurs OneStride','strideDemoSharePicker()',true):'')+btn('Fermer','this.closest("dialog").close()');
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();
 }
 function journeyMarkup(p,a,h){let html=routeHeader('Mon parcours',a?'Ta séance en cours':p?'Tes étapes, semaine après semaine':'Ton évolution');if(a){let items=journalExercises(a),done=items.filter(x=>x.status==='complete').length,current=a.plan[a.i];html+='<section class="journey-summary"><small>'+(a.once?'SÉANCE PONCTUELLE · EN COURS':'EN COURS')+'</small><h2>'+esc(a.sessionName||'Ta séance')+'</h2><p>'+done+' / '+items.length+' exercices terminés</p><progress max="'+Math.max(1,items.length)+'" value="'+done+'"></progress>'+btn(a.partial||a.i>=a.plan.length?'Accéder au bilan':'Reprendre l’exercice →',"show('train')",true)+(a.coachNotes?.length?'<details><summary>Adaptations du coach</summary>'+a.coachNotes.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</section>';html+='<h3>Itinéraire de la séance</h3><p class="stride-routehint">Touche un exercice pour reconnaître le matériel et lire les consignes, sans changer l’étape en cours.</p>'+items.map(x=>{let pending=a.plan.slice(a.i).includes(x.k),state=x.k===current&&!a.partial?'current':pending&&!a.partial&&x.status!=='complete'?'future':x.status,label=state==='current'?'En cours':state==='future'?'À venir':{complete:'Terminé',partial:'Partiel',skipped:'Non réalisé',unknown:'Non vérifiable'}[state];return strideJourneyExercise(x,state,label)}).join('');}
