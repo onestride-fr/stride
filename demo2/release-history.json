@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.26",
+  "currentVersion": "1.0.27",
   "entries": [
+    {
+      "version": "1.0.27",
+      "displayVersion": "1.0.27",
+      "summary": [
+        "L’écran d’exercice et le chrono ne rebondissent plus au glissement. Les photos gardent leurs propres gestes."
+      ]
+    },
     {
       "version": "1.0.26",
       "displayVersion": "1.0.26",
