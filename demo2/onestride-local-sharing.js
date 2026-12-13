@@ -48,7 +48,7 @@ function strideDemoSenderSpec(q){
  const plan=q.sharedPlan,error=strideDemoSharedCheck({...plan,noArm:q.noArm,noJump:q.noJump});
  const details=structuredClone(plan.details);
  for(const k of plan.plan){if(Object.hasOwn(q.sharedOwnKg||{},k))details[k].onceKg=q.sharedOwnKg[k]}
- return strideRouteOrdered({...structuredClone(plan),details,valid:!error,warnings:error?[error]:[]},strideRouteOnceKey(q,plan.target),false);
+ return strideRouteOrdered({...structuredClone(plan),details,valid:!error,warnings:error?[error]:[]},strideRouteOnceKey(q,plan.target),'preserve');
 }
 function strideDemoSharePicker(){
  const q=d.strideOnce;
@@ -141,7 +141,7 @@ function strideDemoPreviewShare(id){
  document.getElementById('strideSharePreview')?.remove();
  const dlg=document.createElement('dialog');dlg.id='strideSharePreview';
  const key=strideRouteSharedKey(id,x.plan.target);
- const spec=strideRouteOrdered({...x.plan,valid:true},key,false);
+ const spec=strideRouteOrdered({...x.plan,valid:true},key,'preserve');
  const editable=x.status==='accepted'&&!d.active&&spec.plan.filter(k=>!strideRouteFixed(k)).length>1;
  const entries=strideRouteList(strideRouteRows(spec,editable),editable);
  dlg.innerHTML='<h2>Séance ponctuelle partagée</h2><p>Par '+esc(x.senderName)+' · ≈ '+Math.round(x.plan.duration)+' min</p>'+entries+
@@ -155,7 +155,7 @@ function strideDemoStartShare(id){
  if(d.active)return alert('Termine ta séance en cours avant de lancer celle-ci.');
  if(!confirmInitialCoachScreen())return;
  if(d.strideGymConfirmed!==true||gyms[d.gym]?.archived){document.getElementById('strideSharePreview')?.close();strideConfirmExistingGym();return}
- const spec=strideRouteOrdered({...x.plan,valid:true},strideRouteSharedKey(id,x.plan.target),false),error=strideDemoSharedCheck(spec);
+ const spec=strideRouteOrdered({...x.plan,valid:true},strideRouteSharedKey(id,x.plan.target),'preserve'),error=strideDemoSharedCheck(spec);
  if(error)return alert(error);
  const details=structuredClone(spec.details);
  for(const k of spec.plan){

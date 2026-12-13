@@ -401,7 +401,7 @@ body dialog.stride-faq[open]{inset:max(12px,env(safe-area-inset-top)) max(12px,e
 .stride-google-launch{display:block;box-sizing:border-box;min-height:44px;width:100%;margin:12px 0;padding:10px 12px;border:1px solid currentColor;border-radius:20px;text-align:center;color:inherit;font-weight:700}
 .stride-account-preview .stride-faq-list button{display:block;width:100%;margin:7px 0;min-height:44px;text-align:center}.stride-account-banner{padding:9px 10px;border:1px solid #ffffff36;border-radius:10px;font-size:.88rem}.stride-account-preview .stride-account-secondary{opacity:.85}
 .stride-faq-list details p{margin:0;padding:0 10px 12px;line-height:1.44;font-size:.93rem;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="./stride-session-ui.css?v=0.44.52"><link rel="stylesheet" href="./avatar-roster-v1.css?v=0.44.55"><link rel="stylesheet" href="./avatars-monochrome-themes.css?v=0.44.54"><link rel="stylesheet" href="./theme-spectrolite.css?v=0.44.55"><script src="./avatar-roster-v1.js?v=0.44.55"></script><script src="./stride-muscle-zone-data.js?v=2"></script><script src="./stride-muscle-zone-display.js?v=2"></script><script src="./stride-session-ui.js?v=0.44.53"></script><link rel="stylesheet" href="./stride-home-card.css?v=1.0.3"><script src="./stride-home-card-roster.js?v=1.0.3"></script><script src="./stride-home-card.js?v=1.0.3"></script><script src="./onestride-journal-swipe.js?v=3"></script><script src="./onestride-local-sharing.js?v=2"></script><style>
+</style><link rel="stylesheet" href="./stride-session-ui.css?v=0.44.52"><link rel="stylesheet" href="./avatar-roster-v1.css?v=0.44.55"><link rel="stylesheet" href="./avatars-monochrome-themes.css?v=0.44.54"><link rel="stylesheet" href="./theme-spectrolite.css?v=0.44.55"><script src="./avatar-roster-v1.js?v=0.44.55"></script><script src="./stride-muscle-zone-data.js?v=2"></script><script src="./stride-muscle-zone-display.js?v=2"></script><script src="./stride-session-ui.js?v=0.44.53"></script><link rel="stylesheet" href="./stride-home-card.css?v=1.0.3"><script src="./stride-home-card-roster.js?v=1.0.3"></script><script src="./stride-home-card.js?v=1.0.3"></script><script src="./onestride-journal-swipe.js?v=3"></script><script src="./onestride-local-sharing.js?v=3"></script><style>
 .routefinish:has(.stride-end-actions){display:block;max-height:100%;overflow:auto;overscroll-behavior:contain}
 .stride-end-actions{text-align:left;max-width:31rem;margin:.5rem auto 1rem}
 .stride-end-actions section{margin:.65rem 0;padding:.75rem;border-radius:1rem}
@@ -1212,11 +1212,11 @@ function programSessions(w){
  dlg.classList.remove('programoverview');
  dlg.innerHTML='<div class="programheader"><button aria-label="Retour au programme" onclick="programDialog()">‹</button><h2>Semaine '+(w+1)+' / '+p.weeks+'</h2></div><div class="pager">'+(w>0?btn('‹ Semaine précédente','programSessions('+(w-1)+')'):'<span></span>')+(w+1<p.weeks?btn('Semaine suivante ›','programSessions('+(w+1)+')'):'<span></span>')+'</div><p>'+esc(cyclePhase(p,w*p.frequency).label)+'</p>'+strideHomeProgramNote()+Array.from({length:p.frequency},(_,j)=>{
   const i=w*p.frequency+j,records=d.history.map((x,index)=>({x,index})).filter(({x})=>x.programId===p.id&&!x.supplemental&&journalSessionNumber(x)===i+1),done=records.filter(({x})=>sessionStatus(x)==='complete').at(-1),record=done||records.at(-1),active=d.active?.programId===p.id&&!d.active.supplemental&&d.active.sessionNumber===i+1?d.active:null,upcoming=!done&&i>=p.completed;
-  const preview=home&&upcoming&&!active?strideHomePreview(p,i):null;
+  const preview=upcoming&&!active?strideRouteProgramAt(p,i,strideRouteTarget()):null;
   const name=(home?(active?.sessionName||preview?.name):null)||record?.x.sessionName||sessionName(p,i),status=home&&active?'En cours':record&&(!home||done||!upcoming)?sessionStatusLabel(record.x):i<p.completed?'Réalisée':i===p.completed?'Prochaine':'Prévue';
   const recorded=record?(home&&!done&&upcoming?'<p>'+esc(sessionStatusLabel(record.x))+' · '+esc(record.x.sessionName||sessionName(p,i))+'</p>':'')+'<p>'+esc(journalExercises(record.x).filter(x=>x.status==='complete'||x.status==='partial').map(x=>E[x.k]?.[0]||x.k).join(' · ')||'Aucun exercice enregistré')+'</p>'+btn('Voir le journal','document.getElementById("programdialog").remove();show(\'history\');sessionDetail('+record.index+')'):'';
   const renderPlan=(plan)=>plan.map(k=>stridePreviewExercise(k)).join('');
-  const next=home&&active?renderPlan(active.plan):upcoming&&(home||!record)?(record?'<h4>Nouvelle tentative</h4>':'')+(preview?.warnings.length?'<p class="coachnote">'+esc(preview.warnings.join(' '))+'</p>':'')+renderPlan(preview?.plan||stridePreview(p,i))+'<small>Prévision ajustable selon la durée et les bilans.</small>':'';
+  const next=home&&active?renderPlan(active.plan):upcoming&&(home||!record)?(record?'<h4>Nouvelle tentative</h4>':'')+(preview?.warnings?.length?'<p class="coachnote">'+esc(preview.warnings.join(' '))+'</p>':'')+renderPlan(preview?.plan||stridePreview(p,i))+'<small>Prévision ajustable selon la durée et les bilans.</small>':'';
   return '<section><h3>Séance '+(i+1)+' · '+esc(name)+' · '+esc(status)+'</h3>'+recorded+next+'</section>';
  }).join('')+btn('Retour au programme','programDialog()');
 }
@@ -1548,8 +1548,16 @@ function animatePower(from,to){cancelAnimationFrame(powerAnimation);let c=docume
 function strideRouteFixed(k){
  return ['strideWarm','strideCool'].includes(k)||String(k).startsWith('strideVid')||(isTimed(k)&&!strideTimedSeries(k));
 }
-function strideRouteRegion(k){
+function strideRouteMuscle(k){
  const area=strideOncePlain(E[k]?.[1]||'');
+ if(/\bdos\b|dorsaux/.test(area))return 'dos';
+ if(/epaule/.test(area))return 'epaules';
+ if(/pec/.test(area))return 'pectoraux';
+ return area||'autres';
+}
+function strideRouteBlock(muscle){return /biceps|triceps|bras/.test(muscle)?'bras':muscle}
+function strideRouteRegion(k){
+ const area=strideRouteMuscle(k);
  if(/pec|\bdos\b|dorsaux|biceps|triceps|epaule|bras/.test(area))return 0;
  if(/cuisse|fessier|mollet|hanche|jambe|adduct|abduct/.test(area))return 1;
  return 2;
@@ -1567,13 +1575,24 @@ function strideRouteTarget(){
  const template=document.createElement('template');template.innerHTML=routeDuration();
  return Number(template.content.querySelector('select')?.value)||strideDefaultDuration();
 }
+function strideRouteProgramAt(program,i,target){
+ const p={...program,completed:i};
+ const spec=strideAtHome()||strideJunior()?strideHomePreview(program,i,target):coachPrescription(target,p);
+ return strideRouteOrdered(spec,strideRouteProgramKey(p,target),strideRouteFull(spec));
+}
 function strideRouteOrdered(spec,key,group){
  if(!spec?.valid||!spec.plan?.length)return spec;
  let plan=[...spec.plan];
  const indices=plan.flatMap((k,i)=>strideRouteFixed(k)?[]:[i]);
- if(group&&!Object.keys(spec.videoMeta||{}).length){
-  const sorted=indices.map(i=>plan[i]).sort((a,b)=>strideRouteRegion(a)-strideRouteRegion(b));
-  indices.forEach((i,j)=>{plan[i]=sorted[j]});
+ if(group!=='preserve'&&!Object.keys(spec.videoMeta||{}).length){
+  const blocks=new Map(), muscles=new Map();
+  const sorted=indices.map((i,order)=>{
+   const k=plan[i],muscle=strideRouteMuscle(k),block=strideRouteBlock(muscle);
+   if(!blocks.has(block))blocks.set(block,order);
+   if(!muscles.has(muscle))muscles.set(muscle,order);
+   return {k,region:group===true?strideRouteRegion(k):0,block:blocks.get(block),muscle:muscles.get(muscle),order};
+  }).sort((a,b)=>a.region-b.region||a.block-b.block||a.muscle-b.muscle||a.order-b.order);
+  indices.forEach((i,j)=>{plan[i]=sorted[j].k});
  }
  const order=d.strideSessionOrders?.[key];
  if(Array.isArray(order)&&order.length===indices.length&&new Set(order).size===indices.length&&indices.every(i=>order.includes(plan[i])))
@@ -1676,8 +1695,7 @@ function strideUpcomingSession(i=d.program?.completed){
  const dlg=document.createElement('dialog');dlg.id='strideUpcomingSession';
  const target=strideRouteTarget();
  const key=strideRouteProgramKey(p,target);
- const original=strideAtHome()||strideJunior()?strideHomePreview(current,i,target):coachPrescription(target,p);
- const spec=strideRouteOrdered(original,key,strideRouteFull(original));
+ const spec=strideRouteProgramAt(current,i,target);
  const editable=spec.plan?.filter(k=>!strideRouteFixed(k)).length>1;
  const est=strideEstimateTarget(spec,target);
  const entries=strideRouteRows(spec,editable);
