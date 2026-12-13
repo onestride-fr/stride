@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.46",
+  "currentVersion": "1.0.47",
   "entries": [
+    {
+      "version": "1.0.47",
+      "displayVersion": "1.0.47",
+      "summary": [
+        "Retirer un objectif complémentaire ne rouvre plus le menu de sélection. Aucun changement de programme."
+      ]
+    },
     {
       "version": "1.0.46",
       "displayVersion": "1.0.46",
