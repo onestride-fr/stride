@@ -6,6 +6,10 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 const variants={
+ 'gold-h:row':{"file":"gold-h-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage horizontal appuyé : pieds et support fixes."},
+ 'gold-h:press':{"file":"gold-h-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé assis : poignées à hauteur de poitrine et appuis fixes."},
+ 'gold-h:shoulder':{"file":"gold-h-shoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules : même machine, poignées poussées au-dessus de la tête."},
+ 'gold-h:lat':{"file":"gold-h-lat-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage vertical : barre de la même poulie devant la poitrine."},
  'rose-f:sledpush':{"file":"rose-f-sledpush-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée du traîneau : même traîneau et appuis successifs naturels."},
  'rose-f:cablefly':{"file":"rose-f-cablefly-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Écartés aux câbles : câble de chaque côté, appuis constants."},
  'rose-f:assistdip':{"file":"rose-f-assistdip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dips assistés : même machine, genoux en appui sur le coussin."},
