@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.30",
+  "currentVersion": "1.0.31",
   "entries": [
+    {
+      "version": "1.0.31",
+      "displayVersion": "1.0.31",
+      "summary": [
+        "L’accueil, les écrans de profil et le titre utilisent le nom OneStride Démo."
+      ]
+    },
     {
       "version": "1.0.30",
       "displayVersion": "1.0.30",
