@@ -211,7 +211,7 @@ function strideDemoAnswerShare(id,accept){
  try{persistProfiles()}catch{Object.assign(x,previous);if(!Object.hasOwn(previous,'answered'))delete x.answered;return alert('Impossible d’enregistrer ta réponse sur cet appareil.')}
  document.getElementById('strideShareInvite')?.remove();
  document.getElementById('strideSharePreview')?.close();
- if(accept)show('home');else render();
+ if(accept)strideSharedHomeSet(x.id);else render();
 }
 function strideDemoRemoveRefusal(id){
  const x=strideDemoFindShare(id);
@@ -224,10 +224,10 @@ function strideDemoRemoveRefusal(id){
 function strideDemoReadyCards(){
  return strideDemoShares().filter(x=>x.status==='accepted').map(x=>
   '<section class="journey-summary"><small>HORS PROGRAMME</small><h2>Séance ponctuelle partagée avec '+esc(x.senderName)+'</h2>'+
-  '<p>≈ '+Math.round(x.plan.duration)+' min</p>'+
+  '<p>'+esc(strideSharedDurationText(x.plan.target,Math.round(x.plan.duration)))+'</p>'+
   btn('Voir les exercices','strideDemoPreviewShare("'+x.id+'")')+
   (d.active?'<p>Termine ta séance en cours pour commencer celle-ci.</p>':
-   btn('Commencer la séance partagée','strideDemoStartShare("'+x.id+'")',true))+'</section>').join('');
+   btn('Afficher sur l’accueil','strideSharedHomeSet("'+x.id+'")'))+'</section>').join('');
 }
 function strideDemoPreviewShare(id){
  const x=strideDemoFindShare(id);
@@ -239,8 +239,8 @@ function strideDemoPreviewShare(id){
  const spec=strideRouteOrdered({...x.plan,valid:true},key,'preserve');
  const editable=x.status==='accepted'&&!d.active&&spec.plan.filter(k=>!strideRouteFixed(k)).length>1;
  const entries=strideRouteList(strideRouteRows(spec,editable),editable);
- dlg.innerHTML='<h2>Séance ponctuelle partagée</h2><p>Par '+esc(x.senderName)+' · ≈ '+Math.round(x.plan.duration)+' min</p>'+entries+
-  (x.status==='refused'?btn('Accepter','strideDemoAnswerShare("'+id+'",true)',true):!d.active?btn('Commencer la séance partagée','strideDemoStartShare("'+id+'")',true):'')+
+ dlg.innerHTML='<h2>Séance ponctuelle partagée</h2><p>Par '+esc(x.senderName)+' · '+esc(strideSharedDurationText(x.plan.target,Math.round(x.plan.duration)))+'</p>'+entries+
+  (x.status==='refused'?btn('Accepter','strideDemoAnswerShare("'+id+'",true)',true):'')+
   btn('Fermer','this.closest("dialog").close()');
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.append(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();
 }
@@ -257,7 +257,7 @@ function strideDemoStartShare(id){
   const personal=stridePrefillLastSet(k);
   if(Number.isFinite(personal?.kg))details[k].onceKg=personal.kg;
  }
- d.active={once:{focus:spec.focus,easy:spec.easy,effort:spec.effort,effortApplied:spec.effortApplied,shared:true,incomingId:id},supplemental:true,
+ d.active={sharedPeer:x.senderName,once:{focus:spec.focus,easy:spec.easy,effort:spec.effort,effortApplied:spec.effortApplied,shared:true,incomingId:id},supplemental:true,
   coachNotes:[],plan:[...spec.plan],originalPlan:[...spec.plan],originalPrescription:structuredClone(details),prescription:details,sessionKind:spec.kind,
   sessionName:'Séance ponctuelle partagée',videoMeta:structuredClone(spec.videoMeta),i:0,s:0,logs:[],start:Date.now(),mins:spec.duration,
   targetMinutes:spec.target,plannedMinutes:spec.duration,gym:gymName(),rest:0,skips:[],deferred:[],programId:null,sets:2};

@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.21",
+  "currentVersion": "1.0.22",
   "entries": [
+    {
+      "version": "1.0.22",
+      "displayVersion": "1.0.22",
+      "summary": [
+        "Une séance partagée acceptée utilise la carte habituelle sur l’accueil. Accepter ou vérifier les exercices ne lance pas l’entraînement.",
+        "Les nouvelles invitations conservent le temps choisi et distinguent la durée estimée. Le départ reste le bouton « C’est parti ».",
+        "Le Journal et le bilan identifient aussi les séances partagées annulées."
+      ]
+    },
     {
       "version": "1.0.21",
       "displayVersion": "1.0.21",
