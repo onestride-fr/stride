@@ -518,6 +518,8 @@ let localEngine;
 /* One-off sessions: never swap out the current programme or its goals. */
 const strideOnceGoals={balanced:'Corps entier',legs:'Bas du corps',glutes:'Fessiers',upper:'Haut du corps',chest:'Pectoraux',back:'Dos',arms:'Bras',shoulders:'Épaules',core:'Abdos et gainage',endurance:'Cardio',mobility:'Mobilité'};
 const strideOnceEfforts={easy:'Douce',normal:'Habituelle',push:'Soutenue ++',strong:'Très soutenue +++'};
+const strideOnceLevels={beginner:'Débutant / reprise',regular:'Régulier',advanced:'Expérimenté'};
+function strideOnceLevel(q){return !strideJunior()&&Object.hasOwn(strideOnceLevels,q?.level)?q.level:Object.hasOwn(strideOnceLevels,d.level)?d.level:'beginner';}
 function strideOnceEffort(q){return Object.hasOwn(strideOnceEfforts,q?.effort)?q.effort:q?.easy?'easy':'normal';}
 function strideOnceEffortLabel(q){return strideOnceEfforts[strideOnceEffort(q)];}
 const strideOnceNoArm=new Set(['bike','cardio','walkmill','mobilityHip','mobilityAnkle','strideMarch','strideSquat','glutebridge']);
@@ -534,6 +536,7 @@ function strideOnceDialog(){
  const check=(id,label,state)=>'<label class="stride-once-check"><input type="checkbox" id="'+id+'" '+(state?'checked':'')+'> '+label+'</label>';
  dlg.innerHTML='<h2>Séance ponctuelle</h2><div class="stride-once-fields"><p>Une séance hors programme. Choisis l’objectif ici et la durée sur l’accueil.</p>'+
  '<label>Objectif de cette séance<select id="onceFocus">'+Object.entries(strideOnceGoals).map(([v,n])=>'<option value="'+v+'" '+(q.focus===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+ (strideJunior()?'':'<label>Niveau pour cette séance<select id="onceLevel">'+Object.entries(strideOnceLevels).map(([v,n])=>'<option value="'+v+'" '+(strideOnceLevel(q)===v?'selected':'')+'>'+n+'</option>').join('')+'</select><small>Ce choix ne modifie pas ton programme.</small></label>')+
  '<label>Intensité<select id="onceEffort">'+(strideJunior()?['easy','normal']:['easy','normal','push','strong']).map(e=>'<option value="'+e+'" '+(strideOnceEffort(q)===e?'selected':'')+'>'+strideOnceEfforts[e]+'</option>').join('')+'</select></label>'+
  check('onceNoArm','Sans appui ni charge sur les bras',q.noArm)+
  check('onceNoJump','Sans sauts ni impacts',q.noJump)+
@@ -612,7 +615,7 @@ async function strideInterpretOnce(){
 function strideSaveOnce(){
  const dlg=document.getElementById('strideOnceDialog');if(!dlg||d.active||d.program?.trial)return;
  const field=id=>dlg.querySelector('#'+id), notes=field('onceNotes').value.trim().slice(0,220);
- const q={id:'once-'+Date.now(),focus:field('onceFocus').value,effort:field('onceEffort').value,easy:field('onceEffort').value==='easy',noArm:field('onceNoArm').checked,noJump:field('onceNoJump').checked,notes};
+ const q={id:'once-'+Date.now(),focus:field('onceFocus').value,level:strideOnceLevel({level:field('onceLevel')?.value}),effort:field('onceEffort').value,easy:field('onceEffort').value==='easy',noArm:field('onceNoArm').checked,noJump:field('onceNoJump').checked,notes};
  const msg=strideOnceRead(strideOncePlain(notes),q,dlg.dataset.onceFocusEdited!=='yes');
  if(msg){field('onceStatus').hidden=false;field('onceStatus').textContent=msg;return;}
  q.duration=d.strideOnce?.duration||d.lastDuration||((strideAtHome()||strideJunior())?strideDefaultDuration():60);
@@ -639,6 +642,12 @@ function strideOnceAllowed(k,q){
  return true;
 }
 function strideOncePrescription(mins,q,preview=false){
+ const previous=d.level, level=strideOnceLevel(q);
+ if(strideJunior()||previous===level)return strideBuildOncePrescription(mins,q,preview);
+ try{d.level=level;return strideBuildOncePrescription(mins,q,preview);}
+ finally{d.level=previous;}
+}
+function strideBuildOncePrescription(mins,q,preview=false){
  const ready=readinessState(), msg='Aucun exercice correspondant à cet objectif avec tes restrictions, ton matériel et la durée choisie.';
  if(!coachScreenAllows(d.coachScreen)||ready.level==='stop')return {valid:false,plan:[],details:{},remaining:mins,warnings:['STRIDE suspend les nouvelles séances. Vérifie les restrictions du profil avant de reprendre.']};
  const lower=['legs','glutes'].includes(q.focus), upper=['upper','chest','back','arms','shoulders'].includes(q.focus);
@@ -652,7 +661,7 @@ function strideOncePrescription(mins,q,preview=false){
  finally{strideOncePlanning=prev;}
  // The final filter is also applied to replacements during the live workout.
  let plan=(spec.plan||[]).filter(k=>strideOnceAllowed(k,q)), details=Object.fromEntries(plan.map(k=>[k,{...spec.details[k]}]));
- if(q.easy)for(const k of plan){const x=details[k];if(!isTimed(k)){x.sets=1;x.minutes=doseCost(1,x.rest||90);}x.intensity='Allure douce et contrôlée. Garde une marge confortable.';}
+ if(effort==='easy')for(const k of plan){const x=details[k];if(!isTimed(k)&&strideJunior()){x.sets=1;x.minutes=doseCost(1,x.rest||90);}x.intensity=isTimed(k)?'Allure douce et confortable.':'Choisis une charge légère et arrête chaque série bien avant l’échec.';}
  const mayPush=stronger&&!strideJunior()&&d.level!=='beginner'&&!hardFatigue()&&!externalExposure(Date.now()).hard&&ready.factor===1&&eventContext(p).stage==='none'&&!spec.supplemental&&!['mobility','recovery'].includes(spec.kind)&&!q.noArm;
  let applied=false;
  for(const k of plan){
@@ -1105,7 +1114,8 @@ function strideSeriesBudget(p,pool,now,opts={}){
  // A regular workout prioritizes three sets on its main work over adding more exercises.
  const main=rows.filter(x=>!x.optional);
  if(preferThree)for(const row of main){if(main.filter(x=>x.n>0).length>=maxExercises)break;if(row.desired>=3&&fits(row,3))assign(row,3)}
- for(const row of main){if(main.filter(x=>x.n>0).length>=maxExercises)break;if(row.n)continue;const n=Math.min(2,row.desired);if(fits(row,n))assign(row,n)}
+ const threeAllocated=preferThree&&main.some(x=>x.n>=3);
+ for(const row of main){if(main.filter(x=>x.n>0).length>=maxExercises)break;if(row.n||(threeAllocated&&row.desired>=3))continue;const n=Math.min(2,row.desired);if(fits(row,n))assign(row,n)}
  if(!rows.some(x=>x.n)&&maxExercises>0){const first=rows.find(x=>!x.optional&&fits(x,1));if(first)assign(first,1)}
  let order=rows.filter(x=>x.n).sort((a,b)=>b.score-a.score);
  for(let round=0;round<3;round++)for(const row of order)if(row.n<row.desired&&fits(row,1))assign(row,1);
@@ -1441,7 +1451,7 @@ function stridePreviewPreparedOnce(){
  }).join(''):'';
  const dlg=document.createElement('dialog');dlg.id=dlgId;dlg.setAttribute('aria-labelledby','strideOncePreviewTitle');
  dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Fermer l’aperçu" onclick="this.closest(\'dialog\').close()">‹</button><h2 id="strideOncePreviewTitle">Séance ponctuelle · Aperçu</h2></header>'+
- '<p>'+esc(strideOnceGoals[q.focus]||'Séance ponctuelle')+' · '+esc(strideOnceEffortLabel(q))+'</p>'+
+ '<p>'+esc(strideOnceGoals[q.focus]||'Séance ponctuelle')+' · '+esc(strideOnceEffortLabel(q))+(strideJunior()?'':' · '+esc(strideOnceLevels[strideOnceLevel(q)]))+'</p>'+
  '<p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(spec.valid?' · ≈ '+Math.round(spec.duration)+' min prévues':'')+'</p>'+
  (entries?'<p>La séance n’est pas lancée. Touche un exercice pour voir ses consignes. Le coach peut ajuster la séance au départ.</p>'+entries:'<p>'+esc(spec.warnings?.[0]||'Aucun exercice compatible avec les réglages actuels.')+'</p>')+
  btn('Fermer','this.closest("dialog").close()');
