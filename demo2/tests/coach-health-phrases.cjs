@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=process.argv[2]||process.cwd(),test=process.argv[3]!=='compare';
+const root=process.argv[2]||path.resolve(__dirname,'..'),test=process.argv[3]!=='compare';
 const {inspect}=require(path.resolve(root,'stride-coach-safety.js'));
 const cases=[
  ['Ma cheville est gonflée depuis hier',true],

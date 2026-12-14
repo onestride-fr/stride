@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.58",
+  "currentVersion": "1.0.59",
   "entries": [
+    {
+      "version": "1.0.59",
+      "displayVersion": "1.0.59",
+      "summary": [
+        "Le bilan reconnaît les mêmes signes de douleur que les Objectifs. Une douleur signalée ne valide pas l’étape ni ne permet de reprendre cette séance ; les séries réalisées restent au journal. Indiquer qu’on n’a pas mal ou qu’on a des courbatures ordinaires ne déclenche pas ce garde-fou."
+      ]
+    },
     {
       "version": "1.0.58",
       "displayVersion": "1.0.58",
