@@ -67,6 +67,16 @@ async function seed(){
  assert.equal(await ev('JSON.stringify(pairNativeFixture.get())'),stock);
  await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');
  await head('Développé');assert(await ev("!document.getElementById('strideWorkSetAction')"));
+ // A synthetic quota failure cannot move the phase, write logs or queue
+ // a backup receipt. The user can retry in the same page after recovery.
+ const beforeFailure=await ev('localStorage.getItem(profileKey)');
+ const receiptsBefore=await ev('pairNativeFixture.backupWitness().length');
+ await ev('window.pairFailWrite=true');await log(10,22);
+ await wait("document.querySelector('[data-pair-message]')?.textContent.length>0");
+ assert.equal(await ev('localStorage.getItem(profileKey)'),beforeFailure);
+ assert.equal(await ev('pairNativeFixture.backupWitness().length'),receiptsBefore);
+ assert.equal(await record(),'[]');await head('Développé');
+ await ev('window.pairFailWrite=false');
  // Two tabs view the same active revision and submit simultaneously.
  // One profile/exercise set must be stored, regardless of which wins.
  const target=await ask('Target.createTarget',{url:uri});
@@ -87,6 +97,19 @@ async function seed(){
  await wait("JSON.parse(localStorage.getItem(profileKey)).items['pair-fixture'].data.active.logs.length===1");
  await sleep(200);
  assert(await ev("JSON.parse(localStorage.getItem(profileKey)).items['pair-fixture'].data.active.logs.length===1"));
+
+ // Exercise the real synchronous persistProfiles path from the losing
+ // tab. No stale preference write may erase the winning workout or
+ // enqueue a synthetic backup. Test both outcomes without assuming winner.
+ const r1=await ev('d.active.logs.length'),r2=await ev2('d.active.logs.length');
+ assert.deepEqual([r1,r2].sort(),[0,1]);
+ const stale=r1===0?ev:ev2,winner=r1===1?ev:ev2;
+ const witnessBefore=await stale('pairNativeFixture.backupWitness().length');
+ const winnerBytes=await winner('localStorage.getItem(profileKey)');
+ assert.equal(await winner('pairNativeFixture.backupWitness().at(-1)'),winnerBytes);
+ assert.equal(await stale('pairNativeFixture.tryStaleStockWrite()'),'InvalidStateError');
+ assert.equal(await stale('pairNativeFixture.backupWitness().length'),witnessBefore);
+ assert.equal(await winner('localStorage.getItem(profileKey)'),winnerBytes);
  ws2.close();await ask('Target.closeTarget',{targetId:target.targetId});
  await nav();await ev('show("train")');await head('Transition');const previous=await record();
  assert.equal(JSON.parse(previous).length,1);await ev('log()');assert.equal(await record(),previous);
@@ -94,6 +117,10 @@ async function seed(){
  // and prototype bundle must both be loaded from the local service worker.
  offline=true;await nav();await ev('show("train")');await head('Transition');
  assert.equal(await record(),previous);
+ // Navigate away from training and back while offline through the
+ // ordinary page router; the active phase and recorded set are durable.
+ const away=await ev("(()=>{const raw=localStorage.getItem(profileKey);show('home');show('train');return raw===localStorage.getItem(profileKey);})()");
+ assert.equal(away,true);await head('Transition');assert.equal(await record(),previous);
  assert(await ev("document.querySelector('[data-pair-action=continue]').disabled"));
  await clk(31000);await wait("!document.querySelector('[data-pair-action=continue]').disabled");
  await press('[data-pair-action=continue]');await head('Tirage');
@@ -140,6 +167,6 @@ async function seed(){
   assert.equal(stoppedLog.resume,false);
  }
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,offlineReload:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});

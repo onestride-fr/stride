@@ -3,6 +3,27 @@
 const {install}=require('./native-fixture-runtime.cjs');
 const active=()=>d.active;
 const ownProfile=()=>profiles.current==='pair-fixture';
+// Fixture transaction witness: regular writes from an older tab must
+// not silently replace a newer paired session. Keep the existing app's
+// sync functions disconnected here; the witness queue is synthetic.
+const readRaw=()=>localStorage.getItem(profileKey);
+let observedRaw=readRaw();
+const backupWitness=[];
+function notePersisted(raw){
+ observedRaw=raw;
+ backupWitness.push(raw);
+}
+const stockPersistProfiles=persistProfiles;
+persistProfiles=function(){
+ if(!ownProfile())return stockPersistProfiles();
+ const raw=readRaw();
+ if(raw!==observedRaw)throw new DOMException('Une version plus récente du profil est ouverte. Recharge cet onglet.', 'InvalidStateError');
+ const result=stockPersistProfiles();
+ const committed=readRaw();
+ if(committed!==raw)notePersisted(committed);
+ return result;
+};
+
 const eligible=(k,action,a)=>{
  if(!ownProfile()||!['none','cleared'].includes(d.coachScreen)||readinessState().factor!==1||
     hardFatigue(Date.now())||!!strideRecentDistress()||!!strideRecentHealthSignal(Date.now())||
@@ -49,7 +70,7 @@ const storeAPI={
  withLock:task=>navigator.locks.request(profileKey+':pair-fixture',task),
  write(text,next,data){
   if(window.pairFailWrite)throw new DOMException('Stockage de test indisponible','QuotaExceededError');
-  localStorage.setItem(profileKey,text);profiles=next;d=data;
+  localStorage.setItem(profileKey,text);profiles=next;d=data;notePersisted(text);
  }
 };
 const integration=install(storeAPI,runtime);
@@ -73,6 +94,14 @@ strideFinishExerciseRest=function(a,repaint){
 };
 window.pairNativeFixture={
  get:()=>structuredClone(d),
+ backupWitness:()=>structuredClone(backupWitness),
+ tryStaleStockWrite(){
+  const previous=d.name;
+  try{d.name='Écriture fictive obsolète';persistProfiles();return 'saved';}
+  catch(e){return e.name;}
+  finally{d.name=previous;}
+ },
+
  refresh:()=>render(),
  inventory(present,absent){
   if(!ownProfile())return;
