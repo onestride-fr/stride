@@ -15,18 +15,19 @@ function isolatedProfileStore(api){
   seen.set(version,{...cur,activeJSON:JSON.stringify(cur.active)});
   return {version,active:structuredClone(cur.active)};
  }
- function compareAndSet(version,active){
+ function compareAndSet(version,active,beforeCommit){
   // If the caller shares storage between tabs, use its lock and recheck
   // inside it. The standalone in-memory fixture can run synchronously.
-  return typeof api.withLock==='function'?api.withLock(()=>commit(version,active)):commit(version,active);
+  return typeof api.withLock==='function'?api.withLock(()=>commit(version,active,beforeCommit)):commit(version,active,beforeCommit);
  }
- function commit(version,active){
+ function commit(version,active,beforeCommit){
   const first=seen.get(version);seen.delete(version);
   if(!first||!active)return false;
   const cur=api.read();
   if(cur.id!==api.fixtureId||cur.raw!==first.raw||cur.profile!==first.profile||
      JSON.stringify(cur.active)!==first.activeJSON||cur.active.start!==active.start||
      cur.active.programId!==active.programId||cur.active.gym!==active.gym)return false;
+  if(beforeCommit&&!beforeCommit(cur.active))return false;
   const data={...cur.profile.data,active};
   if(['pain','unusual_symptom'].includes(active.pairStopReason)){
    const k=first.active.plan[first.active.i],at=active.stoppedAt;

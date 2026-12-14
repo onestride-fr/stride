@@ -83,6 +83,7 @@ function mount(root,store,options){
    const ul=element(body,'ul','');
    for(const row of state.remaining)element(ul,'li',(labels[row.key]||'Mouvement')+' : '+row.count+' série(s) restante(s)');
    act(body,'separate','Le poste est disponible · reprendre',{type:'finish_separately'});
+   if(state.replacement)act(body,'replace','Presse à pectoraux libre · remplacer les séries restantes',{type:'replace_unfinished',key:state.replacement.key});
    act(body,'stop','Arrêter la séance',{type:'stop'});return;
   }
   const title=state.kind==='paused'?'Bloc en pause':state.kind==='transition'?'Transition':state.kind==='rest'?'Récupération du bloc':labels[state.key]||'Mouvement';

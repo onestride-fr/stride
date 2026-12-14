@@ -106,3 +106,21 @@ once, even on a repeated save call. Strength set-count totals reconcile;
 legacy volume convention is not redefined. This supplements the prior partial
 and blocked scenarios without claiming an equivalent replacement, device
 synchronisation, production admission, real-phone validation or deployment.
+
+### Poste occupé : sortie du biset avec remplacement limité
+
+Après un tour déjà enregistré, si le développé haltères devient occupé, le
+prototype local peut proposer la presse à pectoraux confirmée dans la salle.
+Les séries validées restent associées à leur exercice et à leur charge. Seules
+les séries non faites sont transférées dans le parcours classique ; le compteur
+du tirage unilatéral n'est pas réinitialisé et la charge des haltères n'est pas
+reportée sur la presse. Même groupe cible, mouvement de poussée horizontale,
+même format de répétitions, budget restant vérifié avec la règle de remplacement
+native. Le poste est recontrôlé à la confirmation et avant l'écriture sous
+verrou. N'ajoute aucun matériel et ne signale rien à la salle.
+
+Pas d'alternative implicite si le tirage unilatéral est bloqué ou si le poste
+n'est pas confirmé. Aucun remplacement n'est publié. La validation couvre un
+scénario synthétique Chromium, y compris poste retiré après affichage de l'offre,
+échec d'écriture, conservation des séries, rechargement et première série avec
+la presse. Ni synchronisation réelle ni téléphone physique validés.

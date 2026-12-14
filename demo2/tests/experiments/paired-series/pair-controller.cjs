@@ -23,15 +23,34 @@ function describe(active,now){
   totalSeconds:timerMax/1000,repsTarget:String(active.prescription?.[machine.KEYS[pair.next]]?.reps||'')
  };
 }
-function create(store,{clock,eligible}={}){
+// A deliberately narrow one-way fallback: a bilateral horizontal press
+// may replace only the unfinished bilateral press, never the unilateral row.
+function ordinaryReplacement(active,eligible,resolve){
+ const remaining=active?.coachPairReview?.remaining;
+ if(!Array.isArray(remaining)||remaining.length<1||remaining.length>2)return null;
+ const [first,...rest]=remaining, source=active.prescription?.dbpress;
+ if(first?.key!=='dbpress'||first.unavailable!==true||active.plan?.[active.i]!=='dbpress'||
+    !Number.isSafeInteger(active.s)||active.s<0||first.nextSet!==active.s+1||
+    !Number.isSafeInteger(first.count)||first.count<1||first.count!==source?.sets-active.s||
+    active.plan.includes('press')||active.logs?.some(x=>x?.k==='press')||
+    rest.some(x=>x?.key!=='dbrow'||x.unavailable===true||!eligible(x.key,'replace_unfinished',active))||
+    !eligible('press','replace_unfinished',active))return null;
+ const c=resolve(active);
+ if(c?.key!=='press'||c.dose?.sets!==first.count||!/^[0-9]+(?:[–-][0-9]+)?$/.test(String(c.dose.reps))||
+    !Number.isFinite(c.dose.minutes)||c.dose.minutes<=0||c.dose.minutes>source.minutes)return null;
+ return c;
+}
+function create(store,{clock,eligible,resolveReplacement=()=>null}={}){
  if(!store||typeof store.read!=='function'||typeof store.compareAndSet!=='function'||
     typeof clock!=='function'||typeof eligible!=='function')throw TypeError('isolated store, clock and eligibility required');
  let changePending=false;
  const rejected=reason=>({ok:false,reason});
- const allowed=new Set(['set','pause','resume','continue','continue_early','pain','unusual_symptom','equipment_unavailable','finish_separately','leave','stop']);
+ const allowed=new Set(['set','pause','resume','continue','continue_early','pain','unusual_symptom','equipment_unavailable','finish_separately','replace_unfinished','leave','stop']);
  async function view(){
   const packet=await store.read();
-  return describe(packet?.active,clock());
+  const screen=describe(packet?.active,clock());
+  const replacement=screen?.kind==='review'&&ordinaryReplacement(packet.active,eligible,resolveReplacement);
+  return replacement?{...screen,replacement:{key:replacement.key,count:replacement.dose.sets}}:screen;
  }
  async function dispatch(ticket,event){
   if(changePending)return rejected('pending_write');
@@ -40,12 +59,28 @@ function create(store,{clock,eligible}={}){
   try{
    const packet=await store.read(),active=packet?.active,now=clock(),screen=describe(active,now);
    if(!screen?.ticket||screen.ticket!==ticket)return rejected('stale_view');
-   let next,action;
+   let next,action,beforeCommit;
    if(screen.kind==='review'){
     const remaining=active.coachPairReview.remaining;
     if(event.type==='finish_separately'){
      if(!remaining.every(({key})=>machine.KEYS.includes(key)&&eligible(key,event.type,active)))return rejected('station_not_ready');
      next={...active};delete next.coachPairReview;
+     action='ordinary';
+    }else if(event.type==='replace_unfinished'){
+     const choice=ordinaryReplacement(active,eligible,resolveReplacement);
+     if(!choice||event.key!==choice.key)return rejected('station_not_ready');
+     const dose={...choice.dose};delete dose.onceKg;
+     next={...active,plan:[...active.plan],s:0,pendingSets:{...active.pendingSets},
+      prescription:{...active.prescription,[choice.key]:dose},
+      originalPrescription:{...active.originalPrescription,[choice.key]:{...dose}},
+      temporaryUnavailable:[...new Set([...(active.temporaryUnavailable||[]),'dbpress'])],
+      skipEvents:[...(active.skipEvents||[]),{k:'dbpress',reason:'still_occupied',note:'Poste toujours occupé',
+       replacement:choice.key,completed:active.s,date:now}]};
+     beforeCommit=live=>{
+      const current=ordinaryReplacement(live,eligible,resolveReplacement);
+      return current?.key===choice.key&&JSON.stringify(current.dose)===JSON.stringify(choice.dose);
+     };
+     next.plan[active.i]=choice.key;delete next.pendingSets.dbpress;delete next.coachPairReview;
      action='ordinary';
     }else if(['stop','pain','unusual_symptom'].includes(event.type)){
      next={...active,partial:true,rest:0,stoppedAt:now,pairStopReason:event.type};delete next.coachPairReview;
@@ -62,7 +97,7 @@ function create(store,{clock,eligible}={}){
     if(outcome.needsReview)next.coachPairReview={id:screen.ticket+':review',remaining:structuredClone(outcome.remaining)};
     if(action==='stop')next.pairStopReason=event.type;
    }
-   if(!await store.compareAndSet(packet.version,next))return rejected('storage_conflict');
+   if(!await store.compareAndSet(packet.version,next,beforeCommit))return rejected('storage_conflict');
    return {ok:true,action,view:describe(next,now)};
   }catch{return rejected('storage_failed');}
   finally{changePending=false;}

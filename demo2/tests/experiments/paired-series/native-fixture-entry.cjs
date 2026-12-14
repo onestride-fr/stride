@@ -33,7 +33,15 @@ const eligible=(k,action,a)=>{
  return true;
 };
 const runtime={
- root:app,active,page:()=>page,clock:Date.now,eligible,media:key=>art(key),ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.114'&&
+ root:app,active,page:()=>page,clock:Date.now,eligible,media:key=>art(key),
+ resolveReplacement(a){
+  if(!ownProfile()||runtime.active()?.start!==a.start||!strideEquivalentFormat('dbpress','press')||
+     strideRouteMuscle('dbpress')!==strideRouteMuscle('press')||
+     (a.temporaryUnavailable||[]).includes('press')||(a.busyAlternativeExclusions||[]).includes('press')||
+     a.occupiedGroupStage?.press)return null;
+  const dose=strideReplacementDose('dbpress','press',a.prescription.dbpress,a.s);
+  return dose?{key:'press',dose}:null;
+ },ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.114'&&
   !active().pairLeftAt&&['dbpress','dbrow'].every(k=>eligible(k,'attach',active())),
  context(a,station){
   return {now:Date.now(),program:d.program,history:d.history,dayKey:localDay,healthEvidence:strideHistoryHealthSignal,
