@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.118",
+  "currentVersion": "1.0.119",
   "entries": [
+    {
+      "version": "1.0.119",
+      "displayVersion": "1.0.119",
+      "summary": [
+        "Dans Parcours, l’aperçu d’une séance de répartition distingue les exercices ciblés, les muscles qui participent et les zones non couvertes dans cette séance, selon le plan réellement proposé."
+      ]
+    },
     {
       "version": "1.0.118",
       "displayVersion": "1.0.118",

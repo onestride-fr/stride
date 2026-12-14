@@ -71,3 +71,5 @@ require('./coach-home-force.cjs');
 require('./coach-home-forecast.cjs');
 
 require('./coach-ppl-coverage.cjs');
+
+require('./coach-session-muscle-story.cjs');
