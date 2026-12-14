@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.164",
+  "currentVersion": "1.0.165",
   "entries": [
+    {
+      "version": "1.0.165",
+      "displayVersion": "1.0.165",
+      "summary": [
+        "Lors de la restauration d’un seul profil, si le stockage est plein ou indisponible, la Démo garde les données précédentes et indique que l’import n’a pas abouti."
+      ]
+    },
     {
       "version": "1.0.164",
       "displayVersion": "1.0.164",

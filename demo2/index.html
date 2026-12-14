@@ -4538,7 +4538,13 @@ async function restore(input){
   if(!profiles.current)return alert('Cette ancienne sauvegarde contient un seul profil. Crée un profil, puis restaure le fichier depuis le menu.');
   if(!strideBackupKindAllowed(x.kind))throw Error('Type de sauvegarde inconnu');
   const data=strideBackupData(x.data);
-  if(confirm('Remplacer uniquement les données du profil actif ?')){d=data;save();render()}
+  if(confirm('Remplacer uniquement les données du profil actif ?')){
+   if(atStart!==profiles.current||d.active)return alert('Termine la séance ou reviens au profil d’origine avant de restaurer.');
+   const next={...profiles,items:{...profiles.items,[atStart]:{...profiles.items[atStart],data}}};
+   try{localStorage.setItem(profileKey,JSON.stringify(next))}
+   catch(e){alert('Restauration impossible : stockage indisponible ou plein. Tes données précédentes ont été conservées.');return}
+   profiles=next;d=next.items[atStart].data;render();
+  }
  }catch(e){alert(e?.name==='QuotaExceededError'?'Stockage plein. Aucun profil ajouté.':'Sauvegarde incompatible. Aucun profil ajouté.')}
  finally {if('value' in input)input.value='';}
 }

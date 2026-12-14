@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.165
+
+- Lors de la restauration d’un seul profil, si le stockage est plein ou indisponible, la Démo garde les données précédentes et indique que l’import n’a pas abouti.
+
 ## V1.0.164
 - Coach 0.3.114 : Sur certains cycles Force en salle, le Coach alterne séries courtes et séries de technique sur un même appareil déjà maîtrisé. Il conserve les séries et le repos, ne monte pas la charge automatiquement et revient au plan habituel si les deux créneaux ne conviennent pas.
 
