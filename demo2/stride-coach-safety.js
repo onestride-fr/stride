@@ -1,4 +1,4 @@
-/* Coach safety v1: local French intake triage, never a diagnosis or clearance. */
+/* Coach safety: local French intake triage, never a diagnosis or clearance. */
 (function (root) {
  'use strict';
  const normalize = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
@@ -25,7 +25,16 @@
    chest:/\b(?:(?:mal|douleurs?|pression|oppression|serre|gene)\s+(?:(?:dans|sur)\s+la|a\s+la|au|dans\s+le|de\s+la)\s+(?:poitrine|thorax|coeur)|(?:poids|etau|barre|serrement)\s+(?:(?:sur|dans|en\s+travers\s+de)\s+la\s+poitrine|sur\s+le\s+thorax)|(?:poitrine|thorax)\s+(?:me\s+)?serre|(?:(?:ca|cela)\s+)?m[' ]?ecrase\s+la\s+poitrine|douleurs?\s+thoraciques?|oppression\s+thoracique)\b/,
    faint:/\b(?:(?:perdu|perds|perdais)\s+connaissance|perte\s+de\s+connaissance|je\s+me\s+suis\s+evanoui\w*|(?:tombe[e]?|tomber)\s+dans\s+les\s+pommes|(?:j'\s*ai|j\s+ai|g)\s+(?:fait|eu)\s+une\s+syncope)\b/
  };
+ // French reports of a tight chest and inability to catch one's breath.
+ // Match a reported symptom, not gym vocabulary ("prise serrée", "souffle").
+ const chestArea=String.raw`(?:poitrine|thorax|cage\s+thoracique)`;
+ const chestState=String.raw`(?:oppresse[e]?|comprime[e]?|serre[e]?)`;
+ const breathAction=String.raw`(?:respirer|inspirer|reprendre\s+(?:(?:mon|son)\s+souffle|ma\s+respiration)|retrouver\s+(?:mon|son)\s+souffle)`;
+ const reportedChest=new RegExp(String.raw`\b(?:(?:j'\s*ai|j\s+ai|g|j'\s*avais|j'\s*ai\s+eu)\s+(?:le|la|mon|ma)\s+${chestArea}\s+(?:(?:tres|toute?|comme)\s+){0,2}${chestState}|(?:mon|ma)\s+${chestArea}\s+(?:(?:est|etait|reste|restait|se)\s+)?(?:(?:tres|toute?|comme)\s+){0,2}${chestState}|(?:ca|cela)\s+me\s+(?:comprime|serre|oppresse)\s+(?:la|le)\s+${chestArea}|(?:ca|cela)\s+se\s+serre\s+(?:dans|sur)\s+(?:la|le|ma|mon)\s+${chestArea})\b`);
+ const reportedBreathing=new RegExp(String.raw`\b(?:(?:je\s+)?(?:n'\s*)?arrive\s+(?:pas|plus)\s+a|(?:je\s+)?(?:ne\s+)?peux\s+(?:pas|plus)|(?:j'\s*ai|j\s+ai|g)\s+du\s+mal\s+a|impossible\s+de)\s+${breathAction}\b`);
  const distressDenials=[
+   new RegExp(String.raw`\b(?:(?:je\s+)?(?:n'\s*)?(?:ai|avais)\s+(?:pas|plus|jamais)\s+(?:le|la|mon|ma)\s+${chestArea}\s+${chestState}|(?:mon|ma)\s+${chestArea}\s+(?:(?:n'\s*)?(?:est|etait)|ne\s+reste)\s+(?:pas|plus|jamais)\s+(?:tres\s+)?${chestState}|(?:ca|cela)\s+(?:ne\s+)?me\s+(?:comprime|serre|oppresse)\s+(?:pas|plus|jamais)\s+(?:la|le)\s+${chestArea})\b`,'g'),
+   new RegExp(String.raw`\b(?:(?:je\s+)?(?:n'\s*)?(?:ai|avais)\s+(?:pas|plus|jamais)\s+(?:de|du)\s+|(?:aucun[e]?|pas\s+de|sans)\s+)(?:difficultes?|mal)\s+a\s+${breathAction}\b`,'g'),
    /\b(?:(?:je\s+)?(?:n'\s*)?(?:ai|avais)\s+(?:pas|plus|jamais)\s+(?:perdu\s+connaissance|(?:eu|fait)\s+(?:une|de)\s+syncope|(?:eu\s+)?(?:de\s+)?(?:difficultes?\s+a\s+respirer|du\s+mal\s+a\s+respirer))|(?:je\s+)?(?:ne\s+)?me\s+suis\s+(?:pas|jamais)\s+evanoui\w*|(?:je\s+)?(?:ne\s+)?respire\s+(?:pas|plus)\s+difficilement)\b/g,
    /\b(?:aucun[e]?|pas\s+de|sans)\s+(?:perte\s+de\s+connaissance|difficultes?\s+a\s+respirer|serrement\s+(?:(?:sur|dans)\s+la\s+poitrine|sur\s+le\s+thorax)|oppression\s+thoracique|douleurs?\s+thoraciques?|pression\s+sur\s+la\s+poitrine)\b/g,
    /\b(?:(?:je\s+)?(?:ne\s+)?suis\s+(?:pas|plus|jamais)\s+tombe[e]?\s+dans\s+les\s+pommes|(?:je\s+)?(?:ne\s+)?manque\s+(?:pas|plus)\s+d'air(?:\s+au\s+repos)?)\b/g
@@ -38,7 +47,8 @@
      if(!causal)return '';
      clause=clause.slice(causal.index+causal[0].length);
    }
-   for(const [kind,terms] of Object.entries(distressSignals))if(terms.test(clause))return kind;
+   for(const [kind,terms] of Object.entries(distressSignals))if(terms.test(clause)||
+     kind==='breathing'&&reportedBreathing.test(clause)||kind==='chest'&&reportedChest.test(clause))return kind;
    return '';
  }
  const prohibition = /\b(?:contre[ -]?indications?|interdiction\s+(?:de|du|d')\s*(?:sport|entrainement|effort)|(?:sport|entrainement|effort)\s+interdit|(?:ne\s+)?pas\s+(?:de\s+|d'\s*|du\s+|faire\s+(?:de\s+|d'\s*)?|reprendre\s+(?:le\s+|l'\s*)?|pratiquer\s+(?:de\s+|d'\s*)?)(?:sport|entrainement|effort)|repos\s+(?:strict|complet))\b/;
@@ -101,7 +111,7 @@
    const withoutDenials=distressDenials.reduce((clean,re)=>clean.replace(re,' '),text).replace(denial,' ').replace(jointDenial,' ').replace(/\s+/g,' ').trim();
    // A clearly dated antecedent and its following past-tense clause stay together
    // across a comma, without suppressing a later/current symptom after a contrast.
-   const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais)\b)/g,'$1 ');
+   const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais|(?:mon|ma)\s+(?:poitrine|thorax|cage thoracique)\s+(?:etait|restait))\b)/g,'$1 ');
    const ranks={none:0,denial:1,history:2,recovery:3,ambiguous:4,limitation:5,pain:6,review:7,stop:8};
    let kind=scopedSymptomDenial(text)?'ambiguous':withoutDenials!==text?'denial':'none';
    const raise=k=>{if(ranks[k]>ranks[kind])kind=k};

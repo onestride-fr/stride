@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.115",
+  "currentVersion": "1.0.116",
   "entries": [
+    {
+      "version": "1.0.116",
+      "displayVersion": "1.0.116",
+      "summary": [
+        "Le Coach reconnaît davantage de façons de dire que la poitrine se serre ou qu’il est impossible de reprendre son souffle. Il distingue ces signalements d’une négation explicite ou d’un essoufflement ordinaire après l’effort."
+      ]
+    },
     {
       "version": "1.0.115",
       "displayVersion": "1.0.115",
