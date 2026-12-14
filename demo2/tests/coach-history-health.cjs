@@ -1,10 +1,9 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=process.argv[2]||path.resolve(__dirname,'..'),s=fs.readFileSync(path.resolve(root,'index.html'),'utf8'),mod=require(path.resolve(root,'stride-coach-safety.js'));
-const fn=n=>s.match(new RegExp('function '+n+'\\([^\\n]*?\\)\\{[\\s\\S]*?\\n\\}'))[0];
 const context={strideCoachHealth:mod.inspect};
 vm.createContext(context);
-vm.runInContext(['strideFeedbackRequiresReview','strideInterruptedForHealth','strideHistoryHealthSignal'].map(fn).join('\n'),context);
+vm.runInContext(require('./coach-history-source.cjs')(s),context);
 for(const [event,expected] of [
  [null,false],[{logs:null,skipEvents:{}},false],[{logs:[null],skipEvents:[null]},false],
  [{logs:[{feel:'pain'}]},true],[{logs:[{reason:'pain'}]},true],[{logs:[{feel:'hard'}]},false],

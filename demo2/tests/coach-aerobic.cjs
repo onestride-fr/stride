@@ -7,9 +7,10 @@ const a=html.indexOf('function strideAerobicDecision('),b=html.indexOf('function
 assert(a>0&&b>a);
 let ledger=[],fatigue=false,ready=1;
 const d={level:'regular'},today=Date.UTC(2026,11,13,12),day=86400000,p={id:'cycle'};
-const evaluate=vm.runInNewContext(html.slice(a,b)+'\ncardioProgress',{
+const health=require('./coach-history-source.cjs')(html),{inspect}=require(path.resolve(root,'stride-coach-safety.js'));
+const evaluate=vm.runInNewContext(health+html.slice(a,b)+'\ncardioProgress',{
  d,window:{OneStrideCoachAerobic:rule},gymName:()=>'Studio',localDay:x=>new Date(x).toISOString().slice(0,10),recordedSessions:()=>ledger,
- strideFeedbackRequiresReview:f=>!!f.interpretation?.pain,hardFatigue:()=>fatigue,readinessState:()=>({factor:ready})
+ strideCoachHealth:inspect,hardFatigue:()=>fatigue,readinessState:()=>({factor:ready})
 });
 const rec=(days=2,v={})=>({programId:v.program||'cycle',end:today-days*day,gym:v.venue||'Studio',sessionKind:v.kind||'endurance',
  partial:!!v.partial,shortened:!!v.shortened,supplemental:!!v.supplemental,once:v.once||null,

@@ -6,7 +6,8 @@ const a=html.indexOf('function strideVolumeEvidence('), b=html.indexOf('function
 assert(a>0&&b>a);
 let ledger=[];
 const now=Date.UTC(2026,11,13),day=86400000;
-const core=vm.runInNewContext(html.slice(a,b)+'\nstrideVolumeEvidence',{gymName:()=>'Gym',localDay:t=>new Date(t).toISOString().slice(0,10),recordedSessions:()=>ledger});
+const health=require('./coach-history-source.cjs')(html),{inspect}=require(path.resolve(root,'stride-coach-safety.js'));
+const core=vm.runInNewContext(health+html.slice(a,b)+'\nstrideVolumeEvidence',{strideCoachHealth:inspect,gymName:()=>'Gym',localDay:t=>new Date(t).toISOString().slice(0,10),recordedSessions:()=>ledger});
 const record=(days,opt={})=>({gym:opt.gym||'Gym',end:now-days*day,partial:!!opt.partial,shortened:!!opt.short,once:opt.once,feedback:{difficulty:'normal',fatigue:opt.fatigue||'normal'},logs:Array.from({length:opt.sets||3},(_,j)=>({k:'press',reps:opt.reps??11,kg:opt.kg??25,feel:opt.feel||'easy',setNumber:j+1,status:opt.status||'complete'}))});
 for(const [a,b,n] of [
  [record(9),record(3),3],[record(9,{sets:4}),record(3,{sets:4}),4],[record(9),record(3,{partial:true}),0],

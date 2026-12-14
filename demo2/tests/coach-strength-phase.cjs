@@ -6,10 +6,11 @@ assert(a>0&&b>a);
 let phase='progress',young=false,home=false,fatigue=false,caution=false,sport=false,event='none',evidence='load',history=[];
 const d={level:'advanced'},now=Date.UTC(2026,11,14,12),day=86400000;
 const p={id:'f',focus:'strength',frequency:3},opts={strength:true,factor:1};
-const core=vm.runInNewContext(html.slice(a,b)+'\nstrideStrengthPhaseCandidate',{
+const health=require('./coach-history-source.cjs')(html),{inspect}=require(path.resolve(root,'stride-coach-safety.js'));
+const core=vm.runInNewContext(health+html.slice(a,b)+'\nstrideStrengthPhaseCandidate',{
  d,strideJunior:()=>young,strideAtHome:()=>home,cyclePhase:()=>({phase}),hardFatigue:()=>fatigue,readinessState:()=>({factor:caution?.75:1}),
  externalExposure:()=>({hard:sport}),eventContext:()=>({stage:event}),strideProgressionDecision:()=>({state:evidence}),
- recordedSessions:()=>history,gymName:()=>'Studio',strideFeedbackRequiresReview:f=>!!f?.interpretation?.pain
+ recordedSessions:()=>history,gymName:()=>'Studio',strideCoachHealth:inspect
 });
 assert.equal(core(p,'press',now,opts),'start');
 for(const [profile,key,o] of [

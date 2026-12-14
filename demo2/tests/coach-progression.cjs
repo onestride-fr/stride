@@ -6,8 +6,7 @@ const a=html.indexOf('function strideProgressionDecision('),b=html.indexOf('func
 assert(a>0&&b>a);assert.doesNotMatch(html,/strideAnchorMarker\(/,'no stale call in the overview');
 let ledger=[],fatigue=false,safe=true;
 const now=Date.UTC(2026,11,13),day=86400000;
-const health=html.match(/function strideFeedbackRequiresReview\(feedback\)\{[^]*?(?=function strideFeedbackDraftRequiresReview)/)?.[0];
-assert(health);
+const health=require('./coach-history-source.cjs')(html);
 const {inspect}=require(path.resolve(root,'stride-coach-safety.js'));
 const core=vm.runInNewContext(health+html.slice(a,b)+'\nstrideProgressionDecision',{
   strideCoachHealth:inspect,
