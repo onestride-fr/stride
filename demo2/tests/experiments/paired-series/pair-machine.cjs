@@ -39,12 +39,12 @@ function advance(s,e){
  const done=s.done.slice(),base={...s,done,rev:s.rev+1};delete base.from;delete base.leftMs;delete base.dueAt;
  const pass=(state,extra={})=>stateOK(state)?{ok:true,state,...extra}:fail('invalid_transition');
  if(e.type==='pain'||e.type==='unusual_symptom')return pass({...base,phase:'blocked'},{action:'stop'});
- if(e.type==='equipment_unavailable'){
-  if(!KEYS.includes(e.key))return fail('unknown_exercise');
+ if(e.type==='equipment_unavailable'||e.type==='leave'){
+  if(e.type==='equipment_unavailable'&&!KEYS.includes(e.key))return fail('unknown_exercise');
   return pass({...base,phase:'ordinary'},{
    action:'switch_after_review',
    // The app may offer to finish these sets in the normal sequence. No automatic substitution.
-   remaining:KEYS.map((key,i)=>({key,nextSet:done[i]+1,count:s.rounds-done[i],unavailable:key===e.key})).filter(x=>x.count>0)
+   remaining:KEYS.map((key,i)=>({key,nextSet:done[i]+1,count:s.rounds-done[i],unavailable:e.type==='equipment_unavailable'&&key===e.key})).filter(x=>x.count>0)
   });
  }
  if(e.type==='pause'&&s.phase!=='paused'){

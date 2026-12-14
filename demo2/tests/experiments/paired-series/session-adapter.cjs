@@ -27,6 +27,11 @@ function pairLogCounts(active,meta){
  }
  return counts;
 }
+function handoffRest(active,index,fallback){
+ if(!active.plan[index+2])return 0;
+ const rest=Number(active.prescription?.[pair.KEYS[1]]?.rest);
+ return Number.isFinite(rest)&&rest>0&&rest<=600?Math.round(rest):fallback;
+}
 function attach(active,c){
  const plan=entry(active);
  if(!plan||active.i!==plan.i||active.s!==0||active.partial||active.rest||active.cardioTimer||
@@ -40,7 +45,7 @@ function attach(active,c){
  // Loosely budget setup and all transitions, the two sides of the row,
  // and recoveries between rounds. This is planning, not a paced target.
  const work=3*plan.q[0].high+6*plan.q[1].high+8;
- const estimatedSeconds=90+paired.rounds*(work+paired.transitionSeconds)+(paired.rounds-1)*paired.restSeconds;
+ const estimatedSeconds=90+paired.rounds*(work+paired.transitionSeconds)+(paired.rounds-1)*paired.restSeconds+handoffRest(active,plan.i,paired.restSeconds);
  if(estimatedSeconds>Math.min(available,Math.floor(slots.reduce((a,b)=>a+b,0)*60)))return null;
  return {...active,coachPair:{index:plan.i,workoutId:paired.workoutId,state:paired,estimatedSeconds,doseSignature:plan.q.map(x=>[x.key,x.sets,x.high,x.basis]).flat().join(':')}};
 }
@@ -56,7 +61,7 @@ function apply(active,e,eligible){
  if(typeof eligible!=='function')return reject('missing_safety_check');
  // Recheck the affected exercise on every attempt. A guard may stop the
  // pair, never silently change apparatus, bypass pain, or invent a series.
- if(!['pain','unusual_symptom','equipment_unavailable'].includes(e?.type)){
+ if(!['pain','unusual_symptom','equipment_unavailable','leave'].includes(e?.type)){
   const unavailable=pair.KEYS.find((k,i)=>st.done[i]<st.rounds&&!eligible(k,e?.type));
   if(unavailable)return reject('recheck_or_stop');
  }
@@ -77,6 +82,15 @@ function apply(active,e,eligible){
  }
  if(next.phase==='complete'){
   delete data.coachPair;data.i=meta.index+2;data.s=0;data.rest=0;
+  const following=data.plan[data.i];
+  if(following){
+   // Leaving the paired block must not skip the following ordinary rest or
+   // lose earlier set numbers on a deferred movement after the pair.
+   const stockRest=handoffRest(active,meta.index,next.restSeconds);
+   data.rest=e.now+Math.round(stockRest*1000);
+   data.s=Math.max(0,Number(data.pendingSets[following])||0);
+   delete data.pendingSets[following];
+  }
   return {ok:true,active:data,action:step.action};
  }
  if(next.phase==='ordinary'){

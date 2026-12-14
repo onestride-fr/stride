@@ -96,6 +96,7 @@ function mount(root,store,options){
    start.disabled=!state.elapsed;
   }
   if(state.kind!=='paused')act(body,'pause','Mettre en pause',{type:'pause'});
+  act(body,'leave','Passer en séries séparées',{type:'leave'});
   act(body,'pain','Arrêter · douleur ou malaise',{type:'pain'});
  }
  const ready=paint();

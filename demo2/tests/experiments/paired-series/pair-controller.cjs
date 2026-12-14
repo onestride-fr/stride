@@ -27,7 +27,7 @@ function create(store,{clock,eligible}={}){
     typeof clock!=='function'||typeof eligible!=='function')throw TypeError('isolated store, clock and eligibility required');
  let changePending=false;
  const rejected=reason=>({ok:false,reason});
- const allowed=new Set(['set','pause','resume','continue','continue_early','pain','unusual_symptom','equipment_unavailable','finish_separately','stop']);
+ const allowed=new Set(['set','pause','resume','continue','continue_early','pain','unusual_symptom','equipment_unavailable','finish_separately','leave','stop']);
  async function view(){
   const packet=await store.read();
   return describe(packet?.active,clock());

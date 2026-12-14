@@ -36,7 +36,7 @@ for(const n of [2,3]){
   a=set(a,'dbrow',j,clock).active;
   if(j<n){assert.equal(a.i,1);assert.equal(a.s,j);clock=a.rest;a=run(a,clock,{type:'continue'}).active;}
  }
- assert.equal(a.i,3);assert.equal(a.s,0);assert.equal(a.rest,0);assert(!a.coachPair);
+ assert.equal(a.i,3);assert.equal(a.s,0);assert.equal(a.rest,clock+90000);assert(!a.coachPair);
  assert.equal(a.logs.length,2*n+1);
  assert.deepEqual(a.logs.slice(1).map(z=>[z.k,z.setNumber,z.kg]),Array.from({length:n},(_,i)=>[['dbpress',i+1,15],['dbrow',i+1,25]]).flat());
  outcomes.push({rounds:n,sets:a.logs.length-1,after:a.i});
@@ -57,9 +57,15 @@ assert.equal(a.logs.length,1);
 console.log(JSON.stringify({outcomes,attachRejected:bad.length,tamperedJournalRejected:true,safetyRechecked:true,painStopsWithoutNewSet:true,unavailableKeepsUnchangedPrescriptions:true}));
 
 // Three rounds include both sides, transitions and recoveries, not just one limb.
-assert.equal(a.coachPair.estimatedSeconds,708);
-assert.equal(attach(fixture(3),{...cfg(3),availableSeconds:707}),null);
-assert(attach(fixture(3),{...cfg(3),availableSeconds:708}));
+assert.equal(a.coachPair.estimatedSeconds,798);
+assert.equal(attach(fixture(3),{...cfg(3),availableSeconds:797}),null);
+assert(attach(fixture(3),{...cfg(3),availableSeconds:798}));
+const last=fixture(3);last.plan.pop();
+assert.equal(attach(last,{...cfg(3),availableSeconds:708})?.coachPair.estimatedSeconds,708);
+assert.equal(attach(last,{...cfg(3),availableSeconds:707}),null);
+const leave=run(next,t,{type:'leave'});
+assert(leave.r.needsReview&&leave.r.remaining.every(x=>!x.unavailable));
+assert.deepEqual(leave.active.logs,next.logs);
 const unlabeled=fixture(3);unlabeled.prescription.dbrow.reps='8–12';
 assert.equal(attach(unlabeled,cfg(3)),null);
 const budgetTooLow=fixture(3);budgetTooLow.prescription.dbrow.minutes=3;
