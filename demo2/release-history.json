@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.103",
+  "currentVersion": "1.0.104",
   "entries": [
+    {
+      "version": "1.0.104",
+      "displayVersion": "1.0.104",
+      "summary": [
+        "Le bilan compare les performances enregistrées sur le programme affiché et dans la même salle. Les séances ponctuelles ou partagées et les changements d’unité ne sont pas utilisés pour conclure à une stagnation."
+      ]
+    },
     {
       "version": "1.0.103",
       "displayVersion": "1.0.103",
