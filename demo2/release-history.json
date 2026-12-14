@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.125",
+  "currentVersion": "1.0.126",
   "entries": [
+    {
+      "version": "1.0.126",
+      "displayVersion": "1.0.126",
+      "summary": [
+        "Restaure dans la Démo le lot déjà approuvé de 112 fiches Émeraude (102 fichiers) à partir de sa version figée. Aucun nouveau visuel du Lab n’est activé."
+      ]
+    },
     {
       "version": "1.0.125",
       "displayVersion": "1.0.125",
