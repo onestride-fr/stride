@@ -19,6 +19,13 @@ export async function mount(panel){
   if(!response.ok)throw Error('Indisponible');
   const snapshot=await response.json();if(!valid(snapshot))throw Error('Données incomplètes');
   state.textContent='Instantané du '+stamp.format(new Date(snapshot.date))+' (Paris) · Démo '+snapshot.demo+' · Coach '+snapshot.coach;
+  const overallPercent=Math.round(snapshot.rows.reduce((sum,row)=>sum+row.percent,0)/snapshot.rows.length);
+  const overall=make('section',undefined,'project-coach-overall');overall.setAttribute('aria-labelledby','project-coach-overall-title');
+  const label=make('h3','Avancement global du Projet Coach');label.id='project-coach-overall-title';
+  const display=make('strong',overallPercent+' %','project-coach-overall-value');
+  const meter=make('progress');meter.value=overallPercent;meter.max=100;meter.setAttribute('aria-labelledby',label.id);
+  const method=make('p','Moyenne des 37 chapitres, pondérés à parts égales.','project-coach-count');
+  overall.append(label,display,meter,method);
   const caveat=make('p','Les pourcentages estiment l’avancement du travail. Ils ne mesurent ni la qualité sportive ni les résultats des utilisateurs.','project-coach-note');
   const controls=make('div',undefined,'project-coach-filters');controls.setAttribute('aria-label','Filtrer les chapitres');
   const all=make('button','Tous les chapitres');const priority=make('button','Chantiers prioritaires');
@@ -40,7 +47,7 @@ export async function mount(panel){
     count.textContent=n+' sur 37 chapitres';
   };
   all.addEventListener('click',()=>filter(false));priority.addEventListener('click',()=>filter(true));
-  root.append(caveat,controls,count,list);filter(false);
+  root.append(overall,caveat,controls,count,list);filter(false);
  }catch{
   state.textContent='Le suivi n’a pas pu se charger. Les autres ateliers restent accessibles.';
   const retry=make('button','Réessayer');retry.type='button';retry.addEventListener('click',()=>mount(panel));root.append(retry);

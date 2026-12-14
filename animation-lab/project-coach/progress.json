@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-14T10:00:00Z",
-  "demo": "1.0.154 r207",
+  "date": "2026-12-14T10:11:00Z",
+  "demo": "1.0.155 r208",
   "coach": "0.3.106",
   "rows": [
     {
@@ -160,9 +160,9 @@
       "id": 18,
       "title": "Historique utilisateur",
       "percent": 70,
-      "built": "Comparabilité par appareil, salle, dose et cycle ; assistance séparée ; anciennes charges non saisies d’office",
-      "live": "Démo : repères et conseils révisés",
-      "tests": "Historique incomplet, charges atypiques, changements de salle et de cycle",
+      "built": "Repères comparables par appareil et cycle ; l’indice Statistiques relit les séances terminées, y compris les ponctuelles et partagées",
+      "live": "Démo 1.0.155 : indice personnel calculé sans réécrire l’historique ni modifier les décisions du Coach",
+      "tests": "Historique incomplet et atypique ; nouveau contrôle d’affichage à 1, 2 et 3 séances, programme inchangé",
       "next": "Repères comparables entre plus de matériels, historique irrégulier et reprise prolongée"
     },
     {
@@ -195,10 +195,10 @@
     {
       "id": 22,
       "title": "Séances ponctuelles",
-      "percent": 72,
-      "built": "Dosage, contexte, durée et retour au programme ; garde sur les textes libres",
-      "live": "Démo : parcours indépendants et cas partagés existants",
-      "tests": "Aperçu, démarrage, retour, refus et incompatibilités ciblés",
+      "percent": 73,
+      "built": "Dosage et retour au programme ; les ponctuelles terminées comptent dans l’indice global, sans avancer le programme",
+      "live": "Démo 1.0.155 : parcours indépendants et séances partagées comptabilisées dans Statistiques",
+      "tests": "Aperçu, démarrage, retour, refus ; partage fictif compté, séance partielle écartée",
       "next": "Étendre combinaisons de disponibilité et reprise sur mobile"
     },
     {
@@ -323,8 +323,8 @@
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; réparation séparée de l’Officielle limitée au chargement des scripts",
-      "live": "Démo 1.0.154 r207, Coach 0.3.106 ; l’Officielle reste au Coach précédent et en 1.2.14 r74",
-      "tests": "13 ressources publiques de la Démo vérifiées ; 15 cas Chromium rejoués sur le build vérifié",
+      "live": "Démo 1.0.155 r208, Coach 0.3.106 ; l’Officielle reste au Coach précédent et en 1.2.14 r74",
+      "tests": "13 ressources publiques de la Démo vérifiées ; contrôles Chromium d’affichage de l’indice",
       "next": "Validation physique iOS/Android ; ne jamais publier un lot incomplet"
     },
     {
