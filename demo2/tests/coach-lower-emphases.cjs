@@ -4,7 +4,7 @@ const root=process.argv[2]||path.resolve(__dirname,'..'),html=fs.readFileSync(pa
 const range=html.match(/function strideLowerDayTemplate\([\s\S]*?\n\}/)?.[0];
 assert(range);
 let home=false,method='upperlower';
-const plan=vm.runInNewContext(range+';strideLowerDayTemplate',{strideAtHome:()=>home,methodFor:()=>method});
+const plan=vm.runInNewContext(range+';strideLowerDayTemplate',{strideAtHome:()=>home,methodFor:()=>method,strideUsesBalancedFive:()=>false});
 const p={frequency:4,focus:'muscle',secondary:[]};
 for(const level of ['regular','advanced'])for(const age of [18,75]){
  const a=[...plan(p,'lowerA',level,age)],b=[...plan(p,'lowerB',level,age)];

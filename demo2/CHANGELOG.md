@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.142
+
+- Pour les nouveaux programmes en salle, le Coach peut répartir cinq créneaux entre deux séances haut du corps, deux séances jambes et un temps de récupération active. Aucun programme existant n’est modifié par la mise à jour.
+
 ## V1.0.141
 
 - En Démo, le Coach peut proposer une date d’épreuve écrite comme « semi-marathon le 14 mars 2027 » ou « le 14/03/2027 ». Elle reste à confirmer dans l’aperçu.

@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.141",
+  "currentVersion": "1.0.142",
   "entries": [
+    {
+      "version": "1.0.142",
+      "displayVersion": "1.0.142",
+      "summary": [
+        "Pour les nouveaux programmes en salle, le Coach peut répartir cinq créneaux entre deux séances haut du corps, deux séances jambes et un temps de récupération active. Aucun programme existant n’est modifié par la mise à jour."
+      ]
+    },
     {
       "version": "1.0.141",
       "displayVersion": "1.0.141",

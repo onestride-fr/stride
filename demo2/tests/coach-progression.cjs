@@ -75,6 +75,7 @@ require('./coach-ppl-coverage.cjs');
 require('./coach-session-muscle-story.cjs');
 
 require('./coach-lower-emphases.cjs');
+require('./coach-balanced-five.cjs');
 
 require('./coach-ppl-gaps.cjs');
 
