@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.74",
+  "currentVersion": "1.0.75",
   "entries": [
+    {
+      "version": "1.0.75",
+      "displayVersion": "1.0.75",
+      "summary": [
+        "Le Coach ne prend plus une ancienne séance avec un signal de douleur comme repère pour ajouter des séries, raccourcir la plage de répétitions ou prolonger le cardio. Le journal et les séries réalisées restent inchangés."
+      ]
+    },
     {
       "version": "1.0.74",
       "displayVersion": "1.0.74",
