@@ -58,3 +58,5 @@ require('./coach-side-interface.cjs');
 require('./coach-cycle-evidence.cjs');
 
 require('./coach-program-expectations.cjs');
+
+require('./coach-sport-evidence.cjs');

@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=process.argv[2]||path.resolve(__dirname,'..'),html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
+const read=n=>{const code=html.match(new RegExp('function '+n+'\\([^\\n]*?\\)\\{[\\s\\S]*?\\n\\}'))?.[0];assert(code,n);return code};
+let week=[];
+const api=vm.runInNewContext(['strideGoalPreviewTraining','strideGoalNamedEvidence'].map(read).join('\n')+'\n;({strideGoalPreviewTraining,strideGoalNamedEvidence})',{
+ strideRouteProgramAt:(_,i)=>week[i],sportType:p=>p.discipline,isTimed:k=>k==='walkmill'||k==='bike',muscleFor:k=>k==='stepup'?'quads':'',strideExerciseTitle:k=>k,goalMuscles:{}});
+const walk=(m,kind='endurance')=>({kind,valid:true,plan:['walkmill'],details:{walkmill:{minutes:m,sets:1}}});
+const rows=(cases,type='hiking')=>{week=cases;return api.strideGoalPreviewTraining({discipline:type},0,cases.length,45);};
+const say=s=>api.strideGoalNamedEvidence('sport',s);
+assert.match(say(rows([walk(18),walk(21)])),/^18 à 21 min de marche sur tapis, hors échauffement, sur 2 séances\./);
+const mixed={kind:'combined',valid:true,plan:['bike','stepup','walkmill'],details:{bike:{minutes:5},stepup:{sets:3,reps:'8–10 par côté',minutes:10},walkmill:{minutes:16}}};
+assert.match(say(rows([mixed])),/^16 min.*montées sur box.*ne reproduit pas le terrain/);
+const warm={...mixed,plan:['walkmill','stepup']};assert.doesNotMatch(say(rows([warm])),/16 min|de marche sur tapis/);
+assert.match(say(rows([warm])),/Pas de bloc de marche dédié/);
+const onlyBike={...mixed,plan:['bike']};assert.match(say(rows([onlyBike])),/^Pas de préparation spécifique/);
+assert.match(say(rows([{...mixed,supplemental:true}])),/^Je ne peux pas confirmer/);
+assert.match(say(rows([mixed],'ski')),/^Le programme comprend du cardio/);
+assert.match(say(rows([walk(10,'recovery'),mixed])),/^16 min/);
+console.log('Coach explication randonnée : 8 cas, dont échauffement, récupération et matériel non confondus.');

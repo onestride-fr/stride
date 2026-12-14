@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.105",
+  "currentVersion": "1.0.106",
   "entries": [
+    {
+      "version": "1.0.106",
+      "displayVersion": "1.0.106",
+      "summary": [
+        "Pour l’objectif randonnée, l’aperçu indique les minutes de marche réellement prévues hors échauffement et les montées sur box lorsqu’elles sont proposées. Il précise aussi quand aucun travail spécifique n’est prévu."
+      ]
+    },
     {
       "version": "1.0.105",
       "displayVersion": "1.0.105",
