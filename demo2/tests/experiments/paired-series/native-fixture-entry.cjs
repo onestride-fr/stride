@@ -33,7 +33,7 @@ const eligible=(k,action,a)=>{
  return true;
 };
 const runtime={
- root:app,active,page:()=>page,clock:Date.now,eligible,ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.114'&&
+ root:app,active,page:()=>page,clock:Date.now,eligible,media:key=>art(key),ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.114'&&
   !active().pairLeftAt&&['dbpress','dbrow'].every(k=>eligible(k,'attach',active())),
  context(a,station){
   return {now:Date.now(),program:d.program,history:d.history,dayKey:localDay,healthEvidence:strideHistoryHealthSignal,

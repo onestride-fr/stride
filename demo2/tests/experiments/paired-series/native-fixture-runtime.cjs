@@ -71,7 +71,7 @@ function install(storeAPI, runtime){
   const heading=document.createElement('h2');heading.textContent='Séries enchaînées';
   const target=document.createElement('div');node.append(heading,target);runtime.root.replaceChildren(node);
   view=mount(target,store,{
-   clock:now,eligible:runtime.eligible,
+   clock:now,eligible:runtime.eligible,autoAdvance:true,media:runtime.media,
    onOrdinary:()=>queueMicrotask(()=>mountPage(stock)),
    onBlocked:()=>mountPage(stock)
   });

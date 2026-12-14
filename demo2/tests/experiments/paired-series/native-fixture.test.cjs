@@ -121,13 +121,32 @@ async function seed(){
  // ordinary page router; the active phase and recorded set are durable.
  const away=await ev("(()=>{const raw=localStorage.getItem(profileKey);show('home');show('train');return raw===localStorage.getItem(profileKey);})()");
  assert.equal(away,true);await head('Transition');assert.equal(await record(),previous);
- assert(await ev("document.querySelector('[data-pair-action=continue]').disabled"));
- await clk(31000);await wait("!document.querySelector('[data-pair-action=continue]').disabled");
- await press('[data-pair-action=continue]');await head('Tirage');
+ assert(await ev("document.querySelector('[data-pair-action=continue]').hidden"));
+ assert(await ev("!!document.querySelector('[data-pair-next]')&&getComputedStyle(document.querySelector('[data-pair-ring]')).borderRadius==='50%'"));
+ const widths=[[390,844],[844,390],[320,568]],layout=[];
+ for(const [width,height] of widths){
+  await ask('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+  layout.push(await ev("(()=>{const e=document.querySelector('[data-pair-ring]'),r=e.getBoundingClientRect();return {w:r.width,h:r.height,inner:innerWidth,screen:document.documentElement.scrollWidth}})()"));
+ }
+ for(const x of layout){assert(Math.abs(x.w-x.h)<1);assert(x.screen<=x.inner+1);}
+ await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await clk(31000);await head('Tirage');assert.equal(await record(),previous);
+ assert(await ev("!!document.querySelector('[data-pair-reps-target]')"));
+ const visual=await ev(`(()=>{const slot=document.querySelector('[data-pair-exact-visual=dbrow]');
+  return {same:!!slot&&slot.querySelector('[data-avatar-key=dbrow]')!=null,zone:!!slot?.querySelector('[data-stride-zone-inline]')};
+ })()`);
+ assert(visual.same&&visual.zone,JSON.stringify(visual));
+ const workViewports=[];
+ for(const [width,height] of widths){
+  await ask('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+  const fit=await ev("(()=>{const primary=document.querySelector('[data-pair-action=validate]'),last=document.querySelector('[data-pair-actions]');return {width:innerWidth,height:innerHeight,horizontal:document.documentElement.scrollWidth<=innerWidth+1,visibleActions:!!primary&&!!document.querySelector('[data-pair-action=equipment]'),lastBottom:Math.ceil(last.getBoundingClientRect().bottom),primaryBottom:Math.ceil(primary.getBoundingClientRect().bottom)};})()");
+  assert(fit.horizontal&&fit.visibleActions,JSON.stringify(fit));workViewports.push(fit);
+ }
+ await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await log(9,18);await head('Récupération');
  assert.deepEqual(JSON.parse(await record()).map(l=>[l.k,l.reps,l.kg,l.repetitionBasis]),[['dbpress',10,22,'total'],['dbrow',9,18,'per_side']]);
- await clk(91000);await wait("!document.querySelector('[data-pair-action=continue]').disabled");
- await press('[data-pair-action=continue]');await head('Développé');
+ assert(await ev("document.querySelector('[data-pair-action=continue]').hidden"));
+ await clk(91000);await head('Développé');assert.equal(JSON.parse(await record()).length,2);
  await press('[data-pair-action=leave]');
  await wait("document.querySelector('[data-pair-view] h2')?.textContent.includes('séries séparées')");
  const noStation=await record();
@@ -166,7 +185,17 @@ async function seed(){
   assert.equal(stoppedLog.last.pairStopReason,reason);assert.equal(stoppedLog.last.logs.length,0);
   assert.equal(stoppedLog.resume,false);
  }
+ // The station may become unavailable after A; never advance silently.
+ await ev('('+seed.toString()+')()');
+ await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+ await log(10,22);await head('Transition');const beforeBlocked=await record();
+ const stations=await ev('structuredClone(gyms[gymName()])');
+ await ev('pairNativeFixture.inventory('+JSON.stringify(stations.present.filter(k=>k!=='dbrow'))+','+JSON.stringify([...stations.absent,'dbrow'])+')');
+ await clk(31000);await wait("!document.querySelector('[data-pair-action=continue]').hidden");
+ await head('Transition');assert.equal(await record(),beforeBlocked);
+ await ev('pairNativeFixture.inventory('+JSON.stringify(stations.present)+','+JSON.stringify(stations.absent)+')');
+ await press('[data-pair-action=continue]');await head('Tirage');assert.equal(await record(),beforeBlocked);
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,workLandscapeHorizontalFit:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});

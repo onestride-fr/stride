@@ -27,7 +27,42 @@ bundle+=""" };
 save('stride-pair-native-fixture.js',bundle)
 base=(w/'r217/index.html').read_text()
 assert base.count('</body>')==1
-save('index.html',base.replace('</body>','<script src="./stride-pair-native-fixture.js?v=1"></script></body>'))
+style='''<style>
+/* Fixture only; actual training shell remains untouched. */
+.stride-pair-live [data-pair-heading]{font-size:clamp(1.25rem,4vi,1.9rem);line-height:1.13}
+.stride-pair-live [data-pair-round]{font-size:1.05rem;font-weight:700}
+.stride-pair-live [data-pair-reps-target]{font-size:clamp(1.24rem,4vi,1.65rem);font-weight:750}
+.stride-pair-live [data-pair-ring]{width:clamp(3.65rem,17vmin,6rem);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+background:conic-gradient(currentColor calc(var(--pair-remaining,1)*1turn),transparent 0);margin:.35rem auto}
+.stride-pair-live [data-pair-seconds]{display:grid;place-items:center;width:calc(100% - .45rem);aspect-ratio:1;border-radius:50%;font-variant-numeric:tabular-nums;font-weight:750;font-size:clamp(1.12rem,4vi,1.65rem);background:var(--card,#172126)}
+.stride-pair-live [data-pair-actions]{display:flex;flex-wrap:wrap;gap:.22rem}
+.stride-pair-live [data-pair-actions] button{flex:1 1 max-content;min-height:44px;padding:.18rem .35rem}
+.stride-pair-live [data-pair-exact-visual]{max-width:100%;margin-inline:0}
+.stride-pair-live [data-pair-view] p{margin-block:.22rem}
+.stride-pair-live [data-pair-view] form input,.stride-pair-live [data-pair-view] form select{max-inline-size:min(100%,14rem)}
+@media(orientation:landscape) and (max-height:500px){
+ .stride-pair-live [data-pair-phase=work]{display:grid;grid-template-columns:1fr 1.1fr;gap:.15rem .5rem;align-items:start}
+ .stride-pair-live [data-pair-heading],.stride-pair-live [data-pair-actions]{grid-column:1/-1}
+ .stride-pair-live [data-pair-exact-visual]{grid-column:1;grid-row:3/6}
+ .stride-pair-live [data-pair-round]{grid-column:1/-1}
+ .stride-pair-live [data-pair-view] form{grid-column:2}
+}
+@media (max-width:360px) and (max-height:680px), (orientation:landscape) and (max-height:500px){
+ .stride-pair-live [data-pair-exact-visual] .stride-mannequin-frame,
+ .stride-pair-live [data-pair-exact-visual] .stride-avatar-pose{max-height:min(20dvh,7rem)}
+ .stride-pair-live [data-pair-exact-visual] .stride-zone-inline,
+ .stride-pair-live [data-pair-exact-visual] .stride-zone-inline svg{max-height:min(19dvh,6.5rem)}
+ .stride-pair-live [data-pair-view] form{display:grid;grid-template-columns:1fr 1fr;gap:.22rem}
+ .stride-pair-live [data-pair-view] form label{display:block;font-size:.81rem;line-height:1.13}
+ .stride-pair-live [data-pair-view] form select,.stride-pair-live [data-pair-view] form input{margin:.16rem 0 0;padding:.28rem .3rem;display:block;width:100%;height:auto}
+ .stride-pair-live [data-pair-view] form button{min-height:44px;padding:.2rem .3rem;align-self:end}
+ .stride-pair-live [data-pair-actions]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stride-pair-live [data-pair-actions] button{width:auto;min-width:0}
+}
+@media (orientation:landscape) and (min-width:640px) and (max-height:500px){.stride-pair-live [data-pair-actions]{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stride-pair-live button[hidden]{display:none}
+</style>'''
+save('index.html',base.replace('</body>',style+'<script src="./stride-pair-native-fixture.js?v=1"></script></body>'))
 sw=(w/'r217/sw.js').read_text()
 a="const core=['./','./index.html',"
 assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.164-r217-catalogue-5')==1

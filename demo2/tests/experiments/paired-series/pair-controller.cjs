@@ -19,7 +19,8 @@ function describe(active,now){
  return {
   kind:pair.phase,ticket:pair.workoutId+':'+pair.rev,key:machine.KEYS[pair.next],
   round:pair.done[pair.next]+1,rounds:pair.rounds,basis:pair.next===1?'per_side':'total',seconds:Math.ceil(left/1000),
-  counters:[...pair.done],elapsed:left===0&&['transition','rest'].includes(pair.phase)
+  counters:[...pair.done],elapsed:left===0&&['transition','rest'].includes(pair.phase),
+  totalSeconds:timerMax/1000,repsTarget:String(active.prescription?.[machine.KEYS[pair.next]]?.reps||'')
  };
 }
 function create(store,{clock,eligible}={}){

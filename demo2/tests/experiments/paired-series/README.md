@@ -35,3 +35,28 @@ Le constructeur build-native-fixture.py attend r217/index.html et r217/sw.js vé
 The local fixture now interposes on the real synchronous `persistProfiles` call for the synthetic profile only. In Chromium two paired submissions with the shared Web Lock produce one durable set. An ordinary write attempted by the losing tab after the winning save is refused and does not change the stored snapshot or enqueue a synthetic backup witness. The successful durable save is captured byte for byte by that witness. Injected QuotaExceededError before a pair write leaves the phase, logs, stored bytes and witness queue intact; retry in place succeeds. Offline navigation Accueil → séance and full offline reload retain the same transition and set. Other profiles are out of scope. See `native-fixture-result.json` for the exercised paths.
 
 Not a cross-device sync implementation. The stock guard compares a local read revision at write time; it does not serialize all legacy stock writers with the paired lock, and neither real backup hooks nor merges are tested. Do not remove the synthetic/local-only gate. Future integration must route all writers in the shared transaction, prove old/offline client merge semantics and queue immutable snapshots or explicit retry only after durable commit. No production service or data touched.
+
+### Guided automatic transitions and native presentation, 14 December
+The separate localhost rehearsal advances from completed A through its short
+equipment transition to B automatically, and from completed B through the
+block rest to next A. No automatic progression while hidden, paused, recovering
+from a health stop, or on an incompatible station. Movement B becoming
+unavailable keeps the last set intact and exposes a single retry after the
+station is checked or an exit to ordinary sets. A screen transition does not
+log a set. No existing workflow branch is changed for a normal session.
+Portrait and landscape keep the native rendering call for the exact exercise
+and existing silhouettes, a circular countdown, target repetitions, round and
+validation. Future advanced methods need separate playback recipes, not just
+a prescription label or universal A/B treatment.
+
+Browser fixture: visible rep/round targets, native illustration and silhouettes,
+no horizontal overflow at 390×844, 844×390 and 320×568, real offline tab reload,
+stable history, timers, pauses and absent-station links through the normal pane.
+Measured work screen: primary action fits in all three viewports (bottom
+589/373/515 px respectively), but some secondary action buttons still extend
+below the viewport in 844×390 (430 px) and 320×568 (637 px). This remains an
+explicit usability blocker, not proof of no scrolling. No real phone, full
+statistics reconciliation, cross-device backup, equivalent replacement,
+real prescription-driven activation or other technique validated. The optional
+station confirmation on this synthetic fixture is not the final product flow.
+No live app, sync service, or fixtures outside localhost touched.
