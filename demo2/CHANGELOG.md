@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.121
+
+- Dans Objectifs, quand Poussées / Tirages / Jambes a été choisi et qu’une séance ne peut pas être proposée, la semaine type indique quel jour est concerné et pourquoi.
+
 ## V1.0.120
 
 - En programme haut/bas sur quatre jours, deux séances jambes mieux différenciées : fessiers et arrière des cuisses en priorité, puis quadriceps. Les mouvements repères sont conservés quand le matériel et le créneau le permettent.

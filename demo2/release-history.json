@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.120",
+  "currentVersion": "1.0.121",
   "entries": [
+    {
+      "version": "1.0.121",
+      "displayVersion": "1.0.121",
+      "summary": [
+        "Dans Objectifs, quand Poussées / Tirages / Jambes a été choisi et qu’une séance ne peut pas être proposée, la semaine type indique quel jour est concerné et pourquoi."
+      ]
+    },
     {
       "version": "1.0.120",
       "displayVersion": "1.0.120",
