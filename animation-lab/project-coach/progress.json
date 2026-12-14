@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14T11:07:00Z",
-  "demo": "1.0.157 r210",
-  "coach": "0.3.108",
+  "date": "2026-12-14T12:22:00Z",
+  "demo": "1.0.160 r213",
+  "coach": "0.3.111",
   "rows": [
     {
       "id": 1,
@@ -17,7 +17,7 @@
       "title": "Autonomie et autorisations",
       "percent": 90,
       "built": "Éditions et déploiements séparés, retours par commit",
-      "live": "Démo uniquement ; pas de mise à jour Coach sur l’Officielle",
+      "live": "Démo uniquement ; Officielle intacte",
       "tests": "HEAD des deux dépôts, vérification après build",
       "next": "Vérifier régulièrement l’isolation des services distants ; aucune écriture réelle"
     },
@@ -115,10 +115,10 @@
       "id": 13,
       "title": "Stratégie de programmation",
       "percent": 71,
-      "built": "Semaine Maison par zones, corps entier ou spécialisation, avec créneaux de récupération facultatifs",
-      "live": "Démo 1.0.157 : même rythme pour les programmes classiques ou mixtes concernés",
-      "tests": "5 400 récupérations prévues conservées ; les vidéos ne retirent pas les exercices désignés",
-      "next": "Affiner les niveaux et les choix des stratégies spécialisées"
+      "built": "Salle : priorité musculaire conservée malgré un léger décalage d’horaire ; Haut/Bas éligible sur cinq créneaux ; Corps entier alterné sur deux semaines à trois créneaux",
+      "live": "Démo 1.0.160 : recalcul sans bouton pour les programmes Salle de trois ou cinq créneaux éligibles, jamais commencés.",
+      "tests": "351 cycles fictifs et neuf cas Chromium séparés ; plus de travail postérieur à trois créneaux sans perte de la couverture hebdomadaire du squat dans ce banc",
+      "next": "Valider le compromis à deux créneaux, puis élargir les stratégies spécialisées"
     },
     {
       "id": 14,
@@ -242,18 +242,18 @@
       "title": "Qualité sportive",
       "percent": 48,
       "built": "Grille indépendante et banc Salle pour perte de masse grasse et pectoraux, fessiers, sport collectif et course, force et hypertrophie",
-      "live": "Démo 1.0.157 : référence de comparaison ; nouveaux lots Salle non déployés",
-      "tests": "243 cycles de référence et 6 912 créneaux, neuf profils types et leurs variantes ; pas de résultats terrain",
+      "live": "Démo 1.0.158 : travail ciblé maintenu après un décalage d’horaire sur les profils concernés.",
+      "tests": "À horaires fixes, fessiers 297 → 414 et pectoraux 396 → 432 créneaux ciblés ; sept profils témoins inchangés",
       "next": "Comparer les prochains lots à cette référence et faire valider des plans sur le terrain"
     },
     {
       "id": 28,
       "title": "Tests longitudinaux",
       "percent": 75,
-      "built": "Cycles Maison classiques et mixtes avec historique fictif, changement de matériel et horaires variables",
+      "built": "Bancs Salle et Maison de 4, 8 et 12 semaines : historique fictif, changement de matériel et horaires variables",
       "live": "Banc de validation, pas une mesure de progrès chez des personnes",
-      "tests": "Rejeu mixte des mêmes 504 cycles de spécialisation, 10 080 séances et 6 048 créneaux de récupération ; aucun écart de prescription",
-      "next": "Ajouter davantage de trajectoires fatigue, régression, interruptions et évolution de charge"
+      "tests": "Salle : 243 cycles, 6 912 créneaux, rejoués avec horaires fixes puis alternance ±1 h 30 ; un parcours Chromium de lancement et reprise",
+      "next": "Ajouter des trajectoires fatigue, régression, interruptions et évolution de charge"
     },
     {
       "id": 29,
@@ -322,10 +322,10 @@
       "id": 36,
       "title": "Déploiement réel",
       "percent": 90,
-      "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; interventions distinctes sur l’Officielle pour le démarrage et le calcul affiché dans Statistiques",
-      "live": "Démo 1.0.157 r210, Coach 0.3.108 ; Officielle 1.2.15 r75 sans changement du moteur Coach",
-      "tests": "13 ressources publiques de la Démo vérifiées ; 12 parcours Chromium rejoués pour le mixte Maison",
-      "next": "Validation physique iOS/Android ; ne jamais publier un lot incomplet"
+      "built": "Publication du Coach limitée à la Démo et contrôle de la version servie.",
+      "live": "Démo 1.0.160 r213, Coach 0.3.111 ; aucun changement du Coach sur l’Officielle.",
+      "tests": "13 ressources publiques exactes et neuf cas Chromium rejoués sur la préparation vérifiée",
+      "next": "Validation physique iOS/Android ; autorisation distincte avant tout transfert Officielle"
     },
     {
       "id": 37,
