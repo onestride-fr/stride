@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.69
+
+- L’objectif Endurance donne une vraie place au cardio Maison quand un appareil adapté est déclaré. L’aperçu affiche ce bloc, l’effort reste à une allure où tu peux parler et le Coach n’étend pas ce bloc si la récupération est insuffisante.
+
 ## V1.0.68
 
 - La restriction « Éviter le haut du corps » couvre aussi les exercices de gainage qui prennent appui sur les bras ou sollicitent les épaules, sans retirer le gainage compatible.
