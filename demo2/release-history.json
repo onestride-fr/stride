@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.155",
+  "currentVersion": "1.0.156",
   "entries": [
+    {
+      "version": "1.0.156",
+      "displayVersion": "1.0.156",
+      "summary": [
+        "À domicile, le Coach construit une semaine autour d’une seule priorité musculaire. Il varie les mouvements compatibles et réserve des créneaux de récupération facultatifs quand la disponibilité dépasse les séances utiles. Sans exercice qui travaille directement la zone, il explique la limite au lieu de proposer une séance hors cible."
+      ]
+    },
     {
       "version": "1.0.155",
       "displayVersion": "1.0.155",
