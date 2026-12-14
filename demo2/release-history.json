@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.142",
+  "currentVersion": "1.0.143",
   "entries": [
+    {
+      "version": "1.0.143",
+      "displayVersion": "1.0.143",
+      "summary": [
+        "Sur les tractions et dips assistés, la Démo distingue désormais l’assistance de la charge soulevée. Elle ne conseille plus de monter le contrepoids pour progresser."
+      ]
+    },
     {
       "version": "1.0.142",
       "displayVersion": "1.0.142",
