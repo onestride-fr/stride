@@ -65,3 +65,5 @@ require('./coach-home-no-machine.cjs');
 require('./coach-home-endurance-rhythm.cjs');
 
 require('./coach-series-target.cjs');
+
+require('./coach-home-force.cjs');

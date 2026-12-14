@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.113",
+  "currentVersion": "1.0.114",
   "entries": [
+    {
+      "version": "1.0.114",
+      "displayVersion": "1.0.114",
+      "summary": [
+        "En Force à domicile avec des charges renseignées, le Coach peut prévoir un mouvement repère à 6–8 répétitions avec deux minutes de repos. Il n’impose aucune hausse de charge. Sans matériel compatible, le renforcement classique reste disponible."
+      ]
+    },
     {
       "version": "1.0.113",
       "displayVersion": "1.0.113",
