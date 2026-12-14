@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.88
+
+- Les jours de séance écrits clairement peuvent servir de repères pour un nouveau programme. Ils ne modifient pas un programme en cours et ne créent aucun rendez-vous.
+
 ## V1.0.87
 
 - Le Coach vérifie au même endroit la compatibilité des séances sauvegardées. Les séances des révisions 0.3 précédentes gardent leurs séries et leur comportement à la reprise.

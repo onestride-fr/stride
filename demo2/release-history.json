@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.87",
+  "currentVersion": "1.0.88",
   "entries": [
+    {
+      "version": "1.0.88",
+      "displayVersion": "1.0.88",
+      "summary": [
+        "Les jours de séance écrits clairement peuvent servir de repères pour un nouveau programme. Ils ne modifient pas un programme en cours et ne créent aucun rendez-vous."
+      ]
+    },
     {
       "version": "1.0.87",
       "displayVersion": "1.0.87",
