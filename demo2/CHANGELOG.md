@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.117
+
+- Un signal d’alerte récent enregistré avant minuit n’est plus oublié à minuit. Le Coach ne propose ni séance ni alternative dans ce cas. Le passage du temps ne vaut pas avis médical.
+
 ## V1.0.116
 
 - Le Coach reconnaît davantage de façons de dire que la poitrine se serre ou qu’il est impossible de reprendre son souffle. Il distingue ces signalements d’une négation explicite ou d’un essoufflement ordinaire après l’effort.

@@ -117,3 +117,5 @@ require('./coach-recent-health.cjs');
 require('./coach-distress.cjs');
 
 require('./coach-distress-phrasing.cjs');
+
+require('./coach-distress-midnight.cjs');

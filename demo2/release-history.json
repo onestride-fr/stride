@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.116",
+  "currentVersion": "1.0.117",
   "entries": [
+    {
+      "version": "1.0.117",
+      "displayVersion": "1.0.117",
+      "summary": [
+        "Un signal d’alerte récent enregistré avant minuit n’est plus oublié à minuit. Le Coach ne propose ni séance ni alternative dans ce cas. Le passage du temps ne vaut pas avis médical."
+      ]
+    },
     {
       "version": "1.0.116",
       "displayVersion": "1.0.116",
