@@ -79,7 +79,9 @@ async function seed(skipWarmup=true){
  await wait("caches.match('./stride-pair-native-fixture.js?v=1').then(Boolean)");
  const baseline=await ev('('+seed.toString()+')()');
  await wait("!!document.querySelector('[data-stride-pair-offer]')");
- const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.114';persistProfiles();show('train');return same;})()");
+ const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.115';persistProfiles();show('train');return same;})()");
+ const r218Protected=await ev("(()=>{d.active.coachRevision='0.3.114';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.115';persistProfiles();show('train');return same;})()");
+ assert(r218Protected);
  assert.equal(oldProtected,true);
  const stock=await ev('JSON.stringify(pairNativeFixture.get())');
  assert(await ev("!!document.getElementById('strideWorkSetAction')&&!d.active.coachPair"));
@@ -302,6 +304,52 @@ async function seed(skipWarmup=true){
  assert.deepEqual(substitutionLog.slice(0,2),JSON.parse(twoDone));
  assert.deepEqual([substitutionLog[2].k,substitutionLog[2].setNumber,substitutionLog[2].kg,substitutionLog[2].reps],['press',1,14,9]);
 
+ // Continue the confirmed substitution with real stock actions, including
+ // the saved unilateral set counter, until the regular session report.
+ let interExercise=false,returnToRow=false;
+ for(let attempt=0;attempt<100;attempt++){
+  const step=await ev(`(()=>{const a=d.active;return {done:a.i===a.plan.length,i:a.i,s:a.s,k:a.plan[a.i],rest:a.rest,partial:!!a.partial,timer:a.cardioTimer?.end||null,
+   strength:!!document.querySelector('#strideWorkSetAction'),timed:!!document.querySelector('#strideCardioAction')};})()`);
+  assert(!step.partial);
+  if(step.done)break;
+  if(step.rest){
+   if(step.k==='dbrow')interExercise=true;
+   const delay=await ev('Math.max(0,d.active.rest-Date.now())');await clk(delay+200);
+   await press('button[onclick="strideFinishExerciseRest(d.active)"]');continue;
+  }
+  if(step.strength){
+   if(step.k==='dbrow'&&!returnToRow){assert.equal(step.s,1);returnToRow=true;}
+   await ev(`(()=>{document.getElementById('kg').value='14';document.getElementById('reps').value='9';document.getElementById('strideWorkSetAction').click()})()`);
+   continue;
+  }
+  if(step.timed){
+   if(!step.timer){await press('#strideCardioAction');const end=await ev('d.active.cardioTimer.end-Date.now()');await clk(end+100);}
+   await wait("!!document.querySelector('#strideCardioAction:not(:disabled)')");await press('#strideCardioAction');continue;
+  }
+  throw Error('Aucun contrôle visible après remplacement '+JSON.stringify(step));
+ }
+ assert(interExercise&&returnToRow);
+ assert(await ev("!d.active.partial && d.active.i === d.active.plan.length && !!document.querySelector('button[onclick=\"finish()\"]')"));
+ await press('button[onclick="finish()"]');
+ await press('#feedbackdialog button[onclick="commitFeedback()"]');
+ await ev('commitFeedback()');
+ const replacementFull=await ev(`(()=>{const x=d.history.at(-1),stats=muscleStats();return {
+   status:sessionStatus(x),history:d.history.length,completed:d.program.completed,logs:x.logs,
+   skips:x.skipEvents,sets:Object.values(stats).reduce((a,v)=>a+v.sets,0),
+   active:d.active};})()`);
+ assert.equal(replacementFull.status,'complete');assert.equal(replacementFull.history,subSeed.history.length+1);
+ assert.equal(replacementFull.completed,subSeed.progress+1);assert.equal(replacementFull.active,null);
+ assert.deepEqual(replacementFull.logs.slice(0,2),JSON.parse(twoDone));
+ assert.equal(replacementFull.logs.filter(x=>x.k==='dbpress').length,1);
+ assert.deepEqual(replacementFull.logs.filter(x=>x.k==='dbrow').map(z=>z.setNumber),[1,2,3]);
+ assert.deepEqual(replacementFull.logs.filter(x=>x.k==='press').map(z=>z.setNumber),[1,2]);
+ assert.equal(replacementFull.skips.filter(x=>x.reason==='still_occupied'&&x.k==='dbpress'&&x.replacement==='press').length,1);
+ assert.equal(replacementFull.sets,replacementFull.logs.filter(x=>x.reps>0).length+subSeed.history.flatMap(x=>x.logs).length);
+ await nav();await ev('show("history")');
+ assert.deepEqual(await ev('d.history.at(-1).logs'),replacementFull.logs);
+ assert.deepEqual(await ev('d.history.slice(0,-1)'),subSeed.history);assert.equal(await ev('d.program.completed'),subSeed.progress+1);
+ const replacementFullProof={logs:replacementFull.logs.length,originalSets:1,replacementSets:2,pairedRowSets:3,reopenedJournal:true,statsSetCount:true,programAdvancedOnce:true};
+
  // Fully generated workout from its first exercise to the standard report.
  // No changes to the plan, pointer or counters after pressing Start.
  const fullSeed=await ev('('+seed.toString()+')(false)');
@@ -375,6 +423,6 @@ async function seed(skipWarmup=true){
  assert.deepEqual(await ev('d.history.at(-1).logs'),full.logs);
  const fullMixedProof={moves:fullSeed.plan.length,ordinary:distinctOrdinary.size,logs:full.logs.length,pairLogs:repeated.length,programAdvancedOnce:true,journalReload:true,status:full.status,restAfterPair};
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});

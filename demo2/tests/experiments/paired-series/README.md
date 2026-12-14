@@ -124,3 +124,21 @@ n'est pas confirmé. Aucun remplacement n'est publié. La validation couvre un
 scénario synthétique Chromium, y compris poste retiré après affichage de l'offre,
 échec d'écriture, conservation des séries, rechargement et première série avec
 la presse. Ni synchronisation réelle ni téléphone physique validés.
+
+### Séance après remplacement, revue sur Démo r219
+
+Le scénario de remplacement est poursuivi après la substitution : reprise du
+tirage au bon numéro de série, repos ordinaire d’inter-exercice, fin du reste de
+la séance, validation puis rechargement du journal. Les entrées d'origine
+restent distinctes de celles de la presse. Dix-huit entrées sont relues pour
+ce scénario démarré au moment du bloc (échauffement initial non joué) et
+la progression avance une seule fois. Le nombre de séries des statistiques
+se réconcilie avec le journal, sans redéfinir le volume d'un mouvement par côté.
+La séance mixte avec biset complet depuis le bouton de démarrage reste un témoin
+indépendant (sept mouvements, 19 lignes). Les séances plus anciennes, dont
+Coach 0.3.114, ne reçoivent pas le bloc à la reprise.
+
+Le banc épingle la Démo publique 1.0.166 r219 et vérifie le HTML et son
+service worker avant l’injection locale. Le test ne valide ni une synchronisation
+réelle entre appareils, ni un appareil physique, ni une activation automatique
+sur les programmes. Rien ne doit être publié à partir de ces fichiers.

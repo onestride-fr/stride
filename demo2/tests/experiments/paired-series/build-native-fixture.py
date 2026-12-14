@@ -1,4 +1,5 @@
 from pathlib import Path
+from hashlib import sha256
 w=Path('coach2/pair-prototype')
 stage=w/'native-stage'
 branch=w/'branch'
@@ -25,7 +26,9 @@ bundle+=""" };
 })();
 """
 save('stride-pair-native-fixture.js',bundle)
-base=(w/'r218/index.html').read_text()
+html_source=(w/'r219/index.html').read_bytes()
+assert sha256(html_source).hexdigest()=='54dece36a55ca1aa7e8b36716040d5d0735d937e79ebe3561c9ae7aaa4808b7c'
+base=html_source.decode()
 assert base.count('</body>')==1
 style='''<style>
 /* Fixture only; actual training shell remains untouched. */
@@ -69,7 +72,9 @@ background:conic-gradient(currentColor calc(var(--pair-remaining,1)*1turn),trans
 .stride-pair-live button[hidden]{display:none}
 </style>'''
 save('index.html',base.replace('</body>',style+'<script src="./stride-pair-native-fixture.js?v=1"></script></body>'))
-sw=(w/'r218/sw.js').read_text()
+sw_source=(w/'r219/sw.js').read_bytes()
+assert sha256(sw_source).hexdigest()=='ab6c37e256f97185d919723abeb746e6383cbf965e4aff4b3a183f1ab092ac35'
+sw=sw_source.decode()
 a="const core=['./','./index.html',"
-assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.165-r218-catalogue-5')==1
-save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.165-r218-catalogue-5','stride-demo-current-pair-native-test'))
+assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.166-r219-catalogue-5')==1
+save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.166-r219-catalogue-5','stride-demo-current-pair-native-test'))
