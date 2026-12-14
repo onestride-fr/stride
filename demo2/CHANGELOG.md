@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.57
+
+- Le Coach distingue une barre de tirage confirmée d’une machine de tirage confirmée. Pour un nouvel exercice, il peut préférer une poulie haute dont le matériel est confirmé. Si tu as déjà tes repères sur la machine, il les garde ; les charges des deux variantes restent distinctes.
+
 ## V1.0.56
 
 - Le temps prévu pour les exercices « par côté » inclut maintenant les deux côtés et le changement de position. La durée reste une estimation, pas un chrono imposé.

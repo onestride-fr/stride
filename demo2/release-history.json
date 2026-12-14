@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.56",
+  "currentVersion": "1.0.57",
   "entries": [
+    {
+      "version": "1.0.57",
+      "displayVersion": "1.0.57",
+      "summary": [
+        "Le Coach distingue une barre de tirage confirmée d’une machine de tirage confirmée. Pour un nouvel exercice, il peut préférer une poulie haute dont le matériel est confirmé. Si tu as déjà tes repères sur la machine, il les garde ; les charges des deux variantes restent distinctes."
+      ]
+    },
     {
       "version": "1.0.56",
       "displayVersion": "1.0.56",
