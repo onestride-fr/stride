@@ -4,7 +4,7 @@ const root=process.argv[2]||path.resolve(__dirname,'..'),s=fs.readFileSync(path.
 const read=(a,b)=>{const lo=s.indexOf('function '+a+'('),hi=s.indexOf('function '+b+'(',lo);assert(lo>0&&hi>lo);return s.slice(lo,hi);};
 const {inspect}=require(path.resolve(root,'stride-coach-safety.js'));
 const localDay=t=>{const d=new Date(t);return [d.getFullYear(),...[(d.getMonth()+1),d.getDate()].map(x=>String(x).padStart(2,'0'))].join('-');};
-const parse=vm.runInNewContext(read('strideExplicitDeadline','strideOfferEventDeadline')+read('strideClarifyGoalClauses','localGoalSuggestions')+
+const parse=vm.runInNewContext(read('strideExplicitDeadline','strideOfferEventDeadline')+read('strideMuscleMaintenanceIntent','localGoalSuggestions')+
  read('strideGoalText','strideCoachHealth')+';({strideExplicitDeadline,strideSportIntent})',{Date,localDay,strideCoachHealth:inspect,strideGoalRequiresReview:t=>inspect(t).blocked});
 const now=new Date(2027,0,31,16,30).getTime(),cases=[
  ['Je pars au ski dans deux mois','2027-03-31',true],
