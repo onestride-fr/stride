@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.86",
+  "currentVersion": "1.0.87",
   "entries": [
+    {
+      "version": "1.0.87",
+      "displayVersion": "1.0.87",
+      "summary": [
+        "Le Coach vérifie au même endroit la compatibilité des séances sauvegardées. Les séances des révisions 0.3 précédentes gardent leurs séries et leur comportement à la reprise."
+      ]
+    },
     {
       "version": "1.0.86",
       "displayVersion": "1.0.86",

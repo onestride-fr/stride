@@ -39,7 +39,7 @@ assert.match(html,/stride-coach-safety\.js\?v=6/);
 assert.match(sw,/stride-coach-safety\.js\?v=6/);
 assert.match(html,/function saveGoals\(mode='default'\).*?strideCoachHealthNotice.*?alert\(safetyNotice\);return;/);
 assert.match(html,/function strideBuildOncePrescription[^]*?noteGuard[^]*?reason:'safety'/);
-assert.match(html,/\[strideCoachRevision,'0.3.38','0.3.37','0.3.36','0.3.35','0.3.34','0.3.33','0.3.32','0.3.31','0.3.30','0.3.29','0.3.28','0.3.27','0.3.26','0.3.25','0.3.24','0.3.23','0.3.22','0.3.21','0.3.20','0.3.19','0.3.18','0.3.17','0.3.16','0.3.15','0.3.14','0.3.13','0.3.12','0.3.11','0.3.10','0.3.9','0.3.8','0.3.7','0.3.6','0.3.5','0.3.4','0.3.3','0.3.2','0.3.1','0.3.0'\]/);
+assert.match(html,/strideHasModernCoachRules\(a.coachRevision\)/);assert.match(html,/strideHasModernCoachRules\(d.active\?\.coachRevision,3\)/);
 console.log('Coach safety : '+n+' formulations et variantes, 4 cas limites, 5 vérifications d’intégration statique.');
 
 if(fs.existsSync(path.join(__dirname,'coach-health-phrases.cjs')))require('./coach-health-phrases.cjs');
@@ -103,3 +103,5 @@ require('./coach-health-conditional.cjs');
 
 assert.match(html,/function strideHomeProgressionCue[\s\S]*?strideMode\(\)!=='classic'[\s\S]*?strideHomeLoadOptions\(k\).filter\(v=>v>step.kg\)[\s\S]*?increment-step.kg<=Math.max\(1,step.kg\*\.10\)/);
 assert.match(html,/function strideProgressionCue[\s\S]*?if\(strideAtHome\(\)\)return strideHomeProgressionCue\(p,k,dose\)/);
+
+require('./coach-revision.cjs');

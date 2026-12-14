@@ -4,9 +4,9 @@ const root=process.argv[2]||path.resolve(__dirname,'..'),s=fs.readFileSync(path.
 const fn=n=>s.match(new RegExp('function '+n+'\\([^\\n]*?\\)\\{[\\s\\S]*?\\n\\}'))[0];
 const time=Date.UTC(2026,11,14,20),day=86400000,where='Gym';
 let ledger=[];
-const context={strideCoachHealth:mod.inspect,strideCoachRevision:'0.3.30',strideJunior:()=>false,recordedSessions:()=>ledger,localDay:at=>new Date(at).toISOString().slice(0,10)};
+const context={strideCoachHealth:mod.inspect,strideCoachRevision:s.match(/const strideCoachRevision='([^']+)'/)[1],strideJunior:()=>false,recordedSessions:()=>ledger,localDay:at=>new Date(at).toISOString().slice(0,10)};
 vm.createContext(context);
-const source=require('./coach-history-source.cjs')(s)+'\n'+['strideIsMemorySet','strideRestReference','strideCoachRestAfterSet'].map(fn).join('\n');
+const source=require('./coach-history-source.cjs')(s)+'\n'+['strideHasModernCoachRules','strideIsMemorySet','strideRestReference','strideCoachRestAfterSet'].map(fn).join('\n');
 vm.runInContext(source,context);
 const prev=(days,patch={},row={})=>({gym:where,end:time-days*day,feedback:{difficulty:'normal'},logs:[{k:'press',gym:where,setNumber:1,kg:20,reps:10,feel:'normal',status:'complete',...row}],...patch});
 const tests=[
