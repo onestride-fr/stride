@@ -5,7 +5,7 @@
   if (!nav) return;
 
   const fragment=document.createDocumentFragment();
-  for(const id of ['labDashboard','labSilhouettes','labFutureExercises','labProjectCoach','labQualityReliability']){
+  for(const id of ['labDashboard','labSilhouettes','labFutureExercises','labProjectCoach','labQualityReliability','labPersonalisationPartage']){
     const el=document.createElement('section');el.id=id;el.className='panel';el.hidden=true;fragment.append(el);
   }
   nav.after(fragment);
@@ -19,6 +19,7 @@
     { key:'accueil', label:'Accueil du Lab', panel:'labDashboard' },
     { key:'projet-coach', label:'Projet Coach', panel:'labProjectCoach', load:()=>import('./project-coach/workshop.js?v=3') },
     { key:'qualite-fiabilite', label:'Qualité et fiabilité', panel:'labQualityReliability', load:()=>import('./quality-reliability/workshop.js?v=1') },
+    { key:'personnalisation-partage', label:'Personnalisation et partage', panel:'labPersonalisationPartage', load:()=>import('./personalisation-partage/workshop.js?v=1') },
     { key:'images', label:'Images d’exercices', panel:'labExerciseImages', load:loadExerciseImages },
     { key:'nouveaux-exercices', label:'Nouveaux exercices à vérifier', panel:'labFutureExercises', load:loadExerciseImages, future:true },
     { key:'silhouettes', label:'Silhouettes', panel:'labSilhouettes', load:loadSilhouettes },
@@ -111,7 +112,7 @@
   // Editorial focus: visiting an old workshop does not start a new project.
   // Change this once a new workshop takes over; the previous one stays accessible.
   const dashboardFocus='images';
-  const workshopStates={'projet-coach':'Suivi','qualite-fiabilite':'Suivi',animations:'En pause',avatars:'Terminé',cartes:'Terminé'};
+  const workshopStates={'projet-coach':'Suivi','qualite-fiabilite':'Suivi','personnalisation-partage':'Suivi',animations:'En pause',avatars:'Terminé',cartes:'Terminé'};
   const foldStorageKey='stride-lab-dashboard-workshops-v1';
   const workshopFold=new Map();
   function foldable(key,classes,defaultOpen){

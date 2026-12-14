@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14T21:35:41Z",
-  "demo": "1.0.167 r220",
-  "coach": "0.3.116",
+  "date": "2026-12-14T22:38:52Z",
+  "demo": "1.0.168 r221",
+  "coach": "0.3.117",
   "rows": [
     {
       "id": 1,
@@ -181,7 +181,7 @@
       "built": "Le mixte garde les exercices prévus ; une vidéo courte validée et ciblée n’est qu’un complément si le temps le permet",
       "live": "Démo 1.0.157 : le catalogue courant n’a pas de bloc ciblé validé pour ces créneaux ; repli classique expliqué dans Parcours",
       "tests": "4 536 profils, 18 144 créneaux ; test du complément avec catalogue fictif uniquement",
-      "next": "Élargir le catalogue vidéo vérifié, les alternatives et l’usage des élastiques"
+      "next": "Élargir le catalogue vidéo vérifié, les alternatives et l’usage des élastiques ; dimensionner le travail principal : 16 paires fictives 60/90 min sans différence observée, correctif non livré."
     },
     {
       "id": 21,
@@ -196,9 +196,9 @@
       "id": 22,
       "title": "Séances ponctuelles",
       "percent": 73,
-      "built": "Dosage et retour au programme ; les ponctuelles terminées comptent dans l’indice global, sans avancer le programme",
-      "live": "Démo 1.0.155 et Officielle 1.2.15 : intégration dans Statistiques, aucun autre changement de l’Officielle",
-      "tests": "Partagée fictive à 1 sur 3, partielle écartée, indice affiché au troisième",
+      "built": "Dosage et retour au programme ; les ponctuelles terminées comptent dans l’indice global, sans avancer le programme ; le retour au calme passé ne rend plus incomplète une séance dont le travail principal est terminé.",
+      "live": "Démo 1.0.155 et Officielle 1.2.15 : intégration dans Statistiques, aucun autre changement de l’Officielle ; retour au calme facultatif sur Démo 1.0.168.",
+      "tests": "Partagée fictive à 1 sur 3, partielle écartée, indice affiché au troisième ; 11 parcours fictifs rejoués dans Chromium avec les fichiers publics, pas sur téléphone réel.",
       "next": "Étendre combinaisons de disponibilité et reprise sur mobile"
     },
     {
