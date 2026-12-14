@@ -42,11 +42,31 @@
  const exceptionContext=/^(?:quand\b|lorsque\b|si\b|(?:pour\s+|en\s+|pendant\s+|avec\s+|apres\s+|sur\s+)?(?:(?:l['’]|la\s+|le\s+|les\s+|un\s+|une\s+))?(?:efforts?\b|flexions?\b|exercices?\b|mouvements?\b|escaliers?\b|course\b|sauts?\b|charges?\b|plia\w+\b|pliant\b|courant\b|soulevant\b|appuyant\b|marchant\b))/;
  const exceptionLocation=new RegExp("^(?:(?:au|aux|a la|dans le|dans la|le|la|les|mon|ma|mes)\\s+|(?:a l'|dans l'|l')\\s*)"+site+"\\b");
  const bodyException=new RegExp("\\b(?:rien\\s+a\\s+signaler|pas\\s+de\\s+problemes?)\\s*[,;]?\\s*(?:sauf|hormis)\\s+(?:(?:le|la|les|mon|ma|mes|au|aux|a la)\\s+|(?:l'|a l')\\s*)"+site+"\\b");
+ // A symptom-free context does not extend to an elliptical contrast:
+ // "pas mal au repos, mais à l'effort". Keep the doubt without diagnosing.
+ const narrowDenialContext=/^\s*(?:au\s+repos|a\s+froid|au\s+quotidien|assis[e]?|allonge[e]?|sans\s+(?:charge|effort)|quand\s+je\s+(?:reste\s+)?(?:assis|immobile|sans\s+bouger))\b/;
+ const comparisonMark=/^\s*[,;.]?\s*(?:mais|par contre|en revanche|sauf|hormis|pas pareil)\s+/;
+ const contrastedEffort=/^(?:a\s+l'effort|sous\s+(?:la\s+barre|charge)|en\s+(?:marchant|courant|pliant|sautant|bougeant|soulevant|pedalant|poussant|tirant|flexion|extension)|pendant\s+(?:l'effort|la\s+course|la\s+seance|l'exercice)|dans\s+les\s+escaliers|(?:quand|lorsque|si)\s+je\s+(?:cours|marche|plie|souleve|m'entraine|prends\s+appui))(?=$|[\s,;.!?])/;
+ function contrastedSymptomContext(tail){
+   const scope=narrowDenialContext.exec(tail);
+   if(!scope)return false;
+   const afterScope=tail.slice(scope[0].length);
+   const contrast=comparisonMark.exec(afterScope);
+   if(!contrast)return false;
+   // Do not mistake a new positive goal ("mais à l'effort je veux progresser")
+   // for an abbreviated expression of a symptom.
+   const afterMark=afterScope.slice(contrast[0].length),effort=contrastedEffort.exec(afterMark);
+   if(!effort)return false;
+   const rest=afterMark.slice(effort[0].length);
+   return /^\s*(?:$|[.!?;]|,(?!\d)|c'est\s+autre\s+chose\b|(?:ca|cela)\s+(?:revient|recommence|tire|pique|coince|lance)\b)/.test(rest);
+ }
  function scopedSymptomDenial(text){
    if(bodyException.test(text))return true;
    // Separate clone: do not couple RegExp state to the main denial cleanup.
    for(const hit of text.matchAll(new RegExp(denial.source,'g'))){
      const tail=text.slice(hit.index+hit[0].length,hit.index+hit[0].length+92);
+     const capturedScope=/\b(?:au repos|a froid|au quotidien)$/.exec(hit[0]);
+     if(contrastedSymptomContext((capturedScope?.[0]||'')+tail))return true;
      const mark=exceptionPrefix.exec(tail);
      if(mark){const rest=tail.slice(mark[0].length);if(exceptionContext.test(rest)||exceptionLocation.test(rest))return true;}
    }

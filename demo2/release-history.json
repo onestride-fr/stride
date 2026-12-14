@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.88",
+  "currentVersion": "1.0.89",
   "entries": [
+    {
+      "version": "1.0.89",
+      "displayVersion": "1.0.89",
+      "summary": [
+        "Le Coach ne prend plus « pas de douleur au repos, mais à l’effort » pour une absence de douleur. Il demande de préciser la situation avant de proposer une séance."
+      ]
+    },
     {
       "version": "1.0.88",
       "displayVersion": "1.0.88",
