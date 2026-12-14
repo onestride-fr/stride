@@ -107,32 +107,32 @@ body:has(#lab-tab-cartes[aria-selected="true"]) #labInstallHelp {display:none}
 
 .lab-module-tabs:has(#lab-tab-images){grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:700px){.lab-module-tabs:has(#lab-tab-images){grid-template-columns:repeat(4,minmax(0,1fr))}}
-#labExerciseImages .img-review-tools,#labExerciseImages .img-review-nav,#labExerciseImages .img-review-pose{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-#labExerciseImages .img-review-tools label{flex:1 1 11rem;min-width:0;display:grid;gap:5px}
-#labExerciseImages :is(select,input,textarea){width:100%;min-width:0;font:inherit}
-#labExerciseImages h2{margin-bottom:4px}
-#labExerciseImages .img-review-frame{margin:8px 0;background:#0d1411;border:1px solid #364940;border-radius:12px;overflow:hidden}
-#labExerciseImages .img-review-frame img{display:block;width:100%;max-width:none;height:auto}
-#labExerciseImages .img-review-frame[data-pose=left] img,#labExerciseImages .img-review-frame[data-pose=right] img{width:200%}
-#labExerciseImages .img-review-frame[data-pose=right] img{transform:translateX(-50%)}
-#labExerciseImages .img-review-pose [aria-pressed=true]{background:#a8eac4;color:#14251e}
-#labExerciseImages .img-review-nav{justify-content:space-between;margin-top:12px}
-#labExerciseImages .img-review-ref{display:flex;overflow:auto;gap:8px}
-#labExerciseImages .img-review-ref figure{margin:5px 0;flex:0 0 min(68%,240px)}
-#labExerciseImages .img-review-ref img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#101512}
-#labExerciseImages textarea{display:block;min-height:70px;margin:6px 0 10px}
-#labExerciseImages .img-review-frame{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
-#labExerciseImages .img-review-frame img{pointer-events:none;translate:var(--gesture-x,0) var(--gesture-y,0)}
-#labExerciseImages .img-review-frame:focus-visible{outline:2px solid #a8eac4;outline-offset:3px}
-#labExerciseImages .img-review-gesture-cue{position:absolute;inset:auto 10px 12px;width:max-content;max-width:90%;margin:auto;padding:7px 12px;border:2px solid currentColor;border-radius:8px;background:#141916;font-weight:bold;pointer-events:none}
-#labExerciseImages .img-review-votes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:8px}
-#labExerciseImages .img-review-votes button{padding:8px 2px;min-height:44px;font-size:clamp(.72rem,3vw,.9rem)}
-#labExerciseImages [data-action=ok]{color:#a1efb7}
-#labExerciseImages [data-action=bad]{color:#ffacb4}
-#labExerciseImages [data-action=fix]{color:#fbd88a}
-#labExerciseImages .img-review-feedback:not([hidden]){position:sticky;bottom:max(7px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px;background:#15241c;border:1px solid #4f765e;border-radius:9px;z-index:3}
-#labExerciseImages .img-fix-dialog{width:min(calc(100vw - 28px),420px);border:1px solid #4f765e;border-radius:12px;background:#17231c;color:#ecf5ef;padding:14px}
-#labExerciseImages .img-fix-dialog::backdrop{background:#000b}
+:is(#labExerciseImages,#labFutureExercises) .img-review-tools,:is(#labExerciseImages,#labFutureExercises) .img-review-nav,:is(#labExerciseImages,#labFutureExercises) .img-review-pose{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+:is(#labExerciseImages,#labFutureExercises) .img-review-tools label{flex:1 1 11rem;min-width:0;display:grid;gap:5px}
+:is(#labExerciseImages,#labFutureExercises) :is(select,input,textarea){width:100%;min-width:0;font:inherit}
+:is(#labExerciseImages,#labFutureExercises) h2{margin-bottom:4px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-frame{margin:8px 0;background:#0d1411;border:1px solid #364940;border-radius:12px;overflow:hidden}
+:is(#labExerciseImages,#labFutureExercises) .img-review-frame img{display:block;width:100%;max-width:none;height:auto}
+:is(#labExerciseImages,#labFutureExercises) .img-review-frame[data-pose=left] img,:is(#labExerciseImages,#labFutureExercises) .img-review-frame[data-pose=right] img{width:200%}
+:is(#labExerciseImages,#labFutureExercises) .img-review-frame[data-pose=right] img{transform:translateX(-50%)}
+:is(#labExerciseImages,#labFutureExercises) .img-review-pose [aria-pressed=true]{background:#a8eac4;color:#14251e}
+:is(#labExerciseImages,#labFutureExercises) .img-review-nav{justify-content:space-between;margin-top:12px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-ref{display:flex;overflow:auto;gap:8px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-ref figure{margin:5px 0;flex:0 0 min(68%,240px)}
+:is(#labExerciseImages,#labFutureExercises) .img-review-ref img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#101512}
+:is(#labExerciseImages,#labFutureExercises) textarea{display:block;min-height:70px;margin:6px 0 10px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-frame{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+:is(#labExerciseImages,#labFutureExercises) .img-review-frame img{pointer-events:none;translate:var(--gesture-x,0) var(--gesture-y,0)}
+:is(#labExerciseImages,#labFutureExercises) .img-review-frame:focus-visible{outline:2px solid #a8eac4;outline-offset:3px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-gesture-cue{position:absolute;inset:auto 10px 12px;width:max-content;max-width:90%;margin:auto;padding:7px 12px;border:2px solid currentColor;border-radius:8px;background:#141916;font-weight:bold;pointer-events:none}
+:is(#labExerciseImages,#labFutureExercises) .img-review-votes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:8px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-votes button{padding:8px 2px;min-height:44px;font-size:clamp(.72rem,3vw,.9rem)}
+:is(#labExerciseImages,#labFutureExercises) [data-action=ok]{color:#a1efb7}
+:is(#labExerciseImages,#labFutureExercises) [data-action=bad]{color:#ffacb4}
+:is(#labExerciseImages,#labFutureExercises) [data-action=fix]{color:#fbd88a}
+:is(#labExerciseImages,#labFutureExercises) .img-review-feedback:not([hidden]){position:sticky;bottom:max(7px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px;background:#15241c;border:1px solid #4f765e;border-radius:9px;z-index:3}
+:is(#labExerciseImages,#labFutureExercises) .img-fix-dialog{width:min(calc(100vw - 28px),420px);border:1px solid #4f765e;border-radius:12px;background:#17231c;color:#ecf5ef;padding:14px}
+:is(#labExerciseImages,#labFutureExercises) .img-fix-dialog::backdrop{background:#000b}
 
 /* The review deck owns the viewport only while Images is selected. */
 html.lab-image-deck{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -143,77 +143,77 @@ html.lab-image-deck{height:100%;overflow:hidden;overscroll-behavior:none}
 .lab-image-deck body>.top .tag,.lab-image-deck body>.top #animationVersion,.lab-image-deck body>.top small[aria-hidden],.lab-image-deck #labInstallHelp,.lab-image-deck body>.foot{display:none}
 .lab-image-deck .lab-module-tabs:has(#lab-tab-images){grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0;padding:3px}
 .lab-image-deck .lab-module-tabs .lab-module-tab{min-height:38px;font-size:clamp(.65rem,2.7vw,.85rem);line-height:1.04;padding:3px 1px}
-.lab-image-deck #labExerciseImages:not([hidden]){display:flex;flex-direction:column;flex:1 1 0;gap:4px;min-height:0;margin:0;padding:6px;overflow:hidden}
-#labExerciseImages .img-review-heading,#labExerciseImages .img-review-card-title{display:flex;align-items:center;gap:5px;flex:none;min-width:0}
-#labExerciseImages .img-review-heading :is(h2,h3),#labExerciseImages .img-review-card-title h3{margin:0;flex:1 1 auto;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
-#labExerciseImages .img-review-heading h2{font-size:clamp(14px,4.4vw,20px)}
-#labExerciseImages .img-review-heading button,#labExerciseImages .img-review-nav button,#labExerciseImages .img-review-feedback button{min-height:33px;padding:4px 8px;white-space:nowrap;font-size:.8rem}
-#labExerciseImages [data-part=count]{font-size:.73rem;line-height:1.1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#labExerciseImages [data-part=detail]{display:flex;flex-direction:column;flex:1 1 0;gap:3px;min-height:0}
-#labExerciseImages .img-review-card-title{min-height:24px}
-#labExerciseImages .img-review-card-title small{white-space:nowrap}
-#labExerciseImages .img-review-position{font-variant-numeric:tabular-nums;color:#d0f0dd;flex:none;font-weight:650}
-#labExerciseImages [data-part=detail]>.img-review-pose{flex-wrap:nowrap;gap:4px;flex:none}
-#labExerciseImages [data-part=detail]>.img-review-pose button{flex:1 1 0;min-width:0;min-height:33px;font-size:clamp(.68rem,2.9vw,.86rem);padding:3px 1px}
-#labExerciseImages .img-review-stage{display:grid;place-items:stretch;position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-height:0;min-width:0;border-radius:12px;background:#0d1411}
-#labExerciseImages .img-review-stage .img-review-frame{width:100%;height:100%;max-height:100%;min-height:0;min-width:0;margin:0;box-sizing:border-box;display:grid;place-items:center;touch-action:none;transform:translate3d(var(--gesture-x,0),var(--gesture-y,0),0) rotate(var(--gesture-z,0deg));transition:transform 155ms ease-out;border-radius:12px}
+.lab-image-deck :is(#labExerciseImages,#labFutureExercises):not([hidden]){display:flex;flex-direction:column;flex:1 1 0;gap:4px;min-height:0;margin:0;padding:6px;overflow:hidden}
+:is(#labExerciseImages,#labFutureExercises) .img-review-heading,:is(#labExerciseImages,#labFutureExercises) .img-review-card-title{display:flex;align-items:center;gap:5px;flex:none;min-width:0}
+:is(#labExerciseImages,#labFutureExercises) .img-review-heading :is(h2,h3),:is(#labExerciseImages,#labFutureExercises) .img-review-card-title h3{margin:0;flex:1 1 auto;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+:is(#labExerciseImages,#labFutureExercises) .img-review-heading h2{font-size:clamp(14px,4.4vw,20px)}
+:is(#labExerciseImages,#labFutureExercises) .img-review-heading button,:is(#labExerciseImages,#labFutureExercises) .img-review-nav button,:is(#labExerciseImages,#labFutureExercises) .img-review-feedback button{min-height:33px;padding:4px 8px;white-space:nowrap;font-size:.8rem}
+:is(#labExerciseImages,#labFutureExercises) [data-part=count]{font-size:.73rem;line-height:1.1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#labExerciseImages,#labFutureExercises) [data-part=detail]{display:flex;flex-direction:column;flex:1 1 0;gap:3px;min-height:0}
+:is(#labExerciseImages,#labFutureExercises) .img-review-card-title{min-height:24px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-card-title small{white-space:nowrap}
+:is(#labExerciseImages,#labFutureExercises) .img-review-position{font-variant-numeric:tabular-nums;color:#d0f0dd;flex:none;font-weight:650}
+:is(#labExerciseImages,#labFutureExercises) [data-part=detail]>.img-review-pose{flex-wrap:nowrap;gap:4px;flex:none}
+:is(#labExerciseImages,#labFutureExercises) [data-part=detail]>.img-review-pose button{flex:1 1 0;min-width:0;min-height:33px;font-size:clamp(.68rem,2.9vw,.86rem);padding:3px 1px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-stage{display:grid;place-items:stretch;position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-height:0;min-width:0;border-radius:12px;background:#0d1411}
+:is(#labExerciseImages,#labFutureExercises) .img-review-stage .img-review-frame{width:100%;height:100%;max-height:100%;min-height:0;min-width:0;margin:0;box-sizing:border-box;display:grid;place-items:center;touch-action:none;transform:translate3d(var(--gesture-x,0),var(--gesture-y,0),0) rotate(var(--gesture-z,0deg));transition:transform 155ms ease-out;border-radius:12px}
 /* Keep the visible exercise card square regardless of source format. */
 @supports (width: 1cqw) {
- #labExerciseImages .img-review-stage{container-type:size;background:transparent}
- #labExerciseImages .img-review-stage .img-review-frame:not([data-pose=both]){
+ :is(#labExerciseImages,#labFutureExercises) .img-review-stage{container-type:size;background:transparent}
+ :is(#labExerciseImages,#labFutureExercises) .img-review-stage .img-review-frame:not([data-pose=both]){
   place-self:center;width:min(100cqw,100cqh);height:auto;aspect-ratio:1;
  }
 }
-#labExerciseImages .img-review-stage .img-review-frame.dragging{transition:none}
-#labExerciseImages .img-review-stage .img-review-frame.flying{transition:transform 225ms cubic-bezier(.16,.76,.35,1)}
-#labExerciseImages .img-review-stage .img-review-frame > svg{width:100%;height:100%;min-width:0;min-height:0;display:block;pointer-events:none}
-#labExerciseImages .img-review-gesture-cue{inset:10px auto auto 50%;transform:translateX(-50%);z-index:2;min-height:34px;padding:8px 14px;max-width:95%;font-weight:900;font-size:1.1rem;white-space:nowrap;opacity:.87}
-#labExerciseImages .img-review-gesture-cue[data-ready=true]{opacity:1;border-width:3px;box-shadow:0 6px 24px #000b}
-#labExerciseImages .img-review-votes{flex:none;gap:4px;margin:0}
-#labExerciseImages .img-review-votes button{min-height:36px;padding:3px 2px}
-#labExerciseImages .img-review-nav{margin:0;flex:none;gap:4px}
-#labExerciseImages .img-review-nav button{flex:1}
-#labExerciseImages .img-review-feedback{position:static!important;display:flex!important;align-items:center;justify-content:space-between;flex:none;height:33px;box-sizing:border-box;padding:0 4px!important;border:0!important;gap:3px;font-size:.75rem}
-#labExerciseImages .img-review-feedback[hidden]{visibility:hidden;pointer-events:none}
-#labExerciseImages .img-review-feedback span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-#labExerciseImages .img-review-empty{flex:1;align-content:center;margin:0}
-#labExerciseImages .img-fix-dialog{max-height:88dvh;overflow:auto;overscroll-behavior:contain}
-#labExerciseImages [data-select-done]{margin-top:10px;width:100%}
+:is(#labExerciseImages,#labFutureExercises) .img-review-stage .img-review-frame.dragging{transition:none}
+:is(#labExerciseImages,#labFutureExercises) .img-review-stage .img-review-frame.flying{transition:transform 225ms cubic-bezier(.16,.76,.35,1)}
+:is(#labExerciseImages,#labFutureExercises) .img-review-stage .img-review-frame > svg{width:100%;height:100%;min-width:0;min-height:0;display:block;pointer-events:none}
+:is(#labExerciseImages,#labFutureExercises) .img-review-gesture-cue{inset:10px auto auto 50%;transform:translateX(-50%);z-index:2;min-height:34px;padding:8px 14px;max-width:95%;font-weight:900;font-size:1.1rem;white-space:nowrap;opacity:.87}
+:is(#labExerciseImages,#labFutureExercises) .img-review-gesture-cue[data-ready=true]{opacity:1;border-width:3px;box-shadow:0 6px 24px #000b}
+:is(#labExerciseImages,#labFutureExercises) .img-review-votes{flex:none;gap:4px;margin:0}
+:is(#labExerciseImages,#labFutureExercises) .img-review-votes button{min-height:36px;padding:3px 2px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-nav{margin:0;flex:none;gap:4px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-nav button{flex:1}
+:is(#labExerciseImages,#labFutureExercises) .img-review-feedback{position:static!important;display:flex!important;align-items:center;justify-content:space-between;flex:none;height:33px;box-sizing:border-box;padding:0 4px!important;border:0!important;gap:3px;font-size:.75rem}
+:is(#labExerciseImages,#labFutureExercises) .img-review-feedback[hidden]{visibility:hidden;pointer-events:none}
+:is(#labExerciseImages,#labFutureExercises) .img-review-feedback span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+:is(#labExerciseImages,#labFutureExercises) .img-review-empty{flex:1;align-content:center;margin:0}
+:is(#labExerciseImages,#labFutureExercises) .img-fix-dialog{max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+:is(#labExerciseImages,#labFutureExercises) [data-select-done]{margin-top:10px;width:100%}
 @media(max-height:460px){
  .lab-image-deck body{gap:3px;padding-top:4px;padding-bottom:4px}
  .lab-image-deck body>.top #refresh,.lab-image-deck .lab-module-tabs .lab-module-tab{min-height:30px}
- .lab-image-deck #labExerciseImages:not([hidden]){gap:2px;padding:4px}
- #labExerciseImages .img-review-card-title{min-height:17px}
- #labExerciseImages .img-review-heading button,#labExerciseImages [data-part=detail]>.img-review-pose button,#labExerciseImages .img-review-nav button,#labExerciseImages .img-review-votes button{min-height:28px}
- #labExerciseImages .img-review-feedback{height:26px}
+ .lab-image-deck :is(#labExerciseImages,#labFutureExercises):not([hidden]){gap:2px;padding:4px}
+ :is(#labExerciseImages,#labFutureExercises) .img-review-card-title{min-height:17px}
+ :is(#labExerciseImages,#labFutureExercises) .img-review-heading button,:is(#labExerciseImages,#labFutureExercises) [data-part=detail]>.img-review-pose button,:is(#labExerciseImages,#labFutureExercises) .img-review-nav button,:is(#labExerciseImages,#labFutureExercises) .img-review-votes button{min-height:28px}
+ :is(#labExerciseImages,#labFutureExercises) .img-review-feedback{height:26px}
 }
-@media(prefers-reduced-motion:reduce){#labExerciseImages .img-review-stage .img-review-frame{transition:none!important}}
+@media(prefers-reduced-motion:reduce){:is(#labExerciseImages,#labFutureExercises) .img-review-stage .img-review-frame{transition:none!important}}
 
-#labExerciseImages [data-action=ok]{--vote-color:#a1efb7;--vote-tint:#1d3b2a}
-#labExerciseImages [data-action=bad]{--vote-color:#ffacb4;--vote-tint:#47232c}
-#labExerciseImages [data-action=fix]{--vote-color:#fbd88a;--vote-tint:#493718}
-#labExerciseImages .img-review-votes button:is([aria-pressed=true],[data-preview=true]),#labExerciseImages .img-review-feedback[data-action]{background:var(--vote-tint);color:var(--vote-color);box-shadow:inset 0 0 0 1px var(--vote-color)}
-#labExerciseImages .img-review-votes button[data-confirming=true]{background:var(--vote-color);color:#15231d;box-shadow:none;font-weight:800}
-#labExerciseImages .img-review-feedback[data-action]{padding-inline:7px!important}
-#labExerciseImages .img-reference-header{position:sticky;top:0;padding:0 0 5px;background:#17231c;z-index:2;min-height:44px}
-#labExerciseImages .img-reference-header button{min-width:44px;min-height:44px;font-size:1.75rem;line-height:1;padding:2px 6px}
+:is(#labExerciseImages,#labFutureExercises) [data-action=ok]{--vote-color:#a1efb7;--vote-tint:#1d3b2a}
+:is(#labExerciseImages,#labFutureExercises) [data-action=bad]{--vote-color:#ffacb4;--vote-tint:#47232c}
+:is(#labExerciseImages,#labFutureExercises) [data-action=fix]{--vote-color:#fbd88a;--vote-tint:#493718}
+:is(#labExerciseImages,#labFutureExercises) .img-review-votes button:is([aria-pressed=true],[data-preview=true]),:is(#labExerciseImages,#labFutureExercises) .img-review-feedback[data-action]{background:var(--vote-tint);color:var(--vote-color);box-shadow:inset 0 0 0 1px var(--vote-color)}
+:is(#labExerciseImages,#labFutureExercises) .img-review-votes button[data-confirming=true]{background:var(--vote-color);color:#15231d;box-shadow:none;font-weight:800}
+:is(#labExerciseImages,#labFutureExercises) .img-review-feedback[data-action]{padding-inline:7px!important}
+:is(#labExerciseImages,#labFutureExercises) .img-reference-header{position:sticky;top:0;padding:0 0 5px;background:#17231c;z-index:2;min-height:44px}
+:is(#labExerciseImages,#labFutureExercises) .img-reference-header button{min-width:44px;min-height:44px;font-size:1.75rem;line-height:1;padding:2px 6px}
 
 /* Keep the review summary compact so the deck still fits small screens. */
-#labExerciseImages .img-review-summary{flex:none;display:grid;min-width:0;gap:4px}
-#labExerciseImages .img-review-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-#labExerciseImages .img-review-stats button{display:grid;place-items:center;gap:1px;min-width:0;min-height:44px;padding:3px 1px;border-radius:8px;font-size:clamp(.57rem,2.7vw,.76rem);line-height:1.05;white-space:nowrap;background:#18271f}
-#labExerciseImages .img-review-stats strong{font-size:clamp(.87rem,3.8vw,1.08rem);font-variant-numeric:tabular-nums}
-#labExerciseImages [data-stat=ok] strong{color:#a8eac4}
-#labExerciseImages [data-stat=fix] strong{color:#ffd58e}
-#labExerciseImages [data-stat=bad] strong{color:#ffa7aa}
-#labExerciseImages .img-review-stats button[aria-pressed=true]{border-color:#a8eac4;box-shadow:inset 0 0 0 1px #a8eac4;background:#254431}
-#labExerciseImages .img-review-active-filter:not([hidden]){display:flex;align-items:center;justify-content:space-between;font-size:.73rem;gap:4px}
-#labExerciseImages [data-clear-filters]{min-height:28px;padding:2px 6px;font-size:.72rem}
+:is(#labExerciseImages,#labFutureExercises) .img-review-summary{flex:none;display:grid;min-width:0;gap:4px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+:is(#labExerciseImages,#labFutureExercises) .img-review-stats button{display:grid;place-items:center;gap:1px;min-width:0;min-height:44px;padding:3px 1px;border-radius:8px;font-size:clamp(.57rem,2.7vw,.76rem);line-height:1.05;white-space:nowrap;background:#18271f}
+:is(#labExerciseImages,#labFutureExercises) .img-review-stats strong{font-size:clamp(.87rem,3.8vw,1.08rem);font-variant-numeric:tabular-nums}
+:is(#labExerciseImages,#labFutureExercises) [data-stat=ok] strong{color:#a8eac4}
+:is(#labExerciseImages,#labFutureExercises) [data-stat=fix] strong{color:#ffd58e}
+:is(#labExerciseImages,#labFutureExercises) [data-stat=bad] strong{color:#ffa7aa}
+:is(#labExerciseImages,#labFutureExercises) .img-review-stats button[aria-pressed=true]{border-color:#a8eac4;box-shadow:inset 0 0 0 1px #a8eac4;background:#254431}
+:is(#labExerciseImages,#labFutureExercises) .img-review-active-filter:not([hidden]){display:flex;align-items:center;justify-content:space-between;font-size:.73rem;gap:4px}
+:is(#labExerciseImages,#labFutureExercises) [data-clear-filters]{min-height:28px;padding:2px 6px;font-size:.72rem}
 @media(max-height:460px) and (orientation:landscape){
- #labExerciseImages .img-review-summary{grid-template-columns:minmax(0,1.15fr) minmax(0,2fr);align-items:center}
- #labExerciseImages .img-review-summary:has(.img-review-active-filter:not([hidden])){grid-template-columns:minmax(0,1.15fr) minmax(0,2fr) auto}
- #labExerciseImages .img-review-stats button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:4px;min-height:32px}
- #labExerciseImages .img-review-active-filter:not([hidden]){display:grid;justify-items:center;gap:0;line-height:1}
+ :is(#labExerciseImages,#labFutureExercises) .img-review-summary{grid-template-columns:minmax(0,1.15fr) minmax(0,2fr);align-items:center}
+ :is(#labExerciseImages,#labFutureExercises) .img-review-summary:has(.img-review-active-filter:not([hidden])){grid-template-columns:minmax(0,1.15fr) minmax(0,2fr) auto}
+ :is(#labExerciseImages,#labFutureExercises) .img-review-stats button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:4px;min-height:32px}
+ :is(#labExerciseImages,#labFutureExercises) .img-review-active-filter:not([hidden]){display:grid;justify-items:center;gap:0;line-height:1}
 }
 
 /* The fifth workshop gets its own row in the compact mobile review deck. */
@@ -301,3 +301,18 @@ body>header.top{gap:10px;justify-content:space-between}
 @media(min-height:461px){.lab-image-deck body>.top .lab-nav-home{min-height:36px}}
 @media(max-height:460px){.lab-image-deck body>.top .lab-nav-home{min-height:31px}}
 @media(max-width:350px){.lab-nav-home{padding-inline:7px}.lab-header-controls{gap:4px}}
+
+/* The future catalogue has an extra introduction. Let the panel scroll on
+   short screens; reserve enough space to show the full pose, never crop it. */
+.lab-image-deck #labFutureExercises:not([hidden]){
+  overflow-y:auto;overscroll-behavior-y:contain;
+}
+#labFutureExercises > .muted{margin:0;flex:none;font-size:.82rem}
+#labFutureExercises [data-part=detail]{flex:none}
+#labFutureExercises .img-review-stage{
+  flex:none;
+  height:clamp(128px, min(52dvh, 68vw), 500px);
+}
+#labFutureExercises .img-review-stage .img-review-frame > svg{
+  max-width:100%;max-height:100%;
+}
