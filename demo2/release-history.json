@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.62",
+  "currentVersion": "1.0.63",
   "entries": [
+    {
+      "version": "1.0.63",
+      "displayVersion": "1.0.63",
+      "summary": [
+        "Le Coach peut privilégier le leg curl allongé confirmé quand la machine habituelle n’est que présumée et que tu n’y as pas de repère. Il garde des charges distinctes et ne propose pas deux variantes du leg curl dans le même créneau."
+      ]
+    },
     {
       "version": "1.0.62",
       "displayVersion": "1.0.62",
