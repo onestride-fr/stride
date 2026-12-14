@@ -33,3 +33,4 @@ fatigue=true;assert.equal(core('press',dose,now).state,'recover');
 safe=false;assert.equal(core('press',dose,now).state,'unavailable');
 assert.equal(core('press',{sets:3,reps:'? 999'},now).state,'unavailable');
 console.log('Coach progression : 13 cas et régression de navigation vérifiés.');
+if(fs.existsSync(path.join(__dirname,'coach-volume.cjs')))require('./coach-volume.cjs');

@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.53",
+  "currentVersion": "1.0.54",
   "entries": [
+    {
+      "version": "1.0.54",
+      "displayVersion": "1.0.54",
+      "summary": [
+        "En salle, le Coach propose une hausse de séries seulement si deux séances récentes et comparables la justifient. Une séance partielle, un changement de salle ou un bilan difficile ne déclenchent pas une hausse. La charge ne change pas automatiquement."
+      ]
+    },
     {
       "version": "1.0.53",
       "displayVersion": "1.0.53",
