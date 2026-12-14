@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.73",
+  "currentVersion": "1.0.74",
   "entries": [
+    {
+      "version": "1.0.74",
+      "displayVersion": "1.0.74",
+      "summary": [
+        "Les remplacements respectent le but du mouvement et le type de chrono. Sans équivalent compatible, un remplacement demandé ne retire plus silencieusement l’exercice."
+      ]
+    },
     {
       "version": "1.0.73",
       "displayVersion": "1.0.73",
