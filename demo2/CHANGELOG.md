@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.153
+
+- En Démo, les programmes Maison classiques qui associent une priorité musculaire et un rappel organisent maintenant des séances distinctes sur la semaine. Par exemple, trois créneaux pour jambes + haut donnent deux séances jambes et une séance haut. Le Coach explique une limite de créneau ou de matériel sans inventer d’exercice.
+
 ## V1.0.152
 
 - En Démo, un nouveau programme de musculation ou de renforcement global peut différencier ses deux séances du haut au niveau Expérimenté : une dominante pectoraux et une dominante dos et épaules, à matériel confirmé et sans augmenter le nombre de séries. Les anciens programmes restent inchangés.

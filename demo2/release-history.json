@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.152",
+  "currentVersion": "1.0.153",
   "entries": [
+    {
+      "version": "1.0.153",
+      "displayVersion": "1.0.153",
+      "summary": [
+        "En Démo, les programmes Maison classiques qui associent une priorité musculaire et un rappel organisent maintenant des séances distinctes sur la semaine. Par exemple, trois créneaux pour jambes + haut donnent deux séances jambes et une séance haut. Le Coach explique une limite de créneau ou de matériel sans inventer d’exercice."
+      ]
+    },
     {
       "version": "1.0.152",
       "displayVersion": "1.0.152",

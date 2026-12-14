@@ -2,10 +2,11 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=process.argv[2]||path.resolve(__dirname,'..'),html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
 const range=html.match(/function strideHomeRhythm\([\s\S]*?\n\}/)?.[0];
+const roles=html.slice(html.indexOf('function strideHomeRoleForGoal('),html.indexOf('function strideHomeMuscleRolePool('));
 assert(range);
 let home=true,age=35,mode='classic',sport='general',discipline=null,external=0;
 const d={};
-const run=vm.runInNewContext(range+';strideHomeRhythm',{d,strideMode:()=>mode,strideAtHome:()=>home,strideJunior:()=>age!==null&&age<18,strideAge:()=>age,sportType:()=>sport,strideSportPreference:()=>discipline,externalSportFrequency:()=>external});
+const run=vm.runInNewContext(roles+range+';strideHomeRhythm',{d,strideMode:()=>mode,strideAtHome:()=>home,strideJunior:()=>age!==null&&age<18,strideAge:()=>age,sportType:()=>sport,strideSportPreference:()=>discipline,externalSportFrequency:()=>external});
 for(const frequency of [5,6,7])for(const secondary of [[],['balanced'],['maintenance'],['muscle']]){
  const p={frequency,focus:'fat',secondary}; for(const i of [0,1,2,3,4,5,6,7,9,10])assert.equal(run(p,i),[0,2,4].includes(i%frequency)?'training':'recovery');
 }

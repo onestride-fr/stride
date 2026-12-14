@@ -121,3 +121,5 @@ require('./coach-external-progression.cjs');
 require('./coach-concurrent-region.cjs');
 
 require('./coach-upper-strategy.cjs');
+
+require('./coach-home-muscle-roles.cjs');
