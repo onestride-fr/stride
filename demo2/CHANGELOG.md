@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.159
+
+- En salle, un programme de cinq créneaux jamais commencé peut reprendre la répartition adaptée aux pratiquants expérimentés : deux séances haut, deux séances jambes et une récupération active. Aucun bouton ni changement des programmes déjà entamés.
+
 ## V1.0.158
 
 - En salle, le Coach maintient le travail direct des fessiers ou des pectoraux quand c’est une priorité choisie, même si la séance suivante a lieu quelques heures plus tôt que la semaine précédente. Les règles de récupération et de sécurité ne changent pas.
