@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14T20:35:25Z",
-  "demo": "1.0.166 r219",
-  "coach": "0.3.115",
+  "date": "2026-12-14T21:35:41Z",
+  "demo": "1.0.167 r220",
+  "coach": "0.3.116",
   "rows": [
     {
       "id": 1,
@@ -161,8 +161,8 @@
       "title": "Historique utilisateur",
       "percent": 72,
       "built": "Repères par appareil, cycle et type de séance ; en Force, rappel de charge du même rôle seulement. L’indice Statistiques relit les séances terminées, y compris les ponctuelles et partagées",
-      "live": "Démo 1.0.164 : reprise dans une autre salle sans transférer l’ancien réglage ni le rôle Force, séries réalisées conservées",
-      "tests": "Deux reprises fictives depuis le Journal dans Chromium : même salle et autre salle avec le même exercice logique",
+      "live": "Démo 1.0.164 : reprise dans une autre salle sans transférer l’ancien réglage ni le rôle Force, séries réalisées conservées Démo 1.0.167 : sur les nouvelles séances Force concernées, rappel de la charge de la même série si le poste et la prescription correspondent. Il n’annule pas une baisse choisie en séance.",
+      "tests": "Deux reprises fictives depuis le Journal dans Chromium : même salle et autre salle avec le même exercice logique Seize contrôles ciblés et chemin de saisie vérifié dans Chromium : rang exact, pas d’augmentation après une baisse choisie, séance ancienne et historique conservés.",
       "next": "Couvrir davantage de matériels, les historiques irréguliers et les interruptions prolongées"
     },
     {
