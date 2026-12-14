@@ -4,6 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.51
+
+- Le Coach comprend davantage de formulations de priorité, force, renforcement et préparation sportive, sans déduire ton niveau ni une autorisation médicale.
+- Le texte peut relever une durée, un rythme ou le souhait de t’entraîner à domicile. Vérifie ces réglages : rien n’est appliqué automatiquement.
+
 ## V1.0.50
 
 - Les conseils de progression privilégient les répétitions et vérifient que tes deux séances sont comparables. Ni tes charges ni tes séances ne sont changées automatiquement.

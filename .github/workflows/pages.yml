@@ -45,7 +45,6 @@ jobs:
           git -C source archive --format=tar HEAD index.html STRIDE_Transformations.html demo2 animation-lab | tar -xf - -C site
           rm -rf site/demo2/tests
           python3 source/ops/build-stride-demo-catalogue.py site/demo2
-          python3 source/ops/copy-approved-exercise-art.py source site/demo2
           python3 source/ops/build-stride-lab-cards.py site/demo2 site/animation-lab
           if [[ -f source/ops/stride-official-source.txt ]]; then
             official="$(tr -d '[:space:]' < source/ops/stride-official-source.txt)"
@@ -110,6 +109,17 @@ jobs:
           assert 'content="'+(d/"VERSION").read_text().strip()+'"' in (d/"index.html").read_text()
           print(len(ids), "candidats, intégrité du manifeste et fichiers installables vérifiés")
           PY
+      - name: Tests rapides du Coach Démo
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${BEFORE}" && ! "${BEFORE}" =~ ^0+$ ]] && git -C source cat-file -e "${BEFORE}^{commit}" 2>/dev/null && git -C source diff --quiet "${BEFORE}" HEAD -- demo2/ .github/workflows/pages.yml; then
+            echo "Pas de changement Démo."
+            exit 0
+          fi
+          node source/demo2/tests/coach-safety.cjs site/demo2
+          node source/demo2/tests/coach-progression.cjs site/demo2
       - name: Charger le site
         uses: actions/upload-pages-artifact@v4
         with:

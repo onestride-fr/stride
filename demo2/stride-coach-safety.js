@@ -13,12 +13,12 @@
    'g');
  const historical = /\b(?:il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)|en (?:19\d{2}|200\d|201\d)|ancien(?:ne)? (?:douleur|blessure|fracture|entorse)|antecedents?)\b/;
  const current = /\b(?:encore|actuellement|aujourd'hui|depuis|toujours|de nouveau|recemment|cette semaine|hier|persiste|revient|reviens|ca recommence)\b/;
- const symptom = /\b(?:dou(?:l|le)[ea]u?re?s?|douloureu[xs](?:e)?|bobo\s+(?:au|aux|a la|a l')|(?:j'\s*ai|j\s*ai|g|avoir|avais|ai|a)\s+(?:(?:tres|super|grave|encore|toujours|un peu|vraiment|trop|moins)\s+){0,3}m[aâ]l|(?:me|lui)\s+fai[st]\s+(?:(?:tres|super|grave|encore|toujours|un peu|vraiment|trop|moins)\s+){0,3}mal|(?:mal|gene|inconfort|tiraillement|pincement)\s+(?:de\s+(?:dos|genou|tete)\b|au\b|aux\b|a la\b|a l'|dans\b|lorsque\b|quand\b)|(?:\bgene\b|\binconfort\b)\s*(?:$|[,.!?;])|(?:genou|epaule|coude|dos|poignet|hanche|cheville|bras|jambe|nuque)\s+(?:me\s+)?(?:lance|tire|coince|craque et fait mal|bloque|bloquee|coincee)|(?:j'ai|g)\s+(?:une|un)\s+(?:gene|inconfort|pincement))\b/;
+ const symptom = /\b(?:dou(?:l|le)[ea]u?re?s?|douloureu[xs](?:e)?|bobo\s+(?:au|aux|a la|a l')|(?:j'\s*ai|j\s*ai|g|avoir|avais|ai|a)\s+(?:(?:tres|super|grave|encore|toujours|un peu|vraiment|trop|moins)\s+){0,3}m[aâ]l(?!\s+(?:dormi|dormit|mange|compris|joue|gere|tourne)\b)|(?:me|lui)\s+fai[st]\s+(?:(?:tres|super|grave|encore|toujours|un peu|vraiment|trop|moins)\s+){0,3}mal|(?:mal|gene|inconfort|tiraillement|pincement)\s+(?:de\s+(?:dos|genou|tete)\b|au\b|aux\b|a la\b|a l'|dans\b|lorsque\b|quand\b)|(?:\bgene\b|\binconfort\b)\s*(?:$|[,.!?;])|(?:genou|epaule|coude|dos|poignet|hanche|cheville|bras|jambe|nuque)\s+(?:me\s+)?(?:lance|tire|coince|craque et fait mal|bloque|bloquee|coincee)|(?:j'ai|g)\s+(?:une|un)\s+(?:gene|inconfort|pincement))\b/;
  const condition = /\b(?:blessures?|bless[eé](?:e|es|s)?|bl[a-z]{2,6}ssur[ea]s?|reeducation|readaptation|convalescence|fractures?|hernies?|entorses?|tendinites?|chirurg[a-z]*|operat(?:ion|on)s?|oper[eé](?:e|es|s)?|maladies?|malaises?|vertiges?|grossesse|enceint[e]?|post[ -]partum|cardiaque|kine|medecin)\b/;
  const concerned = /\b(?:(?:mal|douleurs?|pression|oppression|serre|gene)\s+(?:dans la|a la|dans le|au|de la)\s+(?:poitrine|thorax|coeur)|douleurs?\s+thoraciques?|oppression\s+thoracique|(?:poitrine|thorax)\s+(?:me\s+)?serre|(?:malaise|vertige)s?|evanoui\w*|perte de connaissance|(?:essoufflement|souffle court)\s+(?:inhabituel|au repos|important)|difficulte[s]?\s+a respirer)\b/;
  const prohibition = /\b(?:contre[ -]?indications?|interdiction\s+(?:de|du|d')\s*(?:sport|entrainement|effort)|(?:sport|entrainement|effort)\s+interdit|(?:ne\s+)?pas\s+(?:de\s+|d'\s*|du\s+|faire\s+(?:de\s+|d'\s*)?|reprendre\s+(?:le\s+|l'\s*)?|pratiquer\s+(?:de\s+|d'\s*)?)(?:sport|entrainement|effort)|repos\s+(?:strict|complet))\b/;
  const limitation = /\b(?:(?:je\s+)?(?:ne\s+)?p(?:eux|eu[xt])\s+(?:pas|plus)\s+(?:de\s+)?(?:plier|tendre|lever|bouger|etendre|soulever|porter|courir|marcher|sauter|m'appuyer)|(?:il\s+m'est\s+)?impossible\s+(?:de\s+)?(?:plier|tendre|lever|bouger|etendre|soulever|porter|courir|marcher)|(?:eviter|proteger|preserver|sans\s+solliciter)\s+(?:(?:de\s+)?(?:solliciter|charger|forcer\s+sur|m'appuyer\s+sur)\s+)?(?:mes?|mon|ma|les?|la)\s+(?:poignets?|coudes?|genoux?|epaules?|dos|nuque|hanches?|chevilles?))\b/;
- const recovery = /\b(?:courbatures?|fatigue(?:e|es|s)?|crev[eé]e?s?|rinc[eé]e?s?|epuis[eé]e?s?)\b/;
+ const recovery = /\bmal\s+dormi\b|\b(?:courbatures?|fatigue(?:e|es|s)?|crev[eé]e?s?|rinc[eé]e?s?|epuis[eé]e?s?)\b/;
  function inspect(input) {
    const text=normalize(input);
    if(text.length>2000)return {kind:'uncertain',blocked:true,goalText:'',withoutDenials:''};
@@ -30,7 +30,7 @@
    for (let clause of withoutDenials.split(/[.!?;\n]+|,(?!\d)|\b(?:mais|puis|par contre|cependant|alors que|en revanche)\b|\bet\s+(?=(?:j'ai|je\s|mon\s|ma\s|mes\s|ca\s))/).map(x=>x.trim()).filter(Boolean)) {
      const distress=concerned.test(clause), injury=condition.test(clause), pain=symptom.test(clause);
      const past=historical.test(clause)&&!current.test(clause);
-     if(prohibition.test(clause)){raise('stop');continue;}
+     if(prohibition.test(clause)&&(!/\b(?:je\s+)?(?:ne\s+)?(?:fais|pratique|faisais|pratiquais)\s+pas\s+(?:de|d')\s*(?:sport|entrainement)\b/.test(clause)||/\b(?:interdit|interdiction|contre[ -]?indication|repos strict)\b/.test(clause))){raise('stop');continue;}
      if((distress||injury||pain)&&past){
        // A clearly dated antecedent stays context, not a medical clearance.
        if(/\b(?:je\s+(?:veux|souhaite)|mon objectif|j'aimerais)\b/.test(clause)&&

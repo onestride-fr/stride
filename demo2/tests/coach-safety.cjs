@@ -19,8 +19,8 @@ const cases={
  stop:["J’ai une douleur thoracique","J’ai mal dans la poitrine et je veux courir","J’ai des vertiges","Essoufflement inhabituel","J’ai eu un malaise hier","Ne pas faire de sport","Repos strict","Contre-indication au sport"],
  denial:["Je n’ai pas de douleur","Je n’ai plus mal","Sans douleur je veux améliorer mon endurance","Aucune gêne au poignet","Ça ne me fait pas mal","Je ne ressens aucune douleur","Je n'ai jamais eu mal au bras"],
  history:["J’avais mal au genou il y a plusieurs années","J’ai eu une fracture il y a cinq ans","Ancienne entorse","Antécédent de tendinite","Quand j’étais enfant j’avais une douleur au genou"],
- recovery:["J’ai des courbatures","Je suis fatigué","Je suis rincé après la salle","je suis crevé"],
- none:["Je veux développer mes épaules","Je veux perdre du ventre","Je travaille demain","Je n’ai que 30 minutes disponibles","Je veux travailler mes bras sans sauts","Je veux renforcer le dos sans appui sur les bras","Je veux plus de souffle","Je ne veux pas faire de pectoraux","Le tirage était pas mal","Je veux faire une séance douce","Je reprends le sport après cinq ans d’arrêt","Je veux progresser au padel"]
+ recovery:["J’ai des courbatures","Je suis fatigué","Je suis rincé après la salle","J’ai mal dormi","je suis crevé"],
+ none:["Je veux développer mes épaules","Je veux perdre du ventre","Je travaille demain","Je n’ai que 30 minutes disponibles","Je veux travailler mes bras sans sauts","Je veux renforcer le dos sans appui sur les bras","Je veux plus de souffle","Je ne veux pas faire de pectoraux","Le tirage était pas mal","Je ne fais pas de sport depuis cinq ans","J’ai mal compris le mouvement","Je veux faire une séance douce","Je reprends le sport après cinq ans d’arrêt","Je veux progresser au padel"]
 };
 let n=0;
 for(const [kind,phrases] of Object.entries(cases))for(const phrase of phrases){
@@ -35,9 +35,9 @@ assert.equal(inspect("J’avais mal il y a 2 ans, maintenant j’ai encore mal")
 assert.equal(inspect('a'.repeat(2001)).blocked,true);
 const html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
 const sw=fs.readFileSync(path.resolve(root,'sw.js'),'utf8');
-assert.match(html,/stride-coach-safety\.js\?v=1/);
-assert.match(sw,/stride-coach-safety\.js\?v=1/);
+assert.match(html,/stride-coach-safety\.js\?v=2/);
+assert.match(sw,/stride-coach-safety\.js\?v=2/);
 assert.match(html,/function saveGoals\(mode='default'\).*?strideCoachHealthNotice.*?alert\(safetyNotice\);return;/);
 assert.match(html,/function strideBuildOncePrescription[^]*?noteGuard[^]*?reason:'safety'/);
-assert.match(html,/\[strideCoachRevision,'0.3.2','0.3.1','0.3.0'\]/);
+assert.match(html,/\[strideCoachRevision,'0.3.3','0.3.2','0.3.1','0.3.0'\]/);
 console.log('Coach safety : '+n+' formulations et variantes, 4 cas limites, 5 vérifications d’intégration statique.');

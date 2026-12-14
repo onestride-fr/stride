@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.50",
+  "currentVersion": "1.0.51",
   "entries": [
+    {
+      "version": "1.0.51",
+      "displayVersion": "1.0.51",
+      "summary": [
+        "Le Coach comprend davantage de formulations de priorité, force, renforcement et préparation sportive, sans déduire ton niveau ni une autorisation médicale.",
+        "Le texte peut relever une durée, un rythme ou le souhait de t’entraîner à domicile. Vérifie ces réglages : rien n’est appliqué automatiquement."
+      ]
+    },
     {
       "version": "1.0.50",
       "displayVersion": "1.0.50",
