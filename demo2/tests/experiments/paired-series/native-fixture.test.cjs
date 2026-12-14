@@ -77,18 +77,49 @@ async function seed(skipWarmup=true){
  await nav();
  await wait("navigator.serviceWorker && !!navigator.serviceWorker.controller");
  await wait("caches.match('./stride-pair-native-fixture.js?v=1').then(Boolean)");
- const baseline=await ev('('+seed.toString()+')()');
+ let baseline=await ev('('+seed.toString()+')()');
  await wait("!!document.querySelector('[data-stride-pair-offer]')");
- const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.115';persistProfiles();show('train');return same;})()");
- const r218Protected=await ev("(()=>{d.active.coachRevision='0.3.114';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.115';persistProfiles();show('train');return same;})()");
+ const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.116';persistProfiles();show('train');return same;})()");
+ const r218Protected=await ev("(()=>{d.active.coachRevision='0.3.114';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.116';persistProfiles();show('train');return same;})()");
  assert(r218Protected);
  assert.equal(oldProtected,true);
+ const admissionViewports=[];
+ for(const [width,height] of [[390,844],[844,390],[320,568],[667,375],[375,667]]){
+  await ask('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+  await sleep(110);
+  const x=await ev(`(()=>{const inView=q=>{const target=document.querySelector(q);if(!target)return false;const r=target.getBoundingClientRect();return r.top>=0&&r.left>=0&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1;};
+   return {accept:inView('[data-stride-pair-offer]'),decline:inView('[data-stride-pair-decline]'),ordinary:inView('#strideWorkSetAction')};})()`);
+  assert(x.accept&&x.decline&&!x.ordinary,JSON.stringify({width,height,...x}));admissionViewports.push({width,height,...x});
+ }
+ await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  const stock=await ev('JSON.stringify(pairNativeFixture.get())');
- assert(await ev("!!document.getElementById('strideWorkSetAction')&&!d.active.coachPair"));
- await press('[data-stride-pair-offer]');
- await ev("[...document.querySelectorAll('.stride-pair-offer button')].find(x=>x.textContent.includes('Garder')).click()");
+ assert(await ev("!!document.querySelector('[data-stride-pair-decline]')&&!d.active.coachPair"));
+ await press('[data-stride-pair-decline]');
  assert.equal(await ev('JSON.stringify(pairNativeFixture.get())'),stock);
- await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');
+ await ev('pairNativeFixture.refresh()');
+ assert(await ev("!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction')"));
+ baseline=await ev('('+seed.toString()+')()');
+ await wait("!!document.querySelector('[data-stride-pair-offer]')");
+ // Hold the real profile write lock. While the confirmation is queued, a
+ // fictitious inventory change invalidates the consent without logging.
+ const attempt=await ev(`(async()=>{
+  let release,held=false;
+  const original=structuredClone(gyms[gymName()]);
+  window.__testHold=navigator.locks.request(profileKey+':pair-fixture',()=>new Promise(r=>{release=r;held=true;}));
+  for(let i=0;i<60&&!held;i++)await new Promise(r=>setTimeout(r,10));
+  if(!held)throw Error('verrou de test indisponible');
+  const before=localStorage.getItem(profileKey);
+  document.querySelector('[data-stride-pair-offer]').click();
+  log(); // a stale stock action must not race the confirmation
+  gyms[gymName()]={present:original.present.filter(k=>k!=='dbrow'),absent:[...original.absent,'dbrow']};
+  release();await window.__testHold;
+  return {before,original};
+ })()`);
+ await wait("document.querySelector('.stride-pair-offer [role=status]')?.textContent.includes('Impossible')");
+ assert.equal(await ev('localStorage.getItem(profileKey)'),attempt.before);
+ assert.equal(await record(),'[]');
+ await ev('pairNativeFixture.inventory('+JSON.stringify(attempt.original.present)+','+JSON.stringify(attempt.original.absent)+')');
+ await press('[data-stride-pair-offer]');
  await head('Développé');assert(await ev("!document.getElementById('strideWorkSetAction')"));
  await checkWorkLayout('A');
  // A synthetic quota failure cannot move the phase, write logs or queue
@@ -182,11 +213,14 @@ async function seed(skipWarmup=true){
  assert.deepEqual(after.active.plan,baseline.plan);assert.deepEqual(after.active.prescription,baseline.dose);
  assert.deepEqual(after.history,baseline.history);assert.equal(after.program.completed,baseline.progress);
  assert(await ev("!document.querySelector('[data-stride-pair-offer]')&&JSON.parse(localStorage.getItem(profileKey)).items.witness.data.history.length===0"));
+ const persistedAfter=await ev('localStorage.getItem(profileKey)');
  offline=false;await nav();
- assert.deepEqual(await ev('pairNativeFixture.get()'),after);
+ assert.equal(await ev('localStorage.getItem(profileKey)'),persistedAfter);
+ assert.deepEqual(await ev('pairNativeFixture.get().active'),after.active);
+ assert.deepEqual(await ev('pairNativeFixture.get().history'),after.history);
  for(const [action,reason] of [['pain','pain'],['symptom','unusual_symptom']]){
   const prior=await ev('('+seed.toString()+')()');
-  await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+  await press('[data-stride-pair-offer]');await head('Développé');
   await press('[data-pair-action='+action+']');
   await wait("!!document.querySelector('[data-stride-pair-finish]')");
   const stopped=await ev('pairNativeFixture.get()');
@@ -205,7 +239,7 @@ async function seed(skipWarmup=true){
  }
  // The station may become unavailable after A; never advance silently.
  await ev('('+seed.toString()+')()');
- await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+ await press('[data-stride-pair-offer]');await head('Développé');
  await log(10,22);await head('Transition');const beforeBlocked=await record();
  const stations=await ev('structuredClone(gyms[gymName()])');
  await ev('pairNativeFixture.inventory('+JSON.stringify(stations.present.filter(k=>k!=='dbrow'))+','+JSON.stringify([...stations.absent,'dbrow'])+')');
@@ -217,7 +251,7 @@ async function seed(skipWarmup=true){
  // the standard handoff rest and real closure path to the journal. The
  // parent workout remains partial because this fixture examines one block.
  const completeStart=await ev('('+seed.toString()+')()');
- await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+ await press('[data-stride-pair-offer]');await head('Développé');
  const rounds=await ev('d.active.coachPair.state.rounds');assert([2,3].includes(rounds));
  const startedBlock=await ev('d.active.coachPair.workoutId');
  const expectedLogs=[];
@@ -257,7 +291,7 @@ async function seed(skipWarmup=true){
  assert.equal(await ev('d.program.completed'),completeStart.progress);
  // Occupied-station action, reached from the actual paired exercise pane.
  await ev('('+seed.toString()+')()');
- await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+ await press('[data-stride-pair-offer]');await head('Développé');
  const rawPreOccupied=await ev('JSON.stringify(gyms[gymName()])');
  await press('[data-pair-action=equipment]');
  await wait("!!d.active.coachPairReview&&!!document.querySelector('[data-pair-action=separate]')");
@@ -266,7 +300,7 @@ async function seed(skipWarmup=true){
  assert(await ev("d.active.coachPairReview.remaining.some(x=>x.key==='dbpress'&&x.unavailable===true)"));
  assert(await ev("!document.querySelector('[data-pair-action=replace]')"));
  const subSeed=await ev('('+seed.toString()+')()');
- await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+ await press('[data-stride-pair-offer]');await head('Développé');
  await log(10,22);await head('Transition');await clk(31000);await head('Tirage');
  await log(9,18);await head('Récupération');await clk(91000);await head('Développé');
  const twoDone=await record(),initialGym=await ev('structuredClone(gyms[gymName()])');
@@ -295,8 +329,11 @@ async function seed(skipWarmup=true){
  assert(!('onceKg' in sa.prescription.press));assert.equal(sa.skipEvents.at(-1).completed,1);
  assert.equal(JSON.stringify(sa.logs),twoDone);assert.deepEqual(sub.history,subSeed.history);
  assert.equal(sub.program.completed,subSeed.progress);
+ const persistedSub=await ev('localStorage.getItem(profileKey)');
  await nav();await ev('show("train")');
- assert.deepEqual(await ev('pairNativeFixture.get()'),sub);
+ assert.equal(await ev('localStorage.getItem(profileKey)'),persistedSub);
+ assert.deepEqual(await ev('pairNativeFixture.get().active'),sub.active);
+ assert.deepEqual(await ev('pairNativeFixture.get().history'),sub.history);
  assert.notEqual(await ev("Number(document.getElementById('kg').value)"),22);
  await ev(`(()=>{document.getElementById('kg').value='14';document.getElementById('reps').value='9';document.getElementById('strideWorkSetAction').click()})()`);
  await wait("d.active.logs.length===3");
@@ -382,7 +419,7 @@ async function seed(skipWarmup=true){
    continue;
   }
   if(work.offer&&!offered){
-   await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+   await press('[data-stride-pair-offer]');await head('Développé');
    offered=true;continue;
   }
   distinctOrdinary.add(work.k);
@@ -423,6 +460,6 @@ async function seed(skipWarmup=true){
  assert.deepEqual(await ev('d.history.at(-1).logs'),full.logs);
  const fullMixedProof={moves:fullSeed.plan.length,ordinary:distinctOrdinary.size,logs:full.logs.length,pairLogs:repeated.length,programAdvancedOnce:true,journalReload:true,status:full.status,restAfterPair};
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});

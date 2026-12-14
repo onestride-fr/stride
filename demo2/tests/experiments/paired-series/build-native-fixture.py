@@ -26,12 +26,17 @@ bundle+=""" };
 })();
 """
 save('stride-pair-native-fixture.js',bundle)
-html_source=(w/'r219/index.html').read_bytes()
-assert sha256(html_source).hexdigest()=='54dece36a55ca1aa7e8b36716040d5d0735d937e79ebe3561c9ae7aaa4808b7c'
+html_source=(w/'r220/index.html').read_bytes()
+assert sha256(html_source).hexdigest()=='9cd4936f8edac1282ac42de7d582c6e81d687fbaeb955b0a0beff9a706b0c60b'
 base=html_source.decode()
 assert base.count('</body>')==1
 style='''<style>
 /* Fixture only; actual training shell remains untouched. */
+.stride-pair-offer{display:grid;align-content:start;gap:.45rem;max-inline-size:min(100%,36rem);margin-inline:auto;padding:.6rem;min-height:0}
+.stride-pair-offer h2,.stride-pair-offer p{margin:0;line-height:1.26}
+.stride-pair-offer button{margin:0;min-height:44px;white-space:normal}
+.stride-pair-offer [role=status]:empty{display:none}
+
 .stride-pair-live [data-pair-heading]{font-size:clamp(1.25rem,4vi,1.9rem);line-height:1.13}
 .stride-pair-live [data-pair-round]{font-size:1.05rem;font-weight:700}
 .stride-pair-live [data-pair-reps-target]{font-size:clamp(1.24rem,4vi,1.65rem);font-weight:750}
@@ -72,9 +77,9 @@ background:conic-gradient(currentColor calc(var(--pair-remaining,1)*1turn),trans
 .stride-pair-live button[hidden]{display:none}
 </style>'''
 save('index.html',base.replace('</body>',style+'<script src="./stride-pair-native-fixture.js?v=1"></script></body>'))
-sw_source=(w/'r219/sw.js').read_bytes()
-assert sha256(sw_source).hexdigest()=='ab6c37e256f97185d919723abeb746e6383cbf965e4aff4b3a183f1ab092ac35'
+sw_source=(w/'r220/sw.js').read_bytes()
+assert sha256(sw_source).hexdigest()=='2d8c3521ba91892a5e6c8e4fc9ca73d22938de8c5803371b9d86f6b0cce0d0ee'
 sw=sw_source.decode()
 a="const core=['./','./index.html',"
-assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.166-r219-catalogue-5')==1
-save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.166-r219-catalogue-5','stride-demo-current-pair-native-test'))
+assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.167-r220-catalogue-5')==1
+save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.167-r220-catalogue-5','stride-demo-current-pair-native-test'))

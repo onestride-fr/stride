@@ -142,3 +142,23 @@ Le banc épingle la Démo publique 1.0.166 r219 et vérifie le HTML et son
 service worker avant l’injection locale. Le test ne valide ni une synchronisation
 réelle entre appareils, ni un appareil physique, ni une activation automatique
 sur les programmes. Rien ne doit être publié à partir de ces fichiers.
+
+### Un seul choix au poste, sur le shell r220
+
+L’offre à deux clics est remplacée dans la fixture par deux actions visibles en
+une seule étape : confirmer que le même banc et les haltères sont disponibles,
+ou garder les séries séparées. La confirmation est datée au clic. Pendant
+l’enregistrement, un vieux clic de validation d’une série classique ne passe pas.
+Sous le même verrou que l’écriture, les restrictions, la disponibilité, les
+doses et le temps sont relus. La simulation retire le matériel pendant l’attente
+du verrou ; l’enregistrement est alors refusé sans série ni modification du
+profil. Le refus restaure la vue classique et ne repropose pas le choix pour
+cette séance tant que la page reste ouverte. Aucune modification du plan au départ.
+
+Les deux choix entrent dans cinq formats Chromium (de 320×568 à 844×390) sans
+défilement préalable, avec le texte normal. Les scénarios complets, y compris
+après remplacement, sont rejoués sur la Démo 1.0.167 r220 exacte. Restent à
+valider : expérience sur téléphone réel et aux grandes tailles de texte,
+persistance d’un refus sur rechargement, intégration des écritures/synchronisation
+sur vrais comptes et décision du Coach au moment de la programmation. Ceci
+reste un prototype pour données fictives, non activé sur la Démo.

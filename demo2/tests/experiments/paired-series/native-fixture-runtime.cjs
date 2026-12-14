@@ -7,7 +7,7 @@ const {stateOK,KEYS}=require('./pair-machine.cjs');
 const {mount}=require('./pair-screen.cjs');
 function install(storeAPI, runtime){
  const store=isolatedProfileStore(storeAPI);
- let view=null;
+ let view=null,admitting=false,declined=null;
  const own=()=>storeAPI.read().id===storeAPI.fixtureId;
  const now=()=>runtime.clock();
  function stopView(){if(view){view.destroy();view=null;}}
@@ -15,51 +15,63 @@ function install(storeAPI, runtime){
   const at=now();
   return {confirmed:true,gym:active.gym,sessionStart:active.start,confirmedAt:at,sameBenchAndDumbbells:true};
  }
- function candidate(active,confirmed=false){
-  if(!own()||!active||!runtime.ready())return null;
-  // Only called to test a hypothetical offer before consent. The
-  // caller will recheck the same active object and explicit yes to commit.
-  const context=runtime.context(active,stationContext(active));
+ const keyFor=a=>JSON.stringify([a.start,a.gym,a.programId]);
+ function candidate(active,station=null,workoutId='preview-no-write'){
+  if(!own()||!active||!runtime.ready()||declined===keyFor(active))return null;
+  const context=runtime.context(active,station||stationContext(active));
   if(!context||context.now==null)return null;
-  return requestPair(active,{...context,optIn:true,workoutId:confirmed?runtime.makeId(active):'preview-no-write'});
+  return requestPair(active,{...context,optIn:true,workoutId});
  }
- function activateOffer(button,active,originalRender){
-  if(!own()||runtime.active()!==active||!runtime.ready())return;
-  const ready=candidate(active);
-  if(!ready)return;
-  // One explicit opt-in after all other conditions, never when the
-  // ordinary course is requested or when an existing set is under way.
-  const parent=button.parentElement;
-  const explanation=document.createElement('p');
-  explanation.textContent='Enchaîne les deux exercices sur le même banc avec tes haltères, puis récupère. Tu peux revenir aux séries séparées à tout moment.';
-  const opt=document.createElement('button');opt.type='button';opt.textContent='Confirmer le banc et commencer le bloc';opt.dataset.stridePairConfirm='';
-  const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Garder mes séries séparées';
-  cancel.onclick=()=>mountPage(originalRender);
-  opt.onclick=async()=>{
-   if(!own()||runtime.active()!==active||!runtime.ready())return mountPage(originalRender);
-   const rev=store.read(),paired=candidate(active,true);
-   if(!rev||!paired)return mountPage(originalRender);
-   try{
-    if(await store.compareAndSet(rev.version,paired))return mountPage(originalRender);
-   }catch{}
-   explanation.textContent='Impossible de sauvegarder le bloc. Tes séries ordinaires restent disponibles.';
+ function offer(active,stock){
+  const box=document.createElement('section');box.className='stride-pair-offer';
+  const heading=document.createElement('h2');heading.textContent='Séries enchaînées';
+  const label=document.createElement('p');
+  label.textContent='Développé puis tirage sur le même banc avec tes haltères. Le repos démarre après les deux exercices.';
+  const ready=document.createElement('button');ready.type='button';
+  ready.textContent='Même banc disponible · enchaîner';ready.dataset.stridePairOffer='';
+  const decline=document.createElement('button');decline.type='button';decline.textContent='Garder mes séries séparées';
+  decline.dataset.stridePairDecline='';
+  const status=document.createElement('small');status.setAttribute('role','status');
+  decline.onclick=()=>{
+   if(admitting||!own()||runtime.active()!==active)return;
+   declined=keyFor(active);mountPage(stock);
   };
-  parent.replaceChildren(explanation,opt,cancel);
+  ready.onclick=async()=>{
+   if(admitting||!own()||!box.isConnected||runtime.active()!==active)return;
+   const station=stationContext(active),id=runtime.makeId(active);
+   const rev=store.read(),paired=candidate(active,station,id);
+   if(!rev||!paired){
+    ready.hidden=true;status.textContent='Ce bloc n’est plus compatible. Les séries séparées restent disponibles.';return;
+   }
+   admitting=true;ready.disabled=true;decline.disabled=true;
+   let committed=false;
+   try{
+    committed=await store.compareAndSet(rev.version,paired,live=>{
+     if(!own()||!box.isConnected||runtime.active()!==live)return false;
+     const checked=candidate(live,station,id);
+     return checked?.coachPair?.doseSignature===paired.coachPair.doseSignature&&
+      checked.coachPair.index===paired.coachPair.index&&checked.coachPair.estimatedSeconds===paired.coachPair.estimatedSeconds;
+    });
+   }catch{}
+   finally{admitting=false;}
+   if(committed)return mountPage(stock);
+   if(box.isConnected){
+    ready.disabled=false;decline.disabled=false;
+    status.textContent='Impossible de préparer le bloc. Les séries séparées restent disponibles.';
+   }
+  };
+  box.append(heading,label,ready,decline,status);return box;
  }
  function mountPage(stock){
   stopView();
   if(!own()||runtime.page()!=='train')return stock();
   const active=runtime.active();
   if(!active?.coachPair&&!active?.coachPairReview){
-   stock();
-   // If the normal view has a recoverable rest / no pair, nothing is
-   // appended. A version upgrade never affects active ordinary workouts.
-   if(!candidate(active))return;
-   const box=document.createElement('section');
-   box.className='stride-pair-offer';
-   const button=document.createElement('button');button.type='button';button.textContent='Essayer les séries enchaînées';
-   button.dataset.stridePairOffer='';button.onclick=()=>activateOffer(button,active,stock);
-   box.append(button);runtime.root.append(box);return;
+   // Only an eligible first move gets a compact choice; all other
+   // workouts render normally, and choosing classic keeps the stock view.
+   if(!candidate(active))return stock();
+   runtime.trainPane();
+   runtime.root.replaceChildren(offer(active,stock));return;
   }
   // Stock tick and listeners never run while a block owns the native pane.
   runtime.trainPane();
@@ -80,6 +92,6 @@ function install(storeAPI, runtime){
    b.dataset.stridePairFinish='';b.onclick=()=>runtime.finish(active);node.append(b);
   }
  }
- return Object.freeze({mountPage,stopView});
+ return Object.freeze({mountPage,stopView,admitting:()=>admitting});
 }
 module.exports=Object.freeze({install});

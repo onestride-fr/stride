@@ -1,5 +1,5 @@
 'use strict';
-// Bound by build-native-fixture.py to the real r219 page, localhost only.
+// Bound by build-native-fixture.py to the real r220 page, localhost only.
 const {install}=require('./native-fixture-runtime.cjs');
 const active=()=>d.active;
 const ownProfile=()=>profiles.current==='pair-fixture';
@@ -41,7 +41,7 @@ const runtime={
      a.occupiedGroupStage?.press)return null;
   const dose=strideReplacementDose('dbpress','press',a.prescription.dbpress,a.s);
   return dose?{key:'press',dose}:null;
- },ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.115'&&
+ },ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.116'&&
   !active().pairLeftAt&&['dbpress','dbrow'].every(k=>eligible(k,'attach',active())),
  context(a,station){
   return {now:Date.now(),program:d.program,history:d.history,dayKey:localDay,healthEvidence:strideHistoryHealthSignal,
@@ -88,7 +88,7 @@ render=function(){return integration.mountPage(stockRender)};
 // the paired pane owns the active workout. The guard affects fixtures only.
 const stockLog=log;
 log=function(){
- if(ownProfile()&&(active()?.coachPair||active()?.coachPairReview))return;
+ if(ownProfile()&&(integration.admitting()||active()?.coachPair||active()?.coachPairReview))return;
  return stockLog();
 };
 const stockHealthInterruption=strideInterruptedForHealth;
