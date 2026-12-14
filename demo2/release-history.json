@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.97",
+  "currentVersion": "1.0.98",
   "entries": [
+    {
+      "version": "1.0.98",
+      "displayVersion": "1.0.98",
+      "summary": [
+        "Un signal de douleur récent compte même si aucune série n’a été validée. Le Coach relit les anciennes notes sans modifier le journal."
+      ]
+    },
     {
       "version": "1.0.97",
       "displayVersion": "1.0.97",

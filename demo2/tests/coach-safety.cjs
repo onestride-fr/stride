@@ -112,3 +112,4 @@ require('./coach-weekdays.cjs');
 require('./coach-health-contrast.cjs');
 require('./coach-deadline.cjs');
 require('./coach-modelwait.cjs');
+require('./coach-recent-health.cjs');
