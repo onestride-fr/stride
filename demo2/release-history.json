@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.72",
+  "currentVersion": "1.0.73",
   "entries": [
+    {
+      "version": "1.0.73",
+      "displayVersion": "1.0.73",
+      "summary": [
+        "L’aperçu détaillé distingue la mise à jour du programme actuel et la création d’un programme au nouveau rythme. Il ne modifie ni le programme ni le journal."
+      ]
+    },
     {
       "version": "1.0.72",
       "displayVersion": "1.0.72",
