@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.63",
+  "currentVersion": "1.0.64",
   "entries": [
+    {
+      "version": "1.0.64",
+      "displayVersion": "1.0.64",
+      "summary": [
+        "Le Coach distingue davantage de limitations de mouvement, engourdissements et consignes d’arrêt, et demande de préciser une formulation ambiguë comme « plus de douleur »."
+      ]
+    },
     {
       "version": "1.0.63",
       "displayVersion": "1.0.63",

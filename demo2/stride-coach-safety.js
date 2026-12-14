@@ -3,14 +3,16 @@
  'use strict';
  const normalize = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
    .replace(/[’‘]/g,"'").replace(/\r?\n+/g,'. ').replace(/\s+/g,' ').trim();
- const symptomWord = '(?:dou?l[eau]+urs?|douleur?s?|gene(?:s)?|inconfort|blessure?s?|mal|malaise?s?|vertiges?|essoufflements?)';
+ const symptomWord = '(?:dou?l[eau]+urs?|douleur?s?|gene(?:s)?|inconfort|blessure?s?|mal|malaise?s?|vertiges?|essoufflements?|fourmillements?|engourdissements?)';
  // Only remove direct, explicit denials of symptoms. A denial of a cause or
  // improvement ("moins mal") is not a denial that a symptom is still present.
  const denial = new RegExp(
    "(?:\\b(?:je\\s+)?(?:n'\\s*)?(?:ai|avais|ressens|ressentais|eprouve|sens|souffre)\\s+(?:plus|pas|jamais|aucune?)\\s*(?:eu\\s+)?(?:(?:de|du|un|une|aucun[e]?)\\s+|d'\\s*)?"+symptomWord+
-   "|\\b(?:aucun[e]?|pas de|plus de|sans)\\s+"+symptomWord+
+   "|\\b(?:aucun[e]?|pas de|sans)\\s+"+symptomWord+
    "|\\b(?:ca|cela)\\s+(?:ne\\s+)?(?:me\\s+)?fait\\s+(?:plus|pas)\\s+mal)\\b(?:\\s+(?:au|aux|a la|a l'|dans le|dans la)\\s*[a-z]+)?",
    'g');
+ // Multi-symptom negation is scoped to the named symptoms, never the following contrast.
+ const jointDenial=new RegExp("\\b(?:(?:je\\s+)?(?:n'\\s*)?(?:ai|ressens|sens)\\s+(?:(?:pas|plus)\\s+(?:de\\s+)?)?)?ni\\s+(?:de\\s+)?"+symptomWord+"(?:\\s+ni\\s+(?:de\\s+)?"+symptomWord+"){0,3}\\b",'g');
  const historical = /\b(?:il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)|en (?:19\d{2}|200\d|201\d)|ancien(?:ne)? (?:douleur|blessure|fracture|entorse)|antecedents?)\b/;
  const current = /\b(?:encore|actuellement|aujourd'hui|depuis|toujours|de nouveau|recemment|cette semaine|hier|persiste|revient|reviens|ca recommence)\b/;
  const symptom = /\b(?:dou(?:l|le)[ea]u?re?s?|douloureu[xs](?:e)?|bobo\s+(?:au|aux|a la|a l')|(?:j'\s*ai|j\s*ai|g|avoir|avais|ai|a)\s+(?:(?:tres|super|grave|encore|toujours|un peu|vraiment|trop|moins)\s+){0,3}m[aâ]l(?!\s+(?:dormi|dormit|mange|compris|joue|gere|tourne|lu|ecrit|entendu|prononce|interprete)\b)|(?:me|lui)\s+fai[st]\s+(?:(?:tres|super|grave|encore|toujours|un peu|vraiment|trop|moins)\s+){0,3}mal|(?:mal|gene|inconfort|tiraillement|pincement)\s+(?:de\s+(?:dos|genou|tete)\b|au\b|aux\b|a la\b|a l'|dans\b|lorsque\b|quand\b)|(?:\bgene\b|\binconfort\b)\s*(?:$|[,.!?;])|(?:genou|epaule|coude|dos|poignet|hanche|cheville|bras|jambe|nuque)\s+(?:me\s+)?(?:lance|tire|coince|craque et fait mal|bloque|bloquee|coincee)|(?:j'ai|g)\s+(?:une|un)\s+(?:gene|inconfort|pincement))\b/;
@@ -18,32 +20,37 @@
  const concerned = /\b(?:(?:mal|douleurs?|pression|oppression|serre|gene)\s+(?:dans la|a la|dans le|au|de la)\s+(?:poitrine|thorax|coeur)|douleurs?\s+thoraciques?|oppression\s+thoracique|(?:poitrine|thorax)\s+(?:me\s+)?serre|(?:malaise|vertige)s?|evanoui\w*|perte de connaissance|(?:essoufflement|souffle court)\s+(?:inhabituel|au repos|important)|difficulte[s]?\s+a respirer)\b/;
  const prohibition = /\b(?:contre[ -]?indications?|interdiction\s+(?:de|du|d')\s*(?:sport|entrainement|effort)|(?:sport|entrainement|effort)\s+interdit|(?:ne\s+)?pas\s+(?:de\s+|d'\s*|du\s+|faire\s+(?:de\s+|d'\s*)?|reprendre\s+(?:le\s+|l'\s*)?|pratiquer\s+(?:de\s+|d'\s*)?)(?:sport|entrainement|effort)|repos\s+(?:strict|complet))\b/;
  const limitation = /\b(?:(?:je\s+)?(?:ne\s+)?p(?:eux|eu[xt])\s+(?:pas|plus)\s+(?:de\s+)?(?:plier|tendre|lever|bouger|etendre|soulever|porter|courir|marcher|sauter|m'appuyer)|(?:il\s+m'est\s+)?impossible\s+(?:de\s+)?(?:plier|tendre|lever|bouger|etendre|soulever|porter|courir|marcher)|(?:eviter|proteger|preserver|sans\s+solliciter)\s+(?:(?:de\s+)?(?:solliciter|charger|forcer\s+sur|m'appuyer\s+sur)\s+)?(?:mes?|mon|ma|les?|la)\s+(?:poignets?|coudes?|genoux?|epaules?|dos|nuque|hanches?|chevilles?))\b/;
- const site='(?:genou[x]?|chevilles?|hanches?|poignets?|coudes?|epaules?|bras|jambes?|mains?|pieds?|dos|nuque)';
+ const site='(?:genou[x]?|chevilles?|hanches?|poignets?|coudes?|epaules?|bras|jambes?|mains?|doigts?|pieds?|dos|nuque)';
  const movementLoss=new RegExp('\\b'+site+'\\b\\s+(?:(?:ne\\s+)?(?:bouge|plie|tient)\\s+(?:plus|pas)|(?:me\\s+)?lache)(?:\\b|\\s)');
- const injurySign=new RegExp('\\b'+site+'\\b\\s+(?:est\\s+|reste\\s+|a\\s+|a\\s+ete\\s+)?(?:gonfle[e]?[s]?|enfle[e]?[s]?|instables?|deboite[e]?[s]?)\\b');
+ const injurySign=new RegExp('\\b'+site+'\\b\\s+(?:est\\s+|reste\\s+|a\\s+|a\\s+ete\\s+)?(?:(?:toujours|encore|tres)\\s+){0,2}(?:gonfle[e]?[s]?|enfle[e]?[s]?|instables?|deboite[e]?[s]?|engourdi[e]?[s]?)\\b');
  const hurtMotion=new RegExp('(?:\\b'+site+'\\b\\s+me\\s+fait\\s+souffrir|\\b(?:ca|cela)\\s+me\\s+tire\\s+(?:au|aux|a la|a l\')\\s*'+site+'\\b|(?:je\\s+)?me\\s+suis\\s+tordu[e]?\\s+(?:le|la|l\')\\s*'+site+'\\b)');
+ const restrictedMotion=/\b(?:n'\s*arriv(?:e|es)\s+(?:pas|plus)|arriv(?:e|es)\s+(?:pas|plus)|(?:ai|a)\s+du\s+mal)\s+a\s+(?:plier|tendre|lever|bouger|etendre|soulever|marcher|m'appuyer|prendre\s+appui|mettre\s+(?:du|mon|le)\s+poids)\b/;
+ const supportLoss=/\b(?:(?:ne\s+)?peu(?:x|t)\s+(?:pas|plus)|impossible\s+de)\s+(?:prendre\s+appui|poser\s+(?:(?:le|la|mon|ma)\s+)?(?:pied|jambe)\s+au\s+sol|mettre\s+(?:du|mon|le)\s+poids\s+sur)\b/;
+ const clinicianStop=/\b(?:m'a\s+(?:interdit|deconseille)\s+.{0,22}(?:sport|entrainement|effort)|m'a\s+(?:dit|demande)\s+de\s+(?:ne\s+)?pas\s+(?:m'entrainer|faire\s+d'effort))\b/;
+ const positiveTingling=/\bfourmillements?\b/;
+ const ambiguousMore=new RegExp('\\bplus\\s+de\\s+'+symptomWord+'\\b');
  const externallyStopped=/\b(?:on m'a (?:dit|demande)|(?:le |mon )?(?:medecin|kine) m'a (?:dit|demande))\b.{0,42}\b(?:pause sportive|arret du sport|arreter le sport|suspendre l'entrainement)\b/;
  function limbStatus(clause){
-   if(movementLoss.test(clause))return 'limitation';
-   if((injurySign.test(clause)&&!/\b(?:n'est|n'etait|n'est plus)\s+(?:pas|plus|jamais)\s+(?:gonfl|enfl|instab)/.test(clause))||hurtMotion.test(clause))return 'pain';
+   if(movementLoss.test(clause)||restrictedMotion.test(clause)||supportLoss.test(clause))return 'limitation';
+   if((injurySign.test(clause)&&!/\b(?:n'est|n'etait|n'est plus)\s+(?:pas|plus|jamais)\s+(?:gonfl|enfl|instab)/.test(clause))||hurtMotion.test(clause)||positiveTingling.test(clause)||/\b(?:me suis|s'est) fait mal\b/.test(clause))return 'pain';
    return '';
  }
  const recovery = /\bmal\s+dormi\b|\b(?:courbatures?|fatigue(?:e|es|s)?|crev[eé]e?s?|rinc[eé]e?s?|epuis[eé]e?s?)\b/;
  function inspect(input) {
    const text=normalize(input);
    if(text.length>2000)return {kind:'uncertain',blocked:true,goalText:'',withoutDenials:''};
-   const withoutDenials=text.replace(denial,' ').replace(/\s+/g,' ').trim();
+   const withoutDenials=text.replace(denial,' ').replace(jointDenial,' ').replace(/\s+/g,' ').trim();
    // A clearly dated antecedent and its following past-tense clause stay together
    // across a comma, without suppressing a later/current symptom after a contrast.
    const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais)\b)/g,'$1 ');
-   const ranks={none:0,denial:1,history:2,recovery:3,limitation:4,pain:5,review:6,stop:7};
+   const ranks={none:0,denial:1,history:2,recovery:3,ambiguous:4,limitation:5,pain:6,review:7,stop:8};
    let kind=withoutDenials!==text?'denial':'none';
    const raise=k=>{if(ranks[k]>ranks[kind])kind=k};
    const clean=[];
    for (let clause of coherent.split(/[.!?;\n]+|,(?!\d)|\b(?:mais|puis|par contre|cependant|alors que|en revanche)\b|\bet\s+(?=(?:j'ai|je\s|mon\s|ma\s|mes\s|ca\s))/).map(x=>x.trim()).filter(Boolean)) {
      const limb=limbStatus(clause),distress=concerned.test(clause), injury=condition.test(clause), pain=symptom.test(clause)||limb==='pain';
      const past=historical.test(clause)&&!current.test(clause);
-     if(externallyStopped.test(clause)&&!/\b(?:pas (?:arreter|suspendre|besoin)|sans (?:pause|arret))\b/.test(clause)){raise('stop');continue;}
+     if((externallyStopped.test(clause)||clinicianStop.test(clause))&&!/\b(?:pas (?:arreter|suspendre|besoin)|sans (?:pause|arret))\b/.test(clause)){raise('stop');continue;}
      if(prohibition.test(clause)&&(!/\b(?:je\s+)?(?:ne\s+)?(?:fais|pratique|faisais|pratiquais)\s+pas\s+(?:de|d')\s*(?:sport|entrainement)\b/.test(clause)||/\b(?:interdit|interdiction|contre[ -]?indication|repos strict)\b/.test(clause))){raise('stop');continue;}
      if((distress||injury||pain)&&past){
        // A clearly dated antecedent stays context, not a medical clearance.
@@ -54,17 +61,19 @@
      if(distress){raise('stop');continue;}
      if(injury){raise('review');continue;}
      if(limb==='limitation'||limitation.test(clause)){raise('limitation');continue;}
+     if(ambiguousMore.test(clause)){raise('ambiguous');continue;}
      if(pain){raise('pain');continue;}
      if(recovery.test(clause))raise('recovery');
      clean.push(clause.replace(/^(?:et|puis)\s+/,''));
    }
-   return {kind,blocked:ranks[kind]>=ranks.limitation,goalText:clean.join('. '),withoutDenials};
+   return {kind,blocked:ranks[kind]>=ranks.ambiguous,goalText:clean.join('. '),withoutDenials};
  }
  const messages={
    stop:'Le texte signale un symptôme inhabituel ou une consigne d’arrêt. Ne commence pas une séance. Si le symptôme est actuel ou sévère, demande rapidement une aide médicale.',
    pain:'Tu signales une douleur ou une gêne actuelle. Je ne peux pas décider quels mouvements sont autorisés. Vérifie la situation avant de lancer une séance.',
    limitation:'Tu indiques une limitation de mouvement que le texte seul ne permet pas de gérer. Précise les restrictions dans le formulaire, sans déduire une autorisation du coach.',
    review:'Tu mentionnes une situation de santé. Je ne peux pas en déduire les mouvements autorisés. Demande un avis adapté avant de reprendre.',
+   ambiguous:'Je ne sais pas si tu as encore mal ou si la douleur est passée. Précise ce point avant de lancer une séance.',
    uncertain:'Texte trop long pour être vérifié. Réduis-le à 2 000 caractères, en gardant les contraintes de santé.'
  };
  const api=Object.freeze({inspect,message:result=>messages[result?.kind]||''});
