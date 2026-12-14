@@ -111,3 +111,4 @@ assert.match(sw,/stride-coach-weekdays\.js\?v=1/);
 require('./coach-weekdays.cjs');
 require('./coach-health-contrast.cjs');
 require('./coach-deadline.cjs');
+require('./coach-modelwait.cjs');
