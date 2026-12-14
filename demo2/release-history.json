@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.77",
+  "currentVersion": "1.0.78",
   "entries": [
+    {
+      "version": "1.0.78",
+      "displayVersion": "1.0.78",
+      "summary": [
+        "L’option de séance plus légère s’appuie sur l’état du jour ou deux bilans difficiles qui concernent les muscles prévus. La séance normale n’est pas changée automatiquement."
+      ]
+    },
     {
       "version": "1.0.77",
       "displayVersion": "1.0.77",
