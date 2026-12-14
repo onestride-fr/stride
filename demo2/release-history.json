@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.82",
+  "currentVersion": "1.0.83",
   "entries": [
+    {
+      "version": "1.0.83",
+      "displayVersion": "1.0.83",
+      "summary": [
+        "À la maison, un programme classique de trois séances peut alterner une séance corps entier jambes en premier et une autre haut du corps en premier, quand les mouvements et le matériel sont compatibles."
+      ]
+    },
     {
       "version": "1.0.82",
       "displayVersion": "1.0.82",
