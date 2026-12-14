@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.80",
+  "currentVersion": "1.0.81",
   "entries": [
+    {
+      "version": "1.0.81",
+      "displayVersion": "1.0.81",
+      "summary": [
+        "Une récupération active inscrite dans le programme peut être passée depuis son aperçu. Le programme avance sans inventer une séance réalisée ni ajouter une ligne au journal."
+      ]
+    },
     {
       "version": "1.0.80",
       "displayVersion": "1.0.80",
