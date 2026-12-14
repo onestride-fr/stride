@@ -104,3 +104,4 @@ require('./coach-mixed-video.cjs');
 require('./coach-dose-basis.cjs');
 require('./coach-volume-era.cjs');
 require('./coach-postoperative.cjs');
+require('./coach-session-schedule.cjs');
