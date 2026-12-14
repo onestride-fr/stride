@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14T15:25:00Z",
-  "demo": "1.0.164 r217",
-  "coach": "0.3.114",
+  "date": "2026-12-14T20:35:25Z",
+  "demo": "1.0.166 r219",
+  "coach": "0.3.115",
   "rows": [
     {
       "id": 1,
@@ -152,8 +152,8 @@
       "title": "Progression et périodisation",
       "percent": 66,
       "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement",
-      "live": "Démo 1.0.164 : adultes expérimentés à 4 créneaux, objectif Force, deux séances comparables et deux créneaux compatibles ; repli sur le plan habituel sinon",
-      "tests": "405 cycles fictifs, 10 080 créneaux par version : 17 paires observées dans 12 cycles, dont à 60 min. Aperçu, lancement, Journal et reprise vérifiés dans Chromium",
+      "live": "Démo 1.0.164 : adultes expérimentés à 4 créneaux, objectif Force, deux séances comparables et deux créneaux compatibles ; repli sur le plan habituel sinon ; Démo 1.0.166 : l’exercice repère et son groupe passent au début du travail musculaire sur la séance Force, sauf ordre choisi manuellement.",
+      "tests": "405 cycles fictifs, 10 080 créneaux par version : 17 paires observées dans 12 cycles, dont à 60 min. Aperçu, lancement, Journal et reprise vérifiés dans Chromium Ordre : 60 plans comparés, 35 corrigés, séries et répétitions identiques. Six lancements et reprises vérifiés.",
       "next": "Étendre les stratégies de progression, vérifier les interruptions prolongées et tester sur le terrain"
     },
     {

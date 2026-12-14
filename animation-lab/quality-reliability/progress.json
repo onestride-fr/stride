@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-14T19:05:00Z",
+  "date": "2026-12-14T20:35:25Z",
   "rows": [
     {
       "id": 1,
       "title": "Sauvegarde des données utilisateur",
       "percent": null,
-      "built": "Périmètre du module pilote et limite étudiés.",
-      "live": "Aucune amélioration de sauvegarde déployée dans ce chantier.",
-      "tests": "Vérifications isolées sur profils fictifs. L’état du pilote et celui de l’application sont distingués.",
-      "next": "Vérifier la couverture des sauvegardes et leurs limites sur plusieurs années. Afficher la date du dernier succès et les erreurs. Les photos de profil et de suivi corporel restent sur l’appareil.",
+      "built": "Couverture de l’export JSON local comparée à celle du module pilote de sauvegarde.",
+      "live": "Export et restauration locale vérifiés sur la Démo 1.0.166. Pilote cloud non activé sur la Démo.",
+      "tests": "420 séances fictives avec mesures, journal, programme et séance entamée conservés dans le fichier local. Limite de 220 000 octets UTF-8 vérifiée séparément pour le pilote, sans réseau.",
+      "next": "Vérifier la couverture des données dans un format compatible et tester le changement d’appareil. Les photos restent sur l’appareil, hors sauvegarde cloud.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
@@ -137,7 +137,7 @@
       "percent": null,
       "built": "Deux tests de restauration versionnés : cas unitaires et parcours navigateur avec cache.",
       "live": "Aucune livraison attribuée à ce chapitre.",
-      "tests": "Les cas ciblés passent sur des profils fictifs. Publication et contenu servis vérifiés.",
+      "tests": "Les cas ciblés passent sur des profils fictifs. Publication et contenu servis vérifiés. Export et réimport testés séparément sur 420 séances fictives, avec protection de la séance ouverte.",
       "next": "Étendre ces vérifications à l’ensemble de l’application et aux interactions entre écrans.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
