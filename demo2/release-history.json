@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.110",
+  "currentVersion": "1.0.111",
   "entries": [
+    {
+      "version": "1.0.111",
+      "displayVersion": "1.0.111",
+      "summary": [
+        "En Endurance générale à domicile, cinq à sept créneaux disponibles peuvent donner trois entraînements et des récupérations facultatives. Passer une récupération ne crée pas de séance réalisée dans le journal."
+      ]
+    },
     {
       "version": "1.0.110",
       "displayVersion": "1.0.110",

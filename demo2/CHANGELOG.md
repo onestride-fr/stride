@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.111
+
+- En Endurance générale à domicile, cinq à sept créneaux disponibles peuvent donner trois entraînements et des récupérations facultatives. Passer une récupération ne crée pas de séance réalisée dans le journal.
+
 ## V1.0.110
 
 - En Endurance à domicile sans appareil compatible, la Démo peut programmer une vraie durée de marche sur place, sans saut. Ce choix concerne l’endurance générale, pas la préparation d’une discipline particulière. Il ne remplace ni les vidéos choisies ni la récupération.
