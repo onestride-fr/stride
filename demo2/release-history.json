@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.114",
+  "currentVersion": "1.0.115",
   "entries": [
+    {
+      "version": "1.0.115",
+      "displayVersion": "1.0.115",
+      "summary": [
+        "À domicile, l’aperçu des prochaines séances distingue la forme d’aujourd’hui de ce qui est prévu plus tard. Il tient compte des jours d’entraînement et de la date d’épreuve, sans lever les restrictions ni modifier le programme."
+      ]
+    },
     {
       "version": "1.0.114",
       "displayVersion": "1.0.114",
