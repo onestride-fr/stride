@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.77
+
+- Le repos ne s’allonge pour une hausse inhabituelle de charge que si le Coach dispose de deux séries comparables sur des jours distincts, dans le même lieu. Le rappel de tes poids saisis ne change pas.
+
 ## V1.0.76
 
 - Un rythme hebdomadaire clairement écrit peut être repris dans le brouillon. Avec un programme en cours, ce rythme sert à préparer un nouveau programme et ne change pas l’actuel.

@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.76",
+  "currentVersion": "1.0.77",
   "entries": [
+    {
+      "version": "1.0.77",
+      "displayVersion": "1.0.77",
+      "summary": [
+        "Le repos ne s’allonge pour une hausse inhabituelle de charge que si le Coach dispose de deux séries comparables sur des jours distincts, dans le même lieu. Le rappel de tes poids saisis ne change pas."
+      ]
+    },
     {
       "version": "1.0.76",
       "displayVersion": "1.0.76",
