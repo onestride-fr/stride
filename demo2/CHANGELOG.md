@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.55
+
+- Si ta priorité est le haut du corps avec du gainage en complément, le Coach peut prévoir ce travail le jour jambes, sans raccourcir tes séances haut du corps. Le temps, le matériel et les restrictions restent prioritaires.
+
 ## V1.0.54
 
 - En salle, le Coach propose une hausse de séries seulement si deux séances récentes et comparables la justifient. Une séance partielle, un changement de salle ou un bilan difficile ne déclenchent pas une hausse. La charge ne change pas automatiquement.
