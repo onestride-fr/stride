@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.129
+
+- En Démo, le programme Poussées / Tirages / Jambes peut proposer un soulevé de terre roumain à la barre comme mouvement de charnière chez un adulte expérimenté, si la barre est confirmée, qu’aucun repère kettlebell compatible n’est prévu et que le temps, le volume et les restrictions le permettent.
+
 ## V1.0.128
 
 - En Démo, le deuxième créneau d’un programme jambes éligible à domicile peut utiliser une fente arrière sans matériel à la place du squat. Le premier créneau garde son repère, et une répétition doit être faite de chaque côté.

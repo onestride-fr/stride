@@ -168,3 +168,24 @@ function strideInstallHomeLunge(){
   return strideAtHome()&&strideAge()>=18&&['regular','advanced'].includes(d.level)&&!(d.excluded||[]).includes(id);
  };
 }
+
+// Controlled barbell hinge pilot. Do not start the old global expansion hook.
+function strideInstallGymBarbellHinge(){
+ const id='rdl',entry=globalThis.StrideGymExpansion?.entries[id],media=strideAvatarAtlasEntry(id);
+ if(!entry||!media?.images?.length||media.images.length<2||Object.hasOwn(E,id))return;
+ E[id]=[entry.name,entry.muscles,'8–12',entry.guide.join(' '),'floor'];
+ movementPatterns[id]=entry.pattern;
+ techniqueGuides[id]=[...entry.guide];
+ equipmentDeps[id]=['barbell'];
+ const before=available;
+ available=function(k){
+  if(k!==id)return before(k);
+  return !strideAtHome()&&!strideJunior()&&strideAge()>=18&&d.level==='advanced'&&
+    equipmentAvailable('barbell')&&exercisePresent(id)&&
+    !(gyms[gymName()]?.absent||[]).includes(id)&&!(d.excluded||[]).includes(id);
+ };
+ // This is a strategy choice, not a way to silently swap another programme's
+ // hinge or to reuse a load from a different exercise.
+ const alternatives=equivalents;
+ equivalents=function(k,exclude=[]){return alternatives(k,exclude).filter(x=>x!==id);};
+}

@@ -87,3 +87,5 @@ require('./coach-week-positions.cjs');
 require('./coach-approved-art.cjs');
 
 require('./coach-home-lunge.cjs');
+
+require('./coach-ppl-barbell.cjs');
