@@ -1832,12 +1832,30 @@ function strideStaleLoadMarkup(entry,k){
  const kg=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(entry.staleLoad);
  return '<small class="stride-coach-recall" data-stride-stale-load>'+(!entry.staleDate||entry.staleDate>Date.now()?'Repère à confirmer : ':'Ancien repère : ')+esc(kg)+(k==='assistpull'||k==='assistdip'?' kg d’assistance.':' kg.')+' Choisis ton réglage du jour.</small>';
 }
+function strideForceRecallForSet({dose,key,gym,slot,session,current,validSet}){
+ if(!dose||!['force','technique'].includes(dose.strideForceRole)||!session||
+    !Number.isInteger(slot)||slot<1||slot>dose.sets)return current||null;
+ const prior=session.originalPrescription?.[key];
+ if(!prior||prior.strideForceRole!==dose.strideForceRole||prior.reps!==dose.reps||prior.sets!==dose.sets||
+    (Array.isArray(session.skipEvents)?session.skipEvents:[]).some(z=>z?.k===key)||
+    typeof validSet!=='function')return current||null;
+ const rows=(Array.isArray(session.logs)?session.logs:[]).filter(z=>z?.k===key);
+ if(rows.length!==dose.sets||new Set(rows.map(z=>z.setNumber)).size!==dose.sets||
+    rows.some(z=>!Number.isInteger(z.setNumber)||z.setNumber<1||z.setNumber>dose.sets||
+       z.gym!==gym||z.status!=='complete'||!validSet(z,key)||!['normal','easy'].includes(z.feel)||!(z.kg>0)))return current||null;
+ const target=rows.find(z=>z.setNumber===slot);
+ if(!target)return current||null;
+ // A person who has lowered the load in this workout stays in control.
+ // Never prefill a heavier historical value over what they just used.
+ return current&&current.kg<target.kg?current:target;
+}
 function stridePrefillWorkSet(a,k){
  const role=a?.prescription?.[k]?.strideForceRole;
  if(role||a?.prescription?.[k]?.strideForceReset){
   const n=Math.max(0,Number(a.s)||0)+1;
   const current=(a.logs||[]).filter(z=>strideIsMemorySet(z,k)&&z.gym===a.gym).at(-1);
-  if(current)return current;
+  const exactSlot=strideHasModernCoachRules(a?.coachRevision,116);
+  if(current&&(!exactSlot||!role))return current;
   if(!role)return null;
   // Do not carry the previous heavy load into the first technique exposure.
   // Show a blank/default input unless a recent exact-role exposure exists.
@@ -1845,7 +1863,8 @@ function stridePrefillWorkSet(a,k){
     h.originalPrescription?.[k]?.strideForceRole===role).sort((a,b)=>b.end-a.end);
   const h=relevant[0],at=Date.now();
   if(!h||!(h.end<=at&&h.end>=at-14*86400000)||!strideComparableProgramSample(h)||
-     h.resumeEvents?.some(z=>z.fromGym!==z.toGym)||h.feedback.fatigue!=='normal'||!['normal','easy'].includes(h.feedback.difficulty))return null;
+     h.resumeEvents?.some(z=>z.fromGym!==z.toGym)||h.feedback.fatigue!=='normal'||!['normal','easy'].includes(h.feedback.difficulty))return current||null;
+  if(exactSlot)return strideForceRecallForSet({dose:a.prescription[k],key:k,gym:a.gym,slot:n,session:h,current,validSet:strideIsMemorySet});
   const z=(h.logs||[]).find(z=>strideIsMemorySet(z,k)&&z.setNumber===n&&z.gym===a.gym&&
    ['normal','easy'].includes(z.feel)&&Number.isFinite(z.kg)&&z.kg>0);
   return z||null;
@@ -2746,7 +2765,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.115';
+const strideCoachRevision='0.3.116';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){

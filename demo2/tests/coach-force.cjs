@@ -51,3 +51,32 @@ compare(data,[...plan,'press'],positions,false,[...plan,'press']);
 assert.equal(JSON.stringify(data),before);
 assert.deepEqual(plan,['warm','press','pec','row','clock','lat','curl']);
 console.log('Repère Force : 14 assertions d’ordre, groupement, cadrage et non-mutation.');
+const recallCode=read('index.html').split('function strideForceRecallForSet(')[1]?.split('function stridePrefillWorkSet(')[0];
+assert(recallCode);
+const recall=vm.runInNewContext('(function strideForceRecallForSet('+recallCode+')',{});
+const dose={strideForceRole:'force',reps:'5–7',sets:3};
+const row=(setNumber,kg,opts={})=>({k:'row',setNumber,kg,gym:'gym',status:'complete',feel:'normal',...opts});
+const sample={originalPrescription:{row:dose},logs:[row(1,30),row(2,27),row(3,24)]};
+const activeSet=row(2,27);
+const opts={dose,key:'row',gym:'gym',slot:3,current:activeSet,session:sample,validSet:()=>true};
+const tests=[
+ [opts,24],
+ [{...opts,current:row(2,19)},19],
+ [{...opts,slot:2,current:row(1,29)},27],
+ [{...opts,slot:0},27],
+ [{...opts,slot:1,current:null},30],
+ [{...opts,session:null,current:null},null],
+ [{...opts,session:{...sample,logs:[row(1,30),row(2,27),row(2,24)]}},27],
+ [{...opts,session:{...sample,logs:[row(1,30),row(2,27),row(3,24,{gym:'elsewhere'})]}},27],
+ [{...opts,session:{...sample,logs:[row(1,30),row(2,27),row(3,24,{status:'partial'})]}},27],
+ [{...opts,session:{...sample,logs:[row(1,30),row(2,27),row(3,24,{feel:'pain'})]}},27],
+ [{...opts,session:{...sample,skipEvents:[{k:'row',reason:'still_occupied'}]}},27],
+ [{...opts,session:{...sample,originalPrescription:{row:{...dose,strideForceRole:'technique'}}}},27],
+ [{...opts,session:{...sample,originalPrescription:{row:{...dose,reps:'8–10'}}}},27],
+ [{...opts,session:{...sample,originalPrescription:{row:{...dose,sets:2}}}},27],
+ [{...opts,validSet:()=>false},27]
+];
+const pristine=JSON.stringify(sample);
+for(const [input,expected] of tests)assert.equal(recall(input)?.kg??null,expected);
+assert.equal(JSON.stringify(sample),pristine);
+console.log('Repère Force par série : '+(tests.length+1)+' contrôles du rang, de la dose, du poste et de non-mutation.');

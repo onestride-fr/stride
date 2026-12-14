@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.166",
+  "currentVersion": "1.0.167",
   "entries": [
+    {
+      "version": "1.0.167",
+      "displayVersion": "1.0.167",
+      "summary": [
+        "Dans les nouvelles séances Force avec un repère comparable, le champ de charge retrouve la charge notée pour la même série. Si tu as baissé la charge en séance, le Coach ne propose pas de remonter automatiquement."
+      ]
+    },
     {
       "version": "1.0.166",
       "displayVersion": "1.0.166",
