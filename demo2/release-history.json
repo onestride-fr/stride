@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.162",
+  "currentVersion": "1.0.163",
   "entries": [
+    {
+      "version": "1.0.163",
+      "displayVersion": "1.0.163",
+      "summary": [
+        "Dans le Journal, glisse le programme actuel vers la gauche pour afficher la corbeille. Après confirmation, seules les prochaines séances sont retirées : séances enregistrées, charges et objectifs restent disponibles."
+      ]
+    },
     {
       "version": "1.0.162",
       "displayVersion": "1.0.162",
