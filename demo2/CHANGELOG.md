@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.67
+
+- En phase de progression, le Coach peut proposer 5–7 répétitions sur un seul mouvement repère à un adulte expérimenté dont l’objectif principal est la force. Il demande deux séances comparables bien tolérées, ne change pas la charge et explique ce choix dans l’aperçu.
+
 ## V1.0.66
 
 - Le calcul de progression cardio est isolé et testé séparément. Si son module ne charge pas, une séance d’endurance conserve un point de départ prudent au lieu de rester bloquée.

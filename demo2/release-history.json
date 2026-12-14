@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.66",
+  "currentVersion": "1.0.67",
   "entries": [
+    {
+      "version": "1.0.67",
+      "displayVersion": "1.0.67",
+      "summary": [
+        "En phase de progression, le Coach peut proposer 5–7 répétitions sur un seul mouvement repère à un adulte expérimenté dont l’objectif principal est la force. Il demande deux séances comparables bien tolérées, ne change pas la charge et explique ce choix dans l’aperçu."
+      ]
+    },
     {
       "version": "1.0.66",
       "displayVersion": "1.0.66",
