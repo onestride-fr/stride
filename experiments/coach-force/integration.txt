@@ -1,0 +1,39 @@
+function strideForceLabPick(p,rows,now,opts,budget){
+ if(globalThis.__strideForcePilot!==true||!globalThis.forcePilot||d.active||opts.home||opts.futurePreview||
+    opts.factor!==1||opts.protectRecent||opts.chooseTraining||strideAtHome()||strideJunior()||
+    !coachScreenAllows(d.coachScreen)||(d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||
+    (d.painExcluded||[]).length||hardFatigue(now)||readinessState(now).factor!==1||
+    strideRecentHealthSignal(now)||externalExposure(now).muscles.size||eventContext(p,opts.eventNow??now).stage!=='none'||
+    p.onceKind||p.trial||p.focus!=='strength'||p.frequency!==4||d.level!=='advanced')return null;
+ const slot=sessionKind(p,p.completed),venue=gymName();
+ if(!['upperA','upperB'].includes(slot))return null;
+ const week=Math.floor(p.completed/p.frequency)+1,weekSlots=weekKinds(p);
+ const where=role=>weekSlots.indexOf(role);
+ if(where('upperA')<0||where('upperB')<0)return null;
+ const base=(week-1)*p.frequency;
+ const common=role=>resolveGymTemplate(sessionTemplate(p,base+where(role)));
+ const commonKeys=common('upperB').filter(k=>common('upperA').includes(k));
+ // Reject a new experiment on a second or changed station during the same cycle.
+ const live=d.history.filter(h=>h.programId===p.id&&Object.values(h.originalPrescription||{}).some(x=>x?.strideForceRole));
+ const locked=live.length?Object.keys(live[0].originalPrescription).find(k=>live[0].originalPrescription[k]?.strideForceRole):null;
+ if(live.length&&live.some(h=>h.gym!==venue||!h.originalPrescription?.[locked]?.strideForceRole))return null;
+ const lastRole=live.at(-1)?.originalPrescription?.[locked]?.strideForceRole;
+ // A session that could not carry its role never silently chains the same
+ // exposure twice. Retain the standard prescription until a later pilot.
+ if(lastRole===(slot==='upperA'?'force':'technique'))return null;
+ const activation=live.length?{programId:p.id,station:locked,venue,week:Math.floor((live[0].sessionNumber-1)/p.frequency)+1,timestamp:live[0].start,firstTechniqueDone:live.some(h=>h.originalPrescription?.[locked]?.strideForceRole==='technique')}:null;
+ for(const row of rows.filter(x=>x.n===3&&!x.optional&&x.reps==='6–8'&&['press','row','lat'].includes(x.k))){
+  const k=row.k;
+  if((locked&&k!==locked)||!commonKeys.includes(k)||!exercisePresent(k)||!safeAvailable(k))continue;
+  const decision=globalThis.forcePilot.decideFromHistory({stationKey:k,history:d.history,healthSignal:strideHistoryHealthSignal,dayKey:localDay,activation,
+   plan:{pilot:true,level:d.level,age:strideAge(),focus:p.focus,frequency:p.frequency,slot,weeks:p.weeks,week,
+    safeContext:true,stationConfirmed:true,sets:row.n,programId:p.id,venue,station:k,start:p.started,now,techniqueAvailable:true}});
+  if(decision){
+   // The current estimate budgets 45 s per set regardless of rep range;
+   // preserve the normal estimate on Force and add 6 s/set on technique.
+   const extra=decision.role==='technique'?Math.ceil(row.n*6/60):0;
+   if(extra<=budget)return {k,decision,extra};
+  }
+ }
+ return null;
+}

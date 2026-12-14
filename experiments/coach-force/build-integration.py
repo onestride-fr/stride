@@ -1,0 +1,43 @@
+from pathlib import Path
+w=Path('coach2/force-undulation-prototype')
+s=(w/'base-r216/index.html').read_text()
+def repl(a,b):
+ global s
+ assert s.count(a)==1,(a,s.count(a))
+ s=s.replace(a,b)
+repl('function strideSeriesBudget(p,pool,now,opts={}){',(w/'integration.txt').read_text()+'\nfunction strideSeriesBudget(p,pool,now,opts={}){')
+repl("const stage=anchor?strideStrengthPhaseCandidate(p,anchor.k,now,opts):'',selected=stage?anchor.k:null;", "const pilot=strideForceLabPick(p,rows,now,opts,budget);\n const stage=anchor&&!pilot?strideStrengthPhaseCandidate(p,anchor.k,now,opts):'',selected=stage?anchor.k:null;")
+repl("...(x.k===selected?{strengthPhase:stage}:{})}));", "...(x.k===selected?{strengthPhase:stage}:{}),...(x.k===pilot?.k?{reps:pilot.decision.reps,minutes:cost(x,x.n)+pilot.extra,strideForceRole:pilot.decision.role}:{} )}));")
+repl("const intensity=row.strengthPhase?", "const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?")
+repl("if(add(row.k,row.sets,row.rest,row.reps,row.minutes,intensity)&&row.strengthPhase)details[row.k].strengthPhase=row.strengthPhase;", """if(add(row.k,row.sets,row.rest,row.reps,row.minutes,intensity)){
+  if(row.strengthPhase)details[row.k].strengthPhase=row.strengthPhase;
+  if(row.strideForceRole)details[row.k].strideForceRole=row.strideForceRole;
+ }""")
+a="strength,chooseTraining,hikingSpecific,budget:remaining-reserve"
+repl(a,"strength,chooseTraining,hikingSpecific,futurePreview:!!opts.futurePreview,eventNow:opts.eventNow,budget:remaining-reserve")
+repl("function stridePrefillWorkSet(a,k){", '''function stridePrefillWorkSet(a,k){
+ const role=a?.prescription?.[k]?.strideForceRole;
+ if(role){
+  const n=Math.max(0,Number(a.s)||0)+1;
+  const current=(a.logs||[]).filter(z=>strideIsMemorySet(z,k)&&z.gym===a.gym).at(-1);
+  if(current)return current;
+  // Do not carry the previous heavy load into the first technique exposure.
+  // Show a blank/default input unless a recent exact-role exposure exists.
+  const relevant=d.history.filter(h=>h.programId===a.programId&&h.gym===a.gym&&
+    h.originalPrescription?.[k]?.strideForceRole===role).sort((a,b)=>b.end-a.end);
+  const h=relevant[0],at=Date.now();
+  if(!h||!(h.end<=at&&h.end>=at-14*86400000)||!strideComparableProgramSample(h)||
+     h.feedback.fatigue!=='normal'||!['normal','easy'].includes(h.feedback.difficulty))return null;
+  const z=(h.logs||[]).find(z=>strideIsMemorySet(z,k)&&z.setNumber===n&&z.gym===a.gym&&
+   ['normal','easy'].includes(z.feel)&&Number.isFinite(z.kg)&&z.kg>0);
+  return z||null;
+ }''')
+# Disable cross-role load increases even when the previous rule had accepted
+# numbers; role-specific prescription is currently a conservative pilot.
+repl("if(hardFatigue(now)||readinessState(now).factor<1)return {state:'recover'};\n // Keep the existing dosage", "if(hardFatigue(now)||readinessState(now).factor<1)return {state:'recover'};\n if(dose?.strideForceRole)return {state:'reference',doseChanged:true};\n // Keep the existing dosage")
+lines=s.splitlines(keepends=True)
+prefix='</style><link rel="stylesheet" href="./stride-session-ui.css'
+includes=[i for i,line in enumerate(lines) if line.startswith(prefix)]
+assert len(includes)==1
+lines[includes[0]]=(w/'public-assets-line.txt').read_text()
+(w/'integration-live/index.html').write_text(''.join(lines))
