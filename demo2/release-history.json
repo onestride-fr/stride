@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.163",
+  "currentVersion": "1.0.164",
   "entries": [
+    {
+      "version": "1.0.164",
+      "displayVersion": "1.0.164",
+      "summary": [
+        "Sur certains cycles Force en salle, le Coach alterne séries courtes et séries de technique sur un même appareil déjà maîtrisé. Il conserve les séries et le repos, ne monte pas la charge automatiquement et revient au plan habituel si les deux créneaux ne conviennent pas."
+      ]
+    },
     {
       "version": "1.0.163",
       "displayVersion": "1.0.163",
