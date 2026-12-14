@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.95",
+  "currentVersion": "1.0.96",
   "entries": [
+    {
+      "version": "1.0.96",
+      "displayVersion": "1.0.96",
+      "summary": [
+        "Le Coach rapproche le nom d’une épreuve et celui de sa discipline quand les deux désignent le même objectif, sans trancher entre sports ou distances différents."
+      ]
+    },
     {
       "version": "1.0.95",
       "displayVersion": "1.0.95",

@@ -10,6 +10,13 @@ const now=new Date(2027,0,31,16,30).getTime(),cases=[
  ['Je pars au ski dans deux mois','2027-03-31',true],
  ['Je pars au ski dans un mois','2027-02-28',true],
  ['Je veux préparer un semi-marathon dans 8 semaines','2027-03-28',true],
+ ['Je veux préparer un semi marathon en course à pied dans 8 semaines','2027-03-28',true],
+ ['Je veux préparer un 10km en course à pied dans 8 semaines','2027-03-28',true],
+ ['Je veux préparer un semi-marathon ou un marathon dans 8 semaines',null],
+ ['Je veux préparer un tournoi de padel et de tennis dans 8 semaines',null],
+ ['Je veux préparer le ski ou le snowboard dans 8 semaines',null],
+ ['Je veux préparer un semi-marathon et un trail dans 8 semaines',null],
+
  ['Je veux préparer une randonnée en montagne dans cinq semaines','2027-03-07',true],
  ['Je veux préparer mon tournoi de padel le 2027-03-16','2027-03-16',false],
  ['Je veux préparer le marathon le 2027-02-30',null],
@@ -36,4 +43,17 @@ for(const [phrase,date,estimated] of cases){
  const got=parse.strideExplicitDeadline(phrase,parse.strideSportIntent(phrase),now);
  assert.equal(got?.date||null,date,phrase);if(date)assert.equal(got.estimated,estimated,phrase);
 }
+for(const [phrase,expected] of [
+ ['Je veux préparer un semi-marathon en course à pied','semi-marathon'],
+ ['Je veux progresser en course à pied et en running','course a pied'],
+ ['Je veux progresser en vélo et en cyclisme','velo'],
+ ['Je veux préparer un trail en running','trail'],
+ ['Je veux progresser en running ou en vélo',null],
+ ['Je veux préparer le 10 km et le semi-marathon',null],
+ ['Je veux préparer le ski et le snowboard',null],
+ ['Je veux préparer la boxe et le judo',null],
+ ['Je veux préparer mon tournoi de padel et de tennis',null],
+ ['Je veux préparer le squash. Je veux préparer le tennis.',null],
+ ['Je veux préparer le ski. Je veux aller skier.', 'ski']
+])assert.equal(parse.strideSportIntent(phrase)?.name??null,expected,phrase);
 console.log(cases.length+' échéances ou absences d’échéance vérifiées, '+Intl.DateTimeFormat().resolvedOptions().timeZone);

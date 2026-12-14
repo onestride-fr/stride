@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.96
+
+- Le Coach rapproche le nom d’une épreuve et celui de sa discipline quand les deux désignent le même objectif, sans trancher entre sports ou distances différents.
+
 ## V1.0.95
 
 - Si l’analyse IA locale se prolonge ou si le texte change, les objectifs restent utilisables. Une réponse arrivée trop tard ne modifie pas le brouillon.
