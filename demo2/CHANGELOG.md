@@ -4,6 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.53
+
+- Dans l’essai Objectifs, tu peux commencer avec tes mots. Le Coach propose une organisation ; les autres répartitions restent dans les réglages facultatifs.
+- Dans Parcours, le matériel non confirmé est signalé sans bloquer la séance. Si aucun exercice ne convient, le Coach explique le vrai blocage avant toute consigne.
+
 ## V1.0.52
 
 - Le gainage à domicile avec tapis peut maintenant proposer la planche chronométrée, complétée par un exercice de contrôle qui alterne. Pas de changement si le mouvement ou le matériel ne convient pas.

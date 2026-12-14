@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.52",
+  "currentVersion": "1.0.53",
   "entries": [
+    {
+      "version": "1.0.53",
+      "displayVersion": "1.0.53",
+      "summary": [
+        "Dans l’essai Objectifs, tu peux commencer avec tes mots. Le Coach propose une organisation ; les autres répartitions restent dans les réglages facultatifs.",
+        "Dans Parcours, le matériel non confirmé est signalé sans bloquer la séance. Si aucun exercice ne convient, le Coach explique le vrai blocage avant toute consigne."
+      ]
+    },
     {
       "version": "1.0.52",
       "displayVersion": "1.0.52",
