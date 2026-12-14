@@ -119,3 +119,5 @@ require('./coach-balance-report.cjs');
 require('./coach-external-progression.cjs');
 
 require('./coach-concurrent-region.cjs');
+
+require('./coach-upper-strategy.cjs');

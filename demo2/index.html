@@ -1868,6 +1868,8 @@ function strideProgramDraft(weeks=5,frequency=3,layout,now=Date.now(),id=String(
  if(weekdays.length)program.strideWeekdays=weekdays;
  if(layout&&strideValidProgramLayout(program,layout))program.coachSplit=layout;
  if(strideRecommendBalancedFive(program))program.strideWeekStrategy='balanced-five';
+ const roles=strideNewUpperRoles(program);
+ if(roles)program.strideUpperRoles=roles;
  program.method=methodFor(program);return program}
 function createProgram(weeks=5,frequency=3,layout){d.program=strideProgramDraft(weeks,frequency,layout);save();return d.program}
 const trainingMethods={concurrent:'Endurance et renforcement combinés',mobility:'Mobilité et récupération',lowerfocus:'Cycle surtout bas du corps',lowerpriority:'Répartition bas du corps prioritaire',upperpriority:'Répartition haut du corps prioritaire',mixed:'Renforcement et récupération active',splitmixed:'Split musculaire et récupération active',balancedfive:'Deux séances haut, deux séances jambes et une récupération active',full:'Full Body',targeted:'Full Body ciblé',upperlower:'Haut / bas du corps',ppl:'Push / Pull / Legs',endurance:'Endurance et renforcement'};
@@ -2093,6 +2095,33 @@ function stridePPLTemplate(kind,secondary=[],level,focus){
     (secondary.includes('core')?['kbdead']:['kbdead','rdl']).find(k=>exercisePresent(k)&&safeAvailable(k)):'';
  return ['leg','ham','hip','calf',...(hinge?[hinge]:[]),'legext','dead'];
 }
+// A new advanced program can keep stable main lifts while using two
+// complementary upper-body sessions. No extra days, failure work or supersets.
+function strideUpperRoleScope(p){
+ return (p?.frequency===4||strideUsesBalancedFive(p))&&d.level==='advanced'&&strideAge()>=18&&
+  !strideAtHome()&&!p.trial&&!p.onceKind&&!strideProgramLayout(p)&&
+  ['balanced','muscle'].includes(p.focus)&&(p.secondary||[]).every(k=>['balanced','muscle','maintenance'].includes(k))&&
+  !String(p.sports||'').trim()&&!(p.sportFrequency>0)&&!p.eventName&&!p.eventDate&&(!p.sportPriority||p.sportPriority==='auto')&&
+  coachScreenAllows(d.coachScreen)&&!(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length;
+}
+function strideNewUpperRoles(p){
+ if(!strideUpperRoleScope(p)||d.active||methodFor(p)!=='upperlower'&&methodFor(p)!=='balancedfive')return null;
+ const confirmed=k=>exercisePresent(k)&&safeAvailable(k);
+ if(!['press','row','lat','incline'].every(confirmed))return null;
+ return confirmed('facepull')?{version:1,back:'facepull'}:null;
+}
+function strideUpperRoleTemplate(p,kind){
+ const role=p?.strideUpperRoles;
+ if(!role||role.version!==1||role.back!=='facepull'||
+   !['upperA','upperB'].includes(kind)||!strideUpperRoleScope(p))return null;
+ const confirmed=k=>exercisePresent(k)&&safeAvailable(k);
+ if(!['press','row','lat'].every(confirmed))return null;
+ // Keep the new exercise on its original day instead of cycling candidates.
+ // If the equipment is no longer confirmed use the ordinary stable template.
+ if(kind==='upperA')return confirmed('incline')?['press','row','shoulder','incline','tri','lat','curl','pal']:null;
+ if(!confirmed(role.back))return null;
+ return ['lat','press','row','facepull','lateral','curl','tri','pal'];
+}
 function strideLowerDayTemplate(p,kind,level,age){
  if(!['lowerA','lowerB'].includes(kind)||p.trial||p.onceKind||strideAtHome()||!(age>=18)||
     !['regular','advanced'].includes(level)||!['balanced','muscle'].includes(p.focus)||
@@ -2102,7 +2131,7 @@ function strideLowerDayTemplate(p,kind,level,age){
  // The existing eligibility, weekly volume and time allocator are unchanged.
  return kind==='lowerA'?['hip','ham','leg','calf','abduct']:['leg','legext','ham','hip','calf'];
 }
-function sessionTemplate(p,i){if(sessionKind(p,i)==='combined'&&strideConcurrentBalance(p))return strideConcurrentOpposingPool(p);const anchorOrder=strideExampleAnchorOrder(p,sessionKind(p,i));if(anchorOrder)return anchorOrder;if(p.onceNoArm&&['lowerA','fullA'].includes(p.onceKind))return ['strideSquat','glutebridge'];let kind=sessionKind(p,i),w=goalWeights(p),glutes=[p.focus,...(p.secondary||[])].includes('glutes'),uA=['press','row','shoulder','lat','pec','curl','tri','pal'],uB=['lat','press','rear','row','lateral','curl','tri','pal'];let order=a=>a.map((k,i)=>({k,i,score:(w[muscleFor(k)]||0)+(['pushH','pullH','pullV','pushV'].includes(movementPatterns[k])?1:0)})).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.k);let lA=glutes?['hip','ham','leg','kick','abduct','calf']:['leg','ham','hip','calf','abduct'],lB=glutes?['hip','leg','ham','abduct','legext','calf']:['leg','ham','hip','legext','calf'];if(kind==='mobility')return ['mobilityShoulder','mobilityHip','mobilityAnkle'];if(['recovery','endurance'].includes(kind))return ['bike','cardio'];if(kind==='lowerA'||kind==='lowerB')return strideLowerDayTemplate(p,kind,d.level,strideAge())||order(kind==='lowerA'?lA:lB);if(kind==='upperA')return order(uA);if(kind==='upperB')return order(uB);if(strideEligiblePPL(p))return stridePPLTemplate(kind,p.secondary,d.level,p.focus);
+function sessionTemplate(p,i){if(sessionKind(p,i)==='combined'&&strideConcurrentBalance(p))return strideConcurrentOpposingPool(p);const anchorOrder=strideExampleAnchorOrder(p,sessionKind(p,i));if(anchorOrder)return anchorOrder;if(p.onceNoArm&&['lowerA','fullA'].includes(p.onceKind))return ['strideSquat','glutebridge'];let kind=sessionKind(p,i),w=goalWeights(p),glutes=[p.focus,...(p.secondary||[])].includes('glutes'),uA=['press','row','shoulder','lat','pec','curl','tri','pal'],uB=['lat','press','rear','row','lateral','curl','tri','pal'];let order=a=>a.map((k,i)=>({k,i,score:(w[muscleFor(k)]||0)+(['pushH','pullH','pullV','pushV'].includes(movementPatterns[k])?1:0)})).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.k);let lA=glutes?['hip','ham','leg','kick','abduct','calf']:['leg','ham','hip','calf','abduct'],lB=glutes?['hip','leg','ham','abduct','legext','calf']:['leg','ham','hip','legext','calf'];if(kind==='mobility')return ['mobilityShoulder','mobilityHip','mobilityAnkle'];if(['recovery','endurance'].includes(kind))return ['bike','cardio'];if(kind==='lowerA'||kind==='lowerB')return strideLowerDayTemplate(p,kind,d.level,strideAge())||order(kind==='lowerA'?lA:lB);if(kind==='upperA'||kind==='upperB')return strideUpperRoleTemplate(p,kind)||order(kind==='upperA'?uA:uB);if(strideEligiblePPL(p))return stridePPLTemplate(kind,p.secondary,d.level,p.focus);
 if(kind==='push')return order(['press','shoulder','pec','tri','pal']);if(kind==='pull')return order(['row','lat','rear','curl']);let base=kind==='fullB'?['lat','press','leg','hip','shoulder','tri','pal']:['press','row','leg','ham','curl','pal','hip'],region=priorityRegion(p.focus,p.secondary);if(region==='lower'){let first=glutes?'hip':'leg';base=[first,kind==='fullB'?'lat':'row','press',...base]}if(region==='upper'){let priority=order(kind==='fullB'?uB:uA).filter(k=>goalMuscles[p.focus]?.includes(muscleFor(k)));let preferred=priority[0]||order(kind==='fullB'?uB:uA)[0];base=[preferred,'leg',...base,...priority]}if(p.focus==='core'||p.secondary?.includes('core')){let core=kind==='fullB'?'pal':'dead';base=[core,...base]}return [...new Set(base)]}
 function coachScreenAllows(status){return !status||['unknown','none','cleared'].includes(status)}
 function confirmInitialCoachScreen(){if(!coachScreenAllows(d.coachScreen))return false;if(strideJunior()&&!d.strideParentConfirmed){if(!confirm('Un adulte responsable doit confirmer que cette activité est adaptée à ton âge, à ton matériel et à ta santé. En cas de douleur, malaise ou doute, ne commence pas.'))return false;d.strideParentConfirmed=true;save();}if(d.coachScreen==='none'||d.coachScreen==='cleared')return true;if(!confirm('Une seule fois pour ce profil : confirmes-tu ne pas avoir de symptôme inhabituel (douleur thoracique, malaise, essoufflement anormal) ni de consigne médicale de suspendre l’effort ? En cas de doute, annule et demande un avis médical. Actualise ton état dans Objectifs si ta situation change.'))return false;d.coachScreen='none';save();return true}
@@ -2528,7 +2557,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.103';
+const strideCoachRevision='0.3.104';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -2953,6 +2982,7 @@ function strideGoalWeekPreview(button){
   const actualWeek=position.map(i=>strideRouteProgramAt(p,i,mins));
   for(const [i,actual] of actualWeek.entries()){
    if(!actual.valid||actual.supplemental)labels[i]='Séance à adapter';
+   else if(strideUpperRoleCopy(p,actual))labels[i]=actual.kind==='upperA'?'Haut du corps · accent pectoraux':'Haut du corps · accent dos et épaules';
    else if(strideAtHome()||strideJunior())labels[i]=actual.name||'Activité adaptée';
    else if(strideHikingPlan(p)&&actual.name)labels[i]=actual.name;
   }
@@ -3985,16 +4015,27 @@ function strideSessionMuscleStory(spec,expected){
  return {direct:byOrder,support:expected.filter(m=>!direct.has(m)&&assisting.has(m)).map(clean),
   notPlanned:expected.filter(m=>!direct.has(m)&&!assisting.has(m)).map(clean)};
 }
+function strideUpperRoleCopy(p,spec){
+ if(!spec?.valid||!p.strideUpperRoles)return '';
+ const accent=spec.kind==='upperA'?'incline':spec.kind==='upperB'?p.strideUpperRoles.back:'';
+ if(!accent||!spec.plan.includes(accent)||!strideUpperRoleTemplate(p,spec.kind)||
+    !spec.plan.some(k=>muscleFor(k)==='chest')||!spec.plan.some(k=>muscleFor(k)==='back'))return '';
+ return spec.kind==='upperA'?'Accent pectoraux : développé incliné en plus du développé habituel, avec un tirage pour le dos.':
+    'Accent dos et arrière d’épaule : tirages et face pull, avec un rappel pectoraux.';
+}
 function strideSessionIntent(p,spec){
  if(!spec?.valid||strideAtHome()||strideJunior()||p.trial||p.onceKind)return '';
  const layout=strideProgramLayout(p),explicit=layout&&
   strideLayoutChoices({focus:p.focus,secondary:p.secondary||[],level:d.level,frequency:p.frequency,coachScreen:d.coachScreen}).some(([value])=>value===layout);
  if(!explicit&&!['upperlower','balancedfive'].includes(methodFor(p)))return '';
  const lead=spec.plan.find(k=>!isTimed(k)&&spec.details[k]?.sets>0);if(!lead)return '';
+ const roleCopy=strideUpperRoleCopy(p,spec);
+
  const lower=['quads','hamstrings','glutes','calves'],upper=['chest','back','shoulders','biceps','triceps'];
  const expected={lowerFocus:['glutes','quads','chest','back'],push:['chest','shoulders','triceps'],pull:['back','biceps'],
   lowerSplit:lower,lowerA:['glutes','hamstrings','quads','calves'],lowerB:lower,upperA:upper,upperB:upper,
   fullA:[...upper,...lower],fullB:[...upper,...lower]}[spec.kind];
+ if(roleCopy)return '<section data-stride-upper-role><small>LE RÔLE DE CETTE SÉANCE</small><p>'+esc(roleCopy)+'</p></section>';
  if(!expected)return '';
  const story=strideSessionMuscleStory(spec,expected);
  const list=new Intl.ListFormat('fr',{style:'long',type:'conjunction'});
