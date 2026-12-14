@@ -17,6 +17,7 @@ for(const [event,expected] of [
  assert.equal(JSON.stringify(event),old);
 }
 assert.match(s,/sessions:recordedSessions\(\).filter\(h=>!strideHistoryHealthSignal\(h\)\)/);
-assert.match(s,/function strideVolumeEvidence[\s\S]*?strideHistoryHealthSignal\(session\)/);
-assert.match(s,/function strideProgressionDecision[\s\S]*?strideHistoryHealthSignal\(h\)/);
+assert.match(s,/function strideVolumeEvidence[\s\S]*?strideRecentAttemptDays\(k,now\)/);
+assert.match(s,/function strideProgressionDecision[\s\S]*?strideRecentAttemptDays\(k,now\)/);
+assert.match(s,/function strideRecentAttemptDays[\s\S]*?strideHistoryHealthSignal\(h\)/);
 console.log('Coach historique : 11 cas de signal relus sans écrire, volume, charge et endurance raccordés.');

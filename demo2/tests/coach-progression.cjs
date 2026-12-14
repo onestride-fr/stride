@@ -42,3 +42,4 @@ if(fs.existsSync(path.join(__dirname,'coach-time.cjs')))require('./coach-time.cj
 require('./coach-aerobic.cjs');
 
 require('./coach-strength-phase.cjs');
+require('./coach-progression-attempt.cjs');

@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.90",
+  "currentVersion": "1.0.91",
   "entries": [
+    {
+      "version": "1.0.91",
+      "displayVersion": "1.0.91",
+      "summary": [
+        "Le Coach ne conseille pas une hausse en ignorant un exercice passé sans série ou une tentative difficile suivie d’une autre le même jour. Le journal reste inchangé."
+      ]
+    },
     {
       "version": "1.0.90",
       "displayVersion": "1.0.90",
