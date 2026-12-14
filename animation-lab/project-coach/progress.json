@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14T10:24:00Z",
-  "demo": "1.0.156 r209",
-  "coach": "0.3.107",
+  "date": "2026-12-14T11:07:00Z",
+  "demo": "1.0.157 r210",
+  "coach": "0.3.108",
   "rows": [
     {
       "id": 1,
@@ -96,11 +96,11 @@
     {
       "id": 11,
       "title": "16 objectifs structurés",
-      "percent": 75,
+      "percent": 77,
       "built": "À domicile : priorités et rappels haut/bas, corps entier et choix musculaire unique",
-      "live": "Démo 1.0.156 : sept cibles seules en Maison classique adulte, si un exercice travaille réellement la zone",
-      "tests": "Rapports ciblés sur jambes, fessiers, haut, bras, épaules, dos et pectoraux ; 13 cas Chromium pour ce lot",
-      "next": "Étendre les combinaisons maximales et les modes mixte et vidéo"
+      "live": "Démo 1.0.157 : en mode mixte, les séances ciblées conservent leurs exercices même sans vidéo qualifiée",
+      "tests": "Matrice de 18 144 créneaux mixtes comparée aux mêmes créneaux classiques",
+      "next": "Combinaisons maximales et mode vidéo seul à approfondir"
     },
     {
       "id": 12,
@@ -114,11 +114,11 @@
     {
       "id": 13,
       "title": "Stratégie de programmation",
-      "percent": 69,
-      "built": "Semaine Maison par zones, corps entier complémentaire ou spécialisation, avec créneaux de récupération facultatifs",
-      "live": "Démo 1.0.156 : priorités seules ajoutées sans changer les plans avec rappel",
-      "tests": "5 040 profils comparés ; 504 profils fessiers + renforcement global inchangés",
-      "next": "Étendre la stratégie aux modes mixte et vidéo, et affiner les choix par niveau"
+      "percent": 71,
+      "built": "Semaine Maison par zones, corps entier ou spécialisation, avec créneaux de récupération facultatifs",
+      "live": "Démo 1.0.157 : même rythme pour les programmes classiques ou mixtes concernés",
+      "tests": "5 400 récupérations prévues conservées ; les vidéos ne retirent pas les exercices désignés",
+      "next": "Affiner les niveaux et les choix des stratégies spécialisées"
     },
     {
       "id": 14,
@@ -177,19 +177,19 @@
     {
       "id": 20,
       "title": "Entraînement à domicile",
-      "percent": 81,
-      "built": "Semaine selon la zone demandée, même pour une seule priorité ; le Coach indique honnêtement quand le matériel ne permet pas de la travailler",
-      "live": "Démo 1.0.156 : Maison classique adulte pour corps entier, priorités avec rappel et cibles uniques",
-      "tests": "8 772 créneaux spécialisés réellement ciblés ; 2 244 insuffisances d’équipement au lieu de séances hors cible",
-      "next": "Mode mixte, vidéos ciblées, élastiques et meilleures alternatives si l’équipement manque"
+      "percent": 83,
+      "built": "Le mixte garde les exercices prévus ; une vidéo courte validée et ciblée n’est qu’un complément si le temps le permet",
+      "live": "Démo 1.0.157 : le catalogue courant n’a pas de bloc ciblé validé pour ces créneaux ; repli classique expliqué dans Parcours",
+      "tests": "4 536 profils, 18 144 créneaux ; test du complément avec catalogue fictif uniquement",
+      "next": "Élargir le catalogue vidéo vérifié, les alternatives et l’usage des élastiques"
     },
     {
       "id": 21,
       "title": "Recherche YouTube",
       "percent": 25,
-      "built": "Contrat et isolation préparés hors production ; secours validé",
-      "live": "Démo : catalogue de secours, passage vidéo sans crédit ; pas de recherche dynamique rétablie",
-      "tests": "Contrat simulé, hors ligne, vidéo indisponible",
+      "built": "Contrat et isolation préparés hors production ; secours validé et mode mixte ciblé sans dépendre d’une recherche en ligne",
+      "live": "Démo : aucune recherche YouTube dynamique rétablie",
+      "tests": "Catalogue courant mesuré ; ajout de bloc ciblé exercé avec vidéos fictives, sans accès à un fournisseur",
       "next": "Fonction et quota réellement isolés de l’Officielle à prouver ; fournisseur réel non vérifié"
     },
     {
@@ -231,29 +231,29 @@
     {
       "id": 26,
       "title": "Simulations combinatoires",
-      "percent": 76,
+      "percent": 77,
       "built": "Comparaison avant/après sur le même croisement de priorités, niveaux, durées, inventaires et fréquences",
       "live": "Tests rapides bloquants ; comparatifs et longues grilles séparés",
-      "tests": "Nouveau lot : 5 040 profils, 20 160 prescriptions, 11 016 créneaux spécialisés comparables et 504 profils témoins inchangés",
-      "next": "Étendre aux modes mixte et vidéo, autres limitations et capacité physique"
+      "tests": "Pour le mode mixte ciblé, 4 536 profils et 18 144 créneaux ; comparaison aussi à chaque plan classique équivalent",
+      "next": "Étendre au mode vidéo seul, autres limitations et capacité physique"
     },
     {
       "id": 27,
       "title": "Qualité sportive",
       "percent": 48,
-      "built": "Grille de critères indépendante et contrôles sur couverture, durée, progression",
-      "live": "Jalons guidés par la grille ; pas de note globale publiée",
-      "tests": "Échantillons, couverture directe, dose et équipements",
-      "next": "Évaluer sportivement plus de plans représentatifs ; validation terrain indépendante"
+      "built": "Grille indépendante et banc Salle pour perte de masse grasse et pectoraux, fessiers, sport collectif et course, force et hypertrophie",
+      "live": "Démo 1.0.157 : référence de comparaison ; nouveaux lots Salle non déployés",
+      "tests": "243 cycles de référence et 6 912 créneaux, neuf profils types et leurs variantes ; pas de résultats terrain",
+      "next": "Comparer les prochains lots à cette référence et faire valider des plans sur le terrain"
     },
     {
       "id": 28,
       "title": "Tests longitudinaux",
-      "percent": 74,
-      "built": "Cycles Maison par zones, corps entier et spécialisation avec historique fictif, changement de matériel et horaires variables",
+      "percent": 75,
+      "built": "Cycles Maison classiques et mixtes avec historique fictif, changement de matériel et horaires variables",
       "live": "Banc de validation, pas une mesure de progrès chez des personnes",
-      "tests": "504 nouveaux cycles de spécialisation, 10 080 séances et 6 048 créneaux de récupération fictifs",
-      "next": "Ajouter fatigue, régression, interruptions et évolution réaliste de charge"
+      "tests": "Rejeu mixte des mêmes 504 cycles de spécialisation, 10 080 séances et 6 048 créneaux de récupération ; aucun écart de prescription",
+      "next": "Ajouter davantage de trajectoires fatigue, régression, interruptions et évolution de charge"
     },
     {
       "id": 29,
@@ -313,18 +313,18 @@
       "id": 35,
       "title": "Priorités",
       "percent": 85,
-      "built": "P0/P1 d’abord ; P2/P3 puis techniques avancées et industrialisation",
-      "live": "Lots stables poussés dans cet ordre quand possible",
-      "tests": "Chaque lot avec critères, témoins et contrôles",
-      "next": "Grands lots stratégie/niveaux et progression en tête, YouTube en parallèle"
+      "built": "À la demande du 14 décembre : 80 % Coach Salle, 20 % corrections critiques, maintenance et autres chantiers",
+      "live": "La Démo reste seule modifiée pour le projet Coach 2.0 ; Maison et YouTube secondaires",
+      "tests": "Neuf profils Salle de référence et leurs variantes ont été rejoués dans le moteur existant",
+      "next": "Stratégie Salle et progression en premier, puis niveaux, choix d’exercices et méthodes avancées"
     },
     {
       "id": 36,
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; interventions distinctes sur l’Officielle pour le démarrage et le calcul affiché dans Statistiques",
-      "live": "Démo 1.0.156 r209, Coach 0.3.107 ; Officielle 1.2.15 r75 sans changement du moteur Coach",
-      "tests": "13 ressources publiques de la Démo vérifiées ; 13 parcours Chromium rejoués pour la spécialisation Maison",
+      "live": "Démo 1.0.157 r210, Coach 0.3.108 ; Officielle 1.2.15 r75 sans changement du moteur Coach",
+      "tests": "13 ressources publiques de la Démo vérifiées ; 12 parcours Chromium rejoués pour le mixte Maison",
       "next": "Validation physique iOS/Android ; ne jamais publier un lot incomplet"
     },
     {

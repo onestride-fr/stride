@@ -17,7 +17,7 @@
   };
   const modules = [
     { key:'accueil', label:'Accueil du Lab', panel:'labDashboard' },
-    { key:'projet-coach', label:'Projet Coach', panel:'labProjectCoach', load:()=>import('./project-coach/workshop.js?v=2') },
+    { key:'projet-coach', label:'Projet Coach', panel:'labProjectCoach', load:()=>import('./project-coach/workshop.js?v=3') },
     { key:'images', label:'Images d’exercices', panel:'labExerciseImages', load:loadExerciseImages },
     { key:'nouveaux-exercices', label:'Nouveaux exercices à vérifier', panel:'labFutureExercises', load:loadExerciseImages, future:true },
     { key:'silhouettes', label:'Silhouettes', panel:'labSilhouettes', load:loadSilhouettes },
