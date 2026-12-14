@@ -52,3 +52,5 @@ require('./coach-side-basis.cjs');
 require('./coach-extra-series.cjs');
 
 require('./coach-replacement-side.cjs');
+
+require('./coach-side-interface.cjs');

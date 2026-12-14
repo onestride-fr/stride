@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.102",
+  "currentVersion": "1.0.103",
   "entries": [
+    {
+      "version": "1.0.103",
+      "displayVersion": "1.0.103",
+      "summary": [
+        "Pour un exercice par côté, la série se valide après les deux côtés et le journal affiche l’unité lorsqu’elle est connue. Choisir « Douleur » affiche une action d’arrêt plutôt qu’une validation."
+      ]
+    },
     {
       "version": "1.0.102",
       "displayVersion": "1.0.102",

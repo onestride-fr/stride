@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.103
+
+- Pour un exercice par côté, la série se valide après les deux côtés et le journal affiche l’unité lorsqu’elle est connue. Choisir « Douleur » affiche une action d’arrêt plutôt qu’une validation.
+
 ## V1.0.102
 
 - Les tirages à un bras et les montées sur box comptent les deux côtés. En cas de remplacement, le Coach adapte les répétitions au nouveau mouvement sans reprendre la charge de l’ancien ni allonger le créneau prévu.

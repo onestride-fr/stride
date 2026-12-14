@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=process.argv[2]||path.resolve(__dirname,'..'),html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
+const read=n=>{const code=html.match(new RegExp('function '+n+'\\([^\\n]*?\\)\\{[\\s\\S]*?\\n\\}'))?.[0];assert(code,n);return code};
+const api=vm.runInNewContext(['strideDosePerSide','strideRepsForDisplay','strideWorkSetLabel'].map(read).join('\n')+'\n;({strideRepsForDisplay,strideWorkSetLabel})');
+const side={reps:'8–10 par côté'},bilateral={reps:'8–12'};
+assert.equal(api.strideRepsForDisplay(9,side),'9 répétitions par côté');
+assert.equal(api.strideRepsForDisplay(9,bilateral),'9 répétitions');
+assert.equal(api.strideRepsForDisplay(1,undefined),'1 répétition');
+assert.equal(api.strideWorkSetLabel(side,false),'Valider les deux côtés ✓');
+assert.equal(api.strideWorkSetLabel(bilateral,false),'Valider la série ✓');
+assert.equal(api.strideWorkSetLabel(side,true),'Arrêter pour douleur');
+assert.equal(api.strideWorkSetLabel(bilateral,true),'Arrêter pour douleur');
+console.log('Coach consignes par côté : 7 libellés, dont action douleur explicite.');
