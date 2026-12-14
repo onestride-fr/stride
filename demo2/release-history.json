@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.51",
+  "currentVersion": "1.0.52",
   "entries": [
+    {
+      "version": "1.0.52",
+      "displayVersion": "1.0.52",
+      "summary": [
+        "Le gainage à domicile avec tapis peut maintenant proposer la planche chronométrée, complétée par un exercice de contrôle qui alterne. Pas de changement si le mouvement ou le matériel ne convient pas."
+      ]
+    },
     {
       "version": "1.0.51",
       "displayVersion": "1.0.51",
