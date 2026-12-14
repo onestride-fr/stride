@@ -35,11 +35,11 @@ assert.equal(inspect("J’avais mal il y a 2 ans, maintenant j’ai encore mal")
 assert.equal(inspect('a'.repeat(2001)).blocked,true);
 const html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
 const sw=fs.readFileSync(path.resolve(root,'sw.js'),'utf8');
-assert.match(html,/stride-coach-safety\.js\?v=4/);
-assert.match(sw,/stride-coach-safety\.js\?v=4/);
+assert.match(html,/stride-coach-safety\.js\?v=5/);
+assert.match(sw,/stride-coach-safety\.js\?v=5/);
 assert.match(html,/function saveGoals\(mode='default'\).*?strideCoachHealthNotice.*?alert\(safetyNotice\);return;/);
 assert.match(html,/function strideBuildOncePrescription[^]*?noteGuard[^]*?reason:'safety'/);
-assert.match(html,/\[strideCoachRevision,'0.3.23','0.3.22','0.3.21','0.3.20','0.3.19','0.3.18','0.3.17','0.3.16','0.3.15','0.3.14','0.3.13','0.3.12','0.3.11','0.3.10','0.3.9','0.3.8','0.3.7','0.3.6','0.3.5','0.3.4','0.3.3','0.3.2','0.3.1','0.3.0'\]/);
+assert.match(html,/\[strideCoachRevision,'0.3.24','0.3.23','0.3.22','0.3.21','0.3.20','0.3.19','0.3.18','0.3.17','0.3.16','0.3.15','0.3.14','0.3.13','0.3.12','0.3.11','0.3.10','0.3.9','0.3.8','0.3.7','0.3.6','0.3.5','0.3.4','0.3.3','0.3.2','0.3.1','0.3.0'\]/);
 console.log('Coach safety : '+n+' formulations et variantes, 4 cas limites, 5 vérifications d’intégration statique.');
 
 if(fs.existsSync(path.join(__dirname,'coach-health-phrases.cjs')))require('./coach-health-phrases.cjs');
@@ -49,7 +49,7 @@ assert.match(html,/function strideBuildOncePrescription[^]*?strideJuniorOnceNoti
 assert.doesNotMatch(html,/goalEditor=function\(onboarding=false\)\{strideSanitizeJunior\(\)/);
 
 assert.match(html,/function cardio\(\)\{[^]*?!coachScreenAllows[^]*?\|\|!safeAvailable\(k\)\)return alert/);
-assert.match(html,/function skip\(reason\)[^\n]+strideCoachHealth\(note\)\.blocked/);
+assert.match(html,/function skip\(reason\)[^\n]+strideStopForHealthNote\(a,k,answer\)/);
 
 assert.match(html,/if\(prescription.reason==='no_video'\)\{[^]*?classicOnly:true[^]*?!alternate\?\.valid/);
 assert.match(html,/profiles.current===profile&&d.program===program&&!d.active\)start\('classic_once',partialChoice\)/);
@@ -69,3 +69,5 @@ assert.match(html,/const dedicated=hasEnduranceSlot[^;]+homeFactor===1&&!tired&&
 assert.match(html,/if\(!d.active&&strideDurationChoices\(\).includes\(intakeTime\)\)d.lastDuration=intakeTime/);
 
 assert.match(html,/function strideOfferTextDuration[^]*?if\(!current\(\)\)\{tip.remove\(\);return;\}/);
+
+require('./coach-exercise-health.cjs');

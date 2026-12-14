@@ -2,7 +2,7 @@
 (function (root) {
  'use strict';
  const normalize = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
-   .replace(/[’‘]/g,"'").replace(/\r?\n+/g,'. ').replace(/\s+/g,' ').trim();
+   .replace(/[’‘]/g,"'").replace(/\bj[' ]?peux\b/g,'je peux').replace(/\r?\n+/g,'. ').replace(/\s+/g,' ').trim();
  const symptomWord = '(?:dou?l[eau]+urs?|douleur?s?|gene(?:s)?|inconfort|blessure?s?|mal|malaise?s?|vertiges?|essoufflements?|fourmillements?|engourdissements?)';
  // Only remove direct, explicit denials of symptoms. A denial of a cause or
  // improvement ("moins mal") is not a denial that a symptom is still present.
@@ -32,7 +32,7 @@
  const externallyStopped=/\b(?:on m'a (?:dit|demande)|(?:le |mon )?(?:medecin|kine) m'a (?:dit|demande))\b.{0,42}\b(?:pause sportive|arret du sport|arreter le sport|suspendre l'entrainement)\b/;
  function limbStatus(clause){
    if(movementLoss.test(clause)||restrictedMotion.test(clause)||supportLoss.test(clause))return 'limitation';
-   if((injurySign.test(clause)&&!/\b(?:n'est|n'etait|n'est plus)\s+(?:pas|plus|jamais)\s+(?:gonfl|enfl|instab)/.test(clause))||hurtMotion.test(clause)||positiveTingling.test(clause)||/\b(?:me suis|s'est) fait mal\b/.test(clause))return 'pain';
+   if((injurySign.test(clause)&&!/\b(?:n'est|n'etait|n'est plus)\s+(?:pas|plus|jamais)\s+(?:gonfl|enfl|instab)/.test(clause))||hurtMotion.test(clause)||positiveTingling.test(clause)||/\b(?:(?:me suis|s'est) fait mal|viens? de (?:me|se) faire mal)\b/.test(clause))return 'pain';
    return '';
  }
  const recovery = /\bmal\s+dormi\b|\b(?:courbatures?|fatigue(?:e|es|s)?|crev[eé]e?s?|rinc[eé]e?s?|epuis[eé]e?s?)\b/;

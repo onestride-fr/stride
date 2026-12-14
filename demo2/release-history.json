@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.71",
+  "currentVersion": "1.0.72",
   "entries": [
+    {
+      "version": "1.0.72",
+      "displayVersion": "1.0.72",
+      "summary": [
+        "Le remplacement ou l’abandon d’un exercice reconnaît aussi les formulations de douleur ou de limitation. La séance est interrompue sans perdre les séries réalisées. Une simple préférence ou une négation claire reste non bloquante."
+      ]
+    },
     {
       "version": "1.0.71",
       "displayVersion": "1.0.71",
