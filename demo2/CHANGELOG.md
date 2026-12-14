@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.85
+
+- Le Coach garde les exceptions dans un signalement de douleur. « Pas de douleur sauf quand je plie le genou » ne devient plus un simple « pas de douleur ».
+
 ## V1.0.84
 
 - À la maison, un programme classique de renforcement général sur cinq à sept créneaux sépare les trois entraînements et les récupérations facultatives. Passer une récupération n’écrit pas de séance réalisée.

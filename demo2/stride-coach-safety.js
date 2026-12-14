@@ -36,6 +36,22 @@
    return '';
  }
  const recovery = /\bmal\s+dormi\b|\b(?:courbatures?|fatigue(?:e|es|s)?|crev[eé]e?s?|rinc[eé]e?s?|epuis[eé]e?s?)\b/;
+ // An exception limits the scope of a denial. No assertion about whether it is
+ // safe to train follows from "pas de douleur sauf quand je plie le genou".
+ const exceptionPrefix=/^\s*(?:(?:aujourd'hui|actuellement|d'habitude|en general|au repos)\s*)?[,;]?\s*(?:sauf|excepte[e]?|hormis|a l'exception de|hors)\s+/;
+ const exceptionContext=/^(?:quand\b|lorsque\b|si\b|(?:pour\s+|en\s+|pendant\s+|avec\s+|apres\s+|sur\s+)?(?:(?:l['’]|la\s+|le\s+|les\s+|un\s+|une\s+))?(?:efforts?\b|flexions?\b|exercices?\b|mouvements?\b|escaliers?\b|course\b|sauts?\b|charges?\b|plia\w+\b|pliant\b|courant\b|soulevant\b|appuyant\b|marchant\b))/;
+ const exceptionLocation=new RegExp("^(?:(?:au|aux|a la|dans le|dans la|le|la|les|mon|ma|mes)\\s+|(?:a l'|dans l'|l')\\s*)"+site+"\\b");
+ const bodyException=new RegExp("\\b(?:rien\\s+a\\s+signaler|pas\\s+de\\s+problemes?)\\s*[,;]?\\s*(?:sauf|hormis)\\s+(?:(?:le|la|les|mon|ma|mes|au|aux|a la)\\s+|(?:l'|a l')\\s*)"+site+"\\b");
+ function scopedSymptomDenial(text){
+   if(bodyException.test(text))return true;
+   // Separate clone: do not couple RegExp state to the main denial cleanup.
+   for(const hit of text.matchAll(new RegExp(denial.source,'g'))){
+     const tail=text.slice(hit.index+hit[0].length,hit.index+hit[0].length+92);
+     const mark=exceptionPrefix.exec(tail);
+     if(mark){const rest=tail.slice(mark[0].length);if(exceptionContext.test(rest)||exceptionLocation.test(rest))return true;}
+   }
+   return false;
+ }
  function inspect(input) {
    const text=normalize(input);
    if(text.length>2000)return {kind:'uncertain',blocked:true,goalText:'',withoutDenials:''};
@@ -44,7 +60,7 @@
    // across a comma, without suppressing a later/current symptom after a contrast.
    const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais)\b)/g,'$1 ');
    const ranks={none:0,denial:1,history:2,recovery:3,ambiguous:4,limitation:5,pain:6,review:7,stop:8};
-   let kind=withoutDenials!==text?'denial':'none';
+   let kind=scopedSymptomDenial(text)?'ambiguous':withoutDenials!==text?'denial':'none';
    const raise=k=>{if(ranks[k]>ranks[kind])kind=k};
    const clean=[];
    for (let clause of coherent.split(/[.!?;\n]+|,(?!\d)|\b(?:mais|puis|par contre|cependant|alors que|en revanche)\b|\bet\s+(?=(?:j'ai|je\s|mon\s|ma\s|mes\s|ca\s))/).map(x=>x.trim()).filter(Boolean)) {

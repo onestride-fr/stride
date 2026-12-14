@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.84",
+  "currentVersion": "1.0.85",
   "entries": [
+    {
+      "version": "1.0.85",
+      "displayVersion": "1.0.85",
+      "summary": [
+        "Le Coach garde les exceptions dans un signalement de douleur. « Pas de douleur sauf quand je plie le genou » ne devient plus un simple « pas de douleur »."
+      ]
+    },
     {
       "version": "1.0.84",
       "displayVersion": "1.0.84",
