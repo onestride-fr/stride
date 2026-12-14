@@ -97,3 +97,5 @@ require('./coach-home-fat-rhythm.cjs');
 require('./coach-preserve-muscle.cjs');
 
 require('./coach-video-availability.cjs');
+
+require('./coach-stable-rep.cjs');

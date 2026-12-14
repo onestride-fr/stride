@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.135
+
+- En Démo, quatre séances vraiment comparables et stables sur au moins deux semaines ne déclenchent plus une hausse de séries en salle ni un conseil d’augmenter automatiquement les répétitions. La règle distingue de vrais progrès, une charge ou une cible différente, une interruption et le haut de la fourchette déjà maîtrisé.
+
 ## V1.0.134
 
 - En Démo, une vidéo guidée inaccessible peut être passée depuis la séance et reste identifiable comme indisponible dans le journal. Aucune durée n’est créditée, la connexion hors ligne est signalée et les durées déclarées invalides ou nulles ne sont plus enregistrées.
