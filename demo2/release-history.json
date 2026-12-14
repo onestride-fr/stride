@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.64",
+  "currentVersion": "1.0.65",
   "entries": [
+    {
+      "version": "1.0.65",
+      "displayVersion": "1.0.65",
+      "summary": [
+        "Sur trois séances en salle, quand tu choisis l’endurance et un objectif musculaire complémentaire, le Coach peut prévoir une séance combo sans retirer les deux séances prioritaires. Si le créneau est trop court, il explique ce qu’il reporte."
+      ]
+    },
     {
       "version": "1.0.64",
       "displayVersion": "1.0.64",
