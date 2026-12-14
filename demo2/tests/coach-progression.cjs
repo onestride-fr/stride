@@ -81,3 +81,5 @@ require('./coach-ppl-gaps.cjs');
 require('./coach-text-duration.cjs');
 
 require('./coach-home-suspension.cjs');
+
+require('./coach-week-positions.cjs');

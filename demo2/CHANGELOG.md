@@ -4,6 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.125
+
+- En Démo, la semaine résumée d’un programme en cours montre les créneaux restants et respecte la répartition en vigueur. Un changement d’organisation prévu pour la semaine suivante n’est plus présenté comme déjà appliqué.
+- La proposition élargie d’exercices aux sangles à domicile est suspendue : son illustration approuvée ne se charge pas sur cette version publique. Les séances habituelles restent disponibles.
+
 ## V1.0.124
 
 - En Démo, un adulte régulier ou expérimenté qui s’entraîne à domicile avec des sangles déclarées mais sans développé haltères compatible peut voir une poussée aux sangles dans son programme de renforcement ou de prise de muscle, à la place des pompes au mur.

@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.124",
+  "currentVersion": "1.0.125",
   "entries": [
+    {
+      "version": "1.0.125",
+      "displayVersion": "1.0.125",
+      "summary": [
+        "En Démo, la semaine résumée d’un programme en cours montre les créneaux restants et respecte la répartition en vigueur. Un changement d’organisation prévu pour la semaine suivante n’est plus présenté comme déjà appliqué.",
+        "La proposition élargie d’exercices aux sangles à domicile est suspendue : son illustration approuvée ne se charge pas sur cette version publique. Les séances habituelles restent disponibles."
+      ]
+    },
     {
       "version": "1.0.124",
       "displayVersion": "1.0.124",
