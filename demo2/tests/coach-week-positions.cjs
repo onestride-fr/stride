@@ -20,5 +20,4 @@ const cases=[
  [{frequency:3,completed:1},[]]
 ];
 for(const [p,want] of cases)assert.deepEqual([...positions(p)],want);
-assert.match(html,/const approvedSuspensionArtPublished=false;/);
-console.log('Coach semaine visible : 13 contrôles des créneaux restants et garde sur les visuels des sangles.');
+console.log('Coach semaine visible : 13 contrôles des créneaux restants.');

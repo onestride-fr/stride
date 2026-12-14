@@ -9,6 +9,7 @@ assert.equal(manifest.sourceCommit,'d7d9785cf7518161d1e0c1798458814da8144d23');
 const atlasSource=fs.readFileSync(path.join(root,'stride-exercise-avatar-atlas.js'));
 assert.equal(sha(atlasSource),manifest.atlasSha256);
 const ctx={window:{}};vm.runInNewContext(atlasSource.toString(),ctx,{timeout:1000});
+assert(ctx.window.STRIDE_DEMO_EXERCISE_ATLAS.trxpress && ctx.window.STRIDE_DEMO_EXERCISE_ATLAS.trxrow);
 const entries=Object.values(ctx.window.STRIDE_DEMO_EXERCISE_ATLAS);
 assert.equal(entries.length,manifest.entries);
 const names=[...new Set(entries.map(([n])=>n))].sort();
