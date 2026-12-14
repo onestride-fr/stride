@@ -1936,6 +1936,7 @@ function sessionKind(p,i){return weekKinds(p)[i%p.frequency]||'fullA'}
 function recoverySlot(p,i){return sessionKind(p,i)==='recovery'}
 function strideHomeRhythm(p,i=p?.completed,mode=strideMode()){
  const f=p?.frequency;
+ if(mode==='mixed'&&strideHomeMixedRole(p,i))return strideHomeRhythm(p,i,'classic');
  if(f===4){const role=strideHomeMuscleRole(p,i,mode);return role?.single?(role.region==='recovery'?'recovery':'training'):'';}
  if(!p||!Number.isInteger(f)||f<5||f>7||!Number.isSafeInteger(i)||i<0||mode!=='classic'||
     !strideAtHome()||strideJunior()||!(strideAge()>=18)||p.trial||p.onceKind)return '';
@@ -2572,7 +2573,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.107';
+const strideCoachRevision='0.3.108';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -4101,7 +4102,7 @@ function strideUpcomingSession(i=d.program?.completed){
  dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(!future?strideNextProgression(p,spec):'')+
  (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
- (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
+ (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
  (optional?'<p>La récupération active est facultative. Tu peux passer au créneau suivant sans enregistrer une séance réalisée.</p><button type="button" data-stride-pass-recovery>Passer cette récupération</button>':'')+
  btn('Fermer','this.closest("dialog").close()');
  if(optional)dlg.querySelector('[data-stride-pass-recovery]').addEventListener('click',()=>{if(dlg.isConnected)stridePassRecovery(current,i,owner);});
@@ -4624,6 +4625,18 @@ function strideHomeMuscleRolePool(role,candidates){
  const families=new Set();
  return selected.filter(k=>{const type=movementPatterns[k];if(families.has(type))return false;families.add(type);return true;});
 }
+// A targeted mixed programme keeps the actual classic day as its base.
+function strideHomeMixedRole(p,i){
+ if(!p||p.eventDate||d.eventDate||p.eventName||d.eventName||strideSportPreference(p)||externalSportFrequency(p))return null;
+ return strideHomeMuscleRole(p,i,'classic');
+}
+function strideHomeMixedExtra(v,role,room,target,beginner=false){
+ return !!role&&(!role.both||role.full)&&role.region!=='recovery'&&v?.approved===true&&v.format==='block'&&v.kind==='strength'&&
+  v.durationApprox!==true&&Number.isFinite(v.seconds)&&v.seconds>=120&&v.seconds<=Math.min(720,target*18,room*60)+1e-6&&
+  (!beginner||v.intensity!=='hard'&&v.minLevel!=='regular')&&
+  Array.isArray(v.targets)&&(role.full?
+   v.targets.includes('upper')&&v.targets.includes('legs'):v.targets.includes(role.focus));
+}
 function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
 
  const chooseTraining=!!opts.chooseTraining&&strideCanChooseTraining(p,now);
@@ -4638,7 +4651,30 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
  if(junior&&external.hard)return fail('Tu as déjà réalisé une activité exigeante récemment. Prends du temps pour récupérer.');
  if(junior&&!preview&&d.history.some(h=>localDay(h.end||h.start)===localDay(now)&&(sessionStatus(h)==='complete'||h.progressionAdvanced===true)))return fail('Tu as déjà bougé aujourd’hui avec OneStride. Pas besoin d’une nouvelle séance guidée.');
  if(tired||ready.level==='caution'||junior&&external.muscles.size){remaining=Math.min(remaining,junior?10:20);warnings.push('Activité récente ou récupération limitée : séance douce et raccourcie.')}
- target=remaining;if(junior)warnings.push('Bouge à ton rythme, avec un adulte disponible. Arrête en cas de douleur ou de malaise.');
+ target=remaining;
+ const mixedRole=mode==='mixed'?strideHomeMixedRole(p,p.completed):null;
+ if(mixedRole){
+  const classic=strideHomePrescription(mins,p,now,preview,{...opts,classicOnly:true});
+  if(!classic.valid||classic.kind==='recovery')return classic;
+  const focusMuscles=goalMuscles[mixedRole.focus]||[];
+  if(focusMuscles.length&&!classic.plan.some(k=>!isTimed(k)&&focusMuscles.includes(muscleFor(k)))){
+   const goal=(goalNames[mixedRole.focus]||'Zone prioritaire').toLowerCase();
+   return {...classic,warnings:[...classic.warnings,'Mode mixte : la priorité '+goal+' n’est pas travaillée directement dans ce créneau avec tes réglages. Le Coach ne présente pas une vidéo comme un remplacement.']};
+  }
+  if(tired||ready.factor<1||ready.level==='caution'||eventContext(p,now).stage!=='none'||external.muscles.size)
+   return {...classic,warnings:[...classic.warnings,'Mode mixte : aujourd’hui, le Coach garde la séance adaptée sans ajouter de bloc vidéo.']};
+  const recent=new Set(strideRecentVideoSessions(opts.videoHistory??d.history).map(strideVideoLead).filter(Boolean));
+  const lead=strideVideos.filter(v=>strideHomeMixedExtra(v,mixedRole,classic.remaining,target,d.level==='beginner')&&
+    strideVideoAllowed(v)&&safeAvailable(strideVideoKeyFor(v.id)))
+   .sort((a,b)=>Number(recent.has(a.id))-Number(recent.has(b.id))||a.seconds-b.seconds)[0];
+  if(!lead)return {...classic,warnings:[...classic.warnings,'Mode mixte : aucune vidéo courte vérifiée ne complète cette séance avec le temps et le matériel disponibles. Le Coach conserve les exercices prévus.']};
+  const key=strideVideoKeyFor(lead.id),minutes=lead.seconds/60,plan=[...classic.plan];
+  const cool=plan.lastIndexOf('strideCool');plan.splice(cool<0?plan.length:cool,0,key);
+  return {...classic,plan,details:{...classic.details,[key]:{sets:1,rest:0,reps:'',minutes,intensity:'Vidéo en complément, à ton rythme, sans douleur.'}},
+   videoMeta:{[key]:{...lead}},remaining:classic.remaining-minutes,duration:classic.duration+minutes,
+   name:classic.name+' · vidéo en complément'};
+ }
+ if(junior)warnings.push('Bouge à ton rythme, avec un adulte disponible. Arrête en cas de douleur ou de malaise.');
  let homeCompatible=false,homeEmphasis=null,homeHikingWalk=false,homeStrengthLimited=false;
  let add=(k,n,sets=1,reps='',v=null)=>{if(n<=0||n>remaining+1e-7||plan.includes(k)||!safeAvailable(k))return false;plan.push(k);details[k]={sets,rest:sets>1?60:0,reps,minutes:n,intensity:junior?'Allure confortable, possibilité de parler.':'Mouvement contrôlé, sans douleur.'};remaining-=n;if(v)videoMeta[k]={...v};return true};
  const homeRole=strideHomeMuscleRole(p,p.completed,mode);

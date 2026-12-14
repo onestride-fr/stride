@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.156",
+  "currentVersion": "1.0.157",
   "entries": [
+    {
+      "version": "1.0.157",
+      "displayVersion": "1.0.157",
+      "summary": [
+        "En Maison mixte, les séances ciblées conservent leurs exercices et leurs créneaux de récupération. Une vidéo validée et ciblée peut compléter la séance si elle tient dans le temps restant. Sinon, le Coach garde la séance classique et explique la limite."
+      ]
+    },
     {
       "version": "1.0.156",
       "displayVersion": "1.0.156",

@@ -6,7 +6,8 @@ const roles=html.slice(html.indexOf('function strideHomeRoleForGoal('),html.inde
 assert(range);
 let home=true,age=35,mode='classic',sport='general',discipline=null,external=0;
 const d={};
-const run=vm.runInNewContext(roles+range+';strideHomeRhythm',{d,strideMode:()=>mode,strideAtHome:()=>home,strideJunior:()=>age!==null&&age<18,strideAge:()=>age,sportType:()=>sport,strideSportPreference:()=>discipline,externalSportFrequency:()=>external});
+const mixed=html.match(/function strideHomeMixedRole\([\s\S]*?\n\}/)[0];
+const run=vm.runInNewContext(roles+mixed+range+';strideHomeRhythm',{d,strideMode:()=>mode,strideAtHome:()=>home,strideJunior:()=>age!==null&&age<18,strideAge:()=>age,sportType:()=>sport,strideSportPreference:()=>discipline,externalSportFrequency:()=>external});
 for(const frequency of [5,6,7])for(const secondary of [[],['balanced'],['maintenance'],['muscle']]){
  const p={frequency,focus:'fat',secondary}; for(const i of [0,1,2,3,4,5,6,7,9,10])assert.equal(run(p,i),[0,2,4].includes(i%frequency)?'training':'recovery');
 }

@@ -125,3 +125,5 @@ require('./coach-upper-strategy.cjs');
 require('./coach-home-muscle-roles.cjs');
 
 require('./coach-personal-index.cjs');
+
+require('./coach-home-mixed-role.cjs');
