@@ -1714,7 +1714,7 @@ if(prescription.reason==='no_video'){
 }
 const choice=strideTrainingChoice(prescription,mins,p);if(allowRecovery==='continue'){if(!choice){showLaunchAdvice(prescription,decision);return}prescription=choice}else if(allowRecovery===true){if(!prescription.valid&&prescription.alternative)prescription=prescription.alternative}else if(choice){showLaunchAdvice({...prescription,trainingChoice:choice},decision);return}if(allowRecovery==='lighter'){const adjusted=strideCoachLightSpec(prescription,p);if(adjusted===prescription)return showLaunchAdvice({warnings:['L’option plus légère ne correspond plus à la séance. Vérifie ton nouvel aperçu avant de commencer.']},decision);prescription=adjusted;}prescription=strideRouteOrdered(prescription,strideRouteProgramKey(p,mins),strideRouteFull(prescription));let plan=prescription.plan,recent=p.sessions.slice(-2).map(x=>x.feedback),lastFeedback=(p.partialSessions?.at(-1)?.end||0)>(p.sessions.at(-1)?.end||0)&&p.partialSessions.at(-1).feedback.fatigue==='high'?p.partialSessions.at(-1).feedback:recent.at(-1),sets=lastFeedback&&(lastFeedback.difficulty==='extreme'||lastFeedback.fatigue==='high')?1:recent.length===2&&recent.every(x=>x.difficulty==='easy'&&x.fatigue!=='high')?3:d.level==='advanced'?3:2;if(!prescription.valid||!plan.length){showLaunchAdvice(prescription);return}if(advance&&!prescription.supplemental)strideAdvancePastPartial(h,base);else p=base;
 const strategyAtLaunch=!advance&&!prescription.supplemental&&!base.strideWeekStrategy?strideRuntimeGymStrategy(base):'';
-if(strategyAtLaunch==='balanced-five')base.strideWeekStrategy=strategyAtLaunch;
+if(['balanced-five','full-paired'].includes(strategyAtLaunch))base.strideWeekStrategy=strategyAtLaunch;
 d.active={coachRevision:strideCoachRevision,plan,supplemental:!!prescription.supplemental,coachNotes:prescription.warnings||[],originalPlan:[...plan],originalPrescription:structuredClone(prescription.details),prescription:prescription.details,sessionKind:prescription.kind,sessionName:prescription.name||(prescription.supplemental?'Récupération complémentaire':sessionName(p,p.completed)),videoMeta:prescription.videoMeta||{},i:0,s:0,logs:[],start:Date.now(),mins:prescription.duration??mins,targetMinutes:mins,plannedMinutes:strideEstimateTarget(prescription,mins).planned,gym:gymName(),rest:0,skips:[],deferred:[],programId:p.id,programName:p.name,programNumber:journalProgram({programId:p.id}).num,programTotal:p.total,sessionNumber:p.completed+1,sets};save();show('train')}finally{launchingSession=false}}
 function strideShowNoVideo(spec,alternate=null,partialChoice=null){
  document.getElementById('strideVideoFallback')?.remove();
@@ -1871,6 +1871,7 @@ function strideProgramDraft(weeks=5,frequency=3,layout,now=Date.now(),id=String(
  if(weekdays.length)program.strideWeekdays=weekdays;
  if(layout&&strideValidProgramLayout(program,layout))program.coachSplit=layout;
  if(strideRecommendBalancedFive(program))program.strideWeekStrategy='balanced-five';
+ else if(strideRecommendFullPaired(program))program.strideWeekStrategy='full-paired';
  const roles=strideNewUpperRoles(program);
  if(roles)program.strideUpperRoles=roles;
  program.method=methodFor(program);return program}
@@ -1918,11 +1919,30 @@ function strideUntouchedProgram(p){
  return !(Array.isArray(d.history)?d.history:[]).some(h=>h?.programId===p.id&&
    !h.once&&!h.supplemental&&!h.isSharedWorkout&&(h.start||h.end||h.logs?.length));
 }
+// Stable exercises for Full Body at three gym sessions:
+ // one shared press plus alternating pulling and lower-body accents.
+function strideFullPairedContext(p){
+ return p?.frequency===3&&!p.trial&&!p.onceKind&&
+  strideAge()>=18&&!strideAtHome()&&!strideProgramLayout(p)&&
+  ['regular','advanced'].includes(d.level)&&['balanced','muscle'].includes(p.focus)&&
+  (p.secondary||[]).every(k=>['balanced','muscle','maintenance'].includes(k))&&
+  !String(p.sports||'').trim()&&!(p.sportFrequency>0)&&!p.eventName&&!p.eventDate&&(!p.sportPriority||p.sportPriority==='auto')&&
+  coachScreenAllows(d.coachScreen)&&!(d.coachRestrictions||[]).length&&
+  !(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length;
+}
+function strideRecommendFullPaired(p){
+ return strideFullPairedContext(p)&&['press','row','leg','lat','ham','hip'].every(k=>exercisePresent(k)&&safeAvailable(k));
+}
+function strideFullPairedTemplate(p,kind){
+ if(!['fullA','fullB'].includes(kind)||strideRuntimeGymStrategy(p)!=='full-paired'||!strideFullPairedContext(p)||
+    !['press','row','leg','lat','ham','hip'].every(k=>exercisePresent(k)&&safeAvailable(k)))return null;
+ return kind==='fullA'?['press','row','leg','ham','curl','pal','calf']:['lat','press','hip','leg','shoulder','tri','dead'];
+}
 function strideRuntimeGymStrategy(p){
  if(p?.strideWeekStrategy)return p.strideWeekStrategy;
  if(!p||p!==d.program||!strideUntouchedProgram(p)||
     p.stridePendingLayout||!coachScreenAllows(d.coachScreen)||(d.painExcluded||[]).length)return '';
- return strideRecommendBalancedFive(p)?'balanced-five':'';
+ return strideRecommendBalancedFive(p)?'balanced-five':strideRecommendFullPaired(p)?'full-paired':'';
 }
 function strideAutoGymProgramPreview(p,i){
  const fresh=strideRuntimeGymStrategy(p);
@@ -1951,7 +1971,10 @@ function strideConcurrentOpposingPool(p){
 function weekKinds(p){if(p.onceKind)return [p.onceKind];if(p.trial===true&&!strideJunior())return ['combined'];let n=p.frequency,m=methodFor(p),adv=d.level==='advanced';if(m==='lowerfocus')return ['lowerA','lowerB','lowerFocus'];if(m==='ppl')return ['push','pull','lowerSplit'];if(m==='mobility')return Array.from({length:n},(_,i)=>i%2?'recovery':'mobility');if(m==='concurrent'){let region=priorityRegion(p.focus,p.secondary),targeted=!['sport','endurance'].includes(p.focus)&&region!=='balanced';if(targeted&&n>=3){let lo=region==='lower',a=lo?'lowerA':'upperA',b=lo?'lowerB':'upperB',other=lo?'upperA':'lowerA';return n===3?[a,strideConcurrentBalance(p)?'combined':'endurance',b]:n===4?[a,other,'endurance',b]:[a,other,'endurance',b,...Array(n-4).fill('recovery')]}if(sportRelevant(p)&&externalSportFrequency(p)>=2&&p.focus!=='endurance'&&!(p.secondary||[]).includes('endurance'))return n===1?['fullA']:n===2?['fullA','fullB']:n===3?['fullA','recovery','fullB']:Array.from({length:n},(_,i)=>i===0?'fullA':i===Math.floor(n/2)?'fullB':'recovery');let primary=['sport','endurance'].includes(p.focus);return (primary?{1:['combined'],2:['combined','fullB'],3:['endurance','fullA','combined'],4:['endurance','fullA','endurance','fullB'],5:['endurance','fullA','recovery','endurance','fullB'],6:['endurance','fullA','recovery','endurance','fullB','recovery'],7:['endurance','fullA','recovery','endurance','fullB','endurance','recovery']}:{1:['combined'],2:['combined','fullB'],3:['fullA','endurance','fullB'],4:['upperA','lowerA','endurance','fullB'],5:['upperA','lowerA','recovery','endurance','fullB'],6:['upperA','lowerA','recovery','endurance','fullB','recovery'],7:['upperA','lowerA','recovery','endurance','fullB','endurance','recovery']})[n]}
 if(['lowerpriority','upperpriority'].includes(m)){let low=m==='lowerpriority',a=low?'lowerA':'upperA',b=low?'upperA':'lowerA',c=low?'lowerB':'upperB',e=low?'upperB':'lowerB';if(n===3)return [a,b,c];if(n===4)return adv?[a,b,c,e]:[a,b,'recovery',c];if(n===5)return adv?[a,b,'recovery',c,e]:[a,'recovery',b,'recovery',c];if(n===6)return adv?[a,b,'recovery',c,e,'recovery']:[a,'recovery',b,'recovery',c,'recovery'];return adv?[a,b,'recovery',c,e,'recovery','recovery']:[a,'recovery',b,'recovery',c,'recovery','recovery']}
 if(m==='balancedfive')return ['upperA','lowerA','recovery','upperB','lowerB'];if(m==='upperlower')return ['upperA','lowerA','upperB','lowerB'];if(m==='splitmixed')return n===5?['push','pull','recovery','lowerA','upperA']:n===6?['push','pull','lowerA','recovery','upperA','lowerB']:['push','pull','lowerA','recovery','upperA','lowerB','recovery'];if(m==='mixed')return n===4?['fullA','recovery','fullB','recovery']:Array.from({length:n},(_,i)=>i===0?'fullA':i===2?'fullB':i===4?'fullA':'recovery');return Array.from({length:n},(_,i)=>i%2?'fullB':'fullA')}
-function sessionKind(p,i){return weekKinds(p)[i%p.frequency]||'fullA'}
+function sessionKind(p,i){
+ if(strideRuntimeGymStrategy(p)==='full-paired'&&strideFullPairedContext(p))return i%2?'fullB':'fullA';
+ return weekKinds(p)[i%p.frequency]||'fullA';
+}
 function recoverySlot(p,i){return sessionKind(p,i)==='recovery'}
 function strideHomeRhythm(p,i=p?.completed,mode=strideMode()){
  const f=p?.frequency;
@@ -2154,7 +2177,7 @@ function strideLowerDayTemplate(p,kind,level,age){
  // The existing eligibility, weekly volume and time allocator are unchanged.
  return kind==='lowerA'?['hip','ham','leg','calf','abduct']:['leg','legext','ham','hip','calf'];
 }
-function sessionTemplate(p,i){if(sessionKind(p,i)==='combined'&&strideConcurrentBalance(p))return strideConcurrentOpposingPool(p);const anchorOrder=strideExampleAnchorOrder(p,sessionKind(p,i));if(anchorOrder)return anchorOrder;if(p.onceNoArm&&['lowerA','fullA'].includes(p.onceKind))return ['strideSquat','glutebridge'];let kind=sessionKind(p,i),w=goalWeights(p),glutes=[p.focus,...(p.secondary||[])].includes('glutes'),uA=['press','row','shoulder','lat','pec','curl','tri','pal'],uB=['lat','press','rear','row','lateral','curl','tri','pal'];let order=a=>a.map((k,i)=>({k,i,score:(w[muscleFor(k)]||0)+(['pushH','pullH','pullV','pushV'].includes(movementPatterns[k])?1:0)})).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.k);let lA=glutes?['hip','ham','leg','kick','abduct','calf']:['leg','ham','hip','calf','abduct'],lB=glutes?['hip','leg','ham','abduct','legext','calf']:['leg','ham','hip','legext','calf'];if(kind==='mobility')return ['mobilityShoulder','mobilityHip','mobilityAnkle'];if(['recovery','endurance'].includes(kind))return ['bike','cardio'];if(kind==='lowerA'||kind==='lowerB')return strideLowerDayTemplate(p,kind,d.level,strideAge())||order(kind==='lowerA'?lA:lB);if(kind==='upperA'||kind==='upperB')return strideUpperRoleTemplate(p,kind)||order(kind==='upperA'?uA:uB);if(strideEligiblePPL(p))return stridePPLTemplate(kind,p.secondary,d.level,p.focus);
+function sessionTemplate(p,i){const paired=strideFullPairedTemplate(p,sessionKind(p,i));if(paired)return paired;if(sessionKind(p,i)==='combined'&&strideConcurrentBalance(p))return strideConcurrentOpposingPool(p);const anchorOrder=strideExampleAnchorOrder(p,sessionKind(p,i));if(anchorOrder)return anchorOrder;if(p.onceNoArm&&['lowerA','fullA'].includes(p.onceKind))return ['strideSquat','glutebridge'];let kind=sessionKind(p,i),w=goalWeights(p),glutes=[p.focus,...(p.secondary||[])].includes('glutes'),uA=['press','row','shoulder','lat','pec','curl','tri','pal'],uB=['lat','press','rear','row','lateral','curl','tri','pal'];let order=a=>a.map((k,i)=>({k,i,score:(w[muscleFor(k)]||0)+(['pushH','pullH','pullV','pushV'].includes(movementPatterns[k])?1:0)})).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.k);let lA=glutes?['hip','ham','leg','kick','abduct','calf']:['leg','ham','hip','calf','abduct'],lB=glutes?['hip','leg','ham','abduct','legext','calf']:['leg','ham','hip','legext','calf'];if(kind==='mobility')return ['mobilityShoulder','mobilityHip','mobilityAnkle'];if(['recovery','endurance'].includes(kind))return ['bike','cardio'];if(kind==='lowerA'||kind==='lowerB')return strideLowerDayTemplate(p,kind,d.level,strideAge())||order(kind==='lowerA'?lA:lB);if(kind==='upperA'||kind==='upperB')return strideUpperRoleTemplate(p,kind)||order(kind==='upperA'?uA:uB);if(strideEligiblePPL(p))return stridePPLTemplate(kind,p.secondary,d.level,p.focus);
 if(kind==='push')return order(['press','shoulder','pec','tri','pal']);if(kind==='pull')return order(['row','lat','rear','curl']);let base=kind==='fullB'?['lat','press','leg','hip','shoulder','tri','pal']:['press','row','leg','ham','curl','pal','hip'],region=priorityRegion(p.focus,p.secondary);if(region==='lower'){let first=glutes?'hip':'leg';base=[first,kind==='fullB'?'lat':'row','press',...base]}if(region==='upper'){let priority=order(kind==='fullB'?uB:uA).filter(k=>goalMuscles[p.focus]?.includes(muscleFor(k)));let preferred=priority[0]||order(kind==='fullB'?uB:uA)[0];base=[preferred,'leg',...base,...priority]}if(p.focus==='core'||p.secondary?.includes('core')){let core=kind==='fullB'?'pal':'dead';base=[core,...base]}return [...new Set(base)]}
 function coachScreenAllows(status){return !status||['unknown','none','cleared'].includes(status)}
 function confirmInitialCoachScreen(){if(!coachScreenAllows(d.coachScreen))return false;if(strideJunior()&&!d.strideParentConfirmed){if(!confirm('Un adulte responsable doit confirmer que cette activité est adaptée à ton âge, à ton matériel et à ta santé. En cas de douleur, malaise ou doute, ne commence pas.'))return false;d.strideParentConfirmed=true;save();}if(d.coachScreen==='none'||d.coachScreen==='cleared')return true;if(!confirm('Une seule fois pour ce profil : confirmes-tu ne pas avoir de symptôme inhabituel (douleur thoracique, malaise, essoufflement anormal) ni de consigne médicale de suspendre l’effort ? En cas de doute, annule et demande un avis médical. Actualise ton état dans Objectifs si ta situation change.'))return false;d.coachScreen='none';save();return true}
@@ -2592,7 +2615,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.110';
+const strideCoachRevision='0.3.111';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -3007,8 +3030,8 @@ function strideGoalWeekPreview(button){
   d.program=p;
   const done=Number(p.completed)||0,position=strideGoalWeekPositions(p);
   const end=position.length?position.at(-1)+1:done;
-  const perSlot=position.map(i=>({...p,completed:i}));
-  const kinds=perSlot.map((slot,i)=>weekKinds(slot)[position[i]%freq]);
+  const perSlot=position.map(i=>strideAutoGymProgramPreview(p,i));
+  const kinds=perSlot.map((slot,i)=>sessionKind(slot,position[i]));
   const labels=kinds.map(k=>(pilot?{lowerA:'Jambes',lowerB:'Jambes',upperA:'Haut du corps',upperB:'Haut du corps'}[k]:null)||({lowerFocus:'Bas du corps + rappel haut',lowerSplit:'Jambes · Renforcement',lowerA:'Bas du corps · priorité',lowerB:'Bas du corps · complément',upperA:'Haut du corps',upperB:'Haut du corps · complément',fullA:'Corps entier',fullB:'Corps entier',combined:'Renforcement et cardio',endurance:'Endurance',mobility:'Mobilité',recovery:'Récupération active',push:'Poussées',pull:'Tirages'})[k]||'Séance adaptée');
   const mins=Number(dlg.querySelector('#strideIntakeDuration')?.value)||strideRouteTarget();
   let balancingExplanation='';
