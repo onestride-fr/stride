@@ -18,6 +18,29 @@
  const symptom = /\b(?:dou(?:l|le)[ea]u?re?s?|douloureu[xs](?:e)?|bobo\s+(?:au|aux|a la|a l')|(?:j'\s*ai|j\s*ai|g|avoir|avais|ai|a)\s+(?:(?:tres|super|grave|encore|toujours|un peu|vraiment|trop|moins)\s+){0,3}m[aâ]l(?!\s+(?:dormi|dormit|mange|compris|joue|gere|tourne|lu|ecrit|entendu|prononce|interprete)\b)|(?:me|lui)\s+fai[st]\s+(?:(?:tres|super|grave|encore|toujours|un peu|vraiment|trop|moins)\s+){0,3}mal|(?:mal|gene|inconfort|tiraillement|pincement)\s+(?:de\s+(?:dos|genou|tete)\b|au\b|aux\b|a la\b|a l'|dans\b|lorsque\b|quand\b)|(?:\bgene\b|\binconfort\b)\s*(?:$|[,.!?;])|(?:genou|epaule|coude|dos|poignet|hanche|cheville|bras|jambe|nuque)\s+(?:me\s+)?(?:lance|tire|coince|craque et fait mal|bloque|bloquee|coincee)|(?:j'ai|g)\s+(?:une|un)\s+(?:gene|inconfort|pincement))\b/;
  const condition = /\b(?:blessures?|bless[eé](?:e|es|s)?|bl[a-z]{2,6}ssur[ea]s?|reeducation|readaptation|convalescence|fractures?|hernies?|entorses?|tendinites?|chirurg[a-z]*|operat(?:ion|on)s?|oper[eé](?:e|es|s)?|maladies?|malaises?|vertiges?|grossesse|enceint[e]?|post[ -]partum|cardiaque|kine|medecin)\b/;
  const concerned = /\b(?:(?:mal|douleurs?|pression|oppression|serre|gene)\s+(?:dans la|a la|dans le|au|de la)\s+(?:poitrine|thorax|coeur)|douleurs?\s+thoraciques?|oppression\s+thoracique|(?:poitrine|thorax)\s+(?:me\s+)?serre|(?:malaise|vertige)s?|evanoui\w*|perte de connaissance|(?:essoufflement|souffle court)\s+(?:inhabituel|au repos|important)|difficulte[s]?\s+a respirer)\b/;
+ // Distinguish complaints about ordinary exertion from a first-person
+ // description of current or recent warning signs. This is not a diagnosis.
+ const distressSignals={
+   breathing:/\b(?:(?:(?:j'\s*ai|j\s+ai|g|ai)\s+(?:(?:beaucoup|vraiment|tres)\s+)?(?:eu\s+)?(?:du\s+mal|une\s+g[eê]ne)\s+a|(?:je\s+)?(?:n'\s*)?arrive\s+(?:plus|pas)\s+a|(?:je\s+)?(?:ne\s+)?peux\s+(?:plus|pas))\s+respirer|(?:essouffl\w*|manque\s+d'air|souffle\s+coupe)\s+(?:brutal(?:ement)?|soudain(?:ement)?|inhabituel(?:le|lement)?|au\s+repos|au\s+moindre\s+effort)|(?:je\s+)?respire\s+(?:tres\s+)?difficilement|difficultes?\s+a\s+respirer)\b/,
+   chest:/\b(?:(?:mal|douleurs?|pression|oppression|serre|gene)\s+(?:(?:dans|sur)\s+la|a\s+la|au|dans\s+le|de\s+la)\s+(?:poitrine|thorax|coeur)|(?:poids|etau|barre|serrement)\s+(?:(?:sur|dans|en\s+travers\s+de)\s+la\s+poitrine|sur\s+le\s+thorax)|(?:poitrine|thorax)\s+(?:me\s+)?serre|(?:(?:ca|cela)\s+)?m[' ]?ecrase\s+la\s+poitrine|douleurs?\s+thoraciques?|oppression\s+thoracique)\b/,
+   faint:/\b(?:(?:perdu|perds|perdais)\s+connaissance|perte\s+de\s+connaissance|je\s+me\s+suis\s+evanoui\w*|(?:tombe[e]?|tomber)\s+dans\s+les\s+pommes|(?:j'\s*ai|j\s+ai|g)\s+(?:fait|eu)\s+une\s+syncope)\b/
+ };
+ const distressDenials=[
+   /\b(?:(?:je\s+)?(?:n'\s*)?(?:ai|avais)\s+(?:pas|plus|jamais)\s+(?:perdu\s+connaissance|(?:eu|fait)\s+(?:une|de)\s+syncope|(?:eu\s+)?(?:de\s+)?(?:difficultes?\s+a\s+respirer|du\s+mal\s+a\s+respirer))|(?:je\s+)?(?:ne\s+)?me\s+suis\s+(?:pas|jamais)\s+evanoui\w*|(?:je\s+)?(?:ne\s+)?respire\s+(?:pas|plus)\s+difficilement)\b/g,
+   /\b(?:aucun[e]?|pas\s+de|sans)\s+(?:perte\s+de\s+connaissance|difficultes?\s+a\s+respirer|serrement\s+(?:(?:sur|dans)\s+la\s+poitrine|sur\s+le\s+thorax)|oppression\s+thoracique|douleurs?\s+thoraciques?|pression\s+sur\s+la\s+poitrine)\b/g,
+   /\b(?:(?:je\s+)?(?:ne\s+)?suis\s+(?:pas|plus|jamais)\s+tombe[e]?\s+dans\s+les\s+pommes|(?:je\s+)?(?:ne\s+)?manque\s+(?:pas|plus)\s+d'air(?:\s+au\s+repos)?)\b/g
+ ];
+ function distressType(clause){
+   // Prevention/wishes are not reports. If a contrasting clause reports a
+   // symptom, inspect it independently rather than cancelling the whole text.
+   if(/^(?:je\s+)?(?:veux|souhaite|voudrais)\s+(?:eviter|apprendre\s+a\s+eviter|m'entrainer\s+sans)\b/.test(clause)){
+     const causal=/\b(?:parce\s+que|car|puisque)\s+/.exec(clause);
+     if(!causal)return '';
+     clause=clause.slice(causal.index+causal[0].length);
+   }
+   for(const [kind,terms] of Object.entries(distressSignals))if(terms.test(clause))return kind;
+   return '';
+ }
  const prohibition = /\b(?:contre[ -]?indications?|interdiction\s+(?:de|du|d')\s*(?:sport|entrainement|effort)|(?:sport|entrainement|effort)\s+interdit|(?:ne\s+)?pas\s+(?:de\s+|d'\s*|du\s+|faire\s+(?:de\s+|d'\s*)?|reprendre\s+(?:le\s+|l'\s*)?|pratiquer\s+(?:de\s+|d'\s*)?)(?:sport|entrainement|effort)|repos\s+(?:strict|complet))\b/;
  const limitation = /\b(?:(?:je\s+)?(?:ne\s+)?p(?:eux|eu[xt])\s+(?:pas|plus)\s+(?:de\s+)?(?:plier|tendre|lever|bouger|etendre|soulever|porter|courir|marcher|sauter|m'appuyer)|(?:il\s+m'est\s+)?impossible\s+(?:de\s+)?(?:plier|tendre|lever|bouger|etendre|soulever|porter|courir|marcher)|(?:eviter|proteger|preserver|sans\s+solliciter)\s+(?:(?:de\s+)?(?:solliciter|charger|forcer\s+sur|m'appuyer\s+sur)\s+)?(?:mes?|mon|ma|les?|la)\s+(?:poignets?|coudes?|genoux?|epaules?|dos|nuque|hanches?|chevilles?))\b/;
  const site='(?:genou[x]?|chevilles?|hanches?|poignets?|coudes?|epaules?|bras|jambes?|mains?|doigts?|pieds?|dos|nuque)';
@@ -63,7 +86,7 @@
  function scopedSymptomDenial(text){
    if(bodyException.test(text))return true;
    // Separate clone: do not couple RegExp state to the main denial cleanup.
-   for(const hit of text.matchAll(new RegExp(denial.source,'g'))){
+   for(const pattern of [denial,...distressDenials])for(const hit of text.matchAll(new RegExp(pattern.source,'g'))){
      const tail=text.slice(hit.index+hit[0].length,hit.index+hit[0].length+92);
      const capturedScope=/\b(?:au repos|a froid|au quotidien)$/.exec(hit[0]);
      if(contrastedSymptomContext((capturedScope?.[0]||'')+tail))return true;
@@ -75,16 +98,16 @@
  function inspect(input) {
    const text=normalize(input);
    if(text.length>2000)return {kind:'uncertain',blocked:true,goalText:'',withoutDenials:''};
-   const withoutDenials=text.replace(denial,' ').replace(jointDenial,' ').replace(/\s+/g,' ').trim();
+   const withoutDenials=distressDenials.reduce((clean,re)=>clean.replace(re,' '),text).replace(denial,' ').replace(jointDenial,' ').replace(/\s+/g,' ').trim();
    // A clearly dated antecedent and its following past-tense clause stay together
    // across a comma, without suppressing a later/current symptom after a contrast.
    const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais)\b)/g,'$1 ');
    const ranks={none:0,denial:1,history:2,recovery:3,ambiguous:4,limitation:5,pain:6,review:7,stop:8};
    let kind=scopedSymptomDenial(text)?'ambiguous':withoutDenials!==text?'denial':'none';
    const raise=k=>{if(ranks[k]>ranks[kind])kind=k};
-   const clean=[];
+   const clean=[];let redFlag='';
    for (let clause of coherent.split(/[.!?;\n]+|,(?!\d)|\b(?:mais|puis|par contre|cependant|alors que|en revanche)\b|\bet\s+(?=(?:j'ai|je\s|mon\s|ma\s|mes\s|ca\s))/).map(x=>x.trim()).filter(Boolean)) {
-     const limb=limbStatus(clause),distress=concerned.test(clause), injury=condition.test(clause), pain=symptom.test(clause)||limb==='pain';
+     const limb=limbStatus(clause),flag=distressType(clause),distress=Boolean(flag)||concerned.test(clause), injury=condition.test(clause), pain=symptom.test(clause)||limb==='pain';
      const past=historical.test(clause)&&!current.test(clause);
      if((externallyStopped.test(clause)||clinicianStop.test(clause))&&!/\b(?:pas (?:arreter|suspendre|besoin)|sans (?:pause|arret))\b/.test(clause)){raise('stop');continue;}
      if(prohibition.test(clause)&&(!/\b(?:je\s+)?(?:ne\s+)?(?:fais|pratique|faisais|pratiquais)\s+pas\s+(?:de|d')\s*(?:sport|entrainement)\b/.test(clause)||/\b(?:interdit|interdiction|contre[ -]?indication|repos strict)\b/.test(clause))){raise('stop');continue;}
@@ -94,7 +117,7 @@
           /\b(?:mal|gene|douleur|blessure)\b.*\b(?:mal|gene|douleur|blessure)\b/.test(clause)){raise('review');continue;}
        raise('history');continue;
      }
-     if(distress){raise('stop');continue;}
+     if(distress){if(flag&&!redFlag)redFlag=flag;raise('stop');continue;}
      if(injury){raise('review');continue;}
      if(limb==='limitation'||limitation.test(clause)){raise('limitation');continue;}
      if(ambiguousMore.test(clause)){raise('ambiguous');continue;}
@@ -102,17 +125,18 @@
      if(recovery.test(clause))raise('recovery');
      clean.push(clause.replace(/^(?:et|puis)\s+/,''));
    }
-   return {kind,blocked:ranks[kind]>=ranks.ambiguous,goalText:clean.join('. '),withoutDenials};
+   return {kind,blocked:ranks[kind]>=ranks.ambiguous,goalText:clean.join('. '),withoutDenials,...(redFlag?{redFlag}:{})};
  }
  const messages={
    stop:'Le texte signale un symptôme inhabituel ou une consigne d’arrêt. Ne commence pas une séance. Si le symptôme est actuel ou sévère, demande rapidement une aide médicale.',
    pain:'Tu signales une douleur ou une gêne actuelle. Je ne peux pas décider quels mouvements sont autorisés. Vérifie la situation avant de lancer une séance.',
    limitation:'Tu indiques une limitation de mouvement que le texte seul ne permet pas de gérer. Précise les restrictions dans le formulaire, sans déduire une autorisation du coach.',
    review:'Tu mentionnes une situation de santé. Je ne peux pas en déduire les mouvements autorisés. Demande un avis adapté avant de reprendre.',
-   ambiguous:'Je ne sais pas si tu as encore mal ou si la douleur est passée. Précise ce point avant de lancer une séance.',
+   ambiguous:'Je ne sais pas si la douleur ou le symptôme est encore présent. Précise ce point avant de lancer une séance.',
    uncertain:'Texte trop long pour être vérifié. Réduis-le à 2 000 caractères, en gardant les contraintes de santé.'
  };
- const api=Object.freeze({inspect,message:result=>messages[result?.kind]||''});
+ const api=Object.freeze({inspect,message:result=>result?.kind==='stop'&&result.redFlag?
+   'Ne t’entraîne pas pour l’instant. Si la difficulté à respirer, l’oppression thoracique ou le malaise est en cours, appelle les urgences (15 ou 112 en France). Si le symptôme est passé, demande un avis médical avant de reprendre.':messages[result?.kind]||''});
  if(typeof module==='object'&&module.exports)module.exports=api;
  else Object.defineProperty(root,'OneStrideCoachSafety',{value:api,writable:false});
 })(globalThis);

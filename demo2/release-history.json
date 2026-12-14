@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.107",
+  "currentVersion": "1.0.108",
   "entries": [
+    {
+      "version": "1.0.108",
+      "displayVersion": "1.0.108",
+      "summary": [
+        "Sécurité : le Coach reconnaît davantage de formulations de difficulté à respirer, d’oppression thoracique et de malaise, sans assimiler un essoufflement ordinaire à un signal d’alerte. Un signal enregistré aujourd’hui suspend aussi les nouveaux départs."
+      ]
+    },
     {
       "version": "1.0.107",
       "displayVersion": "1.0.107",
