@@ -71,6 +71,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     if(roles.some(([k,v])=>v.sets!==standard.details[k]?.sets||v.rest!==standard.details[k]?.rest||
        v.reps!==(v.strideForceRole==='force'?'5–7':'8–10')||v.minutes<standard.details[k].minutes))row.issues.push([i,'dose']);
     if(JSON.stringify(spec.plan)!==JSON.stringify(standard.plan))row.issues.push([i,'plan']);
+    if(roles.length&&spec.plan.some(k=>k!==roles[0][0]&&JSON.stringify(spec.details[k])!==JSON.stringify(standard.details[k])))row.issues.push([i,'dose hors repère']);
     if(before!==JSON.stringify(d))row.issues.push([i,'mutation']);
     const recent=d.history.slice(-4);
     const attempt=forcePilot.decideFromHistory({stationKey:'press',history:d.history,healthSignal:strideHistoryHealthSignal,dayKey:localDay,plan:{

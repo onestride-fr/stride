@@ -1,5 +1,5 @@
 function strideForceLabPick(p,rows,now,opts,budget){
- if(globalThis.__strideForcePilot!==true||!globalThis.forcePilot||d.active||opts.home||opts.futurePreview||
+ if(opts.forceCheck||globalThis.__strideForcePilot!==true||!globalThis.forcePilot||d.active||opts.home||opts.futurePreview||
     opts.factor!==1||opts.protectRecent||opts.chooseTraining||strideAtHome()||strideJunior()||
     !coachScreenAllows(d.coachScreen)||(d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||
     (d.painExcluded||[]).length||hardFatigue(now)||readinessState(now).factor!==1||
@@ -18,6 +18,9 @@ function strideForceLabPick(p,rows,now,opts,budget){
  const locked=live.length?Object.keys(live[0].originalPrescription).find(k=>live[0].originalPrescription[k]?.strideForceRole):null;
  if(live.length&&live.some(h=>h.gym!==venue||!h.originalPrescription?.[locked]?.strideForceRole))return null;
  const lastRole=live.at(-1)?.originalPrescription?.[locked]?.strideForceRole;
+ if(Array.isArray(globalThis.forceTrace)&&slot==='upperB'&&locked){
+  globalThis.forceTrace.push({rawRows:rows.filter(x=>['press','row','lat'].includes(x.k)).map(x=>[x.k,x.n,x.reps,x.optional]),lastRole,budget,commonKeys,completed:p.completed});
+ }
  // A session that could not carry its role never silently chains the same
  // exposure twice. Retain the standard prescription until a later pilot.
  if(lastRole===(slot==='upperA'?'force':'technique'))return null;
@@ -28,7 +31,26 @@ function strideForceLabPick(p,rows,now,opts,budget){
   const decision=globalThis.forcePilot.decideFromHistory({stationKey:k,history:d.history,healthSignal:strideHistoryHealthSignal,dayKey:localDay,activation,
    plan:{pilot:true,level:d.level,age:strideAge(),focus:p.focus,frequency:p.frequency,slot,weeks:p.weeks,week,
     safeContext:true,stationConfirmed:true,sets:row.n,programId:p.id,venue,station:k,start:p.started,now,techniqueAvailable:true}});
+  if(Array.isArray(globalThis.forceTrace)&&slot==='upperB'&&locked)globalThis.forceTrace.at(-1).decision=decision;
   if(decision){
+   if(decision.role==='force'){
+    // Rehearse the second upper session with the current context using the
+    // normal allocator, including its actual remaining time and weekly caps.
+    // This proves compatibility now, not that recovery will be unchanged later.
+    const next=base+where('upperB');
+    if(next<=p.completed)return null;
+    const baseCounts={...opts.counts},withA={...baseCounts};
+    for(const prescribed of rows)for(const [m,c] of Object.entries(prescribed.credits))
+      if(prescribed.n>0)withA[m]=(withA[m]||0)+c*prescribed.n;
+    const canRepeat=counts=>{
+      const check={projectedCounts:counts};
+      const second=coachPrescription(opts.forceDuration,{...p,completed:next},now,{forceCheck:check,eventNow:opts.eventNow});
+      return second.valid&&second.kind==='upperB'&&check.ok&&
+       check.rows?.some(x=>x.k===k&&x.n===3&&!x.optional&&x.reps==='6–8')&&
+       check.budget>=Math.ceil(row.n*6/60);
+    };
+    if(!canRepeat(baseCounts)||!canRepeat(withA))continue;
+   }
    // The current estimate budgets 45 s per set regardless of rep range;
    // preserve the normal estimate on Force and add 6 s/set on technique.
    const extra=decision.role==='technique'?Math.ceil(row.n*6/60):0;

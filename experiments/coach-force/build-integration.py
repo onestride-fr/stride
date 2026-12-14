@@ -6,15 +6,24 @@ def repl(a,b):
  assert s.count(a)==1,(a,s.count(a))
  s=s.replace(a,b)
 repl('function strideSeriesBudget(p,pool,now,opts={}){',(w/'integration.txt').read_text()+'\nfunction strideSeriesBudget(p,pool,now,opts={}){')
-repl("const stage=anchor?strideStrengthPhaseCandidate(p,anchor.k,now,opts):'',selected=stage?anchor.k:null;", "const pilot=strideForceLabPick(p,rows,now,opts,budget);\n const stage=anchor&&!pilot?strideStrengthPhaseCandidate(p,anchor.k,now,opts):'',selected=stage?anchor.k:null;")
-repl("...(x.k===selected?{strengthPhase:stage}:{})}));", "...(x.k===selected?{strengthPhase:stage}:{}),...(x.k===pilot?.k?{reps:pilot.decision.reps,minutes:cost(x,x.n)+pilot.extra,strideForceRole:pilot.decision.role}:{} )}));")
+repl("const stage=anchor?strideStrengthPhaseCandidate(p,anchor.k,now,opts):'',selected=stage?anchor.k:null;", """if(opts.forceCheck){
+  const check=opts.forceCheck;
+  check.ok=opts.factor===1&&!opts.protectRecent&&!opts.chooseTraining;
+  check.rows=rows.map(({k,n,optional,reps})=>({k,n,optional,reps}));
+  check.budget=budget;
+ }
+ const stage=anchor?strideStrengthPhaseCandidate(p,anchor.k,now,opts):'',selected=stage?anchor.k:null;
+ const choice=strideForceLabPick(p,rows,now,opts,budget);
+ // Never displace the existing progression of a different movement.
+ const pilot=choice&&(!selected||choice.k===selected)?choice:null;""")
+repl("...(x.k===selected?{strengthPhase:stage}:{})}));", "...(x.k===selected&&x.k!==pilot?.k?{strengthPhase:stage}:{}),...(x.k===pilot?.k?{reps:pilot.decision.reps,minutes:cost(x,x.n)+pilot.extra,strideForceRole:pilot.decision.role}:{} )}));")
 repl("const intensity=row.strengthPhase?", "const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?")
 repl("if(add(row.k,row.sets,row.rest,row.reps,row.minutes,intensity)&&row.strengthPhase)details[row.k].strengthPhase=row.strengthPhase;", """if(add(row.k,row.sets,row.rest,row.reps,row.minutes,intensity)){
   if(row.strengthPhase)details[row.k].strengthPhase=row.strengthPhase;
   if(row.strideForceRole)details[row.k].strideForceRole=row.strideForceRole;
  }""")
 a="strength,chooseTraining,hikingSpecific,budget:remaining-reserve"
-repl(a,"strength,chooseTraining,hikingSpecific,futurePreview:!!opts.futurePreview,eventNow:opts.eventNow,budget:remaining-reserve")
+repl(a,"strength,chooseTraining,hikingSpecific,futurePreview:!!opts.futurePreview,eventNow:opts.eventNow,forceCheck:opts.forceCheck,forceDuration:mins,budget:remaining-reserve")
 repl("function stridePrefillWorkSet(a,k){", '''function stridePrefillWorkSet(a,k){
  const role=a?.prescription?.[k]?.strideForceRole;
  if(role){
@@ -35,6 +44,12 @@ repl("function stridePrefillWorkSet(a,k){", '''function stridePrefillWorkSet(a,k
 # Disable cross-role load increases even when the previous rule had accepted
 # numbers; role-specific prescription is currently a conservative pilot.
 repl("if(hardFatigue(now)||readinessState(now).factor<1)return {state:'recover'};\n // Keep the existing dosage", "if(hardFatigue(now)||readinessState(now).factor<1)return {state:'recover'};\n if(dose?.strideForceRole)return {state:'reference',doseChanged:true};\n // Keep the existing dosage")
+repl("counts=opts.futurePreview?{}:strideGymTargetWeeklyCounts(p,now),recent=", "counts=opts.futurePreview?{}:opts.forceCheck?.projectedCounts||strideGymTargetWeeklyCounts(p,now),recent=")
+# An equivalent exercise is not the measured station. It keeps only the
+# remaining series, restores a normal reference range, and gets no role load.
+repl("if(['start','continue'].includes(dose.strengthPhase)){",
+     "if(['start','continue'].includes(dose.strengthPhase)||dose.strideForceRole){")
+repl(" delete copy.strengthPhase;", " delete copy.strengthPhase;\n delete copy.strideForceRole;")
 lines=s.splitlines(keepends=True)
 prefix='</style><link rel="stylesheet" href="./stride-session-ui.css'
 includes=[i for i,line in enumerate(lines) if line.startswith(prefix)]
