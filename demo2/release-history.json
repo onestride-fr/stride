@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.146",
+  "currentVersion": "1.0.147",
   "entries": [
+    {
+      "version": "1.0.147",
+      "displayVersion": "1.0.147",
+      "summary": [
+        "En Démo, l’aperçu Objectifs pour la course, le vélo et les sports de raquette détaille le cardio réellement prévu hors échauffement et dit clairement s’il ne reste que du renforcement."
+      ]
+    },
     {
       "version": "1.0.146",
       "displayVersion": "1.0.146",

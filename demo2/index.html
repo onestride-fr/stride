@@ -2525,7 +2525,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.98';
+const strideCoachRevision='0.3.99';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -2693,6 +2693,20 @@ function strideGoalCardioSummary(coverage){
  if(video.length)clauses.push(describe(video,'de vidéo classée cardio (durée totale du bloc),'));
  return clauses.join(' ')||'Pas de cardio prévu en plus de l’échauffement dans cet aperçu.';
 }
+function strideGoalNamedSportEvidence(coverage,entries){
+ const name={running:'la course à pied',cycling:'le vélo',racket:'ton sport de raquette'}[coverage.discipline];
+ if(!name)return '';
+ const work=entries.filter(x=>x.aerobic&&x.minutes>0), devices=[...new Set(work.map(x=>strideExerciseTitle(x.k)))];
+ const block=work.length?'Endurance : '+devices.join(', ')+'. '+strideGoalCardioSummary(coverage):
+  coverage.videoCardio?.length?'Endurance : '+strideGoalCardioSummary(coverage):
+  'Aucun bloc cardio en plus de l’échauffement dans les séances affichées.';
+ const gymSpecific=coverage.discipline==='running'?work.some(x=>x.k==='walkmill'):
+  coverage.discipline==='cycling'&&work.some(x=>['bike','cardio'].includes(x.k));
+ const complement=coverage.strength?(work.length||coverage.videoCardio?.length?' Du renforcement complète ce travail.':' Du renforcement est prévu.'):'';
+ const limit=gymSpecific?' Les sorties ne sont pas incluses dans cet aperçu.':
+  (work.length||coverage.videoCardio?.length)?' Ce cardio ne remplace pas '+name+'.':' Je n’ajoute pas de préparation dédiée à ce sport.';
+ return block+complement+limit;
+}
 function strideGoalNamedEvidence(key,coverage){
  if(coverage.unavailable)return 'Je ne peux pas confirmer le contenu des séances avec ces réglages.';
  const entries=(coverage.slots||[]).flatMap(s=>s.entries||[]);
@@ -2734,6 +2748,8 @@ function strideGoalNamedEvidence(key,coverage){
    if(step)return 'Des montées sur box sont prévues pour les jambes. Pas de bloc de marche dédié dans cet aperçu.';
    return 'Pas de préparation spécifique à la randonnée dans cet aperçu. Le cardio éventuellement prévu reste général.';
   }
+  const named=strideGoalNamedSportEvidence(coverage,entries);
+  if(named)return named;
   return (coverage.slots||[]).some(s=>s.kind==='endurance'||s.kind==='combined')?
    'Le programme comprend du cardio ou une séance mixte. Il ne planifie pas à ta place la pratique de ton sport.':
    'Pas de séance spécifique à ton sport dans les séances affichées.';
