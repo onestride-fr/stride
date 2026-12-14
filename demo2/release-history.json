@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.100",
+  "currentVersion": "1.0.101",
   "entries": [
+    {
+      "version": "1.0.101",
+      "displayVersion": "1.0.101",
+      "summary": [
+        "L’ajout volontaire d’une série pendant l’exercice ou le repos respecte les alertes récentes, même sans série enregistrée. L’estimation compte les deux côtés quand le mouvement est prescrit par côté."
+      ]
+    },
     {
       "version": "1.0.100",
       "displayVersion": "1.0.100",

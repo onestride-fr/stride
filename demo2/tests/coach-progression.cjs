@@ -48,3 +48,5 @@ require('./coach-hiking.cjs');
 require('./coach-home-hiking.cjs');
 
 require('./coach-side-basis.cjs');
+
+require('./coach-extra-series.cjs');
