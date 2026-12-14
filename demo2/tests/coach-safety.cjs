@@ -92,7 +92,7 @@ assert.match(html,/let alternative=\['equipment','restriction'\].includes\(reaso
 require('./coach-recovery-pass.cjs');
 
 assert.match(html,/function strideRecoveryWeekSummary[\s\S]*?stridePlannedRecovery\(p,i\)[\s\S]*?k==='recovery'/);
-assert.match(html,/function strideGoalWeekPreview[\s\S]*?if\(strideAtHome\(\)\|\|strideJunior\(\)\)\{[\s\S]*?labels\[i\]=actual.valid\?/);
+assert.match(html,/function strideGoalWeekPreview[\s\S]*?isNew=strideGoalPreviewIsNew\(dlg\)[\s\S]*?if\(!coachScreenAllows\(cfg.coachScreen\)\)[\s\S]*?strideRouteProgramAt\(p,i,mins\)[\s\S]*?if\(!actual.valid\|\|actual.supplemental\)labels\[i\]='Séance à adapter'[\s\S]*?if\(strideAtHome\(\)\|\|strideJunior\(\)\)labels\[i\]=actual.name/);
 
 assert.match(html,/function strideHomeStrengthEmphasis[\s\S]*?target<40[\s\S]*?p.frequency!==3[\s\S]*?if\(!push\|\|!pull\|\|!knee\|\|!hip\)return null/);
 assert.match(html,/if\(spec.homeEmphasis\)\{[\s\S]*?return \{\.\.\.spec,plan,name:'Entraînement Maison'\}/);

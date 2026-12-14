@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.89",
+  "currentVersion": "1.0.90",
   "entries": [
+    {
+      "version": "1.0.90",
+      "displayVersion": "1.0.90",
+      "summary": [
+        "L’explication de la semaine suit le choix entre programme actuel et nouveau. Elle tient compte des restrictions du formulaire avant d’afficher les séances."
+      ]
+    },
     {
       "version": "1.0.89",
       "displayVersion": "1.0.89",
