@@ -39,3 +39,5 @@ assert.equal(core('press',{sets:3,reps:'? 999'},now).state,'unavailable');
 console.log('Coach progression : 13 cas et régression de navigation vérifiés.');
 if(fs.existsSync(path.join(__dirname,'coach-volume.cjs')))require('./coach-volume.cjs');
 if(fs.existsSync(path.join(__dirname,'coach-time.cjs')))require('./coach-time.cjs');
+
+require('./coach-aerobic.cjs');
