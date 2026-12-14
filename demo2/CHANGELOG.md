@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.148
+
+- En Démo, les kickbacks à la machine et à la poulie indiquent les répétitions par côté. Le Coach compte le temps des deux jambes, et la série se valide après les deux côtés. Les séances déjà lancées gardent leur réglage.
+
 ## V1.0.147
 
 - En Démo, l’aperçu Objectifs pour la course, le vélo et les sports de raquette détaille le cardio réellement prévu hors échauffement et dit clairement s’il ne reste que du renforcement.

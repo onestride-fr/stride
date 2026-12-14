@@ -111,3 +111,5 @@ require('./coach-session-schedule.cjs');
 require('./coach-confirmed-cardio.cjs');
 
 require('./coach-sport-evidence.cjs');
+
+require('./coach-kick-side.cjs');

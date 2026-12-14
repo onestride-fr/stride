@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.147",
+  "currentVersion": "1.0.148",
   "entries": [
+    {
+      "version": "1.0.148",
+      "displayVersion": "1.0.148",
+      "summary": [
+        "En Démo, les kickbacks à la machine et à la poulie indiquent les répétitions par côté. Le Coach compte le temps des deux jambes, et la série se valide après les deux côtés. Les séances déjà lancées gardent leur réglage."
+      ]
+    },
     {
       "version": "1.0.147",
       "displayVersion": "1.0.147",
