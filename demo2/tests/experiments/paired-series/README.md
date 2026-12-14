@@ -60,3 +60,22 @@ statistics reconciliation, cross-device backup, equivalent replacement,
 real prescription-driven activation or other technique validated. The optional
 station confirmation on this synthetic fixture is not the final product flow.
 No live app, sync service, or fixtures outside localhost touched.
+
+### Whole block closure, journal reload and count checks
+Actual localhost Chrome rehearsal completes all rounds of a generated pair,
+then reaches ordinary inter-exercise rest; it closes the parent workout as
+partial (the fixture skips to the block, not all other exercises). Each
+validated movement produced one record with the correct position, exercise,
+load and repetitions, the optional paired round marker stayed after reload
+and the ordinary statistics counted each set once. One partial journal entry,
+no advancement of the programme. A pause preserves time remaining, and
+pressing the occupied-station action neither logs a set nor edits gym inventory.
+This does not certify a complete mixed workout or real multi-device sync.
+The current app uses kg × entered repetitions for established volume. Actual
+left/right repetition counts and loads per dumbbell are represented separately
+by the new pure research summary; it does not change legacy charts, and detects
+duplicated new paired records instead of double-counting them. No assumption
+is made about sides on historic entries. A new interpretation of training
+volume is not deployed; comparison rules for bilateral/one-sided work and
+assistance remain to be decided and tested. Small screen and landscape action
+overflow remains a publication blocker. No changes to the Démo or Official.

@@ -195,7 +195,58 @@ async function seed(){
  await head('Transition');assert.equal(await record(),beforeBlocked);
  await ev('pairNativeFixture.inventory('+JSON.stringify(stations.present)+','+JSON.stringify(stations.absent)+')');
  await press('[data-pair-action=continue]');await head('Tirage');assert.equal(await record(),beforeBlocked);
+ // Walk a full paired block through the actual training view, including
+ // the standard handoff rest and real closure path to the journal. The
+ // parent workout remains partial because this fixture examines one block.
+ const completeStart=await ev('('+seed.toString()+')()');
+ await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+ const rounds=await ev('d.active.coachPair.state.rounds');assert([2,3].includes(rounds));
+ const startedBlock=await ev('d.active.coachPair.workoutId');
+ const expectedLogs=[];
+ for(let round=1;round<=rounds;round++){
+  await log(10,21+round);expectedLogs.push(['dbpress',round,10,21+round,'total']);
+  await head('Transition');
+  if(round===1){
+   await press('[data-pair-action=pause]');await head('Bloc en pause');
+   const left=await ev("document.querySelector('[data-pair-seconds]').textContent");
+   await clk(60000);await sleep(300);
+   assert.equal(await ev("document.querySelector('[data-pair-seconds]').textContent"),left);
+   assert.equal(JSON.parse(await record()).length,1);
+   await press('[data-pair-action=resume]');await head('Transition');
+  }
+  await clk(31000);await head('Tirage');
+  await log(8+round,15+round);expectedLogs.push(['dbrow',round,8+round,15+round,'per_side']);
+  if(round<rounds){await head('Récupération');await clk(91000);await head('Développé');}
+ }
+ await wait('!d.active.coachPair&&d.active.i==='+String(completeStart.i+2)+'&&d.active.rest>Date.now()');
+ const paired=await ev('structuredClone(d.active.logs)');
+ function logs(logs){return logs.map(l=>[l.k,l.setNumber,l.reps,l.kg,l.repetitionBasis]);}
+ assert.deepEqual(logs(paired),expectedLogs);
+ assert(paired.every(l=>l.pairTicket===startedBlock&&l.pairRound===l.setNumber));
+ assert.equal(await ev('d.program.completed'),completeStart.progress);
+ const storedReports=await ev("(()=>{finish();commitFeedback();const h=d.history.at(-1),summary=muscleStats();return {h,raw:localStorage.getItem(profileKey),count:d.history.length,active:d.active,completed:d.program.completed,volume:volume(h),groupSets:Object.values(summary).reduce((a,v)=>a+v.sets,0),status:sessionStatus(h)};})()");
+ assert.equal(storedReports.count,completeStart.history.length+1);
+ assert.equal(storedReports.completed,completeStart.progress);
+ assert.equal(storedReports.active,null);assert.equal(storedReports.status,'partial');
+ assert.deepEqual(logs(storedReports.h.logs),expectedLogs);
+ assert.deepEqual(logs(JSON.parse(storedReports.raw).items['pair-fixture'].data.history.at(-1).logs),expectedLogs);
+ assert.equal(storedReports.groupSets,expectedLogs.length+completeStart.history.flatMap(h=>h.logs).length);
+ // This records legacy kg×reps convention explicitly; it is not proof
+ // that unilateral physical work is represented by that convention.
+ assert.equal(storedReports.volume,expectedLogs.reduce((a,l)=>a+l[2]*l[3],0));
+ await nav();await ev('show("history")');
+ assert.deepEqual(logs(await ev('d.history.at(-1).logs')),expectedLogs);
+ assert.equal(await ev('d.program.completed'),completeStart.progress);
+ // Occupied-station action, reached from the actual paired exercise pane.
+ await ev('('+seed.toString()+')()');
+ await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+ const rawPreOccupied=await ev('JSON.stringify(gyms[gymName()])');
+ await press('[data-pair-action=equipment]');
+ await wait("!!d.active.coachPairReview&&!!document.querySelector('[data-pair-action=separate]')");
+ assert.equal(await record(),'[]');
+ assert.equal(await ev('JSON.stringify(gyms[gymName()])'),rawPreOccupied);
+ assert(await ev("d.active.coachPairReview.remaining.some(x=>x.key==='dbpress'&&x.unavailable===true)"));
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,workLandscapeHorizontalFit:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,workLandscapeHorizontalFit:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});
