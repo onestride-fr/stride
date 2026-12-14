@@ -1752,29 +1752,31 @@ export function mount(panel,{future=false}={}){
    };
    const stopLoop=()=>{clearInterval(poseTimer);poseTimer=undefined;if(loopButton)loopButton.setAttribute('aria-pressed','false');};
    const loopButton=v.oppositeFile?document.createElement('button'):null;
+   const centre=v.centreFile?keys[sourceCount+1]:keys[v.centreSource??0];
+   const sideA=keys[v.centreSource===1?0:1],sideB=keys[sourceCount];
+   const cycle=loopButton?[centre,sideA,centre,sideB]:null;
+   let step=cycle?cycle.indexOf(pose):-1;
+   const selectCycle=n=>{step=n;pose=cycle[step];selectPose()};
    if(loopButton){
-    loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label','Lire la boucle des deux côtés');
-    const centre=v.centreFile?keys[sourceCount+1]:keys[v.centreSource??0];
-    const sideA=keys[v.centreSource===1?0:1];
-    const order=[centre,sideA,centre,keys[sourceCount]];
+    frame.setAttribute('aria-label','Toucher pour avancer : centre, côté A, centre, côté B');
+    loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label','Lire la boucle des deux côtés avec retour au centre');
     const startLoop=()=>{
-     stopLoop();let step=0;
-     pose=order[step];selectPose();loopButton.setAttribute('aria-pressed','true');
+     stopLoop();selectCycle(0);loopButton.setAttribute('aria-pressed','true');
      poseTimer=setInterval(()=>{
       if(!frame.isConnected||!frame.getClientRects().length){stopLoop();return;}
       if(document.hidden)return;
-      step=(step+1)%order.length;pose=order[step];selectPose();
+      selectCycle((step+1)%cycle.length);
      },1000);
     };
     loopButton.onclick=()=>poseTimer?stopLoop():startLoop();
     loopButton.setAttribute('aria-pressed','false');
    }
-   for(const [key,label] of options){const b=document.createElement('button');b.type='button';b.value=key;b.textContent=label;b.onclick=()=>{stopLoop();pose=key;selectPose()};toggles.append(b);}
+   for(const [key,label] of options){const b=document.createElement('button');b.type='button';b.value=key;b.textContent=label;b.onclick=()=>{stopLoop();if(cycle)step=cycle.indexOf(key);pose=key;selectPose()};toggles.append(b);}
    if(loopButton)toggles.append(loopButton);
    if(v.note||x.images?.length){const b=document.createElement('button');b.type='button';b.textContent='Référence';b.onclick=()=>referenceDialog(x,v);toggles.append(b);}
    const act=kind=>kind==='fix'?fixDialog(x,v):vote(x,v,kind);
    const shortcuts=document.createElement('div');shortcuts.className='img-review-votes';
-   const play=bindReviewGestures(frame,{flip:()=>{stopLoop();if(count>1){pose=keys[(keys.indexOf(pose)+1)%count];selectPose()}},vote:act,preview:(kind,committed)=>{
+   const play=bindReviewGestures(frame,{flip:()=>{stopLoop();if(cycle)selectCycle((step+1)%cycle.length);else if(count>1){pose=keys[(keys.indexOf(pose)+1)%count];selectPose()}},vote:act,preview:(kind,committed)=>{
     for(const b of shortcuts.children){b.dataset.preview=String(b.dataset.action===kind);b.dataset.confirming=String(b.dataset.action===kind&&committed);}
    }});
    for(const [key,label,icon] of [['bad','Incorrect','✕'],['fix','À reprendre','✎'],['ok','Validé','✓']]){
