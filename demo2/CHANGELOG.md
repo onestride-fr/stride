@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.113
+
+- Quand une nouvelle séance de programme prévoit moins de répétitions, le compteur respecte sa cible. Il affiche à part les répétitions de la dernière fois, conserve la charge mémorisée et laisse la saisie libre.
+
 ## V1.0.112
 
 - Force : le Coach ne propose un bloc plus court que si deux séances comparables du programme actuel le justifient. Des séries d’un ancien programme ou sans prescription vérifiable restent dans le journal, mais ne déclenchent pas ce changement.

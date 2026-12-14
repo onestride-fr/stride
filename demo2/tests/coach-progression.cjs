@@ -63,3 +63,5 @@ require('./coach-sport-evidence.cjs');
 require('./coach-home-cardio-history.cjs');
 require('./coach-home-no-machine.cjs');
 require('./coach-home-endurance-rhythm.cjs');
+
+require('./coach-series-target.cjs');

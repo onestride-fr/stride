@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.112",
+  "currentVersion": "1.0.113",
   "entries": [
+    {
+      "version": "1.0.113",
+      "displayVersion": "1.0.113",
+      "summary": [
+        "Quand une nouvelle séance de programme prévoit moins de répétitions, le compteur respecte sa cible. Il affiche à part les répétitions de la dernière fois, conserve la charge mémorisée et laisse la saisie libre."
+      ]
+    },
     {
       "version": "1.0.112",
       "displayVersion": "1.0.112",
