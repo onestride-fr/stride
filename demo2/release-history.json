@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.153",
+  "currentVersion": "1.0.154",
   "entries": [
+    {
+      "version": "1.0.154",
+      "displayVersion": "1.0.154",
+      "summary": [
+        "En Démo, les programmes Maison classiques de renforcement global, de musculation ou d’entretien alternent des séances corps entier complémentaires. Le Coach répartit les séries sur la semaine et indique si la durée ou le matériel ne permet pas de travailler une zone."
+      ]
+    },
     {
       "version": "1.0.153",
       "displayVersion": "1.0.153",
