@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.99
+
+- À la maison, un tapis renseigné peut servir à une séance de marche dédiée à la randonnée. Sans tapis ou en mode vidéo, le Coach garde la séance adaptée existante.
+
 ## V1.0.98
 
 - Un signal de douleur récent compte même si aucune série n’a été validée. Le Coach relit les anciennes notes sans modifier le journal.

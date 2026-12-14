@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.98",
+  "currentVersion": "1.0.99",
   "entries": [
+    {
+      "version": "1.0.99",
+      "displayVersion": "1.0.99",
+      "summary": [
+        "À la maison, un tapis renseigné peut servir à une séance de marche dédiée à la randonnée. Sans tapis ou en mode vidéo, le Coach garde la séance adaptée existante."
+      ]
+    },
     {
       "version": "1.0.98",
       "displayVersion": "1.0.98",
