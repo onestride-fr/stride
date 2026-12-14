@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.122",
+  "currentVersion": "1.0.123",
   "entries": [
+    {
+      "version": "1.0.123",
+      "displayVersion": "1.0.123",
+      "summary": [
+        "Dans la Démo, l’aperçu d’une séance partagée reçue indique dès la consultation si le profil ou le matériel ne permet pas de la lancer. L’invitation reste intacte."
+      ]
+    },
     {
       "version": "1.0.122",
       "displayVersion": "1.0.122",

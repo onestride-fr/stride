@@ -128,9 +128,17 @@ function strideDemoPlan(spec,q,target){
   kind:spec.kind,duration:spec.duration,target,effortApplied:spec.effortApplied,focus:q.focus,effort:strideOnceEffort(q),
   easy:q.easy===true};
 }
+function strideDemoSharedHealthIssue(){
+ const readiness=readinessState();
+ if(readiness.level==='stop')
+  return readiness.reasons?.[0]||'Le Coach ne propose pas de nouvelle séance actuellement.';
+ if(!coachScreenAllows(d.coachScreen))
+  return 'Le Coach suspend les nouvelles séances. Vérifie tes restrictions avant de reprendre.';
+ return '';
+}
 function strideDemoSharedCheck(plan){
- if(!coachScreenAllows(d.coachScreen)||readinessState().level==='stop')
-  return 'Le coach suspend les nouvelles séances. Vérifie tes restrictions avant de reprendre.';
+ const healthIssue=strideDemoSharedHealthIssue();
+ if(healthIssue)return healthIssue;
  if(strideJunior()&&(['push','strong'].includes(plan.effort)||plan.duration>strideMax()))
   return 'Cette séance ne correspond pas aux limites de ton profil.';
  for(const video of Object.values(plan.videoMeta||{}))strideRegisterVideo(video);
@@ -232,14 +240,15 @@ function strideDemoReadyCards(){
 function strideDemoPreviewShare(id){
  const x=strideDemoFindShare(id);
  if(!x||!['accepted','refused'].includes(x.status))return;
- for(const v of Object.values(x.plan.videoMeta||{}))strideRegisterVideo(v);
  document.getElementById('strideSharePreview')?.remove();
  const dlg=document.createElement('dialog');dlg.id='strideSharePreview';
  const key=strideRouteSharedKey(id,x.plan.target);
  const spec=strideRouteOrdered({...x.plan,valid:true},key,'preserve');
- const editable=x.status==='accepted'&&!d.active&&spec.plan.filter(k=>!strideRouteFixed(k)).length>1;
+ const error=strideDemoSharedCheck(spec);
+ const editable=x.status==='accepted'&&!error&&!d.active&&spec.plan.filter(k=>!strideRouteFixed(k)).length>1;
  const entries=strideRouteList(strideRouteRows(spec,editable),editable);
- dlg.innerHTML='<h2>Séance ponctuelle partagée</h2><p>Par '+esc(x.senderName)+' · '+esc(strideSharedDurationText(x.plan.target,Math.round(x.plan.duration)))+'</p>'+entries+
+ dlg.innerHTML='<h2>Séance ponctuelle partagée</h2><p>Par '+esc(x.senderName)+' · '+esc(strideSharedDurationText(x.plan.target,Math.round(x.plan.duration)))+'</p>'+
+  (error?'<p role="status" data-stride-share-safety>'+esc(error)+'</p>':'')+entries+
   (x.status==='refused'?btn('Accepter','strideDemoAnswerShare("'+id+'",true)',true):'')+
   btn('Fermer','this.closest("dialog").close()');
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.append(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();
@@ -248,6 +257,7 @@ function strideDemoStartShare(id){
  const x=strideDemoFindShare(id);
  if(!x||x.status!=='accepted')return;
  if(d.active)return alert('Termine ta séance en cours avant de lancer celle-ci.');
+ const healthIssue=strideDemoSharedHealthIssue();if(healthIssue)return alert(healthIssue);
  if(!confirmInitialCoachScreen())return;
  if(d.strideGymConfirmed!==true||gyms[d.gym]?.archived){document.getElementById('strideSharePreview')?.close();strideConfirmExistingGym();return}
  const spec=strideRouteOrdered({...x.plan,valid:true},strideRouteSharedKey(id,x.plan.target),'preserve'),error=strideDemoSharedCheck(spec);

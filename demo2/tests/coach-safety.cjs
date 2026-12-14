@@ -119,3 +119,5 @@ require('./coach-distress.cjs');
 require('./coach-distress-phrasing.cjs');
 
 require('./coach-distress-midnight.cjs');
+
+require('./coach-shared-preview.cjs');
