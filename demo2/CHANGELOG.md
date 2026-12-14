@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.130
+
+- En Démo, lors d’une nouvelle séance, les charges mémorisées sur une machine sont préremplies seulement dans la même salle. Une charge connue dans une autre salle reste visible à titre de repère sans être copiée, et les charges libres ainsi que les séances déjà commencées gardent leur fonctionnement.
+
 ## V1.0.129
 
 - En Démo, le programme Poussées / Tirages / Jambes peut proposer un soulevé de terre roumain à la barre comme mouvement de charnière chez un adulte expérimenté, si la barre est confirmée, qu’aucun repère kettlebell compatible n’est prévu et que le temps, le volume et les restrictions le permettent.

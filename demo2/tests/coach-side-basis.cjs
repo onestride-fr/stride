@@ -15,7 +15,7 @@ const ctx={d,gymName:()=>gym,isTimed:()=>false,safeAvailable:()=>true,recentPain
  localDay:at=>new Date(at).toISOString().slice(0,10),recordedSessions:()=>d.history,strideCoachHealth:require(path.resolve(root,'stride-coach-safety.js')).inspect,
  strideJunior:()=>false,strideCoachRevision:'0.3.52'};
 vm.createContext(ctx);
-vm.runInContext(require('./coach-history-source.cjs')(html)+'\n'+['strideIsMemorySet','strideSetMemory','stridePrefillWorkSet','strideRestReference','strideProgressionDecision','strideVolumeEvidence'].map(fn).join('\n'),ctx);
+vm.runInContext(require('./coach-history-source.cjs')(html)+'\n'+['strideIsMemorySet','strideSetMemory','strideStationMemoryVenue','stridePrefillWorkSet','strideRestReference','strideProgressionDecision','strideVolumeEvidence'].map(fn).join('\n'),ctx);
 const check=(old1,old2,current,next,reps,recalled)=>{d.history=[exercise(9,old1),exercise(3,old2)];
  ctx.k=k;ctx.gym=gym;ctx.time=time;ctx.current=current;ctx.a={gym,s:0,prescription:{[k]:current},logs:[]};ctx.z={...d.history[1].logs[0],date:time,kg:25};
  ctx.side=current===dose;

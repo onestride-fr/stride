@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.129",
+  "currentVersion": "1.0.130",
   "entries": [
+    {
+      "version": "1.0.130",
+      "displayVersion": "1.0.130",
+      "summary": [
+        "En Démo, lors d’une nouvelle séance, les charges mémorisées sur une machine sont préremplies seulement dans la même salle. Une charge connue dans une autre salle reste visible à titre de repère sans être copiée, et les charges libres ainsi que les séances déjà commencées gardent leur fonctionnement."
+      ]
+    },
     {
       "version": "1.0.129",
       "displayVersion": "1.0.129",
