@@ -62,6 +62,22 @@
  const clinicianStop=/\b(?:m'a\s+(?:interdit|deconseille)\s+.{0,22}(?:sport|entrainement|effort)|m'a\s+(?:dit|demande)\s+de\s+(?:ne\s+)?pas\s+(?:m'entrainer|faire\s+d'effort))\b/;
  const positiveTingling=/\bfourmillements?\b/;
  const ambiguousMore=new RegExp('\\bplus\\s+de\\s+'+symptomWord+'\\b');
+ // Reported joint instability is a movement limitation even without pain.
+ // Do not infer it from ordinary cracking, hypothetical prevention or a denial.
+ const jointName=String.raw`(?:genoux?|rotules?|chevilles?|hanches?|epaules?|coudes?|poignets?)`;
+ const jointVerb=String.raw`(?:(?:me\s+)?lach(?:e|ent|ait|aient|er)|a\s+lache|(?:s'\s*est|se\s+sont)\s+(?:derob|deboit)e[e]?[s]?|se\s+(?:derob|deboit)(?:e|ent|ait|aient|er))`;
+ const jointMove=new RegExp(String.raw`\b${jointName}\s+(?:droit[e]?\s+|gauche\s+)?(?:qui\s+)?${jointVerb}\b`,'g');
+ const jointSensation=new RegExp(String.raw`\b(?:sensation(?:s)?|impression)\s+de\s+(?:deboitement|derobement|lachage)\s+(?:du|des|de\s+la|de\s+mon|de\s+ma|aux|au|dans\s+le)\s+${jointName}\b`,'g');
+ const jointFollow=new RegExp(String.raw`^(?:il|elle)\s+${jointVerb}\b`);
+ const jointReference=new RegExp(String.raw`\b${jointName}\b`);
+ function jointLimitation(clause){
+   for(const re of [jointMove,jointSensation])for(const hit of clause.matchAll(re)){
+     const before=clause.slice(0,hit.index).split(/\b(?:parce\s+que|car|puisque)\b/).at(-1);
+     if(/\b(?:veux|souhaite|voudrais)\s+(?:eviter|empecher|prevenir)|\b(?:si jamais|au cas ou|de peur que)|\b(?:aucune?|pas|plus|sans|jamais)\s+(?:d'|de\s+|une?\s+|le\s+|la\s+|les\s+|mon\s+|ma\s+|mes\s+)?\s*$/.test(before))continue;
+     return true;
+   }
+   return false;
+ }
  const externallyStopped=/\b(?:on m'a (?:dit|demande)|(?:le |mon )?(?:medecin|kine) m'a (?:dit|demande))\b.{0,42}\b(?:pause sportive|arret du sport|arreter le sport|suspendre l'entrainement)\b/;
  function limbStatus(clause){
    if(movementLoss.test(clause)||restrictedMotion.test(clause)||supportLoss.test(clause))return 'limitation';
@@ -111,31 +127,35 @@
    const withoutDenials=distressDenials.reduce((clean,re)=>clean.replace(re,' '),text).replace(denial,' ').replace(jointDenial,' ').replace(/\s+/g,' ').trim();
    // A clearly dated antecedent and its following past-tense clause stay together
    // across a comma, without suppressing a later/current symptom after a contrast.
-   const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais|(?:mon|ma)\s+(?:poitrine|thorax|cage thoracique)\s+(?:etait|restait))\b)/g,'$1 ');
+   const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais|(?:mon|ma)\s+(?:poitrine|thorax|cage thoracique)\s+(?:etait|restait))\b)/g,'$1 ')
+     .replace(/((?:il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?))),\s*(?=(?:mon|ma|mes|le|la|les)\s+(?:genou|rotule|cheville|hanche|epaule|coude|poignet)\w*\s)/g,'$1 ');
    const ranks={none:0,denial:1,history:2,recovery:3,ambiguous:4,limitation:5,pain:6,review:7,stop:8};
    let kind=scopedSymptomDenial(text)?'ambiguous':withoutDenials!==text?'denial':'none';
    const raise=k=>{if(ranks[k]>ranks[kind])kind=k};
-   const clean=[];let redFlag='';
+   const clean=[];let redFlag='',previousJoint=false,jointReported=false;
    for (let clause of coherent.split(/[.!?;\n]+|,(?!\d)|\b(?:mais|puis|par contre|cependant|alors que|en revanche)\b|\bet\s+(?=(?:j'ai|je\s|mon\s|ma\s|mes\s|ca\s))/).map(x=>x.trim()).filter(Boolean)) {
+     const joint=jointLimitation(clause)||previousJoint&&jointFollow.test(clause)&&current.test(clause);
+     previousJoint=joint||jointReference.test(clause);
      const limb=limbStatus(clause),flag=distressType(clause),distress=Boolean(flag)||concerned.test(clause), injury=condition.test(clause), pain=symptom.test(clause)||limb==='pain';
      const past=historical.test(clause)&&!current.test(clause);
      if((externallyStopped.test(clause)||clinicianStop.test(clause))&&!/\b(?:pas (?:arreter|suspendre|besoin)|sans (?:pause|arret))\b/.test(clause)){raise('stop');continue;}
      if(prohibition.test(clause)&&(!/\b(?:je\s+)?(?:ne\s+)?(?:fais|pratique|faisais|pratiquais)\s+pas\s+(?:de|d')\s*(?:sport|entrainement)\b/.test(clause)||/\b(?:interdit|interdiction|contre[ -]?indication|repos strict)\b/.test(clause))){raise('stop');continue;}
-     if((distress||injury||pain)&&past){
+     if((distress||injury||pain||joint)&&past){
        // A clearly dated antecedent stays context, not a medical clearance.
        if(/\b(?:je\s+(?:veux|souhaite)|mon objectif|j'aimerais)\b/.test(clause)&&
           /\b(?:mal|gene|douleur|blessure)\b.*\b(?:mal|gene|douleur|blessure)\b/.test(clause)){raise('review');continue;}
        raise('history');continue;
      }
+     if(joint)jointReported=true;
      if(distress){if(flag&&!redFlag)redFlag=flag;raise('stop');continue;}
      if(injury){raise('review');continue;}
-     if(limb==='limitation'||limitation.test(clause)){raise('limitation');continue;}
+     if(joint||limb==='limitation'||limitation.test(clause)){raise('limitation');continue;}
      if(ambiguousMore.test(clause)){raise('ambiguous');continue;}
      if(pain){raise('pain');continue;}
      if(recovery.test(clause))raise('recovery');
      clean.push(clause.replace(/^(?:et|puis)\s+/,''));
    }
-   return {kind,blocked:ranks[kind]>=ranks.ambiguous,goalText:clean.join('. '),withoutDenials,...(redFlag?{redFlag}:{})};
+   return {kind,blocked:ranks[kind]>=ranks.ambiguous,goalText:clean.join('. '),withoutDenials,...(redFlag?{redFlag}:{}),...(jointReported?{jointReported:true}:{})};
  }
  const messages={
    stop:'Le texte signale un symptôme inhabituel ou une consigne d’arrêt. Ne commence pas une séance. Si le symptôme est actuel ou sévère, demande rapidement une aide médicale.',

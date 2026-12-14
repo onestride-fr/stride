@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.132",
+  "currentVersion": "1.0.133",
   "entries": [
+    {
+      "version": "1.0.133",
+      "displayVersion": "1.0.133",
+      "summary": [
+        "En Démo, les expressions comme « mon genou se dérobe », « mes genoux lâchent » ou « mon épaule se déboîte » déclenchent une vérification des restrictions même sans douleur déclarée. Un antécédent daté et un craquement sans douleur restent distingués, sans diagnostic."
+      ]
+    },
     {
       "version": "1.0.132",
       "displayVersion": "1.0.132",
