@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.161",
+  "currentVersion": "1.0.162",
   "entries": [
+    {
+      "version": "1.0.162",
+      "displayVersion": "1.0.162",
+      "summary": [
+        "Le profil propose une préférence de séries en salle, facultative et indépendante du niveau. Le Coach peut garder deux séries ou essayer une troisième sur un exercice compatible, si le temps, le volume et la récupération le permettent. Sans préférence, rien ne change."
+      ]
+    },
     {
       "version": "1.0.161",
       "displayVersion": "1.0.161",

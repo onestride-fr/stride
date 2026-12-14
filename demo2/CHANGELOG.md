@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.162
+
+- Le profil propose une préférence de séries en salle, facultative et indépendante du niveau. Le Coach peut garder deux séries ou essayer une troisième sur un exercice compatible, si le temps, le volume et la récupération le permettent. Sans préférence, rien ne change.
+
 ## V1.0.161
 
 - Le Corps entier alterné s’étend à deux créneaux éligibles. Si la dernière séance prévue n’a pas travaillé les jambes avec un mouvement de flexion du genou, le Coach garde ce mouvement prioritaire avant de varier. Il ne modifie pas une séance entamée.

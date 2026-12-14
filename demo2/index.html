@@ -2485,6 +2485,31 @@ function strideStrengthPhaseCandidate(p,k,now,opts){
  return logs.length===3&&logs.every(z=>z.status==='complete'&&(z.gym||h.gym)===venue&&Number.isInteger(z.reps)&&z.reps>=5&&z.reps<=7&&
   Number.isFinite(z.kg)&&z.kg===logs[0].kg&&z.kg>0&&['normal','easy'].includes(z.feel))?'continue':'';
 }
+// Pilot for synthetic comparisons only until the preference UI and the
+// no-history scenario are tested on the real allocator.
+function strideGymSeriesPreference(p,k,now,opts={}){
+ const choice=d.strideSeriesPreference;
+ if(!['two','three'].includes(choice)||!p?.id||p.onceKind||p.trial||d.active||
+    opts.home||opts.strength||opts.chooseTraining||opts.protectRecent||(opts.factor??1)!==1||
+    !(strideAge()>=18)||strideAtHome()||!coachScreenAllows(d.coachScreen)||
+    (d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length||
+    strideRecentHealthSignal(now)||hardFatigue(now)||readinessState(now).factor!==1||
+    eventContext(p,now).stage!=='none'||externalExposure(now).hard||
+    !exercisePresent(k)||!safeAvailable(k))return '';
+ if(choice==='two')return 'cap-two';
+ // Introduce one third set on a stable, confirmable station, not novice
+ // technique on a free weight, timed, assisted or per-side movement.
+ if(!['press','row','leg','hip','lat','ham'].includes(k)||
+    !['balanced','muscle','glutes','legs','upper','chest','back'].includes(p.focus)||
+    (p.secondary||[]).some(x=>['sport','endurance','mobility','strength'].includes(x)))return '';
+ const range=String(E[k]?.[2]||'');
+ if(range.includes('par côté')||!/^\d/.test(range))return '';
+ const attempts=strideRecentAttemptDays(k,now);
+ if(attempts.length===0)return strideUntouchedProgram(p)?'try-three':'';
+ const gym=gymName();
+ if(attempts.some(({h,hard,interrupted})=>h.programId!==p.id||h.gym!==gym||hard||interrupted||h.feedback?.fatigue==='high'))return '';
+ return strideVolumeEvidence(k,now,gym,false,p)>=2?'try-three':'';
+}
 function strideSeriesBudget(p,pool,now,opts={}){
  const counts=opts.counts||weeklyCounts(now),recent=opts.recent||recentMuscles(now),factor=Math.max(0,Math.min(1,opts.factor??1));
  const exposures={};
@@ -2508,13 +2533,15 @@ function strideSeriesBudget(p,pool,now,opts={}){
   if(!Object.keys(credits).length||factor===0)continue;
   const guideReps=strideKnownUnilateral(k)?'8–10 par côté':String(E[k]?.[2]||''),perSide=/\d+\s+par c[oô]t[eé]$/i.test(guideReps.trim());
   let desired=Math.max(1,Math.floor(plannedSets(p,k,now,perSide)*factor));
+  const seriesPreference=basePool.has(k)&&!perSide?strideGymSeriesPreference(p,k,now,opts):'';
+
   if((opts.protectRecent||opts.home)&&Object.keys(credits).some(m=>recent.has(m)))desired=Math.min(desired,opts.protectRecent?(opts.chooseTraining?1:0):2);if(opts.chooseTraining&&Object.keys(credits).some(m=>(counts[m]||0)>=goalCap(p,m)))desired=Math.min(desired,1);
   if(!desired)continue;
   let rest=strideJunior()?(opts.home?60:opts.strength&&compound?180:compound?120:90):strideCoachRestFor(k,experiencedSplit?{...opts,splitRest:true}:opts);
   const optional=!basePool.has(k);if(optional)desired=Math.min(desired,preferThree?3:2);
   const homeStrengthAnchor=opts.home&&k===opts.homeStrengthAnchor&&desired>=2;
   if(homeStrengthAnchor){rest=120;desired=Math.min(3,desired);}
-  rows.push({k,n:0,desired,credits,rest,optional,homeStrengthAnchor,reps:perSide?guideReps:homeStrengthAnchor?'6–8':opts.home?'8–10':opts.strength&&compound?'6–8':['core','antiRotate'].includes(movementPatterns[k])?guideReps:compound?'8–12':'10–15',score:strideSetPriority(p,primary)*10+(compound?3:0)});
+  rows.push({k,n:0,desired,credits,rest,optional,seriesPreference,homeStrengthAnchor,reps:perSide?guideReps:homeStrengthAnchor?'6–8':opts.home?'8–10':opts.strength&&compound?'6–8':['core','antiRotate'].includes(movementPatterns[k])?guideReps:compound?'8–12':'10–15',score:strideSetPriority(p,primary)*10+(compound?3:0)});
  }
  // At regular or experienced levels, budget the core work before adding exercises.
  const main=rows.filter(x=>!x.optional);
@@ -2549,6 +2576,11 @@ function strideSeriesBudget(p,pool,now,opts={}){
   if(usedPatterns.has(pattern)||n<2||row.desired<n||!fits(row,n))continue;
   assign(row,n);usedPatterns.add(pattern);extraCount++;
  }
+ // Only offer the third series after the planned exercises have their
+ // normal dose. The sports strategy, repetitions and rest aren't replaced.
+ const preferenceAnchor=main.find(row=>row.seriesPreference==='try-three'&&row.n>=2);
+ if(preferenceAnchor?.n===2&&fits(preferenceAnchor,1))assign(preferenceAnchor,1);
+ for(const row of main)if(row.seriesPreference==='cap-two'&&row.n>2)assign(row,2-row.n);
  // A short strength range is a progression of one already-tolerated anchor,
  // not a reason to increase every exercise, to add sets, or to change loads automatically.
  const anchor=rows.find(x=>x.n===3&&!x.optional&&x.reps==='6–8'&&strideStrengthPhaseAnchors.has(x.k));
@@ -2621,7 +2653,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.112';
+const strideCoachRevision='0.3.113';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -3535,8 +3567,18 @@ async function unlockCurrent(){if(await verifyLocal(profiles.current)){document.
 function lockedPicker(){app.innerHTML='<section><h2>Choisir un profil</h2>'+Object.entries(profiles.items).map(([id,p])=>btn(esc(p.name),"unlockOther('"+id+"')")).join('')+'</section>'}
 async function unlockOther(id){if(!await verifyLocal(id))return;profiles.current=id;d=profiles.items[id].data;save();document.querySelector('nav').style.visibility='';enterHome()}
 
-function editLocalProfile(){let dlg=document.getElementById('profilepicker'),p=profiles.items[profiles.current];dlg.innerHTML='<h2>Mon profil</h2><div class="profileavatar">'+avatarMarkup(p)+'</div><label>Identifiant<input oninput="this.setCustomValidity(&quot;&quot;)" id="profilename" value="'+esc(p.name)+'"></label>'+themeField('profiletheme',d.theme)+'<label>Photo de profil<input type="file" accept="image/*" onchange="setAvatar(this)"></label>'+btn('Retirer la photo','deleteAvatar()')+btn(p.credential?'Désactiver la protection':'Activer Face ID / code appareil','toggleProtection()')+btn('Retirer ce profil de cet appareil','deleteLocalProfile()')+(window.StrideBackupPilot?window.StrideBackupPilot.profileField():window.StrideBackupPreview?'<p><strong>Sauvegarde du profil :</strong> <span data-stride-live-backup>'+esc(window.StrideGooglePilot?.savedStatus(profiles.current)||'pas encore activée dans la Démo.')+'</span></p>'+btn('Associer mon profil à un compte','StrideBackupPreview.show(\'link\')'):'')+btn('Enregistrer','saveLocalProfile()',true)+btn('Retour','profilePicker()')}
-function saveLocalProfile(){let name=document.getElementById('profilename').value.trim();if(name)profiles.items[profiles.current].name=name;d.theme=strideTheme(document.getElementById('profiletheme').value);d.powerCharacter=stridePowerCharacter(d.theme,document.getElementById('profilethemeCharacter')?.value);save();document.getElementById('profilepicker').remove();render()}
+function strideSeriesPreferenceField(){
+ if(!(strideAge()>=18))return '';
+ const value=['two','three'].includes(d.strideSeriesPreference)?d.strideSeriesPreference:'auto';
+ const choices=[['auto','Laisser le Coach choisir'],['two','Privilégier deux séries'],['three','Essayer une troisième série quand c’est adapté']];
+ return '<details><summary>Préférence de séries en salle</summary><label>Séries conseillées<select id="strideSeriesPreference">'+choices.map(([v,label])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+label+'</option>').join('')+'</select></label><small>Facultatif. Le Coach garde les exercices prévus et tient compte du temps, du volume de la semaine et de ta récupération. Ça ne change pas une séance déjà commencée.</small></details>';
+}
+function editLocalProfile(){let dlg=document.getElementById('profilepicker'),p=profiles.items[profiles.current];dlg.innerHTML='<h2>Mon profil</h2><div class="profileavatar">'+avatarMarkup(p)+'</div><label>Identifiant<input oninput="this.setCustomValidity(&quot;&quot;)" id="profilename" value="'+esc(p.name)+'"></label>'+themeField('profiletheme',d.theme)+strideSeriesPreferenceField()+'<label>Photo de profil<input type="file" accept="image/*" onchange="setAvatar(this)"></label>'+btn('Retirer la photo','deleteAvatar()')+btn(p.credential?'Désactiver la protection':'Activer Face ID / code appareil','toggleProtection()')+btn('Retirer ce profil de cet appareil','deleteLocalProfile()')+(window.StrideBackupPilot?window.StrideBackupPilot.profileField():window.StrideBackupPreview?'<p><strong>Sauvegarde du profil :</strong> <span data-stride-live-backup>'+esc(window.StrideGooglePilot?.savedStatus(profiles.current)||'pas encore activée dans la Démo.')+'</span></p>'+btn('Associer mon profil à un compte','StrideBackupPreview.show(\'link\')'):'')+btn('Enregistrer','saveLocalProfile()',true)+btn('Retour','profilePicker()')}
+function saveLocalProfile(){
+ const pref=document.getElementById('strideSeriesPreference')?.value;
+ if(pref==='auto')delete d.strideSeriesPreference;
+ else if(['two','three'].includes(pref)&&strideAge()>=18)d.strideSeriesPreference=pref;
+ let name=document.getElementById('profilename').value.trim();if(name)profiles.items[profiles.current].name=name;d.theme=strideTheme(document.getElementById('profiletheme').value);d.powerCharacter=stridePowerCharacter(d.theme,document.getElementById('profilethemeCharacter')?.value);save();document.getElementById('profilepicker').remove();render()}
 function deleteAvatar(){delete profiles.items[profiles.current].avatar;save();editLocalProfile();render()}
 function setAvatar(input){let file=input.files[0];if(!file)return;let id=profiles.current,url=URL.createObjectURL(file),img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=c.height=160;let n=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-n)/2,(img.height-n)/2,n,n,0,0,160,160);profiles.items[id].avatar=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(url);save();if(document.getElementById('profilepicker')&&id===profiles.current)editLocalProfile();render()};img.onerror=()=>{URL.revokeObjectURL(url);alert('Photo incompatible')};img.src=url}
 async function dashboardSettings(){await syncGyms();document.getElementById('dashsettings')?.remove();let dlg=document.createElement('dialog');dlg.id='dashsettings';dlg.innerHTML='<h2>Mes salles</h2><p>Catalogue commun en lecture. Les modifications restent sur cet appareil. Tes réglages et performances restent personnels.</p><p id="gymSyncStatus">'+esc(syncState)+'</p><label>Salle actuelle<select onchange="selectGym(this.value)">'+Object.keys(gyms).map(g=>'<option value="'+esc(g)+'" '+(g===gymName()?'selected':'')+'>'+esc(g)+'</option>').join('')+'</select></label>'+btn('Ajouter une salle',"document.getElementById('dashsettings').remove();addGym()")+btn('Équipements du club',"document.getElementById('dashsettings').remove();gymInventory()")+btn('Retour',"document.getElementById('dashsettings').remove()",true);document.body.appendChild(dlg);dlg.showModal()}function selectGym(name){if(d.active){alert('Termine ta séance avant de changer de salle.');dashboardSettings();return}if(!Object.hasOwn(gyms,name))return;d.gym=name;save();render();dashboardSettings()}function studioStepper(id,step){let el=document.getElementById(id);if(!el)return;let wrap=document.createElement('span');wrap.className='stepper';el.before(wrap);for(let sign of [-1,1]){let b=document.createElement('button');b.type='button';b.textContent=sign<0?'−':'+';b.setAttribute('aria-label',(sign<0?'Diminuer ':'Augmenter ')+(id==='kg'?'la charge':'les répétitions'));b.onclick=()=>{el.value=Math.max(Number(el.min)||0,Math.min(el.max?Number(el.max):999,Number(el.value||0)+sign*step));el.dispatchEvent(new Event('input',{bubbles:true}))};wrap.append(b);if(sign<0)wrap.append(el)}}function routeHeader(title,sub=''){return '<header class="routehead"><button onclick="show(\'home\')" aria-label="Retour">‹</button><div><h2>'+title+'</h2><small>'+sub+'</small></div></header>'}function strideDurationChoices(){
