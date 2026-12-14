@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.140",
+  "currentVersion": "1.0.141",
   "entries": [
+    {
+      "version": "1.0.141",
+      "displayVersion": "1.0.141",
+      "summary": [
+        "En Démo, le Coach peut proposer une date d’épreuve écrite comme « semi-marathon le 14 mars 2027 » ou « le 14/03/2027 ». Elle reste à confirmer dans l’aperçu."
+      ]
+    },
     {
       "version": "1.0.140",
       "displayVersion": "1.0.140",

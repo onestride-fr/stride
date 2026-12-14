@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.141
+
+- En Démo, le Coach peut proposer une date d’épreuve écrite comme « semi-marathon le 14 mars 2027 » ou « le 14/03/2027 ». Elle reste à confirmer dans l’aperçu.
+
 ## V1.0.140
 
 - En Démo, une demande comme « deux séances de 45 minutes par semaine » propose de renseigner la durée et le rythme en un geste dans l’aperçu. Le programme actuel n’est pas modifié.

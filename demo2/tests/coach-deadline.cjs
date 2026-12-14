@@ -37,7 +37,27 @@ const now=new Date(2027,0,31,16,30).getTime(),cases=[
  ['Je veux préparer le ski dans deux mois. J’ai seulement 30 minutes disponibles.', '2027-03-31',true],
  ['Je pars au ski dans deux mois mais je veux aussi faire deux séances par semaine.','2027-03-31',true],
  ['Je veux préparer un semi-marathon dans un jour','2027-02-01',true],
- ['Je veux préparer un semi-marathon d’ici six semaines','2027-03-14',true]
+ ['Je veux préparer un semi-marathon d’ici six semaines','2027-03-14',true],
+ ['Je veux préparer le semi-marathon le 14 mars 2027','2027-03-14',false],
+ ['Je veux préparer le semi-marathon le 14/03/2027','2027-03-14',false],
+ ['Je veux préparer mon tournoi de padel du 1er février 2027','2027-02-01',false],
+ ['Je veux préparer une randonnée le 5 août 2027','2027-08-05',false],
+ ['Je veux préparer le marathon le 9/4/2027','2027-04-09',false],
+ ['Je veux préparer le ski le 25 DÉCEMBRE 2027','2027-12-25',false],
+ ['Je veux préparer le marathon le 05/08/2027','2027-08-05',false],
+ ['Je veux préparer le marathon le 1 mars 2027','2027-03-01',false],
+ ['Je veux préparer le marathon le 31/04/2027',null],
+ ['Je veux préparer le marathon le 29 février 2027',null],
+ ['Je veux préparer le marathon le 2er mars 2027',null],
+ ['Je veux préparer le marathon le 12/24/2027',null],
+ ['Je veux préparer le marathon le 5 janvier 2027',null],
+ ['Je veux préparer le marathon le 14 mars',null],
+ ['Je veux préparer le marathon le 14/03',null],
+ ['Je veux préparer le marathon le 14 mars 2027 ou le 21 mars 2027',null],
+ ['Je veux préparer le marathon le 14 mars 2027, ou le 21 mars 2027',null],
+ ['Je veux préparer le marathon le 14/03/2027, ou le 21/03/2027',null],
+ ['Je veux préparer le marathon. Mes vacances commencent le 14 mars 2027',null],
+ ['Je veux préparer le marathon le 14 mars 2027 après une prothèse du genou. Je suis en post-op',null],
 ];
 for(const [phrase,date,estimated] of cases){
  const got=parse.strideExplicitDeadline(phrase,parse.strideSportIntent(phrase),now);
