@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.75",
+  "currentVersion": "1.0.76",
   "entries": [
+    {
+      "version": "1.0.76",
+      "displayVersion": "1.0.76",
+      "summary": [
+        "Un rythme hebdomadaire clairement écrit peut être repris dans le brouillon. Avec un programme en cours, ce rythme sert à préparer un nouveau programme et ne change pas l’actuel."
+      ]
+    },
     {
       "version": "1.0.75",
       "displayVersion": "1.0.75",
