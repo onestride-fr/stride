@@ -2192,7 +2192,14 @@ function strideAerobicDecision(p,k,now,phase,basis='gym'){
 function cardioProgress(p,k,now,phase){return strideAerobicDecision(p,k,now,phase).minutes}
 function coachCardio(exclude=[],p=null,specific=false,hikingSpecific=false){let type=specific?sportType(p):'general';
  if(type==='hiking'&&hikingSpecific&&strideHikingPlan(p)&&!exclude.includes('walkmill')&&exercisePresent('walkmill')&&safeAvailable('walkmill'))return 'walkmill';
- let order=type==='running'?['walkmill','ergellip','bike','cardio']:type==='cycling'?['bike','cardio','ergellip','walkmill']:['bike','walkmill','ergellip','cardio','ergrow','ergski','ergair'];let a=order.filter(k=>safeAvailable(k)&&!exclude.includes(k));return (type==='general'||type==='hiking')?(a.find(exercisePresent)||a[0]):a[0]}
+ let order=type==='running'?['walkmill','ergellip','bike','cardio']:type==='cycling'?['bike','cardio','ergellip','walkmill']:['bike','walkmill','ergellip','cardio','ergrow','ergski','ergair'];let a=order.filter(k=>safeAvailable(k)&&!exclude.includes(k));return ['general','hiking','running','cycling','racket'].includes(type)?(a.find(exercisePresent)||a[0]):a[0]}
+function strideConfirmedCardioFallback(p,k){
+ if(!k||!exercisePresent(k))return '';
+ const sport=sportType(p);
+ if(sport==='running'&&k!=='walkmill')return 'Ce bloc entretient l’endurance, mais ne remplace pas la course à pied.';
+ if(sport==='cycling'&&!['bike','cardio'].includes(k))return 'Ce bloc entretient l’endurance, mais ne remplace pas la pratique du vélo.';
+ return '';
+}
 // Estimated muscle exposure; conservative defaults, not clinical thresholds.
 const assistance={pushH:{triceps:.5,shoulders:.5},incline:{triceps:.5,shoulders:.5},pushV:{triceps:.5},pullH:{biceps:.5,shoulders:.25},pullV:{biceps:.5},squat:{glutes:.5},hinge:{glutes:.5}};
 function muscleCredits(k){let m=muscleFor(k);return m?{[m]:1,...(assistance[movementPatterns[k]]||{})}:{}}
@@ -2518,7 +2525,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.97';
+const strideCoachRevision='0.3.98';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -3016,6 +3023,8 @@ if(kind==='recovery'||kind==='endurance'){
  const hiking=kind==='endurance'&&hikingSpecific&&aerobic==='walkmill';
  const hikingCue='Préparation randonnée : marche à une allure où tu peux parler. Commence à plat ; pas de pente imposée.';
  let limit=kind==='recovery'?20:cardioProgress(p,aerobic,now,phase),external=externalSportFrequency(p)>=2&&sportRelevant(p);add(aerobic,1,0,'',Math.min(remaining,Math.max(5,Math.floor((tired||external?Math.min(15,limit):limit)*factor))),kind==='recovery'||tired||external?easy:hiking?hikingCue:moderate);
+ const substitute=kind==='endurance'?strideConfirmedCardioFallback(p,aerobic):'';
+ if(plan.length&&substitute){warnings.push(substitute);}
  if(!plan.length)warnings.push(aerobic?'Le temps choisi ne permet pas ce bloc cardio.':'Aucun appareil ou mouvement cardio compatible avec les restrictions dans cette salle. Vérifie le lieu et son matériel déclaré.');
  return {plan,details,kind,remaining,warnings,valid:!!plan.length,...(hiking&&plan.length?{name:'Marche · préparation randonnée'}:balancing?{name:'Endurance cardio'}:{}),...(plan.length?{}:{reason:aerobic?'volume_or_time':'equipment'})};}
 const template=sportTemplate(p,p.completed,sessionTemplate(p,p.completed),hikingSpecific);
@@ -3038,7 +3047,8 @@ const cardioChoice=strideCardioLayout(strideProgramLayout(p))&&!p.onceKind&&!p.t
 const spot=cardioChoice==='gymcardio'&&kind==='lowerA'&&mins>=40&&!tired&&!chooseTraining&&factor===1&&ready.factor===1?
  ['walkmill','bike','ergellip','cardio','ergrow'].find(k=>safeAvailable(k)):null;
 if(spot)reserve=Math.min(20,Math.floor(mins/4));
-let specificFinish=reserve&&kind==='combined'?coachCardio([],p,true,hikingSpecific):null;let warmup=specificFinish?coachCardio([specificFinish],p,false):spot?coachCardio([spot],p,false):aerobic;if(warmup)add(warmup,1,0,'',Math.min(6,Math.max(3,Math.floor(mins*.1))),easy);else {let warmupMinutes=Math.min(5,Math.max(3,Math.floor(mins*.1)));remaining-=warmupMinutes;warnings.push('Avant le renforcement, prévois '+warmupMinutes+' min d’échauffement progressif sans douleur, incluses dans le budget de durée.');}
+let specificFinish=reserve&&kind==='combined'?coachCardio([],p,true,hikingSpecific):null;let warmup=specificFinish?coachCardio([specificFinish],p,false):spot?coachCardio([spot],p,false):aerobic;if(specificFinish&&['running','cycling','racket'].includes(sportType(p))&&exercisePresent(specificFinish)&&warmup&&!exercisePresent(warmup))warmup=null;
+if(warmup)add(warmup,1,0,'',Math.min(6,Math.max(3,Math.floor(mins*.1))),easy);else {let warmupMinutes=Math.min(5,Math.max(3,Math.floor(mins*.1)));remaining-=warmupMinutes;warnings.push('Avant le renforcement, prévois '+warmupMinutes+' min d’échauffement progressif sans douleur, incluses dans le budget de durée.');}
 const canComplement=mins>=70&&!strideUsesBalancedFive(p)&&!tired&&!chooseTraining&&factor===1&&!ext.hard&&!(strideProgramLayout(p)==='anchors'&&d.level==='beginner');
 const extraPool=canComplement?resolveGymTemplate(strideDurationComplements(kind)):[];
 for(const row of strideSeriesBudget(p,pool,now,{counts,recent,factor,protectRecent,strength,chooseTraining,hikingSpecific,budget:remaining-reserve,maxExercises:factor<1?Math.max(1,Math.ceil(pool.length*factor)):pool.length,extraPool,optionalMax:mins>=105?3:2})){
@@ -3052,8 +3062,13 @@ const lightGoal=['balanced','fat','maintenance','sport','endurance'].includes(p.
 const cardioLimit=cardioChoice?reserve:canComplement&&lightGoal?Math.max(reserve,mins>=105?(d.level==='beginner'?20:30):(d.level==='beginner'?15:22)):reserve;
 if(cardioLimit&&remaining>=5&&factor>=.75&&!tired){
  const finish=[spot,specificFinish,...['bike','walkmill','ergellip','cardio','ergrow']].find(k=>k&&!plan.includes(k)&&safeAvailable(k));
- if(finish)add(finish,1,0,'',Math.min(remaining,Math.max(5,Math.floor(cardioLimit*factor))),
-  externalSportFrequency(p)>=2&&sportRelevant(p)||kind.startsWith('lower')?easy:moderate);
+ if(finish){
+  const substitute=finish===specificFinish?strideConfirmedCardioFallback(p,finish):'';
+  const effort=externalSportFrequency(p)>=2&&sportRelevant(p)||kind.startsWith('lower')?easy:moderate;
+  if(add(finish,1,0,'',Math.min(remaining,Math.max(5,Math.floor(cardioLimit*factor))),effort)&&substitute){
+   warnings.push(substitute);
+  }
+ }
 
 }
 if(balancing&&kind==='combined'&&!plan.some(k=>isTimed(k)&&details[k].minutes>=5&&details[k].intensity!==easy))
@@ -3962,7 +3977,8 @@ function strideUpcomingSession(i=d.program?.completed){
  const est=strideEstimateTarget(spec,target);
  const entries=strideRouteRows(spec,editable);
  dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(!future?strideNextProgression(p,spec):'')+
- (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':'')+
+ (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
+  spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
  strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
  (optional?'<p>La récupération active est facultative. Tu peux passer au créneau suivant sans enregistrer une séance réalisée.</p><button type="button" data-stride-pass-recovery>Passer cette récupération</button>':'')+
  btn('Fermer','this.closest("dialog").close()');

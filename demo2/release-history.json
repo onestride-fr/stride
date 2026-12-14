@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.145",
+  "currentVersion": "1.0.146",
   "entries": [
+    {
+      "version": "1.0.146",
+      "displayVersion": "1.0.146",
+      "summary": [
+        "En Démo, le Coach privilégie un appareil cardio confirmé pour la course, le vélo et les sports de raquette. Il explique si ce cardio entretient l’endurance sans remplacer le sport choisi. Un échauffement libre peut remplacer un second appareil non confirmé."
+      ]
+    },
     {
       "version": "1.0.145",
       "displayVersion": "1.0.145",
