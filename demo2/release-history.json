@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.106",
+  "currentVersion": "1.0.107",
   "entries": [
+    {
+      "version": "1.0.107",
+      "displayVersion": "1.0.107",
+      "summary": [
+        "Objectifs : le cardio est compté par séance et non par exercice. Le temps des vidéos classées cardio est indiqué à part, sans le présenter comme du temps d’effort continu. La force n’annonce plus de renforcement quand aucun exercice ne le permet."
+      ]
+    },
     {
       "version": "1.0.106",
       "displayVersion": "1.0.106",

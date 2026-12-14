@@ -3,8 +3,8 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const root=process.argv[2]||path.resolve(__dirname,'..'),html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
 const read=n=>{const code=html.match(new RegExp('function '+n+'\\([^\\n]*?\\)\\{[\\s\\S]*?\\n\\}'))?.[0];assert(code,n);return code};
 let week=[];
-const api=vm.runInNewContext(['strideGoalPreviewTraining','strideGoalNamedEvidence'].map(read).join('\n')+'\n;({strideGoalPreviewTraining,strideGoalNamedEvidence})',{
- strideRouteProgramAt:(_,i)=>week[i],sportType:p=>p.discipline,isTimed:k=>k==='walkmill'||k==='bike',muscleFor:k=>k==='stepup'?'quads':'',strideExerciseTitle:k=>k,goalMuscles:{}});
+const api=vm.runInNewContext(['strideGoalCardioEvidence','strideGoalCardioSummary','strideGoalPreviewTraining','strideGoalNamedEvidence','strideWeekProgressView','strideWeekGoalProgress'].map(read).join('\n')+'\n;({strideGoalPreviewTraining,strideGoalNamedEvidence,strideWeekProgressView,strideWeekGoalProgress})',{
+ strideRouteProgramAt:(_,i)=>week[i],sportType:p=>p.discipline,isTimed:k=>['walkmill','bike','cardio','strideWarm','strideCool','strideVid_fixture'].includes(k),muscleFor:k=>k==='stepup'?'quads':'',strideExerciseTitle:k=>k,goalMuscles:{},strideCompound:k=>k==='stepup'});
 const walk=(m,kind='endurance')=>({kind,valid:true,plan:['walkmill'],details:{walkmill:{minutes:m,sets:1}}});
 const rows=(cases,type='hiking')=>{week=cases;return api.strideGoalPreviewTraining({discipline:type},0,cases.length,45);};
 const say=s=>api.strideGoalNamedEvidence('sport',s);
@@ -18,3 +18,22 @@ assert.match(say(rows([{...mixed,supplemental:true}])),/^Je ne peux pas confirme
 assert.match(say(rows([mixed],'ski')),/^Le programme comprend du cardio/);
 assert.match(say(rows([walk(10,'recovery'),mixed])),/^16 min/);
 console.log('Coach explication randonnée : 8 cas, dont échauffement, récupération et matériel non confondus.');
+const caps=s=>api.strideGoalNamedEvidence('endurance',s);
+const double={kind:'combined',valid:true,plan:['bike','stepup','walkmill','cardio'],details:{bike:{minutes:5},stepup:{sets:3,reps:'8–10 par côté',minutes:10},walkmill:{minutes:7},cardio:{minutes:4}}};
+assert.match(caps(rows([double,walk(16)])),/^11 à 16 min de cardio hors échauffement, sur 2 séances\.$/);
+assert.match(caps(rows([double])),/^11 min de cardio hors échauffement, sur une séance\.$/);
+const vid={kind:'guided',valid:true,plan:['strideWarm','strideVid_fixture','strideCool'],details:{strideWarm:{minutes:3},strideVid_fixture:{minutes:15.5},strideCool:{minutes:3}},videoMeta:{strideVid_fixture:{kind:'cardio'}}};
+assert.match(caps(rows([vid])),/^15,5 min de vidéo classée cardio \(durée totale du bloc\), sur une séance\.$/);
+assert.match(caps(rows([vid,double])),/^11 min.*15,5 min de vidéo/);
+assert.match(caps(rows([{...vid,videoMeta:{strideVid_fixture:{kind:'warm'}}}])),/^Pas de cardio/);
+assert.match(caps(rows([{...vid,kind:'recovery'},double])),/^11 min/);
+assert.doesNotMatch(caps(rows([{...vid,supplemental:true},double])),/vidéo/);
+assert.match(api.strideGoalNamedEvidence('strength',rows([vid])),/^Pas de travail de force/);
+console.log('Coach cardio : 8 contrôles supplémentaires, durée par séance, vidéo séparée et absence de force.');
+
+const progress=x=>api.strideWeekGoalProgress('endurance',api.strideWeekProgressView(x).entries,'regular');
+assert.match(progress([vid]),/^La durée affichée est celle de la vidéo/);
+assert.match(progress([{...vid,videoMeta:{strideVid_fixture:{kind:'mobility',title:'mobilité après le cardio'}}}]),/^Pas de cardio/);
+assert.match(progress([walk(5,'recovery'),walk(5,'endurance')]),/^Le repère est de tenir/);
+assert.match(progress([walk(15,'recovery')]),/^Pas de cardio/);
+console.log('Coach comparaison sur plusieurs semaines : 4 contrôles de cohérence cardio.');
