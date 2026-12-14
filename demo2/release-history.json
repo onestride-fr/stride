@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.60",
+  "currentVersion": "1.0.61",
   "entries": [
+    {
+      "version": "1.0.61",
+      "displayVersion": "1.0.61",
+      "summary": [
+        "L’aperçu de la prochaine séance d’endurance explique pourquoi le bloc est rallongé, maintenu ou raccourci.",
+        "Pour un profil junior, la séance ponctuelle propose Corps entier, Cardio ou Mobilité, à allure douce ou habituelle. Ouvrir Objectifs ne modifie pas le programme déjà enregistré.",
+        "Le chronomètre ne démarre pas si l’exercice est devenu incompatible. Le commentaire en passant un exercice respecte les mêmes garde-fous que le bilan, sans traiter une négation comme une douleur."
+      ]
+    },
     {
       "version": "1.0.60",
       "displayVersion": "1.0.60",

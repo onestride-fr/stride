@@ -4,6 +4,12 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.61
+
+- L’aperçu de la prochaine séance d’endurance explique pourquoi le bloc est rallongé, maintenu ou raccourci.
+- Pour un profil junior, la séance ponctuelle propose Corps entier, Cardio ou Mobilité, à allure douce ou habituelle. Ouvrir Objectifs ne modifie pas le programme déjà enregistré.
+- Le chronomètre ne démarre pas si l’exercice est devenu incompatible. Le commentaire en passant un exercice respecte les mêmes garde-fous que le bilan, sans traiter une négation comme une douleur.
+
 ## V1.0.60
 
 - Pour les séances d’endurance en salle, le Coach progresse d’après les durées prévues et bien tolérées sur deux jours distincts, pas d’après un dépassement isolé. Un changement de salle ou une longue interruption réinitialise le repère cardio, sans modifier le journal.
