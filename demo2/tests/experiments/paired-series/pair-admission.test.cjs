@@ -13,6 +13,7 @@ const before=JSON.stringify({active,ctx});
 const accepted=requestPair(active,ctx);
 assert.equal(accepted?.coachPair?.state?.rounds,3);
 assert.equal(accepted.coachPair.estimatedSeconds,767);
+assert(requestPair(active,{...ctx,history:[{...completed(25),programId:'previous'},...ctx.history]}));
 assert.equal(JSON.stringify({active,ctx}),before);
 let cases=0;
 for(const change of [
@@ -31,4 +32,4 @@ for(const change of [
 for(const change of [{targetMinutes:29},{s:1},{rest:now},{pausedMs:now},{plan:[...plan,'unknown']},{gym:'other'}]){
  assert.equal(requestPair({...active,...change},ctx),null,JSON.stringify(change));cases++;
 }
-console.log('Admission du bloc : une acceptation vérifiée et '+cases+' refus sur historique, consentement, matériel, effort et budget restant.');
+console.log('Admission du bloc : deux historiques admissibles vérifiés et '+cases+' refus sur historique, consentement, matériel, effort et budget restant.');

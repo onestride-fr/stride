@@ -13,7 +13,8 @@ function demonstrated(k,i,active,{history,program,now,dayKey,healthEvidence}){
  const seen=new Set(),recent=[];
  const touches=h=>h?.logs?.some?.(z=>z?.k===k)||h?.skips?.includes?.(k)||h?.skipEvents?.some?.(z=>z?.k===k);
  for(const h of history.filter(touches).sort((a,b)=>(b.end||0)-(a.end||0))){
-  if(!Number.isFinite(h.end)||h.end>now||h.end<Math.max(program.started,now-28*86400000))return false;
+  if(!Number.isFinite(h.end)||h.end>now)return false;
+  if(h.end<Math.max(program.started,now-28*86400000))break;
   const day=dayKey(h.end);
   // A second attempt on the same day is not an additional reliable proof;
   // ambiguity also prevents selecting an older success.
