@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.66
+
+- Le calcul de progression cardio est isolé et testé séparément. Si son module ne charge pas, une séance d’endurance conserve un point de départ prudent au lieu de rester bloquée.
+
 ## V1.0.65
 
 - Sur trois séances en salle, quand tu choisis l’endurance et un objectif musculaire complémentaire, le Coach peut prévoir une séance combo sans retirer les deux séances prioritaires. Si le créneau est trop court, il explique ce qu’il reporte.

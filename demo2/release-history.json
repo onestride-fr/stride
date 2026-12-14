@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.65",
+  "currentVersion": "1.0.66",
   "entries": [
+    {
+      "version": "1.0.66",
+      "displayVersion": "1.0.66",
+      "summary": [
+        "Le calcul de progression cardio est isolé et testé séparément. Si son module ne charge pas, une séance d’endurance conserve un point de départ prudent au lieu de rester bloquée."
+      ]
+    },
     {
       "version": "1.0.65",
       "displayVersion": "1.0.65",
