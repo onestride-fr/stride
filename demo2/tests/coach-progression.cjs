@@ -46,3 +46,5 @@ require('./coach-progression-attempt.cjs');
 require('./coach-sport-core.cjs');
 require('./coach-hiking.cjs');
 require('./coach-home-hiking.cjs');
+
+require('./coach-side-basis.cjs');

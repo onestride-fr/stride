@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.99",
+  "currentVersion": "1.0.100",
   "entries": [
+    {
+      "version": "1.0.100",
+      "displayVersion": "1.0.100",
+      "summary": [
+        "Pour les exercices prescrits par côté, les répétitions sont indiquées à la saisie. Seules les séries enregistrées de la même façon servent à comparer les charges, le repos ou le volume."
+      ]
+    },
     {
       "version": "1.0.99",
       "displayVersion": "1.0.99",
