@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.143",
+  "currentVersion": "1.0.144",
   "entries": [
+    {
+      "version": "1.0.144",
+      "displayVersion": "1.0.144",
+      "summary": [
+        "Quand un exercice est remplacé, la Démo recalcule le temps des séries restantes. Un bloc de force appris sur l’ancienne machine ne passe plus automatiquement sur la nouvelle."
+      ]
+    },
     {
       "version": "1.0.143",
       "displayVersion": "1.0.143",
