@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {chooseForceRoles:f}=require('./phase.cjs');
 const now=Date.UTC(2026,11,14,9),day=86400000;
-for(const weeks of [4,8,12])for(const slot of ['upperA','upperB']){
+for(const weeks of [4,5,6,8,12])for(const slot of ['upperA','upperB']){
  const plan={pilot:true,level:'advanced',age:42,focus:'strength',frequency:4,slot,weeks,week:weeks-1,safeContext:true,stationConfirmed:true,sets:3,programId:'cycle',venue:'gym',station:'press',start:now-50*day,now,techniqueAvailable:true};
  const recent={programId:plan.programId,venue:'gym',station:'press',unit:'reps',timestamp:now-4*day,day:'test-day-2',finished:true,healthClear:true,series:3,effort:'normal',reachedTop:true,reps:'6–8',kg:40};
  const oldest={...recent,day:'test-day-1',timestamp:now-8*day};
@@ -15,7 +15,7 @@ for(const weeks of [4,8,12])for(const slot of ['upperA','upperB']){
  assert.equal(f({plan,exposures:[recent]}),null);
  if(slot==='upperB')assert.equal(f({plan:{...plan,techniqueAvailable:false},exposures:[oldest,recent]}),null);
 }
-console.log('Pilote deux rôles Force : six parcours à 4/8/12 semaines ; 177 contrôles négatifs, hors application.');
+console.log('Pilote deux rôles Force : dix parcours à 4/5/6/8/12 semaines ; 295 contrôles négatifs, hors application.');
 const plan={pilot:true,level:'advanced',age:42,focus:'strength',frequency:4,slot:'upperA',weeks:8,week:6,safeContext:true,stationConfirmed:true,sets:3,programId:'cycle',venue:'gym',station:'press',start:now-50*day,now,techniqueAvailable:true};
 const activation={week:5,timestamp:now-10*day,programId:'cycle',venue:'gym',station:'press'};
 const a={programId:'cycle',venue:'gym',station:'press',unit:'reps',timestamp:now-6*day,day:'A',finished:true,healthClear:true,series:3,effort:'normal',role:'force',reps:'5–7',kg:40,reachedTarget:true};

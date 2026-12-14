@@ -46,7 +46,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   ];
   const schedules={2:[0,3],3:[0,2,4],4:[0,1,3,5],5:[0,1,2,4,5],6:[0,1,2,3,4,6]};
   const allKeys=Object.keys(E).filter(k=>!k.startsWith('strideVid_')&&!k.startsWith('strideWarm'));
-  for(const z of cases)for(const weeks of [4,8,12])for(const duration of [35,60,90])for(const scenario of ['suivi','fatigue','inventaire']){
+  for(const z of cases)for(const weeks of [4,5,6,8,12])for(const duration of [35,60,90])for(const scenario of ['suivi','fatigue','inventaire']){
    const venue='Salle fictive',p={id:z.id,focus:z.focus,secondary:z.secondary,frequency:z.f,weeks,completed:0,total:weeks*z.f,started:t0-day,sessions:[],changes:[],
     ...(z.strategy?{strideWeekStrategy:z.strategy}:{}),coachSplit:z.split||'',sports:z.sports||'',sportFrequency:z.sf||0};
    d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings:{},active:null,focus:z.focus,secondary:z.secondary,level:z.level,preferredFrequency:z.f,birthDate:'1990-01-01',gym:venue,coachScreen:'none',lastDuration:duration,
@@ -99,7 +99,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   }
   return rows.map(({id,weeks,duration,scenario,steps,issues})=>({id,weeks,duration,scenario,slots:steps.length,first:steps.find(s=>s.wouldEnter)?.i??null,opportunityCount:steps.filter(s=>s.wouldEnter).length,applied:steps.flatMap(s=>s.roles.map(r=>[s.i,...r])),issues}));
  })()`);
- assert.equal(rows.length,243);assert.deepEqual(failures,[]);
+ assert.equal(rows.length,405);assert.deepEqual(failures,[]);
  assert(rows.every(r=>!r.issues.length&&(!r.opportunityCount||r.id==='force-et-muscle'&&r.scenario!=='fatigue')));
  assert(rows.every(r=>!r.applied.length||r.id==='force-et-muscle'));console.log(JSON.stringify(rows));
  }finally{child.kill();srv.close()}

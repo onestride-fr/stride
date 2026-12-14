@@ -45,7 +45,7 @@ repl("function stridePrefillWorkSet(a,k){", '''function stridePrefillWorkSet(a,k
 # Disable cross-role load increases even when the previous rule had accepted
 # numbers; role-specific prescription is currently a conservative pilot.
 repl("if(hardFatigue(now)||readinessState(now).factor<1)return {state:'recover'};\n // Keep the existing dosage", "if(hardFatigue(now)||readinessState(now).factor<1)return {state:'recover'};\n if(dose?.strideForceRole||dose?.strideForceReset)return {state:'reference',doseChanged:true};\n // Keep the existing dosage")
-repl("counts=opts.futurePreview?{}:strideGymTargetWeeklyCounts(p,now),recent=", "counts=opts.futurePreview?{}:opts.forceCheck?.projectedCounts||strideGymTargetWeeklyCounts(p,now),recent=")
+repl("let protectRecent=event.stage==='post'||ext.hard&&!separate;tired=protectRecent;", "if(opts.forceCheck?.projectedCounts)counts={...opts.forceCheck.projectedCounts};\nlet protectRecent=event.stage==='post'||ext.hard&&!separate;tired=protectRecent;")
 # An equivalent exercise is not the measured station. It keeps only the
 # remaining series, restores a normal reference range, and gets no role load.
 repl("if(['start','continue'].includes(dose.strengthPhase)){",

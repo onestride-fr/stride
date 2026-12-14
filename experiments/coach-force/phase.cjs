@@ -4,7 +4,7 @@ function chooseForceRoles(input){
  const x=input||{}, plan=x.plan||{}, reps=x.exposures;
  if(plan.pilot!==true||plan.level!=='advanced'||!Number.isInteger(plan.age)||plan.age<18||
     plan.focus!=='strength'||plan.frequency!==4||!['upperA','upperB'].includes(plan.slot)||
-    !Number.isInteger(plan.weeks)||![4,8,12].includes(plan.weeks)||
+    !Number.isInteger(plan.weeks)||![4,5,6,8,12].includes(plan.weeks)||
     !Number.isInteger(plan.week)||plan.week<=Math.ceil(plan.weeks*.45)||plan.week>=plan.weeks||
     plan.safeContext!==true||plan.stationConfirmed!==true||plan.sessionAlreadyStarted||
     !Number.isInteger(plan.sets)||plan.sets!==3||!Array.isArray(reps)||reps.length!==2)return null;
