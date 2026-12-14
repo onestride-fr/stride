@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.61",
+  "currentVersion": "1.0.62",
   "entries": [
+    {
+      "version": "1.0.62",
+      "displayVersion": "1.0.62",
+      "summary": [
+        "Si aucune vidéo adaptée n’est disponible, le Coach peut proposer une séance classique pour cette fois, sans changer le mode Maison ni contourner les restrictions."
+      ]
+    },
     {
       "version": "1.0.61",
       "displayVersion": "1.0.61",
