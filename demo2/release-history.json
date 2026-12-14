@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.109",
+  "currentVersion": "1.0.110",
   "entries": [
+    {
+      "version": "1.0.110",
+      "displayVersion": "1.0.110",
+      "summary": [
+        "En Endurance à domicile sans appareil compatible, la Démo peut programmer une vraie durée de marche sur place, sans saut. Ce choix concerne l’endurance générale, pas la préparation d’une discipline particulière. Il ne remplace ni les vidéos choisies ni la récupération."
+      ]
+    },
     {
       "version": "1.0.109",
       "displayVersion": "1.0.109",

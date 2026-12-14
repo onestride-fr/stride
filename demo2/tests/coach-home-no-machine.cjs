@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=process.argv[2]||path.resolve(__dirname,'..'),html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
+const read=n=>{const code=html.match(new RegExp('function '+n+'\\([^\\n]*?\\)\\{[\\s\\S]*?\\n\\}'))?.[0];assert(code,n);return code};
+const fn=vm.runInNewContext(read('strideNoMachineCardio')+'\n;strideNoMachineCardio');
+const base={choices:['strideDance','strideMarch'],level:'regular',remaining:42,reserve:3,eligible:true,sport:'general'};
+const minutes=o=>fn({...base,...o})?.minutes??null;
+assert.equal(minutes({}),12);
+assert.equal(minutes({remaining:12}),6);
+assert.equal(minutes({remaining:4}),null);
+assert.equal(minutes({remaining:7,reserve:3}),null);
+assert.equal(minutes({level:'beginner'}),10);
+assert.equal(minutes({choices:['strideRope','strideMarch']}),12);
+assert.equal(minutes({choices:['bike','strideMarch']}),null);
+assert.equal(minutes({choices:['strideDance']}),null);
+assert.equal(minutes({eligible:false}),null);
+for(const sport of ['running','ski','hiking','cycling','racket','team'])assert.equal(minutes({sport}),null,sport);
+console.log('Coach sans appareil : 15 limites (durée, matériel, niveau, discipline et éligibilité).');
