@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14T13:51:00Z",
-  "demo": "1.0.162 r215",
-  "coach": "0.3.113",
+  "date": "2026-12-14T15:25:00Z",
+  "demo": "1.0.164 r217",
+  "coach": "0.3.114",
   "rows": [
     {
       "id": 1,
@@ -150,20 +150,20 @@
     {
       "id": 17,
       "title": "Progression et périodisation",
-      "percent": 59,
-      "built": "Alternance des mouvements du corps entier et des objectifs uniques ; protection du budget sur plusieurs semaines",
-      "live": "Démo : cadence Maison ; prototype d’ondulation Force non déployé",
-      "tests": "Cycles 4/8/12 semaines vérifiés avec changement d’inventaire et décalage d’horaire",
-      "next": "Développer une progression par phase ; la cadence n’est pas à elle seule une périodisation"
+      "percent": 66,
+      "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement",
+      "live": "Démo 1.0.164 : adultes expérimentés à 4 créneaux, objectif Force, deux séances comparables et deux créneaux compatibles ; repli sur le plan habituel sinon",
+      "tests": "405 cycles fictifs, 10 080 créneaux par version : 17 paires observées dans 12 cycles, dont à 60 min. Aperçu, lancement, Journal et reprise vérifiés dans Chromium",
+      "next": "Étendre les stratégies de progression, vérifier les interruptions prolongées et tester sur le terrain"
     },
     {
       "id": 18,
       "title": "Historique utilisateur",
-      "percent": 70,
-      "built": "Repères comparables par appareil et cycle ; l’indice Statistiques relit les séances terminées, y compris les ponctuelles et partagées",
-      "live": "Démo 1.0.155 : indice personnel calculé sans réécrire l’historique ni modifier les décisions du Coach",
-      "tests": "Historique incomplet et atypique ; nouveau contrôle d’affichage à 1, 2 et 3 séances, programme inchangé",
-      "next": "Repères comparables entre plus de matériels, historique irrégulier et reprise prolongée"
+      "percent": 72,
+      "built": "Repères par appareil, cycle et type de séance ; en Force, rappel de charge du même rôle seulement. L’indice Statistiques relit les séances terminées, y compris les ponctuelles et partagées",
+      "live": "Démo 1.0.164 : reprise dans une autre salle sans transférer l’ancien réglage ni le rôle Force, séries réalisées conservées",
+      "tests": "Deux reprises fictives depuis le Journal dans Chromium : même salle et autre salle avec le même exercice logique",
+      "next": "Couvrir davantage de matériels, les historiques irréguliers et les interruptions prolongées"
     },
     {
       "id": 19,
@@ -249,11 +249,11 @@
     {
       "id": 28,
       "title": "Tests longitudinaux",
-      "percent": 75,
-      "built": "Bancs Salle et Maison de 4, 8 et 12 semaines : historique fictif, changement de matériel et horaires variables",
-      "live": "Banc de validation, pas une mesure de progrès chez des personnes",
-      "tests": "Salle : 243 cycles, 6 912 créneaux, rejoués avec horaires fixes puis alternance ±1 h 30 ; un parcours Chromium de lancement et reprise",
-      "next": "Ajouter des trajectoires fatigue, régression, interruptions et évolution de charge"
+      "percent": 80,
+      "built": "Bancs Salle et Maison : performance fictive, fatigue ponctuelle, changement de matériel et d’horaires. Force testée sur les cinq durées proposées : 4, 5, 6, 8 et 12 semaines",
+      "live": "Banc de validation, pas une mesure de progrès chez des personnes ; périmètre Force publié en Démo",
+      "tests": "405 cycles et 10 080 créneaux avec et sans Force, autres prescriptions inchangées. Saisie d’une série, clôture, reprise et Journal vérifiés dans deux parcours fictifs",
+      "next": "Multiplier les trajectoires d’interruptions et vérifier le comportement sur téléphone"
     },
     {
       "id": 29,
@@ -276,11 +276,11 @@
     {
       "id": 31,
       "title": "Validation avant déploiement",
-      "percent": 78,
-      "built": "Build et contrôles Coach avant Pages ; comparaison publique des fichiers",
-      "live": "Démo : porte bloquante et preuve séparée après publication",
-      "tests": "13 ressources par lot récent, plus rejeu Chromium ciblé",
-      "next": "Élargir non-régressions bloquantes aux parcours complets"
+      "percent": 79,
+      "built": "Build et contrôles Coach avant Pages ; vérifications de l’alternance sur le module réellement chargé et de son cache",
+      "live": "Démo : 65 assertions Force ajoutées à la porte existante",
+      "tests": "Workflow réussi, 14 ressources publiques exactes ; réouverture hors ligne et retour à r216 testés localement",
+      "next": "Élargir les tests bloquants aux parcours complets"
     },
     {
       "id": 32,
@@ -322,10 +322,10 @@
       "id": 36,
       "title": "Déploiement réel",
       "percent": 90,
-      "built": "Contrôle du build public sur la Démo et préparation séparée de tout transfert",
-      "live": "Démo 1.0.162 r215, Coach 0.3.113 ; moteur de l’Officielle inchangé",
-      "tests": "13 ressources publiques exactes ; parcours Profil, aperçu et reprise Chromium rejoué",
-      "next": "Validation sur appareils réels ; aucun transfert sans feu vert"
+      "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
+      "live": "Démo 1.0.164 r217, Coach 0.3.114 ; Officielle 1.2.15 r75 sans changement du moteur Coach",
+      "tests": "14 fichiers exacts dont le nouveau module et le service worker ; deux reprises Chromium rejouées sur les mêmes octets",
+      "next": "Validation physique iOS/Android ; autorisation distincte avant tout transfert Officielle"
     },
     {
       "id": 37,
