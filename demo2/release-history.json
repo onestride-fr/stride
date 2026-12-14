@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.85",
+  "currentVersion": "1.0.86",
   "entries": [
+    {
+      "version": "1.0.86",
+      "displayVersion": "1.0.86",
+      "summary": [
+        "Le Coach peut proposer un repère de progression à la maison après deux séances comparables. Une hausse de poids reste facultative et n’est suggérée que si un petit incrément figure dans l’inventaire."
+      ]
+    },
     {
       "version": "1.0.85",
       "displayVersion": "1.0.85",
