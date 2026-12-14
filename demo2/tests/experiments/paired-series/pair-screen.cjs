@@ -40,6 +40,8 @@ function mount(root,store,options){
    message.textContent=r.ok?r.action==='ordinary'?'Bloc terminé en alternance : reprends en séries séparées.':r.action==='stop'?'Séance interrompue. Aucune série supplémentaire.':'':
     errors[r.reason]||'Action non appliquée. Vérifie la séance.';
    await paint(true);
+   if(r.ok&&['complete','ordinary'].includes(r.action))options?.onOrdinary?.();
+   if(r.ok&&r.action==='stop')options?.onBlocked?.();
   }finally{working=false;}
  }
  async function paint(force=false){
@@ -97,7 +99,8 @@ function mount(root,store,options){
   }
   if(state.kind!=='paused')act(body,'pause','Mettre en pause',{type:'pause'});
   act(body,'leave','Passer en séries séparées',{type:'leave'});
-  act(body,'pain','Arrêter · douleur ou malaise',{type:'pain'});
+  act(body,'pain','Arrêter · douleur',{type:'pain'});
+  act(body,'symptom','Arrêter · malaise ou symptôme inhabituel',{type:'unusual_symptom'});
  }
  const ready=paint();
  const ticker=setInterval(()=>{if(!working)void paint();},200);

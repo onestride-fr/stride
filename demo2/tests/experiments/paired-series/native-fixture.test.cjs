@@ -1,0 +1,145 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),http=require('node:http'),{spawn}=require('node:child_process');
+const root=path.resolve(process.argv[2]);let offline=false;
+const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
+const srv=http.createServer((q,s)=>{if(offline){q.socket.destroy();return;}s.setHeader('Cache-Control','no-store');let p=path.join(root,new URL(q.url,'http://127.0.0.1').pathname);if(p.endsWith('/'))p+='index.html';if(!p.startsWith(root+'/')||!fs.existsSync(p)||!fs.statSync(p).isFile()){s.writeHead(404).end();return} s.setHeader('content-type',mime[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(s)});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function seed(){
+ const now=Date.now(),gym='Salle fictive',settings={};
+ gyms[gym]={present:['bike','walkmill','pal','dead','leg','ham','hip','dbshoulder','dblateral','hammercurl','triext','dbpress','dbrow'],absent:['press','row','lowrow','cablepress']};
+ d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings,active:null,focus:'muscle',secondary:[],level:'advanced',preferredFrequency:2,birthDate:'1988-01-01',gym,coachScreen:'none',lastDuration:60,readiness:[],strideGymConfirmed:true,strideGoalsConfirmed:true};
+ profiles={current:'pair-fixture',items:{'pair-fixture':{id:'pair-fixture',name:d.name,data:d},witness:{name:'Témoin fictif',data:{history:[]}}}};
+ const p=strideProgramDraft(8,2,null,now-21*86400000,'native-cycle');p.completed=4;d.program=p;
+ const before=coachPrescription(60,p,now);
+ const reps=k=>Number(before.details[k].reps.match(/[0-9]+/g).at(-1));
+ for(const ago of [12,8]){
+  const end=now-ago*86400000;
+  d.history.push({programId:p.id,gym,start:end-3600000,end,originalPrescription:structuredClone(before.details),
+   feedback:{fatigue:'normal',difficulty:'normal'},logs:['dbpress','dbrow'].flatMap(k=>Array.from({length:before.details[k].sets},(_,i)=>({k,gym,kg:k==='dbpress'?20:16,reps:reps(k),setNumber:i+1,status:'complete',feel:'normal',date:end})))});
+ }
+ show('home');document.querySelector('#duration').value='60';await start();
+ const a=d.active,i=a.plan.indexOf('dbpress');if(i<0||a.plan[i+1]!=='dbrow')throw Error('bloc absent du plan généré');
+ // Simulate arriving at the first movement of the pair after warm-up.
+ a.i=i;a.s=0;a.rest=0;persistProfiles();show('train');
+ return {i,plan:a.plan,dose:a.prescription,history:d.history,progress:p.completed};
+}
+(async()=>{
+ await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+ const port=19996,dir=fs.mkdtempSync('/tmp/onestride-pair-native-');
+ const child=spawn(path.resolve('local-browser/chrome-headless-shell-linux64/chrome-headless-shell'),[
+  '--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port='+port,'--user-data-dir='+dir,
+  '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost','about:blank'],{stdio:'ignore'});
+ try{
+ let tab;
+ for(let i=0;i<80;i++){try{tab=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page');if(tab)break;}catch{}await sleep(100)}assert(tab);
+ const ws=new WebSocket(tab.webSocketDebuggerUrl);require('node:events').setMaxListeners(0,ws);await new Promise(r=>ws.onopen=r);
+ let idx=0;const ask=(method,params={})=>new Promise((resolve,reject)=>{const id=++idx,f=e=>{const m=JSON.parse(e.data);if(m.id!==id)return;ws.removeEventListener('message',f);m.error?reject(m.error):resolve(m.result)};ws.addEventListener('message',f);ws.send(JSON.stringify({id,method,params}));});
+ const ev=async expression=>{const v=await ask('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(v.exceptionDetails)throw Error(JSON.stringify(v.exceptionDetails));return v.result.value;};
+ const errors=[];ws.onmessage=(e)=>{const n=JSON.parse(e.data);if(n.method==='Runtime.exceptionThrown')errors.push(n.params.exceptionDetails.exception?.description||n.params.exceptionDetails.text);};
+ await ask('Page.enable');await ask('Runtime.enable');
+ await ask('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});
+ ws.addEventListener('message',async evt=>{
+  const m=JSON.parse(evt.data);if(m.method!=='Fetch.requestPaused')return;
+  const {requestId,request}=m.params,allow=new URL(request.url).hostname==='127.0.0.1';
+  await ask(allow?'Fetch.continueRequest':'Fetch.failRequest',allow?{requestId}:{requestId,errorReason:'BlockedByClient'}).catch(()=>{});
+ });
+ await ask('Page.addScriptToEvaluateOnNewDocument',{source:"{const real=Date.now.bind(Date);Date.now=()=>real()+Number(sessionStorage.getItem('pair-test-clock')||0);}"});
+ await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ const uri='http://127.0.0.1:'+srv.address().port+'/';
+ const wait=async q=>{for(let i=0;i<130;i++){if(await ev(q))return;await sleep(100);}throw Error('Délai : '+q);};
+ const nav=async()=>{await ask('Page.navigate',{url:uri});await wait("document.readyState==='complete' && typeof pairNativeFixture==='object'")};
+ const clk=async ms=>ev('sessionStorage.setItem("pair-test-clock",String(Number(sessionStorage.getItem("pair-test-clock")||0)+'+ms+'))');
+ const press=x=>ev('document.querySelector('+JSON.stringify(x)+').click()');
+ const head=x=>wait("document.querySelector('[data-pair-heading]')?.textContent.includes("+JSON.stringify(x)+")");
+ const record=()=>ev("JSON.stringify(d.active.logs)");
+ const log=async(n,kg)=>ev("(()=>{const form=document.querySelector('[data-pair-view] form');form.elements.reps.value="+n+";form.elements.kg.value="+kg+";form.requestSubmit();form.requestSubmit();})()");
+ await nav();
+ await wait("navigator.serviceWorker && !!navigator.serviceWorker.controller");
+ await wait("caches.match('./stride-pair-native-fixture.js?v=1').then(Boolean)");
+ const baseline=await ev('('+seed.toString()+')()');
+ await wait("!!document.querySelector('[data-stride-pair-offer]')");
+ const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.114';persistProfiles();show('train');return same;})()");
+ assert.equal(oldProtected,true);
+ const stock=await ev('JSON.stringify(pairNativeFixture.get())');
+ assert(await ev("!!document.getElementById('strideWorkSetAction')&&!d.active.coachPair"));
+ await press('[data-stride-pair-offer]');
+ await ev("[...document.querySelectorAll('.stride-pair-offer button')].find(x=>x.textContent.includes('Garder')).click()");
+ assert.equal(await ev('JSON.stringify(pairNativeFixture.get())'),stock);
+ await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');
+ await head('Développé');assert(await ev("!document.getElementById('strideWorkSetAction')"));
+ // Two tabs view the same active revision and submit simultaneously.
+ // One profile/exercise set must be stored, regardless of which wins.
+ const target=await ask('Target.createTarget',{url:uri});
+ const second=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.id===target.targetId);
+ assert(second);
+ const ws2=new WebSocket(second.webSocketDebuggerUrl);
+ await new Promise(r=>ws2.onopen=r);
+ let id2=0;
+ const ask2=(method,params={})=>new Promise((resolve,reject)=>{
+  const id=++id2,f=e=>{const m=JSON.parse(e.data);if(m.id!==id)return;ws2.removeEventListener('message',f);m.error?reject(m.error):resolve(m.result)};
+  ws2.addEventListener('message',f);ws2.send(JSON.stringify({id,method,params}));
+ });
+ const ev2=async expression=>{const v=await ask2('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(v.exceptionDetails)throw Error(JSON.stringify(v.exceptionDetails));return v.result.value};
+ for(let i=0;i<80;i++){if(await ev2("document.readyState==='complete'&&typeof window.pairNativeFixture==='object'"))break;await sleep(100)}
+ await ev2('show("train")');
+ for(let i=0;i<80;i++){if(await ev2("!!document.querySelector('[data-pair-view] form')"))break;await sleep(100)}
+ await Promise.all([log(10,22),ev2("(()=>{const form=document.querySelector('[data-pair-view] form');form.elements.reps.value=10;form.elements.kg.value=22;form.requestSubmit();})()")]);
+ await wait("JSON.parse(localStorage.getItem(profileKey)).items['pair-fixture'].data.active.logs.length===1");
+ await sleep(200);
+ assert(await ev("JSON.parse(localStorage.getItem(profileKey)).items['pair-fixture'].data.active.logs.length===1"));
+ ws2.close();await ask('Target.closeTarget',{targetId:target.targetId});
+ await nav();await ev('show("train")');await head('Transition');const previous=await record();
+ assert.equal(JSON.parse(previous).length,1);await ev('log()');assert.equal(await record(),previous);
+ // Genuine offline reload: the server closes incoming sockets; the shell
+ // and prototype bundle must both be loaded from the local service worker.
+ offline=true;await nav();await ev('show("train")');await head('Transition');
+ assert.equal(await record(),previous);
+ assert(await ev("document.querySelector('[data-pair-action=continue]').disabled"));
+ await clk(31000);await wait("!document.querySelector('[data-pair-action=continue]').disabled");
+ await press('[data-pair-action=continue]');await head('Tirage');
+ await log(9,18);await head('Récupération');
+ assert.deepEqual(JSON.parse(await record()).map(l=>[l.k,l.reps,l.kg,l.repetitionBasis]),[['dbpress',10,22,'total'],['dbrow',9,18,'per_side']]);
+ await clk(91000);await wait("!document.querySelector('[data-pair-action=continue]').disabled");
+ await press('[data-pair-action=continue]');await head('Développé');
+ await press('[data-pair-action=leave]');
+ await wait("document.querySelector('[data-pair-view] h2')?.textContent.includes('séries séparées')");
+ const noStation=await record();
+ const inRoom=await ev('structuredClone(gyms[gymName()])');
+ await ev('pairNativeFixture.inventory('+JSON.stringify(inRoom.present.filter(k=>k!=='dbrow'))+','+JSON.stringify([...inRoom.absent,'dbrow'])+')');
+ await press('[data-pair-action=separate]');
+ await wait("document.querySelector('[data-pair-message]')?.textContent.includes('vérifier')");
+ assert.equal(await record(),noStation);
+ await ev('pairNativeFixture.inventory('+JSON.stringify(inRoom.present)+','+JSON.stringify(inRoom.absent)+')');
+ await press('[data-pair-action=separate]');
+ await wait("!!document.getElementById('strideWorkSetAction')");
+ const after=await ev('pairNativeFixture.get()');
+ assert(!after.active.coachPair&&!after.active.coachPairReview&&after.active.pairLeftAt);
+ assert.equal(after.active.i,baseline.i);assert.equal(after.active.s,1);assert.equal(after.active.pendingSets.dbrow,1);
+ assert.deepEqual(after.active.plan,baseline.plan);assert.deepEqual(after.active.prescription,baseline.dose);
+ assert.deepEqual(after.history,baseline.history);assert.equal(after.program.completed,baseline.progress);
+ assert(await ev("!document.querySelector('[data-stride-pair-offer]')&&JSON.parse(localStorage.getItem(profileKey)).items.witness.data.history.length===0"));
+ offline=false;await nav();
+ assert.deepEqual(await ev('pairNativeFixture.get()'),after);
+ for(const [action,reason] of [['pain','pain'],['symptom','unusual_symptom']]){
+  const prior=await ev('('+seed.toString()+')()');
+  await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+  await press('[data-pair-action='+action+']');
+  await wait("!!document.querySelector('[data-stride-pair-finish]')");
+  const stopped=await ev('pairNativeFixture.get()');
+  assert.equal(stopped.active.logs.length,0);
+  assert(stopped.active.partial&&stopped.active.rest===0&&stopped.active.pairStopReason===reason);
+  assert(await ev("strideInterruptedForHealth(d.active)"));
+  assert.equal(stopped.painExcluded?.includes('dbpress')||false,reason==='pain');
+  if(reason==='unusual_symptom')assert.equal(await ev('readinessState().level'),'stop');
+  await press('[data-stride-pair-finish]');
+  assert(await ev("!document.querySelector('#feedbackdialog button[onclick=\"resumeStopped()\"]')"));
+  const stoppedLog=await ev("commitFeedback();({count:d.history.length,last:d.history.at(-1),resume:strideCanResume(d.history.at(-1)),done:d.program.completed})");
+  assert.equal(stoppedLog.count,prior.history.length+1);
+  assert.equal(stoppedLog.done,prior.progress);
+  assert.equal(stoppedLog.last.pairStopReason,reason);assert.equal(stoppedLog.last.logs.length,0);
+  assert.equal(stoppedLog.resume,false);
+ }
+ assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,offlineReload:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,synthetic:true}));
+ }finally{child.kill();srv.close()}
+})().catch(err=>{console.error(err);process.exitCode=1;});

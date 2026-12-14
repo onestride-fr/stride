@@ -99,7 +99,7 @@ function apply(active,e,eligible){
   const remaining=step.remaining;
   let index=remaining.length?pair.KEYS.indexOf(remaining[0].key):2;
   for(const x of remaining.slice(1))data.pendingSets[x.key]=x.nextSet-1;
-  delete data.coachPair;data.i=meta.index+index;data.s=index<2?next.done[index]:0;data.rest=0;
+  delete data.coachPair;data.i=meta.index+index;data.s=index<2?next.done[index]:0;data.rest=0;data.pairLeftAt=e.now;
   return {ok:true,active:data,action:step.action,remaining,needsReview:true};
  }
  data.i=meta.index+next.next;data.s=next.done[next.next];

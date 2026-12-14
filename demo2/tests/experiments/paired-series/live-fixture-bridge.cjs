@@ -16,6 +16,11 @@ function isolatedProfileStore(api){
   return {version,active:structuredClone(cur.active)};
  }
  function compareAndSet(version,active){
+  // If the caller shares storage between tabs, use its lock and recheck
+  // inside it. The standalone in-memory fixture can run synchronously.
+  return typeof api.withLock==='function'?api.withLock(()=>commit(version,active)):commit(version,active);
+ }
+ function commit(version,active){
   const first=seen.get(version);seen.delete(version);
   if(!first||!active)return false;
   const cur=api.read();
@@ -27,7 +32,14 @@ function isolatedProfileStore(api){
    const k=first.active.plan[first.active.i],at=active.stoppedAt;
    if(!pair.KEYS.includes(k)||!Number.isSafeInteger(at))return false;
    const reason=active.pairStopReason==='pain'?'pain':'restriction';
-   data.active={...active,skipEvents:[...(active.skipEvents||[]),{k,reason,date:at,completed:active.s}]};
+   const symptom=active.pairStopReason==='unusual_symptom';
+   const note=symptom?'Malaise ou symptôme inhabituel signalé pendant la séance.':'Douleur signalée pendant la séance.';
+   data.active={...active,skipEvents:[...(active.skipEvents||[]),{k,reason,date:at,completed:active.s,note}]};
+   if(symptom&&typeof api.dayKey==='function'){
+    const day=api.dayKey(at),readiness=Array.isArray(data.readiness)?data.readiness:[];
+    const prior=readiness.findLast(e=>e.day===day)||{day,sleep:null,sleepQuality:'unknown',stress:'unknown',energy:'unknown',soreness:'unknown'};
+    data.readiness=[...readiness.filter(e=>e.day!==day),{...prior,symptoms:'yes'}];
+   }
    if(reason==='pain')data.painExcluded=[...new Set([...(data.painExcluded||[]),k])];
   }
   // Serialize just once into the app's local profile record. Do not invoke
