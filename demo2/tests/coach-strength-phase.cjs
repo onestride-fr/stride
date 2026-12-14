@@ -5,14 +5,22 @@ const a=html.indexOf('const strideStrengthPhaseAnchors='),b=html.indexOf('functi
 assert(a>0&&b>a);
 let phase='progress',young=false,home=false,fatigue=false,caution=false,sport=false,event='none',evidence='load',history=[];
 const d={level:'advanced'},now=Date.UTC(2026,11,14,12),day=86400000;
-const p={id:'f',focus:'strength',frequency:3},opts={strength:true,factor:1};
+const p={id:'f',focus:'strength',frequency:3,started:now-24*day},opts={strength:true,factor:1};
 const health=require('./coach-history-source.cjs')(html),{inspect}=require(path.resolve(root,'stride-coach-safety.js'));
 const core=vm.runInNewContext(health+html.slice(a,b)+'\nstrideStrengthPhaseCandidate',{
  d,strideJunior:()=>young,strideAtHome:()=>home,cyclePhase:()=>({phase}),hardFatigue:()=>fatigue,readinessState:()=>({factor:caution?.75:1}),
  externalExposure:()=>({hard:sport}),eventContext:()=>({stage:event}),strideProgressionDecision:()=>({state:evidence}),
  localDay:t=>new Date(t).toISOString().slice(0,10),recordedSessions:()=>history,gymName:()=>'Studio',strideCoachHealth:inspect
 });
-assert.equal(core(p,'press',now,opts),'start');
+const first = (ago,patch={})=>({gym:'Studio',programId:'f',end:now-ago*day,feedback:{difficulty:'normal'},originalPrescription:{press:{sets:3,reps:'6–8'}},
+ logs:[1,2,3].map(()=>({k:'press',reps:8,kg:40,feel:'easy',status:'complete'})), ...patch});
+assert.equal(core(p,'press',now,opts),'');
+history=[first(8),first(4)];assert.equal(core(p,'press',now,opts),'start');
+for(const patch of [{programId:'old'},{programId:null},{end:now-25*day},{originalPrescription:{}},
+ {originalPrescription:{press:{sets:3,reps:'8–12'}}},{originalPrescription:{press:{sets:4,reps:'6–8'}}}]){
+ history=[first(8,patch),first(4)];assert.equal(core(p,'press',now,opts),'');
+}
+history=[first(8),first(4)];
 for(const [profile,key,o] of [
  [{...p,frequency:1},'press',opts],[{...p,trial:true},'press',opts],[{...p,onceKind:'upperA'},'press',opts],
  [{...p,focus:'muscle'},'press',opts],[p,'plank',opts],[p,'press',{...opts,protectRecent:true}],[p,'press',{...opts,chooseTraining:true}],[p,'press',{...opts,factor:.5}],
@@ -25,10 +33,10 @@ for(const key of ['young','home','fatigue','caution','sport']){
 sport=false;event='taper';assert.equal(core(p,'press',now,opts),'');event='none';
 d.level='regular';assert.equal(core(p,'press',now,opts),'');d.level='advanced';
 evidence='reference';assert.equal(core(p,'press',now,opts),'');
-const record={gym:'Studio',programId:'f',end:now-3*day,feedback:{difficulty:'normal'},originalPrescription:{press:{sets:3,strengthPhase:'start'}},logs:[1,2,3].map(()=>({k:'press',reps:6,kg:40,feel:'normal',status:'complete'}))};
+const record={gym:'Studio',programId:'f',end:now-3*day,feedback:{difficulty:'normal'},originalPrescription:{press:{sets:3,reps:'5–7',strengthPhase:'start'}},logs:[1,2,3].map(()=>({k:'press',reps:6,kg:40,feel:'normal',status:'complete'}))};
 history=[record];assert.equal(core(p,'press',now,opts),'continue');
 for(const patch of [{partial:true},{gym:'Autre'},{programId:'autre'},{feedback:{difficulty:'normal',interpretation:{pain:true}}},
- {logs:record.logs.slice(1)},{end:now-22*day},{skipEvents:[{k:'press',reason:'pain'}]}]){
+ {logs:record.logs.slice(1)},{originalPrescription:{press:{sets:3,strengthPhase:'start',reps:'5–7 par côté'}}},{end:now-22*day},{skipEvents:[{k:'press',reason:'pain'}]}]){
  history=[{...record,...patch}];assert.equal(core(p,'press',now,opts),'');
 }
 const noSet=(age,extra={})=>({...record,end:now-age*day,logs:[],skipEvents:[{k:'press',reason:'abandon'}],...extra});

@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.111",
+  "currentVersion": "1.0.112",
   "entries": [
+    {
+      "version": "1.0.112",
+      "displayVersion": "1.0.112",
+      "summary": [
+        "Force : le Coach ne propose un bloc plus court que si deux séances comparables du programme actuel le justifient. Des séries d’un ancien programme ou sans prescription vérifiable restent dans le journal, mais ne déclenchent pas ce changement."
+      ]
+    },
     {
       "version": "1.0.111",
       "displayVersion": "1.0.111",
