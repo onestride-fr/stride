@@ -44,3 +44,4 @@ require('./coach-aerobic.cjs');
 require('./coach-strength-phase.cjs');
 require('./coach-progression-attempt.cjs');
 require('./coach-sport-core.cjs');
+require('./coach-hiking.cjs');

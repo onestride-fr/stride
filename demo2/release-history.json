@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.96",
+  "currentVersion": "1.0.97",
   "entries": [
+    {
+      "version": "1.0.97",
+      "displayVersion": "1.0.97",
+      "summary": [
+        "En salle, une préparation randonnée privilégie la marche sur tapis confirmé et du renforcement des jambes, sans pente imposée. L’activité réelle sur le terrain reste distincte."
+      ]
+    },
     {
       "version": "1.0.96",
       "displayVersion": "1.0.96",
