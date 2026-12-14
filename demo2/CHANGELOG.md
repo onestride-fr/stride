@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.169
+
+- En salle, l’aperçu peut proposer une répétition de plus à la même charge sur certains exercices du cycle Force, si tes séances comparables montrent une progression. Rien ne change automatiquement dans ta séance.
+
 ## V1.0.168
 
 - L’échauffement et le retour au calme restent proposés. Passer ou écourter ces phases ne place plus une séance en « partielle » si tout le travail principal est terminé. Le Journal indique les phases passées et la durée réellement effectuée.

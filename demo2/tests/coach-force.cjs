@@ -28,8 +28,27 @@ for(const weeks of [4,5,6,8,12]){
  assert.equal(engine.decideFromHistory({...input,history:[...input.history,cross]}),null);
  total++;
 }
-assert.match(read('index.html'),/src="\.\/stride-coach-force\.js\?v=1"/);
-assert.match(read('sw.js'),/['"]\.\/stride-coach-force\.js\?v=1['"]/);
+const url=read('index.html').match(/src="(\.\/stride-coach-force\.js\?v=\d+)"/)?.[1];
+assert(url,'Le module Force doit être chargé avec une version');
+assert(read('sw.js').includes("'"+url+"'"),'Le cache doit contenir l’URL exacte du module Force');
+assert.equal(typeof engine.forceRoleAdvice,'function');
+const roleRows=(role,rEnd,rStart)=>[
+ [12,'force',role==='force'?rStart:5],[9,'technique',role==='technique'?rStart:8],
+ [5,'force',role==='force'?rEnd:6],[2,'technique',role==='technique'?rEnd:9]
+].map(([d,r,reps])=>({end:t-d*day,gym:'gym',programId:'cycle',sessionKind:r==='force'?'upperA':'upperB',
+ feedback:{difficulty:'normal',fatigue:'normal'},originalPrescription:{press:{sets:3,reps:r==='force'?'5–7':'8–10',strideForceRole:r}},
+ logs:[1,2,3].map(setNumber=>({k:'press',gym:'gym',kg:r==='force'?24:20,reps,status:'complete',feel:'normal',setNumber}))}));
+for(const [role,a,b] of [['force',5,6],['technique',8,9]]){
+ const input={key:'press',gym:'gym',now:t,program:{id:'cycle',started:t-35*day},
+  dose:{sets:3,reps:role==='force'?'5–7':'8–10',strideForceRole:role},
+  history:roleRows(role,b,a),dayKey:ts=>new Date(ts).toISOString().slice(0,10),comparable:h=>!h.partial,
+  healthSignal:h=>h.logs.some(l=>l.feel==='pain')};
+ const x=engine.forceRoleAdvice(input);
+ assert.equal(x.state,'reps');assert.equal(x.target,b+1);
+ input.history[3].logs[0].feel='pain';
+ assert.equal(engine.forceRoleAdvice(input).state,'recover');
+ total+=3;
+}
 console.log('Coach Force Salle : '+total+' assertions directes, branchement et cache vérifiés.');
 const orderCode=read('index.html').split('function stridePrioritizeStrengthBlock(')[1]?.split('function strideRouteOrdered(')[0];
 assert(orderCode);
