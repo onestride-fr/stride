@@ -91,3 +91,5 @@ require('./coach-home-lunge.cjs');
 require('./coach-ppl-barbell.cjs');
 
 require('./coach-station-memory.cjs');
+
+require('./coach-home-fat-rhythm.cjs');

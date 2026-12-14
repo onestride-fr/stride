@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.131
+
+- En Démo, déclarer cinq à sept jours libres à domicile pour un objectif de perte de masse grasse ne produit plus cinq à sept séances exigeantes : en mode classique, trois sont structurées et les autres sont des récupérations légères facultatives. Cela ne change ni l’historique ni une séance en cours.
+
 ## V1.0.130
 
 - En Démo, lors d’une nouvelle séance, les charges mémorisées sur une machine sont préremplies seulement dans la même salle. Une charge connue dans une autre salle reste visible à titre de repère sans être copiée, et les charges libres ainsi que les séances déjà commencées gardent leur fonctionnement.
