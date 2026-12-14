@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14T12:22:00Z",
-  "demo": "1.0.160 r213",
-  "coach": "0.3.111",
+  "date": "2026-12-14T13:51:00Z",
+  "demo": "1.0.162 r215",
+  "coach": "0.3.113",
   "rows": [
     {
       "id": 1,
@@ -114,20 +114,20 @@
     {
       "id": 13,
       "title": "Stratégie de programmation",
-      "percent": 71,
-      "built": "Salle : priorité musculaire conservée malgré un léger décalage d’horaire ; Haut/Bas éligible sur cinq créneaux ; Corps entier alterné sur deux semaines à trois créneaux",
-      "live": "Démo 1.0.160 : recalcul sans bouton pour les programmes Salle de trois ou cinq créneaux éligibles, jamais commencés.",
-      "tests": "351 cycles fictifs et neuf cas Chromium séparés ; plus de travail postérieur à trois créneaux sans perte de la couverture hebdomadaire du squat dans ce banc",
-      "next": "Valider le compromis à deux créneaux, puis élargir les stratégies spécialisées"
+      "percent": 72,
+      "built": "Salle : priorité explicite conservée après un léger décalage d’horaire ; Haut/Bas éligible sur cinq créneaux ; Corps entier alterné à deux ou trois créneaux",
+      "live": "Démo 1.0.161 : recalcul sans bouton des cycles jamais commencés éligibles ; à deux, le mouvement de flexion du genou reste prioritaire s’il manque dans la séance précédente attendue",
+      "tests": "351 cycles fictifs. Dans les deux familles à deux créneaux, travail postérieur de 144 à 201 semaines sur 216 ; squat présent sur 216 semaines avant et après",
+      "next": "Étendre les stratégies spécialisées et poursuivre la validation sur le terrain"
     },
     {
       "id": 14,
       "title": "Niveaux sportifs",
-      "percent": 50,
-      "built": "La différence ne tient plus seulement aux séries : deux accents distincts en Expérimenté sur le périmètre couvert",
-      "live": "Démo : nouveau programme avancé en salle, quatre ou cinq créneaux éligibles",
-      "tests": "Comparaisons Régulier / Expérimenté, ancien programme intact, témoins sans matériel et sans effet lié au genre",
-      "next": "Étendre la différenciation à d’autres objectifs et niveaux ; Expert non intégré"
+      "percent": 53,
+      "built": "Dose par exercice dissociée du niveau par une préférence facultative ; activité générale et expérience muscu distinctes dans un prototype séparé",
+      "live": "Démo 1.0.162 : Profil, préférence de séries en salle. Sans réglage, fonctionnement inchangé",
+      "tests": "360 situations chacune avec trois choix ; 28 cas Débutant avec une troisième série sur un mouvement, 70 cas Expérimenté adaptés avec le choix deux. Test Chromium : aperçu et lancement identiques, séance ouverte intacte",
+      "next": "Adapter plus automatiquement le volume au mouvement, au budget hebdomadaire et aux performances ; profil multisignal non déployé"
     },
     {
       "id": 15,
@@ -169,10 +169,10 @@
       "id": 19,
       "title": "Récupération et adaptation",
       "percent": 62,
-      "built": "Conseils après effort concurrent, et maintien d’une séance haute compatible après effort jambes sans couper les garde-fous",
-      "live": "Démo 1.0.151 et suivantes, cas ciblés de vélo, course ou marche",
-      "tests": "1 944 profils, 6 480 prescriptions, 81 séances du haut restaurées et 14 tests d’interface",
-      "next": "Étendre aux activités mixtes sans hypothèses sur les groupes sollicités"
+      "built": "Conseils après effort concurrent ; prototype distinct pour travail, marche, trajets vélo classiques ou assistés, sport et effort inhabituel",
+      "live": "Démo : cas ciblés de vélo, course ou marche ; habitudes liées au travail et déplacements encore hors application",
+      "tests": "1 944 profils, 6 480 prescriptions, 81 séances du haut restaurées et 14 tests d’interface ; garde en prototype contre les réductions automatiques",
+      "next": "Relier la récupération à l’effort ressenti et à l’historique ; ne rien déduire du seul niveau d’assistance"
     },
     {
       "id": 20,
@@ -223,10 +223,10 @@
       "id": 25,
       "title": "Profils fictifs",
       "percent": 65,
-      "built": "Générateurs niveaux, âges, équipements et contextes",
-      "live": "Sans profils réels",
-      "tests": "Grilles représentatives et cas critiques",
-      "next": "Plus de profils combinant plusieurs sports, âge, contraintes et reprise"
+      "built": "Générateurs par âge, niveau et matériel ; premiers cas croisant travail assis, trajets actifs et pratique sportive",
+      "live": "Aucun profil réel utilisé",
+      "tests": "Grilles représentatives ; cas contrastés du prototype non intégré",
+      "next": "Étendre aux combinaisons métier, fréquence, durée, intensité, assistance et expérience muscu"
     },
     {
       "id": 26,
@@ -322,10 +322,10 @@
       "id": 36,
       "title": "Déploiement réel",
       "percent": 90,
-      "built": "Publication du Coach limitée à la Démo et contrôle de la version servie.",
-      "live": "Démo 1.0.160 r213, Coach 0.3.111 ; aucun changement du Coach sur l’Officielle.",
-      "tests": "13 ressources publiques exactes et neuf cas Chromium rejoués sur la préparation vérifiée",
-      "next": "Validation physique iOS/Android ; autorisation distincte avant tout transfert Officielle"
+      "built": "Contrôle du build public sur la Démo et préparation séparée de tout transfert",
+      "live": "Démo 1.0.162 r215, Coach 0.3.113 ; moteur de l’Officielle inchangé",
+      "tests": "13 ressources publiques exactes ; parcours Profil, aperçu et reprise Chromium rejoué",
+      "next": "Validation sur appareils réels ; aucun transfert sans feu vert"
     },
     {
       "id": 37,
