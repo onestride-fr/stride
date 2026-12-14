@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T17:51:53Z",
+  "date": "2026-12-14T19:05:00Z",
   "rows": [
     {
       "id": 1,
@@ -15,11 +15,11 @@
       "id": 2,
       "title": "Protection contre les pertes de données",
       "percent": null,
-      "built": "Un correctif de restauration locale est en préparation.",
-      "live": "Aucun correctif de restauration encore déployé.",
-      "tests": "Premier défaut reproduit et correctif vérifié en environnement fictif.",
-      "next": "Tester les interruptions, la saturation du stockage et le changement de téléphone. Afficher un succès uniquement après enregistrement confirmé.",
-      "blocker": "Validation complète de la version de Démo avant publication."
+      "built": "La restauration locale conserve les données précédentes si l’enregistrement échoue.",
+      "live": "Correctif vérifié sur la Démo 1.0.165 r218. Officielle inchangée.",
+      "tests": "Cinq cas unitaires et essai navigateur sur données fictives, dont stockage plein.",
+      "next": "Tester les autres interruptions, puis la restauration lors d’un changement d’appareil.",
+      "blocker": "Aucun blocage confirmé pour ce correctif."
     },
     {
       "id": 3,
@@ -85,10 +85,10 @@
       "id": 9,
       "title": "Fonctionnement hors ligne",
       "percent": null,
-      "built": "Pas de réalisation vérifiée dans ce suivi.",
-      "live": "Aucune livraison attribuée à ce chapitre.",
-      "tests": "Aucun résultat publié dans ce suivi.",
-      "next": "Vérifier le démarrage, les séances, le journal, les mesures et la reprise avant resynchronisation.",
+      "built": "Parcours de restauration locale vérifié sans réseau après mise à jour.",
+      "live": "Restauration locale corrigée sur la Démo 1.0.165 r218.",
+      "tests": "Redémarrage hors ligne et retour à la version précédente vérifiés en navigateur isolé.",
+      "next": "Tester la séance complète, la resynchronisation et les appareils physiques.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
@@ -135,20 +135,20 @@
       "id": 14,
       "title": "Tests et non-régressions",
       "percent": null,
-      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "built": "Deux tests de restauration versionnés : cas unitaires et parcours navigateur avec cache.",
       "live": "Aucune livraison attribuée à ce chapitre.",
-      "tests": "Aucun résultat publié dans ce suivi.",
-      "next": "Construire une suite de vérifications avec profils fictifs et intégrer les contrôles critiques à la publication.",
+      "tests": "Les cas ciblés passent sur des profils fictifs. Publication et contenu servis vérifiés.",
+      "next": "Étendre ces vérifications à l’ensemble de l’application et aux interactions entre écrans.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
       "id": 15,
       "title": "Organisation et livraison",
       "percent": null,
-      "built": "Suivi public des 15 chapitres préparé.",
-      "live": "Aucune livraison attribuée à ce chapitre.",
-      "tests": "Aucun résultat publié dans ce suivi.",
-      "next": "Renseigner les résultats par chapitre et vérifier le suivi sur le Lab après sa publication.",
+      "built": "Tableau distinct de 15 chapitres et premier lot de fiabilité vérifié.",
+      "live": "Premier correctif sur la Démo uniquement ; Coach inchangé.",
+      "tests": "Build et ressources publiques comparés. Retour en arrière vérifié en environnement isolé.",
+      "next": "Maintenir ce suivi séparé du Coach et distinguer tests navigateur et appareils physiques.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     }
   ]
