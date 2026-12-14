@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.58
+
+- Le Coach repère davantage d’expressions de gêne, de limitation ou de consigne d’arrêt. Un antécédent clairement ancien ne déclenche pas automatiquement un blocage et ne vaut pas autorisation médicale.
+
 ## V1.0.57
 
 - Le Coach distingue une barre de tirage confirmée d’une machine de tirage confirmée. Pour un nouvel exercice, il peut préférer une poulie haute dont le matériel est confirmé. Si tu as déjà tes repères sur la machine, il les garde ; les charges des deux variantes restent distinctes.

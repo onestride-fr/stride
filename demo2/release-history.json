@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.57",
+  "currentVersion": "1.0.58",
   "entries": [
+    {
+      "version": "1.0.58",
+      "displayVersion": "1.0.58",
+      "summary": [
+        "Le Coach repère davantage d’expressions de gêne, de limitation ou de consigne d’arrêt. Un antécédent clairement ancien ne déclenche pas automatiquement un blocage et ne vaut pas autorisation médicale."
+      ]
+    },
     {
       "version": "1.0.57",
       "displayVersion": "1.0.57",

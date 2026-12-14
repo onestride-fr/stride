@@ -35,9 +35,11 @@ assert.equal(inspect("J’avais mal il y a 2 ans, maintenant j’ai encore mal")
 assert.equal(inspect('a'.repeat(2001)).blocked,true);
 const html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
 const sw=fs.readFileSync(path.resolve(root,'sw.js'),'utf8');
-assert.match(html,/stride-coach-safety\.js\?v=2/);
-assert.match(sw,/stride-coach-safety\.js\?v=2/);
+assert.match(html,/stride-coach-safety\.js\?v=3/);
+assert.match(sw,/stride-coach-safety\.js\?v=3/);
 assert.match(html,/function saveGoals\(mode='default'\).*?strideCoachHealthNotice.*?alert\(safetyNotice\);return;/);
 assert.match(html,/function strideBuildOncePrescription[^]*?noteGuard[^]*?reason:'safety'/);
-assert.match(html,/\[strideCoachRevision,'0.3.9','0.3.8','0.3.7','0.3.6','0.3.5','0.3.4','0.3.3','0.3.2','0.3.1','0.3.0'\]/);
+assert.match(html,/\[strideCoachRevision,'0.3.10','0.3.9','0.3.8','0.3.7','0.3.6','0.3.5','0.3.4','0.3.3','0.3.2','0.3.1','0.3.0'\]/);
 console.log('Coach safety : '+n+' formulations et variantes, 4 cas limites, 5 vérifications d’intégration statique.');
+
+if(fs.existsSync(path.join(__dirname,'coach-health-phrases.cjs')))require('./coach-health-phrases.cjs');
