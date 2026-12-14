@@ -1922,7 +1922,7 @@ function strideUntouchedProgram(p){
 // Stable exercises for Full Body at three gym sessions:
  // one shared press plus alternating pulling and lower-body accents.
 function strideFullPairedContext(p){
- return p?.frequency===3&&!p.trial&&!p.onceKind&&
+ return (p?.frequency===2||p?.frequency===3)&&!p.trial&&!p.onceKind&&
   strideAge()>=18&&!strideAtHome()&&!strideProgramLayout(p)&&
   ['regular','advanced'].includes(d.level)&&['balanced','muscle'].includes(p.focus)&&
   (p.secondary||[]).every(k=>['balanced','muscle','maintenance'].includes(k))&&
@@ -1932,6 +1932,12 @@ function strideFullPairedContext(p){
 }
 function strideRecommendFullPaired(p){
  return strideFullPairedContext(p)&&['press','row','leg','lat','ham','hip'].every(k=>exercisePresent(k)&&safeAvailable(k));
+}
+function stridePairedKneeFirst(p,kind,now,opts={}){
+ if(kind!=='fullB'||p?.frequency!==2||strideRuntimeGymStrategy(p)!=='full-paired'||opts.futurePreview)return false;
+ return !recordedSessions().some(h=>h?.programId===p.id&&!h.once&&!h.supplemental&&!h.isSharedWorkout&&
+  h.sessionNumber===p.completed&&h.end>=now-5*86400000&&h.end<=now&&
+  h.logs.some(z=>z?.k&&movementPatterns[z.k]==='squat'&&strideSeriesLogged(z)&&z.feel!=='pain'));
 }
 function strideFullPairedTemplate(p,kind){
  if(!['fullA','fullB'].includes(kind)||strideRuntimeGymStrategy(p)!=='full-paired'||!strideFullPairedContext(p)||
@@ -2615,7 +2621,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.111';
+const strideCoachRevision='0.3.112';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -3167,7 +3173,12 @@ if(kind==='recovery'||kind==='endurance'){
  if(plan.length&&substitute){warnings.push(substitute);}
  if(!plan.length)warnings.push(aerobic?'Le temps choisi ne permet pas ce bloc cardio.':'Aucun appareil ou mouvement cardio compatible avec les restrictions dans cette salle. Vérifie le lieu et son matériel déclaré.');
  return {plan,details,kind,remaining,warnings,valid:!!plan.length,...(hiking&&plan.length?{name:'Marche · préparation randonnée'}:balancing?{name:'Endurance cardio'}:{}),...(plan.length?{}:{reason:aerobic?'volume_or_time':'equipment'})};}
-const template=sportTemplate(p,p.completed,sessionTemplate(p,p.completed),hikingSpecific);
+const pairedWeekTemplate=sportTemplate(p,p.completed,sessionTemplate(p,p.completed),hikingSpecific);
+// A skipped or interrupted first exposure may leave a two-slot week
+// without knee-dominant work. Keep the compatible leg station before hip
+// only in that case, without changing dose, the active session or history.
+const template=pairedWeekTemplate.includes('hip')&&pairedWeekTemplate.includes('leg')&&stridePairedKneeFirst(p,kind,now,opts)?
+ pairedWeekTemplate.map(k=>k==='hip'?'leg':k==='leg'?'hip':k):pairedWeekTemplate;
 let pool=resolveGymTemplate(template);
 const restrictedTemplate=!pool.length&&
  !!((d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length||p.onceNoArm)&&

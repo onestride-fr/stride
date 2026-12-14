@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.160",
+  "currentVersion": "1.0.161",
   "entries": [
+    {
+      "version": "1.0.161",
+      "displayVersion": "1.0.161",
+      "summary": [
+        "Le Corps entier alterné s’étend à deux créneaux éligibles. Si la dernière séance prévue n’a pas travaillé les jambes avec un mouvement de flexion du genou, le Coach garde ce mouvement prioritaire avant de varier. Il ne modifie pas une séance entamée."
+      ]
+    },
     {
       "version": "1.0.160",
       "displayVersion": "1.0.160",
