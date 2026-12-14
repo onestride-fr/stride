@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=process.argv[2]||path.resolve(__dirname,'..'),html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
+const read=n=>{const code=html.match(new RegExp('function '+n+'\\([^\\n]*?\\)\\{[\\s\\S]*?\\n\\}'))?.[0];assert(code,n);return code};
+const a=html.indexOf('const externalSportNames='),b=html.indexOf(';',a);assert(a>0&&b>a);
+const api=vm.runInNewContext(html.slice(a,b+1)+'\n'+['strideSportProgramLabel','strideCycleEvidenceMarkup','strideSetupProjection'].map(read).join('\n')+'\n;({strideSportProgramLabel,strideCycleEvidenceMarkup,strideSetupProjection})',{
+ E:{row:['Tirage horizontal']},esc:s=>s,chooseMethod:()=> 'lowerpriority',strideProgramDraft:(weeks,frequency)=>({weeks,frequency,total:weeks*frequency})});
+assert.equal(api.strideSportProgramLabel('hiking'),'Randonnée / marche longue');
+assert.equal(api.strideSportProgramLabel('general'),'Condition générale');
+assert.equal(api.strideSportProgramLabel('__proto__'),'Condition générale');
+for(const k of ['running','cycling','racket','team','ski'])assert.notEqual(api.strideSportProgramLabel(k),'Condition générale');
+assert.match(api.strideCycleEvidenceMarkup({comparable:[]}),/Pas encore assez/);
+assert.match(api.strideCycleEvidenceMarkup({comparable:[{k:'row',trend:'insufficient'}]}),/Pas encore assez/);
+assert.match(api.strideCycleEvidenceMarkup({comparable:[{k:'row',trend:'fatigue'}]}),/Difficulté répétée sur : Tirage horizontal/);
+assert.match(api.strideCycleEvidenceMarkup({comparable:[{k:'row',trend:'plateau'}]}),/Performances stables sur : Tirage horizontal/);
+const current={completed:24,focus:'glutes',weeks:8,frequency:4,total:32};
+const before=JSON.stringify(current),candidate=api.strideSetupProjection(current,4,3);
+assert.equal(candidate.total,25);assert.equal(candidate.weeks,4);assert.equal(candidate.frequency,3);assert.equal(candidate.method,'lowerpriority');assert.equal(JSON.stringify(current),before);
+assert.equal(api.strideSetupProjection(null,4,3).total,12);
+console.log('Coach clarté : noms sportifs, reprise des réglages et limites du bilan vérifiés.');

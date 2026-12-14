@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.104",
+  "currentVersion": "1.0.105",
   "entries": [
+    {
+      "version": "1.0.105",
+      "displayVersion": "1.0.105",
+      "summary": [
+        "La recommandation avant création distingue les entraînements des créneaux de récupération facultatifs, et nomme correctement la préparation randonnée. Le bilan explique quand il manque des données comparables."
+      ]
+    },
     {
       "version": "1.0.104",
       "displayVersion": "1.0.104",
