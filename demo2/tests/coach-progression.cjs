@@ -69,3 +69,5 @@ require('./coach-series-target.cjs');
 require('./coach-home-force.cjs');
 
 require('./coach-home-forecast.cjs');
+
+require('./coach-ppl-coverage.cjs');
