@@ -39,5 +39,5 @@ assert.match(html,/stride-coach-safety\.js\?v=1/);
 assert.match(sw,/stride-coach-safety\.js\?v=1/);
 assert.match(html,/function saveGoals\(mode='default'\).*?strideCoachHealthNotice.*?alert\(safetyNotice\);return;/);
 assert.match(html,/function strideBuildOncePrescription[^]*?noteGuard[^]*?reason:'safety'/);
-assert.match(html,/\[strideCoachRevision,'0.3.1','0.3.0'\]/);
+assert.match(html,/\[strideCoachRevision,'0.3.2','0.3.1','0.3.0'\]/);
 console.log('Coach safety : '+n+' formulations et variantes, 4 cas limites, 5 vérifications d’intégration statique.');
