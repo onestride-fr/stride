@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.138",
+  "currentVersion": "1.0.139",
   "entries": [
+    {
+      "version": "1.0.139",
+      "displayVersion": "1.0.139",
+      "summary": [
+        "En Démo, le Coach reconnaît davantage de formulations de reprise après une opération ou de prothèse articulaire. Il demande de vérifier les consignes de reprise, sans diagnostiquer ni proposer de rééducation."
+      ]
+    },
     {
       "version": "1.0.138",
       "displayVersion": "1.0.138",

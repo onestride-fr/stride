@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.139
+
+- En Démo, le Coach reconnaît davantage de formulations de reprise après une opération ou de prothèse articulaire. Il demande de vérifier les consignes de reprise, sans diagnostiquer ni proposer de rééducation.
+
 ## V1.0.138
 
 - En Démo, les séries d’un ancien programme ne suffisent plus à augmenter le volume du nouveau. Le Coach garde ces repères mais attend des séances comparables dans le programme actif avant d’ajouter une série.

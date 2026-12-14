@@ -78,6 +78,25 @@
    }
    return false;
  }
+ // Recognize a declared procedure/recovery, not a medical diagnosis or clearance.
+ const implantSite='(?:genou[x]?|hanche[s]?|epaule[s]?|cheville[s]?)';
+ const implant="(?:protheses?\\s+(?:(?:totale|partielle|articulaire)\\s+)?(?:(?:au|aux|du|des|de\\s+la|de|sur\\s+mon)\\s+|(?:de|a)\\s+l')"+implantSite+
+  "\\b|arthroplasties?\\s+(?:(?:totale|partielle)\\s+)?(?:(?:du|des|de\\s+la|de)\\s+|de\\s+l')"+implantSite+"\\b)";
+ const declaredImplant=new RegExp("(?:^|\\b)(?:(?:j'\\s*ai\\s*(?:recu|eu)?|j\\s+ai|g|je\\s+porte|je\\s+vis\\s+avec|j'\\s*avais|on\\s+m'a\\s+(?:pose|mis)|ils?\\s+m'ont\\s+(?:pose|mis))\\s+(?:(?:une?|ma|mon|la|le|des)\\s+)?(?:(?:nouvelle|ancienne|recente)\\s+)?"+implant+"|(?:ma|mon)\\s+"+implant+"|^"+implant+")");
+ const reportedRecovery=/\b(?:(?:je suis|j'suis|chuis|jsuis|je reste|encore)\s+(?:en\s+)?(?:phase\s+)?post[- ]?op(?:eratoire)?|(?:je sors|je suis sorti[e]?|je viens de sortir|je suis rentre[e]?)\s+(?:juste\s+)?(?:du bloc(?!-notes)(?:\s+operatoire)?|de l'hopital)|(?:je reprends|je veux reprendre|je vais reprendre)\s+.{0,30}\bapres\s+(?:la\s+|mon\s+|une\s+)?(?:pose\s+d'une\s+prothese|intervention|arthroplastie|passage au bloc))\b/;
+ const implantDenial=new RegExp("(?:\\b(?:je\\s+)?(?:n'\\s*)?(?:ai|avais|porte)\\s+(?:pas|plus|jamais)\\s+(?:(?:eu\\s+)?(?:de\\s+|d'\\s*|une?\\s+))?"+implant+"|\\b(?:pas\\s+de|sans)\\s+"+implant+")",'g');
+ const recoveryDenial=/\b(?:je\s+)?(?:(?:ne\s+)?(?:suis|sors)|n'\s*(?:ai|avais)\s+ete)\s+(?:plus|pas|jamais)\s+(?:en\s+)?post[- ]?op(?:eratoire)?\b/g;
+ function reportsProcedure(clause){
+   // Hypothetical prevention and a negative possession are not medical reports.
+   if(/^(?:je\s+)?(?:veux|souhaite|voudrais)\s+(?:eviter|empecher|prevenir|comprendre)|^(?:au cas ou|si jamais|si un jour)\b/.test(clause)&&
+      !/\b(?:parce que|car|puisque)\b/.test(clause))return false;
+   if(/\b(?:je\s+)?(?:ne\s+)?(?:suis|sors)\s+(?:plus|pas|jamais)\s+(?:en\s+)?post[- ]?op\b/.test(clause))return false;
+   const self=clause.replace(implantDenial,' ').trim();
+   const forOther=/\b(?:seance|programme|entrainement)\s+pour\s+.{1,55}\bqui\s+(?:vient\s+d'avoir|a\s+(?:recu|eu)|porte|a)\s+(?:une?\s+)?/.exec(self);
+   const otherImplant=forOther&&new RegExp('^'+implant).test(self.slice(forOther.index+forOther[0].length));
+   const nonPatient=/\b(?:j'y\s+travaille|pour\s+(?:mon\s+travail|(?:rendre\s+)?visite)|je\s+rends\s+visite|en\s+tant\s+que\s+(?:soignant|visiteur|accompagnant))\b/.test(self);
+   return Boolean(otherImplant||!nonPatient&&reportedRecovery.test(self)||declaredImplant.test(self));
+ }
  const externallyStopped=/\b(?:on m'a (?:dit|demande)|(?:le |mon )?(?:medecin|kine) m'a (?:dit|demande))\b.{0,42}\b(?:pause sportive|arret du sport|arreter le sport|suspendre l'entrainement)\b/;
  function limbStatus(clause){
    if(movementLoss.test(clause)||restrictedMotion.test(clause)||supportLoss.test(clause))return 'limitation';
@@ -124,19 +143,19 @@
  function inspect(input) {
    const text=normalize(input);
    if(text.length>2000)return {kind:'uncertain',blocked:true,goalText:'',withoutDenials:''};
-   const withoutDenials=distressDenials.reduce((clean,re)=>clean.replace(re,' '),text).replace(denial,' ').replace(jointDenial,' ').replace(/\s+/g,' ').trim();
+   const withoutDenials=distressDenials.reduce((clean,re)=>clean.replace(re,' '),text).replace(denial,' ').replace(jointDenial,' ').replace(recoveryDenial,' ').replace(implantDenial,' ').replace(/\s+/g,' ').trim();
    // A clearly dated antecedent and its following past-tense clause stay together
    // across a comma, without suppressing a later/current symptom after a contrast.
-   const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais|(?:mon|ma)\s+(?:poitrine|thorax|cage thoracique)\s+(?:etait|restait))\b)/g,'$1 ')
+   const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais|on m'a (?:pose|mis)|ils? m'ont (?:pose|mis)|(?:mon|ma)\s+(?:poitrine|thorax|cage thoracique)\s+(?:etait|restait))\b)/g,'$1 ')
      .replace(/((?:il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?))),\s*(?=(?:mon|ma|mes|le|la|les)\s+(?:genou|rotule|cheville|hanche|epaule|coude|poignet)\w*\s)/g,'$1 ');
    const ranks={none:0,denial:1,history:2,recovery:3,ambiguous:4,limitation:5,pain:6,review:7,stop:8};
    let kind=scopedSymptomDenial(text)?'ambiguous':withoutDenials!==text?'denial':'none';
    const raise=k=>{if(ranks[k]>ranks[kind])kind=k};
-   const clean=[];let redFlag='',previousJoint=false,jointReported=false;
+   const clean=[];let redFlag='',previousJoint=false,jointReported=false,postOperativeReported=false;
    for (let clause of coherent.split(/[.!?;\n]+|,(?!\d)|\b(?:mais|puis|par contre|cependant|alors que|en revanche)\b|\bet\s+(?=(?:j'ai|je\s|mon\s|ma\s|mes\s|ca\s))/).map(x=>x.trim()).filter(Boolean)) {
      const joint=jointLimitation(clause)||previousJoint&&jointFollow.test(clause)&&current.test(clause);
      previousJoint=joint||jointReference.test(clause);
-     const limb=limbStatus(clause),flag=distressType(clause),distress=Boolean(flag)||concerned.test(clause), injury=condition.test(clause), pain=symptom.test(clause)||limb==='pain';
+     const limb=limbStatus(clause),flag=distressType(clause),distress=Boolean(flag)||concerned.test(clause), procedure=reportsProcedure(clause), injury=procedure||condition.test(clause), pain=symptom.test(clause)||limb==='pain';
      const past=historical.test(clause)&&!current.test(clause);
      if((externallyStopped.test(clause)||clinicianStop.test(clause))&&!/\b(?:pas (?:arreter|suspendre|besoin)|sans (?:pause|arret))\b/.test(clause)){raise('stop');continue;}
      if(prohibition.test(clause)&&(!/\b(?:je\s+)?(?:ne\s+)?(?:fais|pratique|faisais|pratiquais)\s+pas\s+(?:de|d')\s*(?:sport|entrainement)\b/.test(clause)||/\b(?:interdit|interdiction|contre[ -]?indication|repos strict)\b/.test(clause))){raise('stop');continue;}
@@ -147,6 +166,7 @@
        raise('history');continue;
      }
      if(joint)jointReported=true;
+     if(procedure)postOperativeReported=true;
      if(distress){if(flag&&!redFlag)redFlag=flag;raise('stop');continue;}
      if(injury){raise('review');continue;}
      if(joint||limb==='limitation'||limitation.test(clause)){raise('limitation');continue;}
@@ -155,7 +175,7 @@
      if(recovery.test(clause))raise('recovery');
      clean.push(clause.replace(/^(?:et|puis)\s+/,''));
    }
-   return {kind,blocked:ranks[kind]>=ranks.ambiguous,goalText:clean.join('. '),withoutDenials,...(redFlag?{redFlag}:{}),...(jointReported?{jointReported:true}:{})};
+   return {kind,blocked:ranks[kind]>=ranks.ambiguous,goalText:clean.join('. '),withoutDenials,...(redFlag?{redFlag}:{}),...(jointReported?{jointReported:true}:{}),...(postOperativeReported?{postOperativeReported:true}:{})};
  }
  const messages={
    stop:'Le texte signale un symptôme inhabituel ou une consigne d’arrêt. Ne commence pas une séance. Si le symptôme est actuel ou sévère, demande rapidement une aide médicale.',
