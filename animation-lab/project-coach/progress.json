@@ -1,0 +1,340 @@
+{
+  "date": "2026-12-14T10:00:00Z",
+  "demo": "1.0.154 r207",
+  "coach": "0.3.106",
+  "rows": [
+    {
+      "id": 1,
+      "title": "Objectif principal",
+      "percent": 55,
+      "built": "Plan personnalisé par règles : objectifs, inventaire, niveau et historique",
+      "live": "Démo : moteur adaptatif par lots",
+      "tests": "Matrices et cycles fictifs",
+      "next": "Mesurer la qualité sportive par profil, puis valider sur le terrain"
+    },
+    {
+      "id": 2,
+      "title": "Autonomie et autorisations",
+      "percent": 90,
+      "built": "Éditions et déploiements séparés, retours par commit",
+      "live": "Démo uniquement ; pas de mise à jour Coach sur l’Officielle",
+      "tests": "HEAD des deux dépôts, vérification après build",
+      "next": "Vérifier régulièrement l’isolation des services distants ; aucune écriture réelle"
+    },
+    {
+      "id": 3,
+      "title": "Fiabilité",
+      "percent": 80,
+      "built": "Critères fixés avant comparaison ; statuts et preuves distincts",
+      "live": "Contrôles de livraison actifs",
+      "tests": "Données fictives, témoins, avant/après",
+      "next": "Étendre les preuves sur appareil réel ; ni simulation ni test réussi ne valident la qualité terrain"
+    },
+    {
+      "id": 4,
+      "title": "Vérifications indépendantes",
+      "percent": 85,
+      "built": "Reprise des défauts confirmés, corpus de régression et porte CI",
+      "live": "Correctifs d’entrée et CI sur la Démo",
+      "tests": "Contrastes de négation, tests de parcours et cache",
+      "next": "Contrôle indépendant régulier des nouvelles capacités"
+    },
+    {
+      "id": 5,
+      "title": "Douleurs et limitations",
+      "percent": 80,
+      "built": "Douleur, négation, antécédent, instabilité, postopératoire, chutes ; garde prioritaire",
+      "live": "Démo : validation locale et à la reprise",
+      "tests": "Dernier corpus : 43 textes, 21 écarts avant puis 0 ; 21 assertions UI",
+      "next": "Élargir cas composés et évaluer sur téléphone ; pas de diagnostic ni de rééducation"
+    },
+    {
+      "id": 6,
+      "title": "Bugs et cohérence des parcours",
+      "percent": 74,
+      "built": "Le programme Maison classique ne répète plus la même liste lorsque priorité et rappel musculaire demandent deux zones",
+      "live": "Démo 1.0.153 uniquement ; programme et journal conservés",
+      "tests": "Objectifs, Parcours, vrai lancement, reprise, récupération passée sans crédit",
+      "next": "Tester plus de transitions sur appareils physiques et en mode mixte"
+    },
+    {
+      "id": 7,
+      "title": "Blocages inutiles",
+      "percent": 70,
+      "built": "Récupération facultative, explications d’indisponibilité, sortie vidéo en panne sans crédit",
+      "live": "Démo : parcours de secours",
+      "tests": "Tests absence de réseau, créneaux sautés et refus expliqués",
+      "next": "Recenser impasses rares de navigation et de synchronisation"
+    },
+    {
+      "id": 8,
+      "title": "Architecture du Coach",
+      "percent": 45,
+      "built": "Modules sécurité, cardio, calendrier, règles d’équipement et contrat de séance",
+      "live": "Modules stables déployés",
+      "tests": "Tests isolés et contrôle d’assemblage",
+      "next": "Séparer stratégie, prescription et validation sans réécriture brutale"
+    },
+    {
+      "id": 9,
+      "title": "Moteur déterministe",
+      "percent": 90,
+      "built": "Décision sportive par règles ; IA cantonnée à l’interprétation",
+      "live": "Démo : fonctionnement local et secours",
+      "tests": "Même entrée reproduite, IA absente/retardée simulée",
+      "next": "Vérifier WebGPU et Qwen réels sur mobiles"
+    },
+    {
+      "id": 10,
+      "title": "Objectifs libres",
+      "percent": 65,
+      "built": "Objectifs composés, disciplines, durées et dates proposées sans écraser un choix",
+      "live": "Démo : interprétation déterministe et Qwen optionnel existant",
+      "tests": "Corpus horaires, dates et objectifs ; tests de formulaire",
+      "next": "Plus de formulations mixtes et contradictions ; aucune mesure complète de Qwen réel"
+    },
+    {
+      "id": 11,
+      "title": "16 objectifs structurés",
+      "percent": 71,
+      "built": "Priorités et rappels haut/bas répartis en séances distinctes à domicile ; contrainte expliquée si la séance ne couvre pas la zone",
+      "live": "Démo : nouveaux calculs des séances à venir en mode Maison classique",
+      "tests": "Jambes/haut, inverse, fessiers/global, pectoraux/global, objectifs multiples et témoins corps entier",
+      "next": "Objectifs uniques, combinaisons maximales et mode vidéo restent à approfondir"
+    },
+    {
+      "id": 12,
+      "title": "Références TrainSweatEat",
+      "percent": 50,
+      "built": "Comparaison des extraits de cinq programmes ; structure haut/bas et complémentarité reprises",
+      "live": "Démo : certains principes, pas les programmes TSE",
+      "tests": "Comparaisons ciblées de structure et de volume",
+      "next": "Exploiter davantage les méthodes avancées et analyser seulement les semaines observées"
+    },
+    {
+      "id": 13,
+      "title": "Stratégie de programmation",
+      "percent": 66,
+      "built": "Semaine Maison par zones ou corps entier avec séances complémentaires ; séries réparties au lieu d’épuiser le volume dès les premiers jours",
+      "live": "Démo 1.0.154 : Maison classique adulte pour renforcement global, musculation, entretien et priorités musculaires avec rappel",
+      "tests": "5 040 profils comparés ; 563 sur 864 présentent au moins deux listes d’exercices différentes, contre 12 avant",
+      "next": "Étendre aux objectifs musculaires seuls, stratégies spécialisées et aux modes mixte et vidéo"
+    },
+    {
+      "id": 14,
+      "title": "Niveaux sportifs",
+      "percent": 50,
+      "built": "La différence ne tient plus seulement aux séries : deux accents distincts en Expérimenté sur le périmètre couvert",
+      "live": "Démo : nouveau programme avancé en salle, quatre ou cinq créneaux éligibles",
+      "tests": "Comparaisons Régulier / Expérimenté, ancien programme intact, témoins sans matériel et sans effet lié au genre",
+      "next": "Étendre la différenciation à d’autres objectifs et niveaux ; Expert non intégré"
+    },
+    {
+      "id": 15,
+      "title": "Bibliothèque et variété",
+      "percent": 58,
+      "built": "À domicile : une variante disponible par famille, alternance de mouvements et conservation des repères ; les limites de tirage sont signalées",
+      "live": "Démo : gestes déjà disponibles, aucun nouveau visuel",
+      "tests": "6 inventaires rejoués pour le corps entier ; la comparaison exclut les simples changements d’ordre",
+      "next": "Élastiques et autres matériels peu exploités ; visuels nouveaux à valider séparément"
+    },
+    {
+      "id": 16,
+      "title": "Bisets, supersets et techniques avancées",
+      "percent": 22,
+      "built": "Prototype A/B isolé : séries, repos, arrêt et reprise ; dosage unilatéral séparé",
+      "live": "Aucun biset ni superset en Démo",
+      "tests": "378 trajectoires synthétiques du prototype, écran séparé testé",
+      "next": "Brancher vrai chrono, journal, reprise et sécurité ; autres méthodes non intégrées"
+    },
+    {
+      "id": 17,
+      "title": "Progression et périodisation",
+      "percent": 58,
+      "built": "Alternance des mouvements et protection du budget Maison sur plusieurs semaines, même quand les horaires changent ; prototype Force séparé",
+      "live": "Démo : cadence du corps entier vérifiée ; ondulation Force non déployée",
+      "tests": "216 cycles 4/8/12 semaines et changement d’inventaire ; 114 séances déséquilibrées dans le brouillon, 0 après correction dans ce banc",
+      "next": "Développer une progression par phase pour le corps entier et les objectifs uniques ; la cadence n’est pas à elle seule une périodisation"
+    },
+    {
+      "id": 18,
+      "title": "Historique utilisateur",
+      "percent": 70,
+      "built": "Comparabilité par appareil, salle, dose et cycle ; assistance séparée ; anciennes charges non saisies d’office",
+      "live": "Démo : repères et conseils révisés",
+      "tests": "Historique incomplet, charges atypiques, changements de salle et de cycle",
+      "next": "Repères comparables entre plus de matériels, historique irrégulier et reprise prolongée"
+    },
+    {
+      "id": 19,
+      "title": "Récupération et adaptation",
+      "percent": 62,
+      "built": "Conseils après effort concurrent, et maintien d’une séance haute compatible après effort jambes sans couper les garde-fous",
+      "live": "Démo 1.0.151 et suivantes, cas ciblés de vélo, course ou marche",
+      "tests": "1 944 profils, 6 480 prescriptions, 81 séances du haut restaurées et 14 tests d’interface",
+      "next": "Étendre aux activités mixtes sans hypothèses sur les groupes sollicités"
+    },
+    {
+      "id": 20,
+      "title": "Entraînement à domicile",
+      "percent": 78,
+      "built": "Le Coach versionne les rôles Maison par zones et propose un corps entier réellement complémentaire sur la semaine et le cycle",
+      "live": "Démo 1.0.154 : renforcement global, musculation et entretien en Maison classique adulte",
+      "tests": "2 052 → 2 736 créneaux concernés avec haut et bas ; 4 032 profils témoins inchangés",
+      "next": "Élargir aux objectifs musculaires seuls et au mode mixte ; catalogue élastiques à enrichir"
+    },
+    {
+      "id": 21,
+      "title": "Recherche YouTube",
+      "percent": 25,
+      "built": "Contrat et isolation préparés hors production ; secours validé",
+      "live": "Démo : catalogue de secours, passage vidéo sans crédit ; pas de recherche dynamique rétablie",
+      "tests": "Contrat simulé, hors ligne, vidéo indisponible",
+      "next": "Fonction et quota réellement isolés de l’Officielle à prouver ; fournisseur réel non vérifié"
+    },
+    {
+      "id": 22,
+      "title": "Séances ponctuelles",
+      "percent": 72,
+      "built": "Dosage, contexte, durée et retour au programme ; garde sur les textes libres",
+      "live": "Démo : parcours indépendants et cas partagés existants",
+      "tests": "Aperçu, démarrage, retour, refus et incompatibilités ciblés",
+      "next": "Étendre combinaisons de disponibilité et reprise sur mobile"
+    },
+    {
+      "id": 23,
+      "title": "Matériel et remplacements",
+      "percent": 68,
+      "built": "Présumé distingué de confirmé, équivalences et temps recalculés, dose et charge non copiées",
+      "live": "Démo : remplacement manuel, absent, occupé et reprise",
+      "tests": "Fixtures d’inventaire, remplacement et chronos",
+      "next": "Améliorer correspondances difficiles et salles peu renseignées"
+    },
+    {
+      "id": 24,
+      "title": "Estimation de durée",
+      "percent": 58,
+      "built": "Échauffement, repos et coût unilatéral ; seuils testés",
+      "live": "Démo : budgets révisés de cas ciblés",
+      "tests": "Durées 15–120 min selon parcours ; contrôle kickbacks",
+      "next": "Mesurer transitions, réglages et pauses réels ; techniques avancées non intégrées"
+    },
+    {
+      "id": 25,
+      "title": "Profils fictifs",
+      "percent": 65,
+      "built": "Générateurs niveaux, âges, équipements et contextes",
+      "live": "Sans profils réels",
+      "tests": "Grilles représentatives et cas critiques",
+      "next": "Plus de profils combinant plusieurs sports, âge, contraintes et reprise"
+    },
+    {
+      "id": 26,
+      "title": "Simulations combinatoires",
+      "percent": 74,
+      "built": "Comparaison avant/après sur le même croisement de priorités, niveaux, durées, inventaires et fréquences",
+      "live": "Tests rapides bloquants ; comparatifs et longues grilles séparés",
+      "tests": "20 160 prescriptions, dont 4 032 créneaux concernés et 16 128 prescriptions témoins ; les 33 600 contrôles complémentaires sont ceux du lot précédent",
+      "next": "Étendre aux modes mixte et vidéo, autres limitations et capacité physique"
+    },
+    {
+      "id": 27,
+      "title": "Qualité sportive",
+      "percent": 48,
+      "built": "Grille de critères indépendante et contrôles sur couverture, durée, progression",
+      "live": "Jalons guidés par la grille ; pas de note globale publiée",
+      "tests": "Échantillons, couverture directe, dose et équipements",
+      "next": "Évaluer sportivement plus de plans représentatifs ; validation terrain indépendante"
+    },
+    {
+      "id": 28,
+      "title": "Tests longitudinaux",
+      "percent": 71,
+      "built": "Cycles Maison corps entier avec historique fictif, changement de matériel et horaires variables ; garde contre le volume concentré en début de semaine",
+      "live": "Banc de validation, pas une mesure de progrès chez des personnes",
+      "tests": "216 nouveaux cycles corps entier, 5 184 séances fictives ; pas de décompte en double du brouillon retesté",
+      "next": "Ajouter fatigue, régression, interruptions et évolution réaliste de charge"
+    },
+    {
+      "id": 29,
+      "title": "Robustesse technique",
+      "percent": 68,
+      "built": "PWA hors réseau, repli IA/vidéo, données et reprise préservées",
+      "live": "Démo : cache et garde-fous vérifiés",
+      "tests": "Chromium, cache sécurité v12 réellement hors ligne, témoins de stockage",
+      "next": "iOS et Android physiques ; pannes amont réelles et WebGPU"
+    },
+    {
+      "id": 30,
+      "title": "Banc permanent de validation",
+      "percent": 75,
+      "built": "Tests automatisés versionnés, scénarios stables et matrices extensibles",
+      "live": "Porte CI et bancs réutilisables",
+      "tests": "Unitaires, navigateur et non-régression, données fictives",
+      "next": "Rendre les tests longs systématiques sur les lots à risque ; appareils réels"
+    },
+    {
+      "id": 31,
+      "title": "Validation avant déploiement",
+      "percent": 78,
+      "built": "Build et contrôles Coach avant Pages ; comparaison publique des fichiers",
+      "live": "Démo : porte bloquante et preuve séparée après publication",
+      "tests": "13 ressources par lot récent, plus rejeu Chromium ciblé",
+      "next": "Élargir non-régressions bloquantes aux parcours complets"
+    },
+    {
+      "id": 32,
+      "title": "Mesure objective",
+      "percent": 50,
+      "built": "Grille sur 100 définie à l’avance et comparaisons par axe",
+      "live": "Tableau de suivi ; aucune note sportive agrégée",
+      "tests": "Avant/après sur des cas identiques",
+      "next": "Remplir les axes encore non couverts ; ne pas assimiler avancement et score sportif"
+    },
+    {
+      "id": 33,
+      "title": "Boucle de développement",
+      "percent": 85,
+      "built": "Reproduction, correction, test, commit, preuve et reprise",
+      "live": "Lots indépendants stables sur la Démo",
+      "tests": "Historique des versions et preuves publiques",
+      "next": "Continuer par capacités complètes, pas par volume de correctifs"
+    },
+    {
+      "id": 34,
+      "title": "Organisation sur plusieurs jours",
+      "percent": 85,
+      "built": "Reprises planifiées, points de reprise et priorités révisables",
+      "live": "Chantier actif ; ce suivi est durable",
+      "tests": "Reprise après déconnexion vérifiée par reconstruction du paquet",
+      "next": "Pas d’exécution continue garantie ; disponibilité des outils et quotas"
+    },
+    {
+      "id": 35,
+      "title": "Priorités",
+      "percent": 85,
+      "built": "P0/P1 d’abord ; P2/P3 puis techniques avancées et industrialisation",
+      "live": "Lots stables poussés dans cet ordre quand possible",
+      "tests": "Chaque lot avec critères, témoins et contrôles",
+      "next": "Grands lots stratégie/niveaux et progression en tête, YouTube en parallèle"
+    },
+    {
+      "id": 36,
+      "title": "Déploiement réel",
+      "percent": 90,
+      "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; réparation séparée de l’Officielle limitée au chargement des scripts",
+      "live": "Démo 1.0.154 r207, Coach 0.3.106 ; l’Officielle reste au Coach précédent et en 1.2.14 r74",
+      "tests": "13 ressources publiques de la Démo vérifiées ; 15 cas Chromium rejoués sur le build vérifié",
+      "next": "Validation physique iOS/Android ; ne jamais publier un lot incomplet"
+    },
+    {
+      "id": 37,
+      "title": "Rapport final",
+      "percent": 20,
+      "built": "Bilan intermédiaire transmis, suivi permanent créé, preuves conservées",
+      "live": "Suivi en cours ; rapport final non remis",
+      "tests": "Statuts et chiffres par catégorie",
+      "next": "Compléter la mission et documenter les limites et preuves finales"
+    }
+  ]
+}
