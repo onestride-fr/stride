@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.80
+
+- Quand une séance n’est pas proposée, le Coach distingue une restriction du profil d’un matériel manquant. Les protections restent en place et aucun entraînement de remplacement n’est imposé.
+
 ## V1.0.79
 
 - Le Coach peut préférer un tirage bas ou un curl pupitre confirmé sur place à un poste seulement présumé, tout en gardant les mouvements repères déjà pratiqués et sans transférer leurs charges.

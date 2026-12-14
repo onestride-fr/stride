@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.79",
+  "currentVersion": "1.0.80",
   "entries": [
+    {
+      "version": "1.0.80",
+      "displayVersion": "1.0.80",
+      "summary": [
+        "Quand une séance n’est pas proposée, le Coach distingue une restriction du profil d’un matériel manquant. Les protections restent en place et aucun entraînement de remplacement n’est imposé."
+      ]
+    },
     {
       "version": "1.0.79",
       "displayVersion": "1.0.79",
