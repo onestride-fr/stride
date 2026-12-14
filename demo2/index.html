@@ -2746,7 +2746,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.114';
+const strideCoachRevision='0.3.115';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -3981,6 +3981,19 @@ function strideRouteProgramAt(program,i,target){
  const spec=strideAtHome()||strideJunior()?strideHomePreview(program,i,target):coachPrescription(target,p,now,opts);
  return strideRouteOrdered(spec,strideRouteProgramKey(p,target),strideRouteFull(spec));
 }
+function stridePrioritizeStrengthBlock(spec,plan,indices,muscle,block,group){
+ if(spec?.kind!=='upperA'||group==='preserve'||spec.supplemental||spec.homeEmphasis||
+    !Array.isArray(plan)||new Set(plan).size!==plan.length||
+    !Array.isArray(indices)||!indices.length)return plan;
+ const tagged=indices.map(i=>plan[i]).filter(k=>spec.details?.[k]?.strideForceRole==='force');
+ if(tagged.length!==1||!['press','row','lat'].includes(tagged[0]))return plan;
+ const anchor=tagged[0],area=muscle(anchor),family=block(area);
+ const others=indices.map(i=>plan[i]).filter(k=>k!==anchor);
+ const remaining=[anchor,...others.filter(k=>block(muscle(k))===family),...others.filter(k=>block(muscle(k))!==family)];
+ const out=[...plan];
+ indices.forEach((i,j)=>{out[i]=remaining[j]});
+ return out;
+}
 function strideRouteOrdered(spec,key,group){
  if(!spec?.valid||!spec.plan?.length)return spec;
  let plan=[...spec.plan];
@@ -3994,6 +4007,7 @@ function strideRouteOrdered(spec,key,group){
    return {k,region:group===true?strideRouteRegion(k):0,block:blocks.get(block),muscle:muscles.get(muscle),order};
   }).sort((a,b)=>a.region-b.region||a.block-b.block||a.muscle-b.muscle||a.order-b.order);
   indices.forEach((i,j)=>{plan[i]=sorted[j].k});
+  plan=stridePrioritizeStrengthBlock(spec,plan,indices,strideRouteMuscle,strideRouteBlock,group);
  }
  const order=d.strideSessionOrders?.[key];
  if(Array.isArray(order)&&order.length===indices.length&&new Set(order).size===indices.length&&indices.every(i=>order.includes(plan[i])))

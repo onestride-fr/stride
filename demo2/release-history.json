@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.165",
+  "currentVersion": "1.0.166",
   "entries": [
+    {
+      "version": "1.0.166",
+      "displayVersion": "1.0.166",
+      "summary": [
+        "Dans les séances Force concernées, l’exercice repère et son groupe passent au début du travail musculaire. Les séries, charges et temps de repos ne changent pas ; l’ordre choisi manuellement reste prioritaire."
+      ]
+    },
     {
       "version": "1.0.165",
       "displayVersion": "1.0.165",
