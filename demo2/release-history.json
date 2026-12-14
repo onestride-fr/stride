@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.55",
+  "currentVersion": "1.0.56",
   "entries": [
+    {
+      "version": "1.0.56",
+      "displayVersion": "1.0.56",
+      "summary": [
+        "Le temps prévu pour les exercices « par côté » inclut maintenant les deux côtés et le changement de position. La durée reste une estimation, pas un chrono imposé."
+      ]
+    },
     {
       "version": "1.0.55",
       "displayVersion": "1.0.55",
