@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.133",
+  "currentVersion": "1.0.134",
   "entries": [
+    {
+      "version": "1.0.134",
+      "displayVersion": "1.0.134",
+      "summary": [
+        "En Démo, une vidéo guidée inaccessible peut être passée depuis la séance et reste identifiable comme indisponible dans le journal. Aucune durée n’est créditée, la connexion hors ligne est signalée et les durées déclarées invalides ou nulles ne sont plus enregistrées."
+      ]
+    },
     {
       "version": "1.0.133",
       "displayVersion": "1.0.133",

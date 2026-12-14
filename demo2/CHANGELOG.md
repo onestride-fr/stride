@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.134
+
+- En Démo, une vidéo guidée inaccessible peut être passée depuis la séance et reste identifiable comme indisponible dans le journal. Aucune durée n’est créditée, la connexion hors ligne est signalée et les durées déclarées invalides ou nulles ne sont plus enregistrées.
+
 ## V1.0.133
 
 - En Démo, les expressions comme « mon genou se dérobe », « mes genoux lâchent » ou « mon épaule se déboîte » déclenchent une vérification des restrictions même sans douleur déclarée. Un antécédent daté et un craquement sans douleur restent distingués, sans diagnostic.

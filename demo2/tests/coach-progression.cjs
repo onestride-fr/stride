@@ -95,3 +95,5 @@ require('./coach-station-memory.cjs');
 require('./coach-home-fat-rhythm.cjs');
 
 require('./coach-preserve-muscle.cjs');
+
+require('./coach-video-availability.cjs');
