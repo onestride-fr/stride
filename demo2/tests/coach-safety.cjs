@@ -1,0 +1,43 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=process.argv[2]||path.resolve(__dirname,'..');
+const {inspect}=require(path.resolve(root,'stride-coach-safety.js'));
+const cases={
+ pain:[
+  "J’ai mal au genou","Mon épaule me fait mal","J’ai une gêne au coude","J’ai le dos bloqué",
+  "Je ressens une douleur lorsque je plie ma jambe","Je veux travailler les jambes malgré ma douleur",
+  "Je veux renforcer mes épaules sans aggraver ma gêne","j ai super mal au coude","g mal à la hanche",
+  "mon genou me fait vraiment mal","mon dos coince", "j'ai moins mal au coude", "j'ai un pincement à la hanche",
+  "Pas de douleur au coude mais mon épaule me fait mal","Je n’ai plus mal aux coudes mais j’ai une gêne au genou",
+  "Une douleur au genou, puis je veux surtout bosser mes jambes", "je ne veux pas faire de jambes malgré ma douleur",
+  "j ai une douleure au genou", "Mon épaule me fais mal"
+ ],
+ limitation:["Je ne peux pas tendre le bras","Je veux éviter de solliciter mes poignets","Je peux pas plier ma jambe","Impossible de lever le bras","Je ne peux plus marcher normalement","Éviter de charger mes genoux"],
+ review:["Je me suis blessé récemment","Je reprends après une opération","Je suis enceinte","Je sors de convalescence","J’ai une entorse","J’ai un problème cardiaque","J’ai eu une opération et je reprends","Je suis en post-partum"],
+ stop:["J’ai une douleur thoracique","J’ai mal dans la poitrine et je veux courir","J’ai des vertiges","Essoufflement inhabituel","J’ai eu un malaise hier","Ne pas faire de sport","Repos strict","Contre-indication au sport"],
+ denial:["Je n’ai pas de douleur","Je n’ai plus mal","Sans douleur je veux améliorer mon endurance","Aucune gêne au poignet","Ça ne me fait pas mal","Je ne ressens aucune douleur","Je n'ai jamais eu mal au bras"],
+ history:["J’avais mal au genou il y a plusieurs années","J’ai eu une fracture il y a cinq ans","Ancienne entorse","Antécédent de tendinite","Quand j’étais enfant j’avais une douleur au genou"],
+ recovery:["J’ai des courbatures","Je suis fatigué","Je suis rincé après la salle","je suis crevé"],
+ none:["Je veux développer mes épaules","Je veux perdre du ventre","Je travaille demain","Je n’ai que 30 minutes disponibles","Je veux travailler mes bras sans sauts","Je veux renforcer le dos sans appui sur les bras","Je veux plus de souffle","Je ne veux pas faire de pectoraux","Le tirage était pas mal","Je veux faire une séance douce","Je reprends le sport après cinq ans d’arrêt","Je veux progresser au padel"]
+};
+let n=0;
+for(const [kind,phrases] of Object.entries(cases))for(const phrase of phrases){
+ for(const variant of [phrase,phrase.toUpperCase(),phrase.normalize('NFD').replace(/\p{M}/gu,'').replace(/’/g,"'")]){
+   const r=inspect(variant);assert.equal(r.kind,kind,variant);
+   assert.equal(r.blocked,['stop','pain','limitation','review'].includes(kind),variant);n++;
+ }
+}
+assert.match(inspect("Je n’ai pas de douleur au genou et je veux travailler le dos").goalText,/travailler le dos/);
+assert.match(inspect("J’avais mal au genou il y a plusieurs années. Je veux travailler le dos").goalText,/travailler le dos/);
+assert.equal(inspect("J’avais mal il y a 2 ans, maintenant j’ai encore mal").blocked,true);
+assert.equal(inspect('a'.repeat(2001)).blocked,true);
+const html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
+const sw=fs.readFileSync(path.resolve(root,'sw.js'),'utf8');
+assert.match(html,/stride-coach-safety\.js\?v=1/);
+assert.match(sw,/stride-coach-safety\.js\?v=1/);
+assert.match(html,/function saveGoals\(mode='default'\).*?strideCoachHealthNotice.*?alert\(safetyNotice\);return;/);
+assert.match(html,/function strideBuildOncePrescription[^]*?noteGuard[^]*?reason:'safety'/);
+assert.match(html,/\[strideCoachRevision,'0.3.1','0.3.0'\]/);
+console.log('Coach safety : '+n+' formulations et variantes, 4 cas limites, 5 vérifications d’intégration statique.');
