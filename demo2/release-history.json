@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.83",
+  "currentVersion": "1.0.84",
   "entries": [
+    {
+      "version": "1.0.84",
+      "displayVersion": "1.0.84",
+      "summary": [
+        "À la maison, un programme classique de renforcement général sur cinq à sept créneaux sépare les trois entraînements et les récupérations facultatives. Passer une récupération n’écrit pas de séance réalisée."
+      ]
+    },
     {
       "version": "1.0.83",
       "displayVersion": "1.0.83",

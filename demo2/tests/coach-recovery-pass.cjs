@@ -6,7 +6,7 @@ assert(src.includes('function stridePassRecovery'));
 const h=[{original:true}],active={logs:[{reps:8}]};let wanted=true,ready='normal',young=false,home=false,saved=0;
 const ctx={d:{history:h,active:null,program:{id:'p',total:6,completed:1}},profiles:{current:'me'},launchingSession:false,
  strideJunior:()=>young,strideAtHome:()=>home,coachScreenAllows:x=>x!=='review',readinessState:()=>({level:ready}),
- strideSharedChoice:x=>x[0],strideDemoShares:()=>[],recoverySlot:()=>wanted,save:()=>saved++,document:{getElementById:()=>null},show:()=>{}};
+ strideSharedChoice:x=>x[0],strideDemoShares:()=>[],stridePlannedRecovery:()=>wanted&&!home,save:()=>saved++,document:{getElementById:()=>null},show:()=>{}};
 vm.createContext(ctx);vm.runInContext(src,ctx);
 const e=x=>vm.runInContext(x,ctx);
 assert(e('stridePassRecovery(d.program,1,"me")'));
