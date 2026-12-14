@@ -91,3 +91,18 @@ to the stock workout screen. This evidence uses Chromium with emulated
 viewports and normal text size. It does not certify physical iOS/Android,
 layout with the keyboard displayed or enlarged user text, or the real
 equivalent-replacement and whole-workout journal flows. Not deployed.
+
+### Whole generated mixed workout, including usual workout start and report
+The localhost fixture now targets the exact deployed Demo r218 app shell
+(Coach 0.3.114). It presses Start on a synthetic plan and performs ordinary
+strength/timed steps, the two-movement block, and the remaining ordinary
+steps using the visible controls. It only accelerates the browser clock; no
+set counters or plan positions are edited after Start on this trajectory.
+The seven planned movements produced 19 journal entries (six for the paired
+block). The usual recovery after the block was reached. Baseline history was
+unchanged, every planned movement had the planned number of entries, one
+complete training journal entry survived reload, and the programme advanced
+once, even on a repeated save call. Strength set-count totals reconcile;
+legacy volume convention is not redefined. This supplements the prior partial
+and blocked scenarios without claiming an equivalent replacement, device
+synchronisation, production admission, real-phone validation or deployment.

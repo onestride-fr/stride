@@ -1,5 +1,5 @@
 'use strict';
-// Bound by build-native-fixture.py to the real r217 page, localhost only.
+// Bound by build-native-fixture.py to the real r218 page, localhost only.
 const {install}=require('./native-fixture-runtime.cjs');
 const active=()=>d.active;
 const ownProfile=()=>profiles.current==='pair-fixture';

@@ -25,7 +25,7 @@ bundle+=""" };
 })();
 """
 save('stride-pair-native-fixture.js',bundle)
-base=(w/'r217/index.html').read_text()
+base=(w/'r218/index.html').read_text()
 assert base.count('</body>')==1
 style='''<style>
 /* Fixture only; actual training shell remains untouched. */
@@ -69,7 +69,7 @@ background:conic-gradient(currentColor calc(var(--pair-remaining,1)*1turn),trans
 .stride-pair-live button[hidden]{display:none}
 </style>'''
 save('index.html',base.replace('</body>',style+'<script src="./stride-pair-native-fixture.js?v=1"></script></body>'))
-sw=(w/'r217/sw.js').read_text()
+sw=(w/'r218/sw.js').read_text()
 a="const core=['./','./index.html',"
-assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.164-r217-catalogue-5')==1
-save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.164-r217-catalogue-5','stride-demo-current-pair-native-test'))
+assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.165-r218-catalogue-5')==1
+save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.165-r218-catalogue-5','stride-demo-current-pair-native-test'))

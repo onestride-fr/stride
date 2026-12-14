@@ -4,7 +4,7 @@ const root=path.resolve(process.argv[2]);let offline=false;
 const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
 const srv=http.createServer((q,s)=>{if(offline){q.socket.destroy();return;}s.setHeader('Cache-Control','no-store');let p=path.join(root,new URL(q.url,'http://127.0.0.1').pathname);if(p.endsWith('/'))p+='index.html';if(!p.startsWith(root+'/')||!fs.existsSync(p)||!fs.statSync(p).isFile()){s.writeHead(404).end();return} s.setHeader('content-type',mime[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(s)});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function seed(){
+async function seed(skipWarmup=true){
  const now=Date.now(),gym='Salle fictive',settings={};
  gyms[gym]={present:['bike','walkmill','pal','dead','leg','ham','hip','dbshoulder','dblateral','hammercurl','triext','dbpress','dbrow'],absent:['press','row','lowrow','cablepress']};
  d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings,active:null,focus:'muscle',secondary:[],level:'advanced',preferredFrequency:2,birthDate:'1988-01-01',gym,coachScreen:'none',lastDuration:60,readiness:[],strideGymConfirmed:true,strideGoalsConfirmed:true};
@@ -20,7 +20,7 @@ async function seed(){
  show('home');document.querySelector('#duration').value='60';await start();
  const a=d.active,i=a.plan.indexOf('dbpress');if(i<0||a.plan[i+1]!=='dbrow')throw Error('bloc absent du plan généré');
  // Simulate arriving at the first movement of the pair after warm-up.
- a.i=i;a.s=0;a.rest=0;persistProfiles();show('train');
+ if(skipWarmup){a.i=i;a.s=0;a.rest=0;persistProfiles();show('train');}
  return {i,plan:a.plan,dose:a.prescription,history:d.history,progress:p.completed};
 }
 (async()=>{
@@ -262,7 +262,79 @@ async function seed(){
  assert.equal(await record(),'[]');
  assert.equal(await ev('JSON.stringify(gyms[gymName()])'),rawPreOccupied);
  assert(await ev("d.active.coachPairReview.remaining.some(x=>x.key==='dbpress'&&x.unavailable===true)"));
+ // Fully generated workout from its first exercise to the standard report.
+ // No changes to the plan, pointer or counters after pressing Start.
+ const fullSeed=await ev('('+seed.toString()+')(false)');
+ assert.equal(await ev('d.active.i'),0);
+ assert.equal(await ev('d.active.logs.length'),0);
+ let offered=false,restAfterPair=false;
+ const distinctOrdinary=new Set();
+ for(let attempt=0;attempt<180;attempt++){
+  const work=await ev(`(()=>{const a=d.active;return {i:a.i,partial:!!a.partial,k:a.plan[a.i],pair:a.coachPair?.state?.phase||null,rest:a.rest,done:a.i>=a.plan.length,
+   workForm:!!document.querySelector('[data-pair-view] form'),offer:!!document.querySelector('[data-stride-pair-offer]'),ordinary:!!document.getElementById('strideWorkSetAction'),timed:!!document.getElementById('strideCardioAction'),
+   timer:a.cardioTimer?.end||null};})()`);
+  assert(!work.partial,JSON.stringify(work));
+  if(work.done)break;
+  if(work.pair==='work'){
+   if(!work.workForm){await sleep(250);continue;}
+   const n=await ev('d.active.logs.length');
+   await log(work.k==='dbrow'?9:10,work.k==='dbrow'?18:22);
+   await wait('d.active.logs.length==='+String(n+1));
+   continue;
+  }
+  if(work.pair){
+   const delay=await ev("Math.max(0,(d.active.coachPair?.state?.dueAt||0)-Date.now())");
+   await clk(delay+200);await sleep(360);
+   continue;
+  }
+  if(work.rest){
+   if(offered&&work.i===fullSeed.i+2)restAfterPair=true;
+   const delay=await ev('Math.max(0,d.active.rest-Date.now())');await clk(delay+200);
+   await press('button[onclick="strideFinishExerciseRest(d.active)"]');
+   continue;
+  }
+  if(work.offer&&!offered){
+   await press('[data-stride-pair-offer]');await press('[data-stride-pair-confirm]');await head('Développé');
+   offered=true;continue;
+  }
+  distinctOrdinary.add(work.k);
+  if(work.ordinary){
+   await ev(`(()=>{const kg=document.getElementById('kg'),rep=document.getElementById('reps');
+    kg.value='12';if(!Number(rep.value))rep.value='10';document.getElementById('strideWorkSetAction').click();})()`);
+   continue;
+  }
+  if(work.timed){
+   if(!work.timer){
+    await press('#strideCardioAction');
+    const due=await ev('d.active.cardioTimer.end-Date.now()');await clk(due+100);
+   }
+   await wait("!!document.querySelector('#strideCardioAction:not(:disabled)')");
+   await press('#strideCardioAction');
+   continue;
+  }
+  throw Error('Aucun contrôle visible '+JSON.stringify(work));
+ }
+ assert(offered&&restAfterPair&&distinctOrdinary.size>=2,JSON.stringify({offered,restAfterPair,ordinary:[...distinctOrdinary]}));
+ assert(await ev("!d.active.partial && d.active.i === d.active.plan.length && !!document.querySelector('button[onclick=\"finish()\"]')"));
+ await press('button[onclick="finish()"]');
+ await press('#feedbackdialog button[onclick="commitFeedback()"]');
+ await ev('commitFeedback()'); // stale repeat after the genuine button must be a no-op
+ const full=await ev(`(()=>{const x=d.history.at(-1), stats=muscleStats();return {history:d.history.length,completed:d.program.completed,
+   logs:x.logs,status:sessionStatus(x),progressSessions:d.program.sessions.length,keys:Object.keys(stats),statsSets:Object.values(stats).reduce((a,v)=>a+v.sets,0),
+   active:d.active,total:volume(x),sessionKind:x.sessionKind};})()`);
+ assert.equal(full.history,fullSeed.history.length+1);assert.equal(full.completed,fullSeed.progress+1);assert.equal(full.active,null);assert.equal(full.status,'complete');
+ assert(fullSeed.plan.every(k=>full.logs.some(row=>row.k===k)),JSON.stringify(fullSeed.plan));
+ assert.deepEqual(await ev('d.history.slice(0,-1)'),fullSeed.history);
+ for(const k of fullSeed.plan){const matched=full.logs.filter(x=>x.k===k);assert.equal(matched.length,fullSeed.dose[k]?.sets||1,'Séries prévues et inscrites : '+k);}
+ const repeated=full.logs.filter(x=>x.pairTicket);
+ assert.equal(repeated.length,2*fullSeed.dose.dbpress.sets);assert(repeated.every(x=>x.pairRound===x.setNumber));
+ assert.equal(new Set(repeated.map(x=>x.k+':'+x.pairRound)).size,repeated.length);
+ assert.equal(full.statsSets,full.logs.filter(x=>x.reps>0).length+fullSeed.history.flatMap(x=>x.logs).length,JSON.stringify({count:full.statsSets,logs:full.logs.map(l=>[l.k,l.reps,l.durationSeconds])}));
+ await nav();await ev('show("history")');
+ assert.equal(await ev('d.program.completed'),fullSeed.progress+1);assert.equal(await ev('d.history.length'),fullSeed.history.length+1);
+ assert.deepEqual(await ev('d.history.at(-1).logs'),full.logs);
+ const fullMixedProof={moves:fullSeed.plan.length,ordinary:distinctOrdinary.size,logs:full.logs.length,pairLogs:repeated.length,programAdvancedOnce:true,journalReload:true,status:full.status,restAfterPair};
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,legacyWorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,fullMixedProof,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});
