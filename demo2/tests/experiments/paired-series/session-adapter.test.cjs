@@ -4,9 +4,9 @@ const {attach,apply}=require('./session-adapter.cjs');
 const eligible=()=>true;
 const t=1800000000000;
 const fixture=n=>({plan:['bike','dbpress','dbrow','leg'],i:1,s:0,gym:'studio',rest:0,logs:[{k:'bike',durationSeconds:120}],
- prescription:{dbpress:{sets:n,reps:'8–12'},dbrow:{sets:n,reps:'8–12'}}});
+ prescription:{dbpress:{sets:n,reps:'8–12',minutes:8},dbrow:{sets:n,reps:'8–12 par côté',minutes:10}}});
 const cfg=n=>({workoutId:'fixture',optIn:true,age:30,level:'advanced',goal:'muscle',energy:'ready',safety:'clear',
- noUpcomingEvent:true,singleStationConfirmed:true,familiar:['dbpress','dbrow'],rounds:n});
+ noUpcomingEvent:true,singleStationConfirmed:true,availableSeconds:1200,familiar:['dbpress','dbrow'],rounds:n});
 const stamp=(a,now,other)=>({ticket:a.coachPair.state.rev,workoutId:a.coachPair.workoutId,now,...other});
 const run=(a,now,e)=>{
  const old=JSON.stringify(a),r=apply(a,stamp(a,now,e),eligible);
@@ -14,7 +14,7 @@ const run=(a,now,e)=>{
  assert.equal(JSON.stringify(a),old);
  return {active:JSON.parse(JSON.stringify(r.active)),r};
 };
-const set=(a,ki,j,now,feel='normal')=>run(a,now,{type:'set',key:ki,set:j,reps:9,kg:ki==='dbpress'?15:25,feel});
+const set=(a,ki,j,now,feel='normal')=>run(a,now,{type:'set',key:ki,set:j,reps:9,kg:ki==='dbpress'?15:25,feel,bothSides:ki==='dbrow'});
 const bad=[
  {...fixture(2),s:1},{...fixture(2),i:2},{...fixture(2),partial:true},{...fixture(2),rest:t},{...fixture(2),once:{}},
  {...fixture(2),plan:['dbpress','leg','dbrow']},{...fixture(2),logs:[{k:'dbpress',reps:9}]},{...fixture(2),pendingSets:{dbrow:1}},{...fixture(2),prescription:{dbpress:{sets:2,reps:'8–12'},dbrow:{sets:2,reps:'40 s'}}}
@@ -55,3 +55,22 @@ const hard=set(a,'dbpress',1,t,'hard');
 assert(hard.r.needsReview&&hard.active.s===1&&hard.active.logs.length===2);
 assert.equal(a.logs.length,1);
 console.log(JSON.stringify({outcomes,attachRejected:bad.length,tamperedJournalRejected:true,safetyRechecked:true,painStopsWithoutNewSet:true,unavailableKeepsUnchangedPrescriptions:true}));
+
+// Three rounds include both sides, transitions and recoveries, not just one limb.
+assert.equal(a.coachPair.estimatedSeconds,708);
+assert.equal(attach(fixture(3),{...cfg(3),availableSeconds:707}),null);
+assert(attach(fixture(3),{...cfg(3),availableSeconds:708}));
+const unlabeled=fixture(3);unlabeled.prescription.dbrow.reps='8–12';
+assert.equal(attach(unlabeled,cfg(3)),null);
+const budgetTooLow=fixture(3);budgetTooLow.prescription.dbrow.minutes=3;
+assert.equal(attach(budgetTooLow,cfg(3)),null);
+const afterPress=set(a,'dbpress',1,t).active;
+const afterTransition=run(afterPress,t+30000,{type:'continue'}).active;
+const unconfirmed=apply(afterTransition,stamp(afterTransition,t+30001,{type:'set',key:'dbrow',reps:9,kg:15,set:1,feel:'normal'}),eligible);
+assert.equal(unconfirmed.reason,'side_count_unconfirmed');
+assert.equal(afterTransition.logs.length,2);
+assert.equal(set(afterTransition,'dbrow',1,t+30001).active.logs.at(-1).repetitionBasis,'per_side');
+console.log('Prototype par côté : seuil du créneau exact et série non confirmée refusée.');
+
+const changed=JSON.parse(JSON.stringify(afterTransition));changed.prescription.dbrow.reps='8–15 par côté';
+assert.equal(apply(changed,stamp(changed,t+30001,{type:'set',key:'dbrow',reps:9,kg:15,set:1,feel:'normal',bothSides:true}),eligible).reason,'invalid_workout');

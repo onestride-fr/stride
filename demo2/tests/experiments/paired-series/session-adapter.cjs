@@ -6,8 +6,14 @@ function entry(active){
  if(!active||!Array.isArray(active.plan)||!Array.isArray(active.logs)||!Number.isSafeInteger(active.i))return null;
  const i=active.plan.indexOf(pair.KEYS[0]);
  if(i<0||active.plan[i+1]!==pair.KEYS[1]||new Set(active.plan).size!==active.plan.length)return null;
- const q=pair.KEYS.map(key=>({key,format:'reps',sets:active.prescription?.[key]?.sets,reps:active.prescription?.[key]?.reps}));
- if(q.some(x=>!/^\d{1,2}(?:\s*[-–]\s*\d{1,2})?$/.test(String(x.reps||''))))return null;
+ const q=pair.KEYS.map((key,i)=>{
+  const dose=active.prescription?.[key],input=String(dose?.reps||'').trim();
+  const match=/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?(\s+par c[oô]t[eé])?$/.exec(input);
+  const low=Number(match?.[1]),high=Number(match?.[2]||match?.[1]);
+  if(!match||!!match[3]!==!!i||low<1||high<low||high>25)return null;
+  return {key,format:'reps',sets:dose?.sets,basis:i?'per_side':'total',high};
+ });
+ if(q.some(x=>!x))return null;
  return {i,q};
 }
 function pairLogCounts(active,meta){
@@ -15,7 +21,7 @@ function pairLogCounts(active,meta){
  for(const row of active.logs){
   if(!row||!pair.KEYS.includes(row.k))continue;
   const i=pair.KEYS.indexOf(row.k);
-  if(row.pairTicket!==meta.workoutId||row.setNumber!==counts[i]+1||row.status!=='complete'||row.feel==='pain'||
+  if(row.pairTicket!==meta.workoutId||row.setNumber!==counts[i]+1||row.repetitionBasis!==(i===1?'per_side':'total')||row.status!=='complete'||row.feel==='pain'||
      !Number.isSafeInteger(row.reps)||row.reps<=0||row.reps>50||!Number.isFinite(row.kg)||row.kg<0)return null;
   counts[i]++;
  }
@@ -28,13 +34,22 @@ function attach(active,c){
     pair.KEYS.some(k=>active.pendingSets?.[k])||active.logs.some(x=>pair.KEYS.includes(x?.k)))return null;
  const paired=pair.start({...c,slots:plan.q});
  if(!paired)return null;
- return {...active,coachPair:{index:plan.i,workoutId:paired.workoutId,state:paired}};
+ const slots=pair.KEYS.map(k=>Number(active.prescription?.[k]?.minutes));
+ const available=c?.availableSeconds;
+ if(!slots.every(n=>Number.isFinite(n)&&n>0)||!Number.isSafeInteger(available)||available<1)return null;
+ // Loosely budget setup and all transitions, the two sides of the row,
+ // and recoveries between rounds. This is planning, not a paced target.
+ const work=3*plan.q[0].high+6*plan.q[1].high+8;
+ const estimatedSeconds=90+paired.rounds*(work+paired.transitionSeconds)+(paired.rounds-1)*paired.restSeconds;
+ if(estimatedSeconds>Math.min(available,Math.floor(slots.reduce((a,b)=>a+b,0)*60)))return null;
+ return {...active,coachPair:{index:plan.i,workoutId:paired.workoutId,state:paired,estimatedSeconds,doseSignature:plan.q.map(x=>[x.key,x.sets,x.high,x.basis]).flat().join(':')}};
 }
 function apply(active,e,eligible){
  const reject=reason=>({ok:false,reason,active});
  const meta=active?.coachPair,layout=entry(active),st=meta?.state;
  if(!meta||!layout||meta.index!==layout.i||meta.workoutId!==st?.workoutId||!pair.stateOK(st)||active.partial||
-    layout.q.some(x=>x.sets!==st.rounds))return reject('invalid_workout');
+    layout.q.some(x=>x.sets!==st.rounds)||typeof meta.doseSignature!=='string'||
+    layout.q.map(x=>[x.key,x.sets,x.high,x.basis]).flat().join(':')!==meta.doseSignature)return reject('invalid_workout');
  const counts=pairLogCounts(active,meta);
  if(!counts||counts.some((n,i)=>n!==st.done[i]))return reject('journal_mismatch');
  if(active.i!==meta.index+st.next||active.s!==st.done[st.next])return reject('pointer_mismatch');
@@ -51,7 +66,7 @@ function apply(active,e,eligible){
  if(step.logged){
   const z=step.logged;
   data.logs.push({k:z.key,kg:z.kg,reps:z.reps,feel:z.feel,date:z.at,gym:active.gym,
-   setNumber:z.set,status:'complete',pairTicket:meta.workoutId,pairRound:z.round});
+   setNumber:z.set,status:'complete',repetitionBasis:z.basis,pairTicket:meta.workoutId,pairRound:z.round});
  }
  const next=step.state;
  data.coachPair={...meta,state:next};

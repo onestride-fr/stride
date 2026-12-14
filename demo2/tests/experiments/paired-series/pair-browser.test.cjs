@@ -17,10 +17,10 @@ const store={read:async()=>paper(),compareAndSet:async(rev,active)=>{
 const {attach}=use('./session-adapter.cjs'),{mount}=use('./pair-screen.cjs');
 function reset(){
  sessionStorage.setItem('test-now','1000');sessionStorage.setItem('test-eligible','1');
- const active=attach({plan:['bike','dbpress','dbrow','dead'],gym:'Salle synthétique',i:1,s:0,prescription:{dbpress:{sets:2,reps:'8–12'},dbrow:{sets:2,reps:'8–12'}},
+ const active=attach({plan:['bike','dbpress','dbrow','dead'],gym:'Salle synthétique',i:1,s:0,prescription:{dbpress:{sets:2,reps:'8–12',minutes:8},dbrow:{sets:2,reps:'8–12 par côté',minutes:10}},
   logs:[{k:'bike',durationSeconds:240}],pendingSets:{}},{
    optIn:true,level:'advanced',age:30,goal:'muscle',safety:'clear',energy:'ready',noUpcomingEvent:true,
-   singleStationConfirmed:true,familiar:['dbpress','dbrow'],rounds:2,workoutId:'fixture'
+   singleStationConfirmed:true,availableSeconds:1200,familiar:['dbpress','dbrow'],rounds:2,workoutId:'fixture'
   });
  sessionStorage.setItem(slot,JSON.stringify({version:1,active}));
 }
@@ -59,7 +59,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await press('resume');await heading('Transition');
   await ev('injectTime(23000)');await wait("!document.querySelector('[data-pair-action=continue]').disabled");
   await press('continue');await heading('Tirage');
-  await log(9,18,'normal');await heading('Récupération');
+  assert(await ev(text('form label','par côté')));assert(await ev(text('[data-pair-action=validate]','les deux côtés')));
+  await log(9,18,'normal');await heading('Récupération');assert.equal(await ev('paper().active.logs.at(-1).repetitionBasis'),'per_side');
   await ev('injectTime(90000)');await wait("!document.querySelector('[data-pair-action=continue]').disabled");
   await press('continue');await heading('Développé');
   await log(8,22,'hard');await heading('séries séparées');assert.equal(await count(),4);

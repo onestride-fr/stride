@@ -3,8 +3,8 @@ const assert=require('node:assert/strict');
 const adapter=require('./session-adapter.cjs'),{create,describe}=require('./pair-controller.cjs');
 const keys=['dbpress','dbrow'];
 const cfg={optIn:true,level:'advanced',age:30,goal:'muscle',safety:'clear',energy:'ready',noUpcomingEvent:true,
- singleStationConfirmed:true,familiar:[...keys],rounds:2,workoutId:'fixture'};
-const before={plan:['bike',...keys,'dead'],gym:'Salle synthétique',i:1,s:0,prescription:{dbpress:{sets:2,reps:'8–12'},dbrow:{sets:2,reps:'8–12'}},
+ singleStationConfirmed:true,availableSeconds:1200,familiar:[...keys],rounds:2,workoutId:'fixture'};
+const before={plan:['bike',...keys,'dead'],gym:'Salle synthétique',i:1,s:0,prescription:{dbpress:{sets:2,reps:'8–12',minutes:8},dbrow:{sets:2,reps:'8–12 par côté',minutes:10}},
  logs:[{k:'bike',durationSeconds:240}],pendingSets:{}};
 const clone=x=>JSON.parse(JSON.stringify(x));
 (async()=>{
@@ -16,7 +16,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
   if(conflict||expected!==version)return false;
   active=clone(updated);version++;return true;
  }};
- const boot=()=>create(store,{clock:()=>now,eligible:()=>can}),set=(key,n,feel='normal')=>({type:'set',key,set:n,reps:9,kg:key===keys[0]?22:18,feel});
+ const boot=()=>create(store,{clock:()=>now,eligible:()=>can}),set=(key,n,feel='normal')=>({type:'set',key,set:n,reps:9,kg:key===keys[0]?22:18,feel,bothSides:key===keys[1]});
  let c=boot(),v=await c.view();assert.equal(v.kind,'work');
  fail=true;assert.equal((await c.dispatch(v.ticket,set(keys[0],1))).reason,'storage_failed');
  assert.equal(active.logs.length,1);fail=false;

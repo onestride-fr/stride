@@ -23,7 +23,7 @@ function start(config){
   ['muscle','upper','balanced'].includes(c.goal)&&c.safety==='clear'&&c.energy==='ready'&&
   c.noUpcomingEvent===true&&c.singleStationConfirmed===true&&Array.isArray(c.familiar)&&
   KEYS.every(k=>c.familiar.includes(k))&&Array.isArray(c.slots)&&
-  c.slots.length===2&&c.slots.every((x,i)=>x?.key===KEYS[i]&&x.format==='reps'&&x.sets===c.rounds)&&
+  c.slots.length===2&&c.slots.every((x,i)=>x?.key===KEYS[i]&&x.format==='reps'&&x.sets===c.rounds&&x.basis===(i===1?'per_side':'total'))&&
   typeof c.workoutId==='string'&&c.workoutId.length>0;
  if(!eligible)return null;
  const s={version:VERSION,workoutId:c.workoutId,rounds:c.rounds,transitionSeconds:c.transitionSeconds??30,
@@ -64,15 +64,16 @@ function advance(s,e){
  const move=nextMove(s);
  if(e.key!==move.key||e.set!==move.set||!validInt(e.reps,1,50)||!Number.isFinite(e.kg)||e.kg<0||
     !['easy','normal','hard'].includes(e.feel))return fail('invalid_set');
+ if(s.next===1&&e.bothSides!==true)return fail('side_count_unconfirmed');
  if(e.feel==='hard'&&e.keepPairing!==true){
   done[s.next]++;
   // Keep the valid series, but break pairing before adding more fatigue.
-  if(done[1]===s.rounds)return pass({...base,phase:'complete'},{action:'complete',logged:{...move,reps:e.reps,kg:e.kg,feel:e.feel,at:e.now}});
-  return pass({...base,phase:'ordinary'},{action:'switch_after_review',logged:{...move,reps:e.reps,kg:e.kg,feel:e.feel,at:e.now},
+  if(done[1]===s.rounds)return pass({...base,phase:'complete'},{action:'complete',logged:{...move,basis:s.next===1?'per_side':'total',reps:e.reps,kg:e.kg,feel:e.feel,at:e.now}});
+  return pass({...base,phase:'ordinary'},{action:'switch_after_review',logged:{...move,basis:s.next===1?'per_side':'total',reps:e.reps,kg:e.kg,feel:e.feel,at:e.now},
     remaining:KEYS.map((key,i)=>({key,nextSet:done[i]+1,count:s.rounds-done[i],unavailable:false})).filter(x=>x.count>0)});
  }
  done[s.next]++;
- const logged={...move,reps:e.reps,kg:e.kg,feel:e.feel,at:e.now};
+ const logged={...move,basis:s.next===1?'per_side':'total',reps:e.reps,kg:e.kg,feel:e.feel,at:e.now};
  if(done[1]===s.rounds)return pass({...base,phase:'complete'},{action:'complete',logged});
  const next=s.next===0?1:0,phase=next?'transition':'rest',seconds=next?s.transitionSeconds:s.restSeconds;
  return pass({...base,next,phase,dueAt:e.now+seconds*1000},{action:phase,logged,next:nextMove({...base,next})});

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {start,advance,stateOK,KEYS}=require('./pair-machine.cjs');
 const s0=q=>start({workoutId:'fixture',optIn:true,age:30,level:'advanced',goal:'muscle',energy:'ready',safety:'clear',
-   noUpcomingEvent:true,singleStationConfirmed:true,familiar:[...KEYS],rounds:2,slots:KEYS.map(key=>({key,format:'reps',sets:2})),...q});
+   noUpcomingEvent:true,singleStationConfirmed:true,familiar:[...KEYS],rounds:2,slots:KEYS.map((key,i)=>({key,format:'reps',sets:2,basis:i?'per_side':'total'})),...q});
 const event=(s,now,data)=>({ticket:s.rev,workoutId:s.workoutId,now,...data});
 const pass=(s,now,data)=>{
  const r=advance(s,event(s,now,data));assert(r.ok,JSON.stringify({s,data,r}));
@@ -17,12 +17,12 @@ const ineligible=[
 for(const x of ineligible)assert.equal(s0(x),null,JSON.stringify(x));
 let paths=0,logs=0,blocks=0,guards=0;
 for(const rounds of [2,3])for(const t of [20,30,45])for(const rest of [75,90,120]){
- const fresh=()=>s0({rounds,transitionSeconds:t,restSeconds:rest,slots:KEYS.map(key=>({key,format:'reps',sets:rounds}))});
+ const fresh=()=>s0({rounds,transitionSeconds:t,restSeconds:rest,slots:KEYS.map((key,i)=>({key,format:'reps',sets:rounds,basis:i?'per_side':'total'}))});
  for(const type of ['normal','pause','hard_stop','equipment','pain']){
   for(let stopAt=0;stopAt<(type==='normal'?1:rounds*2);stopAt++){
    let s=fresh(),clock=1800000000000,out=[],finished=false;
    for(let j=0;j<rounds*2;j++){
-    const data={type:'set',key:KEYS[j%2],set:Math.floor(j/2)+1,reps:9,kg:j%2?25:15,feel:'normal'};
+    const data={type:'set',key:KEYS[j%2],set:Math.floor(j/2)+1,reps:9,kg:j%2?25:15,feel:'normal',bothSides:j%2===1};
     const json=JSON.stringify(s);
     for(const bad of [{...data,set:5},{...data,key:KEYS[(j+1)%2]},{...data,reps:0},{...data,kg:-1},{...data,feel:'pain'}]){
       assert(!advance(s,event(s,clock,bad)).ok);assert.equal(JSON.stringify(s),json);guards++;

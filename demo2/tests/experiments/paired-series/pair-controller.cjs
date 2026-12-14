@@ -18,7 +18,7 @@ function describe(active,now){
  const left=pair.phase==='paused'?pair.leftMs:Number.isInteger(pair.dueAt)?Math.min(timerMax,Math.max(0,pair.dueAt-now)):0;
  return {
   kind:pair.phase,ticket:pair.workoutId+':'+pair.rev,key:machine.KEYS[pair.next],
-  round:pair.done[pair.next]+1,rounds:pair.rounds,seconds:Math.ceil(left/1000),
+  round:pair.done[pair.next]+1,rounds:pair.rounds,basis:pair.next===1?'per_side':'total',seconds:Math.ceil(left/1000),
   counters:[...pair.done],elapsed:left===0&&['transition','rest'].includes(pair.phase)
  };
 }

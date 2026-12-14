@@ -2,7 +2,7 @@
 // Experimental view: exercises and timers only. It never writes the store
 // directly or opens any OneStride account.
 const {create}=require('./pair-controller.cjs');
-const labels={dbpress:'Développé haltères',dbrow:'Tirage haltère'};
+const labels={dbpress:'Développé haltères',dbrow:'Tirage haltère à un bras'};
 const errors={
  timer_running:'Le temps prévu n’est pas terminé.',
  review_required:'Vérifie le poste avant de continuer.',
@@ -11,7 +11,8 @@ const errors={
  storage_failed:'La série n’a pas pu être enregistrée. Réessaie sans la refaire.',
  stale_view:'La page a changé. Vérifie la série affichée.',
  recheck_or_stop:'Un exercice n’est plus compatible. Arrête le bloc ou vérifie le poste.',
- invalid_set:'Indique un nombre de répétitions et une charge valides.'
+ invalid_set:'Indique un nombre de répétitions et une charge valides.',
+ side_count_unconfirmed:'Fais les deux côtés avant de valider la série, ou arrête si nécessaire.'
 };
 function mount(root,store,options){
  const coach=create(store,options);
@@ -74,15 +75,15 @@ function mount(root,store,options){
   element(body,'p','Tour '+state.round+' sur '+state.rounds,{'data-pair-round':''});
   if(state.kind==='work'){
    const form=element(body,'form','');
-   const reps=element(element(form,'label','Répétitions effectuées '),'input','',{name:'reps',inputmode:'numeric',type:'number',min:'1',max:'50',required:''});
+   const reps=element(element(form,'label',state.basis==='per_side'?'Répétitions effectuées par côté ':'Répétitions effectuées '),'input','',{name:'reps',inputmode:'numeric',type:'number',min:'1',max:'50',required:''});
    const kg=element(element(form,'label','Charge par haltère (kg) '),'input','',{name:'kg',inputmode:'decimal',type:'number',min:'0',step:'0.25',required:''});
    const feel=element(element(form,'label','Comment était la série ? '),'select','');
    for(const [key,value] of [['normal','Bien dosée'],['easy','Facile'],['hard','Difficile']])element(feel,'option',value,{value:key});
-   element(form,'button','Valider la série',{type:'submit','data-pair-action':'validate'});
+   element(form,'button',state.basis==='per_side'?'Valider les deux côtés':'Valider la série',{type:'submit','data-pair-action':'validate'});
    const work=state;
    form.addEventListener('submit',event=>{
     event.preventDefault();
-    submit({type:'set',key:work.key,set:work.round,reps:Number(reps.value),kg:Number(kg.value),feel:feel.value},work.ticket);
+    submit({type:'set',key:work.key,set:work.round,reps:Number(reps.value),kg:Number(kg.value),feel:feel.value,bothSides:work.basis==='per_side'},work.ticket);
    });
    act(body,'equipment','Le poste est occupé',{type:'equipment_unavailable',key:state.key});
   }else if(state.kind==='paused'){
