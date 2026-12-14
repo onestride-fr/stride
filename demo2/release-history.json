@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.149",
+  "currentVersion": "1.0.150",
   "entries": [
+    {
+      "version": "1.0.150",
+      "displayVersion": "1.0.150",
+      "summary": [
+        "En Démo, après une activité difficile renseignée qui sollicite la même zone, le Coach peut conseiller de garder son repère plutôt que d’ajouter des répétitions ou de monter la charge. L’entraînement et les prescriptions ne sont pas verrouillés."
+      ]
+    },
     {
       "version": "1.0.149",
       "displayVersion": "1.0.149",
