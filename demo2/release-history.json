@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.150",
+  "currentVersion": "1.0.151",
   "entries": [
+    {
+      "version": "1.0.151",
+      "displayVersion": "1.0.151",
+      "summary": [
+        "En Démo, un effort difficile récent de vélo, course ou marche ne retire plus automatiquement les exercices du haut du corps. Le Coach conserve les garde-fous de fatigue, de douleur, de matériel et de préparation à une épreuve."
+      ]
+    },
     {
       "version": "1.0.150",
       "displayVersion": "1.0.150",

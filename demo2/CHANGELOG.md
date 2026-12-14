@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.151
+
+- En Démo, un effort difficile récent de vélo, course ou marche ne retire plus automatiquement les exercices du haut du corps. Le Coach conserve les garde-fous de fatigue, de douleur, de matériel et de préparation à une épreuve.
+
 ## V1.0.150
 
 - En Démo, après une activité difficile renseignée qui sollicite la même zone, le Coach peut conseiller de garder son repère plutôt que d’ajouter des répétitions ou de monter la charge. L’entraînement et les prescriptions ne sont pas verrouillés.
