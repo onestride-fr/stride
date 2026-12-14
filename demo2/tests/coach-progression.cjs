@@ -85,3 +85,5 @@ require('./coach-home-suspension.cjs');
 require('./coach-week-positions.cjs');
 
 require('./coach-approved-art.cjs');
+
+require('./coach-home-lunge.cjs');

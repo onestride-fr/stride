@@ -154,3 +154,17 @@ function strideInstallGymExpansion(){const extension=globalThis.StrideGymExpansi
   strideQuickModal('Quel matériel est absent ?','Sélectionne précisément le matériel manquant.',choices);
  };
 }
+// Independently approved Home-only pilot. The dormant, wider gym hook is not
+// installed here: activating it would reschedule many unrelated programmes.
+function strideInstallHomeLunge(){
+ const id='reverse-lunge',entry=globalThis.StrideGymExpansion?.entries[id],media=strideAvatarAtlasEntry(id);
+ if(!entry||media?.images?.length<2||!media?.images?.length||Object.hasOwn(E,id))return;
+ E[id]=[entry.name,entry.muscles,entry.reps,entry.guide.join(' '),'floor'];
+ movementPatterns[id]=entry.pattern;
+ techniqueGuides[id]=[...entry.guide];
+ const before=available;
+ available=function(k){
+  if(k!==id)return before(k);
+  return strideAtHome()&&strideAge()>=18&&['regular','advanced'].includes(d.level)&&!(d.excluded||[]).includes(id);
+ };
+}
