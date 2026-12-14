@@ -39,7 +39,7 @@ assert.match(html,/stride-coach-safety\.js\?v=5/);
 assert.match(sw,/stride-coach-safety\.js\?v=5/);
 assert.match(html,/function saveGoals\(mode='default'\).*?strideCoachHealthNotice.*?alert\(safetyNotice\);return;/);
 assert.match(html,/function strideBuildOncePrescription[^]*?noteGuard[^]*?reason:'safety'/);
-assert.match(html,/\[strideCoachRevision,'0.3.30','0.3.29','0.3.28','0.3.27','0.3.26','0.3.25','0.3.24','0.3.23','0.3.22','0.3.21','0.3.20','0.3.19','0.3.18','0.3.17','0.3.16','0.3.15','0.3.14','0.3.13','0.3.12','0.3.11','0.3.10','0.3.9','0.3.8','0.3.7','0.3.6','0.3.5','0.3.4','0.3.3','0.3.2','0.3.1','0.3.0'\]/);
+assert.match(html,/\[strideCoachRevision,'0.3.31','0.3.30','0.3.29','0.3.28','0.3.27','0.3.26','0.3.25','0.3.24','0.3.23','0.3.22','0.3.21','0.3.20','0.3.19','0.3.18','0.3.17','0.3.16','0.3.15','0.3.14','0.3.13','0.3.12','0.3.11','0.3.10','0.3.9','0.3.8','0.3.7','0.3.6','0.3.5','0.3.4','0.3.3','0.3.2','0.3.1','0.3.0'\]/);
 console.log('Coach safety : '+n+' formulations et variantes, 4 cas limites, 5 vérifications d’intégration statique.');
 
 if(fs.existsSync(path.join(__dirname,'coach-health-phrases.cjs')))require('./coach-health-phrases.cjs');
@@ -83,3 +83,6 @@ require('./coach-rest-reference.cjs');
 assert.match(html,/function strideCoachFeedbackOption[\s\S]*?h.programId!==p.id[\s\S]*?days.set\(localDay\(at\)[\s\S]*?x\?\.isHard&&y\?\.isHard/);
 assert.match(html,/function strideCoachLightSpec[\s\S]*?option.patterns.has\(muscleFor\(k\)\)[\s\S]*?option.sameDayLow\?chosen:\[\]/);
 assert.match(html,/if\(allowRecovery==='lighter'\)\{const adjusted=strideCoachLightSpec\(prescription,p\);if\(adjusted===prescription\)return showLaunchAdvice/);
+
+assert.match(html,/const strideConfirmedStationChoices=\{lat:\['cablelatbar'\],ham:\['lyingham'\],row:\['lowrow'\],curl:\['preacher'\]\}/);
+assert.match(html,/function strideConfirmedStationAlternative[\s\S]*?if\(logs\)return ''[\s\S]*?exercisePresent\(x\)&&safeAvailable\(x\)/);

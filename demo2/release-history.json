@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.78",
+  "currentVersion": "1.0.79",
   "entries": [
+    {
+      "version": "1.0.79",
+      "displayVersion": "1.0.79",
+      "summary": [
+        "Le Coach peut préférer un tirage bas ou un curl pupitre confirmé sur place à un poste seulement présumé, tout en gardant les mouvements repères déjà pratiqués et sans transférer leurs charges."
+      ]
+    },
     {
       "version": "1.0.78",
       "displayVersion": "1.0.78",
