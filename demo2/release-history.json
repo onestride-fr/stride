@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.69",
+  "currentVersion": "1.0.70",
   "entries": [
+    {
+      "version": "1.0.70",
+      "displayVersion": "1.0.70",
+      "summary": [
+        "Le temps choisi dans Objectifs est repris exactement par l’Accueil, Parcours et le lancement. Les choix respectent le maximum du profil et du lieu."
+      ]
+    },
     {
       "version": "1.0.69",
       "displayVersion": "1.0.69",
