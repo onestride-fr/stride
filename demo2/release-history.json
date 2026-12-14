@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.108",
+  "currentVersion": "1.0.109",
   "entries": [
+    {
+      "version": "1.0.109",
+      "displayVersion": "1.0.109",
+      "summary": [
+        "En Endurance à domicile, le Coach peut ajuster la durée sur un même appareil d’après les séances comparables du programme. Une séance courte imposée par le planning ne baisse pas automatiquement le repère. Parcours explique la proposition."
+      ]
+    },
     {
       "version": "1.0.108",
       "displayVersion": "1.0.108",

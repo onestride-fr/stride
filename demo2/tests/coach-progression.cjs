@@ -60,3 +60,4 @@ require('./coach-cycle-evidence.cjs');
 require('./coach-program-expectations.cjs');
 
 require('./coach-sport-evidence.cjs');
+require('./coach-home-cardio-history.cjs');

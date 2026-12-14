@@ -58,8 +58,8 @@ assert.match(html,/function strideConfirmedStationAlternative[^]*?exercisePresen
 
 require('./coach-nuance.cjs');
 
-assert.match(html,/stride-coach-aerobic\.js\?v=1/);
-assert.match(sw,/stride-coach-aerobic\.js\?v=1/);
+assert.match(html,/stride-coach-aerobic\.js\?v=2/);
+assert.match(sw,/stride-coach-aerobic\.js\?v=2/);
 
 assert.match(html,/const strideUpperBearingCore=new Set\(\['plank','sideplank','bird'/);
 assert.match(html,/blocked.includes\('upper'\)[^\n]+strideUpperBearingCore.has\(k\)/);
