@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.124
+
+- En Démo, un adulte régulier ou expérimenté qui s’entraîne à domicile avec des sangles déclarées mais sans développé haltères compatible peut voir une poussée aux sangles dans son programme de renforcement ou de prise de muscle, à la place des pompes au mur.
+
 ## V1.0.123
 
 - Dans la Démo, l’aperçu d’une séance partagée reçue indique dès la consultation si le profil ou le matériel ne permet pas de la lancer. L’invitation reste intacte.

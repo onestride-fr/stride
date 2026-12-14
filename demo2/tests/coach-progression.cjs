@@ -79,3 +79,5 @@ require('./coach-lower-emphases.cjs');
 require('./coach-ppl-gaps.cjs');
 
 require('./coach-text-duration.cjs');
+
+require('./coach-home-suspension.cjs');
