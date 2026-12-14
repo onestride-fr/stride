@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.154",
+  "currentVersion": "1.0.155",
   "entries": [
+    {
+      "version": "1.0.155",
+      "displayVersion": "1.0.155",
+      "summary": [
+        "L’indice personnel compte les séances terminées, y compris les séances ponctuelles et partagées, sans avancer le programme. Avant trois séances, le compteur affiche combien il en reste à faire."
+      ]
+    },
     {
       "version": "1.0.154",
       "displayVersion": "1.0.154",

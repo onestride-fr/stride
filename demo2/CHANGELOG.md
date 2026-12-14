@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.155
+
+- L’indice personnel compte les séances terminées, y compris les séances ponctuelles et partagées, sans avancer le programme. Avant trois séances, le compteur affiche combien il en reste à faire.
+
 ## V1.0.154
 
 - En Démo, les programmes Maison classiques de renforcement global, de musculation ou d’entretien alternent des séances corps entier complémentaires. Le Coach répartit les séries sur la semaine et indique si la durée ou le matériel ne permet pas de travailler une zone.
