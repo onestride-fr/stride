@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14T10:11:00Z",
-  "demo": "1.0.155 r208",
-  "coach": "0.3.106",
+  "date": "2026-12-14T10:24:00Z",
+  "demo": "1.0.156 r209",
+  "coach": "0.3.107",
   "rows": [
     {
       "id": 1,
@@ -96,11 +96,11 @@
     {
       "id": 11,
       "title": "16 objectifs structurés",
-      "percent": 71,
-      "built": "Priorités et rappels haut/bas répartis en séances distinctes à domicile ; contrainte expliquée si la séance ne couvre pas la zone",
-      "live": "Démo : nouveaux calculs des séances à venir en mode Maison classique",
-      "tests": "Jambes/haut, inverse, fessiers/global, pectoraux/global, objectifs multiples et témoins corps entier",
-      "next": "Objectifs uniques, combinaisons maximales et mode vidéo restent à approfondir"
+      "percent": 75,
+      "built": "À domicile : priorités et rappels haut/bas, corps entier et choix musculaire unique",
+      "live": "Démo 1.0.156 : sept cibles seules en Maison classique adulte, si un exercice travaille réellement la zone",
+      "tests": "Rapports ciblés sur jambes, fessiers, haut, bras, épaules, dos et pectoraux ; 13 cas Chromium pour ce lot",
+      "next": "Étendre les combinaisons maximales et les modes mixte et vidéo"
     },
     {
       "id": 12,
@@ -114,11 +114,11 @@
     {
       "id": 13,
       "title": "Stratégie de programmation",
-      "percent": 66,
-      "built": "Semaine Maison par zones ou corps entier avec séances complémentaires ; séries réparties au lieu d’épuiser le volume dès les premiers jours",
-      "live": "Démo 1.0.154 : Maison classique adulte pour renforcement global, musculation, entretien et priorités musculaires avec rappel",
-      "tests": "5 040 profils comparés ; 563 sur 864 présentent au moins deux listes d’exercices différentes, contre 12 avant",
-      "next": "Étendre aux objectifs musculaires seuls, stratégies spécialisées et aux modes mixte et vidéo"
+      "percent": 69,
+      "built": "Semaine Maison par zones, corps entier complémentaire ou spécialisation, avec créneaux de récupération facultatifs",
+      "live": "Démo 1.0.156 : priorités seules ajoutées sans changer les plans avec rappel",
+      "tests": "5 040 profils comparés ; 504 profils fessiers + renforcement global inchangés",
+      "next": "Étendre la stratégie aux modes mixte et vidéo, et affiner les choix par niveau"
     },
     {
       "id": 14,
@@ -132,11 +132,11 @@
     {
       "id": 15,
       "title": "Bibliothèque et variété",
-      "percent": 58,
-      "built": "À domicile : une variante disponible par famille, alternance de mouvements et conservation des repères ; les limites de tirage sont signalées",
+      "percent": 59,
+      "built": "À domicile : sélection par région et famille de geste ; alternance si le matériel le permet",
       "live": "Démo : gestes déjà disponibles, aucun nouveau visuel",
-      "tests": "6 inventaires rejoués pour le corps entier ; la comparaison exclut les simples changements d’ordre",
-      "next": "Élastiques et autres matériels peu exploités ; visuels nouveaux à valider séparément"
+      "tests": "Les 8 772 prescriptions spécialisées réalisables travaillent la cible ; pas de substitution hors cible quand le matériel manque",
+      "next": "Enrichir les mouvements sans matériel, avec élastiques et pour les autres inventaires ; valider les nouveaux visuels"
     },
     {
       "id": 16,
@@ -150,11 +150,11 @@
     {
       "id": 17,
       "title": "Progression et périodisation",
-      "percent": 58,
-      "built": "Alternance des mouvements et protection du budget Maison sur plusieurs semaines, même quand les horaires changent ; prototype Force séparé",
-      "live": "Démo : cadence du corps entier vérifiée ; ondulation Force non déployée",
-      "tests": "216 cycles 4/8/12 semaines et changement d’inventaire ; 114 séances déséquilibrées dans le brouillon, 0 après correction dans ce banc",
-      "next": "Développer une progression par phase pour le corps entier et les objectifs uniques ; la cadence n’est pas à elle seule une périodisation"
+      "percent": 59,
+      "built": "Alternance des mouvements du corps entier et des objectifs uniques ; protection du budget sur plusieurs semaines",
+      "live": "Démo : cadence Maison ; prototype d’ondulation Force non déployé",
+      "tests": "Cycles 4/8/12 semaines vérifiés avec changement d’inventaire et décalage d’horaire",
+      "next": "Développer une progression par phase ; la cadence n’est pas à elle seule une périodisation"
     },
     {
       "id": 18,
@@ -177,11 +177,11 @@
     {
       "id": 20,
       "title": "Entraînement à domicile",
-      "percent": 78,
-      "built": "Le Coach versionne les rôles Maison par zones et propose un corps entier réellement complémentaire sur la semaine et le cycle",
-      "live": "Démo 1.0.154 : renforcement global, musculation et entretien en Maison classique adulte",
-      "tests": "2 052 → 2 736 créneaux concernés avec haut et bas ; 4 032 profils témoins inchangés",
-      "next": "Élargir aux objectifs musculaires seuls et au mode mixte ; catalogue élastiques à enrichir"
+      "percent": 81,
+      "built": "Semaine selon la zone demandée, même pour une seule priorité ; le Coach indique honnêtement quand le matériel ne permet pas de la travailler",
+      "live": "Démo 1.0.156 : Maison classique adulte pour corps entier, priorités avec rappel et cibles uniques",
+      "tests": "8 772 créneaux spécialisés réellement ciblés ; 2 244 insuffisances d’équipement au lieu de séances hors cible",
+      "next": "Mode mixte, vidéos ciblées, élastiques et meilleures alternatives si l’équipement manque"
     },
     {
       "id": 21,
@@ -197,8 +197,8 @@
       "title": "Séances ponctuelles",
       "percent": 73,
       "built": "Dosage et retour au programme ; les ponctuelles terminées comptent dans l’indice global, sans avancer le programme",
-      "live": "Démo 1.0.155 : parcours indépendants et séances partagées comptabilisées dans Statistiques",
-      "tests": "Aperçu, démarrage, retour, refus ; partage fictif compté, séance partielle écartée",
+      "live": "Démo 1.0.155 et Officielle 1.2.15 : intégration dans Statistiques, aucun autre changement de l’Officielle",
+      "tests": "Partagée fictive à 1 sur 3, partielle écartée, indice affiché au troisième",
       "next": "Étendre combinaisons de disponibilité et reprise sur mobile"
     },
     {
@@ -231,10 +231,10 @@
     {
       "id": 26,
       "title": "Simulations combinatoires",
-      "percent": 74,
+      "percent": 76,
       "built": "Comparaison avant/après sur le même croisement de priorités, niveaux, durées, inventaires et fréquences",
       "live": "Tests rapides bloquants ; comparatifs et longues grilles séparés",
-      "tests": "20 160 prescriptions, dont 4 032 créneaux concernés et 16 128 prescriptions témoins ; les 33 600 contrôles complémentaires sont ceux du lot précédent",
+      "tests": "Nouveau lot : 5 040 profils, 20 160 prescriptions, 11 016 créneaux spécialisés comparables et 504 profils témoins inchangés",
       "next": "Étendre aux modes mixte et vidéo, autres limitations et capacité physique"
     },
     {
@@ -249,10 +249,10 @@
     {
       "id": 28,
       "title": "Tests longitudinaux",
-      "percent": 71,
-      "built": "Cycles Maison corps entier avec historique fictif, changement de matériel et horaires variables ; garde contre le volume concentré en début de semaine",
+      "percent": 74,
+      "built": "Cycles Maison par zones, corps entier et spécialisation avec historique fictif, changement de matériel et horaires variables",
       "live": "Banc de validation, pas une mesure de progrès chez des personnes",
-      "tests": "216 nouveaux cycles corps entier, 5 184 séances fictives ; pas de décompte en double du brouillon retesté",
+      "tests": "504 nouveaux cycles de spécialisation, 10 080 séances et 6 048 créneaux de récupération fictifs",
       "next": "Ajouter fatigue, régression, interruptions et évolution réaliste de charge"
     },
     {
@@ -322,9 +322,9 @@
       "id": 36,
       "title": "Déploiement réel",
       "percent": 90,
-      "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; réparation séparée de l’Officielle limitée au chargement des scripts",
-      "live": "Démo 1.0.155 r208, Coach 0.3.106 ; l’Officielle reste au Coach précédent et en 1.2.14 r74",
-      "tests": "13 ressources publiques de la Démo vérifiées ; contrôles Chromium d’affichage de l’indice",
+      "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; interventions distinctes sur l’Officielle pour le démarrage et le calcul affiché dans Statistiques",
+      "live": "Démo 1.0.156 r209, Coach 0.3.107 ; Officielle 1.2.15 r75 sans changement du moteur Coach",
+      "tests": "13 ressources publiques de la Démo vérifiées ; 13 parcours Chromium rejoués pour la spécialisation Maison",
       "next": "Validation physique iOS/Android ; ne jamais publier un lot incomplet"
     },
     {
