@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.70",
+  "currentVersion": "1.0.71",
   "entries": [
+    {
+      "version": "1.0.71",
+      "displayVersion": "1.0.71",
+      "summary": [
+        "Quand le Coach repère une durée claire dans une demande, il propose de la reporter dans l’aperçu. Rien n’est enregistré tant que tu ne valides pas tes objectifs."
+      ]
+    },
     {
       "version": "1.0.70",
       "displayVersion": "1.0.70",
