@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.92",
+  "currentVersion": "1.0.93",
   "entries": [
+    {
+      "version": "1.0.93",
+      "displayVersion": "1.0.93",
+      "summary": [
+        "Le Coach peut proposer une échéance écrite juste après le nom du sport ou de l’épreuve, sans enregistrer ni écraser une date choisie."
+      ]
+    },
     {
       "version": "1.0.92",
       "displayVersion": "1.0.92",
