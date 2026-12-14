@@ -102,3 +102,4 @@ require('./coach-stable-rep.cjs');
 
 require('./coach-mixed-video.cjs');
 require('./coach-dose-basis.cjs');
+require('./coach-volume-era.cjs');

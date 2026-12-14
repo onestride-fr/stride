@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.138
+
+- En Démo, les séries d’un ancien programme ne suffisent plus à augmenter le volume du nouveau. Le Coach garde ces repères mais attend des séances comparables dans le programme actif avant d’ajouter une série.
+
 ## V1.0.137
 
 - En Démo, après un changement du nombre de séries ou de la fourchette de répétitions, le Coach ne prend plus les anciennes séries pour une preuve de réussite à la nouvelle cible. Il aide à reprendre ses repères sans imposer de hausse de charge.

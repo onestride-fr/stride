@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.137",
+  "currentVersion": "1.0.138",
   "entries": [
+    {
+      "version": "1.0.138",
+      "displayVersion": "1.0.138",
+      "summary": [
+        "En Démo, les séries d’un ancien programme ne suffisent plus à augmenter le volume du nouveau. Le Coach garde ces repères mais attend des séances comparables dans le programme actif avant d’ajouter une série."
+      ]
+    },
     {
       "version": "1.0.137",
       "displayVersion": "1.0.137",
