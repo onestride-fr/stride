@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.148",
+  "currentVersion": "1.0.149",
   "entries": [
+    {
+      "version": "1.0.149",
+      "displayVersion": "1.0.149",
+      "summary": [
+        "En Démo, le Coach repère certaines formulations de chutes répétées ou de perte d’équilibre au quotidien, sans confondre ces signalements avec un objectif de mobilité. Il suspend la suggestion et oriente vers un professionnel, sans poser de diagnostic."
+      ]
+    },
     {
       "version": "1.0.148",
       "displayVersion": "1.0.148",

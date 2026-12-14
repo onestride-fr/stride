@@ -49,6 +49,6 @@ for(const [input,kind,postop] of rows){
  }
 }
 if(!process.env.MEASURE_BASELINE){
- for(const f of ['index.html','sw.js'])assert.match(fs.readFileSync(path.resolve(root,f),'utf8'),/stride-coach-safety\.js\?v=11/);
+ for(const f of ['index.html','sw.js'])assert.match(fs.readFileSync(path.resolve(root,f),'utf8'),/stride-coach-safety\.js\?v=12/);
 }
 console.log('Coach déclarations postopératoires : '+rows.length+' formulations contrastées ; '+fail+' écarts.');

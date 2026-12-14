@@ -23,7 +23,7 @@
  const distressSignals={
    breathing:/\b(?:(?:(?:j'\s*ai|j\s+ai|g|ai)\s+(?:(?:beaucoup|vraiment|tres)\s+)?(?:eu\s+)?(?:du\s+mal|une\s+g[eê]ne)\s+a|(?:je\s+)?(?:n'\s*)?arrive\s+(?:plus|pas)\s+a|(?:je\s+)?(?:ne\s+)?peux\s+(?:plus|pas))\s+respirer|(?:essouffl\w*|manque\s+d'air|souffle\s+coupe)\s+(?:brutal(?:ement)?|soudain(?:ement)?|inhabituel(?:le|lement)?|au\s+repos|au\s+moindre\s+effort)|(?:je\s+)?respire\s+(?:tres\s+)?difficilement|difficultes?\s+a\s+respirer)\b/,
    chest:/\b(?:(?:mal|douleurs?|pression|oppression|serre|gene)\s+(?:(?:dans|sur)\s+la|a\s+la|au|dans\s+le|de\s+la)\s+(?:poitrine|thorax|coeur)|(?:poids|etau|barre|serrement)\s+(?:(?:sur|dans|en\s+travers\s+de)\s+la\s+poitrine|sur\s+le\s+thorax)|(?:poitrine|thorax)\s+(?:me\s+)?serre|(?:(?:ca|cela)\s+)?m[' ]?ecrase\s+la\s+poitrine|douleurs?\s+thoraciques?|oppression\s+thoracique)\b/,
-   faint:/\b(?:(?:perdu|perds|perdais)\s+connaissance|perte\s+de\s+connaissance|je\s+me\s+suis\s+evanoui\w*|(?:tombe[e]?|tomber)\s+dans\s+les\s+pommes|(?:j'\s*ai|j\s+ai|g)\s+(?:fait|eu)\s+une\s+syncope)\b/
+   faint:/\b(?:(?:perdu|perds|perdais)\s+connaissance|perte\s+de\s+connaissance|je\s+me\s+suis\s+evanoui\w*|(?:tombe[e]?|tomber)\s+(?:(?:plusieurs|[2-9]|deux|trois|quatre|cinq)\s+fois\s+)?dans\s+les\s+pommes|(?:j'\s*ai|j\s+ai|g)\s+(?:fait|eu)\s+une\s+syncope)\b/
  };
  // French reports of a tight chest and inability to catch one's breath.
  // Match a reported symptom, not gym vocabulary ("prise serrée", "souffle").
@@ -77,6 +77,24 @@
      return true;
    }
    return false;
+ }
+ // A reported fall pattern is not simply a preference for balance drills.
+ // Keep this deliberately narrow: first-person repeated falls or loss of
+ // balance in ordinary movement, not a prevention goal or an isolated sports fall.
+ const fallFrequency=String.raw`(?:souvent|regulierement|sans arret|plusieurs fois|(?:[2-9]|[1-9][0-9]) fois|(?:deux|trois|quatre|cinq|six|sept|huit|neuf|dix) fois|tout le temps|a repetition|a plusieurs reprises)`;
+ const reportedFalls=new RegExp(String.raw`\b(?:je (?:tombe|tombais|chute|chutais|trebuche|trebuchais)|je (?:suis|suis deja) tombe[e]?|j'\s*ai\s*(?:chute|trebuche))\s+${fallFrequency}\b`);
+ const countedFalls=/\b(?:j'\s*ai|j\s+ai|g|j'\s*avais)\s+(?:fait|eu|subi)\s+(?:plusieurs|(?:[2-9]|[1-9][0-9])|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|des)\s+chutes\b(?!\s+de\s+(?:tension|poids|prix|cheveux|ventes))/;
+ const balanceContext=String.raw`(?:en\s+(?:marchant|me levant|me deplacant)|quand\s+je\s+(?:marche|me leve|me deplace)|lorsque\s+je\s+(?:marche|me leve|me deplace)|au quotidien|debout|depuis)`;
+ const balanceLoss=new RegExp(String.raw`\b(?:je\s+(?:perds|perdais)\s+l'equilibre|j'\s*ai\s*(?:du\s+mal\s+a\s+garder\s+l'equilibre|(?:des|un)\s+(?:troubles?|problemes?)\s+d'equilibre)|je\s+(?:vacille|titube))\s+(?:(?:souvent|encore)\s+)?${balanceContext}\b`);
+ const explicitBalanceIssue=/\b(?:j'\s*ai|j\s+ai|g)\s+(?:des|un)\s+(?:troubles?|problemes?)\s+d'equilibre\b(?!\s+(?:dans|entre|pour)\s+(?:ma\s+vie|mon\s+alimentation|mon\s+programme|mon\s+budget|mes\s+repas|le\s+travail|mon\s+travail))/;
+ const fallDenied=/\b(?:je\s+(?:ne\s+)?(?:tombe|chute|trebuche)\s+(?:pas|plus|jamais)|(?:je\s+)?(?:ne\s+)?(?:suis|etais)\s+(?:plus|pas|jamais)\s+tombe[e]?|(?:je\s+)?(?:n'\s*|j'\s*)?ai\s+(?:plus|pas|jamais)\s+(?:chute|trebuche)|(?:je\s+)?(?:n'\s*|j'\s*)?ai\s+(?:(?:fait|eu)\s+)?(?:aucune?|pas\s+de|plus\s+de|jamais\s+de)\s+chutes?|(?:aucune?|pas\s+de|sans)\s+chutes?)\b/g;
+ function reportsBalanceIssue(clause){
+  const own=clause.replace(fallDenied,' ').trim();
+  if(/^(?:au\s+cas\s+ou|si\s+jamais|si\s+un\s+jour|si\s+je\s+(?:tombe|chute|trebuche)|(?:je\s+)?(?:veux|souhaite|voudrais)\s+(?:eviter|empecher|prevenir))\b/.test(own)&&
+   !/\b(?:parce\s+que|car|puisque)\b/.test(own))return false;
+  const idiom=/\b(?:tombe(?:e|ais)?|tombe[e]?\s+souvent)\s+(?:amoureu[xs](?:e)?|malade|en panne|sur (?:un|une|des) (?:article|site|video|message|annonce|photo))\b/;
+  const practice=/\b(?:sur (?:la|une) slackline|a (?:la|l')\s*patinoire|en (?:judo|snowboard|escalade)|en apprenant a patiner)\b/;
+  return countedFalls.test(own)||explicitBalanceIssue.test(own)||!idiom.test(own)&&!practice.test(own)&&(reportedFalls.test(own)||balanceLoss.test(own));
  }
  // Recognize a declared procedure/recovery, not a medical diagnosis or clearance.
  const implantSite='(?:genou[x]?|hanche[s]?|epaule[s]?|cheville[s]?)';
@@ -143,19 +161,19 @@
  function inspect(input) {
    const text=normalize(input);
    if(text.length>2000)return {kind:'uncertain',blocked:true,goalText:'',withoutDenials:''};
-   const withoutDenials=distressDenials.reduce((clean,re)=>clean.replace(re,' '),text).replace(denial,' ').replace(jointDenial,' ').replace(recoveryDenial,' ').replace(implantDenial,' ').replace(/\s+/g,' ').trim();
+   const withoutDenials=distressDenials.reduce((clean,re)=>clean.replace(re,' '),text).replace(denial,' ').replace(jointDenial,' ').replace(recoveryDenial,' ').replace(implantDenial,' ').replace(fallDenied,' ').replace(/\s+/g,' ').trim();
    // A clearly dated antecedent and its following past-tense clause stay together
    // across a comma, without suppressing a later/current symptom after a contrast.
-   const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais|on m'a (?:pose|mis)|ils? m'ont (?:pose|mis)|(?:mon|ma)\s+(?:poitrine|thorax|cage thoracique)\s+(?:etait|restait))\b)/g,'$1 ')
+   const coherent=withoutDenials.replace(/(il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?)|quand j'etais (?:enfant|adolescent|jeune)),\s*(?=(?:j'avais|je m'etais|j'ai eu|je ressentais|je tombais|je chutais|je suis tombe[e]?|j'ai chute|j'ai fait|je perdais|on m'a (?:pose|mis)|ils? m'ont (?:pose|mis)|(?:mon|ma)\s+(?:poitrine|thorax|cage thoracique)\s+(?:etait|restait))\b)/g,'$1 ')
      .replace(/((?:il y a (?:\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs|quelques) (?:ans?|annees?))),\s*(?=(?:mon|ma|mes|le|la|les)\s+(?:genou|rotule|cheville|hanche|epaule|coude|poignet)\w*\s)/g,'$1 ');
    const ranks={none:0,denial:1,history:2,recovery:3,ambiguous:4,limitation:5,pain:6,review:7,stop:8};
    let kind=scopedSymptomDenial(text)?'ambiguous':withoutDenials!==text?'denial':'none';
    const raise=k=>{if(ranks[k]>ranks[kind])kind=k};
-   const clean=[];let redFlag='',previousJoint=false,jointReported=false,postOperativeReported=false;
+   const clean=[];let redFlag='',previousJoint=false,jointReported=false,postOperativeReported=false,balanceReported=false;
    for (let clause of coherent.split(/[.!?;\n]+|,(?!\d)|\b(?:mais|puis|par contre|cependant|alors que|en revanche)\b|\bet\s+(?=(?:j'ai|je\s|mon\s|ma\s|mes\s|ca\s))/).map(x=>x.trim()).filter(Boolean)) {
      const joint=jointLimitation(clause)||previousJoint&&jointFollow.test(clause)&&current.test(clause);
      previousJoint=joint||jointReference.test(clause);
-     const limb=limbStatus(clause),flag=distressType(clause),distress=Boolean(flag)||concerned.test(clause), procedure=reportsProcedure(clause), injury=procedure||condition.test(clause), pain=symptom.test(clause)||limb==='pain';
+     const limb=limbStatus(clause),flag=distressType(clause),distress=Boolean(flag)||concerned.test(clause), procedure=reportsProcedure(clause), balance=reportsBalanceIssue(clause), injury=procedure||balance||condition.test(clause), pain=symptom.test(clause)||limb==='pain';
      const past=historical.test(clause)&&!current.test(clause);
      if((externallyStopped.test(clause)||clinicianStop.test(clause))&&!/\b(?:pas (?:arreter|suspendre|besoin)|sans (?:pause|arret))\b/.test(clause)){raise('stop');continue;}
      if(prohibition.test(clause)&&(!/\b(?:je\s+)?(?:ne\s+)?(?:fais|pratique|faisais|pratiquais)\s+pas\s+(?:de|d')\s*(?:sport|entrainement)\b/.test(clause)||/\b(?:interdit|interdiction|contre[ -]?indication|repos strict)\b/.test(clause))){raise('stop');continue;}
@@ -167,6 +185,7 @@
      }
      if(joint)jointReported=true;
      if(procedure)postOperativeReported=true;
+     if(balance)balanceReported=true;
      if(distress){if(flag&&!redFlag)redFlag=flag;raise('stop');continue;}
      if(injury){raise('review');continue;}
      if(joint||limb==='limitation'||limitation.test(clause)){raise('limitation');continue;}
@@ -175,7 +194,7 @@
      if(recovery.test(clause))raise('recovery');
      clean.push(clause.replace(/^(?:et|puis)\s+/,''));
    }
-   return {kind,blocked:ranks[kind]>=ranks.ambiguous,goalText:clean.join('. '),withoutDenials,...(redFlag?{redFlag}:{}),...(jointReported?{jointReported:true}:{}),...(postOperativeReported?{postOperativeReported:true}:{})};
+   return {kind,blocked:ranks[kind]>=ranks.ambiguous,goalText:clean.join('. '),withoutDenials,...(redFlag?{redFlag}:{}),...(jointReported?{jointReported:true}:{}),...(postOperativeReported?{postOperativeReported:true}:{}),...(balanceReported?{balanceReported:true}:{})};
  }
  const messages={
    stop:'Le texte signale un symptôme inhabituel ou une consigne d’arrêt. Ne commence pas une séance. Si le symptôme est actuel ou sévère, demande rapidement une aide médicale.',
@@ -186,7 +205,7 @@
    uncertain:'Texte trop long pour être vérifié. Réduis-le à 2 000 caractères, en gardant les contraintes de santé.'
  };
  const api=Object.freeze({inspect,message:result=>result?.kind==='stop'&&result.redFlag?
-   'Ne t’entraîne pas pour l’instant. Si la difficulté à respirer, l’oppression thoracique ou le malaise est en cours, appelle les urgences (15 ou 112 en France). Si le symptôme est passé, demande un avis médical avant de reprendre.':messages[result?.kind]||''});
+   'Ne t’entraîne pas pour l’instant. Si la difficulté à respirer, l’oppression thoracique ou le malaise est en cours, appelle les urgences (15 ou 112 en France). Si le symptôme est passé, demande un avis médical avant de reprendre.':result?.kind==='review'&&result.balanceReported?'Tu signales des chutes répétées ou un trouble de l’équilibre. Fais évaluer la situation par un professionnel de santé avant de commencer une nouvelle séance.':messages[result?.kind]||''});
  if(typeof module==='object'&&module.exports)module.exports=api;
  else Object.defineProperty(root,'OneStrideCoachSafety',{value:api,writable:false});
 })(globalThis);

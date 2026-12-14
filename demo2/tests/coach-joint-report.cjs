@@ -9,5 +9,5 @@ for(const [text,kind] of rows){
  if(kind==='limitation')assert.match(message(safety),/limitation de mouvement/);
 }
 const html=fs.readFileSync(path.resolve(root,'index.html'),'utf8'),sw=fs.readFileSync(path.resolve(root,'sw.js'),'utf8');
-assert.match(html,/stride-coach-safety\.js\?v=11/);assert.match(sw,/stride-coach-safety\.js\?v=11/);
+assert.match(html,/stride-coach-safety\.js\?v=12/);assert.match(sw,/stride-coach-safety\.js\?v=12/);
 console.log('Coach dérobement et blocage articulaire : '+rows.length+' formulations contrastées et cache d’amorçage vérifié.');

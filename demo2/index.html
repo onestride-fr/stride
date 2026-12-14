@@ -439,7 +439,7 @@ body.training:has(#app> :is(.routework:not(.stride-video-work),.routepause.strid
 body.training #app:has(> :is(.routework:not(.stride-video-work),.routepause.stride-gym-pause)){
  overscroll-behavior:none!important;
 }
-</style><script src="./stride-coach-safety.js?v=11"></script><script src="./stride-coach-weekdays.js?v=1"></script><script src="./stride-coach-aerobic.js?v=2"></script></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=viren-v1"></script><script src="./stride-gym-reports.js"></script><script>
+</style><script src="./stride-coach-safety.js?v=12"></script><script src="./stride-coach-weekdays.js?v=1"></script><script src="./stride-coach-aerobic.js?v=2"></script></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=viren-v1"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
  const root=document.documentElement,portrait=matchMedia('(orientation:portrait)');
  const short=Math.min(screen.width,screen.height),long=Math.max(screen.width,screen.height);
@@ -2125,7 +2125,7 @@ function strideSessionDistress(h,windowOfInterest,kind='distress'){
  const inspect=note=>{
   if(typeof note!=='string'||!note.trim())return '';
   const state=strideCoachHealth(note);
-  return kind==='joint'?(state.jointReported?'joint':''):kind==='postoperative'?(state.postOperativeReported?'postoperative':''):state.redFlag||'';
+  return kind==='joint'?(state.jointReported?'joint':''):kind==='postoperative'?(state.postOperativeReported?'postoperative':''):kind==='balance'?(state.balanceReported?'balance':''):state.redFlag||'';
  };
  const at=h.end||h.stoppedAt||h.start;
  const feedback=localHit(at)?inspect(h.feedback?.note):'';
@@ -2153,7 +2153,10 @@ function strideRecentMovementHealthNotice(now=Date.now()){
  if(found)return 'Bilan récent : une articulation se dérobe ou se bloque. Ne reprends pas sans avoir vérifié la situation avec un professionnel de santé.';
  const operation=strideSessionDistress(d.active,context,'postoperative')||
   (Array.isArray(d.history)&&d.history.some(h=>strideSessionDistress(h,context,'postoperative')));
- return operation?'Bilan récent : tu signales une intervention ou une prothèse articulaire. Le Coach ne peut pas décider quels mouvements sont autorisés ; vérifie les consignes de reprise avec ton équipe de soins.':'';
+ if(operation)return 'Bilan récent : tu signales une intervention ou une prothèse articulaire. Le Coach ne peut pas décider quels mouvements sont autorisés ; vérifie les consignes de reprise avec ton équipe de soins.';
+ const balance=strideSessionDistress(d.active,context,'balance')||
+   (Array.isArray(d.history)&&d.history.some(h=>strideSessionDistress(h,context,'balance')));
+ return balance?'Bilan récent : tu signales des chutes répétées ou un trouble de l’équilibre. Demande un avis médical avant de reprendre.':'';
 }
 function strideDistressNotice(){
  return window.OneStrideCoachSafety?.message({kind:'stop',redFlag:true})||'Ne reprends pas sans avis médical. Si un symptôme grave est en cours, appelle les urgences.';
@@ -2525,7 +2528,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.100';
+const strideCoachRevision='0.3.101';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
