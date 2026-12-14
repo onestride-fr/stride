@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.167",
+  "currentVersion": "1.0.168",
   "entries": [
+    {
+      "version": "1.0.168",
+      "displayVersion": "1.0.168",
+      "summary": [
+        "L’échauffement et le retour au calme restent proposés. Passer ou écourter ces phases ne place plus une séance en « partielle » si tout le travail principal est terminé. Le Journal indique les phases passées et la durée réellement effectuée."
+      ]
+    },
     {
       "version": "1.0.167",
       "displayVersion": "1.0.167",
