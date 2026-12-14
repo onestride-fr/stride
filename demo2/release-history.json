@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.101",
+  "currentVersion": "1.0.102",
   "entries": [
+    {
+      "version": "1.0.102",
+      "displayVersion": "1.0.102",
+      "summary": [
+        "Les tirages à un bras et les montées sur box comptent les deux côtés. En cas de remplacement, le Coach adapte les répétitions au nouveau mouvement sans reprendre la charge de l’ancien ni allonger le créneau prévu."
+      ]
+    },
     {
       "version": "1.0.101",
       "displayVersion": "1.0.101",

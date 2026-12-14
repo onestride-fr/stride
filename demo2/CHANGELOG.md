@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.102
+
+- Les tirages à un bras et les montées sur box comptent les deux côtés. En cas de remplacement, le Coach adapte les répétitions au nouveau mouvement sans reprendre la charge de l’ancien ni allonger le créneau prévu.
+
 ## V1.0.101
 
 - L’ajout volontaire d’une série pendant l’exercice ou le repos respecte les alertes récentes, même sans série enregistrée. L’estimation compte les deux côtés quand le mouvement est prescrit par côté.

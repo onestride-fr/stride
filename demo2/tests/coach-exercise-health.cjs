@@ -5,6 +5,8 @@ const root=process.argv[2]||path.resolve(__dirname,'..'),s=fs.readFileSync(path.
 const find=n=>s.match(new RegExp('function '+n+'\\([^\\n]*?\\)\\{[^\\n]*'))?.[0];
 const slice=s.slice(s.indexOf('function strideStopForHealthNote'),s.indexOf('/* V0.44.0',s.indexOf('function strideStopForHealthNote')));
 assert(slice.includes('function strideInterruptedForHealth'));
+const helper=n=>s.match(new RegExp('function '+n+'\\([^\\n]*?\\)\\{[\\s\\S]*?\\n\\}'))?.[0];
+const replacementSource=['strideKnownUnilateral','strideReplacementDose','strideDosePerSide','strideInstallReplacement'].map(helper).join('\n');
 const tests=[
  ['Mon épaule me fait mal',true],['jpeux pas plier le genou',true],['J’ai mal au genou',true],
  ['Je ne peux plus plier le genou',true],['Je n’ai pas de douleur, je veux varier',false],
@@ -18,10 +20,10 @@ for(const [phrase,stop] of tests){
  for(const path of ['replace','skip']){
   const a={plan:['press','row'],logs:[{reps:8,kg:15}],skipEvents:[],deferred:[],skips:[],i:0,s:1,rest:7,cardioTimer:{unused:true},prescription:{press:{sets:3,reps:'8'}}};
   let saved=0,renders=0,alerts=0,choices=0,timer=[];
-  const ctx={d:{active:a},prompt:()=>phrase,alert:()=>alerts++,captureInterruptedTimer:(_,why)=>timer.push(why),equivalents:()=>{choices++;return ['incline']},save:()=>saved++,render:()=>renders++,strideCoachHealth:health.inspect,strideCoachHealthNotice:t=>health.inspect(t).blocked?'Signal à vérifier.':''};
+  const ctx={d:{active:a},E:{incline:['','', '8']},strideEquivalentFormat:()=>true,isTimed:()=>false,prompt:()=>phrase,alert:()=>alerts++,captureInterruptedTimer:(_,why)=>timer.push(why),equivalents:()=>{choices++;return ['incline']},save:()=>saved++,render:()=>renders++,strideCoachHealth:health.inspect,strideCoachHealthNotice:t=>health.inspect(t).blocked?'Signal à vérifier.':''};
   vm.createContext(ctx);
   // resumeDeferred and skip share one physical source line.
-  vm.runInContext(functions.map(find).join('\n')+'\n'+slice,ctx);
+  vm.runInContext(functions.map(find).join('\n')+'\n'+replacementSource+'\n'+slice,ctx);
   vm.runInContext(path==='replace'?'replaceExercise(false)':'skip("abandon")',ctx);
   assert.equal(!!a.partial,stop,phrase+' / '+path);
   assert.deepEqual(a.logs,[{reps:8,kg:15}]);

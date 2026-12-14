@@ -21,5 +21,6 @@ youth=true;assert(!app.strideHikingReady(p,...usual));youth=false;
 home=true;assert(!app.strideHikingReady(p,...usual));home=false;
 safe=false;assert(!app.strideHikingReady(p,...usual));safe=true;
 catalogue.delete('walkmill');assert(!app.strideHikingReady(p,...usual));
-assert.match(s,/opts.hikingSpecific&&k==='stepup'\?'8–10 par côté'/);
+assert.match(s,/strideKnownUnilateral\(k\)\?'8–10 par côté'/);
+assert.match(s,/\['dbrow','cableone','stepup'\]\.includes\(k\)/);
 console.log('Coach randonnée : 20 critères, appui confirmé et budget des deux côtés.');
