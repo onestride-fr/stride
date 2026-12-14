@@ -2573,7 +2573,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.108';
+const strideCoachRevision='0.3.109';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -3084,7 +3084,27 @@ function strideSeparateHardEnduranceFromUpper(p,kind,now,event,ready){
  return events.length>0&&events.some(e=>e.effort==='hard'&&now-e.date<=24*3600000)&&
     events.every(e=>['cycling','running','hiking'].includes(e.type));
 }
-function coachPrescription(mins,p,now=Date.now(),opts={}){const chooseTraining=!!opts.chooseTraining&&strideCanChooseTraining(p,now);mins=Math.max(15,Math.min(120,Number(mins)||60));let kind=sessionKind(p,p.completed),counts=opts.futurePreview?{}:weeklyCounts(now),recent=opts.futurePreview?new Set():recentMuscles(now),plan=[],details={},remaining=mins,tired=false,warnings=[],allocation={},phase=cyclePhase(p),ext=opts.futurePreview?{muscles:new Set(),hard:false}:externalExposure(now),ready=readinessState(now),event=eventContext(p,opts.eventNow??now),factor=chooseTraining&&event.stage==='event'?.5:event.factor;if(ready.level==='stop'||event.stage==='event'&&!chooseTraining)return {plan:[],details:{},kind,remaining:mins,warnings:ready.level==='stop'?ready.reasons:['Jour de ton épreuve : le coach conseille de ne pas ajouter d’entraînement.'],valid:false,reason:ready.level==='stop'?'safety':'event_day'};if(ready.reasons.length)warnings.push(...ready.reasons);if(event.stage!=='none')warnings.push(event.stage==='post'?'Après l’épreuve : récupération prioritaire.':'Épreuve dans '+event.days+' jour(s) : charge de salle réduite, sans rattrapage.');for(let m of ext.muscles)recent.add(m);const separate=!chooseTraining&&ext.hard&&strideSeparateHardEnduranceFromUpper(p,kind,now,event,ready);
+function strideGymTargetWeeklyCounts(p,now){
+ const counts=weeklyCounts(now);
+ if(!p||p.onceKind||p.trial||!Number.isInteger(p.frequency)||p.frequency<2||p.frequency>6||strideJunior()||strideAtHome()||!(strideAge()>=18)||
+    !coachScreenAllows(d.coachScreen)||(d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||
+    (d.painExcluded||[]).length||hardFatigue(now)||readinessState(now).factor!==1||externalExposure(now).muscles.size||eventContext(p,now).stage!=='none')return counts;
+ // Only protect explicit muscular targets on a regular weekly rhythm. Do not
+ // make every muscle look fresher, and do not change the acute risk windows.
+ const fixed=[...new Set((goalMuscles[p.focus]||(!['fat','balanced','muscle','maintenance'].includes(p.focus)?[]:
+  (p.secondary||[]).filter(k=>['chest','back','arms','shoulders','glutes'].includes(k)).flatMap(k=>goalMuscles[k]||[]))))];
+ if(!fixed.length)return counts;
+ const start=new Date(now);start.setHours(0,0,0,0);start.setDate(start.getDate()-6);
+ const bound=Math.min(+start,now-7*86400000+4*3600000);
+ for(const h of recordedSessions())for(const z of h.logs){
+  const at=z?.date||h.end;
+  if(!Number.isFinite(at)||at<now-7*86400000||at>=bound||!strideSeriesLogged(z)||z.feel==='pain')continue;
+  const target=muscleFor(z.k);
+  if(fixed.includes(target))counts[target]=Math.max(0,(counts[target]||0)-1);
+ }
+ return counts;
+}
+function coachPrescription(mins,p,now=Date.now(),opts={}){const chooseTraining=!!opts.chooseTraining&&strideCanChooseTraining(p,now);mins=Math.max(15,Math.min(120,Number(mins)||60));let kind=sessionKind(p,p.completed),counts=opts.futurePreview?{}:strideGymTargetWeeklyCounts(p,now),recent=opts.futurePreview?new Set():recentMuscles(now),plan=[],details={},remaining=mins,tired=false,warnings=[],allocation={},phase=cyclePhase(p),ext=opts.futurePreview?{muscles:new Set(),hard:false}:externalExposure(now),ready=readinessState(now),event=eventContext(p,opts.eventNow??now),factor=chooseTraining&&event.stage==='event'?.5:event.factor;if(ready.level==='stop'||event.stage==='event'&&!chooseTraining)return {plan:[],details:{},kind,remaining:mins,warnings:ready.level==='stop'?ready.reasons:['Jour de ton épreuve : le coach conseille de ne pas ajouter d’entraînement.'],valid:false,reason:ready.level==='stop'?'safety':'event_day'};if(ready.reasons.length)warnings.push(...ready.reasons);if(event.stage!=='none')warnings.push(event.stage==='post'?'Après l’épreuve : récupération prioritaire.':'Épreuve dans '+event.days+' jour(s) : charge de salle réduite, sans rattrapage.');for(let m of ext.muscles)recent.add(m);const separate=!chooseTraining&&ext.hard&&strideSeparateHardEnduranceFromUpper(p,kind,now,event,ready);
 let protectRecent=event.stage==='post'||ext.hard&&!separate;tired=protectRecent;
 if(ext.muscles.size)warnings.push(separate?strideExternalUpperPreserved:'Activité sportive récente enregistrée : récupération et volume adaptés.');if(!coachScreenAllows(d.coachScreen))return {plan:[],details:{},kind,remaining:mins,warnings:['Avis médical requis avant reprise.'],valid:false};let add=(k,n,rest,reps,minutes,intensity)=>{if(!k||plan.includes(k)||minutes<=0||minutes>remaining)return false;plan.push(k);details[k]={sets:n,rest,reps,minutes,intensity};remaining-=minutes;return true};
 const hikingSpecific=strideHikingReady(p,now,event,ready,protectRecent||chooseTraining);

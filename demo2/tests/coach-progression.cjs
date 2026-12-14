@@ -127,3 +127,5 @@ require('./coach-home-muscle-roles.cjs');
 require('./coach-personal-index.cjs');
 
 require('./coach-home-mixed-role.cjs');
+
+require('./coach-gym-target-week.cjs');
