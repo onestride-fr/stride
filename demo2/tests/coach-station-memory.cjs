@@ -38,3 +38,23 @@ for(const [name,active,k,ledger,want,hint] of cases){
  assert.equal(JSON.stringify({d,active}),before,name);
 }
 console.log('Coach mémoire de salle : 16 cas de repère local, autre salle, machine et séance déjà commencée.');
+const day=86400000,t=Date.now();
+const newA=(k='press',slot=1,patch={})=>a(k,slot,{coachRevision:'0.3.97',...patch});
+const sample=(when,k='press',kg=35,where=A,extras={})=>h(where,when,[log(k,kg,1,where,extras)],k);
+for(const [tag,data,want,stale,key,active] of [
+ ['42 days',sample(t-42*day+60000),35,null],['43 days',sample(t-43*day),null,35],['future',sample(t+day),null,35],
+ ['undated',sample(undefined),null,35],['old unweighted',sample(t-80*day,'press',0),0,null],
+ ['free weights old',sample(t-80*day,'dbpress',12,B),null,12,'dbpress'],
+ ['different gym',sample(t-80*day,'press',55,B),null,null],
+ ['old active unaffected',sample(t-80*day),35,null,'press',a('press',1,{coachRevision:'0.3.96'})],
+ ['stale and actual current zero',sample(t-80*day),0,null,'press',newA('press',1,{logs:[log('press',0,1,A)]})],
+ ['stale and actual current 15',sample(t-80*day),15,null,'press',newA('press',1,{logs:[log('press',15,1,A)]})],
+ ['new validated assistance',sample(t-2*day,'assistpull',35,A,{loadKind:'assistance'}),35,null,'assistpull'],
+ ['old assistance',sample(t-80*day,'assistpull',35,A,{loadKind:'assistance'}),null,35,'assistpull'],
+ ['ordinary recalled old one-off',sample(t-80*day),35,null,'press',newA('press',1,{once:{effort:'normal'}})],
+ ['shared keeps previous behavior',sample(t-80*day),35,null,'press',newA('press',1,{isSharedWorkout:true})],
+]){
+ d.history=[data];const start=JSON.stringify(d),x=c.stridePrefillWorkSet(active||newA(key),key||'press');
+ assert.equal(x?.kg??null,want,tag);assert.equal(x?.staleLoad??null,stale,tag);assert.equal(JSON.stringify(d),start,tag);
+}
+console.log('Coach retour après interruption : 14 cas comparés sans réécriture, y compris le seuil, 0 kg et l’assistance.');

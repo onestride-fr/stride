@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.144",
+  "currentVersion": "1.0.145",
   "entries": [
+    {
+      "version": "1.0.145",
+      "displayVersion": "1.0.145",
+      "summary": [
+        "Après une longue interruption, OneStride Démo affiche ton ancien poids comme repère sans le recopier dans le champ de la série. Tes séries déjà enregistrées restent dans le journal."
+      ]
+    },
     {
       "version": "1.0.144",
       "displayVersion": "1.0.144",
