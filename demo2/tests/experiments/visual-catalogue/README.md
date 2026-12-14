@@ -35,3 +35,14 @@ Lab 1.92.249 are copied byte for byte as test assets, not an activation manifest
   application activation or user test. Avoid adding fixture images, hashes of
   private data, or DB accesses to a shipping build. Next: exercise the native
   preview/start/replacement entry points under a synthetic catalogue fixture.
+
+Native rehearsal: copy the asset tree of a pinned existing Démo stage, replace
+index.html, sw.js and stride-coach-force.js with byte-verified public r217
+resources, and run node native-catalogue-probe.cjs STAGE. It loads the r217 app
+in local Chromium, blocks external requests and disables service workers for
+the fixture. A temporary safeAvailable wrapper inside the test tab leaves 80
+existing prescriptions identical across 20 avatar IDs × 4 strength/frequency
+contexts. 400 direct attempts for the five absent synthetic exercise IDs were
+refused. These are native prescription checks, not end-to-end proofs of an
+activated movement, calendar creation, replacements or backup workflows.
+No production acceptance or sync was tested.
