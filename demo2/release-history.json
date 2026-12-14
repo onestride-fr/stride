@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.91",
+  "currentVersion": "1.0.92",
   "entries": [
+    {
+      "version": "1.0.92",
+      "displayVersion": "1.0.92",
+      "summary": [
+        "Le bloc de force en séries courtes n’est pas reconduit automatiquement après une tentative interrompue sur son mouvement repère."
+      ]
+    },
     {
       "version": "1.0.91",
       "displayVersion": "1.0.91",

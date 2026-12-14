@@ -10,7 +10,7 @@ const health=require('./coach-history-source.cjs')(html),{inspect}=require(path.
 const core=vm.runInNewContext(health+html.slice(a,b)+'\nstrideStrengthPhaseCandidate',{
  d,strideJunior:()=>young,strideAtHome:()=>home,cyclePhase:()=>({phase}),hardFatigue:()=>fatigue,readinessState:()=>({factor:caution?.75:1}),
  externalExposure:()=>({hard:sport}),eventContext:()=>({stage:event}),strideProgressionDecision:()=>({state:evidence}),
- recordedSessions:()=>history,gymName:()=>'Studio',strideCoachHealth:inspect
+ localDay:t=>new Date(t).toISOString().slice(0,10),recordedSessions:()=>history,gymName:()=>'Studio',strideCoachHealth:inspect
 });
 assert.equal(core(p,'press',now,opts),'start');
 for(const [profile,key,o] of [
@@ -31,4 +31,17 @@ for(const patch of [{partial:true},{gym:'Autre'},{programId:'autre'},{feedback:{
  {logs:record.logs.slice(1)},{end:now-22*day},{skipEvents:[{k:'press',reason:'pain'}]}]){
  history=[{...record,...patch}];assert.equal(core(p,'press',now,opts),'');
 }
+const noSet=(age,extra={})=>({...record,end:now-age*day,logs:[],skipEvents:[{k:'press',reason:'abandon'}],...extra});
+const cases=[
+ [[record,noSet(2)],''],[[noSet(3+.05),record],''],[[record,noSet(2,{skipEvents:[{k:'row'}]})],'continue'],
+ [[record,noSet(2,{once:{}})],'continue'],[[noSet(8),record],'continue'],
+ [[{...record,end:record.end-500,feedback:{difficulty:'hard'}},record],'']
+];
+let issues=0;
+for(const [rows,want] of cases){
+ history=rows;const before=JSON.stringify(history),actual=core(p,'press',now,opts);
+ if(actual!==want){issues++;if(!process.env.MEASURE_BASELINE)assert.equal(actual,want,JSON.stringify(rows));}
+ assert.equal(before,JSON.stringify(history));
+}
+console.log(cases.length+' interruptions ciblées ; '+issues+' écarts.');
 console.log('Coach force : garde-fous de démarrage, de continuité et d’arrêt validés.');
