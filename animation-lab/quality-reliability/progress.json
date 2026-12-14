@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-14T17:51:53Z",
+  "rows": [
+    {
+      "id": 1,
+      "title": "Sauvegarde des données utilisateur",
+      "percent": null,
+      "built": "Périmètre du module pilote et limite étudiés.",
+      "live": "Aucune amélioration de sauvegarde déployée dans ce chantier.",
+      "tests": "Vérifications isolées sur profils fictifs. L’état du pilote et celui de l’application sont distingués.",
+      "next": "Vérifier la couverture des sauvegardes et leurs limites sur plusieurs années. Afficher la date du dernier succès et les erreurs. Les photos de profil et de suivi corporel restent sur l’appareil.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 2,
+      "title": "Protection contre les pertes de données",
+      "percent": null,
+      "built": "Un correctif de restauration locale est en préparation.",
+      "live": "Aucun correctif de restauration encore déployé.",
+      "tests": "Premier défaut reproduit et correctif vérifié en environnement fictif.",
+      "next": "Tester les interruptions, la saturation du stockage et le changement de téléphone. Afficher un succès uniquement après enregistrement confirmé.",
+      "blocker": "Validation complète de la version de Démo avant publication."
+    },
+    {
+      "id": 3,
+      "title": "Gestion des profils",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier l’isolation des profils, les changements de profil en cours d’opération et les parcours de restauration.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 4,
+      "title": "Synchronisation multiappareil",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Tester les conflits, les doublons, la reconnexion et la conservation des séances en cours.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 5,
+      "title": "Journal d’entraînement",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier les statuts, les séances ponctuelles et partagées, les filtres et la conservation de l’historique.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 6,
+      "title": "Statistiques et santé",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier les volumes, les charges et contrepoids d’assistance. Améliorer les périodes et comparaisons de mesures.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 7,
+      "title": "Ergonomie générale",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Revoir les écrans et parcours sans dégrader les éléments validés.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 8,
+      "title": "Compatibilité mobile",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier iPhone, Android, tablettes, portrait, paysage, navigateur et application web installée. Distinguer émulation et appareils réels.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 9,
+      "title": "Fonctionnement hors ligne",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier le démarrage, les séances, le journal, les mesures et la reprise avant resynchronisation.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 10,
+      "title": "Performances",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Mesurer le démarrage, la fluidité et la taille des ressources avec des historiques fictifs étoffés.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 11,
+      "title": "Sécurité et confidentialité",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier la protection des données et la séparation des accès uniquement dans des environnements de test autorisés.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 12,
+      "title": "Gestion des salles et des équipements",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier le catalogue partagé, les doublons, les inventaires et la disponibilité du matériel.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 13,
+      "title": "Architecture et maintenabilité",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Séparer progressivement interface, stockage, synchronisation, journal et statistiques, sans réécriture complète.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 14,
+      "title": "Tests et non-régressions",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Construire une suite de vérifications avec profils fictifs et intégrer les contrôles critiques à la publication.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 15,
+      "title": "Organisation et livraison",
+      "percent": null,
+      "built": "Suivi public des 15 chapitres préparé.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Renseigner les résultats par chapitre et vérifier le suivi sur le Lab après sa publication.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    }
+  ]
+}
