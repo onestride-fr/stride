@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.136",
+  "currentVersion": "1.0.137",
   "entries": [
+    {
+      "version": "1.0.137",
+      "displayVersion": "1.0.137",
+      "summary": [
+        "En Démo, après un changement du nombre de séries ou de la fourchette de répétitions, le Coach ne prend plus les anciennes séries pour une preuve de réussite à la nouvelle cible. Il aide à reprendre ses repères sans imposer de hausse de charge."
+      ]
+    },
     {
       "version": "1.0.136",
       "displayVersion": "1.0.136",

@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.137
+
+- En Démo, après un changement du nombre de séries ou de la fourchette de répétitions, le Coach ne prend plus les anciennes séries pour une preuve de réussite à la nouvelle cible. Il aide à reprendre ses repères sans imposer de hausse de charge.
+
 ## V1.0.136
 
 - En Démo, le mode Maison mixte privilégie une vidéo courte en laissant du temps pour de vrais exercices. Une vidéo complète reste dans le mode Vidéos ; si aucune combinaison n’est possible, l’aperçu dit pourquoi il propose une séance sans vidéo.
