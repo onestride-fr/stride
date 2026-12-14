@@ -79,3 +79,15 @@ is made about sides on historic entries. A new interpretation of training
 volume is not deployed; comparison rules for bilateral/one-sided work and
 assistance remain to be decided and tested. Small screen and landscape action
 overflow remains a publication blocker. No changes to the Démo or Official.
+
+### Compact work layout: two movements, five emulated viewports
+The earlier overflow is now corrected on the two ordinary work phases of the
+localhost fixture. At 844×390 the last action now ends at 330 px (before:
+430 px); at 320×568, 523 px (before: 637 px). The suite also covers 390×844,
+667×375 and 375×667: all six actions fit and respond to hit-testing, remain
+at least 44 CSS px high, and use the same illustrations and zone overlays.
+The duplicated “par côté” label is removed. No timer changes and no changes
+to the stock workout screen. This evidence uses Chromium with emulated
+viewports and normal text size. It does not certify physical iOS/Android,
+layout with the keyboard displayed or enlarged user text, or the real
+equivalent-replacement and whole-workout journal flows. Not deployed.

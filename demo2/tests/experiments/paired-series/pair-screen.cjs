@@ -98,7 +98,7 @@ function mount(root,store,options){
     visual.innerHTML=options.media(state.key);
    }
    const dose=state.repsTarget;
-   if(dose)element(body,'p',dose+(state.basis==='per_side'?' répétitions par côté':' répétitions'),{'data-pair-reps-target':''});
+   if(dose)element(body,'p',String(dose).replace(/\s+par côté$/i,'')+(state.basis==='per_side'?' répétitions par côté':' répétitions'),{'data-pair-reps-target':''});
    const form=element(body,'form','');
    const reps=element(element(form,'label',state.basis==='per_side'?'Répétitions effectuées par côté ':'Répétitions effectuées '),'input','',{name:'reps',inputmode:'numeric',type:'number',min:'1',max:'50',required:''});
    const kg=element(element(form,'label','Charge par haltère (kg) '),'input','',{name:'kg',inputmode:'decimal',type:'number',min:'0',step:'0.25',required:''});
