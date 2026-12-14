@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.135",
+  "currentVersion": "1.0.136",
   "entries": [
+    {
+      "version": "1.0.136",
+      "displayVersion": "1.0.136",
+      "summary": [
+        "En Démo, le mode Maison mixte privilégie une vidéo courte en laissant du temps pour de vrais exercices. Une vidéo complète reste dans le mode Vidéos ; si aucune combinaison n’est possible, l’aperçu dit pourquoi il propose une séance sans vidéo."
+      ]
+    },
     {
       "version": "1.0.135",
       "displayVersion": "1.0.135",
