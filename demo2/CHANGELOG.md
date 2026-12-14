@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.122
+
+- Dans Objectifs, le Coach comprend aussi « une demi-heure », « 1 h 15 » ou « une heure et demie ». Il propose une durée dans le brouillon, sans écraser un changement que tu viens de faire.
+
 ## V1.0.121
 
 - Dans Objectifs, quand Poussées / Tirages / Jambes a été choisi et qu’une séance ne peut pas être proposée, la semaine type indique quel jour est concerné et pourquoi.

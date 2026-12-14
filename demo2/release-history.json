@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.121",
+  "currentVersion": "1.0.122",
   "entries": [
+    {
+      "version": "1.0.122",
+      "displayVersion": "1.0.122",
+      "summary": [
+        "Dans Objectifs, le Coach comprend aussi « une demi-heure », « 1 h 15 » ou « une heure et demie ». Il propose une durée dans le brouillon, sans écraser un changement que tu viens de faire."
+      ]
+    },
     {
       "version": "1.0.121",
       "displayVersion": "1.0.121",
