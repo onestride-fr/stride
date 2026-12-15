@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.180",
+  "currentVersion": "1.0.181",
   "entries": [
+    {
+      "version": "1.0.181",
+      "displayVersion": "1.0.181",
+      "summary": [
+        "Les 112 fiches illustrées validées de Sylva (Émeraude Femme) et Noctis (Améthyste Homme) s’affichent selon le personnage sélectionné.",
+        "Le vélo et l’elliptique restent en image fixe. Les autres personnages et le Coach restent inchangés."
+      ]
+    },
     {
       "version": "1.0.180",
       "displayVersion": "1.0.180",

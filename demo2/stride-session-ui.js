@@ -1,9 +1,18 @@
 /* STRIDE Démo: gym session presentation; all state remains in the current local profile. */
 // Use immutable, approved Lab artwork. The selected character is not modified.
 const strideAvatarImageRoot='./exercise-art/viren-v1/';
+const strideApprovedCharacterArtRoot='./exercise-art/lab-192287/';
+function strideApprovedCharacterArt(){
+ if(typeof d==='undefined'||typeof strideTheme!=='function'||typeof stridePowerCharacter!=='function')return null;
+ const theme=strideTheme(d?.theme),slug=theme==='green'?'emerald':theme==='purple'?'amethyst':'';
+ if(!slug)return null;
+ const sex=stridePowerCharacter(theme,d?.powerCharacter);
+ return window.STRIDE_DEMO_APPROVED_CHARACTER_ART?.[slug+'-'+(sex==='female'?'f':'h')]||null;
+}
 function strideAvatarAtlasEntry(k){
  const a=window.STRIDE_DEMO_EXERCISE_ATLAS;
  if(!a)return null;
+ const selected=strideApprovedCharacterArt();
  const grouped={
   cardio:['Vélo droit','Elliptique'],
   strideWarm:['Marche sur place','Cercles de bras','Cercles de cheville'],
@@ -13,6 +22,7 @@ function strideAvatarAtlasEntry(k){
   strideCorePlay:['Pont fessier','Bird Dog','Appui mains et genoux']
  };
  const make=(key,title='')=>{
+  if(selected&&Object.hasOwn(selected.entries,key))return selected.entries[key].map(([file,x,w,total,h,phase])=>({url:strideApprovedCharacterArtRoot+file,label:[title,phase].filter(Boolean).join(' · ')||'Illustration',pose:[x,w,total,h]}));
   if(!Object.hasOwn(a,key))return [];
   const [file,width,height,count]=a[key],span=width/count;
   return Array.from({length:count},(_,i)=>{

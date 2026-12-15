@@ -22,3 +22,5 @@ for(const f of names){
  assert.equal(sha(bytes),manifest.files[f],f);
 }
 console.log('Coach Démo : '+entries.length+' fiches et '+names.length+' WebP approuvés, présents et exacts.');
+
+if(fs.existsSync(path.join(root,'stride-exercise-avatar-approved-pair.js')))require('./approved-art-pair.cjs');

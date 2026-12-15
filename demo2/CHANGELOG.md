@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.181
+- Les 112 fiches illustrées validées de Sylva (Émeraude Femme) et Noctis (Améthyste Homme) s’affichent selon le personnage sélectionné.
+- Le vélo et l’elliptique restent en image fixe. Les autres personnages et le Coach restent inchangés.
+
 ## V1.0.180
 - Coach 0.3.126 : certains programmes Salle pour débutants avec cinq ou six disponibilités complètent le travail des mollets sur la troisième séance effectivement prévue, sans ajouter de séries ou remplacer les exercices repères.
 - Pour une priorité pectoraux, si la presse horizontale est déclarée absente et que le développé incliné guidé est le seul poste de poussée confirmé, le Coach peut le préférer à un poste supposé, sans reprendre la charge d’un autre poste.
