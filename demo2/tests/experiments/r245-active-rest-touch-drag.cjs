@@ -33,9 +33,15 @@ try{
   const dlg=p.locator('#strideActiveRestSession'),selector='[data-route-handle]',handle=dlg.locator(selector).first();
   assert.equal(await dlg.locator('[aria-current=step] '+selector).count(),0);
   assert.equal(await handle.evaluate(e=>getComputedStyle(e).touchAction),'none');const size=await handle.boundingBox();assert(size.width>=48&&size.height>=48);
-  await handle.scrollIntoViewIfNeeded();
-  const from=await handle.boundingBox(),db=await dlg.boundingBox(),y=from.y+from.height/2,x=from.x+from.width/2,edge=Math.min(db.y+db.height,height)-16;
-  const beforeScroll=await dlg.evaluate(e=>e.scrollTop);
+  const {x,y,edge,beforeScroll,playingFrom}=await dlg.evaluate(e=>{
+   const rect=e.getBoundingClientRect();
+   const top=Math.max(0,rect.top), edge=Math.min(innerHeight,rect.bottom)-16;
+   for(const h of e.querySelectorAll('[data-route-handle]')){
+    const r=h.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    if(y>top+54&&y<edge-27&&document.elementFromPoint(x,y)?.closest('[data-route-handle]')===h)return {x,y,edge,beforeScroll:e.scrollTop,playingFrom:Number(h.dataset.routeHandle)};
+   }
+   throw new Error('No visible grip: '+JSON.stringify({rect:rect.toJSON(),innerHeight,scrollTop:e.scrollTop}));
+  });
   const cdp=await c.newCDPSession(p),send=(type,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y==null?[]:[{x:Math.round(x),y:Math.round(y),id:1}]});
   await send('touchStart',y);
   for(let i=1;i<=8;i++){await send('touchMove',y+(edge-y)*i/8);await sleep(22);}
@@ -44,11 +50,11 @@ try{
   assert(during.drag&&during.scroll>beforeScroll+15&&Number(during.target)>=2,JSON.stringify({width,height,y,edge,beforeScroll,during}));
   await send('touchEnd',null);
   const got=await p.evaluate(()=>({plan:d.active.plan,state:JSON.stringify([d.active.i,d.active.s,d.active.rest,d.active.logs,d.active.prescription,d.program,d.history]),persisted:JSON.parse(localStorage.getItem(profileKey)).items.fixture.data.active.plan}));
-  assert.equal(got.plan[0],'hip');assert(got.plan.indexOf('press')>2);assert.deepEqual([...got.plan].sort(),[...baseline.plan].sort());assert.deepEqual(got.plan,got.persisted);assert.equal(got.state,baseline.state);
+  assert.equal(got.plan[0],'hip');assert(got.plan.indexOf(baseline.plan[playingFrom+1])>playingFrom+1);assert.deepEqual([...got.plan].sort(),[...baseline.plan].sort());assert.deepEqual(got.plan,got.persisted);assert.equal(got.state,baseline.state);
   const last=dlg.locator(selector).last();await last.scrollIntoViewIfNeeded();await last.focus();await p.keyboard.press('ArrowUp');
   const reordered=await p.evaluate(()=>({plan:d.active.plan,state:JSON.stringify([d.active.i,d.active.s,d.active.rest,d.active.logs,d.active.prescription,d.program,d.history])}));
   assert.notDeepEqual(reordered.plan,got.plan);assert.equal(reordered.state,baseline.state);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({touchDrag:true,width,height,edgeScrollPixels:during.scroll-beforeScroll,newPosition:got.plan.indexOf('press'),keyboard:true,lockedAndTimerUntouched:true}));
+  console.log(JSON.stringify({touchDrag:true,width,height,edgeScrollPixels:during.scroll-beforeScroll,newPosition:got.plan.indexOf(baseline.plan[playingFrom+1]),keyboard:true,lockedAndTimerUntouched:true}));
   await c.close();
  }
 }finally{await b?.close();srv.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
