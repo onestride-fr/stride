@@ -135,3 +135,5 @@ require('./coach-fresh-strategy.cjs');
 require('./coach-full-paired.cjs');
 
 require('./coach-dose-preference.cjs');
+
+require('./coach-gym-return.cjs');

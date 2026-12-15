@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.169",
+  "currentVersion": "1.0.170",
   "entries": [
+{
+  "version": "1.0.170",
+  "displayVersion": "1.0.170",
+  "summary": [
+    "À la reprise en salle, si ton dernier passage comparable sur un exercice remonte à plus de deux semaines, l’aperçu propose de retrouver tes repères plutôt que d’augmenter. Le contenu de ta séance ne change pas."
+  ]
+},
 {
   "version": "1.0.169",
   "displayVersion": "1.0.169",

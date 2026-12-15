@@ -2784,7 +2784,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.118';
+const strideCoachRevision='0.3.119';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -4251,6 +4251,12 @@ function strideProgressionCue(p,k,dose){
  if(step.state==='unavailable')return '';
  if(step.state==='recover')return 'Pas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire.';
  if(step.state==='hold_external')return 'Tu as noté une activité difficile qui sollicitait déjà cette zone. Garde ton repère aujourd’hui ; tu pourras progresser lors d’une séance où tu te sens prêt.';
+ if(!d.active&&p===d.program&&(step.state==='reps'||step.state==='load')){
+  const last=strideRecentAttemptDays(k,now,1)[0]?.h;
+  const lastAt=last?.end||last?.start;
+  if(Number.isFinite(lastAt)&&lastAt<=now&&now-lastAt>14*86400000)
+   return 'Cela fait plus de deux semaines que tu n’as pas noté ce mouvement sur ce poste. Retrouve un repère avec une charge que tu maîtrises, sans chercher à augmenter aujourd’hui.';
+ }
  if(step.state==='stable_reps')return 'Tes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.';
  if(step.state==='reps')return 'Si le mouvement reste propre, essaie '+strideRepsForDisplay(step.target,dose)+' avec la même charge. Rien n’est imposé.';
  if(step.state==='load'&&['progress','build'].includes(cyclePhase(p).phase)&&eventContext(p).factor===1)
