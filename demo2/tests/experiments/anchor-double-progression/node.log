@@ -1,0 +1,11 @@
+✔ 4 weeks observe, earn rep at same load, earn optional increment only after consistent cap (3.124561ms)
+✔ 8 weeks stable, difficulty then recovery; no universal scheduled deload (0.617585ms)
+✔ conservative exclusions and immutable history (0.350195ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.553922
