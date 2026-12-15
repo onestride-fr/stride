@@ -6,7 +6,9 @@ const read=name=>h.match(new RegExp('function '+name+'\\([\\s\\S]*?\\n\\}'))[0];
 let home=false,junior=false;
 const d={history:[]};
 const ctx={d,strideAtHome:()=>home,strideJunior:()=>junior,strideBackupKindAllowed:()=>true};
-const {admit,rawImport}=vm.runInNewContext(['strideUntouchedProgram','strideGymJournalIssue','strideBackupData'].map(read).join('\n')+'\n;({admit:strideGymJournalIssue,rawImport:strideBackupData})',ctx);
+const strip=(a,b)=>h.slice(h.indexOf('function '+a+'('),h.indexOf('function '+b+'('));
+const native=[strip('journalSessionNumber','journalProgramLabel'),strip('sessionStatus','sessionStatusLabel')].join('\n');
+const {admit,rawImport}=vm.runInNewContext(native+'\n'+['strideUntouchedProgram','strideGymJournalIssue','strideBackupData'].map(read).join('\n')+'\n;({admit:strideGymJournalIssue,rawImport:strideBackupData})',ctx);
 const base={id:'cycle',completed:0,started:1,total:10};
 const mature={...base,completed:1,sessions:[{start:1,end:3}],changes:['note ancienne']};
 for(const key of ['sessions','changes','partialSessions']){
@@ -40,6 +42,17 @@ a.equal(admit(early),'missing-memory');a.equal(admit(early,false,interrupted),''
 a.equal(admit({...early,partialSessions:'invalid'},false,interrupted),'malformed');
 a.equal(admit({...early,completed:1},false,interrupted),'missing-memory');
 a.equal(admit({...early,partialSessions:[{start:2,end:6},{start:3,end:9}]},false,interrupted),'missing-memory');
+const legacy={...interrupted};delete legacy.sessionNumber;
+d.history=[legacy];
+a.equal(admit(early,false,legacy),'','exact legacy ordinal via native Journal');
+a.equal(admit(early,false,{...legacy}),'missing-memory','reject a copy of the same record');
+a.equal(admit({...early,id:'other'},false,legacy),'missing-memory','not the same programme');
+legacy.start=0;a.equal(admit(early,false,legacy),'missing-memory','no inferred chronology');
+legacy.start=3;legacy.sessionNumber='1';a.equal(admit(early,false,legacy),'missing-memory','known malformed ordinal');
+delete legacy.sessionNumber;legacy.progressionAdvanced=true;a.equal(admit(early,false,legacy),'missing-memory');
+delete legacy.progressionAdvanced;
+d.history=[{programId:base.id,start:2,end:3,logs:[{k:'row',reps:8}]},legacy];
+a.equal(admit(early,false,legacy),'missing-memory','ordinal is now 2');
 d.history=[];
 const raw={...mature,sessions:null,changes:[{text:'unknown'}]};
 const imported=rawImport({program:raw,history:[],health:[]});

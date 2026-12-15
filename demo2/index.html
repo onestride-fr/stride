@@ -2071,8 +2071,15 @@ function strideGymJournalIssue(p,includingOpenFirst=false,resuming=null){
  }
  // A documented first partial can be resumed from its existing record, never
  // inferred from a missing list. Every other prior attempt remains evidence.
- const first=!!resuming&&resuming.programId===p.id&&resuming.partial===true&&resuming.sessionNumber===1&&
-  Array.isArray(d.history)&&d.history.includes(resuming)?resuming:null;
+ // Use the Journal's displayed ordinal only for the exact archived,
+ // programme-linked record. A missing legacy ordinal is not an excuse
+ // to guess across programmes or with ambiguous chronology.
+ const first=!!resuming&&p.completed===0&&resuming.programId===p.id&&resuming.partial===true&&
+  !resuming.once&&!resuming.supplemental&&!resuming.isSharedWorkout&&!resuming.progressionAdvanced&&
+  Array.isArray(d.history)&&d.history.includes(resuming)&&
+  (Object.hasOwn(resuming,'sessionNumber')?resuming.sessionNumber===1:
+    Number.isFinite(resuming.start)&&resuming.start>0&&Number.isFinite(resuming.end)&&resuming.end>=resuming.start)&&
+  journalSessionNumber(resuming)===1?resuming:null;
  if((!Object.hasOwn(p,'sessions')||!Object.hasOwn(p,'changes'))&&
     !strideUntouchedProgram(p,includingOpenFirst,first))return 'missing-memory';
  return '';
@@ -2158,7 +2165,8 @@ function strideCanPassRecovery(p,i){
  return !!p&&p===d.program&&!p.trial&&Number.isSafeInteger(i)&&i===p.completed&&i<p.total&&i>=0&&
   !d.active&&!launchingSession&&!d.strideBackupRecovery&&(!d.strideOnce||d.strideOnce.done)&&
   !strideJunior()&&coachScreenAllows(d.coachScreen)&&readinessState().level!=='stop'&&
-  !strideSharedChoice(strideDemoShares().filter(x=>x.status==='accepted'))&&stridePlannedRecovery(p,i);
+  !strideSharedChoice(strideDemoShares().filter(x=>x.status==='accepted'))&&
+  !strideGymJournalIssue(p)&&stridePlannedRecovery(p,i);
 }
 function stridePassRecovery(p,i,owner){
  if(profiles.current!==owner||!strideCanPassRecovery(p,i))return false;
