@@ -1,0 +1,224 @@
+{
+  "local-r82-full-pins": {
+    "releaseStage": {
+      "version": "1.2.22",
+      "revision": "r82",
+      "shell": "stride-officiel-shell-v1.2.22-r82-art-cooldown"
+    },
+    "rollback": "1.2.21 r81",
+    "fixtureOnly": false,
+    "unchangedFiles": 543,
+    "changed": [
+      {
+        "path": "BUILD_REVISION",
+        "r81": "bf5ac1b313d4ea5d5390d6f5ba827845f5980afead790e871f1f04c2e8a3168e",
+        "rehearsal": "64590abcd3765bdc318420d188619a9819f89d9a2394c4b6b43dfb2fc097c4fe"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "r81": "87ff9375ea7656722dfaa5b5ba140c766801d2e2970039992f8609dc569fe6dc",
+        "rehearsal": "3c23df73cc5d8c6d562f53755e7a94e5f68a9e49c16a15219981c667c3e6f98f"
+      },
+      {
+        "path": "VERSION",
+        "r81": "595ad39683176a1a97a7243bec5c87bb5de2f2d6a88510e7973958945b978478",
+        "rehearsal": "552d1b0bcdbecc5cc39f8b9d98564f34edfaefeda6478e91eb54176935bde53a"
+      },
+      {
+        "path": "index.html",
+        "r81": "458c5a2f202912ccef1b2cb22893cf4d4d9685d3c3d886f848a5e8d976e5abe9",
+        "rehearsal": "097285b0e6231cc786e6dc6b6a211815927e369b3f06090284a64cc21a478c5e"
+      },
+      {
+        "path": "release-history.json",
+        "r81": "126318a4e39bbcd464b1fe2d487f07a4ca85d94e38d6e67d6e4568ba8d217da1",
+        "rehearsal": "27fbc84997b8665cea456ed481be7732fda640bc1c073a17d042b29c7ecdec6a"
+      },
+      {
+        "path": "sw.js",
+        "r81": "a7a65e320c434f82a631d9e7c6defb50d4697548d249b1ed4a49b0207cf9d2e3",
+        "rehearsal": "2b77c3f61e177266d59266fcceffb09dc85ae19b494d2b8512e3e0c17c38c04e"
+      }
+    ],
+    "art": [
+      {
+        "pack": "approved-r80",
+        "present": 393,
+        "expected": 393,
+        "sample": "exercise-art/approved-r80/emerald-f-press-r1.webp",
+        "sha": "8eacdf562bae3b2cc98d0cfd3d2a533b5252a94c2a041fc7c64b01bf7711049a"
+      },
+      {
+        "pack": "approved-r81",
+        "present": 99,
+        "expected": 99,
+        "sample": "exercise-art/approved-r81/sapphire-f-press-r1.webp",
+        "sha": "a97395cc9d0513aeec5f36d6ebd97bb21f95e62eb3644e328cfc9e0d5d52fd26"
+      }
+    ]
+  },
+  "local-r82-full-cache": {
+    "reference": {
+      "version": "1.2.21",
+      "revision": "r81",
+      "shell": "stride-officiel-shell-v1.2.21-r81-art"
+    },
+    "candidate": {
+      "version": "1.2.22",
+      "revision": "r82",
+      "shell": "stride-officiel-shell-v1.2.22-r82-art-cooldown"
+    },
+    "publicR81HTML": "458c5a2f202912ccef1b2cb22893cf4d4d9685d3c3d886f848a5e8d976e5abe9",
+    "candidateHTML": "097285b0e6231cc786e6dc6b6a211815927e369b3f06090284a64cc21a478c5e",
+    "mediaCache": "stride-officiel-illustrations-v7-1",
+    "mediaAssets": [
+      {
+        "path": "exercise-art/approved-r80/emerald-f-press-r1.webp",
+        "sha": "8eacdf562bae3b2cc98d0cfd3d2a533b5252a94c2a041fc7c64b01bf7711049a"
+      },
+      {
+        "path": "exercise-art/approved-r81/sapphire-f-press-r1.webp",
+        "sha": "a97395cc9d0513aeec5f36d6ebd97bb21f95e62eb3644e328cfc9e0d5d52fd26"
+      }
+    ],
+    "checks": [
+      "first install exact r81 shell",
+      "upgrade exact cached package HTML and shell eviction",
+      "fictional active workout unchanged on upgrade and offline reopen",
+      "two true approved artwork samples load offline in candidate",
+      "offline native cooldown skip and close persisted once",
+      "rollback exact r81 cached bytes with media entries retained",
+      "previous Journal/current progress/other profiles retained on rollback offline"
+    ]
+  },
+  "r82-native-baseline": {
+    "htmlSHA": "458c5a2f202912ccef1b2cb22893cf4d4d9685d3c3d886f848a5e8d976e5abe9",
+    "scenarios": [
+      {
+        "kind": "complete",
+        "status": "partial",
+        "completed": 2,
+        "total": 2,
+        "active": false,
+        "other": true,
+        "prior": true,
+        "cooldown": {
+          "status": "partial",
+          "actual": 46,
+          "target": 180,
+          "reasons": [
+            "Exercice passé ou abandonné"
+          ]
+        },
+        "journalLabel": true,
+        "optionalLabel": false,
+        "oldSkip": true
+      }
+    ],
+    "nativeButtons": true,
+    "baseline": true,
+    "chromiumOnly": true,
+    "externalRequests": "blocked"
+  },
+  "r82-full-native-candidate": {
+    "htmlSHA": "097285b0e6231cc786e6dc6b6a211815927e369b3f06090284a64cc21a478c5e",
+    "scenarios": [
+      {
+        "kind": "complete",
+        "status": "complete",
+        "completed": 3,
+        "total": 2,
+        "active": false,
+        "other": true,
+        "prior": true,
+        "cooldown": {
+          "status": "partial",
+          "actual": 46,
+          "target": 180,
+          "reasons": [
+            "Retour au calme passé (facultatif)"
+          ]
+        },
+        "journalLabel": true,
+        "optionalLabel": true,
+        "oldSkip": false
+      },
+      {
+        "kind": "partial",
+        "status": "partial",
+        "completed": 2,
+        "total": 2,
+        "active": false,
+        "other": true,
+        "prior": true,
+        "cooldown": {
+          "status": "skipped",
+          "actual": 0,
+          "target": 180,
+          "reasons": [
+            "Retour au calme passé (facultatif)"
+          ]
+        },
+        "journalLabel": true,
+        "optionalLabel": true,
+        "oldSkip": false
+      },
+      {
+        "kind": "cancelled",
+        "status": "cancelled",
+        "completed": 2,
+        "total": 2,
+        "active": false,
+        "other": true,
+        "prior": true,
+        "cooldown": {
+          "status": "skipped",
+          "actual": 0,
+          "target": 180,
+          "reasons": [
+            "Retour au calme passé (facultatif)"
+          ]
+        },
+        "journalLabel": true,
+        "optionalLabel": true,
+        "oldSkip": false
+      },
+      {
+        "kind": "safety",
+        "stillActive": true,
+        "partial": true,
+        "loggedReasons": [
+          "restriction"
+        ]
+      }
+    ],
+    "nativeButtons": true,
+    "baseline": false,
+    "chromiumOnly": true,
+    "externalRequests": "blocked"
+  },
+  "r82-full-journal": {
+    "version": "candidate",
+    "hash": "097285b0e6231cc786e6dc6b6a211815927e369b3f06090284a64cc21a478c5e",
+    "results": {
+      "pastWithoutAdvance": {
+        "buttonHidden": true,
+        "preserved": true
+      },
+      "pain": {
+        "buttonHidden": true,
+        "preserved": true
+      },
+      "late": {
+        "declinedUnchanged": true,
+        "existingSets": 3,
+        "finalSets": 4,
+        "beforeProgress": 3,
+        "afterProgress": 3,
+        "otherJournalRowsUnchanged": true,
+        "peerProfileUnchanged": true,
+        "nativeHistoryPath": true
+      }
+    }
+  }
+}
