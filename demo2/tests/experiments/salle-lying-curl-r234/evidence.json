@@ -1,0 +1,637 @@
+{
+  "positive-45": {
+    "finishedPerEdition": 8,
+    "beforeB": [
+      "bike",
+      "leg",
+      "legext",
+      "ham",
+      "hip"
+    ],
+    "afterB": [
+      "bike",
+      "leg",
+      "legext",
+      "lyingham",
+      "hip"
+    ],
+    "nextLowerA": {
+      "hip": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "nextLowerB": {
+      "hip": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "actualCurlLoads": [
+      {
+        "slot": 2,
+        "k": "ham",
+        "initial": "0"
+      },
+      {
+        "slot": 4,
+        "k": "lyingham",
+        "initial": "0"
+      }
+    ],
+    "replacements": [],
+    "preview": true,
+    "changed": 1
+  },
+  "positive-60": {
+    "finishedPerEdition": 8,
+    "beforeB": [
+      "bike",
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "afterB": [
+      "bike",
+      "leg",
+      "legext",
+      "lyingham",
+      "hip",
+      "calf"
+    ],
+    "nextLowerA": {
+      "hip": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "nextLowerB": {
+      "hip": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "actualCurlLoads": [
+      {
+        "slot": 2,
+        "k": "ham",
+        "initial": "0"
+      },
+      {
+        "slot": 4,
+        "k": "lyingham",
+        "initial": "0"
+      }
+    ],
+    "replacements": [],
+    "preview": true,
+    "changed": 1
+  },
+  "positive-75": {
+    "finishedPerEdition": 8,
+    "beforeB": [
+      "bike",
+      "leg",
+      "legext",
+      "adduct",
+      "ham",
+      "hip",
+      "calf",
+      "dead"
+    ],
+    "afterB": [
+      "bike",
+      "leg",
+      "legext",
+      "adduct",
+      "lyingham",
+      "hip",
+      "calf",
+      "dead"
+    ],
+    "nextLowerA": {
+      "hip": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "nextLowerB": {
+      "hip": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "actualCurlLoads": [
+      {
+        "slot": 2,
+        "k": "ham",
+        "initial": "0"
+      },
+      {
+        "slot": 4,
+        "k": "lyingham",
+        "initial": "0"
+      }
+    ],
+    "replacements": [],
+    "preview": true,
+    "changed": 1
+  },
+  "guard-absent": {
+    "finishedPerEdition": 8,
+    "beforeB": [
+      "bike",
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "afterB": [
+      "bike",
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "nextLowerA": {
+      "hip": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "nextLowerB": {
+      "hip": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "actualCurlLoads": [
+      {
+        "slot": 2,
+        "k": "ham",
+        "initial": "0"
+      },
+      {
+        "slot": 4,
+        "k": "ham",
+        "initial": "30"
+      }
+    ],
+    "replacements": null,
+    "preview": null,
+    "changed": 0
+  },
+  "guard-compact": {
+    "finishedPerEdition": 8,
+    "beforeB": [
+      "bike",
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "afterB": [
+      "bike",
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "nextLowerA": {
+      "hip": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": null,
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "nextLowerB": {
+      "hip": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "actualCurlLoads": [
+      {
+        "slot": 2,
+        "k": "ham",
+        "initial": "0"
+      },
+      {
+        "slot": 4,
+        "k": "ham",
+        "initial": "30"
+      }
+    ],
+    "replacements": [],
+    "preview": null,
+    "changed": 0
+  },
+  "guard-presumed": {
+    "finishedPerEdition": 8,
+    "beforeB": [
+      "bike",
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "afterB": [
+      "bike",
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "nextLowerA": {
+      "hip": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "nextLowerB": {
+      "hip": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "actualCurlLoads": [
+      {
+        "slot": 2,
+        "k": "ham",
+        "initial": "0"
+      },
+      {
+        "slot": 4,
+        "k": "ham",
+        "initial": "30"
+      }
+    ],
+    "replacements": [],
+    "preview": null,
+    "changed": 0
+  },
+  "guard-prior-replaced": {
+    "finishedPerEdition": 8,
+    "beforeB": [
+      "bike",
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "afterB": [
+      "bike",
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "nextLowerA": {
+      "hip": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "nextLowerB": {
+      "hip": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "10–15",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "lyingham": null
+    },
+    "actualCurlLoads": [
+      {
+        "slot": 2,
+        "k": "lyingham",
+        "initial": "0"
+      },
+      {
+        "slot": 4,
+        "k": "ham",
+        "initial": "0"
+      }
+    ],
+    "replacements": [
+      "lyingham"
+    ],
+    "preview": null,
+    "changed": 0
+  },
+  "guard-restriction": {
+    "finishedPerEdition": 8,
+    "beforeB": [
+      "bike",
+      "leg",
+      "legext",
+      "hip",
+      "calf"
+    ],
+    "afterB": [
+      "bike",
+      "leg",
+      "legext",
+      "hip",
+      "calf"
+    ],
+    "nextLowerA": {
+      "hip": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": null,
+      "lyingham": null
+    },
+    "nextLowerB": {
+      "hip": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "leg": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "ham": null,
+      "lyingham": null
+    },
+    "actualCurlLoads": [
+      {
+        "slot": 2,
+        "k": "ham",
+        "initial": "0"
+      }
+    ],
+    "replacements": [],
+    "preview": null,
+    "changed": 0
+  }
+}
