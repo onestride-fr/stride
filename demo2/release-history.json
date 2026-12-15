@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.173",
+  "currentVersion": "1.0.174",
   "entries": [
+    {
+      "version": "1.0.174",
+      "displayVersion": "1.0.174",
+      "summary": [
+        "Coach 0.3.122 : en salle, si tu débutes ou reprends la musculation et que tu indiques cinq ou six disponibilités, un programme compatible peut prévoir trois séances et des créneaux de récupération facultatifs.",
+        "La durée choisie reste disponible. Le Coach ne remplit pas le créneau à tout prix et explique si un poste jambes manque. Les cycles déjà commencés gardent leur rythme."
+      ]
+    },
     {
       "version": "1.0.173",
       "displayVersion": "1.0.173",

@@ -1,0 +1,65 @@
+{
+  "initialRejected": {
+    "cycles": 360,
+    "slots": 7848,
+    "controls": 168,
+    "changedControls": 0,
+    "eligible": 192,
+    "weeks": 768,
+    "weeklySetIncreases": 44,
+    "maxIncrease": 11,
+    "safetyRefusals": 48,
+    "noLowerStation": 0,
+    "lowReadinessContexts": 48,
+    "unsafeSeen": 0
+  },
+  "current": {
+    "cycles": 360,
+    "slots": 7848,
+    "controls": 168,
+    "changedControls": 0,
+    "eligible": 192,
+    "weeks": 768,
+    "weeklySetIncreases": 0,
+    "maxIncrease": 0,
+    "safetyRefusals": 48,
+    "noLowerStation": 72,
+    "lowReadinessContexts": 48,
+    "unsafeSeen": 0
+  },
+  "native": {
+    "noteDraft": "gym-lifting-intro",
+    "weekly": [
+      "fullA",
+      "recovery",
+      "fullB",
+      "recovery",
+      "fullA",
+      "recovery"
+    ],
+    "previewMatchesStart": true,
+    "activeWasIntact": true,
+    "recoverySkipDoesNotCreateHistory": true,
+    "lossExplainedAndOptionalRecovery": true
+  },
+  "hashes": {
+    "history-before.json": "b7a29657f48ed666c39fd5b593887934b281cc1402fd885f192eccf7c4caa0e4",
+    "history-after.json": "7ba30a433d9d71e9c56bcdbb813af9449f56ef272881c880af11f679b6dee407",
+    "history.json": "b97826d093cc2dd6c6e7ecb7811c885b7d7d344541286edc6951172405291f77",
+    "native-equipment.json": "4144e1e6e0eaf0f04892ec0f9825df2de1d22db53fb29b21d89b1c0068c6bf16",
+    "durations.json": "73ad9796ed9c14bfd1f250426651eecbc29ab4d2eb3f9b35fce0cb4e7f08abd3",
+    "limits.json": "c3e138b4bb8a16e58fcf917bea7a445a9a70f43d06750cee287643cbf8f1c387"
+  },
+  "regular": {
+    "scenarios": 1152,
+    "eligible": 128,
+    "slots": 7872,
+    "missingZonesWeeks": 0
+  },
+  "limits": {
+    "scenarios": 1152,
+    "eligible": 128,
+    "slots": 7872,
+    "missingZonesWeeks": 0
+  }
+}
