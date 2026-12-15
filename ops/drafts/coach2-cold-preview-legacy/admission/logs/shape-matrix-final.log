@@ -1,0 +1,18 @@
+stock
+{"mode": {"m": "sessions_object"}, "open": false, "unchanged": true, "warning": [], "errors": ["p.sessions.slice is not a function"]}
+{"mode": {"m": "sessions_string"}, "open": false, "unchanged": true, "warning": [], "errors": ["p.sessions.slice(...).map is not a function"]}
+{"mode": {"m": "changes_string"}, "open": true, "unchanged": false, "warning": [], "errors": []}
+{"mode": {"m": "partial_object"}, "open": false, "unchanged": true, "warning": [], "errors": ["p.partialSessions?.at is not a function"]}
+{"mode": {"m": "partial_string"}, "open": true, "unchanged": true, "warning": [], "errors": []}
+{"mode": {"phase": 1}, "open": true, "unchanged": true, "warning": [], "errors": []}
+{"mode": {"phase": 1, "m": "missing"}, "open": false, "unchanged": true, "warning": [], "errors": ["Cannot read properties of undefined (reading 'slice')"]}
+ADMISSION BLOCKED 5 cold corrupted cases
+candidate
+{"mode": {"m": "sessions_object"}, "open": false, "unchanged": true, "warning": ["Séance non disponibleLe journal de ce programme est illisible. Tes données sont conservées et la séance n’a pas démarré.Vérifier mes objectifsVérifier ma salleFermer"], "errors": []}
+{"mode": {"m": "sessions_string"}, "open": false, "unchanged": true, "warning": [], "errors": ["sessions.slice(...).map is not a function"]}
+{"mode": {"m": "changes_string"}, "open": false, "unchanged": true, "warning": ["Séance non disponibleLe journal de ce programme est illisible. Tes données sont conservées et la séance n’a pas démarré.Vérifier mes objectifsVérifier ma salleFermer"], "errors": []}
+{"mode": {"m": "partial_object"}, "open": false, "unchanged": true, "warning": ["Séance non disponibleLe journal de ce programme est illisible. Tes données sont conservées et la séance n’a pas démarré.Vérifier mes objectifsVérifier ma salleFermer"], "errors": []}
+{"mode": {"m": "partial_string"}, "open": true, "unchanged": true, "warning": [], "errors": []}
+{"mode": {"phase": 1}, "open": true, "unchanged": true, "warning": [], "errors": []}
+{"mode": {"phase": 1, "m": "missing"}, "open": false, "unchanged": true, "warning": [], "errors": ["Cannot read properties of undefined (reading 'slice')"]}
+ADMISSION BLOCKED 2 cold corrupted cases
