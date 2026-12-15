@@ -1,0 +1,1269 @@
+{
+  "std/protected": {
+    "trajectoryCountPerBuild": 720,
+    "positionsPerBuild": 10800,
+    "metrics": {
+      "changed": {
+        "back": 60,
+        "balanced": 1
+      },
+      "anchor": {
+        "back": 42,
+        "balanced": 1
+      },
+      "sessionExposureRestored": {
+        "back": 42,
+        "balanced": 1
+      },
+      "sessionDirectUp": {
+        "back": 42,
+        "balanced": 1
+      },
+      "sessionDirectDown": {
+        "back": 18
+      },
+      "ordinalWeekUp": {
+        "back": 33,
+        "balanced": 1
+      },
+      "calendarWeekUp": {
+        "back": 33,
+        "balanced": 1
+      }
+    },
+    "firstCounterexample": {
+      "sessionDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 4,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "slot": 5,
+        "stock": {
+          "plan": [
+            "bike",
+            "lat",
+            "row",
+            "press",
+            "rear"
+          ],
+          "sets": [
+            [
+              "lat",
+              4,
+              "back",
+              "pullV",
+              "8–12"
+            ],
+            [
+              "row",
+              4,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "rear",
+              3,
+              "shoulders",
+              "rear",
+              "10–15"
+            ]
+          ],
+          "counts": {
+            "back": 0,
+            "biceps": 6,
+            "shoulders": 3.75,
+            "chest": 6,
+            "triceps": 6,
+            "core": 3,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "duration": 43
+        },
+        "candidate": {
+          "plan": [
+            "bike",
+            "lat",
+            "row",
+            "press",
+            "rear"
+          ],
+          "sets": [
+            [
+              "lat",
+              3,
+              "back",
+              "pullV",
+              "8–12"
+            ],
+            [
+              "row",
+              3,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "rear",
+              3,
+              "shoulders",
+              "rear",
+              "10–15"
+            ]
+          ],
+          "counts": {
+            "back": 2,
+            "biceps": 7,
+            "shoulders": 4.25,
+            "chest": 6,
+            "triceps": 6,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "duration": 39
+        }
+      }
+    }
+  },
+  "std/neutral": {
+    "trajectoryCountPerBuild": 720,
+    "positionsPerBuild": 10800,
+    "metrics": {},
+    "firstCounterexample": {}
+  },
+  "std/missing": {
+    "trajectoryCountPerBuild": 720,
+    "positionsPerBuild": 10800,
+    "metrics": {
+      "changed": {
+        "back": 60,
+        "balanced": 1
+      },
+      "anchor": {
+        "back": 42,
+        "balanced": 1
+      },
+      "sessionExposureRestored": {
+        "back": 42,
+        "balanced": 1
+      },
+      "sessionDirectUp": {
+        "back": 42,
+        "balanced": 1
+      },
+      "sessionDirectDown": {
+        "back": 18
+      },
+      "ordinalWeekUp": {
+        "back": 33,
+        "balanced": 1
+      },
+      "calendarWeekUp": {
+        "back": 33,
+        "balanced": 1
+      }
+    },
+    "firstCounterexample": {
+      "sessionDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 4,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "slot": 5,
+        "stock": {
+          "plan": [
+            "bike",
+            "lat",
+            "row",
+            "press",
+            "rear"
+          ],
+          "sets": [
+            [
+              "lat",
+              4,
+              "back",
+              "pullV",
+              "8–12"
+            ],
+            [
+              "row",
+              4,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "rear",
+              3,
+              "shoulders",
+              "rear",
+              "10–15"
+            ]
+          ],
+          "counts": {
+            "back": 0,
+            "biceps": 6,
+            "shoulders": 3.75,
+            "chest": 6,
+            "triceps": 6,
+            "core": 3,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "duration": 43
+        },
+        "candidate": {
+          "plan": [
+            "bike",
+            "lat",
+            "row",
+            "press",
+            "rear"
+          ],
+          "sets": [
+            [
+              "lat",
+              3,
+              "back",
+              "pullV",
+              "8–12"
+            ],
+            [
+              "row",
+              3,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "rear",
+              3,
+              "shoulders",
+              "rear",
+              "10–15"
+            ]
+          ],
+          "counts": {
+            "back": 2,
+            "biceps": 7,
+            "shoulders": 4.25,
+            "chest": 6,
+            "triceps": 6,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "duration": 39
+        }
+      }
+    }
+  },
+  "std/week-opening": {
+    "trajectoryCountPerBuild": 720,
+    "positionsPerBuild": 10800,
+    "metrics": {
+      "changed": {
+        "back": 42
+      },
+      "anchor": {
+        "back": 12
+      },
+      "sessionExposureRestored": {
+        "back": 12
+      },
+      "sessionDirectUp": {
+        "back": 24
+      },
+      "sessionDirectDown": {
+        "back": 18
+      },
+      "ordinalWeekUp": {
+        "back": 18
+      },
+      "ordinalWeekDown": {
+        "back": 12
+      },
+      "calendarWeekUp": {
+        "back": 18
+      },
+      "calendarWeekDown": {
+        "back": 12
+      }
+    },
+    "firstCounterexample": {
+      "sessionDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 4,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "slot": 5,
+        "stock": {
+          "plan": [
+            "bike",
+            "lat",
+            "row",
+            "press",
+            "rear"
+          ],
+          "sets": [
+            [
+              "lat",
+              4,
+              "back",
+              "pullV",
+              "8–12"
+            ],
+            [
+              "row",
+              4,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "rear",
+              3,
+              "shoulders",
+              "rear",
+              "10–15"
+            ]
+          ],
+          "counts": {
+            "back": 0,
+            "biceps": 6,
+            "shoulders": 3.75,
+            "chest": 6,
+            "triceps": 6,
+            "core": 3,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "duration": 43
+        },
+        "candidate": {
+          "plan": [
+            "bike",
+            "lat",
+            "row",
+            "press",
+            "rear"
+          ],
+          "sets": [
+            [
+              "lat",
+              3,
+              "back",
+              "pullV",
+              "8–12"
+            ],
+            [
+              "row",
+              3,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "rear",
+              3,
+              "shoulders",
+              "rear",
+              "10–15"
+            ]
+          ],
+          "counts": {
+            "back": 2,
+            "biceps": 7,
+            "shoulders": 4.25,
+            "chest": 6,
+            "triceps": 6,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "duration": 39
+        }
+      },
+      "ordinalWeekDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 8,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "week": 4,
+        "stock": {
+          "chest": 6,
+          "triceps": 3,
+          "core": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "back": 8,
+          "shoulders": 3
+        },
+        "candidate": {
+          "chest": 6,
+          "triceps": 3,
+          "core": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "back": 6,
+          "shoulders": 3
+        }
+      },
+      "calendarWeekDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 8,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "week": "2026-06",
+        "stock": {
+          "chest": 6,
+          "triceps": 3,
+          "core": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "back": 8,
+          "shoulders": 3
+        },
+        "candidate": {
+          "chest": 6,
+          "triceps": 3,
+          "core": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "back": 6,
+          "shoulders": 3
+        }
+      }
+    }
+  },
+  "ind/protected": {
+    "trajectoryCountPerBuild": 480,
+    "positionsPerBuild": 9600,
+    "metrics": {
+      "changed": {
+        "back": 36
+      },
+      "anchor": {
+        "back": 6
+      },
+      "sessionDirectUp": {
+        "back": 10
+      },
+      "sessionDirectDown": {
+        "back": 6
+      },
+      "ordinalWeekUp": {
+        "back": 10
+      },
+      "ordinalWeekDown": {
+        "back": 4
+      },
+      "calendarWeekUp": {
+        "back": 10
+      },
+      "calendarWeekDown": {
+        "back": 4
+      }
+    },
+    "firstCounterexample": {
+      "sessionDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "returning",
+          "freq": 2,
+          "mins": 60,
+          "weeks": 8,
+          "gear": "sparse",
+          "days": [
+            1,
+            4
+          ]
+        },
+        "slot": 2,
+        "stock": {
+          "plan": [
+            "bike",
+            "row",
+            "leg",
+            "press",
+            "ham",
+            "pal",
+            "lat"
+          ],
+          "sets": [
+            [
+              "row",
+              3,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "leg",
+              3,
+              "quads",
+              "squat",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "ham",
+              3,
+              "hamstrings",
+              "kneeFlex",
+              "10–15"
+            ],
+            [
+              "pal",
+              3,
+              "core",
+              "antiRotate",
+              "8 par côté"
+            ],
+            [
+              "lat",
+              3,
+              "back",
+              "pullV",
+              "8–12"
+            ]
+          ],
+          "counts": {
+            "back": 3,
+            "biceps": 6,
+            "shoulders": 6.75,
+            "quads": 6,
+            "glutes": 6,
+            "chest": 6,
+            "triceps": 7.5,
+            "hamstrings": 3,
+            "core": 3
+          },
+          "duration": 60
+        },
+        "candidate": {
+          "plan": [
+            "bike",
+            "row",
+            "leg",
+            "press",
+            "ham",
+            "pal"
+          ],
+          "sets": [
+            [
+              "row",
+              4,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "leg",
+              3,
+              "quads",
+              "squat",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "ham",
+              3,
+              "hamstrings",
+              "kneeFlex",
+              "10–15"
+            ],
+            [
+              "pal",
+              3,
+              "core",
+              "antiRotate",
+              "8 par côté"
+            ]
+          ],
+          "counts": {
+            "back": 6,
+            "biceps": 7.5,
+            "shoulders": 7.5,
+            "quads": 6,
+            "glutes": 6,
+            "chest": 6,
+            "triceps": 4.5,
+            "hamstrings": 3,
+            "core": 3
+          },
+          "duration": 53
+        }
+      },
+      "ordinalWeekDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "returning",
+          "freq": 2,
+          "mins": 60,
+          "weeks": 8,
+          "gear": "sparse",
+          "days": [
+            1,
+            4
+          ]
+        },
+        "week": 1,
+        "stock": {
+          "back": 14,
+          "quads": 6,
+          "chest": 6,
+          "hamstrings": 3,
+          "core": 6
+        },
+        "candidate": {
+          "back": 10,
+          "quads": 6,
+          "chest": 6,
+          "hamstrings": 3,
+          "core": 6,
+          "triceps": 3
+        }
+      },
+      "calendarWeekDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "returning",
+          "freq": 2,
+          "mins": 60,
+          "weeks": 8,
+          "gear": "sparse",
+          "days": [
+            1,
+            4
+          ]
+        },
+        "week": "2026-03",
+        "stock": {
+          "back": 14,
+          "quads": 6,
+          "chest": 6,
+          "hamstrings": 3,
+          "core": 6
+        },
+        "candidate": {
+          "back": 10,
+          "quads": 6,
+          "chest": 6,
+          "hamstrings": 3,
+          "core": 6,
+          "triceps": 3
+        }
+      }
+    }
+  },
+  "ind/neutral": {
+    "trajectoryCountPerBuild": 480,
+    "positionsPerBuild": 9600,
+    "metrics": {},
+    "firstCounterexample": {}
+  },
+  "ind/missing": {
+    "trajectoryCountPerBuild": 480,
+    "positionsPerBuild": 9600,
+    "metrics": {},
+    "firstCounterexample": {}
+  },
+  "ind/week-opening": {
+    "trajectoryCountPerBuild": 480,
+    "positionsPerBuild": 9600,
+    "metrics": {},
+    "firstCounterexample": {}
+  },
+  "dates/missing": {
+    "trajectoryCountPerBuild": 336,
+    "positionsPerBuild": 8064,
+    "metrics": {
+      "changed": {
+        "back": 40,
+        "chest": 2
+      },
+      "anchor": {
+        "back": 24,
+        "chest": 2
+      },
+      "sessionExposureRestored": {
+        "back": 24,
+        "chest": 2
+      },
+      "sessionDirectUp": {
+        "back": 24,
+        "chest": 2
+      },
+      "sessionDirectDown": {
+        "back": 12
+      },
+      "ordinalWeekUp": {
+        "back": 20,
+        "chest": 2
+      },
+      "ordinalWeekDown": {
+        "back": 4
+      },
+      "calendarWeekUp": {
+        "back": 20,
+        "chest": 2
+      },
+      "calendarWeekDown": {
+        "back": 4
+      }
+    },
+    "firstCounterexample": {
+      "sessionDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 8,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "slot": 5,
+        "stock": {
+          "plan": [
+            "bike",
+            "lat",
+            "row",
+            "press",
+            "rear"
+          ],
+          "sets": [
+            [
+              "lat",
+              4,
+              "back",
+              "pullV",
+              "8–12"
+            ],
+            [
+              "row",
+              4,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "rear",
+              3,
+              "shoulders",
+              "rear",
+              "10–15"
+            ]
+          ],
+          "counts": {
+            "back": 0,
+            "biceps": 6,
+            "shoulders": 3.75,
+            "chest": 6,
+            "triceps": 6,
+            "core": 3,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "duration": 43
+        },
+        "candidate": {
+          "plan": [
+            "bike",
+            "lat",
+            "row",
+            "press",
+            "rear"
+          ],
+          "sets": [
+            [
+              "lat",
+              3,
+              "back",
+              "pullV",
+              "8–12"
+            ],
+            [
+              "row",
+              3,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "rear",
+              3,
+              "shoulders",
+              "rear",
+              "10–15"
+            ]
+          ],
+          "counts": {
+            "back": 2,
+            "biceps": 7,
+            "shoulders": 4.25,
+            "chest": 6,
+            "triceps": 6,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "duration": 39
+        }
+      },
+      "ordinalWeekDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 8,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "week": 4,
+        "stock": {
+          "back": 14,
+          "chest": 6,
+          "shoulders": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "biceps": 3
+        },
+        "candidate": {
+          "back": 13,
+          "chest": 6,
+          "shoulders": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "biceps": 3
+        }
+      },
+      "calendarWeekDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 8,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "week": "2026-07",
+        "stock": {
+          "back": 14,
+          "chest": 6,
+          "shoulders": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "biceps": 3
+        },
+        "candidate": {
+          "back": 13,
+          "chest": 6,
+          "shoulders": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "biceps": 3
+        }
+      }
+    }
+  },
+  "dates/week-opening": {
+    "trajectoryCountPerBuild": 336,
+    "positionsPerBuild": 8064,
+    "metrics": {
+      "changed": {
+        "back": 40
+      },
+      "anchor": {
+        "back": 16
+      },
+      "sessionExposureRestored": {
+        "back": 16
+      },
+      "sessionDirectUp": {
+        "back": 24
+      },
+      "sessionDirectDown": {
+        "back": 16
+      },
+      "ordinalWeekUp": {
+        "back": 20
+      },
+      "ordinalWeekDown": {
+        "back": 12
+      },
+      "calendarWeekUp": {
+        "back": 20
+      },
+      "calendarWeekDown": {
+        "back": 12
+      }
+    },
+    "firstCounterexample": {
+      "sessionDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 8,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "slot": 5,
+        "stock": {
+          "plan": [
+            "bike",
+            "lat",
+            "row",
+            "press",
+            "rear"
+          ],
+          "sets": [
+            [
+              "lat",
+              4,
+              "back",
+              "pullV",
+              "8–12"
+            ],
+            [
+              "row",
+              4,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "rear",
+              3,
+              "shoulders",
+              "rear",
+              "10–15"
+            ]
+          ],
+          "counts": {
+            "back": 0,
+            "biceps": 6,
+            "shoulders": 3.75,
+            "chest": 6,
+            "triceps": 6,
+            "core": 3,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "duration": 43
+        },
+        "candidate": {
+          "plan": [
+            "bike",
+            "lat",
+            "row",
+            "press",
+            "rear"
+          ],
+          "sets": [
+            [
+              "lat",
+              3,
+              "back",
+              "pullV",
+              "8–12"
+            ],
+            [
+              "row",
+              3,
+              "back",
+              "pullH",
+              "8–12"
+            ],
+            [
+              "press",
+              3,
+              "chest",
+              "pushH",
+              "8–12"
+            ],
+            [
+              "rear",
+              3,
+              "shoulders",
+              "rear",
+              "10–15"
+            ]
+          ],
+          "counts": {
+            "back": 2,
+            "biceps": 7,
+            "shoulders": 4.25,
+            "chest": 6,
+            "triceps": 6,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "duration": 39
+        }
+      },
+      "ordinalWeekDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 8,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "week": 4,
+        "stock": {
+          "back": 14,
+          "chest": 6,
+          "shoulders": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "biceps": 3
+        },
+        "candidate": {
+          "back": 12,
+          "chest": 6,
+          "shoulders": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "biceps": 3
+        }
+      },
+      "calendarWeekDown-back": {
+        "fixture": {
+          "level": "regular",
+          "focus": "back",
+          "experience": "new",
+          "freq": 3,
+          "mins": 45,
+          "weeks": 8,
+          "gear": "complete",
+          "days": [
+            1,
+            3,
+            5
+          ]
+        },
+        "week": "2026-07",
+        "stock": {
+          "back": 14,
+          "chest": 6,
+          "shoulders": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "biceps": 3
+        },
+        "candidate": {
+          "back": 12,
+          "chest": 6,
+          "shoulders": 3,
+          "quads": 3,
+          "hamstrings": 3,
+          "glutes": 3,
+          "calves": 3,
+          "biceps": 3
+        }
+      }
+    }
+  }
+}

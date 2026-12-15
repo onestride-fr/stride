@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const [src,out]=process.argv.slice(2);let h=fs.readFileSync(src,'utf8');
+const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
+assert.equal(digest(h),'e218d7b282911f5acca0cc1ab2f8869b5deebac65d637e5009cac141f4642553');
+const marker='function strideQaAnchoredChoice(p,now,kind,pool,baseline,opts){';
+assert.equal(h.split(marker).length,2);
+h=h.replace(marker,marker+'\n if(!Number.isSafeInteger(p.completed)||p.completed%p.frequency!==0)return null;');
+h=h.replace("'qa-anchor-first-2-missing'","'qa-anchor-first-3-week-opening'");
+fs.writeFileSync(out,h);console.log(digest(h));
