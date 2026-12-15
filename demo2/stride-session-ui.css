@@ -48,7 +48,7 @@ body :is(#strideLargeViewer,#strideBikePilotZones)[open]{
 .stride-pause-actions button{margin:0}
 .stride-pause-actions>.stride-rest-extra-set{min-height:44px;min-width:0;white-space:normal}
 .stride-rest-set-status:not([hidden]){
- display:block;grid-column:1/-1;font-size:.8rem;line-height:1.2;
+ display:block;grid-column:1/-1;grid-row:2;font-size:.8rem;line-height:1.2;
 }
 .stride-rest-extra-set small{display:block;color:inherit;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
 @media (orientation:landscape) and (min-width:550px){
@@ -742,6 +742,8 @@ body.training .stride-rest-action-tiles>button{
 body.training .stride-rest-action-tiles>button>small{
  font-size:clamp(10px,2.7vw,12px);max-width:100%;line-height:1.15;
 }
+body.training .stride-rest-action-tiles>button:first-of-type{grid-column:1;grid-row:1;}
+body.training .stride-rest-action-tiles>button:nth-of-type(2){grid-column:2;grid-row:1;}
 body.training .stride-rest-action-tiles>button:disabled{opacity:.55;}
 body.training .stride-rest-action-tiles>.stride-rest-set-status:not([hidden]){grid-column:1/-1;font-size:.8rem;}
 body.training .stride-rest-session-layout>.stride-pause-actions>button{margin:0;min-height:44px;}
@@ -760,7 +762,8 @@ body.training .stride-rest-session-layout>.stride-pause-actions>.stride-busy-ret
  }
  body.training .stride-rest-session-layout>.stride-rest-stop{margin-top:4px;}
  body.training .stride-rest-session-layout .stride-pause-timer #clock{
-  width:clamp(84px,20dvh,126px);height:clamp(84px,20dvh,126px);font-size:clamp(25px,6dvh,37px);
+  width:clamp(84px,20dvh,126px);height:clamp(84px,20dvh,126px);margin-inline:auto;
+  display:grid;place-items:center;font-size:clamp(35px,8dvh,54px);
  }
  body.training .stride-rest-session-layout>.stride-pause-timer{gap:4px;}
 }
