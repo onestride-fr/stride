@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projet Coach · QA isolée</title><link rel="stylesheet" href="/project-coach/style.css"><style>body{margin:0;padding:16px;background:#0b1410;color:#e5f1ea;font:16px system-ui}*,*:before,*:after{box-sizing:border-box}main{margin:auto;max-width:320px}button{border:1px solid #375447;border-radius:.4rem;background:#18291f;color:#e4faed;padding:.4rem .8rem}#qa{padding:.5rem;border:1px solid #375447}</style></head>
+<body><p id="qa" role="status">QA en cours…</p><main id="labProjectCoach"></main>
+<script type="module">
+import {mount} from '/project-coach/workshop.js';
+const panel=document.querySelector('main'),status=document.querySelector('#qa'),qs=(q)=>panel.querySelector(q),qsa=(q)=>[...panel.querySelectorAll(q)];
+let checks=0;function assert(x,m){if(!x)throw Error(m);checks++;}
+try{
+ await mount(panel);
+ const cards=qsa('.project-coach-overall');
+ assert(cards.length===3,'trois indicateurs');
+ assert(cards[0].querySelector('strong').textContent==='68 %','moyenne historique conforme');
+ assert(cards[0].querySelector('p').textContent.includes('37 estimations'),'méthode explicite');
+ assert(cards[0].querySelector('p').textContent.includes('ne mesure pas'),'scope explicite');
+ assert(!cards[1].querySelector('progress')&&!cards[2].querySelector('progress'),'pas de jauges inventées');
+ const evidence=new URLSearchParams(location.search).has('proof');
+ assert(cards[1].textContent.includes(evidence?'comparés à r101':'Non mesuré'),'développements');
+ assert(cards[2].textContent.includes(evidence?'partiellement couvertes sur 5':'Non mesuré'),'priorités');
+ assert(qsa('details').length===37&&qsa('details progress').length===37,'chapitres inchangés');
+ assert(qs('.project-coach-overall').querySelector('progress').value===68,'valeur native');
+ const widths=[320,390,960];const geometry=[];
+ for(const px of widths){
+  panel.style.maxWidth=px+'px'; await new Promise(requestAnimationFrame);
+  for(const card of cards){
+   assert(card.scrollWidth<=card.clientWidth+1,'pas de débordement à '+px+'px');
+   assert(card.querySelector('h3').getBoundingClientRect().right<=card.getBoundingClientRect().right,'titre à '+px+'px');
+  }
+  geometry.push(Math.round(panel.getBoundingClientRect().width));
+ }
+ panel.style.maxWidth='320px';
+ const buttons=qsa('button');buttons.find(x=>x.textContent==='Priorité Salle').click();
+ assert(qsa('details').filter(x=>!x.hidden).length===11,'filtre salle');
+ buttons.find(x=>x.textContent==='Tous les chapitres').click();
+ assert(qsa('details').filter(x=>!x.hidden).length===37,'retour tous');
+ qsa('details')[0].querySelector('summary').click();
+ assert(qsa('details')[0].open,'vrai clic ouvrant');
+ status.textContent='OK : '+checks+' assertions · largeurs réelles '+geometry.join(' / ')+' px';
+}catch(e){status.textContent='ÉCHEC QA : '+e.message;console.error(e);}
+</script></body></html>
