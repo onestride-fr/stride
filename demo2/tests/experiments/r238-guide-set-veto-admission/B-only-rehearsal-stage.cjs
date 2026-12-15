@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const [src,dst]=process.argv.slice(2);assert(process.argv.includes('--rehearsal-only'));
+let h=fs.readFileSync(src,'utf8');const body=Buffer.from(h),hash=crypto.createHash('sha256').update(body).digest('hex');
+assert.equal(hash,process.argv.includes('--published')?'7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8':'318bbfed9c9ee220833b204bc2a6cf45546d33786657d50bb54ea96472d78dd2');
+const before='function strideProgressionCue(p,k,dose){';
+const marker=" if(step.state==='reps'&&step.afterPlateau)return";
+assert.equal(h.split(before).length,2);assert.equal(h.split(marker).length,2);
+h=h.replace(before,"function strideCurrentGuideDifficultyHold(p,k,dose,step){\n if(!['reps','load'].includes(step.state)||\n    !p||p!==d.program||!p.id||p.onceKind||p.trial||![2,3].includes(p.frequency)||\n    !['beginner','regular'].includes(d.level)||!['new','returning'].includes(d.strideResistanceExperience)||\n    externalSportFrequency(p)<1||strideAtHome()||strideJunior()||\n    dose?.techniqueGuidance||dose?.techniqueIntro||dose?.replacementBaseline)return false;\n const a=d.active,gym=gymName();\n if(!a||a.programId!==p.id||a.gym!==gym||a.once||a.supplemental||a.isSharedWorkout||\n    a.plan?.[a.i]!==k||\n    (a.resumeEvents||[]).some(z=>z.fromGym!==gym||z.toGym!==gym))return false;\n return (a.logs||[]).some(z=>z.k===k&&z.gym===gym&&z.status==='complete'&&Number.isInteger(z.setNumber)&&z.setNumber>0&&\n   ['hard','pain'].includes(z.feel));\n}\n"+'\n'+before);
+h=h.replace(marker," if(typeof strideCurrentGuideDifficultyHold==='function'&&strideCurrentGuideDifficultyHold(p,k,dose,step))return 'Pas de hausse aujourd’hui : garde une marge confortable.';\n"+marker);
+assert(!h.includes('strideSportActiveSetCue('));
+fs.writeFileSync(dst,h);console.log(crypto.createHash('sha256').update(h).digest('hex'));
