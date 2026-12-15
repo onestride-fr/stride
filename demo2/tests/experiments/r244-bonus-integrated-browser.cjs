@@ -4,7 +4,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
 (async()=>{const srv=http.createServer((q,s)=>{let p=new URL(q.url,'http://127.0.0.1').pathname;if(p.endsWith('/'))p+='index.html';let file=[root,media].map(x=>path.join(x,p)).find(x=>fs.existsSync(x)&&fs.statSync(x).isFile());if(!file)return s.writeHead(404).end();s.setHeader('content-type',types[path.extname(p)]||'application/octet-stream');fs.createReadStream(file).pipe(s)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+srv.address().port+'/';let b;
 try{b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox']});
-for(const [width,height] of [[390,844],[844,390]]){
+for(const [width,height] of [[390,844],[844,390],[320,568],[640,360]]){
  const ctx=await b.newContext({viewport:{width,height},isMobile:true,hasTouch:true,locale:'fr-FR',serviceWorkers:'block'});
  await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  const pg=await ctx.newPage(),errors=[];pg.on('pageerror',e=>errors.push(String(e)));await pg.goto(base,{waitUntil:'domcontentloaded'});
