@@ -1,0 +1,38 @@
+{
+  "input": {
+    "rehearsal": "OneStride 1.2.17 r77",
+    "htmlSha256": "956732835a847c6314f739ca53d29cd82413252e5f935f550b5ade4654e4b6dc",
+    "mode": "local Chromium, loopback only"
+  },
+  "matrix": {
+    "scenarios": 192,
+    "slots": 480,
+    "targetedChanges": 12,
+    "changedBeginner": 8,
+    "changedRegularNew": 4,
+    "changedFirstSlot": 0,
+    "volumeIncreases": 0,
+    "estimatedDurationIncreases": 0
+  },
+  "launch": {
+    "scenarios": 8,
+    "successfulEligibleProgramStarts": 2,
+    "successfulEligibleAlternateStarts": 2,
+    "controls": [
+      "already begun unmarked",
+      "incline station missing",
+      "restriction",
+      "recent non-light padel",
+      "explicit split",
+      "barbell positively confirmed"
+    ],
+    "unchangedPriorHistory": true,
+    "previewPlanAndPrescriptionsIdentical": true,
+    "localPersistence": true,
+    "noDeviceValidation": true
+  },
+  "deploy": {
+    "demo": false,
+    "official": false
+  }
+}
