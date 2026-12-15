@@ -7,7 +7,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
  const testProfile=fs.mkdtempSync('/tmp/onestride-connected-isolated-');
- const child=spawn(path.resolve('local-browser/chrome-headless-shell-linux64/chrome-headless-shell'),['--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=9973','--user-data-dir='+testProfile,'about:blank'],{stdio:'ignore'});
+ const child=spawn(path.resolve(process.argv[3]||'local-browser/chrome-headless-shell-linux64/chrome-headless-shell'),['--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=9973','--user-data-dir='+testProfile,'about:blank'],{stdio:'ignore'});
  try{
  let tab;
  for(let i=0;i<60;i++){try{tab=(await(await fetch('http://127.0.0.1:9973/json/list')).json()).find(x=>x.type==='page');if(tab)break;}catch{}await sleep(100)}assert(tab);
@@ -28,7 +28,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await ask('Page.navigate',{url:'http://127.0.0.1:'+srv.address().port});
  for(let i=0;i<80;i++){if(await ev("typeof goalEditor==='function'"))break;await sleep(100)}
- const proof=await ev(`(()=>{
+ const proof=await ev(`(async()=>{
   const gym='Salle fictive',other='Autre salle fictive',id='manual-editor-fixture';
   d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings:{},active:null,focus:'muscle',secondary:[],level:'regular',birthDate:'1990-01-01',gym,
     coachScreen:'none',lastDuration:45,strideGymConfirmed:true,strideGoalsConfirmed:true,
@@ -83,7 +83,37 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   if(!get('custom-estimate').textContent.includes('42 s')||JSON.stringify(d)!==original||
     localStorage.getItem(profileKey)!==storage||JSON.stringify(profiles.items.witness)!==witness)throw Error('unexpected write or duration');
   const mode={nativeGoals:true,nativeArtAndZones:true,venueChanges:2,duplicatePreservesDose:true,timedSeconds:42,programUnchanged:true,storageUnchanged:true,filters:true,noLaunch:true};
-  btn('Fermer').click();return mode;
+  const templateKey=i=>'onestride.manual-editor-fixture.templates.v1:'+i;
+  const wait=async f=>{for(let i=0;i<100;i++){if(f())return;await new Promise(r=>setTimeout(r,15));}throw Error(get('custom-status').textContent);};
+  field(get('custom-exercise'),homeBody.value);btn('Dupliquer',row()[0]).click();
+  field(row()[1].querySelector('[data-custom-field=seconds]'),'37');
+  const ids=row().map(r=>r.dataset.customOccurrence);
+  btn('Enregistrer comme modèle').click();await wait(()=>get('custom-status').textContent.includes('enregistré sur'));
+  const k=templateKey(id),stored=localStorage.getItem(k),parsed=JSON.parse(stored);
+  if(parsed.revision!==1||JSON.stringify(parsed.models[0].draft.exercises.map(x=>[x.occurrence,x.series[0].seconds]))!==JSON.stringify(ids.map((x,i)=>[x,i===0?42:37])))throw Error('lossy durable save');
+  field(row()[1].querySelector('[data-custom-field=seconds]'),'39');
+  const prior=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(key,value){if(key===k)throw new DOMException('quota','QuotaExceededError');return prior.call(this,key,value);};
+  btn('Enregistrer comme modèle').click();await wait(()=>get('custom-status').textContent.includes('Stockage plein'));
+  Storage.prototype.setItem=prior;
+  if(localStorage.getItem(k)!==stored||row()[1].querySelector('[data-custom-field=seconds]').value!=='39')throw Error('quota erased draft');
+  const lock=await new Promise(ready=>navigator.locks.request(k,()=>new Promise(release=>ready(release))));
+  btn('Enregistrer comme modèle').click();
+  const secondOwner='manual-editor-fixture-other';profiles.current=secondOwner;
+  lock();await wait(()=>get('custom-status').textContent.includes('Profil changé'));
+  if(localStorage.getItem(k)!==stored||localStorage.getItem(templateKey(secondOwner))!==null)throw Error('scope leak');
+  profiles.current=id;btn('Fermer').click();await new Promise(r=>setTimeout(r,60));
+  open.click();const reopened=document.getElementById('strideCustomEditorFixture');
+  const pick=reopened.querySelector('#custom-models');pick.value=parsed.models[0].id;
+  btn('Ouvrir le modèle',reopened).click();
+  const reopenedRows=[...reopened.querySelectorAll('[data-custom-occurrence]')];
+  if(JSON.stringify(reopenedRows.map(r=>[r.dataset.customOccurrence,r.querySelector('[data-custom-field=seconds]').value]))!==JSON.stringify(ids.map((x,i)=>[x,i===0?'42':'37'])))throw Error('reopen lost occurrences/doses');
+  if(JSON.stringify(d)!==original||localStorage.getItem(profileKey)!==storage||JSON.stringify(profiles.items.witness)!==witness||d.active)throw Error('native profile changed');
+  btn('Fermer',reopened).click();await new Promise(r=>setTimeout(r,60));
+  profiles.current=secondOwner;open.click();const oth=document.getElementById('strideCustomEditorFixture');
+  if(oth.querySelector('#custom-models').options.length!==1)throw Error('other sees templates');
+  btn('Fermer',oth).click();profiles.current=id;
+  return {...mode,atomicOneVersionedKey:true,otherProfileEmpty:true,quotaPreviousBytesAndDraft:true,switchDuringLockNoWrite:true,reopenPreservesOccurrencesAndDose:true};
  })()`);
  assert(proof.programUnchanged);assert.deepEqual(failures,[]);console.log(JSON.stringify(proof));
  }finally{child.kill();srv.close()}
