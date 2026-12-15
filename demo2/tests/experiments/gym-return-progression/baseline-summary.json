@@ -1,0 +1,447 @@
+{
+  "perte-et-pectoraux": {
+    "cycles": 45,
+    "slots": 720,
+    "issues": [],
+    "dose": {
+      "suivi": {
+        "reference": 272,
+        "reps": 292,
+        "maintain": 79,
+        "load": 302
+      },
+      "fatigue": {
+        "reference": 414,
+        "reps": 256,
+        "maintain": 54,
+        "load": 226
+      },
+      "inventaire": {
+        "reference": 372,
+        "reps": 254,
+        "maintain": 66,
+        "load": 252
+      },
+      "palier": {
+        "reference": 272,
+        "reps": 540,
+        "maintain": 24,
+        "load": 60,
+        "stable_reps": 49
+      },
+      "reprise": {
+        "reference": 302,
+        "reps": 286,
+        "stable_reps": 7,
+        "maintain": 158,
+        "load": 205
+      }
+    },
+    "guard": {},
+    "phase": {},
+    "coverage": {}
+  },
+  "fessiers-et-rappel-haut": {
+    "cycles": 45,
+    "slots": 1080,
+    "issues": [],
+    "dose": {
+      "suivi": {
+        "reference": 347,
+        "reps": 375,
+        "maintain": 68,
+        "load": 291
+      },
+      "fatigue": {
+        "reference": 455,
+        "reps": 305,
+        "recover": 103,
+        "load": 228,
+        "maintain": 36
+      },
+      "inventaire": {
+        "reference": 410,
+        "reps": 349,
+        "maintain": 54,
+        "load": 273
+      },
+      "palier": {
+        "reference": 342,
+        "reps": 686,
+        "stable_reps": 43,
+        "maintain": 3,
+        "load": 7
+      },
+      "reprise": {
+        "reference": 378,
+        "reps": 382,
+        "stable_reps": 8,
+        "maintain": 122,
+        "load": 191
+      }
+    },
+    "guard": {},
+    "phase": {},
+    "coverage": {}
+  },
+  "handball-et-course": {
+    "cycles": 45,
+    "slots": 1080,
+    "issues": [],
+    "dose": {
+      "suivi": {
+        "reference": 194,
+        "reps": 147,
+        "maintain": 91,
+        "load": 377
+      },
+      "fatigue": {
+        "reference": 226,
+        "reps": 80,
+        "maintain": 56,
+        "load": 214
+      },
+      "inventaire": {
+        "reference": 290,
+        "reps": 134,
+        "load": 307,
+        "maintain": 78
+      },
+      "palier": {
+        "reference": 194,
+        "reps": 495,
+        "maintain": 26,
+        "load": 64,
+        "stable_reps": 30
+      },
+      "reprise": {
+        "reference": 227,
+        "reps": 184,
+        "stable_reps": 7,
+        "maintain": 171,
+        "load": 280
+      }
+    },
+    "guard": {
+      "suivi": {
+        "chest": 42,
+        "quads": 33,
+        "core": 34,
+        "glutes": 21,
+        "back": 36,
+        "hamstrings": 12,
+        "calves": 6,
+        "biceps": 3
+      },
+      "inventaire": {
+        "chest": 36,
+        "quads": 29,
+        "core": 34,
+        "glutes": 17,
+        "back": 24,
+        "hamstrings": 12,
+        "calves": 6,
+        "biceps": 3
+      },
+      "palier": {
+        "core": 34
+      },
+      "reprise": {
+        "core": 31,
+        "chest": 32,
+        "back": 21,
+        "quads": 27,
+        "hamstrings": 8,
+        "glutes": 17,
+        "calves": 3
+      },
+      "fatigue": {
+        "chest": 15,
+        "core": 8,
+        "back": 12
+      }
+    },
+    "phase": {},
+    "coverage": {
+      "external": 360,
+      "recovery": 369
+    }
+  },
+  "hypertrophie-avancee": {
+    "cycles": 45,
+    "slots": 1440,
+    "issues": [],
+    "dose": {
+      "suivi": {
+        "reference": 685,
+        "reps": 325,
+        "maintain": 46,
+        "load": 264
+      },
+      "fatigue": {
+        "reference": 764,
+        "reps": 214,
+        "recover": 167,
+        "maintain": 33,
+        "load": 148
+      },
+      "inventaire": {
+        "reference": 697,
+        "reps": 324,
+        "maintain": 47,
+        "load": 253
+      },
+      "palier": {
+        "reference": 681,
+        "reps": 551,
+        "stable_reps": 44,
+        "maintain": 6,
+        "load": 38
+      },
+      "reprise": {
+        "reference": 791,
+        "reps": 304,
+        "stable_reps": 12,
+        "maintain": 102,
+        "load": 160
+      }
+    },
+    "guard": {},
+    "phase": {},
+    "coverage": {}
+  },
+  "force-et-muscle": {
+    "cycles": 45,
+    "slots": 1440,
+    "issues": [],
+    "dose": {
+      "suivi": {
+        "reference": 369,
+        "reps": 369,
+        "maintain": 95,
+        "load": 479
+      },
+      "fatigue": {
+        "reference": 555,
+        "reps": 258,
+        "recover": 168,
+        "maintain": 55,
+        "load": 301
+      },
+      "inventaire": {
+        "reference": 388,
+        "reps": 356,
+        "load": 488,
+        "maintain": 80
+      },
+      "palier": {
+        "reference": 270,
+        "reps": 927,
+        "stable_reps": 81,
+        "maintain": 5,
+        "load": 29
+      },
+      "reprise": {
+        "reference": 364,
+        "reps": 401,
+        "stable_reps": 22,
+        "maintain": 223,
+        "load": 356
+      }
+    },
+    "guard": {},
+    "phase": {
+      "fatigue": {
+        "start": 36,
+        "force": 7,
+        "continue": 20,
+        "technique": 3
+      },
+      "suivi": {
+        "start": 28,
+        "continue": 48,
+        "force": 2
+      },
+      "reprise": {
+        "force": 2,
+        "start": 19,
+        "continue": 34
+      }
+    },
+    "coverage": {}
+  },
+  "hypertrophie-cinq": {
+    "cycles": 45,
+    "slots": 1800,
+    "issues": [],
+    "dose": {
+      "suivi": {
+        "reference": 698,
+        "reps": 250,
+        "maintain": 45,
+        "load": 210
+      },
+      "fatigue": {
+        "reference": 692,
+        "reps": 204,
+        "recover": 163,
+        "maintain": 42,
+        "load": 135
+      },
+      "inventaire": {
+        "reference": 706,
+        "reps": 257,
+        "maintain": 48,
+        "load": 194
+      },
+      "palier": {
+        "reference": 698,
+        "reps": 424,
+        "stable_reps": 23,
+        "maintain": 15,
+        "load": 43
+      },
+      "reprise": {
+        "reference": 809,
+        "reps": 260,
+        "stable_reps": 9,
+        "maintain": 96,
+        "load": 140
+      }
+    },
+    "guard": {},
+    "phase": {},
+    "coverage": {
+      "recovery": 354
+    }
+  },
+  "hypertrophie-six": {
+    "cycles": 45,
+    "slots": 2160,
+    "issues": [],
+    "dose": {
+      "suivi": {
+        "reference": 690,
+        "reps": 372,
+        "maintain": 58,
+        "load": 312
+      },
+      "fatigue": {
+        "reference": 634,
+        "recover": 408,
+        "reps": 247,
+        "maintain": 48,
+        "load": 203
+      },
+      "inventaire": {
+        "reference": 714,
+        "reps": 368,
+        "maintain": 56,
+        "load": 292
+      },
+      "palier": {
+        "reference": 666,
+        "reps": 647,
+        "maintain": 12,
+        "stable_reps": 55,
+        "load": 50
+      },
+      "reprise": {
+        "reference": 805,
+        "reps": 353,
+        "stable_reps": 11,
+        "maintain": 112,
+        "load": 219
+      }
+    },
+    "guard": {},
+    "phase": {},
+    "coverage": {
+      "recovery": 339
+    }
+  },
+  "plein-corps-court": {
+    "cycles": 45,
+    "slots": 720,
+    "issues": [],
+    "dose": {
+      "suivi": {
+        "reference": 175,
+        "reps": 250,
+        "maintain": 68,
+        "load": 263
+      },
+      "fatigue": {
+        "reference": 301,
+        "reps": 216,
+        "maintain": 47,
+        "load": 208
+      },
+      "inventaire": {
+        "reference": 275,
+        "reps": 210,
+        "maintain": 53,
+        "load": 218
+      },
+      "palier": {
+        "reference": 175,
+        "reps": 470,
+        "maintain": 21,
+        "load": 51,
+        "stable_reps": 39
+      },
+      "reprise": {
+        "reference": 196,
+        "reps": 249,
+        "stable_reps": 6,
+        "maintain": 145,
+        "load": 173
+      }
+    },
+    "guard": {},
+    "phase": {},
+    "coverage": {}
+  },
+  "ppl-choisi": {
+    "cycles": 45,
+    "slots": 1080,
+    "issues": [],
+    "dose": {
+      "suivi": {
+        "reference": 545,
+        "reps": 200,
+        "maintain": 57,
+        "load": 152
+      },
+      "fatigue": {
+        "reference": 579,
+        "reps": 149,
+        "recover": 72,
+        "maintain": 42,
+        "load": 107
+      },
+      "inventaire": {
+        "reference": 550,
+        "reps": 191,
+        "maintain": 56,
+        "load": 157
+      },
+      "palier": {
+        "reference": 541,
+        "reps": 341,
+        "maintain": 12,
+        "load": 30,
+        "stable_reps": 30
+      },
+      "reprise": {
+        "reference": 562,
+        "reps": 183,
+        "maintain": 113,
+        "load": 104
+      }
+    },
+    "guard": {},
+    "phase": {},
+    "coverage": {}
+  }
+}
