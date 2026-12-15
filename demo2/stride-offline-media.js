@@ -7,7 +7,7 @@ async function strideSaveIllustrations(button){
   const status=button.parentElement.querySelector('[role="status"]');
   if(!('caches' in window)||!navigator.serviceWorker?.controller){status.textContent='Recharge l’app une fois en ligne avant de télécharger les illustrations.';return;}
   if(typeof STRIDE_MANNEQUIN_V7==='undefined'){status.textContent='Catalogue indisponible. Recharge la Démo en ligne.';return;}
-  const urls=[...new Set(Object.values(STRIDE_MANNEQUIN_V7).flatMap(x=>x.images.map(i=>i.url)).filter(strideOfflineAsset).concat(Object.values(window.STRIDE_DEMO_EXERCISE_ATLAS||{}).map(v=>new URL('./exercise-art/viren-v1/'+v[0],location.href).href))) ];
+  const urls=[...new Set(Object.values(STRIDE_MANNEQUIN_V7).flatMap(x=>x.images.map(i=>i.url)).filter(strideOfflineAsset).concat((typeof strideApprovedCharacterArt==='function'&&strideApprovedCharacterArt()?.files?.map(file=>new URL('./exercise-art/lab-192287/'+file,location.href).href)||Object.values(window.STRIDE_DEMO_EXERCISE_ATLAS||{}).map(v=>new URL('./exercise-art/viren-v1/'+v[0],location.href).href)))) ];
   if(!urls.length){status.textContent='Aucune illustration externe à télécharger.';return;}
   let done=0, failed=0, next=0;
   strideMediaSaving=true;button.disabled=true;
