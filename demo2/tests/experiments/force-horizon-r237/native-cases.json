@@ -1,0 +1,93 @@
+[
+  {
+    "id": 901,
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "mins": 30,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "none",
+    "n": 16
+  },
+  {
+    "id": 902,
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "mins": 45,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "none",
+    "n": 16
+  },
+  {
+    "id": 903,
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "mins": 60,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "none",
+    "n": 16
+  },
+  {
+    "id": 911,
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "mins": 30,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "compressed",
+    "n": 16
+  },
+  {
+    "id": 912,
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "mins": 45,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "pain",
+    "n": 16
+  },
+  {
+    "id": 913,
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "mins": 60,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "missing",
+    "n": 16
+  },
+  {
+    "id": 914,
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "mins": 45,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "medical",
+    "n": 16
+  }
+]
