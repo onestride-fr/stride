@@ -1,0 +1,1024 @@
+[
+  {
+    "version": "r234-base",
+    "hash": "4585864acae564680296dd2150dd565d80469035f0d1aba4eecc64aa72a582db",
+    "results": {
+      "upper": {
+        "first": {
+          "records": [
+            {
+              "k": "press",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 1,
+          "i": 1,
+          "s": 0,
+          "active": true,
+          "rest": true,
+          "partial": false,
+          "diskPartial": false,
+          "ex": "row",
+          "pain": [],
+          "history": 0,
+          "work": false,
+          "timed": false,
+          "feedback": false,
+          "queue": 1,
+          "queueMemory": 1,
+          "gym": 1,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        },
+        "last": {
+          "records": [
+            {
+              "k": "press",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            },
+            {
+              "k": "row",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 2,
+          "i": 2,
+          "s": 0,
+          "active": true,
+          "rest": true,
+          "partial": false,
+          "diskPartial": false,
+          "pain": [],
+          "history": 0,
+          "work": false,
+          "timed": false,
+          "feedback": false,
+          "queue": 2,
+          "queueMemory": 2,
+          "gym": 2,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        }
+      },
+      "lower": {
+        "first": {
+          "records": [
+            {
+              "k": "leg",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 1,
+          "i": 1,
+          "s": 0,
+          "active": true,
+          "rest": true,
+          "partial": false,
+          "diskPartial": false,
+          "ex": "ham",
+          "pain": [],
+          "history": 0,
+          "work": false,
+          "timed": false,
+          "feedback": false,
+          "queue": 1,
+          "queueMemory": 1,
+          "gym": 1,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        },
+        "last": {
+          "records": [
+            {
+              "k": "leg",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            },
+            {
+              "k": "ham",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 2,
+          "i": 2,
+          "s": 0,
+          "active": true,
+          "rest": true,
+          "partial": false,
+          "diskPartial": false,
+          "pain": [],
+          "history": 0,
+          "work": false,
+          "timed": false,
+          "feedback": false,
+          "queue": 2,
+          "queueMemory": 2,
+          "gym": 2,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        }
+      },
+      "pauseReload": {
+        "paused": {
+          "records": [
+            {
+              "k": "press",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 1,
+          "i": 0,
+          "s": 1,
+          "active": true,
+          "rest": false,
+          "partial": true,
+          "diskPartial": true,
+          "ex": "press",
+          "pain": [],
+          "history": 0,
+          "work": false,
+          "timed": false,
+          "feedback": true,
+          "queue": 1,
+          "queueMemory": 1,
+          "gym": 1,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        },
+        "resumed": {
+          "records": [
+            {
+              "k": "press",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 1,
+          "i": 0,
+          "s": 1,
+          "active": true,
+          "rest": false,
+          "partial": false,
+          "diskPartial": false,
+          "ex": "press",
+          "pain": [],
+          "history": 0,
+          "work": true,
+          "timed": false,
+          "feedback": false,
+          "queue": 1,
+          "queueMemory": 1,
+          "gym": 1,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        }
+      },
+      "skip": {
+        "records": [],
+        "stored": 0,
+        "i": 0,
+        "s": 0,
+        "active": true,
+        "rest": false,
+        "partial": false,
+        "diskPartial": false,
+        "ex": "row",
+        "pain": [],
+        "history": 0,
+        "work": false,
+        "timed": false,
+        "feedback": false,
+        "queue": 0,
+        "queueMemory": 0,
+        "gym": 0,
+        "settings": {
+          "press": {
+            "seat": 4
+          }
+        },
+        "peer": "unchanged",
+        "alerts": []
+      },
+      "timed": {
+        "records": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "status": "complete",
+            "reason": null,
+            "durationSeconds": 60
+          }
+        ],
+        "stored": 1,
+        "i": 1,
+        "s": 0,
+        "active": true,
+        "rest": false,
+        "partial": false,
+        "diskPartial": false,
+        "ex": "press",
+        "pain": [],
+        "history": 0,
+        "work": true,
+        "timed": false,
+        "feedback": false,
+        "queue": 1,
+        "queueMemory": 1,
+        "gym": 1,
+        "settings": {
+          "press": {
+            "seat": 4
+          }
+        },
+        "peer": "unchanged",
+        "alerts": []
+      },
+      "pain": {
+        "records": [
+          {
+            "k": "press",
+            "kg": 27.5,
+            "reps": 9,
+            "status": "partial",
+            "reason": "pain"
+          }
+        ],
+        "stored": 1,
+        "i": 0,
+        "s": 0,
+        "active": true,
+        "rest": false,
+        "partial": true,
+        "diskPartial": true,
+        "ex": "press",
+        "pain": [
+          "press"
+        ],
+        "history": 0,
+        "work": false,
+        "timed": false,
+        "feedback": false,
+        "queue": 0,
+        "queueMemory": 0,
+        "gym": 0,
+        "settings": {
+          "press": {
+            "seat": 4
+          }
+        },
+        "peer": "unchanged",
+        "alerts": [
+          "Arrête la séance. Ne reprends pas les mouvements douloureux sans avis adapté."
+        ]
+      },
+      "restriction": {
+        "records": [],
+        "stored": 0,
+        "i": 0,
+        "s": 0,
+        "active": true,
+        "rest": false,
+        "partial": true,
+        "diskPartial": true,
+        "ex": "press",
+        "pain": [],
+        "history": 0,
+        "work": false,
+        "timed": false,
+        "feedback": false,
+        "queue": 0,
+        "queueMemory": 0,
+        "gym": 0,
+        "settings": {
+          "press": {
+            "seat": 4
+          }
+        },
+        "peer": "unchanged",
+        "alerts": []
+      }
+    }
+  },
+  {
+    "version": "candidate",
+    "hash": "f8c8452921e4146024d8388c4aa938c548a3e2488a940d2e9bd5f04e598a68a9",
+    "results": {
+      "upper": {
+        "first": {
+          "records": [
+            {
+              "k": "press",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 1,
+          "i": 1,
+          "s": 0,
+          "active": true,
+          "rest": true,
+          "partial": false,
+          "diskPartial": false,
+          "ex": "row",
+          "pain": [],
+          "history": 0,
+          "work": false,
+          "timed": false,
+          "feedback": false,
+          "queue": 1,
+          "queueMemory": 1,
+          "gym": 1,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        },
+        "last": {
+          "records": [
+            {
+              "k": "press",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            },
+            {
+              "k": "row",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 2,
+          "i": 2,
+          "s": 0,
+          "active": true,
+          "rest": true,
+          "partial": false,
+          "diskPartial": false,
+          "pain": [],
+          "history": 0,
+          "work": false,
+          "timed": false,
+          "feedback": false,
+          "queue": 2,
+          "queueMemory": 2,
+          "gym": 2,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        }
+      },
+      "lower": {
+        "first": {
+          "records": [
+            {
+              "k": "leg",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 1,
+          "i": 1,
+          "s": 0,
+          "active": true,
+          "rest": true,
+          "partial": false,
+          "diskPartial": false,
+          "ex": "ham",
+          "pain": [],
+          "history": 0,
+          "work": false,
+          "timed": false,
+          "feedback": false,
+          "queue": 1,
+          "queueMemory": 1,
+          "gym": 1,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        },
+        "last": {
+          "records": [
+            {
+              "k": "leg",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            },
+            {
+              "k": "ham",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 2,
+          "i": 2,
+          "s": 0,
+          "active": true,
+          "rest": true,
+          "partial": false,
+          "diskPartial": false,
+          "pain": [],
+          "history": 0,
+          "work": false,
+          "timed": false,
+          "feedback": false,
+          "queue": 2,
+          "queueMemory": 2,
+          "gym": 2,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        }
+      },
+      "pauseReload": {
+        "paused": {
+          "records": [
+            {
+              "k": "press",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 1,
+          "i": 0,
+          "s": 1,
+          "active": true,
+          "rest": false,
+          "partial": true,
+          "diskPartial": true,
+          "ex": "press",
+          "pain": [],
+          "history": 0,
+          "work": false,
+          "timed": false,
+          "feedback": true,
+          "queue": 1,
+          "queueMemory": 1,
+          "gym": 1,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        },
+        "resumed": {
+          "records": [
+            {
+              "k": "press",
+              "kg": 27.5,
+              "reps": 9,
+              "status": "complete",
+              "reason": null
+            }
+          ],
+          "stored": 1,
+          "i": 0,
+          "s": 1,
+          "active": true,
+          "rest": false,
+          "partial": false,
+          "diskPartial": false,
+          "ex": "press",
+          "pain": [],
+          "history": 0,
+          "work": true,
+          "timed": false,
+          "feedback": false,
+          "queue": 1,
+          "queueMemory": 1,
+          "gym": 1,
+          "settings": {
+            "press": {
+              "seat": 4
+            }
+          },
+          "peer": "unchanged",
+          "alerts": []
+        }
+      },
+      "skip": {
+        "records": [],
+        "stored": 0,
+        "i": 0,
+        "s": 0,
+        "active": true,
+        "rest": false,
+        "partial": false,
+        "diskPartial": false,
+        "ex": "row",
+        "pain": [],
+        "history": 0,
+        "work": false,
+        "timed": false,
+        "feedback": false,
+        "queue": 0,
+        "queueMemory": 0,
+        "gym": 0,
+        "settings": {
+          "press": {
+            "seat": 4
+          }
+        },
+        "peer": "unchanged",
+        "alerts": []
+      },
+      "timed": {
+        "records": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "status": "complete",
+            "reason": null,
+            "durationSeconds": 60
+          }
+        ],
+        "stored": 1,
+        "i": 1,
+        "s": 0,
+        "active": true,
+        "rest": false,
+        "partial": false,
+        "diskPartial": false,
+        "ex": "press",
+        "pain": [],
+        "history": 0,
+        "work": true,
+        "timed": false,
+        "feedback": false,
+        "queue": 1,
+        "queueMemory": 1,
+        "gym": 1,
+        "settings": {
+          "press": {
+            "seat": 4
+          }
+        },
+        "peer": "unchanged",
+        "alerts": []
+      },
+      "pain": {
+        "records": [
+          {
+            "k": "press",
+            "kg": 27.5,
+            "reps": 9,
+            "status": "partial",
+            "reason": "pain"
+          }
+        ],
+        "stored": 1,
+        "i": 0,
+        "s": 0,
+        "active": true,
+        "rest": false,
+        "partial": true,
+        "diskPartial": true,
+        "ex": "press",
+        "pain": [
+          "press"
+        ],
+        "history": 0,
+        "work": false,
+        "timed": false,
+        "feedback": false,
+        "queue": 0,
+        "queueMemory": 0,
+        "gym": 0,
+        "settings": {
+          "press": {
+            "seat": 4
+          }
+        },
+        "peer": "unchanged",
+        "alerts": [
+          "Arrête la séance. Ne reprends pas les mouvements douloureux sans avis adapté."
+        ]
+      },
+      "restriction": {
+        "records": [],
+        "stored": 0,
+        "i": 0,
+        "s": 0,
+        "active": true,
+        "rest": false,
+        "partial": true,
+        "diskPartial": true,
+        "ex": "press",
+        "pain": [],
+        "history": 0,
+        "work": false,
+        "timed": false,
+        "feedback": false,
+        "queue": 0,
+        "queueMemory": 0,
+        "gym": 0,
+        "settings": {
+          "press": {
+            "seat": 4
+          }
+        },
+        "peer": "unchanged",
+        "alerts": []
+      },
+      "auxiliary": {
+        "queue": {
+          "beforeReload": {
+            "records": [
+              {
+                "k": "press",
+                "kg": 27.5,
+                "reps": 9,
+                "status": "complete",
+                "reason": null
+              }
+            ],
+            "stored": 1,
+            "i": 0,
+            "s": 1,
+            "active": true,
+            "rest": true,
+            "partial": false,
+            "diskPartial": false,
+            "ex": "press",
+            "pain": [],
+            "history": 0,
+            "work": false,
+            "timed": false,
+            "feedback": false,
+            "queue": 0,
+            "queueMemory": 0,
+            "gym": 1,
+            "settings": {
+              "press": {
+                "seat": 4
+              }
+            },
+            "peer": "unchanged",
+            "alerts": []
+          },
+          "reloaded": {
+            "records": [
+              {
+                "k": "press",
+                "kg": 27.5,
+                "reps": 9,
+                "status": "complete",
+                "reason": null
+              }
+            ],
+            "stored": 1,
+            "i": 0,
+            "s": 1,
+            "active": true,
+            "rest": true,
+            "partial": false,
+            "diskPartial": false,
+            "ex": "press",
+            "pain": [],
+            "history": 0,
+            "work": false,
+            "timed": false,
+            "feedback": false,
+            "queue": 0,
+            "queueMemory": 0,
+            "gym": 1,
+            "settings": {
+              "press": {
+                "seat": 4
+              }
+            },
+            "peer": "unchanged",
+            "alerts": []
+          }
+        },
+        "gym": {
+          "beforeReload": {
+            "records": [
+              {
+                "k": "press",
+                "kg": 27.5,
+                "reps": 9,
+                "status": "complete",
+                "reason": null
+              }
+            ],
+            "stored": 1,
+            "i": 0,
+            "s": 1,
+            "active": true,
+            "rest": true,
+            "partial": false,
+            "diskPartial": false,
+            "ex": "press",
+            "pain": [],
+            "history": 0,
+            "work": false,
+            "timed": false,
+            "feedback": false,
+            "queue": 0,
+            "queueMemory": 0,
+            "gym": 0,
+            "settings": {
+              "press": {
+                "seat": 4
+              }
+            },
+            "peer": "unchanged",
+            "alerts": []
+          },
+          "reloaded": {
+            "records": [
+              {
+                "k": "press",
+                "kg": 27.5,
+                "reps": 9,
+                "status": "complete",
+                "reason": null
+              }
+            ],
+            "stored": 1,
+            "i": 0,
+            "s": 1,
+            "active": true,
+            "rest": true,
+            "partial": false,
+            "diskPartial": false,
+            "ex": "press",
+            "pain": [],
+            "history": 0,
+            "work": false,
+            "timed": false,
+            "feedback": false,
+            "queue": 0,
+            "queueMemory": 0,
+            "gym": 0,
+            "settings": {
+              "press": {
+                "seat": 4
+              }
+            },
+            "peer": "unchanged",
+            "alerts": []
+          }
+        },
+        "legacy": {
+          "beforeReload": {
+            "records": [
+              {
+                "k": "press",
+                "kg": 27.5,
+                "reps": 9,
+                "status": "complete",
+                "reason": null
+              }
+            ],
+            "stored": 1,
+            "i": 0,
+            "s": 1,
+            "active": true,
+            "rest": true,
+            "partial": false,
+            "diskPartial": false,
+            "ex": "press",
+            "pain": [],
+            "history": 0,
+            "work": false,
+            "timed": false,
+            "feedback": false,
+            "queue": 1,
+            "queueMemory": 1,
+            "gym": 1,
+            "settings": {
+              "press": {
+                "seat": 4
+              }
+            },
+            "peer": "unchanged",
+            "alerts": []
+          },
+          "reloaded": {
+            "records": [
+              {
+                "k": "press",
+                "kg": 27.5,
+                "reps": 9,
+                "status": "complete",
+                "reason": null
+              }
+            ],
+            "stored": 1,
+            "i": 0,
+            "s": 1,
+            "active": true,
+            "rest": true,
+            "partial": false,
+            "diskPartial": false,
+            "ex": "press",
+            "pain": [],
+            "history": 0,
+            "work": false,
+            "timed": false,
+            "feedback": false,
+            "queue": 1,
+            "queueMemory": 1,
+            "gym": 1,
+            "settings": {
+              "press": {
+                "seat": 4
+              }
+            },
+            "peer": "unchanged",
+            "alerts": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "version": "base",
+    "hash": "4585864acae564680296dd2150dd565d80469035f0d1aba4eecc64aa72a582db",
+    "failed": {
+      "memory": 1,
+      "stored": 0,
+      "set": 1,
+      "storedSet": 0,
+      "rest": true,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 0,
+      "peer": "unchanged",
+      "alerts": [
+        "Stockage indisponible ou plein : exporte ta sauvegarde."
+      ]
+    },
+    "afterReload": {
+      "memory": 0,
+      "stored": 0,
+      "set": 0,
+      "storedSet": 0,
+      "rest": false,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 0,
+      "peer": "unchanged",
+      "alerts": []
+    }
+  },
+  {
+    "version": "candidate",
+    "hash": "f8c8452921e4146024d8388c4aa938c548a3e2488a940d2e9bd5f04e598a68a9",
+    "failed": {
+      "memory": 0,
+      "stored": 0,
+      "set": 0,
+      "storedSet": 0,
+      "rest": false,
+      "work": true,
+      "ex": "press",
+      "kg": "27.5",
+      "reps": "9",
+      "queue": 0,
+      "gym": 0,
+      "peer": "unchanged",
+      "alerts": [
+        "Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie."
+      ]
+    },
+    "retry": {
+      "memory": 1,
+      "stored": 1,
+      "set": 1,
+      "storedSet": 1,
+      "rest": true,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 1,
+      "peer": "unchanged",
+      "alerts": [
+        "Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie."
+      ]
+    },
+    "afterReload": {
+      "memory": 1,
+      "stored": 1,
+      "set": 1,
+      "storedSet": 1,
+      "rest": true,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 1,
+      "peer": "unchanged",
+      "alerts": []
+    },
+    "next": {
+      "memory": 2,
+      "stored": 2,
+      "set": 0,
+      "storedSet": 0,
+      "rest": true,
+      "work": false,
+      "ex": "row",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 1,
+      "peer": "unchanged",
+      "alerts": []
+    }
+  }
+]
