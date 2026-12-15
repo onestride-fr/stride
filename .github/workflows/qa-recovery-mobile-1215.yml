@@ -1,0 +1,49 @@
+name: QA isolée — écran et actions de repos
+on:
+  push:
+    branches:
+      - qa/recovery-mobile-ci-1215
+    paths:
+      - .github/workflows/qa-recovery-mobile-1215.yml
+      - demo2/tests/coach-recovery-session-browser.cjs
+permissions:
+  contents: read
+jobs:
+  browser-rest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Préparer uniquement la Démo de la branche
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          node --version
+          envdir="$(mktemp -d)"
+          git archive --format=tar HEAD demo2 | tar -xf - -C "$envdir"
+          rm -rf "$envdir/demo2/tests"
+          python3 ops/build-stride-demo-catalogue.py "$envdir/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' "$envdir/demo2/sw.js"
+          sha256sum "$envdir/demo2/index.html" "$envdir/demo2/stride-session-ui.css" "$envdir/demo2/sw.js"
+          echo "QA_DEMO_DIR=$envdir/demo2" >> "$GITHUB_ENV"
+      - name: Tests rapides Coach et règles de repos
+        run: |
+          set -euo pipefail
+          node demo2/tests/coach-safety.cjs "$QA_DEMO_DIR"
+          node demo2/tests/coach-progression.cjs "$QA_DEMO_DIR"
+          node demo2/tests/coach-force.cjs "$QA_DEMO_DIR"
+          node demo2/tests/coach-force-rotation.cjs "$QA_DEMO_DIR"
+          node demo2/tests/coach-complementary-phase.cjs "$QA_DEMO_DIR"
+          node --test demo2/tests/coach-local-consolidation.cjs
+          node --test demo2/tests/coach-resistance-experience.cjs
+          node --test demo2/tests/coach-gym-intro.cjs
+          node demo2/tests/coach-recovery-session-actions.cjs "$QA_DEMO_DIR"
+      - name: Parcours de repos sur navigateur jetable
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          export CHROME_BIN
+          "$CHROME_BIN" --version
+          node demo2/tests/coach-recovery-session-browser.cjs "$QA_DEMO_DIR"
