@@ -1,0 +1,1663 @@
+{
+  "accept": [
+    {
+      "n": 1,
+      "mode": "accept",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "row": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 204.648,
+      "browserPreviewDeltaMs": 375,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3,
+        "quads": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000217",
+      "sessionNumber": 1
+    },
+    {
+      "n": 2,
+      "mode": "accept",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "ordinary": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "lat": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 119.308,
+      "browserPreviewDeltaMs": 111,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "back": 3,
+        "chest": 3,
+        "glutes": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000217",
+      "sessionNumber": 2
+    },
+    {
+      "n": 3,
+      "mode": "accept",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "row": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 197.226,
+      "browserPreviewDeltaMs": 133,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3,
+        "quads": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000217",
+      "sessionNumber": 3
+    },
+    {
+      "n": 4,
+      "mode": "accept",
+      "chosen": {
+        "chosen": [
+          "leg",
+          null,
+          null
+        ],
+        "slots": [
+          1768240800000,
+          1768413600000,
+          1768586400000,
+          1768845600000,
+          1769018400000,
+          1769191200000
+        ],
+        "prep": [
+          "bike",
+          "hip",
+          "leg",
+          "shoulder"
+        ],
+        "baseline": [
+          "bike",
+          "hip",
+          "shoulder",
+          "tri"
+        ],
+        "protectedSecondary": []
+      },
+      "plan": [
+        "bike",
+        "shoulder",
+        "hip",
+        "leg"
+      ],
+      "ordinary": [
+        "bike",
+        "shoulder",
+        "tri",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "leg": {
+          "sets": 2,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "shoulder": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 214.097,
+      "browserPreviewDeltaMs": 213,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "shoulders": 3,
+        "glutes": 3,
+        "quads": 2
+      },
+      "loggedSets": 8,
+      "journalId": "1767636000217",
+      "sessionNumber": 4
+    },
+    {
+      "n": 5,
+      "mode": "accept",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "row": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 140.579,
+      "browserPreviewDeltaMs": 139,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3,
+        "quads": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000217",
+      "sessionNumber": 5
+    },
+    {
+      "n": 6,
+      "mode": "accept",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "ordinary": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "lat": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 103.26,
+      "browserPreviewDeltaMs": 101,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "back": 3,
+        "chest": 3,
+        "glutes": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000217",
+      "sessionNumber": 6
+    },
+    {
+      "mode": "accept",
+      "completed": 6,
+      "actualWeek2Direct": {
+        "shoulders": 3,
+        "glutes": 6,
+        "quads": 5,
+        "chest": 6,
+        "back": 6
+      },
+      "week2Sets": 26,
+      "candidateSha": "53a2a860fd3a078ea0996c1ca1527c78611a59ac3b530ce30694dd6486fe3634",
+      "freshProfilesOnly": true,
+      "liveBrowser": true,
+      "SWDisabled": true
+    }
+  ],
+  "expired": [
+    {
+      "n": 1,
+      "mode": "expired",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "row": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 421.965,
+      "browserPreviewDeltaMs": 411,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3,
+        "quads": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000228",
+      "sessionNumber": 1
+    },
+    {
+      "n": 2,
+      "mode": "expired",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "ordinary": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "lat": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 164.998,
+      "browserPreviewDeltaMs": 138,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "back": 3,
+        "chest": 3,
+        "glutes": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000228",
+      "sessionNumber": 2
+    },
+    {
+      "n": 3,
+      "mode": "expired",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "row": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 133.601,
+      "browserPreviewDeltaMs": 130,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3,
+        "quads": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000228",
+      "sessionNumber": 3
+    },
+    {
+      "n": 4,
+      "mode": "expired",
+      "chosen": {
+        "chosen": [
+          "leg",
+          null,
+          null
+        ],
+        "slots": [
+          1768240800000,
+          1768413600000,
+          1768586400000,
+          1768845600000,
+          1769018400000,
+          1769191200000
+        ],
+        "prep": [
+          "bike",
+          "hip",
+          "leg",
+          "shoulder"
+        ],
+        "baseline": [
+          "bike",
+          "hip",
+          "shoulder",
+          "tri"
+        ],
+        "protectedSecondary": []
+      },
+      "plan": [
+        "bike",
+        "shoulder",
+        "tri",
+        "hip"
+      ],
+      "ordinary": [
+        "bike",
+        "shoulder",
+        "tri",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "shoulder": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "tri": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        }
+      },
+      "wallPreviewMs": 273.404,
+      "browserPreviewDeltaMs": 272,
+      "sameMinute": false,
+      "realWaitSeconds": 5.623,
+      "direct": {
+        "shoulders": 3,
+        "triceps": 3,
+        "glutes": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000228",
+      "sessionNumber": 4
+    },
+    {
+      "n": 5,
+      "mode": "expired",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "row": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 103.515,
+      "browserPreviewDeltaMs": 98,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3,
+        "quads": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000228",
+      "sessionNumber": 5
+    },
+    {
+      "n": 6,
+      "mode": "expired",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "ordinary": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "lat": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 91.394,
+      "browserPreviewDeltaMs": 85,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "back": 3,
+        "chest": 3,
+        "glutes": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000228",
+      "sessionNumber": 6
+    },
+    {
+      "mode": "expired",
+      "completed": 6,
+      "actualWeek2Direct": {
+        "shoulders": 3,
+        "triceps": 3,
+        "glutes": 6,
+        "chest": 6,
+        "back": 6,
+        "quads": 3
+      },
+      "week2Sets": 27,
+      "candidateSha": "53a2a860fd3a078ea0996c1ca1527c78611a59ac3b530ce30694dd6486fe3634",
+      "freshProfilesOnly": true,
+      "liveBrowser": true,
+      "SWDisabled": true
+    }
+  ],
+  "stock": [
+    {
+      "n": 1,
+      "mode": "stock",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "row": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 387.889,
+      "browserPreviewDeltaMs": 469,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3,
+        "quads": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000207",
+      "sessionNumber": 1
+    },
+    {
+      "n": 2,
+      "mode": "stock",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "ordinary": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "lat": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 77.634,
+      "browserPreviewDeltaMs": 66,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "back": 3,
+        "chest": 3,
+        "glutes": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000207",
+      "sessionNumber": 2
+    },
+    {
+      "n": 3,
+      "mode": "stock",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "row": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 149.858,
+      "browserPreviewDeltaMs": 149,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3,
+        "quads": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000207",
+      "sessionNumber": 3
+    },
+    {
+      "n": 4,
+      "mode": "stock",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "shoulder",
+        "tri",
+        "hip"
+      ],
+      "ordinary": [
+        "bike",
+        "shoulder",
+        "tri",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "shoulder": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "tri": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        }
+      },
+      "wallPreviewMs": 171.347,
+      "browserPreviewDeltaMs": 162,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "shoulders": 3,
+        "triceps": 3,
+        "glutes": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000207",
+      "sessionNumber": 4
+    },
+    {
+      "n": 5,
+      "mode": "stock",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "row",
+        "leg"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "row": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 81.491,
+      "browserPreviewDeltaMs": 80,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3,
+        "quads": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000207",
+      "sessionNumber": 5
+    },
+    {
+      "n": 6,
+      "mode": "stock",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "ordinary": [
+        "bike",
+        "lat",
+        "press",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "lat": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 133.517,
+      "browserPreviewDeltaMs": 120,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "back": 3,
+        "chest": 3,
+        "glutes": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000207",
+      "sessionNumber": 6
+    },
+    {
+      "mode": "stock",
+      "completed": 6,
+      "actualWeek2Direct": {
+        "shoulders": 3,
+        "triceps": 3,
+        "glutes": 6,
+        "chest": 6,
+        "back": 6,
+        "quads": 3
+      },
+      "week2Sets": 27,
+      "candidateSha": "53a2a860fd3a078ea0996c1ca1527c78611a59ac3b530ce30694dd6486fe3634",
+      "freshProfilesOnly": true,
+      "liveBrowser": true,
+      "SWDisabled": true
+    }
+  ],
+  "arms": [
+    {
+      "n": 1,
+      "mode": "arms",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "curl",
+        "tri",
+        "press"
+      ],
+      "ordinary": [
+        "bike",
+        "curl",
+        "tri",
+        "press"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "curl": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        },
+        "tri": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 457.719,
+      "browserPreviewDeltaMs": 460,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "biceps": 3,
+        "triceps": 3,
+        "chest": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000237",
+      "sessionNumber": 1
+    },
+    {
+      "n": 2,
+      "mode": "arms",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "leg",
+        "ham",
+        "hip"
+      ],
+      "ordinary": [
+        "bike",
+        "leg",
+        "ham",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "ham": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 90
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 108.687,
+      "browserPreviewDeltaMs": 94,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "quads": 3,
+        "hamstrings": 3,
+        "glutes": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000237",
+      "sessionNumber": 2
+    },
+    {
+      "n": 3,
+      "mode": "arms",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "curl",
+        "tri",
+        "lat"
+      ],
+      "ordinary": [
+        "bike",
+        "curl",
+        "tri",
+        "lat"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "curl": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        },
+        "tri": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        },
+        "lat": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 217.887,
+      "browserPreviewDeltaMs": 208,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "biceps": 3,
+        "triceps": 3,
+        "back": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000237",
+      "sessionNumber": 3
+    },
+    {
+      "n": 4,
+      "mode": "arms",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "curl",
+        "tri",
+        "press"
+      ],
+      "ordinary": [
+        "bike",
+        "curl",
+        "tri",
+        "press"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "curl": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        },
+        "tri": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 210.064,
+      "browserPreviewDeltaMs": 163,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "biceps": 3,
+        "triceps": 3,
+        "chest": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000237",
+      "sessionNumber": 4
+    },
+    {
+      "n": 5,
+      "mode": "arms",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "leg",
+        "ham",
+        "hip"
+      ],
+      "ordinary": [
+        "bike",
+        "leg",
+        "ham",
+        "hip"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        },
+        "ham": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 90
+        },
+        "hip": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 95.282,
+      "browserPreviewDeltaMs": 90,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "quads": 3,
+        "hamstrings": 3,
+        "glutes": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000237",
+      "sessionNumber": 5
+    },
+    {
+      "n": 6,
+      "mode": "arms",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "curl",
+        "tri",
+        "lat"
+      ],
+      "ordinary": [
+        "bike",
+        "curl",
+        "tri",
+        "lat"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "curl": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        },
+        "tri": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        },
+        "lat": {
+          "sets": 3,
+          "reps": "8–12",
+          "rest": 90
+        }
+      },
+      "wallPreviewMs": 90.166,
+      "browserPreviewDeltaMs": 86,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "biceps": 3,
+        "triceps": 3,
+        "back": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000237",
+      "sessionNumber": 6
+    },
+    {
+      "mode": "arms",
+      "completed": 6,
+      "actualWeek2Direct": {
+        "biceps": 6,
+        "triceps": 6,
+        "chest": 3,
+        "quads": 3,
+        "hamstrings": 3,
+        "glutes": 3,
+        "back": 3
+      },
+      "week2Sets": 27,
+      "candidateSha": "53a2a860fd3a078ea0996c1ca1527c78611a59ac3b530ce30694dd6486fe3634",
+      "freshProfilesOnly": true,
+      "liveBrowser": true,
+      "SWDisabled": true
+    }
+  ],
+  "force": [
+    {
+      "n": 1,
+      "mode": "force",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "pec",
+        "curl"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "pec",
+        "curl"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–10",
+          "rest": 120
+        },
+        "pec": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        },
+        "curl": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        }
+      },
+      "wallPreviewMs": 532.505,
+      "browserPreviewDeltaMs": 629,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 6,
+        "biceps": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000208",
+      "sessionNumber": 1
+    },
+    {
+      "n": 2,
+      "mode": "force",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "leg",
+        "ham",
+        "calf"
+      ],
+      "ordinary": [
+        "bike",
+        "leg",
+        "ham",
+        "calf"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–10",
+          "rest": 120
+        },
+        "ham": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 90
+        },
+        "calf": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        }
+      },
+      "wallPreviewMs": 133.08,
+      "browserPreviewDeltaMs": 117,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "quads": 3,
+        "hamstrings": 3,
+        "calves": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000208",
+      "sessionNumber": 2
+    },
+    {
+      "n": 3,
+      "mode": "force",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "lat"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "lat"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–10",
+          "rest": 120
+        },
+        "lat": {
+          "sets": 3,
+          "reps": "8–10",
+          "rest": 120
+        }
+      },
+      "wallPreviewMs": 136.426,
+      "browserPreviewDeltaMs": 137,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3
+      },
+      "loggedSets": 6,
+      "journalId": "1767636000208",
+      "sessionNumber": 3
+    },
+    {
+      "n": 4,
+      "mode": "force",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "pec",
+        "curl"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "pec",
+        "curl"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "6–8",
+          "rest": 120
+        },
+        "pec": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        },
+        "curl": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        }
+      },
+      "wallPreviewMs": 194.276,
+      "browserPreviewDeltaMs": 193,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 6,
+        "biceps": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000208",
+      "sessionNumber": 4
+    },
+    {
+      "n": 5,
+      "mode": "force",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "leg",
+        "ham",
+        "calf"
+      ],
+      "ordinary": [
+        "bike",
+        "leg",
+        "ham",
+        "calf"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "leg": {
+          "sets": 3,
+          "reps": "8–10",
+          "rest": 120
+        },
+        "ham": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 90
+        },
+        "calf": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 75
+        }
+      },
+      "wallPreviewMs": 81.009,
+      "browserPreviewDeltaMs": 77,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "quads": 3,
+        "hamstrings": 3,
+        "calves": 3
+      },
+      "loggedSets": 9,
+      "journalId": "1767636000208",
+      "sessionNumber": 5
+    },
+    {
+      "n": 6,
+      "mode": "force",
+      "chosen": null,
+      "plan": [
+        "bike",
+        "press",
+        "lat"
+      ],
+      "ordinary": [
+        "bike",
+        "press",
+        "lat"
+      ],
+      "details": {
+        "bike": {
+          "sets": 1,
+          "reps": "",
+          "rest": 0
+        },
+        "press": {
+          "sets": 3,
+          "reps": "8–10",
+          "rest": 120
+        },
+        "lat": {
+          "sets": 3,
+          "reps": "8–10",
+          "rest": 120
+        }
+      },
+      "wallPreviewMs": 111.855,
+      "browserPreviewDeltaMs": 104,
+      "sameMinute": true,
+      "realWaitSeconds": 0,
+      "direct": {
+        "chest": 3,
+        "back": 3
+      },
+      "loggedSets": 6,
+      "journalId": "1767636000208",
+      "sessionNumber": 6
+    },
+    {
+      "mode": "force",
+      "completed": 6,
+      "actualWeek2Direct": {
+        "chest": 9,
+        "biceps": 3,
+        "quads": 3,
+        "hamstrings": 3,
+        "calves": 3,
+        "back": 3
+      },
+      "week2Sets": 24,
+      "candidateSha": "53a2a860fd3a078ea0996c1ca1527c78611a59ac3b530ce30694dd6486fe3634",
+      "freshProfilesOnly": true,
+      "liveBrowser": true,
+      "SWDisabled": true
+    }
+  ]
+}
