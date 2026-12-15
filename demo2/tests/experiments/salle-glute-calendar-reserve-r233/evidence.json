@@ -1,0 +1,1076 @@
+[
+  {
+    "base": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 4,
+          "row": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 4,
+          "row": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3
+        }
+      }
+    ]
+  },
+  {
+    "base": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "hip",
+          "leg",
+          "ham"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "curl": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "shoulder": 3,
+          "tri": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "hip",
+          "leg",
+          "ham"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "curl": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "shoulder": 3,
+          "tri": 3
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "hip",
+          "leg",
+          "ham"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "curl": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "shoulder": 3,
+          "tri": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "hip",
+          "leg",
+          "ham"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "curl": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "shoulder": 3,
+          "tri": 3
+        }
+      }
+    ]
+  },
+  {
+    "base": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "hip",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "curl": 3,
+          "pal": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "shoulder": 3,
+          "tri": 3,
+          "pal": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "hip",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 4,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "curl": 3,
+          "pal": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "shoulder": 3,
+          "tri": 3,
+          "pal": 3
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "hip",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "curl": 3,
+          "pal": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "shoulder": 3,
+          "tri": 3,
+          "pal": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "hip",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 4,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "curl": 3,
+          "pal": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "shoulder": 3,
+          "tri": 3,
+          "pal": 3
+        }
+      }
+    ]
+  },
+  {
+    "base": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "shoulder",
+          "tri",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "shoulder": 3,
+          "tri": 3,
+          "pal": 3
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [],
+        "reason": "priority_unavailable",
+        "warnings": [
+          "Le travail direct des fessiers ne rentre pas dans la durée et le volume récents de ce créneau. La séance fessiers reste à réaliser ; aucun créneau n’est déplacé."
+        ],
+        "unchanged": true,
+        "completedSupplement": {
+          "closure": "finished",
+          "completed": 3
+        },
+        "sets": null
+      }
+    ]
+  },
+  {
+    "base": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "hip",
+          "leg",
+          "ham"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "curl": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "shoulder": 3,
+          "tri": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "pal": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "pal": 3
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "hip",
+          "leg",
+          "ham"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "curl": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "shoulder": 3,
+          "tri": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3,
+          "pal": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "press": 3,
+          "leg": 3,
+          "pal": 3
+        }
+      }
+    ]
+  },
+  {
+    "base": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "hip",
+          "abduct",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "abduct": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "leg",
+          "ham"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "row": 3,
+          "press": 3,
+          "leg": 3,
+          "ham": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "press",
+          "shoulder",
+          "tri",
+          "pal"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "press": 3,
+          "shoulder": 3,
+          "tri": 3,
+          "pal": 3
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "row": 3,
+          "press": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "hip",
+          "abduct",
+          "leg"
+        ],
+        "reason": null,
+        "warnings": [],
+        "unchanged": null,
+        "completedSupplement": null,
+        "sets": {
+          "bike": 1,
+          "hip": 3,
+          "lat": 3,
+          "abduct": 3,
+          "leg": 3
+        }
+      },
+      {
+        "original": [],
+        "reason": "priority_unavailable",
+        "warnings": [
+          "Le travail direct des fessiers ne rentre pas dans la durée et le volume récents de ce créneau. La séance fessiers reste à réaliser ; aucun créneau n’est déplacé."
+        ],
+        "unchanged": true,
+        "completedSupplement": {
+          "closure": "finished",
+          "completed": 2
+        },
+        "sets": null
+      }
+    ]
+  }
+]
