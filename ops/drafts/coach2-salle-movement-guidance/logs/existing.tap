@@ -1,0 +1,23 @@
+✔ deux réalisations comparables ouvrent la prescription habituelle sans changer le niveau (3.45252ms)
+✔ le silence ne déduit rien (0.139045ms)
+✔ pas_historique (1.107042ms)
+✔ une_exposition (0.134519ms)
+✔ lieu_non_confirme (0.155369ms)
+✔ lieu_different (0.462142ms)
+✔ ancienne_seance_interrompue (0.112476ms)
+✔ ressenti_difficile (0.143251ms)
+✔ sous_la_cible (0.251541ms)
+✔ cible_non_connue (0.459978ms)
+✔ retour_apres_pause (0.106086ms)
+✔ exercice_remplace (0.180306ms)
+✔ serie_non_comparable (0.088601ms)
+✔ série_non_validée (0.056894ms)
+✔ des séries courtes déjà prescrites et maîtrisées ne renvoient pas en introduction technique (0.070755ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 303.772176
