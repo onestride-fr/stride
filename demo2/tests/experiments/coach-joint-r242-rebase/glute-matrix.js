@@ -10,18 +10,23 @@ const focus=s=>directs(s,'glutes')>0&&['lowerA','lowerB','lowerFocus','lowerSpli
 const shifted=(ms,n)=>{const v=new Date(ms);v.setDate(v.getDate()+n);return +v;};
 const availability=(spec,ctx)=>{const prior=d;try{d=ctx;return spec.plan.every(k=>safeAvailable(k)&&(exercisePresent(k)||isTimed(k)));}finally{d=prior}};
 function sameRep(p,q,k){return p.plan.includes(k)&&q.plan.includes(k)&&p.details[k].sets===q.details[k].sets&&p.details[k].rest===q.details[k].rest&&p.details[k].reps===q.details[k].reps;}
-function checked(old,newer,mins,ctx){
+function checked(old,newer,mins,ctx,redistribute=false){
  if(!newer?.valid||newer.supplemental||old.kind!==newer.kind||mins-newer.remaining>mins||work(newer)>work(old)||!availability(newer,ctx))return false;
- if(gluteUpper.some(m=>directs(newer,m)<directs(old,m)))return false;
+ if(gluteUpper.some(m=>redistribute&&m!=='glutes'?directs(old,m)>0&&directs(newer,m)===0:directs(newer,m)<directs(old,m)))return false;
  // Guard every original compound dose, all timed phases, and any existing direct glute movement.
- if(old.plan.some(k=>(strideCompound(k)||isTimed(k)||muscleFor(k)==='glutes')&&!sameRep(old,newer,k)))return false;
+ if(old.plan.some(k=>{
+  const muscle=muscleFor(k), flex=redistribute&&gluteUpper.includes(muscle)&&muscle!=='glutes'&&!isTimed(k);
+  if(!(strideCompound(k)||isTimed(k)||muscle==='glutes'))return false;
+  if(!flex)return !sameRep(old,newer,k);
+  return !newer.plan.includes(k)||old.details[k].reps!==newer.details[k].reps||old.details[k].rest!==newer.details[k].rest;
+ }))return false;
  // Removing a distinct knee, hamstrings or core stimulus to manufacture variety is not permitted.
  if(['quads','hamstrings','core'].some(m=>directs(old,m)>0&&directs(newer,m)===0))return false;
  return true;
 }
 function chooseGlute(ctx,mins,slots,allow){
  const F=ctx.program.frequency,h=window.qaGlute,stock=h.simulate(ctx,mins,slots);
- const diag={forecast:0,role:0,blocked:0,missing:0,primed:0,sessionFail:0,futureFail:0,accepted:0}; const snap=JSON.stringify(ctx);
+ const diag={forecast:0,role:0,blocked:0,missing:0,primed:0,sessionFail:0,futureFail:0,accepted:0,timeCountOrSafety:0,roleOrAnchor:0,weekDirect:0,weekCredit:0,missingTail:0}; const snap=JSON.stringify(ctx);
  if(!stock){return {reason:'stock_incomplete',diag};}
  const common={stock:stock.results,diag};
  if(!allow)return {...common,reason:'observation'};
@@ -46,9 +51,17 @@ function chooseGlute(ctx,mins,slots,allow){
     diag.primed++;
     const next=h.simulate(h.advance(state,slots[i],spec,mins),mins,slots.slice(i+1));
     const full=next&&[...stock.results.slice(0,i),spec,...next.results];
-    if(!full || full.some((s,j)=>!checked(stock.results[j],s,mins,ctx)) ||
-       gluteUpper.some(m=>total(full.slice(0,F),m)<total(stock.results.slice(0,F),m)||total(full.slice(F),m)<total(stock.results.slice(F),m))
-       ||!['chest','back'].every(m=>full.slice(0,F).reduce((n,s)=>n+credit(s,m),0)>=stock.results.slice(0,F).reduce((n,s)=>n+credit(s,m),0))){diag.futureFail++;continue;}
+    if(!full){diag.missingTail++;diag.futureFail++;continue;}
+    const quality=full.some((s,j)=>!checked(stock.results[j],s,mins,ctx,processStyle==='weekly'&&j>i&&j<F));
+    if(quality){
+      if(full.some((s,j)=>!s.valid||s.supplemental||s.kind!==stock.results[j].kind||s.remaining<0||work(s)>work(stock.results[j])||!availability(s,ctx)))diag.timeCountOrSafety++;
+      else diag.roleOrAnchor++;
+    }
+    const directLoss=gluteUpper.some(m=>total(full.slice(0,F),m)<total(stock.results.slice(0,F),m)||total(full.slice(F),m)<total(stock.results.slice(F),m));
+    const creditLoss=gluteUpper.slice(1).some(m=>[0,F].some(j=>full.slice(j,j+F).reduce((n,s)=>n+credit(s,m),0)+1e-8<stock.results.slice(j,j+F).reduce((n,s)=>n+credit(s,m),0)));
+    if(directLoss)diag.weekDirect++;
+    if(creditLoss)diag.weekCredit++;
+    if(quality||directLoss||creditLoss){diag.futureFail++;continue;}
     diag.accepted++;arm.push({slot:i,k,full});
    }
   }

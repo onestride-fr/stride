@@ -36,3 +36,5 @@ jobs:
             TZ=Europe/Paris node "$W/qa/coach-joint-week-r241/week.cjs" demo2 glute-matrix.js > "$variant.json"
           done
           python3 "$W/glute-compare.py" stock.json trial.json
+          TZ=Europe/Paris node "$W/qa/coach-joint-week-r241/week.cjs" demo2 glute-matrix.js weekly > weekly.json
+          python3 "$W/glute-compare.py" stock.json weekly.json
