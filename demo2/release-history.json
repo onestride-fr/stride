@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.170",
+  "currentVersion": "1.0.173",
   "entries": [
+    {
+      "version": "1.0.173",
+      "displayVersion": "1.0.173",
+      "summary": [
+        "Une ancienne séance sans bilan n’empêche plus l’enregistrement de la séance terminée après une reprise."
+      ]
+    },
     {
       "version": "1.0.172",
       "displayVersion": "1.0.172",
