@@ -92,7 +92,7 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
 }
 (async()=>{
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
- const port=19988,dir=fs.mkdtempSync('/tmp/onestride-pair-native-');
+ const port=19985,dir=fs.mkdtempSync('/tmp/onestride-pair-native-');
  const child=spawn(path.resolve('local-browser/chrome-headless-shell-linux64/chrome-headless-shell'),[
   '--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port='+port,'--user-data-dir='+dir,
   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost','about:blank'],{stdio:'ignore'});
@@ -222,6 +222,75 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
   assert.deepEqual(after.map(x=>[x.k,x.setNumber]),[['dbpress',1],['dbrow',1]]);
   return {pausedWithRestriction:true,noAdvanceAfterOldDeadline:true,resumeBlockedUntilClear:true,journalPreserved:true,nextSetOnce:true};
  }
+ async function accessProbe(){
+  const viewports=[[320,568],[390,844],[667,375]], expanded=[];
+  // Visibility when enlarged text needs vertical scrolling is different
+  // from mere programmatic scrollIntoView into an overflow:hidden pane.
+  const snapshot=(phase,width,height)=>ev(`((phase,width,height)=>{
+   const root=document.querySelector('[data-pair-view]'),app=document.querySelector('#app');
+   const visible=n=>!n.hidden&&getComputedStyle(n).display!=='none'&&n.getClientRects().length;
+   const selectors=['[data-pair-heading]','[data-pair-round]','[data-pair-reps-target]','[data-pair-seconds]','[data-pair-next]','button[data-pair-action]'];
+   const nodes=selectors.flatMap(q=>[...root.querySelectorAll(q)].filter(visible));
+   const controls=nodes.map(n=>{
+    n.scrollIntoView({block:'nearest',inline:'nearest'});
+    const r=n.getBoundingClientRect(),ar=app.getBoundingClientRect(),left=Math.max(0,ar.left),right=Math.min(innerWidth,ar.right);
+    const top=Math.max(0,ar.top),bottom=Math.min(innerHeight,ar.bottom);
+    const at=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2);
+    return {id:n.dataset.pairAction||Array.from(n.attributes).find(a=>a.name.startsWith('data-pair-'))?.name,
+     reachable:r.width>0&&r.left>=left-1&&r.right<=right+1&&r.top>=top-1&&r.bottom<=bottom+1&&(n.tagName!=='BUTTON'||n===at||n.contains(at)),
+     textFit:n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1,
+     text:n.textContent.trim(), dimensions:[n.clientWidth,n.scrollWidth,n.clientHeight,n.scrollHeight]};
+   });
+   const scroll=app.scrollHeight>app.clientHeight+1;
+   return {phase,width,height,scroll,overflow:getComputedStyle(app).overflowY,
+    horizontal:app.scrollWidth<=app.clientWidth+1,visibleNames:controls.map(x=>x.id),
+    failures:controls.filter(x=>!x.reachable||!x.textFit)};
+  })(${JSON.stringify(phase)},${width},${height})`);
+  async function check(phase,expected){
+   for(const [width,height] of viewports){
+    await ask('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+    const result=await snapshot(phase,width,height);
+    for(const id of expected)assert(result.visibleNames.includes(id),JSON.stringify({result,missing:id}));
+    assert(result.horizontal&&(!result.scroll||['auto','scroll'].includes(result.overflow))&&result.failures.length===0,
+     'enlarged paired pane must leave every control reachable: '+JSON.stringify(result));
+    if(result.scroll){
+     const location=await ev(`(()=>{const a=document.querySelector('#app');a.scrollTop=0;const r=a.getBoundingClientRect();return {x:(r.left+r.right)/2,y:(r.top+r.bottom)/2};})()`);
+     await ask('Input.dispatchMouseEvent',{type:'mouseWheel',...location,deltaX:0,deltaY:160});
+     await wait("document.querySelector('#app').scrollTop>0");
+    }
+    expanded.push({...result,wheelConfirmed:result.scroll});
+   }
+   await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  }
+  await ev('('+seed.toString()+')(true,"not-requested")');
+  for(const [width,height] of viewports){
+   await ask('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+   const classicBefore=await ev(`(()=>{const q=['#strideWorkSetAction','#kg','#reps','button[aria-label="Options de la séance"]'];
+   const collect=()=>q.map(x=>{const el=document.querySelector(x);return el?[el.tagName,el.id,el.getAttribute('onclick'),el.textContent.trim(),el.getAttribute('aria-label')]:null;});
+   const before=collect();pairNativeFixture.renderClassicControl();const control=collect();
+   return {matches:JSON.stringify(before)===JSON.stringify(control),all:before.every(Boolean),noPair:!document.querySelector('[data-stride-pair-offer],[data-pair-view]')};})()`);
+   assert.deepEqual(classicBefore,{matches:true,all:true,noPair:true});
+  }
+  await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await ev('('+seed.toString()+')(true,"positive")');
+  await press('[data-stride-pair-offer]');await head('Développé');
+  assert.equal(await ev("getComputedStyle(document.documentElement).fontSize"),'16px');
+  await ev("document.documentElement.style.fontSize='32px'");
+  assert.equal(await ev("getComputedStyle(document.documentElement).fontSize"),'32px');
+  await check('A',['data-pair-heading','data-pair-round','data-pair-reps-target','validate','pause','leave','pain','symptom']);
+  await log(10,22);await head('Transition');
+  await check('transition',['data-pair-heading','data-pair-round','data-pair-next','data-pair-seconds','pause','leave','pain','symptom']);
+  await press('[data-pair-action=pause]');await head('Bloc en pause');
+  await check('paused',['data-pair-heading','data-pair-round','data-pair-seconds','resume','leave','pain','symptom']);
+  await press('[data-pair-action=resume]');await head('Transition');
+  const remaining=await ev('d.active.coachPair.state.dueAt-Date.now()');await clk(remaining+150);
+  await head('Tirage');
+  await check('B',['data-pair-heading','data-pair-round','data-pair-reps-target','validate','equipment','pause','leave','pain','symptom']);
+  await ev("document.documentElement.style.removeProperty('font-size')");
+  return {classicBeforeOptInMatchesStock:true,expanded,verifiedRootFontPx:32};
+ }
+ const enlargedAccessibility=await accessProbe();
+ if(process.argv.includes('--accessibility-probe')){console.log(JSON.stringify({enlargedAccessibility}));ws.close();return;}
  const guardedTimerPause=await guardedPauseAfterFirstMovement();
  if(process.argv.includes('--pause-probe')){console.log(JSON.stringify({guardedTimerPause}));ws.close();return;}
  const sameTabAbortRelaunch=await sameTabIntentScope();
@@ -799,6 +868,6 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
  assert(another.start!==confirmed.start&&!another.paired&&!another.offered&&another.logs===0,JSON.stringify(another));
  await fresh.close();
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,previewToFullWorkout:true,optionalExplicitSessionSelection:true,guardedTimerPause,sameTabAbortRelaunch,nativeWallClockAutomaticAdvanceAfterPausedReload:true,guardedAdmission,actualTabCloseReopen:{pendingChoiceDiscarded:true,confirmedSessionResumed:true,newSyntheticSessionRequiresOwnChoice:true},layoutParity,routeFallback,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,declineOfflineReload:true,declineStorageFailureClassic:true,declineNextWorkoutEligible:true,oneClickOneSet:true,stationLostDuringPairedSetLockRejected:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,previewToFullWorkout:true,optionalExplicitSessionSelection:true,enlargedAccessibility,guardedTimerPause,sameTabAbortRelaunch,nativeWallClockAutomaticAdvanceAfterPausedReload:true,guardedAdmission,actualTabCloseReopen:{pendingChoiceDiscarded:true,confirmedSessionResumed:true,newSyntheticSessionRequiresOwnChoice:true},layoutParity,routeFallback,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,declineOfflineReload:true,declineStorageFailureClassic:true,declineNextWorkoutEligible:true,oneClickOneSet:true,stationLostDuringPairedSetLockRejected:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});

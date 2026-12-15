@@ -190,6 +190,7 @@ window.pairNativeFixture={
  },
 
  refresh:()=>render(),
+ renderClassicControl(){if(ownProfile()&&!active()?.coachPair)stockRender();},
  inventory(present,absent){
   if(!ownProfile())return;
   gyms[gymName()]={present,absent};

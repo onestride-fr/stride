@@ -76,6 +76,19 @@ background:conic-gradient(currentColor calc(var(--pair-remaining,1)*1turn),trans
 }
 @media (orientation:landscape) and (min-width:640px) and (max-height:500px){.stride-pair-live [data-pair-actions]{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .stride-pair-live button[hidden]{display:none}
+/* Let enlarged text reflow inside the experimental pane only. */
+body.training #app:has(.stride-pair-live){overflow-y:auto!important;overscroll-behavior-y:contain}
+.stride-pair-live,.stride-pair-live [data-pair-view],.stride-pair-live [data-pair-actions]{
+ min-inline-size:0;max-inline-size:100%
+}
+.stride-pair-live [data-pair-view] h2,.stride-pair-live [data-pair-view] p,.stride-pair-live [data-pair-view] button{
+ overflow-wrap:anywhere;white-space:normal;min-inline-size:0;max-inline-size:100%;flex-shrink:0;
+}
+.stride-pair-live [data-pair-view] h2,.stride-pair-live [data-pair-view] p{padding-block-end:max(0px,calc(.375rem - 6px))}
+.stride-pair-live [data-pair-actions]{grid-template-columns:repeat(auto-fit,minmax(min(100%,5rem),1fr))}
+.stride-pair-live [data-pair-view] form{max-inline-size:100%}
+.stride-pair-live [data-pair-view] form label{overflow-wrap:anywhere;min-inline-size:0}
+.stride-pair-live [data-pair-exact-visual],.stride-pair-live [data-pair-ring]{min-inline-size:0;max-inline-size:100%}
 </style>'''
 save('index.html',base.replace('</body>',style+'<script src="./stride-pair-native-fixture.js?v=1"></script></body>'))
 sw_source=(public/'sw.js').read_bytes()
