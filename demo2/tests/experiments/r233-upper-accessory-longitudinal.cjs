@@ -57,4 +57,23 @@ for(const freq of [3,4,5])for(const min of [60,75])for(const what of ['regular',
 }
 const failing=result.filter(x=>x.lost.length);
 console.log(JSON.stringify({scenarios:result.length,positions:result.reduce((a,x)=>a+x.positions,0),substitutions:result.reduce((a,x)=>a+x.repl,0),failing},null,2));
-if(process.argv.includes('--gate'))assert.equal(failing.length,0,'Prototype changes a future anchor after an earlier accessory substitution.');
+if(process.argv.includes('--gate')&&!process.argv.includes('--matrix'))assert.equal(failing.length,0,'Prototype changes a future anchor after an earlier accessory substitution.');
+
+// Expanded census. Uses comparisons of two independently evolving mock histories.
+if(process.argv.includes('--matrix')){
+const oldFlow=trajectory.toString().replace('const direct=r;','const direct=E.coachPrescription(t.min,p,now);').replace('weekSpan:offset,rolling:E.weeklyCounts(now),kind:','weekSpan:offset,kind:');
+const evolve=eval('('+oldFlow+')');
+let count=0,positions=0,affected=0,substitutions=0,unequalRecords=0,downstreamRecords=0,lostPullAnchors=0;const witnesses=[];
+for(const focus of ['back','upper','arms'])for(const freq of [3,4,5])for(const min of [45,60,75,90])for(const level of ['beginner','regular','advanced'])for(const what of ['regular','compress','delay','frequency','equip','restriction','miss','partial']){
+ const t={focus,freq,min,level,what};const a=evolve(E,t),b=evolve(C,t);count++;let touched=false;
+ for(let i=0;i<Math.min(a.length,b.length);i++){
+  const x=a[i],y=b[i];positions++;
+  if(y.repl){substitutions++;assert(y.plan.includes('straightpull')&&!y.plan.includes('curl'));}
+  if(JSON.stringify(x)===JSON.stringify(y))continue;
+  if(!touched&&y.repl)affected++;touched=true;unequalRecords++;
+  if(!y.repl){downstreamRecords++;const lost=x.plan.filter(k=>['row','lat'].includes(k)&&!y.plan.includes(k));if(lost.length){lostPullAnchors++;witnesses.push({t,week:x.w+1,position:x.i+1,lost,old:x.plan,next:y.plan});}}
+ }
+}
+console.log(JSON.stringify({count,positions,affected,substitutions,unequalRecords,downstreamRecords,lostPullAnchors,witnesses},null,2));
+if(process.argv.includes('--gate'))assert.equal(lostPullAnchors,0,'Prototype changes a future anchor after an earlier accessory substitution.');
+}

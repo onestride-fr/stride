@@ -314,5 +314,482 @@
         }
       }
     }
-  ]
+  ],
+  "expanded": {
+    "scopes": 864,
+    "all": 20196,
+    "applied": 72,
+    "repls": 134,
+    "diffs": 341,
+    "next": 207,
+    "lostPull": 11,
+    "earliest": [
+      {
+        "t": {
+          "focus": "back",
+          "freq": 3,
+          "min": 60,
+          "level": "advanced",
+          "what": "restriction"
+        },
+        "w": 3,
+        "i": 1,
+        "p": [
+          "bike",
+          "row",
+          "lat",
+          "press",
+          "pec",
+          "shoulder",
+          "curl"
+        ],
+        "n": [
+          "bike",
+          "row",
+          "press",
+          "pec",
+          "shoulder",
+          "pal"
+        ],
+        "anchors": [
+          "lat"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 3,
+          "min": 60,
+          "level": "advanced",
+          "what": "restriction"
+        },
+        "w": 4,
+        "i": 3,
+        "p": [
+          "bike",
+          "lat",
+          "row",
+          "press",
+          "rear",
+          "curl",
+          "tri"
+        ],
+        "n": [
+          "bike",
+          "lat",
+          "press",
+          "rear",
+          "tri",
+          "pal"
+        ],
+        "anchors": [
+          "row"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 3,
+          "min": 60,
+          "level": "advanced",
+          "what": "restriction"
+        },
+        "w": 6,
+        "i": 1,
+        "p": [
+          "bike",
+          "row",
+          "lat",
+          "press",
+          "shoulder",
+          "curl",
+          "tri"
+        ],
+        "n": [
+          "bike",
+          "row",
+          "press",
+          "pec",
+          "tri",
+          "pal"
+        ],
+        "anchors": [
+          "lat"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 4,
+          "min": 60,
+          "level": "advanced",
+          "what": "restriction"
+        },
+        "w": 3,
+        "i": 1,
+        "p": [
+          "bike",
+          "row",
+          "lat",
+          "press",
+          "pec",
+          "shoulder",
+          "curl"
+        ],
+        "n": [
+          "bike",
+          "row",
+          "press",
+          "pec",
+          "shoulder",
+          "pal"
+        ],
+        "anchors": [
+          "lat"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 4,
+          "min": 60,
+          "level": "advanced",
+          "what": "restriction"
+        },
+        "w": 4,
+        "i": 3,
+        "p": [
+          "bike",
+          "lat",
+          "row",
+          "press",
+          "rear",
+          "curl",
+          "tri"
+        ],
+        "n": [
+          "bike",
+          "lat",
+          "press",
+          "rear",
+          "tri",
+          "pal"
+        ],
+        "anchors": [
+          "row"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 4,
+          "min": 60,
+          "level": "advanced",
+          "what": "restriction"
+        },
+        "w": 6,
+        "i": 1,
+        "p": [
+          "bike",
+          "row",
+          "lat",
+          "press",
+          "shoulder",
+          "curl",
+          "tri"
+        ],
+        "n": [
+          "bike",
+          "row",
+          "press",
+          "pec",
+          "tri",
+          "pal"
+        ],
+        "anchors": [
+          "lat"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 5,
+          "min": 60,
+          "level": "advanced",
+          "what": "restriction"
+        },
+        "w": 3,
+        "i": 1,
+        "p": [
+          "bike",
+          "row",
+          "lat",
+          "press",
+          "pec",
+          "shoulder",
+          "curl"
+        ],
+        "n": [
+          "bike",
+          "row",
+          "press",
+          "pec",
+          "shoulder",
+          "pal"
+        ],
+        "anchors": [
+          "lat"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 5,
+          "min": 60,
+          "level": "advanced",
+          "what": "restriction"
+        },
+        "w": 4,
+        "i": 4,
+        "p": [
+          "bike",
+          "lat",
+          "row",
+          "press",
+          "rear",
+          "curl",
+          "tri"
+        ],
+        "n": [
+          "bike",
+          "lat",
+          "press",
+          "rear",
+          "tri",
+          "pal"
+        ],
+        "anchors": [
+          "row"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 5,
+          "min": 60,
+          "level": "advanced",
+          "what": "restriction"
+        },
+        "w": 6,
+        "i": 1,
+        "p": [
+          "bike",
+          "row",
+          "lat",
+          "press",
+          "shoulder",
+          "curl",
+          "tri"
+        ],
+        "n": [
+          "bike",
+          "row",
+          "press",
+          "pec",
+          "tri",
+          "pal"
+        ],
+        "anchors": [
+          "lat"
+        ]
+      },
+      {
+        "t": {
+          "focus": "upper",
+          "freq": 3,
+          "min": 75,
+          "level": "advanced",
+          "what": "compress"
+        },
+        "w": 3,
+        "i": 3,
+        "p": [
+          "bike",
+          "lat",
+          "press",
+          "pec",
+          "tri",
+          "pal",
+          "dead"
+        ],
+        "n": [
+          "bike",
+          "press",
+          "pec",
+          "curl",
+          "tri",
+          "pal",
+          "dead"
+        ],
+        "anchors": [
+          "lat"
+        ]
+      },
+      {
+        "t": {
+          "focus": "upper",
+          "freq": 3,
+          "min": 75,
+          "level": "advanced",
+          "what": "restriction"
+        },
+        "w": 3,
+        "i": 1,
+        "p": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "tri",
+          "pal",
+          "dead"
+        ],
+        "n": [
+          "bike",
+          "press",
+          "pec",
+          "curl",
+          "tri",
+          "pal",
+          "dead"
+        ],
+        "anchors": [
+          "row"
+        ]
+      }
+    ],
+    "notices": [
+      {
+        "t": {
+          "focus": "back",
+          "freq": 3,
+          "min": 60,
+          "level": "advanced",
+          "what": "regular"
+        },
+        "w": 2,
+        "i": 1,
+        "p": [
+          "bike",
+          "press",
+          "tri",
+          "pal"
+        ],
+        "n": [
+          "bike",
+          "row",
+          "lat",
+          "pec",
+          "tri",
+          "pal"
+        ],
+        "lost": [
+          "press"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 3,
+          "min": 60,
+          "level": "advanced",
+          "what": "regular"
+        },
+        "w": 2,
+        "i": 3,
+        "p": [
+          "bike",
+          "lat",
+          "row",
+          "press",
+          "rear",
+          "curl",
+          "pal"
+        ],
+        "n": [
+          "bike",
+          "lat",
+          "row",
+          "press",
+          "rear",
+          "curl",
+          "tri"
+        ],
+        "lost": [
+          "pal"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 3,
+          "min": 60,
+          "level": "advanced",
+          "what": "regular"
+        },
+        "w": 3,
+        "i": 1,
+        "p": [
+          "bike",
+          "row",
+          "lat",
+          "press",
+          "pec",
+          "shoulder",
+          "curl"
+        ],
+        "n": [
+          "bike",
+          "row",
+          "lat",
+          "press",
+          "pec",
+          "shoulder",
+          "pal"
+        ],
+        "lost": [
+          "curl"
+        ]
+      },
+      {
+        "t": {
+          "focus": "back",
+          "freq": 3,
+          "min": 60,
+          "level": "advanced",
+          "what": "regular"
+        },
+        "w": 3,
+        "i": 3,
+        "p": [
+          "bike",
+          "press",
+          "tri",
+          "pal"
+        ],
+        "n": [
+          "bike",
+          "lat",
+          "row",
+          "tri",
+          "pal"
+        ],
+        "lost": [
+          "press"
+        ]
+      }
+    ],
+    "scope": "864 pairs of six-week synthetic trajectories, comprising each combination of 3 focuses (Dos, Haut+Dos, Bras), 3 frequencies (3/4/5), 4 durations (45/60/75/90), 3 levels and 8 trajectory events; each case uses the exact Demo r233 planning functions without a real browser UI this pass.",
+    "metrics": "20196 same ordinal positions compared across independently evolving paired simulated histories. 72 scenarios had a first isolated substitution, 134 substitutions total, 341 unequal position records overall, 207 unequal records outside an active substitution, 11 losses of row or lat among these 207. Departures in later slots may reflect prior natural history changes and are not counted as new substitutions."
+  }
 }
