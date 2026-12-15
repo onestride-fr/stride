@@ -872,3 +872,6 @@ body.training .stride-rest-action-tiles>.stride-rest-no-complement{
 .stride-exercise-picker-label>span{display:grid;min-width:0;padding:0;gap:.1rem;}
 .stride-exercise-picker-row>button{margin:0;min-height:44px;}
 .stride-exercise-picker-confirm:disabled{opacity:.55;}
+
+/* Allow natural scrolling outside the grip and edge scrolling during exercise reorder. */
+body.training dialog#strideActiveRestSession[open]{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;}
