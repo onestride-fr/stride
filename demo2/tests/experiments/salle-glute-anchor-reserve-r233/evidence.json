@@ -1,0 +1,1989 @@
+{
+  "classic": {
+    "base": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {},
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 3,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 1,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {
+          "back": 3,
+          "biceps": 1.5,
+          "shoulders": 2.25,
+          "chest": 3,
+          "triceps": 1.5,
+          "glutes": 4.5,
+          "quads": 3
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 3,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 2,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 6,
+          "biceps": 3,
+          "shoulders": 3.75,
+          "chest": 6,
+          "triceps": 3,
+          "glutes": 9,
+          "quads": 6
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 4,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 4,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 3,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "shoulder",
+          "tri",
+          "pal"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "tri": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "pal": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 9,
+          "biceps": 4.5,
+          "shoulders": 6,
+          "chest": 9,
+          "triceps": 4.5,
+          "glutes": 13.5,
+          "quads": 9
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 0,
+            "leg": 0
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 4,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 4,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "sessionNumber": 4,
+        "finish": "finished"
+      }
+    ],
+    "candidate": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {},
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 3,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 1,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {
+          "back": 3,
+          "biceps": 1.5,
+          "shoulders": 2.25,
+          "chest": 3,
+          "triceps": 1.5,
+          "glutes": 4.5,
+          "quads": 3
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 3,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 2,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 6,
+          "biceps": 3,
+          "shoulders": 3.75,
+          "chest": 6,
+          "triceps": 3,
+          "glutes": 9,
+          "quads": 6
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 4,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 4,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 3,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "shoulder",
+          "tri",
+          "pal"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "tri": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "pal": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 9,
+          "biceps": 4.5,
+          "shoulders": 6,
+          "chest": 9,
+          "triceps": 4.5,
+          "glutes": 13.5,
+          "quads": 9
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 0,
+            "leg": 0
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 4,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 4,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [
+          "Pas de travail direct des fessiers dans cette séance : il ne rentre pas dans le volume récent, le temps ou les autres mouvements repères à préserver. La séance ne cible donc pas ta priorité cette fois.",
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "sessionNumber": 4,
+        "finish": "finished"
+      }
+    ]
+  },
+  "varied": {
+    "base": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {},
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 1,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "hip",
+          "abduct",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "abduct": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {
+          "back": 3,
+          "biceps": 1.5,
+          "shoulders": 2.25,
+          "chest": 3,
+          "triceps": 1.5,
+          "glutes": 4.5,
+          "quads": 3
+        },
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 2,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "leg",
+          "ham"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "ham": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 6,
+          "biceps": 3,
+          "shoulders": 2.25,
+          "chest": 3,
+          "triceps": 1.5,
+          "glutes": 12,
+          "quads": 6
+        },
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 3,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "press",
+          "shoulder",
+          "tri",
+          "pal"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "tri": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "pal": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 9,
+          "biceps": 4.5,
+          "shoulders": 4.5,
+          "chest": 6,
+          "triceps": 3,
+          "glutes": 13.5,
+          "quads": 9,
+          "hamstrings": 3
+        },
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 4,
+        "finish": "finished"
+      }
+    ],
+    "candidate": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {},
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 1,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "hip",
+          "abduct",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "abduct": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {
+          "back": 3,
+          "biceps": 1.5,
+          "shoulders": 2.25,
+          "chest": 3,
+          "triceps": 1.5,
+          "glutes": 4.5,
+          "quads": 3
+        },
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 2,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "leg",
+          "ham"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "ham": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 6,
+          "biceps": 3,
+          "shoulders": 2.25,
+          "chest": 3,
+          "triceps": 1.5,
+          "glutes": 12,
+          "quads": 6
+        },
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [
+          "Pas de travail direct des fessiers dans cette séance : il ne rentre pas dans le volume récent, le temps ou les autres mouvements repères à préserver. La séance ne cible donc pas ta priorité cette fois."
+        ],
+        "sessionNumber": 3,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "press",
+          "shoulder",
+          "tri",
+          "pal"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "tri": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "pal": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 9,
+          "biceps": 4.5,
+          "shoulders": 4.5,
+          "chest": 6,
+          "triceps": 3,
+          "glutes": 13.5,
+          "quads": 9,
+          "hamstrings": 3
+        },
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [
+          "Pas de travail direct des fessiers dans cette séance : il ne rentre pas dans le volume récent, le temps ou les autres mouvements repères à préserver. La séance ne cible donc pas ta priorité cette fois."
+        ],
+        "sessionNumber": 4,
+        "finish": "finished"
+      }
+    ]
+  },
+  "guarded": {
+    "base": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {},
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 3,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 1,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "hip",
+          "abduct",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "abduct": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {
+          "back": 3,
+          "biceps": 1.5,
+          "shoulders": 2.25,
+          "chest": 3,
+          "triceps": 1.5,
+          "glutes": 4.5,
+          "quads": 3
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 3,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 2,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "leg",
+          "ham"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "ham": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 6,
+          "biceps": 3,
+          "shoulders": 2.25,
+          "chest": 3,
+          "triceps": 1.5,
+          "glutes": 12,
+          "quads": 6
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 0,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 0,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 0,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 4,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 4,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 3,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "press",
+          "shoulder",
+          "tri",
+          "pal"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "tri": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "pal": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 9,
+          "biceps": 4.5,
+          "shoulders": 4.5,
+          "chest": 6,
+          "triceps": 3,
+          "glutes": 13.5,
+          "quads": 9,
+          "hamstrings": 3
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 0,
+            "leg": 0
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 4,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 4,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 4,
+        "finish": "finished"
+      }
+    ],
+    "candidate": [
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {},
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 3,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 1,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "lat",
+          "hip",
+          "abduct",
+          "leg"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "abduct": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "counters": {
+          "back": 3,
+          "biceps": 1.5,
+          "shoulders": 2.25,
+          "chest": 3,
+          "triceps": 1.5,
+          "glutes": 4.5,
+          "quads": 3
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 3,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "sessionNumber": 2,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "ham"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "ham": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 6,
+          "biceps": 3,
+          "shoulders": 2.25,
+          "chest": 3,
+          "triceps": 1.5,
+          "glutes": 11,
+          "quads": 6
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 3,
+            "leg": 0
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 0
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 0
+          },
+          {
+            "offset": 3,
+            "hip": 4,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 4,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [],
+        "sessionNumber": 3,
+        "finish": "finished"
+      },
+      {
+        "original": [
+          "bike",
+          "press",
+          "shoulder",
+          "tri",
+          "pal"
+        ],
+        "prescriptions": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "tri": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "pal": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "counters": {
+          "back": 9,
+          "biceps": 4.5,
+          "shoulders": 4.5,
+          "chest": 6,
+          "triceps": 3,
+          "glutes": 14,
+          "quads": 6,
+          "hamstrings": 3
+        },
+        "exitForecast": [
+          {
+            "offset": 0,
+            "hip": 0,
+            "leg": 0
+          },
+          {
+            "offset": 1,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 2,
+            "hip": 3,
+            "leg": 3
+          },
+          {
+            "offset": 3,
+            "hip": 4,
+            "leg": 3
+          },
+          {
+            "offset": 4,
+            "hip": 4,
+            "leg": 3
+          }
+        ],
+        "hipValues": {
+          "credits": {
+            "glutes": 1
+          },
+          "caps": {
+            "glutes": 14
+          }
+        },
+        "warnings": [
+          "Pas de travail direct des fessiers dans cette séance : il ne rentre pas dans le volume récent, le temps ou les autres mouvements repères à préserver. La séance ne cible donc pas ta priorité cette fois."
+        ],
+        "sessionNumber": 4,
+        "finish": "finished"
+      }
+    ]
+  }
+}
