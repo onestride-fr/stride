@@ -1,0 +1,47 @@
+name: Demo r245 release gate
+on:
+  push:
+    branches: ['qa/run-demo-r245-release-gate']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d16914c9ebcd666cbb89f350b7f686240e40c05a
+          path: candidate
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Scope, stamps and exact Git blobs
+        run: |
+          set -euxo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "d16914c9ebcd666cbb89f350b7f686240e40c05a"
+          test "$(git -C candidate diff --name-only 0dac9a4ab6916436682a1766cacaa1b4ba6fc4d7 HEAD | paste -sd,)" = "demo2/BUILD_REVISION,demo2/CHANGELOG.md,demo2/VERSION,demo2/index.html,demo2/release-history.json,demo2/stride-session-ui.css,demo2/sw.js"
+          test "$(git -C candidate hash-object demo2/index.html)" = e5e4a14c0861340936f9795c14db18a6efe83593
+          test "$(git -C candidate hash-object demo2/stride-session-ui.css)" = e51c7c8dd3312db311848c86d238e2450afe7091
+          test "$(git -C candidate hash-object demo2/sw.js)" = 2b1950b4f714a2855951860aa31a2aa769527acd
+          test "$(cat candidate/demo2/VERSION)" = 1.0.192
+          test "$(cat candidate/demo2/BUILD_REVISION)" = r245
+          node demo2/tests/experiments/r244-bonus-integrated.cjs
+      - name: Eight standard Coach checks on the release
+        run: |
+          node candidate/demo2/tests/coach-safety.cjs candidate/demo2
+          node candidate/demo2/tests/coach-progression.cjs candidate/demo2
+          node candidate/demo2/tests/coach-force.cjs candidate/demo2
+          node candidate/demo2/tests/coach-force-rotation.cjs candidate/demo2
+          node candidate/demo2/tests/coach-complementary-phase.cjs candidate/demo2
+          node --test candidate/demo2/tests/coach-local-consolidation.cjs
+          node --test candidate/demo2/tests/coach-resistance-experience.cjs
+          node --test candidate/demo2/tests/coach-gym-intro.cjs
+      - name: Chromium four sizes and controlled upgrade
+        run: |
+          npm install --prefix /tmp/stride-qa --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          export NODE_PATH=/tmp/stride-qa/node_modules CHROME_BIN="$(command -v google-chrome)"
+          node demo2/tests/experiments/r244-bonus-integrated-browser.cjs candidate/demo2
+          node demo2/tests/experiments/r245-real-worker-upgrade.cjs demo2 candidate/demo2
