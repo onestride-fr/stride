@@ -4248,8 +4248,17 @@ function strideBonusPlan(a,group='program',preceding=[],wanted=null){
  const base=own||{focus,frequency:1,weeks:1,completed:0,secondary:[]};
  const p=same?base:{...base,focus:group,secondary:[],onceKind:undefined};
  const plan=a.originalPlan||a.plan;
- const anchor=[...plan].reverse().find(k=>!strideUsesEffortClock(k)&&muscleFor(k));
- const score=same&&anchor?strideRestComplementScores({...a,plan:[anchor],rest:0,i:1,s:0},base):()=>0;
+ const strength=plan.filter(k=>!strideUsesEffortClock(k)&&muscleFor(k));
+ const weights=new Map(),focusMuscles=goalMuscles[focus]||[];
+ for(const k of strength){
+  const m=muscleFor(k),sets=Math.min(6,Math.max(1,Number((a.originalPrescription?.[k]||a.prescription?.[k])?.sets)||2));
+  weights.set(m,(weights.get(m)||0)+sets);
+ }
+ const anchor=[...new Set(strength)].sort((x,y)=>{
+  const mx=muscleFor(x),my=muscleFor(y);
+  return Number(focusMuscles.includes(my))-Number(focusMuscles.includes(mx))||weights.get(my)-weights.get(mx);
+ })[0];
+ const score=same&&anchor?strideRestComplementScores({...a,originalPlan:plan,plan:[anchor],rest:0,i:1,s:0},base):()=>0;
  const families=new Set([...preceding.map(row=>row.k),...a.plan,...plan,...a.logs.map(z=>z.k),...(a.skips||[]),...(a.skipEvents||[]).flatMap(z=>[z.k,z.replacement]),
   ...(a.deferred||[]),...Object.keys(a.pendingSets||{}),...(a.temporaryUnavailable||[]),...(a.busyAlternativeExclusions||[]),
   ...(!same&&own?strideRestKnownProgramKeys(own):[])].filter(Boolean).map(strideRestComplementFamily));
@@ -4262,7 +4271,7 @@ function strideBonusPlan(a,group='program',preceding=[],wanted=null){
  const counts={...weeklyCounts(now)};
  for(const z of a.logs)if(strideSeriesLogged(z)&&z.feel!=='pain')for(const [m,v] of Object.entries(muscleCredits(z.k)))counts[m]=(counts[m]||0)+v;
  for(const row of preceding)for(const [m,v] of Object.entries(muscleCredits(row.k)))counts[m]=(counts[m]||0)+v*row.sets;
- const protectRecent=external.hard||hardFatigue(now),factor=Math.min(readinessState(now).factor,eventContext(p,now).factor,protectRecent?.5:1);
+ const protectRecent=external.hard||hardFatigue(now),factor=Math.min(readinessState(now).factor,eventContext(p,now).factor,protectRecent ? .5 : 1);
  const rows=[];
  for(const k of candidates){
   const family=strideRestComplementFamily(k);
@@ -4331,8 +4340,9 @@ function strideOpenBonusGroups(trigger){
  });
 }
 function strideOpenBonusPicker(trigger,group){
- const a=d.active,draft=strideBonusDraft(a),others=draft.filter(x=>x.group!==group);
- const reserved=strideResolveBonusDraft(a,others);
+ const a=d.active,draft=strideBonusDraft(a),otherDraft=draft.filter(x=>x.group!==group);
+ const reserved=strideResolveBonusDraft(a,otherDraft);
+ const others=otherDraft.filter(x=>reserved.some(row=>row.k===x.k));
  const selected=draft.filter(x=>x.group===group);
  const current=selected.flatMap(({k})=>strideBonusPlan(a,group,reserved,k));
  const rows=[...current,...strideBonusPlan(a,group,reserved)].filter((row,i,all)=>all.findIndex(x=>x.k===row.k)===i);
