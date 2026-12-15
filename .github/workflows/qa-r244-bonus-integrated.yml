@@ -1,0 +1,23 @@
+name: Demo r244 combined rest and end QA
+on:
+  push:
+    branches: ['qa/run-demo-r244-bonus-integrated']
+permissions:
+  contents: read
+jobs:
+  native-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          node demo2/tests/experiments/r244-bonus-integrated.cjs
+          node demo2/tests/experiments/r244-bonus-integrated.cjs --emit-html > /tmp/stride-rest.html
+          mv /tmp/stride-rest.html demo2/index.html
+          node demo2/tests/experiments/r244-bonus-integrated.cjs --emit-css > /tmp/stride-rest.css
+          mv /tmp/stride-rest.css demo2/stride-session-ui.css
+      - run: |
+          npm install --prefix /tmp/stride-qa --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          NODE_PATH=/tmp/stride-qa/node_modules CHROME_BIN="$(command -v google-chrome)" node demo2/tests/experiments/r244-bonus-integrated-browser.cjs demo2
