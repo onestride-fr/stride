@@ -766,6 +766,10 @@ body.training .stride-rest-session-layout .stride-rest-stop>button{opacity:.88;}
 }
 .stride-active-rest-dialog .stride-rest-row>.journey-step{grid-area:exercise;min-width:0;}
 .stride-active-rest-dialog .stride-rest-row>.stride-route-handle{grid-area:grip;justify-self:end;}
+#strideActiveRestSession .stride-route-handle{
+ touch-action:none!important;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+ min-width:48px;min-height:48px;width:48px;
+}
 .stride-active-rest-dialog .stride-rest-row .stride-rest-row-state{
  display:table;max-width:100%;margin-block-start:.25rem;padding:.12rem .42rem;
  border:1px solid currentColor;border-radius:999px;
