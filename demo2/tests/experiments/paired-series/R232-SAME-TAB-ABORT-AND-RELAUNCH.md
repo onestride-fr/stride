@@ -1,0 +1,9 @@
+# r232: optional paired series must not outlive an aborted workout
+
+Local prototype only. Exact public Quality Demo 1.0.179 r232, Coach 0.3.125: HTML SHA256 44551bb4d66751fa5ac92506abe69edb7b15c60fbcc90633293396f5655f1be0, built SW SHA256 ce42800d032576b4df3c97253ca7b3b6d2b49c74af34413f1463f9ad785b161d. Stage matching published resources using the R230 setup instructions. The fixture never connects to real profiles or remote synchronization.
+
+Before, choosing the option in Parcours, stopping at warm-up with the real workout options and feedback closure, and starting the same program session number in the same tab could show the old request again at the bench. Chromium proves the two workouts have different starts but the same program ID, session number, exercises and prescription. The old fixture fails that assertion with classic=false, offer=true, pair=false: a stale offer, **not** automatic activation.
+
+Now the ephemeral choice binds to the first actual workout's start. The choice is dropped when that workout is interrupted/closed, a different start is encountered, or ownership ends. A new matching workout does not inherit it. No storage or dose data is introduced by this change; the persisted confirmed workout ID still survives room-safe view navigation and the existing tab reopen test. A fresh explicit Parcours choice still produces the optional bench prompt.
+
+Run the local Chromium witness with `node native-fixture.test.cjs STAGE --scope-probe`; omit `--scope-probe` for the whole suite. The fixed r232 suite passes this regression, the previous synthetic safety and lifecycle tests, the complete 19-entry workout, and the 18-entry replacement path. Five Node files (8 runner results) passed. Browser report SHA256 e43e1794deb7328c7e23dec20a0a372687d7593fd6e30078fd5bd40ed08cf3c3. No public activation, no physical-phone or live network claims.

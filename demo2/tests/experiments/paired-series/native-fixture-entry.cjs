@@ -1,5 +1,5 @@
 'use strict';
-// Bound by build-native-fixture.py to the real r231 page, localhost only.
+// Bound by build-native-fixture.py to the real r232 page, localhost only.
 const {install}=require('./native-fixture-runtime.cjs');
 const {proposePair,matchesPlan}=require('./pair-plan.cjs');
 const active=()=>d.active;
@@ -8,8 +8,19 @@ const ownProfile=()=>profiles.current==='pair-fixture';
 // The original live-runtime test cases remain as independent witnesses.
 let announced=null,routeRead=null;
 const planPilot=()=>ownProfile()&&d.program?.pairPreviewPilot===true;
+// A preview option is issued for the first active workout after choosing
+// it. An identical later program slot is not the same workout.
+function trackAnnounced(a){
+ if(!announced)return;
+ if(!ownProfile()||!planPilot()){announced=null;return;}
+ if(!a){if(announced.boundStart!==undefined)announced=null;return;}
+ if(a.partial||!Number.isSafeInteger(a.start)){announced=null;return;}
+ if(announced.boundStart===undefined)announced.boundStart=a.start;
+ else if(announced.boundStart!==a.start)announced=null;
+}
 function readyForAnnounced(a){
  if(!planPilot())return true;
+ if(announced?.boundStart!==a?.start)return false;
  const elapsed=Date.now()-announced?.at;
  return elapsed>=0&&elapsed<=30*60000&&matchesPlan(announced?.offer,a);
 }
@@ -151,7 +162,7 @@ const storeAPI={
 };
 const integration=install(storeAPI,runtime);
 const stockRender=render;
-render=function(){return integration.mountPage(stockRender)};
+render=function(){trackAnnounced(active());return integration.mountPage(stockRender)};
 // Keep a direct stale stock callback from consuming a second series while
 // the paired pane owns the active workout. The guard affects fixtures only.
 const stockLog=log;

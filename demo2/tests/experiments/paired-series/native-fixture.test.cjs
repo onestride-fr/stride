@@ -92,7 +92,7 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
 }
 (async()=>{
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
- const port=19991,dir=fs.mkdtempSync('/tmp/onestride-pair-native-');
+ const port=19990,dir=fs.mkdtempSync('/tmp/onestride-pair-native-');
  const child=spawn(path.resolve('local-browser/chrome-headless-shell-linux64/chrome-headless-shell'),[
   '--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port='+port,'--user-data-dir='+dir,
   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost','about:blank'],{stdio:'ignore'});
@@ -144,6 +144,58 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
  await nav();
  await wait("navigator.serviceWorker && !!navigator.serviceWorker.controller");
  await wait("caches.match('./stride-pair-native-fixture.js?v=1').then(Boolean)");
+ async function sameTabIntentScope(){
+  // Choose the pair, launch, then end at warm-up with no set/seconds
+  // validated. Restart the exact same program step without opening Parcours.
+  const seeded=await ev('('+seed.toString()+')(false,"positive")');
+  assert(seeded.preview&&seeded.requestState);
+  const first=await ev("structuredClone(d.active)");
+  assert.equal(first.i,0);
+  assert.equal(first.logs.length,0);
+  await ev("window.confirm=()=>true");
+  await press('button[aria-label="Options de la séance"]');
+  await press('#optionsdialog button[onclick*="stopSession()"]');
+  await wait("!!document.querySelector('#feedbackdialog[open]')");
+  await press('#feedbackdialog button[onclick="commitFeedback()"]');
+  assert(await ev("!d.active"));
+  assert.equal(await ev('d.program.completed'),seeded.progress);
+  assert(await ev("d.history.at(-1)?.partial===true&&d.history.at(-1).logs.length===0"));
+  await clk(1250);
+  await ev("show('home');document.querySelector('#duration').value='60'");
+  await press('button[onclick="start()"]');
+  await wait("!!d.active&&!!document.querySelector('#strideCardioAction')");
+  const retry=await ev("structuredClone(d.active)");
+  assert.notEqual(retry.start,first.start);
+  assert.equal(retry.sessionNumber,first.sessionNumber);
+  assert.equal(retry.programId,first.programId);
+  assert.deepEqual(retry.plan,first.plan);
+  assert.deepEqual(retry.prescription,first.prescription);
+  await press('#strideCardioAction');
+  const due=await ev('d.active.cardioTimer.end-Date.now()');await clk(due+100);
+  await wait("!!document.querySelector('#strideCardioAction:not(:disabled)')");
+  await press('#strideCardioAction');
+  if(await ev("!!document.querySelector('button[onclick=\"strideFinishExerciseRest(d.active)\"]')")){
+   const rest=await ev('Math.max(0,d.active.rest-Date.now())');await clk(rest+200);
+   await press('button[onclick="strideFinishExerciseRest(d.active)"]');
+  }
+  await wait("!!document.querySelector('#strideWorkSetAction,[data-stride-pair-offer]')");
+  const actual=await ev("({classic:!!document.querySelector('#strideWorkSetAction'),offer:!!document.querySelector('[data-stride-pair-offer]'),pair:!!d.active.coachPair,key:d.active.plan[d.active.i]})");
+  assert.deepEqual(actual,{classic:true,offer:false,pair:false,key:'dbpress'},'an aborted workout must consume its pending optional intent');
+
+  // Positive control: a new explicit preview and confirmation still work,
+  // and leaving the training view never changes the confirmed active ID.
+  await clk(1000);
+  const allowed=await ev('('+seed.toString()+')(true,"positive")');
+  assert(allowed.preview&&allowed.requestState);
+  await wait("!!document.querySelector('[data-stride-pair-offer]')");
+  await press('[data-stride-pair-offer]');await head('Développé');
+  const confirmed=await ev('({start:d.active.start,id:d.active.coachPair.workoutId,sessionNumber:d.active.sessionNumber})');
+  await ev("show('home');show('train')");await head('Développé');
+  assert.deepEqual(await ev('({start:d.active.start,id:d.active.coachPair.workoutId,sessionNumber:d.active.sessionNumber})'),confirmed);
+  return {sameTab:true,stockStopAndClose:true,sameSessionNumber:true,samePlanAndPrescription:true,newStart:true,classicWithoutNewConsent:true,confirmedSessionIdPreserved:true};
+ }
+ const sameTabAbortRelaunch=await sameTabIntentScope();
+ if(process.argv.includes('--scope-probe')){console.log(JSON.stringify({sameTabAbortRelaunch}));ws.close();return;}
  let baseline=await ev('('+seed.toString()+')()');
  await wait("!!document.querySelector('[data-stride-pair-offer]')");
  const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.125';persistProfiles();show('train');return same;})()");
@@ -717,6 +769,6 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
  assert(another.start!==confirmed.start&&!another.paired&&!another.offered&&another.logs===0,JSON.stringify(another));
  await fresh.close();
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,previewToFullWorkout:true,optionalExplicitSessionSelection:true,nativeWallClockAutomaticAdvanceAfterPausedReload:true,guardedAdmission,actualTabCloseReopen:{pendingChoiceDiscarded:true,confirmedSessionResumed:true,newSyntheticSessionRequiresOwnChoice:true},layoutParity,routeFallback,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,declineOfflineReload:true,declineStorageFailureClassic:true,declineNextWorkoutEligible:true,oneClickOneSet:true,stationLostDuringPairedSetLockRejected:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,previewToFullWorkout:true,optionalExplicitSessionSelection:true,sameTabAbortRelaunch,nativeWallClockAutomaticAdvanceAfterPausedReload:true,guardedAdmission,actualTabCloseReopen:{pendingChoiceDiscarded:true,confirmedSessionResumed:true,newSyntheticSessionRequiresOwnChoice:true},layoutParity,routeFallback,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,declineOfflineReload:true,declineStorageFailureClassic:true,declineNextWorkoutEligible:true,oneClickOneSet:true,stationLostDuringPairedSetLockRejected:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});
