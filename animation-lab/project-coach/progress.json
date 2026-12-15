@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-15T15:49:38Z",
-  "demo": "1.0.185 r238",
+  "date": "2026-12-15T17:07:14Z",
+  "demo": "1.0.187 r240",
   "coach": "0.3.127",
   "rows": [
     {
@@ -116,7 +116,7 @@
       "title": "Stratégie de programmation",
       "percent": 72,
       "built": "Planification Salle : récupération facultative pour certains nouveaux programmes, complémentarité de séances courtes fessiers ou haut/bas.",
-      "live": "Démo 1.0.180 : la troisième séance peut intégrer les mollets si la première a déjà couvert le mouvement remplacé, sans ajouter de séries. Démo 1.0.184 : après certains changements de jours, l’aperçu et le Guide signalent qu’une priorité manque sans bloquer une séance sûre.",
+      "live": "Démo 1.0.180 : la troisième séance peut intégrer les mollets si la première a déjà couvert le mouvement remplacé, sans ajouter de séries. Démo 1.0.184 : après certains changements de jours, l’aperçu et le Guide signalent qu’une priorité manque sans bloquer une séance sûre. Démo 1.0.187 : nouveau cycle Corps entier pour certains profils Réguliers déjà familiers de la musculation, à trois créneaux espacés de 45 ou 60 minutes, en salle équipée et avec le renforcement global comme seule priorité.",
       "tests": "168 situations fessiers, 3 améliorations ; 432 scénarios haut/bas, 30 améliorations ; quatre vrais lancements depuis les fichiers publics, en Chromium. Sur r237, reprise de l’aperçu avec priorité absente et démarrage possible ; les restrictions de sécurité restent bloquantes.",
       "next": "Étendre la couverture et vérifier sur téléphone réel."
     },
@@ -152,7 +152,7 @@
       "title": "Progression et périodisation",
       "percent": 66,
       "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée. Un prototype distinct prévoit le deuxième passage Force à la date estimée et contrôle à nouveau le budget de séries.",
-      "live": "Démo 1.0.180 : après deux passages comparables faciles, conseil facultatif d’essayer une répétition de plus à charge identique. Démo 1.0.184 : en phase de construction des programmes Salle à quatre jours, le conseil facultatif de progression du repère à charge égale est cohérent entre aperçu, Guide et séance. Ni série ni hausse de charge automatique.",
+      "live": "Démo 1.0.180 : après deux passages comparables faciles, conseil facultatif d’essayer une répétition de plus à charge identique. Démo 1.0.184 : en phase de construction des programmes Salle à quatre jours, le conseil facultatif de progression du repère à charge égale est cohérent entre aperçu, Guide et séance. Ni série ni hausse de charge automatique. Sur ce cycle, les exercices repères conservent l’équilibre haut/bas. Le Coach ne réécrit ni l’historique ni les programmes déjà commencés.",
       "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés. Sur r237 : 1 776 configurations fictives et 13 parcours Chromium par version ; désaccords aperçu/séance de 159 à 0.",
       "next": "Tester la progression sur téléphone et les variantes sans modifier arbitrairement les exercices repères ni transférer de charge."
     },
@@ -170,7 +170,7 @@
       "title": "Récupération et adaptation",
       "percent": 62,
       "built": "Conseils après effort concurrent ; prototype distinct pour travail, marche, trajets vélo classiques ou assistés, sport et effort inhabituel",
-      "live": "Démo : cas ciblés de vélo, course ou marche ; habitudes liées au travail et déplacements encore hors application Démo 1.0.171 : en salle, une série en moins sur un exercice secondaire chez certains adultes expérimentés si plusieurs séries restent sous la cible et que la fatigue est forte lors de deux séances comparables. Pas de baisse pour fatigue seule. Démo 1.0.185 : lorsque le volume récent conduit à écarter la séance prévue, le Coach explique pourquoi et propose de revérifier la situation, sans lancer de séance ni modifier le programme ou le journal.",
+      "live": "Démo : cas ciblés de vélo, course ou marche ; habitudes liées au travail et déplacements encore hors application Démo 1.0.171 : en salle, une série en moins sur un exercice secondaire chez certains adultes expérimentés si plusieurs séries restent sous la cible et que la fatigue est forte lors de deux séances comparables. Pas de baisse pour fatigue seule. Démo 1.0.185 : lorsque le volume récent conduit à écarter la séance prévue, le Coach explique pourquoi et propose de revérifier la situation, sans lancer de séance ni modifier le programme ou le journal. Pour ce cycle, alléger un accessoire après une interruption exige une trace vérifiée de l’interruption réelle ; ni la séance déjà commencée ni les autres doses ne sont réécrites.",
       "tests": "1 944 profils, 6 480 prescriptions, 81 séances du haut restaurées et 14 tests d’interface ; garde en prototype contre les réductions automatiques 21 tests de logique et mise en cache ; 1 320 comparaisons ciblées, dont 1 188 inchangées.",
       "next": "Relier la récupération à l’effort ressenti et à l’historique ; ne rien déduire du seul niveau d’assistance"
     },
@@ -243,7 +243,7 @@
       "percent": 48,
       "built": "Grille indépendante et banc Salle pour perte de masse grasse et pectoraux, fessiers, sport collectif et course, force et hypertrophie",
       "live": "Démo 1.0.158 : travail ciblé maintenu après un décalage d’horaire sur les profils concernés.",
-      "tests": "Programmes fictifs en Salle et à la Maison sur les deux éditions. Comparaison des listes sur plusieurs semaines, de la stabilité des repères et du volume. Les listes se répètent encore souvent dans ce banc.",
+      "tests": "Programmes fictifs en Salle et à la Maison sur les deux éditions. Comparaison des listes sur plusieurs semaines, de la stabilité des repères et du volume. Les listes se répètent encore souvent dans ce banc. Sur le périmètre r240, équilibre des repères haut/bas comparé sur des programmes fictifs ; cette vérification n’établit pas de résultat terrain.",
       "next": "Corriger la pertinence des compléments et faire valider les programmes sur le terrain."
     },
     {
@@ -252,7 +252,7 @@
       "percent": 80,
       "built": "Bancs Salle et Maison : performance fictive, fatigue ponctuelle, changement de matériel et d’horaires. Force testée sur les cinq durées proposées : 4, 5, 6, 8 et 12 semaines",
       "live": "Banc de validation, pas une mesure de progrès chez des personnes ; périmètre Force publié en Démo",
-      "tests": "405 cycles et 10 080 créneaux avec et sans Force, autres prescriptions inchangées. Saisie d’une série, clôture, reprise et Journal vérifiés dans deux parcours fictifs. Banc Force calendrier : sur 20 trajectoires stables, 12 semaines comportaient les deux passages dans la Démo actuelle, contre 41 dans le prototype. À 90 min, 10 semaines du prototype ne les regroupent pas.",
+      "tests": "405 cycles et 10 080 créneaux avec et sans Force, autres prescriptions inchangées. Saisie d’une série, clôture, reprise et Journal vérifiés dans deux parcours fictifs. Banc Force calendrier : sur 20 trajectoires stables, 12 semaines comportaient les deux passages dans la Démo actuelle, contre 41 dans le prototype. À 90 min, 10 semaines du prototype ne les regroupent pas. Démo r240 : 168 cycles fictifs, 4 320 positions examinées et 3 480 positions témoins inchangées.",
       "next": "Multiplier les trajectoires d’interruptions et vérifier le comportement sur téléphone. La projection du calendrier reste en branche, sans publication."
     },
     {
@@ -261,7 +261,7 @@
       "percent": 68,
       "built": "PWA hors réseau, repli IA/vidéo, données et reprise préservées",
       "live": "Démo : cache et garde-fous vérifiés",
-      "tests": "Chromium, cache sécurité v12 réellement hors ligne, témoins de stockage",
+      "tests": "Chromium, cache sécurité v12 réellement hors ligne, témoins de stockage Reprise d’une séance et aller-retour du cache PWA r239 → r240 → r239 testés dans Chromium en local.",
       "next": "iOS et Android physiques ; pannes amont réelles et WebGPU"
     },
     {
@@ -279,7 +279,7 @@
       "percent": 79,
       "built": "Build et contrôles Coach avant Pages ; vérifications de l’alternance sur le module réellement chargé et de son cache",
       "live": "Démo : 65 assertions Force ajoutées à la porte existante",
-      "tests": "Sur la Démo 1.0.177 : huit groupes avant publication et treize ressources publiques exactes ; cache et restauration vérifiés en local. Sur la Démo 1.0.185 : déploiement vérifié, 16 fichiers publics identiques aux fichiers attendus ; mise à jour du cache et reprise contrôlées dans Chromium.",
+      "tests": "Sur la Démo 1.0.177 : huit groupes avant publication et treize ressources publiques exactes ; cache et restauration vérifiés en local. Sur la Démo 1.0.185 : déploiement vérifié, 16 fichiers publics identiques aux fichiers attendus ; mise à jour du cache et reprise contrôlées dans Chromium. Démo r240 : neuf suites critiques sur la source et le build ; HTML, service worker et six modules vérifiés à l’identique sur le site public.",
       "next": "Élargir les tests bloquants aux parcours complets"
     },
     {
@@ -323,8 +323,8 @@
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
-      "live": "Démo 1.0.185 r238, Coach 0.3.127 : repères techniques en salle et explication du repli lié au volume récent, avec revérification sans démarrage ni écriture. L’Officielle est inchangée par ce lot Coach.",
-      "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium. Démo r237 : huit suites CI, contrôle des fichiers publics et reprise hors ligne après mise à jour du cache r236 → r237, avec clôture unique dans Chromium. Démo r238 : 16 ressources publiques exactes, mise à jour du service worker et reprise de séance contrôlées dans Chromium.",
+      "live": "Démo 1.0.187 r240, Coach 0.3.127 : nouveau cycle Corps entier sur un périmètre Salle ciblé, sans modifier les séances et programmes déjà commencés. L’Officielle est inchangée par ce lot Coach.",
+      "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium. Démo r237 : huit suites CI, contrôle des fichiers publics et reprise hors ligne après mise à jour du cache r236 → r237, avec clôture unique dans Chromium. Démo r238 : 16 ressources publiques exactes, mise à jour du service worker et reprise de séance contrôlées dans Chromium. Démo r240 : déploiement public contrôlé ; la vérification avec profils fictifs dans Chromium ne remplace pas un essai sur téléphone réel.",
       "next": "Valider sur téléphone réel. Toute publication Officielle nécessite une autorisation séparée."
     },
     {
