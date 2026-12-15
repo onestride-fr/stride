@@ -1,0 +1,5 @@
+7957820bbfc84d1237274a34a4d4480c3927d59a Integrate volume-only diagnostic and non-launching recheck
+b5e1033cfae45806d372aafee674ecb001da477e Require reliable guided movement history and recheck health before advice
+63fb8845777149f25af05da126b23bd62d60cd3c Do not transfer original movement guidance to substitute exercises
+f9d07e6542ac1065ee406fd5bf25a6b39198aa82 Keep resistance familiarity and guide confirmed pulldowns and rows
+98e5dcedbcd9536fb65b735cd8d2054c513dafef Add separate technique guidance for gym resistance novices
