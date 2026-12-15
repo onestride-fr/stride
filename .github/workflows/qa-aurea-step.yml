@@ -1,0 +1,16 @@
+name: Lab Auréa step QA only
+on:
+  push:
+    branches: [qa/lab-aurea-step-20261216]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check playwright==1.53.0
+      - run: python3 qa-lab/aurea-stepup/check.py
