@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15T06:07:00Z",
-  "demo": "1.0.174 r227",
-  "coach": "0.3.122",
+  "date": "2026-12-15T07:39:00Z",
+  "demo": "1.0.177 r230",
+  "coach": "0.3.124",
   "rows": [
     {
       "id": 1,
@@ -115,10 +115,10 @@
       "id": 13,
       "title": "Stratégie de programmation",
       "percent": 72,
-      "built": "Salle : priorité explicite conservée après un léger décalage d’horaire ; Haut/Bas éligible sur cinq créneaux ; Corps entier alterné à deux ou trois créneaux. Nouveau rythme de découverte pour les adultes déjà actifs qui débutent ou reprennent la musculation : travail du haut et du bas sur la semaine.",
-      "live": "Démo 1.0.161 : recalcul sans bouton des cycles jamais commencés éligibles ; à deux, le mouvement de flexion du genou reste prioritaire s’il manque dans la séance précédente attendue. Démo 1.0.174 : avec cinq ou six disponibilités et matériel compatible, trois séances de musculation, récupération facultative sur les autres créneaux. Pas de changement de rythme pour un programme déjà commencé.",
-      "tests": "351 cycles fictifs. Dans les deux familles à deux créneaux, travail postérieur de 144 à 201 semaines sur 216 ; squat présent sur 216 semaines avant et après. Pour le nouveau rythme : 196 variantes de jours ; deux matrices de 1 152 cycles par version pour des durées de 15 à 120 min ; 360 cycles de quatre semaines avec historique fictif, dont 768 semaines ciblées sans ajout de séries. Aperçu, lancement et gestion d’un poste absent rejoués dans Chromium.",
-      "next": "Valider sur téléphone et étendre à d’autres objectifs seulement après vérification."
+      "built": "Planification Salle : récupération facultative pour certains nouveaux programmes, complémentarité de séances courtes fessiers ou haut/bas.",
+      "live": "Démo 1.0.177 : la seconde séance complète mieux la première dans certains programmes, sans ajouter de séries.",
+      "tests": "168 situations fessiers, 3 améliorations ; 432 scénarios haut/bas, 30 améliorations ; quatre vrais lancements depuis les fichiers publics, en Chromium.",
+      "next": "Étendre la couverture et vérifier sur téléphone réel."
     },
     {
       "id": 14,
@@ -134,7 +134,7 @@
       "title": "Bibliothèque et variété",
       "percent": 59,
       "built": "À domicile : sélection par région et famille de geste ; alternance si le matériel le permet",
-      "live": "Démo : gestes déjà disponibles, aucun nouveau visuel",
+      "live": "Démo 1.0.177 : meilleure variété avec les exercices existants, sans rendre de nouveaux gestes disponibles.",
       "tests": "Les 8 772 prescriptions spécialisées réalisables travaillent la cible ; pas de substitution hors cible quand le matériel manque",
       "next": "Enrichir les mouvements sans matériel, avec élastiques et pour les autres inventaires ; valider les nouveaux visuels"
     },
@@ -142,9 +142,9 @@
       "id": 16,
       "title": "Bisets, supersets et techniques avancées",
       "percent": 41,
-      "built": "Prototype : Parcours propose conditionnellement deux exercices déjà prévus sur le même poste. Une confirmation permet de les enchaîner, puis l’interface lance le repos ; les séries séparées restent disponibles.",
+      "built": "Prototype uniquement : A puis B, repos du bloc, journal cohérent et option visible et réversible dans l’aperçu.",
       "live": "Expérience locale sur la Démo r225, aucun biset ni superset mis en ligne.",
-      "tests": "240 cycles fictifs et une séance complète dans Chromium : 7 mouvements, 19 lignes dont 6 en biset. Cinq replis en séries classiques, notamment si l’aperçu change ou après rechargement avant confirmation.",
+      "tests": "Sur r229 isolée : séance complète, scénario de remplacement et huit replis vers le parcours classique dans Chromium. Pas de téléphone réel.",
       "next": "Tester sur téléphone et vérifier la synchronisation, les remplacements et la compatibilité de nouvelles paires sans bouleverser les exercices repères."
     },
     {
@@ -152,8 +152,8 @@
       "title": "Progression et périodisation",
       "percent": 66,
       "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée. Un prototype distinct prévoit le deuxième passage Force à la date estimée et contrôle à nouveau le budget de séries.",
-      "live": "Démo 1.0.164 : adultes expérimentés à 4 créneaux, objectif Force, deux séances comparables et deux créneaux compatibles ; repli sur le plan habituel sinon ; Démo 1.0.166 : l’exercice repère et son groupe passent au début du travail musculaire sur la séance Force, sauf ordre choisi manuellement. Démo 1.0.169 : conseil dans l’aperçu éligible, sans modifier la séance. Démo 1.0.171 : l’aperçu explique un ajustement ponctuel fondé sur deux séances comparables, sans changer les exercices repères ni la suite du cycle.",
-      "tests": "405 cycles fictifs, 10 080 créneaux par version : 17 paires observées dans 12 cycles, dont à 60 min. Aperçu, lancement, Journal et reprise vérifiés dans Chromium Ordre : 60 plans comparés, 35 corrigés, séries et répétitions identiques. Six lancements et reprises vérifiés. Dernier lot : 18 parcours Chromium, 126 contextes fictifs, plan et journal inchangés ; fichiers publics rejoués. Après quatre parcours complets Chromium, les traces de la Démo publique correspondent à l’aperçu, au lancement, à la reprise et au Journal. Prototype : 520 cycles fictifs, 14 560 créneaux par variante ; à 60 min, aperçu, démarrage des deux rôles et chrono de repos vérifiés dans Chromium.",
+      "live": "Démo : second passage Force fondé sur la cadence suivie ; progression après interruption encore expérimentale.",
+      "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés.",
       "next": "Projection non publiée : corriger les décalages entre les deux passages à 90 min et vérifier les changements de créneau et de salle. Test sur téléphone à prévoir."
     },
     {
@@ -279,7 +279,7 @@
       "percent": 79,
       "built": "Build et contrôles Coach avant Pages ; vérifications de l’alternance sur le module réellement chargé et de son cache",
       "live": "Démo : 65 assertions Force ajoutées à la porte existante",
-      "tests": "Workflow réussi, 14 ressources publiques exactes ; réouverture hors ligne et retour à r216 testés localement",
+      "tests": "Sur la Démo 1.0.177 : huit groupes avant publication et treize ressources publiques exactes ; cache et restauration vérifiés en local.",
       "next": "Élargir les tests bloquants aux parcours complets"
     },
     {
@@ -323,9 +323,9 @@
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
-      "live": "Démo 1.0.174 r227, Coach 0.3.122. Le moteur Coach de l’Officielle 1.2.15 r75 n’a pas été modifié.",
-      "tests": "Neuf ressources de la Démo identiques aux fichiers testés. Un premier build a été bloqué par un test puis corrigé avant toute publication.",
-      "next": "Validation physique iOS/Android ; autorisation distincte avant tout transfert Officielle"
+      "live": "Démo 1.0.177 r230, Coach 0.3.124 ; Officielle non modifiée.",
+      "tests": "Treize fichiers publics identiques ; quatre lancements vérifiés dans Chromium.",
+      "next": "Valider sur téléphone réel. Toute publication Officielle nécessite une autorisation séparée."
     },
     {
       "id": 37,

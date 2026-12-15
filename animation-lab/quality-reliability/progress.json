@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15T04:36:00Z",
+  "date": "2026-12-15T07:39:00Z",
   "rows": [
     {
       "id": 1,
@@ -15,8 +15,8 @@
       "id": 2,
       "title": "Protection contre les pertes de données",
       "percent": null,
-      "built": "La restauration conserve les données précédentes si l’enregistrement échoue. Une séance reprise peut se terminer même si une ancienne séance n’a pas de bilan.",
-      "live": "Correctifs vérifiés sur la Démo 1.0.165 et 1.0.173. Officielle inchangée.",
+      "built": "La restauration conserve les données précédentes si l’enregistrement échoue. Une séance reprise peut se terminer même si une ancienne séance n’a pas de bilan. Les anciens bilans manquants ne bloquent plus le lancement après restauration.",
+      "live": "Correctifs vérifiés sur les Démo 1.0.165, 1.0.173 et 1.0.176. Officielle inchangée.",
       "tests": "Cinq cas unitaires de restauration ; en Chromium, reprise et rechargement sans perte d’historique ni double progression.",
       "next": "Tester les autres interruptions, puis la restauration lors d’un changement d’appareil.",
       "blocker": "Aucun blocage confirmé pour ce correctif."
@@ -47,7 +47,7 @@
       "percent": null,
       "built": "Correction de la clôture d’une séance reprise avec un ancien historique.",
       "live": "Vérifié en Démo 1.0.173 r226.",
-      "tests": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement.",
+      "tests": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement. Clôture et rechargement rejoués sur la Démo 1.0.176, sans doublon ni perte de séries.",
       "next": "Vérifier davantage de statuts, les séances ponctuelles et partagées ainsi que les filtres.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
@@ -137,7 +137,7 @@
       "percent": null,
       "built": "Tests ciblés de restauration, reprise et clôture ajoutés au dépôt.",
       "live": "La correction de reprise est vérifiée sur la Démo 1.0.173 ; les tests ne sont pas un mode visible dans l’application.",
-      "tests": "Échec reproduit sur r225 et correction vérifiée sur le build public en Chromium, avec les six suites de publication réussies séparément.",
+      "tests": "Échec reproduit sur r225 et correction vérifiée sur le build public en Chromium, avec les six suites de publication réussies séparément. Nouveau cas de lancement après restauration reproduit puis corrigé ; relecture de l’historique vérifiée.",
       "next": "Étendre ces vérifications aux autres interactions et aux appareils physiques.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
