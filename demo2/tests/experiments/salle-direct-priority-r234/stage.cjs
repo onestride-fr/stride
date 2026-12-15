@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const [base,target]=process.argv.slice(2);let source=fs.readFileSync(base,'utf8');
+assert.equal(crypto.createHash('sha256').update(source).digest('hex'),'4585864acae564680296dd2150dd565d80469035f0d1aba4eecc64aa72a582db');
+const one=(a,b)=>{assert.equal(source.split(a).length,2,a);source=source.replace(a,b);};
+one('function coachPrescription(mins,p,',fs.readFileSync(path.join(__dirname,'priority.js'),'utf8')+'\nfunction coachPrescription(mins,p,');
+one('for(const row of strideBeginnerComplement||strideChestConfirmed||strideGlutesAlternative||strideLowerRows){',`const selectedRows=strideBeginnerComplement||strideChestConfirmed||strideGlutesAlternative||strideLowerRows;
+const priorityHold=stridePrimaryRouteHold(p,kind,now,mins,opts,factor,ready,event,tired,ext,selectedRows);
+if(priorityHold)return priorityHold;
+for(const row of selectedRows){`);
+fs.writeFileSync(target,source,{flag:'wx'});

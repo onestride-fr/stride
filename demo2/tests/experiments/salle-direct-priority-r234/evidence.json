@@ -1,0 +1,253 @@
+[
+  {
+    "mode": "baseline",
+    "sourceHash": "4585864acae564680296dd2150dd565d80469035f0d1aba4eecc64aa72a582db",
+    "count": 19,
+    "lastByGoal": {
+      "glutes": {
+        "f": "glutes",
+        "i": 3,
+        "day": 6,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ]
+      },
+      "legs": {
+        "f": "legs",
+        "i": 3,
+        "day": 7,
+        "status": "started",
+        "direct": [
+          "leg"
+        ],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ]
+      },
+      "chest": {
+        "f": "chest",
+        "i": 3,
+        "day": 7,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ]
+      },
+      "back": {
+        "f": "back",
+        "i": 3,
+        "day": 7,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ]
+      },
+      "shoulders": {
+        "f": "shoulders",
+        "i": 2,
+        "day": 6,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ]
+      }
+    }
+  },
+  {
+    "mode": "broader",
+    "sourceHash": "b631488b6c5754cbb5ff0c6cf4b397fed0792367a3c2100987a1e0b8fff69331",
+    "count": 19,
+    "lastByGoal": {
+      "glutes": {
+        "f": "glutes",
+        "i": 3,
+        "day": 6,
+        "status": "held-then-retried",
+        "reason": "priority_unavailable",
+        "warnings": [
+          "Le Coach n’a pas pu prévoir de travail direct pour ta priorité (fessiers) dans ce créneau, avec la durée et le volume récents. Ta séance du programme reste à faire ; aucun créneau n’est déplacé."
+        ],
+        "declineUnchanged": true,
+        "supplementalUnadvanced": true,
+        "retainedSlot": 3,
+        "after": 4,
+        "retryOffsetDays": 1,
+        "retriedDirect": [
+          "hip"
+        ]
+      },
+      "legs": {
+        "f": "legs",
+        "i": 3,
+        "day": 7,
+        "status": "started",
+        "direct": [
+          "leg"
+        ],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ]
+      },
+      "chest": {
+        "f": "chest",
+        "i": 3,
+        "day": 7,
+        "status": "held-then-retried",
+        "reason": "priority_unavailable",
+        "warnings": [
+          "Le Coach n’a pas pu prévoir de travail direct pour ta priorité (pectoraux) dans ce créneau, avec la durée et le volume récents. Ta séance du programme reste à faire ; aucun créneau n’est déplacé."
+        ],
+        "declineUnchanged": true,
+        "supplementalUnadvanced": true,
+        "retainedSlot": 3,
+        "after": 4,
+        "retryOffsetDays": 0,
+        "retriedDirect": [
+          "press"
+        ]
+      },
+      "back": {
+        "f": "back",
+        "i": 3,
+        "day": 7,
+        "status": "held-then-retried",
+        "reason": "priority_unavailable",
+        "warnings": [
+          "Le Coach n’a pas pu prévoir de travail direct pour ta priorité (dos) dans ce créneau, avec la durée et le volume récents. Ta séance du programme reste à faire ; aucun créneau n’est déplacé."
+        ],
+        "declineUnchanged": true,
+        "supplementalUnadvanced": true,
+        "retainedSlot": 3,
+        "after": 4,
+        "retryOffsetDays": 0,
+        "retriedDirect": [
+          "lat"
+        ]
+      },
+      "shoulders": {
+        "f": "shoulders",
+        "i": 2,
+        "day": 6,
+        "status": "held-then-retried",
+        "reason": "priority_unavailable",
+        "warnings": [
+          "Le Coach n’a pas pu prévoir de travail direct pour ta priorité (épaules) dans ce créneau, avec la durée et le volume récents. Ta séance du programme reste à faire ; aucun créneau n’est déplacé."
+        ],
+        "declineUnchanged": true,
+        "supplementalUnadvanced": true,
+        "retainedSlot": 2,
+        "after": 3,
+        "retryOffsetDays": 1,
+        "retriedDirect": [
+          "shoulder"
+        ]
+      }
+    }
+  },
+  {
+    "mode": "ordinary",
+    "sourceHash": "b631488b6c5754cbb5ff0c6cf4b397fed0792367a3c2100987a1e0b8fff69331",
+    "count": 20,
+    "lastByGoal": {
+      "glutes": {
+        "f": "glutes",
+        "i": 3,
+        "day": 9,
+        "status": "started",
+        "direct": [
+          "hip"
+        ],
+        "warnings": []
+      },
+      "legs": {
+        "f": "legs",
+        "i": 3,
+        "day": 9,
+        "status": "started",
+        "direct": [
+          "leg",
+          "hip"
+        ],
+        "warnings": []
+      },
+      "chest": {
+        "f": "chest",
+        "i": 3,
+        "day": 9,
+        "status": "started",
+        "direct": [
+          "press"
+        ],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ]
+      },
+      "back": {
+        "f": "back",
+        "i": 3,
+        "day": 9,
+        "status": "started",
+        "direct": [
+          "lat",
+          "row"
+        ],
+        "warnings": []
+      },
+      "shoulders": {
+        "f": "shoulders",
+        "i": 3,
+        "day": 9,
+        "status": "started",
+        "direct": [
+          "rear",
+          "shoulder"
+        ],
+        "warnings": []
+      }
+    }
+  },
+  {
+    "mode": null,
+    "sourceHash": null,
+    "count": 4,
+    "lastByGoal": {
+      "chest": {
+        "f": "chest",
+        "missingEquipment": "priority_unavailable",
+        "safetyUntouched": true,
+        "restrictedDirect": false,
+        "activeResumeUnchanged": true,
+        "finished": 1
+      },
+      "back": {
+        "f": "back",
+        "missingEquipment": "priority_unavailable",
+        "safetyUntouched": true,
+        "restrictedDirect": false,
+        "activeResumeUnchanged": true,
+        "finished": 1
+      },
+      "shoulders": {
+        "f": "shoulders",
+        "missingEquipment": "priority_unavailable",
+        "safetyUntouched": true,
+        "restrictedDirect": false,
+        "activeResumeUnchanged": true,
+        "finished": 1
+      },
+      "glutes": {
+        "f": "glutes",
+        "missingEquipment": "priority_unavailable",
+        "safetyUntouched": true,
+        "restrictedDirect": false,
+        "activeResumeUnchanged": true,
+        "finished": 1
+      }
+    }
+  }
+]
