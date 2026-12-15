@@ -1,0 +1,5 @@
+[
+{"id":112,"level":"regular","experience":"familiar","freq":3,"mins":45,"focus":"balanced","secondary":[],"mat":"confirmed","drift":"none","days":[1,3,5],"n":7,"i":7,"overrideLayout":"ppl"},
+{"id":112,"level":"regular","experience":"familiar","freq":3,"mins":45,"focus":"balanced","secondary":[],"mat":"confirmed","drift":"none","days":[1,3,5],"n":7,"i":7,"currentFatigue":true},
+{"id":802,"level":"beginner","experience":"new","freq":2,"mins":30,"focus":"balanced","secondary":[],"mat":"confirmed","drift":"none","days":[1,4],"n":5}
+]
