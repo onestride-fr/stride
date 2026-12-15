@@ -828,12 +828,9 @@ body.training .stride-rest-session-layout .stride-rest-stop>button{opacity:.88;}
   gap:4px 10px;
  }
  body.training .stride-rest-session-layout>.stride-rest-core{
-  grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
-  grid-template-areas:"timer ." "actions next";align-items:start;gap:4px 6px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:4px 6px;
  }
- body.training .stride-rest-core>.stride-pause-timer{grid-area:timer;}
- body.training .stride-rest-core>.stride-pause-actions{grid-area:actions;}
- body.training .stride-rest-core>.stride-rest-next{grid-area:next;}
+ body.training .stride-rest-core>.stride-pause-actions{grid-column:1/-1;}
  body.training .stride-rest-core .stride-pause-timer #clock{font-size:clamp(35px,12dvh,68px);}
  body.training .stride-rest-session-layout .stride-rest-stop>button{width:min(100%,260px);}
 }
@@ -844,8 +841,9 @@ body.training .stride-rest-session-layout .stride-rest-stop>button{opacity:.88;}
   grid-template-areas:"progress progress" "upcoming tiles" "core core" "view view" "stop stop";
  }
  body.training .stride-rest-session-layout>.stride-rest-core{
-  grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr) minmax(0,1fr);align-items:end;
  }
+ body.training .stride-rest-core>.stride-pause-actions{grid-column:3;}
  body.training .stride-rest-core>.stride-pause-actions:has(.stride-busy-return){
   grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
  }
@@ -868,3 +866,73 @@ body.training .stride-rest-action-tiles>.stride-rest-no-complement{
 .stride-exercise-picker-label>span{display:grid;min-width:0;padding:0;gap:.1rem;}
 .stride-exercise-picker-row>button{margin:0;min-height:44px;}
 .stride-exercise-picker-confirm:disabled{opacity:.55;}
+
+/* A separate art button: zoom must never trigger the exercise checkbox. */
+.stride-exercise-picker-row>.stride-picker-art,.stride-exercise-picker-row>.stride-picker-no-art{
+ position:relative;display:grid;place-items:center;width:clamp(62px,21vw,94px);height:clamp(52px,15vw,70px);
+ min-height:44px;margin:0;padding:0;overflow:hidden;border:1px solid currentColor;border-radius:10px;
+ color:#cdebd9;background:#182320;
+}
+.stride-exercise-picker-row>.stride-picker-art:focus-visible{
+ outline:2px solid var(--stride-highlight,#a6d9b8);outline-offset:2px;
+}
+.stride-picker-motion,.stride-picker-motion>.stride-atlas-pose{display:grid;place-items:center;width:100%;height:100%;min-height:0;min-width:0;overflow:hidden;}
+.stride-picker-motion>svg,.stride-picker-no-art>svg{width:24px;height:24px;}
+.stride-picker-motion>img{display:block;width:100%;height:100%;object-fit:contain;}
+.stride-picker-motion.stride-picker-legacy-error>img{visibility:hidden;}
+.stride-picker-motion.stride-picker-legacy-error::before{content:'–';position:absolute;inset:0;display:grid;place-items:center;}
+.stride-picker-zoom{position:absolute;right:3px;bottom:3px;min-width:17px;line-height:17px;text-align:center;border-radius:50%;background:#14251d;color:#dff7e9;border:1px solid currentColor;font-size:.8rem;pointer-events:none;}
+@media(max-height:540px) and (orientation:landscape){
+ .stride-exercise-picker-row{padding-block:3px;}
+ .stride-exercise-picker-row>.stride-picker-art,.stride-exercise-picker-row>.stride-picker-no-art{height:46px;width:72px;}
+}
+
+/* Long pickers must not center overflow above the scroll origin in landscape. */
+body.training :is(#strideRestInsert,#strideEndBonusDialog)[open]{justify-content:flex-start;max-width:100%;}
+body.training :is(#strideRestInsert,#strideEndBonusDialog)[open]>*{flex-shrink:0;}
+/* Keep the end-of-session commitment well apart from optional actions. */
+body.training .routefinish.stride-final-layout{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;
+ align-content:start;gap:clamp(6px,2dvh,17px);min-height:0;max-height:100%;overflow-y:auto;
+ padding-block:clamp(4px,2dvh,12px) 3px;
+}
+body.training .stride-final-layout .stride-final-stop{grid-row:4;align-self:end;margin-top:8px;}
+body.training .stride-final-layout .stride-final-stop>button{
+ width:min(100%,330px);min-height:44px;margin:0;box-shadow:none;text-shadow:none;
+}
+body.training .stride-final-layout>.stride-final-heading{grid-row:1;color:inherit;}
+.stride-final-heading>div{font-size:clamp(23px,7dvh,49px);font-weight:750;color:var(--stride-highlight,#82d7a8);line-height:1.05;}
+body.training .stride-final-layout h2{font-size:clamp(23px,6vw,34px)!important;line-height:1.1;margin:4px 0;}
+body.training .stride-final-layout>.stride-end-actions{
+ grid-row:2;display:grid;gap:7px;text-align:center;width:min(100%,430px);margin:0 auto;font-size:1rem;color:inherit;
+}
+.stride-final-help{font-size:.86rem;line-height:1.3;text-wrap:balance;}
+.stride-final-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,2vw,12px);}
+.stride-final-tiles-single{grid-template-columns:minmax(0,130px);justify-content:center;}
+body.training .stride-final-tiles .stride-final-tile{
+ min-width:0;width:100%;min-height:clamp(59px,11dvh,92px);margin:0;
+ display:grid;place-content:center;justify-items:center;gap:3px;
+ font-size:clamp(12px,3.3vw,15px);line-height:1.12;padding:4px;border-radius:15px;
+ border:1px solid currentColor;background:#1b2b23;color:#d2eddc;
+ text-wrap:balance;overflow-wrap:anywhere;
+}
+.stride-final-tile svg{width:21px;height:21px;}
+body.training .stride-final-tile-program{color:#a7e3b8!important;}
+body.training .stride-final-tile-other{color:#c6d5fa!important;}
+.stride-final-tile:disabled{opacity:.58;cursor:default;}
+.stride-final-tile:focus-visible{outline:2px solid var(--stride-highlight,#a6d9b8);outline-offset:2px;}
+.stride-final-layout .stride-end-actions p:empty{display:none;}
+.stride-final-layout .stride-bonus-start{margin:2px auto;min-height:44px;width:min(100%,300px);}
+@media(orientation:landscape) and (max-height:540px){
+ body.training .routefinish.stride-final-layout{gap:4px;padding-block:2px;}
+ body.training .stride-final-layout>.stride-end-actions{gap:4px;}
+ body.training .stride-final-tiles .stride-final-tile{min-height:47px;}
+ .stride-final-tile svg{width:17px;height:17px;}
+ .stride-final-layout .stride-final-stop{margin-top:4px;}
+}
+
+#strideActiveRestSession .stride-route-handle{
+ touch-action:none!important;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+ min-width:48px;min-height:48px;width:48px;
+}
+body.training dialog#strideActiveRestSession[open]{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;}

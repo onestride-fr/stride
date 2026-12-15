@@ -66,7 +66,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    };
    window.qaSnapshot=()=>({plan:[...d.active.plan],rest:d.active.rest,work:d.active.i,s:d.active.s,logs:d.active.logs.length,
      done:d.program.completed,history:d.history.length});
-   window.qaButton=(root,name)=>[...document.querySelectorAll(root+' button')].find(x=>x.textContent.trim()===name);
+   window.qaButton=(root,name)=>[...document.querySelectorAll(root+' button')].find(x=>x.textContent.trim()===name||x.getAttribute('aria-label')===name);
   };
   await ev('('+install.toString()+')()');
   const checks=await ev('('+async function(){
@@ -118,7 +118,12 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     qaButton('#strideRestInsert','Fermer').click();await new Promise(r=>setTimeout(r,30));
     check(d.active.rest===scheduled.rest&&d.active.plan.join()===reordered.plan.join(),'cancel changed plan or timer');
     document.querySelector('.stride-rest-add-exercise').click();
-    check(document.querySelector('#strideRestInsert [data-rest-choice="0"]'), 'no inserted candidate '+document.getElementById('strideRestInsert')?.textContent+' '+JSON.stringify(strideRestProgramCandidates(d.active)));document.querySelector('#strideRestInsert [data-rest-choice="0"]').click();await new Promise(r=>setTimeout(r,30));
+    const candidate=document.querySelector('#strideRestInsert input[data-rest-pick="0"]');
+    check(candidate&&!candidate.disabled,'no selectable inserted candidate '+document.getElementById('strideRestInsert')?.textContent+' '+JSON.stringify(strideRestProgramCandidates(d.active)));
+    candidate.click();
+    const confirmInsert=document.querySelector('#strideRestInsert [data-rest-confirm]');
+    check(confirmInsert&&!confirmInsert.disabled,'rest insertion must wait for an explicitly checked exercise');
+    confirmInsert.click();await new Promise(r=>setTimeout(r,30));
     check(d.active.plan[1]==='hip'&&d.active.i===1&&d.active.rest===scheduled.rest&&d.program.completed===0,'inter-exo insertion not after completed current move');
    }finally{strideRestProgramCandidates=restorePlan;}
    qa('Repos avant retour au calme',{keys:['strideWallPush','strideCool'],home:true,i:1,s:0,completed:2});

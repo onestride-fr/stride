@@ -4,6 +4,13 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.193
+
+- Les sélecteurs affichent directement l’illustration de chaque exercice. Touche-la pour voir le mouvement en grand.
+- Dans Voir la séance, fais glisser les exercices à venir avec une poignée plus facile à saisir, même quand la liste défile.
+- Au repos, la carte de la suite est de nouveau entre le chrono et Reprendre maintenant. Terminer reste isolé en bas.
+- Sur « Objectif atteint ! », trois boutons permettent d’ajouter une série ou des exercices. Terminer la séance reste à part, tout en bas.
+
 ## V1.0.192
 
 - Au repos, coche un ou plusieurs compléments cohérents avec la séance, puis ajoute-les en une fois. Le chrono et le programme ne changent pas.
