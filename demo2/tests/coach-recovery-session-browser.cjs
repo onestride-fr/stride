@@ -70,6 +70,8 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    window.qaButton=(root,name)=>[...document.querySelectorAll(root+' button')].find(x=>x.textContent.trim()===name);
   };
   await ev('('+install.toString()+')()');
+  await ask('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+  await ask('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
   const checks=await ev('('+async function(){
    function check(x,msg){if(!x)throw Error(msg);}
    const pause='.stride-rest-session-layout';
@@ -101,7 +103,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    dlg.tabIndex=-1;
    dlg.focus();
    const dialogStyle=getComputedStyle(dlg);
-   check(document.activeElement===dlg&&dlg.matches(':focus-visible')&&dialogStyle.outlineStyle==='solid'&&dialogStyle.outlineWidth==='2px'&&dialogStyle.outlineColor!=='rgb(0, 95, 204)','native blue dialog focus not replaced or focus lost '+dialogStyle.outlineColor);
+   check(document.activeElement===dlg&&dlg.matches(':focus-visible')&&dialogStyle.outlineStyle==='solid'&&dialogStyle.outlineWidth==='2px'&&dialogStyle.outlineColor!=='rgb(0, 95, 204)','dialog focus mismatch '+JSON.stringify({focused:document.activeElement?.outerHTML?.slice(0,100),visible:dlg.matches(':focus-visible'),style:dialogStyle.outlineStyle,width:dialogStyle.outlineWidth,color:dialogStyle.outlineColor}));
    dlg.removeAttribute('tabindex');
    dlg.querySelector('h2').focus({preventScroll:true});
    if(originalTheme===null)document.documentElement.removeAttribute('data-stride-input');else document.documentElement.setAttribute('data-stride-input',originalTheme);
