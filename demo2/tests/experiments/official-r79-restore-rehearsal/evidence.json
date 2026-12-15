@@ -1,0 +1,504 @@
+{
+  "r75-before.json": {
+    "pinnedHtml": "a61f2411fa85f4f0e1578763ef51538dfa920119b19cb078b0b158f368a84008",
+    "baseline": true,
+    "externalRequests": "blocked",
+    "outputs": [
+      {
+        "name": "journal:null record with unknown optional choice",
+        "committed": true,
+        "usable": false,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": {
+          "value": "new"
+        }
+      },
+      {
+        "name": "journal:null record",
+        "committed": true,
+        "usable": false,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "journal:non-array logs",
+        "committed": true,
+        "usable": false,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "journal:null set",
+        "committed": true,
+        "usable": false,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "active:invalid position",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "active:invalid logs",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:unknown optional choice sanitized",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": {
+          "value": "new"
+        }
+      },
+      {
+        "name": "valid:known optional choice retained",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": "new"
+      },
+      {
+        "name": "valid:legacy journal",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:active workbook",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:last screen",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "bundle:all-or-nothing",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 4,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      }
+    ]
+  },
+  "r78-before.json": {
+    "pinnedHtml": "0bd3378b35345e8e86428cedf37133ab02cf17fbcbdb8760b4829a169e20f276",
+    "baseline": true,
+    "externalRequests": "blocked",
+    "outputs": [
+      {
+        "name": "journal:null record with unknown optional choice",
+        "committed": true,
+        "usable": false,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "journal:null record",
+        "committed": true,
+        "usable": false,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "journal:non-array logs",
+        "committed": true,
+        "usable": false,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "journal:null set",
+        "committed": true,
+        "usable": false,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "active:invalid position",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "active:invalid logs",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:unknown optional choice sanitized",
+        "committed": false,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:known optional choice retained",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": "new"
+      },
+      {
+        "name": "valid:legacy journal",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:active workbook",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:last screen",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "bundle:all-or-nothing",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 4,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      }
+    ]
+  },
+  "r79-guard.json": {
+    "pinnedHtml": "3e3b05878c0a56c7984a7cebb184bf01aaf3c9ea990cea7a688570387f5b51e9",
+    "baseline": false,
+    "externalRequests": "blocked",
+    "outputs": [
+      {
+        "name": "journal:null record with unknown optional choice",
+        "committed": false,
+        "usable": true,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "journal:null record",
+        "committed": false,
+        "usable": true,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "journal:non-array logs",
+        "committed": false,
+        "usable": true,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "journal:null set",
+        "committed": false,
+        "usable": true,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "active:invalid position",
+        "committed": false,
+        "usable": true,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": false,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "active:invalid logs",
+        "committed": false,
+        "usable": true,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": false,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:unknown optional choice sanitized",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:known optional choice retained",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": "new"
+      },
+      {
+        "name": "valid:legacy journal",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:active workbook",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "valid:last screen",
+        "committed": true,
+        "usable": true,
+        "alerts": [],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      },
+      {
+        "name": "bundle:all-or-nothing",
+        "committed": false,
+        "usable": true,
+        "alerts": [
+          "Sauvegarde incompatible. Aucun profil ajouté."
+        ],
+        "profileCount": 2,
+        "witness": true,
+        "activeVerified": true,
+        "reset": true,
+        "experience": null
+      }
+    ]
+  },
+  "r79-native-r75-restore.json": {
+    "exactCandidateBase": "3e3b05878c0a56c7984a7cebb184bf01aaf3c9ea990cea7a688570387f5b51e9",
+    "oldVersion": "1.2.15",
+    "oldBuild": "r75",
+    "nativeOldBackup": true,
+    "activeFields": [
+      "plan",
+      "supplemental",
+      "coachNotes",
+      "originalPlan",
+      "originalPrescription",
+      "prescription",
+      "sessionKind",
+      "sessionName",
+      "videoMeta",
+      "i",
+      "s",
+      "logs",
+      "start",
+      "mins",
+      "targetMinutes",
+      "plannedMinutes",
+      "gym",
+      "rest",
+      "skips",
+      "deferred",
+      "programId",
+      "programName",
+      "programNumber",
+      "programTotal",
+      "sessionNumber",
+      "sets"
+    ],
+    "activePlan": [
+      "strideWarm",
+      "strideSquat",
+      "strideCool"
+    ],
+    "identicalRestore": true,
+    "externalRequests": "blocked"
+  },
+  "cache-r78-r79.json": {
+    "labels": [
+      "après mise à jour",
+      "après redémarrage hors ligne",
+      "après retour r78"
+    ],
+    "authButtons": true,
+    "cacheMigrationAndRollback": true,
+    "synthetic": true
+  }
+}
