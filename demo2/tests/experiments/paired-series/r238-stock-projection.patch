@@ -1,0 +1,151 @@
+--- a/session-adapter.cjs
++++ b/session-adapter.cjs
+@@ -56,6 +56,29 @@
+  if(pairedSeconds===null||!Number.isSafeInteger(classicSeconds)||classicSeconds-pairedSeconds<60)return null;
+  return Object.freeze({rounds,transitionSeconds,restSeconds,classicSeconds,pairedSeconds,savedSeconds:classicSeconds-pairedSeconds});
+ }
++function stockIndex(s){return s.done[0]<s.rounds?0:1;}
++function expectsCursor(active,meta,s){
++ if(meta.stockProjection!==1)return active.i===meta.index+s.next&&active.s===s.done[s.next];
++ const i=stockIndex(s);
++ return active.i===meta.index+i&&active.s===s.done[i]&&
++  (i===0?(active.pendingSets?.dbrow??0)===s.done[1]:!active.pendingSets?.dbrow);
++}
++function stockHasProgress(active){
++ const m=active?.coachPair;
++ return m?.stockProjection===1&&Number.isSafeInteger(m.stockLogBase)&&m.stockLogBase>=0&&
++  Array.isArray(active.logs)&&active.logs.slice(m.stockLogBase).some(l=>l&&l.pairTicket!==m.workoutId&&l.status==='complete');
++}
++function applyStockProjection(data,meta,next){
++ const i=stockIndex(next);
++ data.i=meta.index+i;data.s=next.done[i];
++ delete data.pendingSets.dbrow;
++ if(i===0&&next.done[1]>0)data.pendingSets.dbrow=next.done[1];
++ // The stock fallback must still perform the native recovery after the
++ // last set, not interpret the pair transition as a rest prescription.
++ const last=data.logs.findLast(z=>z?.pairTicket===meta.workoutId);
++ const rest=Number(data.prescription?.[last?.k]?.rest);
++ data.rest=Number.isFinite(last?.date)&&Number.isFinite(rest)&&rest>0?Math.round(last.date+rest*1000):0;
++}
+ function attach(active,c){
+  const plan=entry(active);
+  if(!plan||active.i!==plan.i||active.s!==0||active.partial||active.rest||active.cardioTimer||
+@@ -65,7 +88,7 @@
+  if(!paired)return null;
+  const estimatedSeconds=estimate(active,plan,paired,c?.availableSeconds);
+  if(estimatedSeconds===null)return null;
+- return {...active,coachPair:{index:plan.i,workoutId:paired.workoutId,state:paired,estimatedSeconds,doseSignature:plan.q.map(x=>[x.key,x.sets,x.high,x.basis]).flat().join(':')}};
++ return {...active,coachPair:{index:plan.i,workoutId:paired.workoutId,state:paired,estimatedSeconds,...(c.stockProjection===true?{stockProjection:1,stockLogBase:active.logs.length}:{}),doseSignature:plan.q.map(x=>[x.key,x.sets,x.high,x.basis]).flat().join(':')}};
+ }
+ function apply(active,e,eligible){
+  const reject=reason=>({ok:false,reason,active});
+@@ -75,7 +98,7 @@
+     layout.q.map(x=>[x.key,x.sets,x.high,x.basis]).flat().join(':')!==meta.doseSignature)return reject('invalid_workout');
+  const counts=pairLogCounts(active,meta);
+  if(!counts||counts.some((n,i)=>n!==st.done[i]))return reject('journal_mismatch');
+- if(active.i!==meta.index+st.next||active.s!==st.done[st.next])return reject('pointer_mismatch');
++ if(!expectsCursor(active,meta,st))return reject('pointer_mismatch');
+  if(typeof eligible!=='function')return reject('missing_safety_check');
+  // Recheck the affected exercise on every attempt. A guard may stop the
+  // pair, never silently change apparatus, bypass pain, or invent a series.
+@@ -120,7 +143,8 @@
+   delete data.coachPair;data.i=meta.index+index;data.s=index<2?next.done[index]:0;data.rest=0;data.pairLeftAt=e.now;
+   return {ok:true,active:data,action:step.action,remaining,needsReview:true};
+  }
+- data.i=meta.index+next.next;data.s=next.done[next.next];
++ if(meta.stockProjection===1)applyStockProjection(data,meta,next);
++ else{data.i=meta.index+next.next;data.s=next.done[next.next];}
+  return {ok:true,active:data,action:step.action};
+ }
+-module.exports=Object.freeze({pairTiming,entry,estimate,attach,apply});
++module.exports=Object.freeze({pairTiming,entry,estimate,attach,apply,expectsCursor,stockHasProgress});
+--- a/pair-controller.cjs
++++ b/pair-controller.cjs
+@@ -14,7 +14,7 @@
+  if(!machine.stateOK(pair))return null;
+  if(pair.phase==='blocked')return {kind:'blocked',message:'Séance interrompue ; aucune reprise automatique.'};
+  if(active.partial||['ordinary','complete'].includes(pair.phase))return null;
+- if(active.i!==active.coachPair.index+pair.next||active.s!==pair.done[pair.next])return null;
++ if(!adapter.expectsCursor(active,active.coachPair,pair)||adapter.stockHasProgress(active))return null;
+  const timerMax=(pair.phase==='transition'?pair.transitionSeconds:pair.restSeconds)*1000;
+  const left=pair.phase==='paused'?pair.leftMs:Number.isInteger(pair.dueAt)?Math.min(timerMax,Math.max(0,pair.dueAt-now)):0;
+  return {
+--- a/native-fixture-runtime.cjs
++++ b/native-fixture-runtime.cjs
+@@ -8,6 +8,8 @@
+ function install(storeAPI, runtime){
+  const store=isolatedProfileStore(storeAPI);
+  let view=null,admitting=false,declined=null;
++ const {stockHasProgress}=require('./session-adapter.cjs');
++ const ownsActivePair=a=>!!a&&(!!a.coachPairReview||!!a.coachPair&&!stockHasProgress(a));
+  const own=()=>storeAPI.read().id===storeAPI.fixtureId;
+  const now=()=>runtime.clock();
+  function stopView(){if(view){view.destroy();view=null;}}
+@@ -76,6 +78,7 @@
+   stopView();
+   if(!own()||runtime.page()!=='train')return stock();
+   const active=runtime.active();
++  if(active?.coachPair&&stockHasProgress(active))return stock();
+   if(!active?.coachPair&&!active?.coachPairReview){
+    // Only an eligible first move gets a compact choice; all other
+    // workouts render normally, and choosing classic keeps the stock view.
+@@ -102,6 +105,6 @@
+    b.dataset.stridePairFinish='';b.onclick=()=>runtime.finish(active);node.append(b);
+   }
+  }
+- return Object.freeze({mountPage,stopView,admitting:()=>admitting});
++ return Object.freeze({mountPage,stopView,ownsActivePair,admitting:()=>admitting});
+ }
+ module.exports=Object.freeze({install});
+--- a/live-fixture-bridge.cjs
++++ b/live-fixture-bridge.cjs
+@@ -30,7 +30,8 @@
+   if(beforeCommit&&!beforeCommit(cur.active))return false;
+   const data={...cur.profile.data,active};
+   if(['pain','unusual_symptom'].includes(active.pairStopReason)){
+-   const k=first.active.plan[first.active.i],at=active.stoppedAt;
++   const paired=first.active.coachPair?.state;
++   const k=first.active.coachPair?.stockProjection===1&&pair.stateOK(paired)?pair.KEYS[paired.next]:first.active.plan[first.active.i],at=active.stoppedAt;
+    if(!pair.KEYS.includes(k)||!Number.isSafeInteger(at))return false;
+    const reason=active.pairStopReason==='pain'?'pain':'restriction';
+    const symptom=active.pairStopReason==='unusual_symptom';
+--- a/pair-admission.cjs
++++ b/pair-admission.cjs
+@@ -58,7 +58,7 @@
+  const timing=pairTiming(active,entry(active),availableSeconds);
+  if(!timing)return null;
+  return attach(active,{
+-  optIn:ctx.optIn===true,level:ctx.level,age:ctx.age,goal:program.focus,safety:ctx.safety,
++  stockProjection:ctx.stockProjection===true,optIn:ctx.optIn===true,level:ctx.level,age:ctx.age,goal:program.focus,safety:ctx.safety,
+   energy:ctx.energy,noUpcomingEvent:ctx.noUpcomingEvent,singleStationConfirmed:true,
+   rounds:timing.rounds,restSeconds:timing.restSeconds,transitionSeconds:timing.transitionSeconds,familiar:[...KEYS],workoutId:ctx.workoutId,availableSeconds
+  });
+--- a/native-fixture-entry.cjs
++++ b/native-fixture-entry.cjs
+@@ -114,7 +114,7 @@
+  },ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.124'&&readyForAnnounced(active())&&
+   !active().pairLeftAt&&['dbpress','dbrow'].every(k=>eligible(k,'attach',active())),
+  context(a,station){
+-  return {now:Date.now(),program:d.program,history:d.history,dayKey:localDay,healthEvidence:strideHistoryHealthSignal,
++  return {stockProjection:true,now:Date.now(),program:d.program,history:d.history,dayKey:localDay,healthEvidence:strideHistoryHealthSignal,
+    station,liftingExperience:d.strideResistanceExperience,available:k=>eligible(k,'attach',a),level:d.level,age:strideAge(),safety:'clear',energy:'ready',
+    noUpcomingEvent:eventContext(d.program).stage==='none'};
+  },
+@@ -158,7 +158,7 @@
+ // the paired pane owns the active workout. The guard affects fixtures only.
+ const stockLog=log;
+ log=function(){
+- if(ownProfile()&&(integration.admitting()||active()?.coachPair||active()?.coachPairReview))return;
++ if(ownProfile()&&(integration.admitting()||integration.ownsActivePair(active())))return;
+  return stockLog();
+ };
+ const stockHealthInterruption=strideInterruptedForHealth;
+@@ -167,7 +167,7 @@
+ };
+ const stockFinishRest=strideFinishExerciseRest;
+ strideFinishExerciseRest=function(a,repaint){
+- if(ownProfile()&&(a?.coachPair||a?.coachPairReview))return;
++ if(ownProfile()&&integration.ownsActivePair(a))return;
+  return stockFinishRest(a,repaint);
+ };
+ window.pairNativeFixture={
