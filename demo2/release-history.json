@@ -2,6 +2,14 @@
   "currentVersion": "1.0.170",
   "entries": [
     {
+      "version": "1.0.172",
+      "displayVersion": "1.0.172",
+      "summary": [
+        "Coach 0.3.121 : l’expérience en musculation peut être précisée dans Mon profil, indépendamment de ton niveau sportif.",
+        "Sur des exercices de force moins familiers, le Coach propose d’abord un travail technique, puis explique le retour à la plage habituelle. Pas de hausse automatique de charge ni de changement des séries."
+      ]
+    },
+    {
       "version": "1.0.171",
       "displayVersion": "1.0.171",
       "summary": [

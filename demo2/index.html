@@ -329,7 +329,7 @@ body.training .routeworkhead .stride-session-menu{display:grid!important;place-i
 body.training dialog.stride-quick-modal[open]{inset:0!important;margin:auto!important;width:calc(100% - 32px)!important;max-width:380px!important;height:fit-content!important;max-height:calc(100dvh - 48px)!important;overflow:auto!important;padding:16px!important;border:1px solid var(--stride-border,#405451)!important;border-radius:22px!important;gap:7px!important;justify-content:flex-start!important;background:var(--stride-surface,#211b2a)!important}
 .stride-quick-modal h2,.stride-quick-modal p{margin:0 0 5px!important}.stride-quick-modal button{width:100%;min-height:44px;text-align:left!important;padding:9px 12px!important;margin:0!important}.stride-quick-modal button small{display:block;font-weight:400;white-space:normal;margin-top:3px}.stride-quick-modal button:last-child{text-align:center!important}
 </style>
-<link rel="stylesheet" href="./release-history.css"><script src="./stride-coach-force.js?v=2"></script><script src="./stride-coach-consolidation.js?v=1"></script><script src="./release-history.js" defer></script>
+<link rel="stylesheet" href="./release-history.css"><script src="./stride-coach-force.js?v=2"></script><script src="./stride-coach-consolidation.js?v=1"></script><script src="./stride-coach-resistance-experience.js?v=1"></script><script src="./release-history.js" defer></script>
 <style id="stride-v0439">
 body.training .stride-target-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:7px;margin:0 0 7px;flex-shrink:0}
 body.training .stride-target-box{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;background:var(--stride-card,#24352e);border:1px solid var(--stride-border,#394641);border-radius:16px;padding:7px 3px}
@@ -2632,6 +2632,24 @@ function strideForceLabPick(p,rows,now,opts,budget){
  return null;
 }
 
+
+
+function strideLiftTechniqueState(p,k,now,opts){
+ if(opts.home||!opts.strength||p.trial||p.onceKind||strideAtHome()||!(strideAge()>=18)||
+    !['new','returning'].includes(d.strideResistanceExperience))return '';
+ const gym=gymName();
+ const attempts=opts.futurePreview?[]:strideRecentAttemptDays(k,now).map(({h,logs,interrupted,hard})=>({
+  gym:h.gym,interrupted,hard,replaced:!!h.resumeEvents?.some(z=>z.fromGym!==z.toGym)||
+   !!h.skipEvents?.some(z=>(z.k===k||z.replacement===k)&&['replacement','venue_adaptation'].includes(z.reason)),
+  target:h.originalPrescription?.[k],difficulty:h.feedback?.difficulty,
+  logs:logs.map(z=>({...z,gym:Object.hasOwn(z,'gym')?z.gym:h.gym}))
+ }));
+ if(!window.OneStrideCoachResistanceExperience)return '';
+ if(window.OneStrideCoachResistanceExperience.needsTechnique({declaration:d.strideResistanceExperience,attempts,station:exercisePresent(k)?gym:null}))return 'intro';
+ return attempts.at(-1)?.target?.techniqueIntro===true?'handoff':'';
+
+}
+
 function strideSeriesBudget(p,pool,now,opts={}){
  const counts=opts.counts||weeklyCounts(now),recent=opts.recent||recentMuscles(now),factor=Math.max(0,Math.min(1,opts.factor??1));
  const exposures={};
@@ -2663,7 +2681,9 @@ function strideSeriesBudget(p,pool,now,opts={}){
   const optional=!basePool.has(k);if(optional)desired=Math.min(desired,preferThree?3:2);
   const homeStrengthAnchor=opts.home&&k===opts.homeStrengthAnchor&&desired>=2;
   if(homeStrengthAnchor){rest=120;desired=Math.min(3,desired);}
-  rows.push({k,n:0,desired,credits,rest,optional,seriesPreference,homeStrengthAnchor,reps:perSide?guideReps:homeStrengthAnchor?'6–8':opts.home?'8–10':opts.strength&&compound?'6–8':['core','antiRotate'].includes(movementPatterns[k])?guideReps:compound?'8–12':'10–15',score:strideSetPriority(p,primary)*10+(compound?3:0)});
+  const technical=!perSide&&compound?strideLiftTechniqueState(p,k,now,opts):'';
+  const techniqueIntro=technical==='intro',techniqueHandoff=technical==='handoff';
+  rows.push({k,n:0,desired,credits,rest,optional,seriesPreference,homeStrengthAnchor,techniqueIntro,techniqueHandoff,reps:perSide?guideReps:homeStrengthAnchor?'6–8':opts.home?'8–10':opts.strength&&compound?(techniqueIntro?'8–10':'6–8'):['core','antiRotate'].includes(movementPatterns[k])?guideReps:compound?'8–12':'10–15',score:strideSetPriority(p,primary)*10+(compound?3:0)});
  }
  // At regular or experienced levels, budget the core work before adding exercises.
  const main=rows.filter(x=>!x.optional);
@@ -2716,7 +2736,7 @@ function strideSeriesBudget(p,pool,now,opts={}){
  const choice=strideForceLabPick(p,rows,now,opts,budget);
  // Never displace the existing progression of a different movement.
  const pilot=choice&&(!selected||choice.k===selected)?choice:null;
- return rows.filter(x=>x.n).map(x=>({k:x.k,sets:x.n,rest:x.rest,reps:x.k===selected?'5–7':x.reps,minutes:cost(x,x.n),optional:x.optional,...(x.homeStrengthAnchor&&x.n>=2?{homeStrengthAnchor:true}:x.homeStrengthAnchor?{reps:'8–10',rest:60,minutes:strideSeriesMinutes(x.n,60,'8–10')}:{}) ,...(x.k===selected&&x.k!==pilot?.k?{strengthPhase:stage}:{}),...(x.k===pilot?.k?{reps:pilot.decision.reps,minutes:cost(x,x.n)+pilot.extra,strideForceRole:pilot.decision.role}:{} )}));
+ return rows.filter(x=>x.n).map(x=>({k:x.k,sets:x.n,rest:x.rest,reps:x.k===selected?'5–7':x.reps,minutes:cost(x,x.n),optional:x.optional,...(x.techniqueIntro?{techniqueIntro:true}:x.techniqueHandoff&&x.reps==='6–8'&&x.k!==selected&&x.k!==pilot?.k?{techniqueHandoff:true}:{}),...(x.homeStrengthAnchor&&x.n>=2?{homeStrengthAnchor:true}:x.homeStrengthAnchor?{reps:'8–10',rest:60,minutes:strideSeriesMinutes(x.n,60,'8–10')}:{}) ,...(x.k===selected&&x.k!==pilot?.k?{strengthPhase:stage}:{}),...(x.k===pilot?.k?{reps:pilot.decision.reps,minutes:cost(x,x.n)+pilot.extra,strideForceRole:pilot.decision.role}:{} )}));
 }
 function strideComparableProgramSample(h){
  return !!h&&!h.supplemental&&!h.once&&!h.isSharedWorkout&&!h.partial&&!h.shortened&&
@@ -2784,7 +2804,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.120';
+const strideCoachRevision='0.3.121';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -3401,8 +3421,10 @@ if(warmup)add(warmup,1,0,'',Math.min(6,Math.max(3,Math.floor(mins*.1))),easy);el
 const canComplement=mins>=70&&!strideUsesBalancedFive(p)&&!tired&&!chooseTraining&&factor===1&&!ext.hard&&!(strideProgramLayout(p)==='anchors'&&d.level==='beginner');
 const extraPool=canComplement?resolveGymTemplate(strideDurationComplements(kind)):[];
 for(const row of strideSeriesBudget(p,pool,now,{counts,recent,factor,protectRecent,strength,chooseTraining,hikingSpecific,futurePreview:!!opts.futurePreview,eventNow:opts.eventNow,forceCheck:opts.forceCheck,forceDuration:mins,budget:remaining-reserve,maxExercises:factor<1?Math.max(1,Math.ceil(pool.length*factor)):pool.length,extraPool,optionalMax:mins>=105?3:2})){
- const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?'Bloc force : séries plus courtes sur ce mouvement déjà maîtrisé. Garde une marge de 2–3 répétitions ; la charge n’est pas changée.':tired||factor<1?'Très facile, garde 4–5 répétitions en réserve.':phase.phase==='base'?'Apprends le mouvement : garde 3–4 répétitions en réserve.':'Garde 2–3 répétitions en réserve, sans dégrader la technique.';
+ const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?'Bloc force : séries plus courtes sur ce mouvement déjà maîtrisé. Garde une marge de 2–3 répétitions ; la charge n’est pas changée.':tired||factor<1?'Très facile, garde 4–5 répétitions en réserve.':row.techniqueHandoff?'Tu retrouves la plage de force sur cet exercice. Garde une charge maîtrisée ; aucune hausse n’est imposée.':row.techniqueIntro?'Technique d’abord : choisis une résistance maîtrisée et garde une marge. Les séries restent celles du programme.':phase.phase==='base'?'Apprends le mouvement : garde 3–4 répétitions en réserve.':'Garde 2–3 répétitions en réserve, sans dégrader la technique.';
  if(add(row.k,row.sets,row.rest,row.reps,row.minutes,intensity)){
+  if(row.techniqueIntro)details[row.k].techniqueIntro=true;
+  if(row.techniqueHandoff)details[row.k].techniqueHandoff=true;
   if(row.strengthPhase)details[row.k].strengthPhase=row.strengthPhase;
   if(row.strideForceRole)details[row.k].strideForceRole=row.strideForceRole;
  }
@@ -3738,15 +3760,25 @@ async function unlockCurrent(){if(await verifyLocal(profiles.current)){document.
 function lockedPicker(){app.innerHTML='<section><h2>Choisir un profil</h2>'+Object.entries(profiles.items).map(([id,p])=>btn(esc(p.name),"unlockOther('"+id+"')")).join('')+'</section>'}
 async function unlockOther(id){if(!await verifyLocal(id))return;profiles.current=id;d=profiles.items[id].data;save();document.querySelector('nav').style.visibility='';enterHome()}
 
+
+function strideResistanceExperienceField(){
+ if(!(strideAge()>=18))return '';
+ const v=['new','returning','familiar'].includes(d.strideResistanceExperience)?d.strideResistanceExperience:'unspecified';
+ const labels=[['unspecified','Ne pas préciser'],['new','Je débute en musculation'],['returning','Je reprends la musculation'],['familiar','Je pratique déjà la musculation']];
+ return '<details><summary>Mon expérience en musculation</summary><label>Expérience en musculation<select id="strideResistanceExperience">'+labels.map(([k,t])=>'<option value="'+k+'" '+(k===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label><small>Facultatif, indépendamment de tes autres sports. En salle, les exercices de force moins familiers commencent par un travail technique. Tes séries et ton niveau restent les mêmes.</small></details>';
+}
 function strideSeriesPreferenceField(){
  if(!(strideAge()>=18))return '';
  const value=['two','three'].includes(d.strideSeriesPreference)?d.strideSeriesPreference:'auto';
  const choices=[['auto','Laisser le Coach choisir'],['two','Privilégier deux séries'],['three','Essayer une troisième série quand c’est adapté']];
  return '<details><summary>Préférence de séries en salle</summary><label>Séries conseillées<select id="strideSeriesPreference">'+choices.map(([v,label])=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+label+'</option>').join('')+'</select></label><small>Facultatif. Le Coach garde les exercices prévus et tient compte du temps, du volume de la semaine et de ta récupération. Ça ne change pas une séance déjà commencée.</small></details>';
 }
-function editLocalProfile(){let dlg=document.getElementById('profilepicker'),p=profiles.items[profiles.current];dlg.innerHTML='<h2>Mon profil</h2><div class="profileavatar">'+avatarMarkup(p)+'</div><label>Identifiant<input oninput="this.setCustomValidity(&quot;&quot;)" id="profilename" value="'+esc(p.name)+'"></label>'+themeField('profiletheme',d.theme)+strideSeriesPreferenceField()+'<label>Photo de profil<input type="file" accept="image/*" onchange="setAvatar(this)"></label>'+btn('Retirer la photo','deleteAvatar()')+btn(p.credential?'Désactiver la protection':'Activer Face ID / code appareil','toggleProtection()')+btn('Retirer ce profil de cet appareil','deleteLocalProfile()')+(window.StrideBackupPilot?window.StrideBackupPilot.profileField():window.StrideBackupPreview?'<p><strong>Sauvegarde du profil :</strong> <span data-stride-live-backup>'+esc(window.StrideGooglePilot?.savedStatus(profiles.current)||'pas encore activée dans la Démo.')+'</span></p>'+btn('Associer mon profil à un compte','StrideBackupPreview.show(\'link\')'):'')+btn('Enregistrer','saveLocalProfile()',true)+btn('Retour','profilePicker()')}
+function editLocalProfile(){let dlg=document.getElementById('profilepicker'),p=profiles.items[profiles.current];dlg.innerHTML='<h2>Mon profil</h2><div class="profileavatar">'+avatarMarkup(p)+'</div><label>Identifiant<input oninput="this.setCustomValidity(&quot;&quot;)" id="profilename" value="'+esc(p.name)+'"></label>'+themeField('profiletheme',d.theme)+strideSeriesPreferenceField()+strideResistanceExperienceField()+'<label>Photo de profil<input type="file" accept="image/*" onchange="setAvatar(this)"></label>'+btn('Retirer la photo','deleteAvatar()')+btn(p.credential?'Désactiver la protection':'Activer Face ID / code appareil','toggleProtection()')+btn('Retirer ce profil de cet appareil','deleteLocalProfile()')+(window.StrideBackupPilot?window.StrideBackupPilot.profileField():window.StrideBackupPreview?'<p><strong>Sauvegarde du profil :</strong> <span data-stride-live-backup>'+esc(window.StrideGooglePilot?.savedStatus(profiles.current)||'pas encore activée dans la Démo.')+'</span></p>'+btn('Associer mon profil à un compte','StrideBackupPreview.show(\'link\')'):'')+btn('Enregistrer','saveLocalProfile()',true)+btn('Retour','profilePicker()')}
 function saveLocalProfile(){
  const pref=document.getElementById('strideSeriesPreference')?.value;
+ const resistance=document.getElementById('strideResistanceExperience')?.value;
+ if(resistance==='unspecified')delete d.strideResistanceExperience;
+ else if(['new','returning','familiar'].includes(resistance)&&strideAge()>=18)d.strideResistanceExperience=resistance;
  if(pref==='auto')delete d.strideSeriesPreference;
  else if(['two','three'].includes(pref)&&strideAge()>=18)d.strideSeriesPreference=pref;
  let name=document.getElementById('profilename').value.trim();if(name)profiles.items[profiles.current].name=name;d.theme=strideTheme(document.getElementById('profiletheme').value);d.powerCharacter=stridePowerCharacter(d.theme,document.getElementById('profilethemeCharacter')?.value);save();document.getElementById('profilepicker').remove();render()}
@@ -4322,6 +4354,8 @@ function strideForceUpcomingCue(p,spec){
 }
 function strideNextProgression(p,spec){
  if(!spec?.valid||spec.supplemental)return '';
+ const handoff=spec.plan.find(k=>spec.details[k]?.techniqueHandoff);
+ if(handoff)return '<section data-stride-technique-handoff><small>'+esc(strideExerciseTitle(handoff))+'</small><p>Tu as réussi deux passages comparables sur cet exercice. Je te propose de retrouver la plage de force, sans changer automatiquement ta charge ni tes séries.</p></section>';
  const forceCue=strideForceUpcomingCue(p,spec);
  if(forceCue)return forceCue;
  if(spec.homeStrengthLimited)return '<section data-stride-progression><small>FORCE À LA MAISON</small><p>'+esc(strideHomeStrengthLimitText)+'</p></section>';
@@ -4428,7 +4462,7 @@ function strideUpcomingSession(i=d.program?.completed){
  const entries=strideRouteRows(spec,editable);
  const reduced=spec.valid&&spec.plan.find(k=>spec.details[k]?.strideLocalConsolidation);
  const consolidationNote=reduced?'<p data-stride-local-consolidation>Une série de moins sur '+esc(strideExerciseTitle(reduced))+' : tu as signalé une forte fatigue lors des deux dernières séances comparables, et plusieurs séries sont restées sous la cible. Tes autres exercices restent inchangés.</p>':'';
- dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+consolidationNote+(!future?strideNextProgression(p,spec):'')+
+ dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+consolidationNote+(!future?strideNextProgression(p,spec):'')+(spec.plan?.some(k=>spec.details[k]?.techniqueIntro)?'<p data-stride-technique-intro>Technique d’abord sur les mouvements de force moins familiers. Tes séries et ton niveau ne changent pas.</p>':'')+
  (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
  (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
