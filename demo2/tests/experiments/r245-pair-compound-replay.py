@@ -50,7 +50,7 @@ def main():
 """)
         (work/'native-pwa-cycle-r238.txt').write_text(text)
         s=(work/'r239-replay.py').read_text()
-        for old,new in ((OLD_HTML,NEW_HTML),(OLD_SW,NEW_SW),('1.0.186-r239','1.0.187-r240'),('runtime-r239-local','runtime-r245-local')):
+        for old,new in ((OLD_HTML,NEW_HTML),(OLD_SW,NEW_SW),('1.0.186-r239','1.0.192-r245'),('runtime-r239-local','runtime-r245-local')):
             assert old in s,old
             s=s.replace(old,new)
         if not a.keep_node_tests: s=exact(s,"    subprocess.run(['node','--test',*tests],check=True)","    # Independently validated in ff24569; this run reuses that source.")
