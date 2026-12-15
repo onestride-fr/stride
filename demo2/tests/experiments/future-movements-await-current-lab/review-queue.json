@@ -1,0 +1,80 @@
+{
+  "state": "blocked_by_existing_illustration_reviews",
+  "publishable": false,
+  "activateInCoach": false,
+  "preserveActiveCatalogue": true,
+  "movements": [
+    {
+      "identity": "pushup-floor",
+      "label": "Pompes classiques",
+      "category": "pushH",
+      "primary": ["pectoraux"],
+      "supporting": ["triceps", "deltoïdes antérieurs", "gainage"],
+      "equipment": ["sol stable"],
+      "repUnit": "répétitions",
+      "scope": ["Salle", "Maison"],
+      "assetAction": "illustrate_after_gate",
+      "poses": ["Bras tendus, appui sur les mains et les orteils ; épaules, bassin et chevilles alignés.", "Coudes fléchis, poitrine rapprochée du sol, sans affaissement du bassin ; mains et pieds au même endroit."],
+      "check": ["Pieds sur le sol, pas surélevés.", "Le bassin ne descend pas seul.", "Une autre hauteur de mains ou un appui sur les genoux est une autre variante."],
+      "links": ["pushup-knee", "bench-incline-pushup"],
+      "copyPriorLoad": false,
+      "approvedAssets": []
+    },
+    {
+      "identity": "pushup-knee",
+      "label": "Pompes sur les genoux",
+      "category": "pushH",
+      "primary": ["pectoraux"],
+      "supporting": ["triceps", "deltoïdes antérieurs", "gainage"],
+      "equipment": ["sol stable"],
+      "repUnit": "répétitions",
+      "scope": ["Salle", "Maison"],
+      "assetAction": "illustrate_after_gate",
+      "poses": ["Genoux en appui, épaules, bassin et genoux alignés ; mains au sol et bras tendus.", "Coudes fléchis, poitrine rapprochée du sol sans plier les hanches ; genoux et mains fixes."],
+      "check": ["Les genoux restent au sol dans les deux poses.", "Le bassin reste dans l’alignement ; ce n’est pas juste le haut du buste qui bouge."],
+      "links": ["pushup-floor", "bench-incline-pushup"],
+      "copyPriorLoad": false,
+      "approvedAssets": []
+    },
+    {
+      "identity": "bench-incline-pushup",
+      "labKey": "future-bench-incline-pushup",
+      "label": "Pompes inclinées sur support stable",
+      "category": "pushH",
+      "primary": ["pectoraux"],
+      "supporting": ["triceps", "deltoïdes antérieurs", "gainage"],
+      "equipment": ["support stable et confirmé"],
+      "repUnit": "répétitions",
+      "scope": ["Salle", "Maison"],
+      "assetAction": "reuse_existing_lab_entry_after_gate",
+      "poses": ["Mains sur un support stable, pieds au sol et corps aligné, bras tendus.", "Poitrine rapprochée du support ; mains, pieds et support fixes."],
+      "check": ["Ne pas dupliquer la fiche de validation existante.", "La hauteur réelle doit être comparable avant de recommander une progression.", "Ne pas confondre avec des pompes pieds surélevés ou au mur."],
+      "links": ["pushup-floor", "pushup-knee"],
+      "copyPriorLoad": false,
+      "approvedAssets": []
+    },
+    {
+      "identity": "quadruped-bent-knee-hip-extension",
+      "label": "Extension de hanche à quatre appuis (donkey kick)",
+      "category": "hipExt",
+      "primary": ["fessiers"],
+      "supporting": ["gainage stabilisateur"],
+      "equipment": ["sol stable"],
+      "repUnit": "répétitions par côté",
+      "scope": ["Salle", "Maison"],
+      "assetAction": "illustrate_after_gate",
+      "poses": ["Quatre appuis ; mains sous les épaules et genoux sous les hanches.", "Une cuisse monte vers l’arrière, genou plié ; bassin stable. Retour aux quatre appuis, puis même geste de l’autre côté."],
+      "check": ["Le genou reste plié ; le bassin ne pivote pas et le dos ne se creuse pas.", "Les deux côtés doivent être reconnaissables, avec le même cadre central.", "Ni le kickback à la machine ni le Bird dog."],
+      "links": [],
+      "copyPriorLoad": false,
+      "approvedAssets": []
+    }
+  ],
+  "existingEntriesToVerifyBeforeAnyRedraw": ["rdl", "reverse-lunge", "split-squat", "smithsquat"],
+  "evidence": [
+    "https://pubmed.ncbi.nlm.nih.gov/21873902/",
+    "https://pubmed.ncbi.nlm.nih.gov/15705025/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/",
+    "https://www.acefitness.org/resources/everyone/exercise-library/equipment/no-equipment/?page=4"
+  ]
+}
