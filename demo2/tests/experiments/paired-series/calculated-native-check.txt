@@ -1,0 +1,31 @@
+ let baseline=await ev('('+seed.toString()+')(true,"positive")');
+ const snap=await ev('localStorage.getItem(profileKey)');
+ assert(baseline.preview&&baseline.previewReadOnly&&baseline.requestState);
+ await wait("!!document.querySelector('[data-stride-pair-offer]')");
+ const rounds=await ev("['dbpress','dbrow'].map(k=>d.active.prescription[k].sets)");
+ assert.deepEqual(rounds,[3,3]);
+ await clk(55*60000);
+ await press('[data-stride-pair-offer]');
+ await wait("document.querySelector('.stride-pair-offer [role=status]')?.textContent.length>0");
+ const expired=await ev(`(()=>({pair:!!d.active.coachPair,active:d.active.targetMinutes,
+    canKeep:!!document.querySelector('[data-stride-pair-decline]:not(:disabled)'),
+    storage:localStorage.getItem(profileKey),note:document.querySelector('.stride-pair-offer [role=status]').textContent}))()`);
+ assert.equal(expired.storage,snap);assert(!expired.pair&&expired.canKeep);
+ assert.match(expired.note,/séries séparées/);
+ await press('[data-stride-pair-decline]');
+ await wait("!!document.getElementById('strideWorkSetAction')&&!d.active.coachPair");
+ await clk(-55*60000);
+ baseline=await ev('('+seed.toString()+')(true,"positive")');
+ await wait("!!document.querySelector('[data-stride-pair-offer]')");
+ await press('[data-stride-pair-offer]');
+ await wait("!!d.active.coachPair&&!!document.querySelector('[data-pair-view] form')");
+ const expected=await ev("Math.max(d.active.prescription.dbpress.rest,d.active.prescription.dbrow.rest)");
+ await log(10,22);await head('Transition');
+ const transition=await ev("d.active.coachPair.state.dueAt-Date.now()");
+ assert(transition>=29500&&transition<=30000);
+ await clk(31000);await head('Tirage');
+ await log(9,18);
+ await wait("d.active.coachPair?.state?.phase==='rest'");
+ const rest=await ev("({remaining:d.active.coachPair.state.dueAt-Date.now(),required:d.active.coachPair.state.restSeconds,logs:d.active.logs.length})");
+ assert(rest.required>=expected&&rest.remaining>=rest.required*1000-500&&rest.logs===2);
+ console.log(JSON.stringify({lateSessionFallsBack:true,expiryWasReadOnly:true,ordinaryStillReachable:true,expected,transition,rest}));
