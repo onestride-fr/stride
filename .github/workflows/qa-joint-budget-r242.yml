@@ -1,0 +1,37 @@
+name: Coach isolated allocation budget (QA only)
+on:
+  push:
+    branches: [coach/qa-joint-budget-r242]
+permissions: {}
+jobs:
+  bounded:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Rebuild pinned demo and QA instruments
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir pack
+          curl -fsSL https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA} -o snapshot.tgz
+          tar -xzf snapshot.tgz --strip-components=1 -C pack
+          cd pack
+          F=demo2/tests/experiments
+          W="$F/coach-joint-r242-rebase"
+          for x in week admission ticket; do mkdir -p "$W/qa/coach-joint-$x-r241"; cp "$F/coach-joint-$x-r241/"* "$W/qa/coach-joint-$x-r241/"; done
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          node "$W/rebuild.cjs" demo2
+          node "$W/profile-solve.cjs" demo2/index.html reuse
+          cp demo2/index.html reuse.html
+          echo '3a6aa8cfc5faaaff786bde4e85c7d43813b089dd3db66a35d33fd704ea8fb374  reuse.html' | sha256sum -c
+          cp "$W/independent-matrix.js" "$W/qa/coach-joint-week-r241/matrix-budget.js"
+          sed -i 's/scenarios.push({w,slots,plan})/scenarios.push({w,slots,plan,work:window.qaWork||null})/' "$W/qa/coach-joint-week-r241/matrix-budget.js"
+          node "$W/bounded.cjs" demo2/index.html 0 baseline
+          TZ=Europe/Paris node "$W/qa/coach-joint-week-r241/week.cjs" demo2 matrix-budget.js > baseline.json
+          for bound in 24 32 48 96; do
+            cp reuse.html demo2/index.html
+            node "$W/bounded.cjs" demo2/index.html "$bound" bounded
+            TZ=Europe/Paris node "$W/qa/coach-joint-week-r241/week.cjs" demo2 matrix-budget.js > bounded.json
+            python3 "$W/compare-bounded.py" baseline.json bounded.json "$bound"
+          done
