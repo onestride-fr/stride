@@ -64,6 +64,12 @@ await restDlg.locator('[data-rest-confirm]').tap();await restDlg.waitFor({state:
 const restResult=await pg.evaluate(()=>({plan:d.active.plan,rest:d.active.rest,program:JSON.stringify(d.program),logs:d.active.logs.length,dose:d.active.prescription?.hip,mins:d.active.mins}));
 assert.deepEqual(restResult.plan,['hip',seeded.rows[0],'leg','ham']);assert.equal(restResult.rest,seeded.rest);assert.equal(restResult.program,seeded.program);assert.equal(restResult.logs,1);assert.equal(restResult.mins,55);
 await pg.evaluate(()=>{const a=d.active;a.originalPlan=['hip','leg','ham'];a.plan=['hip','leg','ham'];a.i=a.plan.length;a.s=0;a.rest=0;delete a.strideRestInserted;show('train');});
+const final=pg.locator('.routefinish.stride-final-layout');
+assert.equal(await final.locator('h2').textContent(),'Objectif atteint !');
+assert.equal(await final.locator('.stride-final-tile').count(),3);
+assert(await final.locator('.stride-final-tile-series').isDisabled());
+const [head,tiles,fStop]=await Promise.all([final.locator('.stride-final-heading').boundingBox(),final.locator('.stride-final-tiles').boundingBox(),final.getByRole('button',{name:'Terminer la séance'}).boundingBox()]);
+assert(head&&tiles&&fStop&&head.y<tiles.y&&tiles.y+tiles.height+8<fStop.y&&fStop.y+fStop.height<=h+1);
 const bonus=pg.locator('#strideEndBonusDialog');
 await pg.getByRole('button',{name:'Compléments pour cette séance',exact:true}).tap();await bonus.waitFor();
 const same=await zoomProcess(bonus,'fin programme',false);
@@ -74,11 +80,13 @@ await bonus.locator('[data-end-bonus-group="back"]').tap();
 const outside=await zoomProcess(bonus,'fin hors programme',false);
 await bonus.locator('[data-end-bonus-keep]').tap();await bonus.waitFor({state:'detached'});
 assert.equal((await pg.evaluate(()=>strideBonusDraft(d.active))).length,2);
+const cont=await final.getByRole('button',{name:'Continuer la séance',exact:true}).boundingBox();const footer=await final.getByRole('button',{name:'Terminer la séance',exact:true}).boundingBox();
+assert(cont&&footer&&cont.y+cont.height+16<footer.y);
 await pg.getByRole('button',{name:'Continuer la séance',exact:true}).tap();
 const ending=await pg.evaluate(()=>({length:d.active.plan.length,i:d.active.i,history:d.history.length,mins:d.active.mins,program:JSON.stringify(d.program),untouched:JSON.stringify(d.active.originalPlan)}));
 assert.deepEqual(ending,{length:5,i:3,history:0,mins:55,program:seeded.program,untouched:JSON.stringify(['hip','leg','ham'])});
 await pg.evaluate(()=>{const legacy=strideMannequinEntry;strideMannequinEntry=k=>k==='hip'?null:legacy(k);app.insertAdjacentHTML('beforeend',stridePickerArtwork('hip'));});
 assert.equal(await pg.getByRole('img',{name:/Illustration indisponible/}).count(),1);
-console.log(JSON.stringify({w,h,restTest,same,outside,deadline:true,checks:true,restOrder:[timer.y,card.y,go.y,last.y]}));
+console.log(JSON.stringify({w,h,restTest,same,outside,deadline:true,checks:true,finalOrder:[head.y,tiles.y,cont.y,footer.y],restOrder:[timer.y,card.y,go.y,last.y]}));
 await ctx.close();}
 }finally{await b.close();srv.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

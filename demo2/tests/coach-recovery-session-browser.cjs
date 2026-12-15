@@ -66,7 +66,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    };
    window.qaSnapshot=()=>({plan:[...d.active.plan],rest:d.active.rest,work:d.active.i,s:d.active.s,logs:d.active.logs.length,
      done:d.program.completed,history:d.history.length});
-   window.qaButton=(root,name)=>[...document.querySelectorAll(root+' button')].find(x=>x.textContent.trim()===name);
+   window.qaButton=(root,name)=>[...document.querySelectorAll(root+' button')].find(x=>x.textContent.trim()===name||x.getAttribute('aria-label')===name);
   };
   await ev('('+install.toString()+')()');
   const checks=await ev('('+async function(){
