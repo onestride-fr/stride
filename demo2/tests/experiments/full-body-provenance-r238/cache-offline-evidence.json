@@ -1,0 +1,34 @@
+[
+  {
+    "build": "stock",
+    "cache": "stride-demo-current-v1.0.185-r238-catalogue-5",
+    "html": "7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8",
+    "active": true
+  },
+  {
+    "build": "candidate",
+    "cache": "stride-demo-current-v1.0.185-r238-catalogue-5-qa-optional-curl-local",
+    "html": "1f728c5f6034266921d6771f041d1b18826e7233133b99afa31dcce307e1f7d8",
+    "active": true,
+    "offlineFromServiceWorker": true,
+    "profileProgramHistoryWorkoutUnchanged": true,
+    "cacheKeys": [
+      "stride-demo-avatars-v1",
+      "stride-demo-illustrations-v7-1",
+      "stride-demo-current-v1.0.185-r238-catalogue-5-qa-optional-curl-local"
+    ]
+  },
+  {
+    "build": "rollback",
+    "cache": "stride-demo-current-v1.0.185-r238-catalogue-5",
+    "html": "7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8",
+    "active": true,
+    "offlineFromServiceWorker": true,
+    "profileProgramHistoryWorkoutUnchanged": true,
+    "cacheKeys": [
+      "stride-demo-avatars-v1",
+      "stride-demo-illustrations-v7-1",
+      "stride-demo-current-v1.0.185-r238-catalogue-5"
+    ]
+  }
+]
