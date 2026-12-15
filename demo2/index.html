@@ -6653,7 +6653,7 @@ function strideOpenRestInsert(trigger){
  });
 }
 function strideActiveRestSlots(a,plan=a.plan){
- // The next announced movement is already the cursor, even between exercises.
+ // The cursor is unlocked between exercises only while its movement is completely unstarted.
  const fixed=new Set([...(a.logs||[]).map(z=>z.k),...(a.skips||[]),...Object.keys(a.pendingSets||{})]);
  const from=a.i+(strideRestWithinExercise(a)||a.s>0?1:0);
  return plan.flatMap((k,i)=>i>=from&&!fixed.has(k)&&!strideRouteFixed(k)?[i]:[]);
