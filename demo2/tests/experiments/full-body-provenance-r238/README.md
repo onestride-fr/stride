@@ -23,7 +23,7 @@ r238 source commit `881ba2cb3bd20ff43bc7a9e39bec30152a099bce`, Demo 1.0.185. The
 - Four native Chromium (mobile emulation) choices on the actual staged Pages artifact: accepted (seated leg curl, 10 journal lines, slot 7→8, existing workout resumes unchanged), declined (stock isolated triceps and all doses, ten lines, slot 7→8), independent recovery (one line, slot stays 7), closed (no workout or record). Same prior records, explicit 45-minute case, estimated 30→31 min with substitution. Eligible preview: zero projections across 20 reads; launch executes 18 before presenting the choice and acceptance recomputes.
 - Same 45-minute incoming history; switching current available minutes to 30/40/50/60 produced usable ordinary workouts without the offer or projections. Four changes after the proposal (inventory, restrictions, historical provenance, calendar) deny stale consent without writing. Fourteen invalid/ambiguous provenance fixtures follow the normal workout.
 - Nine separate r238 Force volume UI scenarios per edition; results deep-equal on stock and candidate, including recheck `launchReadOnly:true`, +20 vs +21 min and distinguishing health, fatigue, absent stations and tiny budgets. No volume copy or recheck button on the ordinary valid offer. Independent rolling fixture: six matched stock/candidate date pairs (standard/first upcoming day moved earlier/later in Paris winter and DST) have identical incoming record hashes and all 18 future exercise lists and doses match.
-- Real same-origin service worker r238 → candidate → exact r238; controller reload, previous cache evicted, cache and fetched HTML equal the correct published/staged bytes, candidate code absent after rollback, synthetic storage unchanged. No physical phone; the candidate has never been live or used with real accounts.
+- Real same-origin service worker r238 → candidate → exact r238; controller reload, previous cache evicted, cache and fetched HTML equal the correct published/staged bytes, candidate code absent after rollback, synthetic storage unchanged. Independent Playwright offline round-trip with a real workout started in the stock UI, then network disabled following each worker activation: exact expected executable in both offline navigations, unchanged entire fictitious profile selector/programme/Journal/active snapshots. In a failed harness iteration a global `caches.match` saw older content during pending requests; after checking the exact active worker cache and triggering actual offline navigation the correct executable loaded. On the recorded run only the active core cache and both intended media caches remained. No physical phone; the candidate has never been live or used with real accounts.
 
 ## Reproduction
 Use an untouched r238 archive in a temporary directory. No write to the source repository tree:
@@ -43,6 +43,7 @@ node r238-native.cjs HARDENED r238-budget.json
 node r238-native.cjs HARDENED stale.json
 node r238-native.cjs HARDENED provenance.json
 node r238-sw-round-trip.cjs CONTROL HARDENED
+python3 r238-sw-round-trip.py CONTROL HARDENED "$STRIDE_CHROMIUM"
 node volume-native-r238.cjs CONTROL volume.json
 node volume-native-r238.cjs HARDENED volume.json
 TZ=Europe/Paris node r238-rolling.cjs CONTROL/index.html CONTROL baseline --dst --earlier
