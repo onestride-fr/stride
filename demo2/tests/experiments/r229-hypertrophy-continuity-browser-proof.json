@@ -1,0 +1,186 @@
+{
+  "sourceHash": "8cae68913cbd1a9d2c993d901f1cc73395d3701aff8501fc875bcb589b3c7bfe",
+  "mobile": "Chromium emulation 390×844, HTTP loopback only",
+  "comparisons": 6,
+  "uiExamples": [
+    {
+      "edition": "baseline",
+      "examples": [
+        {
+          "name": "current comparable",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "new programme",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "changed objective",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "gap with one return exposure",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "after two return exposures",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "unknown historical dose",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        }
+      ]
+    },
+    {
+      "edition": "candidate",
+      "examples": [
+        {
+          "name": "current comparable",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "new programme",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "changed objective",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "gap with one return exposure",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxAprès cette pause sur ce mouvement, retrouve la même technique avec une charge que tu maîtrises. On réévalue après deux passages rapprochés et comparables.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "after two return exposures",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "unknown historical dose",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+          "shown": true,
+          "unchanged": true,
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        }
+      ]
+    }
+  ],
+  "failures": []
+}
