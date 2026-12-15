@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15T04:36:00Z",
-  "demo": "1.0.173 r226",
-  "coach": "0.3.121",
+  "date": "2026-12-15T06:07:00Z",
+  "demo": "1.0.174 r227",
+  "coach": "0.3.122",
   "rows": [
     {
       "id": 1,
@@ -115,10 +115,10 @@
       "id": 13,
       "title": "Stratégie de programmation",
       "percent": 72,
-      "built": "Salle : priorité explicite conservée après un léger décalage d’horaire ; Haut/Bas éligible sur cinq créneaux ; Corps entier alterné à deux ou trois créneaux",
-      "live": "Démo 1.0.161 : recalcul sans bouton des cycles jamais commencés éligibles ; à deux, le mouvement de flexion du genou reste prioritaire s’il manque dans la séance précédente attendue",
-      "tests": "351 cycles fictifs. Dans les deux familles à deux créneaux, travail postérieur de 144 à 201 semaines sur 216 ; squat présent sur 216 semaines avant et après",
-      "next": "Étendre les stratégies spécialisées et poursuivre la validation sur le terrain"
+      "built": "Salle : priorité explicite conservée après un léger décalage d’horaire ; Haut/Bas éligible sur cinq créneaux ; Corps entier alterné à deux ou trois créneaux. Nouveau rythme de découverte pour les adultes déjà actifs qui débutent ou reprennent la musculation : travail du haut et du bas sur la semaine.",
+      "live": "Démo 1.0.161 : recalcul sans bouton des cycles jamais commencés éligibles ; à deux, le mouvement de flexion du genou reste prioritaire s’il manque dans la séance précédente attendue. Démo 1.0.174 : avec cinq ou six disponibilités et matériel compatible, trois séances de musculation, récupération facultative sur les autres créneaux. Pas de changement de rythme pour un programme déjà commencé.",
+      "tests": "351 cycles fictifs. Dans les deux familles à deux créneaux, travail postérieur de 144 à 201 semaines sur 216 ; squat présent sur 216 semaines avant et après. Pour le nouveau rythme : 196 variantes de jours ; deux matrices de 1 152 cycles par version pour des durées de 15 à 120 min ; 360 cycles de quatre semaines avec historique fictif, dont 768 semaines ciblées sans ajout de séries. Aperçu, lancement et gestion d’un poste absent rejoués dans Chromium.",
+      "next": "Valider sur téléphone et étendre à d’autres objectifs seulement après vérification."
     },
     {
       "id": 14,
@@ -151,10 +151,10 @@
       "id": 17,
       "title": "Progression et périodisation",
       "percent": 66,
-      "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée",
+      "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée. Un prototype distinct prévoit le deuxième passage Force à la date estimée et contrôle à nouveau le budget de séries.",
       "live": "Démo 1.0.164 : adultes expérimentés à 4 créneaux, objectif Force, deux séances comparables et deux créneaux compatibles ; repli sur le plan habituel sinon ; Démo 1.0.166 : l’exercice repère et son groupe passent au début du travail musculaire sur la séance Force, sauf ordre choisi manuellement. Démo 1.0.169 : conseil dans l’aperçu éligible, sans modifier la séance. Démo 1.0.171 : l’aperçu explique un ajustement ponctuel fondé sur deux séances comparables, sans changer les exercices repères ni la suite du cycle.",
-      "tests": "405 cycles fictifs, 10 080 créneaux par version : 17 paires observées dans 12 cycles, dont à 60 min. Aperçu, lancement, Journal et reprise vérifiés dans Chromium Ordre : 60 plans comparés, 35 corrigés, séries et répétitions identiques. Six lancements et reprises vérifiés. Dernier lot : 18 parcours Chromium, 126 contextes fictifs, plan et journal inchangés ; fichiers publics rejoués. Après quatre parcours complets Chromium, les traces de la Démo publique correspondent à l’aperçu, au lancement, à la reprise et au Journal.",
-      "next": "Tester sur téléphone réel et poursuivre la progression Salle sur d’autres profils."
+      "tests": "405 cycles fictifs, 10 080 créneaux par version : 17 paires observées dans 12 cycles, dont à 60 min. Aperçu, lancement, Journal et reprise vérifiés dans Chromium Ordre : 60 plans comparés, 35 corrigés, séries et répétitions identiques. Six lancements et reprises vérifiés. Dernier lot : 18 parcours Chromium, 126 contextes fictifs, plan et journal inchangés ; fichiers publics rejoués. Après quatre parcours complets Chromium, les traces de la Démo publique correspondent à l’aperçu, au lancement, à la reprise et au Journal. Prototype : 520 cycles fictifs, 14 560 créneaux par variante ; à 60 min, aperçu, démarrage des deux rôles et chrono de repos vérifiés dans Chromium.",
+      "next": "Projection non publiée : corriger les décalages entre les deux passages à 90 min et vérifier les changements de créneau et de salle. Test sur téléphone à prévoir."
     },
     {
       "id": 18,
@@ -252,8 +252,8 @@
       "percent": 80,
       "built": "Bancs Salle et Maison : performance fictive, fatigue ponctuelle, changement de matériel et d’horaires. Force testée sur les cinq durées proposées : 4, 5, 6, 8 et 12 semaines",
       "live": "Banc de validation, pas une mesure de progrès chez des personnes ; périmètre Force publié en Démo",
-      "tests": "405 cycles et 10 080 créneaux avec et sans Force, autres prescriptions inchangées. Saisie d’une série, clôture, reprise et Journal vérifiés dans deux parcours fictifs",
-      "next": "Multiplier les trajectoires d’interruptions et vérifier le comportement sur téléphone"
+      "tests": "405 cycles et 10 080 créneaux avec et sans Force, autres prescriptions inchangées. Saisie d’une série, clôture, reprise et Journal vérifiés dans deux parcours fictifs. Banc Force calendrier : sur 20 trajectoires stables, 12 semaines comportaient les deux passages dans la Démo actuelle, contre 41 dans le prototype. À 90 min, 10 semaines du prototype ne les regroupent pas.",
+      "next": "Multiplier les trajectoires d’interruptions et vérifier le comportement sur téléphone. La projection du calendrier reste en branche, sans publication."
     },
     {
       "id": 29,
@@ -323,8 +323,8 @@
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
-      "live": "Démo 1.0.173 r226, Coach 0.3.121 depuis r225 ; r226 est un correctif Journal, pas une nouvelle version du Coach. Officielle 1.2.15 r75 inchangée.",
-      "tests": "Huit fichiers de r226 comparés à la version publique, reprise et rechargement rejoués sur la copie vérifiée.",
+      "live": "Démo 1.0.174 r227, Coach 0.3.122. Le moteur Coach de l’Officielle 1.2.15 r75 n’a pas été modifié.",
+      "tests": "Neuf ressources de la Démo identiques aux fichiers testés. Un premier build a été bloqué par un test puis corrigé avant toute publication.",
       "next": "Validation physique iOS/Android ; autorisation distincte avant tout transfert Officielle"
     },
     {
