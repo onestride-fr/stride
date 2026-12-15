@@ -1,0 +1,2 @@
+Files /tmp/r239-salle-qa/site/BUILD.txt and full/BUILD.txt differ
+Files /tmp/r239-salle-qa/site/demo2/index.html and full/demo2/index.html differ

@@ -1,0 +1,10 @@
+{"version": "control", "case": "first archived partial without ordinal", "resumed": false, "ordinal": 1}
+{"version": "control", "case": "valid-empty", "visible": true, "completed": 3, "passed": true}
+{"version": "control", "case": "corrupt-before-preview", "visible": true, "completed": 3, "passed": true}
+{"version": "control", "case": "corrupt-after-preview", "visible": true, "completed": 3, "passed": true}
+{"version": "control", "case": "medical-review", "visible": false, "completed": 2, "passed": false}
+{"version": "followup", "case": "first archived partial without ordinal", "resumed": true, "ordinal": 1}
+{"version": "followup", "case": "valid-empty", "visible": true, "completed": 3, "passed": true}
+{"version": "followup", "case": "corrupt-before-preview", "visible": false, "completed": 2, "passed": false}
+{"version": "followup", "case": "corrupt-after-preview", "visible": true, "completed": 2, "passed": false}
+{"version": "followup", "case": "medical-review", "visible": false, "completed": 2, "passed": false}
