@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15T09:35:00Z",
-  "demo": "1.0.180 r233",
-  "coach": "0.3.126",
+  "date": "2026-12-15T13:39:22Z",
+  "demo": "1.0.184 r237",
+  "coach": "0.3.127",
   "rows": [
     {
       "id": 1,
@@ -54,7 +54,7 @@
       "percent": 74,
       "built": "Le programme Maison classique ne répète plus la même liste lorsque priorité et rappel musculaire demandent deux zones",
       "live": "Démo 1.0.153 uniquement ; programme et journal conservés",
-      "tests": "Objectifs, Parcours, vrai lancement, reprise, récupération passée sans crédit",
+      "tests": "Objectifs, Parcours, vrai lancement, reprise, récupération passée sans crédit ; non-régression sur r237 : après mise à jour du cache, une séance déjà commencée se reprend hors ligne sans perdre les séries puis se clôture une seule fois dans Chromium.",
       "next": "Tester plus de transitions sur appareils physiques et en mode mixte"
     },
     {
@@ -116,8 +116,8 @@
       "title": "Stratégie de programmation",
       "percent": 72,
       "built": "Planification Salle : récupération facultative pour certains nouveaux programmes, complémentarité de séances courtes fessiers ou haut/bas.",
-      "live": "Démo 1.0.180 : la troisième séance peut intégrer les mollets si la première a déjà couvert le mouvement remplacé, sans ajouter de séries.",
-      "tests": "168 situations fessiers, 3 améliorations ; 432 scénarios haut/bas, 30 améliorations ; quatre vrais lancements depuis les fichiers publics, en Chromium.",
+      "live": "Démo 1.0.180 : la troisième séance peut intégrer les mollets si la première a déjà couvert le mouvement remplacé, sans ajouter de séries. Démo 1.0.184 : après certains changements de jours, l’aperçu et le Guide signalent qu’une priorité manque sans bloquer une séance sûre.",
+      "tests": "168 situations fessiers, 3 améliorations ; 432 scénarios haut/bas, 30 améliorations ; quatre vrais lancements depuis les fichiers publics, en Chromium. Sur r237, reprise de l’aperçu avec priorité absente et démarrage possible ; les restrictions de sécurité restent bloquantes.",
       "next": "Étendre la couverture et vérifier sur téléphone réel."
     },
     {
@@ -134,8 +134,8 @@
       "title": "Bibliothèque et variété",
       "percent": 59,
       "built": "À domicile : sélection par région et famille de geste ; alternance si le matériel le permet",
-      "live": "Démo 1.0.180 : une presse inclinée confirmée peut compléter certaines séances pectoraux si la presse habituelle est déclarée absente.",
-      "tests": "Les 8 772 prescriptions spécialisées réalisables travaillent la cible ; pas de substitution hors cible quand le matériel manque",
+      "live": "Démo 1.0.180 : une presse inclinée confirmée peut compléter certaines séances pectoraux si la presse habituelle est déclarée absente. Démo 1.0.184 : à la première séance Jambes B éligible, le curl allongé peut compléter la semaine si l’appareil est confirmé, sans transférer la charge d’un autre appareil.",
+      "tests": "Les 8 772 prescriptions spécialisées réalisables travaillent la cible ; pas de substitution hors cible quand le matériel manque ; essais préparatoires sur séances fictives et changements de salle : variante allongée uniquement si le poste est confirmé, sans transfert de charge.",
       "next": "Étendre les compléments utiles en Salle et à la Maison. Les pompes classiques, sur genoux et inclinées sur banc ne sont pas au catalogue actif. Vérifier les variantes sans activer de gestes non validés."
     },
     {
@@ -144,7 +144,7 @@
       "percent": 41,
       "built": "Biset en branche : le chrono se met en pause même si le second mouvement est bloqué ; reprise interdite tant que la restriction demeure.",
       "live": "Aucun biset ni superset mis en ligne.",
-      "tests": "Sur r229 isolée : séance complète, scénario de remplacement et huit replis vers le parcours classique dans Chromium. Pas de téléphone réel.",
+      "tests": "Sur r229 isolée : séance complète, scénario de remplacement et huit replis vers le parcours classique dans Chromium. Pas de téléphone réel. Sur le prototype r237 non publié : deux parcours dans Chromium, avec reprise du chrono et remplacement ; à quatre séries, le parcours reste classique.",
       "next": "Tester sur téléphone et vérifier la synchronisation, les remplacements et la compatibilité de nouvelles paires sans bouleverser les exercices repères."
     },
     {
@@ -152,8 +152,8 @@
       "title": "Progression et périodisation",
       "percent": 66,
       "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée. Un prototype distinct prévoit le deuxième passage Force à la date estimée et contrôle à nouveau le budget de séries.",
-      "live": "Démo 1.0.180 : après deux passages comparables faciles, conseil facultatif d’essayer une répétition de plus à charge identique.",
-      "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés.",
+      "live": "Démo 1.0.180 : après deux passages comparables faciles, conseil facultatif d’essayer une répétition de plus à charge identique. Démo 1.0.184 : en phase de construction des programmes Salle à quatre jours, le conseil facultatif de progression du repère à charge égale est cohérent entre aperçu, Guide et séance. Ni série ni hausse de charge automatique.",
+      "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés. Sur r237 : 1 776 configurations fictives et 13 parcours Chromium par version ; désaccords aperçu/séance de 159 à 0.",
       "next": "Tester la progression sur téléphone et les variantes sans modifier arbitrairement les exercices repères ni transférer de charge."
     },
     {
@@ -270,7 +270,7 @@
       "percent": 75,
       "built": "Tests automatisés versionnés, scénarios stables et matrices extensibles",
       "live": "Porte CI et bancs réutilisables",
-      "tests": "Unitaires, navigateur et non-régression, données fictives",
+      "tests": "Unitaires, navigateur et non-régression, données fictives ; huit suites de CI réussies sur r237, parcours Chromium et reprise hors ligne de séance en cours.",
       "next": "Rendre les tests longs systématiques sur les lots à risque ; appareils réels"
     },
     {
@@ -323,8 +323,8 @@
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
-      "live": "Démo 1.0.180 r233, Coach 0.3.126 ; Officielle inchangée.",
-      "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium.",
+      "live": "Démo 1.0.184 r237, Coach 0.3.127 : priorité manquante expliquée sans blocage, variante de curl allongé confirmée et progression des exercices repères. L’Officielle est inchangée par ce lot Coach.",
+      "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium. Démo r237 : huit suites CI, contrôle des fichiers publics et reprise hors ligne après mise à jour du cache r236 → r237, avec clôture unique dans Chromium.",
       "next": "Valider sur téléphone réel. Toute publication Officielle nécessite une autorisation séparée."
     },
     {
