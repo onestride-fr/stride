@@ -1,0 +1,63 @@
+
+ const proofs=[];
+ for(const ended of [false,true]){
+  stockOnly=false;
+  await ask('Network.enable');
+  await ask('Network.setBypassServiceWorker',{bypass:false});
+  await nav();
+  const seedState=await ev('('+seed.toString()+')(true,"positive")');
+  assert(seedState.preview&&seedState.previewReadOnly&&seedState.requestState);
+  await wait("!!document.querySelector('[data-stride-pair-offer]')");
+  await press('[data-stride-pair-offer]');await head('Développé');
+  await log(10,22);await head('Transition');await clk(31000);await head('Tirage');
+  if(ended){await log(9,18);await head('Récupération');}
+  const paired=JSON.parse(await record());
+  assert.deepEqual(paired.map(x=>[x.k,x.setNumber,x.kg]),ended?[['dbpress',1,22],['dbrow',1,18]]:[['dbpress',1,22]]);
+  stockOnly=true;
+  await ask('Network.setBypassServiceWorker',{bypass:true});
+  await ask('Page.navigate',{url:uri});
+  await wait("document.readyState==='complete' && typeof pairNativeFixture==='undefined' && !!d.active");
+  await ev('show("train")');
+  const checkpoint=await ev("({i:d.active.i,s:d.active.s,k:d.active.plan[d.active.i],rest:d.active.rest,pending:d.active.pendingSets,logs:d.active.logs})");
+  assert.deepEqual(checkpoint.logs,paired);assert.equal(checkpoint.k,'dbpress');assert.equal(checkpoint.s,1);
+  assert.equal(checkpoint.pending.dbrow??0,ended?1:0);
+  assert.equal(checkpoint.rest,paired.at(-1).date+90000);
+  await clk(await ev('Math.max(0,d.active.rest-Date.now())+200'));
+  await press('button[onclick="strideFinishExerciseRest(d.active)"]');
+  await ev("(()=>{document.querySelector('#kg').value='14';document.querySelector('#reps').value='9';document.querySelector('#strideWorkSetAction').click()})()");
+  await wait("d.active.logs.length==="+(paired.length+1));
+  assert.deepEqual(JSON.parse(await record()).slice(0,paired.length),paired);
+  // Restore the optional bundle after a stock write: no stale paired phase
+  // may take back control or forget the validated ordinary A2.
+  stockOnly=false;
+  await ask('Network.setBypassServiceWorker',{bypass:false});
+  await nav();await ev('show("train")');
+  assert(await ev("!document.querySelector('[data-pair-view]')&&d.active.logs.at(-1).k==='dbpress'&&d.active.logs.at(-1).setNumber===2"));
+  for(let turn=0;turn<100;turn++){
+   const step=await ev("(()=>{const a=d.active;return {done:a.i===a.plan.length,k:a.plan[a.i],rest:a.rest,timer:a.cardioTimer?.end||null,strength:!!document.querySelector('#strideWorkSetAction'),timed:!!document.querySelector('#strideCardioAction')};})()");
+   if(step.done)break;
+   if(step.rest){await clk(await ev('Math.max(0,d.active.rest-Date.now())+200'));await press('button[onclick="strideFinishExerciseRest(d.active)"]');continue;}
+   if(step.strength){await ev("(()=>{document.querySelector('#kg').value='14';document.querySelector('#reps').value='9';document.querySelector('#strideWorkSetAction').click()})()");continue;}
+   if(step.timed){
+    if(!step.timer){await press('#strideCardioAction');await clk(await ev('d.active.cardioTimer.end-Date.now()+200'));}
+    await wait("!!document.querySelector('#strideCardioAction:not(:disabled)')");await press('#strideCardioAction');continue;
+   }
+   throw Error('Aucun contrôle visible après la reprise classique '+JSON.stringify(step));
+  }
+  assert(await ev("!d.active.partial && d.active.i === d.active.plan.length && !!document.querySelector('button[onclick=\"finish()\"]')"));
+  await press('button[onclick="finish()"]');
+  await press('#feedbackdialog button[onclick="commitFeedback()"]');
+  await ev('commitFeedback()');
+  const proof=await ev("(()=>{const h=d.history.at(-1);return {active:d.active,completed:d.program.completed,count:d.history.length,logs:h.logs,status:sessionStatus(h),sets:Object.values(muscleStats()).reduce((a,v)=>a+v.sets,0)};})()");
+  assert.equal(proof.active,null);assert.equal(proof.count,seedState.history.length+1);assert.equal(proof.completed,seedState.progress+1);assert.equal(proof.status,'complete');
+  assert.deepEqual(proof.logs.slice(0,paired.length),paired);assert.equal(proof.logs.filter(l=>l.pairTicket).length,paired.length);
+  for(const key of ['dbpress','dbrow'])assert.deepEqual(proof.logs.filter(l=>l.k===key).map(l=>l.setNumber),[1,2,3]);
+  assert.equal(proof.sets,proof.logs.filter(x=>x.reps>0).length+seedState.history.flatMap(x=>x.logs).length);
+  await nav();await ev('show("history")');
+  assert.deepEqual(await ev('d.history.at(-1).logs'),proof.logs);
+  assert.equal(await ev('d.history.length'),proof.count);
+  assert.equal(await ev('d.program.completed'),proof.completed);
+  proofs.push({checkpoint:ended?'A1 and B1 saved':'A1 saved; B1 pending',resume:'A2',nextBSet:ended?2:1,priorSets:paired.length,
+   priorLogsPreserved:true,ordinaryWinsIfBundleReturns:true,journalCredit:1,programCredit:1,statsReconciled:true});
+ }
+ console.log(JSON.stringify(proofs));
