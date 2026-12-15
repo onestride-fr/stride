@@ -1,0 +1,23 @@
+# P1 Salle — current-slot muscle priority after schedule compression
+
+Independent diagnostic and non-regression harness. No application or production changes. The test only uses fictitious local profiles, reads no production data, and blocks non-loopback browser requests. All exercises were completed by interacting with the actual preview, Home launch, workout timer and set actions, and Journal feedback entries in disposable Chromium storage. Fixed start: Tuesday, 3 February 2026 18:00 UTC. Historical records are created by the native workflow, not embedded snapshots.
+
+Control: public Demo 1.0.181 / r234, repository pin `f92981e897ce60f1fe13c7deaa80216ccdd28907`. HTML SHA-256 `4585864acae564680296dd2150dd565d80469035f0d1aba4eecc64aa72a582db`. All 22 HTML-referenced JavaScript resources matched their pinned Git blob hashes. Experimental candidate: independent stage from `a72218ee56aec152e711e650db253dd276bd2844` (Glutes-only), porting only the expected input checksum of stage.cjs to the exact r234 HTML. Candidate SHA-256 `8dc64b0fa7f7432dafee45a7bfe7651f812043d744073f91f1f3db7cd8b0216a`. Not deployed.
+
+- Five Regular, 2×-weekly trajectories; declared equipment is available, no reported pain/restriction. 19 regular-slot native preview/launch attempts per edition. Glutes 45 min uses 0/2/4/6 day spacing; the remaining goals use 60 min, 0/2/6/7 for Chest/Back/Legs, with Shoulders read on day 6. The weekday fixture begins Tues/Thurs and is changed in memory before slot 3. It represents rescheduling to different dates; it does not certify that users can edit locked days through a settings UI.
+- Control r234 advances target-free dates for Glutes (day 6, bike/shoulder/tri/pal, ~30 min of 45), Pectoraux and Dos (day 7, bike/pal, ~15 min of 60), and Épaules (day 6, bike/row/leg/ham/pal, ~42 min of 60). Preview confirms the true planned exercises, but no goal-specific explanation is shown. On actual public `legs` (Jambes), day 7 retains Leg Press and thus direct priority work. Earlier unsupported `lower` fixture is not evidence for the public goal and must be excluded from a product dashboard.
+- Glutes-only candidate holds day 6 without moving the programme or changing Journal. Explicit reasons agree between native current-slot Parcours preview and launch dialogue. Closing/declining leaves state byte-for-byte unchanged. Choosing and finishing explicitly optional recovery generates a supplemental Journal record only; progression remains 3/16 and the same slot remains held. Reverting the fixture's declared days and waiting to the next feasible supplied date (+1 day in this trajectory) returns Hip Thrust in the **same** fourth slot; actual completion moves to 4/16. Candidate has no automatic date postponement or user-proof scheduling editor. The test must not be interpreted as positive evidence of optional abduction acceptance, health/recovery outcomes, or all possible profiles.
+- Other goals are not fixed by the Glutes-only candidate. The `broader` gate intentionally fails on it (`Priority silently omitted: chest`); preserve that negative acceptance proof until a broader change is genuinely verified. The gate permits either a true direct target exposure or an explicit held-priority and same-slot recovery lifecycle for the other tested goals. No data loss, launch/preview mismatch or JS exception in the completed baseline and scoped-candidate runs.
+
+## Reproduce
+
+Serve two local directories containing the complete pinned Demo scripts and the exact HTML. To reconstruct the candidate, fetch `stage.cjs` and `projection.js` from `a72218ee56aec152e711e650db253dd276bd2844:demo2/tests/experiments/salle-glute-calendar-reserve-r233/`, replace only the SHA-256 expectation in stage.cjs from `fc623cf4822bb3f1694052dc0f20758d6fb6dfde88674be1d20a83feeb2af91a` with the exact control SHA above, and run `node stage.cjs /path/to/r234/index.html /path/to/experiment/index.html`. Use matching r234 script assets next to both HTML snapshots.
+
+```sh
+export STRIDE_CHROMIUM=/path/to/chrome-headless-shell
+STRIDE_CASE=baseline node demo2/tests/experiments/salle-priority-native-regression-r234/browser.cjs /path/to/r234
+STRIDE_CASE=candidate node demo2/tests/experiments/salle-priority-native-regression-r234/browser.cjs /path/to/experiment
+STRIDE_CASE=broader node demo2/tests/experiments/salle-priority-native-regression-r234/browser.cjs /path/to/new-candidate
+```
+
+This tests the current slot with identical actual journal and time; projected future workouts can legitimately change after intervening work is recorded. Launch refusal/retry/Journal passed in Chromium, not on physical iOS/Android. Directness is assigned by registered primary muscle, not weighted secondary exposure. No claim is made about medical safety.

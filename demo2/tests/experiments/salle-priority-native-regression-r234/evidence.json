@@ -1,0 +1,766 @@
+{
+  "control": {
+    "sha256": "4585864acae564680296dd2150dd565d80469035f0d1aba4eecc64aa72a582db",
+    "observed": [
+      {
+        "goal": "glutes",
+        "slot": 0,
+        "day": 0,
+        "status": "started",
+        "direct": [
+          "hip"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "completed": 1
+      },
+      {
+        "goal": "glutes",
+        "slot": 1,
+        "day": 2,
+        "status": "started",
+        "direct": [
+          "hip"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "completed": 2
+      },
+      {
+        "goal": "glutes",
+        "slot": 2,
+        "day": 4,
+        "status": "started",
+        "direct": [
+          "hip"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "completed": 3
+      },
+      {
+        "goal": "glutes",
+        "slot": 3,
+        "day": 6,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "plan": [
+          "bike",
+          "shoulder",
+          "tri",
+          "pal"
+        ],
+        "completed": 4,
+        "display": "‹Séance 4 · AperçuSalle synthétique glutes · 45 min choisies · ≈ 30 min prévuesTON REPÈRE · Shoulder PressPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.Le coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Saisis la poignée à dro"
+      },
+      {
+        "goal": "legs",
+        "slot": 0,
+        "day": 0,
+        "status": "started",
+        "direct": [
+          "leg",
+          "ham"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 1
+      },
+      {
+        "goal": "legs",
+        "slot": 1,
+        "day": 2,
+        "status": "started",
+        "direct": [
+          "leg",
+          "hip"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip"
+        ],
+        "completed": 2
+      },
+      {
+        "goal": "legs",
+        "slot": 2,
+        "day": 6,
+        "status": "started",
+        "direct": [
+          "leg",
+          "ham",
+          "hip"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "press",
+          "leg",
+          "ham",
+          "hip",
+          "pal"
+        ],
+        "completed": 3,
+        "display": "‹Séance 3 · AperçuSalle synthétique legs · 60 min choisies · ≈ 60 min prévuesTON REPÈRE · Seated Row · tirage horizontalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.Le coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Saisis la"
+      },
+      {
+        "goal": "legs",
+        "slot": 3,
+        "day": 7,
+        "status": "started",
+        "direct": [
+          "leg"
+        ],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "plan": [
+          "bike",
+          "leg",
+          "pal"
+        ],
+        "completed": 4,
+        "display": "‹Séance 4 · AperçuSalle synthétique legs · 60 min choisies · ≈ 26 min prévuesTON REPÈRE · Leg Press · presse à cuissesQuatre séries sont prévues ici : tes deux dernières séances comparables ont été bien tolérées et le volume le permet aujourd’hui. Ta charge n’est pas changée.Prends un repère avec une charge que tu maît"
+      },
+      {
+        "goal": "chest",
+        "slot": 0,
+        "day": 0,
+        "status": "started",
+        "direct": [
+          "press"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 1
+      },
+      {
+        "goal": "chest",
+        "slot": 1,
+        "day": 2,
+        "status": "started",
+        "direct": [
+          "press"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "press",
+          "lat",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip"
+        ],
+        "completed": 2
+      },
+      {
+        "goal": "chest",
+        "slot": 2,
+        "day": 6,
+        "status": "started",
+        "direct": [
+          "press",
+          "pec"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 3,
+        "display": "‹Séance 3 · AperçuSalle synthétique chest · 60 min choisies · ≈ 59 min prévuesTON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.Le coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Saisis la poignée à droite "
+      },
+      {
+        "goal": "chest",
+        "slot": 3,
+        "day": 7,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "plan": [
+          "bike",
+          "pal"
+        ],
+        "completed": 4,
+        "display": "‹Séance 4 · AperçuSalle synthétique chest · 60 min choisies · ≈ 15 min prévuesLe coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Vélo assisCardio6 min›Pallof PressAbdominaux3 séries × 8 rép. par côté›Fermer"
+      },
+      {
+        "goal": "back",
+        "slot": 0,
+        "day": 0,
+        "status": "started",
+        "direct": [
+          "row"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 1
+      },
+      {
+        "goal": "back",
+        "slot": 1,
+        "day": 2,
+        "status": "started",
+        "direct": [
+          "lat"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip"
+        ],
+        "completed": 2
+      },
+      {
+        "goal": "back",
+        "slot": 2,
+        "day": 6,
+        "status": "started",
+        "direct": [
+          "row",
+          "lat"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "lat",
+          "press",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 3,
+        "display": "‹Séance 3 · AperçuSalle synthétique back · 60 min choisies · ≈ 60 min prévuesTON REPÈRE · Seated Row · tirage horizontalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.Le coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Saisis la"
+      },
+      {
+        "goal": "back",
+        "slot": 3,
+        "day": 7,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "plan": [
+          "bike",
+          "pal"
+        ],
+        "completed": 4,
+        "display": "‹Séance 4 · AperçuSalle synthétique back · 60 min choisies · ≈ 15 min prévuesLe coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Vélo assisCardio6 min›Pallof PressAbdominaux3 séries × 8 rép. par côté›Fermer"
+      },
+      {
+        "goal": "shoulders",
+        "slot": 0,
+        "day": 0,
+        "status": "started",
+        "direct": [
+          "shoulder"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "shoulder",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham"
+        ],
+        "completed": 1
+      },
+      {
+        "goal": "shoulders",
+        "slot": 1,
+        "day": 2,
+        "status": "started",
+        "direct": [
+          "rear",
+          "shoulder"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "rear",
+          "shoulder",
+          "lat",
+          "press",
+          "leg",
+          "hip"
+        ],
+        "completed": 2
+      },
+      {
+        "goal": "shoulders",
+        "slot": 2,
+        "day": 6,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "plan": [
+          "bike",
+          "row",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 3,
+        "display": "‹Séance 3 · AperçuSalle synthétique shoulders · 60 min choisies · ≈ 42 min prévuesTON REPÈRE · Seated Row · tirage horizontalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.Le coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Sais"
+      }
+    ]
+  },
+  "candidate": {
+    "sha256": "8dc64b0fa7f7432dafee45a7bfe7651f812043d744073f91f1f3db7cd8b0216a",
+    "observed": [
+      {
+        "goal": "glutes",
+        "slot": 0,
+        "day": 0,
+        "status": "started",
+        "direct": [
+          "hip"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "completed": 1
+      },
+      {
+        "goal": "glutes",
+        "slot": 1,
+        "day": 2,
+        "status": "started",
+        "direct": [
+          "hip"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "completed": 2
+      },
+      {
+        "goal": "glutes",
+        "slot": 2,
+        "day": 4,
+        "status": "started",
+        "direct": [
+          "hip"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "completed": 3
+      },
+      {
+        "goal": "glutes",
+        "slot": 3,
+        "day": 6,
+        "status": "held-then-retried",
+        "direct": [],
+        "warnings": [
+          "Le travail direct des fessiers ne rentre pas dans la durée et le volume récents de ce créneau. La séance fessiers reste à réaliser ; aucun créneau n’est déplacé."
+        ],
+        "plan": [],
+        "completed": 4,
+        "retainedSlot": 3,
+        "retryOffsetDays": 1,
+        "declineUnchanged": true,
+        "supplementalUnadvanced": true,
+        "retriedDirect": [
+          "hip"
+        ],
+        "retryPlan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "hip"
+        ],
+        "display": "‹Séance 4 · AperçuSalle synthétique glutes · 45 min choisiesLe travail direct des fessiers ne rentre pas dans la durée et le volume récents de ce créneau. La séance fessiers reste à réaliser ; aucun créneau n’est déplacé.Fermer"
+      },
+      {
+        "goal": "legs",
+        "slot": 0,
+        "day": 0,
+        "status": "started",
+        "direct": [
+          "leg",
+          "ham"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 1
+      },
+      {
+        "goal": "legs",
+        "slot": 1,
+        "day": 2,
+        "status": "started",
+        "direct": [
+          "leg",
+          "hip"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip"
+        ],
+        "completed": 2
+      },
+      {
+        "goal": "legs",
+        "slot": 2,
+        "day": 6,
+        "status": "started",
+        "direct": [
+          "leg",
+          "ham",
+          "hip"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "press",
+          "leg",
+          "ham",
+          "hip",
+          "pal"
+        ],
+        "completed": 3,
+        "display": "‹Séance 3 · AperçuSalle synthétique legs · 60 min choisies · ≈ 60 min prévuesTON REPÈRE · Seated Row · tirage horizontalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.Le coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Saisis la"
+      },
+      {
+        "goal": "legs",
+        "slot": 3,
+        "day": 7,
+        "status": "started",
+        "direct": [
+          "leg"
+        ],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "plan": [
+          "bike",
+          "leg",
+          "pal"
+        ],
+        "completed": 4,
+        "display": "‹Séance 4 · AperçuSalle synthétique legs · 60 min choisies · ≈ 26 min prévuesTON REPÈRE · Leg Press · presse à cuissesQuatre séries sont prévues ici : tes deux dernières séances comparables ont été bien tolérées et le volume le permet aujourd’hui. Ta charge n’est pas changée.Prends un repère avec une charge que tu maît"
+      },
+      {
+        "goal": "chest",
+        "slot": 0,
+        "day": 0,
+        "status": "started",
+        "direct": [
+          "press"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 1
+      },
+      {
+        "goal": "chest",
+        "slot": 1,
+        "day": 2,
+        "status": "started",
+        "direct": [
+          "press"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "press",
+          "lat",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip"
+        ],
+        "completed": 2
+      },
+      {
+        "goal": "chest",
+        "slot": 2,
+        "day": 6,
+        "status": "started",
+        "direct": [
+          "press",
+          "pec"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 3,
+        "display": "‹Séance 3 · AperçuSalle synthétique chest · 60 min choisies · ≈ 59 min prévuesTON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.Le coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Saisis la poignée à droite "
+      },
+      {
+        "goal": "chest",
+        "slot": 3,
+        "day": 7,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "plan": [
+          "bike",
+          "pal"
+        ],
+        "completed": 4,
+        "display": "‹Séance 4 · AperçuSalle synthétique chest · 60 min choisies · ≈ 15 min prévuesLe coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Vélo assisCardio6 min›Pallof PressAbdominaux3 séries × 8 rép. par côté›Fermer"
+      },
+      {
+        "goal": "back",
+        "slot": 0,
+        "day": 0,
+        "status": "started",
+        "direct": [
+          "row"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "press",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 1
+      },
+      {
+        "goal": "back",
+        "slot": 1,
+        "day": 2,
+        "status": "started",
+        "direct": [
+          "lat"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip"
+        ],
+        "completed": 2
+      },
+      {
+        "goal": "back",
+        "slot": 2,
+        "day": 6,
+        "status": "started",
+        "direct": [
+          "row",
+          "lat"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "row",
+          "lat",
+          "press",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 3,
+        "display": "‹Séance 3 · AperçuSalle synthétique back · 60 min choisies · ≈ 60 min prévuesTON REPÈRE · Seated Row · tirage horizontalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.Le coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Saisis la"
+      },
+      {
+        "goal": "back",
+        "slot": 3,
+        "day": 7,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "plan": [
+          "bike",
+          "pal"
+        ],
+        "completed": 4,
+        "display": "‹Séance 4 · AperçuSalle synthétique back · 60 min choisies · ≈ 15 min prévuesLe coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Vélo assisCardio6 min›Pallof PressAbdominaux3 séries × 8 rép. par côté›Fermer"
+      },
+      {
+        "goal": "shoulders",
+        "slot": 0,
+        "day": 0,
+        "status": "started",
+        "direct": [
+          "shoulder"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "shoulder",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham"
+        ],
+        "completed": 1
+      },
+      {
+        "goal": "shoulders",
+        "slot": 1,
+        "day": 2,
+        "status": "started",
+        "direct": [
+          "rear",
+          "shoulder"
+        ],
+        "warnings": [],
+        "plan": [
+          "bike",
+          "rear",
+          "shoulder",
+          "lat",
+          "press",
+          "leg",
+          "hip"
+        ],
+        "completed": 2
+      },
+      {
+        "goal": "shoulders",
+        "slot": 2,
+        "day": 6,
+        "status": "started",
+        "direct": [],
+        "warnings": [
+          "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+        ],
+        "plan": [
+          "bike",
+          "row",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "completed": 3,
+        "display": "‹Séance 3 · AperçuSalle synthétique shoulders · 60 min choisies · ≈ 42 min prévuesTON REPÈRE · Seated Row · tirage horizontalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.Le coach peut ajuster la séance au lancement. Touche un exercice pour voir ses consignes.Sais"
+      }
+    ]
+  },
+  "broaderGate": "Observed expected non-zero: Priority silently omitted: chest"
+}
