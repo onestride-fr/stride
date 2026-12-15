@@ -2,7 +2,7 @@
 
 Ne pas publier cette branche. Base `b2b2bea11e7b53020045bdaf9f65fb7cd10964c4`.
 HTML exact emballé/public Démo r236 : SHA-256 `316746d85371d7402c496e94766d5f23858485e3d2ee6134058dd3ab9939643f`.
-HTML expérimental généré sur cette base : SHA-256 `61c50af364d1c06d08364b0870139a3ef10290b7bd6df688952dee3e0934853f`.
+HTML expérimental généré sur cette base : SHA-256 `d0fa8fdb9be43303e30d0eb0fa216d0fd9d4c0ad10878d25539a88c2fa1d5b22`.
 La tentative précédente est `bc45c89ca7df437b641572129b39f894e962f266` (r234) ; les quatre ancrages de remplacement restent uniques sur r236. Seuls changent les épingles et l’archivage ; aucun fichier livré n’est remplacé par ce commit.
 
 ## Exécuté sur r236
@@ -19,7 +19,7 @@ export QA_TMP_ROOT="$(mktemp -d)"
 export CHROME_BIN=/chemin/vers/chrome-headless-shell
 export NODE_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules
 H=316746d85371d7402c496e94766d5f23858485e3d2ee6134058dd3ab9939643f
-C=61c50af364d1c06d08364b0870139a3ef10290b7bd6df688952dee3e0934853f
+C=d0fa8fdb9be43303e30d0eb0fa216d0fd9d4c0ad10878d25539a88c2fa1d5b22
 mkdir "$QA_TMP_ROOT/candidate"
 cp -a -- "$BASE/." "$QA_TMP_ROOT/candidate/"
 # Ne pas garder un lien symbolique vers l’index original.
