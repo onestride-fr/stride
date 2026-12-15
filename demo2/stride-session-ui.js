@@ -116,7 +116,7 @@ function strideReuseAtlasPose(root,item){
  return true;
 }
 // Animate only the currently visible exercise artwork; never the muscle silhouettes.
-const stridePoseTracks='.routevisual .stride-mannequin-track,#techdialog .stride-mannequin-track,#strideExerciseInfo .stride-mannequin-track';
+const stridePoseTracks='.routevisual .stride-mannequin-track,#techdialog .stride-mannequin-track,#strideExerciseInfo .stride-mannequin-track,.stride-picker-motion[data-stride-picker-visible="true"]';
 const stridePoseStage='#strideLargeViewer .slv-stage';
 const stridePoseStates=new WeakMap(),stridePosePointers=new Map();
 const stridePoseReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -173,11 +173,12 @@ function strideBindPoseLoop(){
  });
  window.setInterval(()=>{
   if(document.visibilityState!=='visible'||stridePoseReducedMotion.matches||window.visualViewport?.scale>1.03){last=new Set();return}
-  const modal=stridePoseModal(),now=performance.now(),current=new Set();
+  const modal=stridePoseModal(),now=performance.now(),current=new Set();let pickerCycles=0;
   for(const el of document.querySelectorAll(modal?.id==='strideLargeViewer'?stridePoseStage:stridePoseTracks)){
    if(modal&&!modal.contains(el)||!el.clientWidth||!el.getClientRects().length||(!el.stridePoseCycle&&el.children.length<=1))continue;
    const box=el.getBoundingClientRect();
    if(box.bottom<=0||box.top>=window.innerHeight)continue;
+   if(el.matches('.stride-picker-motion')&&pickerCycles++>=3)continue;
    current.add(el);
    const st=stridePoseState(el);
    st.down=[...stridePosePointers.values()].filter(p=>p.el===el).length;
@@ -249,6 +250,59 @@ function strideOpenAvatarExercise(button){
  if(!entry)return;
  strideOpenExerciseGallery(entry.images.map(im=>({src:im.url,pose:im.pose,label:im.label,title:strideExerciseTitle(k)})),Number(button.dataset.avatarIndex)||0,button);
 }
+
+function stridePickerArtwork(k){
+ const title=esc(strideExerciseTitle(k));
+ const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m6 15 4-4 3 3 2-2 3 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+ if(!strideMannequinEntry(k)?.images?.length)return '<span class="stride-picker-no-art" role="img" aria-label="Illustration indisponible : '+title+'">'+icon+'</span>';
+ return '<button class="stride-picker-art" type="button" data-stride-picker-art="'+esc(k)+'" aria-label="Agrandir le mouvement : '+title+'">'+
+  '<span class="stride-picker-motion" aria-hidden="true">'+icon+'</span>'+
+  '<span class="stride-picker-zoom" aria-hidden="true">+</span></button>';
+}
+function strideBindPickerArtwork(root,valid){
+ const stops=[],dialog=root.closest('dialog');
+ const observe=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+  for(const entry of entries)entry.target.stridePickerVisibility?.(entry.isIntersecting&&entry.intersectionRatio>=.2);
+ },{threshold:[0,.2]}):null;
+ root.querySelectorAll('[data-stride-picker-art]').forEach(button=>{
+  const k=button.dataset.stridePickerArt,title=strideExerciseTitle(k),motion=button.querySelector('.stride-picker-motion');
+  const sources=(strideMannequinEntry(k)?.images||[]).map(im=>({src:im.url,pose:im.pose,title,label:im.label,alt:title+' — '+im.label}));
+  if(!sources.length)return;
+  let phase=0,visible=false,started=false;
+  const show=()=>{
+   started=true;
+   const item=sources[phase];motion.dataset.phase=String(phase);
+   if(item.pose){
+    if(!strideReuseAtlasPose(motion.firstElementChild,item))motion.innerHTML=strideAtlasPose(item.src,item.pose,'aria-hidden="true"');
+   }else{
+    let img=motion.querySelector('img');
+    if(!img){
+     motion.textContent='';img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';
+     img.referrerPolicy='no-referrer';
+     img.addEventListener('error',()=>motion.classList.add('stride-picker-legacy-error'));
+     img.addEventListener('load',()=>motion.classList.remove('stride-picker-legacy-error'));motion.append(img);
+    }
+    if(img.getAttribute('src')!==item.src)img.src=item.src;
+   }
+  };
+  motion.stridePickerVisibility=on=>{
+   visible=on;motion.dataset.stridePickerVisible=String(on);
+   if(!on)return;
+   if(!started)show();
+   stridePoseResume(motion);
+  };
+  if(sources.length>1)motion.stridePoseCycle=()=>{
+   if(visible&&valid()){phase=(phase+1)%sources.length;show();}
+  };
+  if(observe)observe.observe(motion);else motion.stridePickerVisibility(true);
+  button.addEventListener('click',()=>{if(valid())strideOpenExerciseGallery(sources,phase,button)});
+  stops.push(()=>{delete motion.stridePickerVisibility;delete motion.stridePoseCycle;});
+ });
+ const stop=()=>{observe?.disconnect();for(const fn of stops)fn();dialog?.removeEventListener('close',stop);};
+ dialog?.addEventListener('close',stop,{once:true});
+ return stop;
+}
+
 function strideOpenExerciseGallery(sources,start=0,trigger=null){
  if(!sources.length)return;
  const existing=document.getElementById('strideLargeViewer');

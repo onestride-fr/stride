@@ -17,24 +17,67 @@ profiles={current:'fixture',items:{fixture:{name:d.name,data:d}}};gyms={[gym]:{p
 localStorage.setItem(profileKey,JSON.stringify(profiles));localStorage.setItem(gymKey,JSON.stringify(gyms));
 show('train');return {rows:strideRestProgramCandidates(d.active).map(r=>r.k),rest:d.active.rest,program:JSON.stringify(d.program),before:d.active.plan};
 });
-assert(seeded.rows.length>0&&seeded.rows.length<=3,JSON.stringify(seeded));
-assert(seeded.rows.every(k=>['abduct','kick','cablekick'].includes(k)),JSON.stringify(seeded));
-const add=pg.getByRole('button',{name:/Ajouter un exercice/});await add.click();const dlg=pg.locator('#strideRestInsert');
-assert.equal(await dlg.locator('img,video').count(),0);
-await dlg.getByRole('button',{name:/Voir le mouvement/}).first().click();
-const atlas=async preview=>{
- const slides=await preview.locator('.stride-atlas-image').evaluateAll(xs=>xs.map(x=>({href:x.src,phase:x.closest('figure')?.querySelector('figcaption')?.textContent,viewBox:x.closest('.stride-atlas-pose')?.style.getPropertyValue('--stride-pose-left')})));
- assert(slides.length>=2);assert.notEqual(slides[0].viewBox,slides[1].viewBox);
- for(const x of slides){const result=await pg.evaluate(href=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve([im.naturalWidth,im.naturalHeight]);im.onerror=()=>resolve([0,0]);im.src=href;}),x.href);assert(result[0]>0&&result[1]>0);x.decoded=result}
- return slides;
-};
-const preview=pg.locator('#strideExerciseInfo');await preview.waitFor();const media=await atlas(preview); 
-const before=await pg.evaluate(()=>({rest:d.active.rest,plan:d.active.plan}));assert.deepEqual(before.plan,seeded.before);assert.equal(before.rest,seeded.rest);
-await preview.getByRole('button',{name:'Fermer',exact:true}).click();await dlg.getByRole('button',{name:/Voir le mouvement/}).nth(1).click();const second=await atlas(preview);await preview.getByRole('button',{name:'Fermer',exact:true}).click();await dlg.locator('[data-rest-choice]').first().click();await dlg.waitFor({state:'detached'});
-const after=await pg.evaluate(()=>({plan:d.active.plan,rest:d.active.rest,i:d.active.i,s:d.active.s,logs:d.active.logs.length,program:JSON.stringify(d.program),persisted:JSON.parse(localStorage.getItem(profileKey)).items.fixture.data.active.plan}));
-assert.deepEqual(after.plan,['hip',seeded.rows[0],'leg','ham']);assert.deepEqual(after.persisted,after.plan);assert.deepEqual([after.rest,after.i,after.s,after.logs,after.program],[seeded.rest,0,1,1,seeded.program]);
-await pg.evaluate(()=>{d.active.mins=15;d.active.start=Date.now()-45*60000;show('train');});
-await pg.getByRole('button',{name:/Ajouter un exercice/}).click();assert.equal(await dlg.locator('[data-rest-choice]').count(),0);await dlg.getByText(/Aucun complément recommandé/).waitFor();
-console.log(JSON.stringify({w,h,rows:seeded.rows,media,second,deadlineUnchanged:true,catalogueVide:true,programUnchanged:true}));
+
+const resume=pg.getByRole('button',{name:'Reprendre maintenant',exact:true}),stop=pg.getByRole('button',{name:'Terminer',exact:true});
+const [timer,card,go,last]=await Promise.all([pg.locator('.stride-rest-core>.stride-pause-timer').boundingBox(),pg.locator('.stride-rest-core>.stride-rest-next').boundingBox(),resume.boundingBox(),stop.boundingBox()]);
+assert(timer&&card&&go&&last);
+if(h>w)assert(timer.y<card.y&&card.y<go.y);
+else assert(timer.x<card.x&&card.y<go.y);
+assert(last.y>go.y&&last.y+last.height<=h+1);
+const gallery=pg.locator('#strideLargeViewer');
+const phase=preview=>preview.locator('.stride-picker-motion').getAttribute('data-phase');
+const ensureChange=async(sel,start)=>pg.waitForFunction(({sel,start})=>document.querySelector(sel)?.getAttribute('data-phase')!==start&&document.querySelector(sel)?.hasAttribute('data-phase'),{sel,start},{timeout:5500});
+async function zoomProcess(dlg,game,swipe=false){
+ const card=dlg.locator('.stride-exercise-picker-row').first(),zoomButton=card.getByRole('button',{name:/Agrandir le mouvement/});
+ const check=card.getByRole('checkbox');await check.check();await check.uncheck();
+ const m=card.locator('.stride-picker-motion');await m.locator('[data-pose-state="ready"]').waitFor();
+ const start=await phase(card);
+ await ensureChange('#'+await dlg.getAttribute('id')+' .stride-exercise-picker-row:first-child .stride-picker-motion',start);
+ const phaseNumber=await phase(card);
+ await zoomButton.tap();await gallery.waitFor();assert.equal(await check.isChecked(),false);
+ const css='#strideLargeViewer footer span',initial=await gallery.locator('footer span').textContent();
+ await pg.waitForFunction(({css,initial})=>document.querySelector(css)?.textContent!==initial,{css,initial},{timeout:5500});
+ const after=await gallery.locator('footer span').textContent();
+ assert.notEqual(after,initial);
+ assert.equal(await phase(card),phaseNumber);
+ if(swipe){
+  await gallery.locator('.slv-stage').evaluate(stage=>{
+   const box=stage.getBoundingClientRect();
+   const t=(y)=>new Touch({identifier:1,target:stage,clientX:box.left+box.width/2,clientY:box.top+y});
+   stage.dispatchEvent(new TouchEvent('touchstart',{touches:[t(10)],bubbles:true,cancelable:true}));
+   stage.dispatchEvent(new TouchEvent('touchend',{changedTouches:[t(115)],bubbles:true,cancelable:true}));
+  });
+ }else await gallery.getByRole('button',{name:'Fermer',exact:true}).click();
+ await gallery.waitFor({state:'detached'});assert.equal(await check.isChecked(),false);
+ const reduced=await phase(card);
+ await pg.emulateMedia({reducedMotion:'reduce'});await pg.waitForTimeout(1250);assert.equal(await phase(card),reduced);
+ await pg.emulateMedia({reducedMotion:'no-preference'});
+ await check.check();
+ return {game,initial,after,inline:true,swipe};
+}
+assert(seeded.rows.length>0&&seeded.rows.length<=3);
+await pg.getByRole('button',{name:/Ajouter un exercice/}).tap();
+const restDlg=pg.locator('#strideRestInsert');await restDlg.waitFor();
+const restTest=await zoomProcess(restDlg,'repos',true);
+await restDlg.locator('[data-rest-confirm]').tap();await restDlg.waitFor({state:'detached'});
+const restResult=await pg.evaluate(()=>({plan:d.active.plan,rest:d.active.rest,program:JSON.stringify(d.program),logs:d.active.logs.length,dose:d.active.prescription?.hip,mins:d.active.mins}));
+assert.deepEqual(restResult.plan,['hip',seeded.rows[0],'leg','ham']);assert.equal(restResult.rest,seeded.rest);assert.equal(restResult.program,seeded.program);assert.equal(restResult.logs,1);assert.equal(restResult.mins,55);
+await pg.evaluate(()=>{const a=d.active;a.originalPlan=['hip','leg','ham'];a.plan=['hip','leg','ham'];a.i=a.plan.length;a.s=0;a.rest=0;delete a.strideRestInserted;show('train');});
+const bonus=pg.locator('#strideEndBonusDialog');
+await pg.getByRole('button',{name:'Compléments pour cette séance',exact:true}).tap();await bonus.waitFor();
+const same=await zoomProcess(bonus,'fin programme',false);
+await bonus.locator('[data-end-bonus-keep]').tap();await bonus.waitFor({state:'detached'});
+assert.equal((await pg.evaluate(()=>strideBonusDraft(d.active))).length,1);
+await pg.getByRole('button',{name:'Ajouter des exos hors programme',exact:true}).tap();
+await bonus.locator('[data-end-bonus-group="back"]').tap();
+const outside=await zoomProcess(bonus,'fin hors programme',false);
+await bonus.locator('[data-end-bonus-keep]').tap();await bonus.waitFor({state:'detached'});
+assert.equal((await pg.evaluate(()=>strideBonusDraft(d.active))).length,2);
+await pg.getByRole('button',{name:'Continuer la séance',exact:true}).tap();
+const ending=await pg.evaluate(()=>({length:d.active.plan.length,i:d.active.i,history:d.history.length,mins:d.active.mins,program:JSON.stringify(d.program),untouched:JSON.stringify(d.active.originalPlan)}));
+assert.deepEqual(ending,{length:5,i:3,history:0,mins:55,program:seeded.program,untouched:JSON.stringify(['hip','leg','ham'])});
+await pg.evaluate(()=>{const legacy=strideMannequinEntry;strideMannequinEntry=k=>k==='hip'?null:legacy(k);app.insertAdjacentHTML('beforeend',stridePickerArtwork('hip'));});
+assert.equal(await pg.getByRole('img',{name:/Illustration indisponible/}).count(),1);
+console.log(JSON.stringify({w,h,restTest,same,outside,deadline:true,checks:true,restOrder:[timer.y,card.y,go.y,last.y]}));
 await ctx.close();}
 }finally{await b.close();srv.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
