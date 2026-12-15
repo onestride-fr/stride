@@ -126,8 +126,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   for(let j=0;j<175&&!d.active&&!document.querySelector('#launchadvice[open]');j++)await wait(15);
   const active=d.active, advice=document.querySelector('#launchadvice[open]')?.textContent||'';
   if(!active){
+   const launchRecheck=!!document.querySelector('#launchadvice [data-stride-recheck-volume]');
+   if(f.recheck&&launchRecheck){now+=21*60000;click('#launchadvice [data-stride-recheck-volume]');const preview=document.querySelector('#strideUpcomingSession[open]');insist(preview?.textContent.includes('Chest Press')&&old===snapshot()&&!d.active,'Launch recheck did not open only fresh preview');recheck.launchReadOnly=true;preview.close();now-=21*60000;}
    insist(advice||alerts.length,'Invalid empty launch');
-   results.push({f,i,expected,notice:advice||alerts.at(-1),recheck,shown,nativeRows,launchRecheck:!!document.querySelector('#launchadvice [data-stride-recheck-volume]'),stateHeld:old===snapshot()});continue;
+   results.push({f,i,expected,notice:advice||alerts.at(-1),recheck,shown,nativeRows,launchRecheck,stateHeld:old===snapshot()});continue;
   }
   insist(JSON.stringify(active.plan)===JSON.stringify(expected.plan),'Current preview and launch plan differed');
   for(const k of active.plan)insist(JSON.stringify(active.prescription[k])===JSON.stringify(expected.details[k]),'Dose differs for '+k);
