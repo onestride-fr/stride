@@ -58,6 +58,8 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     focus:'back',secondary:[],strideOnce:null};
    if(prior)d.history.push(make(24,'lat',65));
    d.program={id,name:'Programme fictif',started:at,completed:0,frequency:3,weeks:8,total:24,focus:'back',secondary:[],sessions:[],changes:[],partialSessions:[],strideWeekdays:[1,3,5]};
+   const tier=sessionKind(d.program,0);
+   d.history.forEach(h=>h.sessionKind=tier);
    profiles={current:'skill-fake',items:{'skill-fake':{name:d.name,data:d}}};
    gyms={[venue]:{present:['bike','row','leg','ham','hip','shoulder','curl','tri','pec','pal','incline','lat','cablelatbar','press'],absent:[]}};
    show('home');
@@ -67,7 +69,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const results=[];
   for(const variant of [{decl:'familiar',prior:false,hit:expected},{decl:'returning',prior:false,hit:'lat'},{decl:'familiar',prior:true,hit:'lat'}]){
    const history=await ev('('+seed.toString()+')('+JSON.stringify(variant)+')');
-   const pre=await ev("({weeks:[0,1,2,3,4,5].map(i=>strideRouteProgramAt(d.program,i,45).plan),home:!!Array.from(document.querySelectorAll('#app button')).find(b=>b.textContent.includes('C’est parti'))})");
+   const pre=await ev("({weeks:[0,1,2,3,4,5].map(i=>{const x=strideRouteProgramAt(d.program,i,45);return {kind:x.kind,plan:x.plan}}),home:!!Array.from(document.querySelectorAll('#app button')).find(b=>b.textContent.includes('C’est parti'))})");
    assert(pre.home,'missing real home launch button '+JSON.stringify(pre));
    await ev("Array.from(document.querySelectorAll('#app button')).find(b=>b.textContent.includes('C’est parti')).click()");
    for(let i=0;i<40&&!await ev('!!d.active');i++)await sleep(100);
@@ -85,7 +87,26 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    const guide=await ev("({opened:document.getElementById('techdialog')?.open,text:document.getElementById('techdialog')?.textContent?.slice(0,450),zero:d.active.logs.length===0})");
    assert(guide.opened&&guide.zero&&guide.text.includes(view.title),'wrong Guide unexpectedly changed the session '+JSON.stringify(guide));
    await ev("document.getElementById('techdialog').close()");
-   results.push({variant,opening:launched.plan,dose:launched.dose[variant.hit],view,trajectoryPreviews:pre.weeks});
+   let replay=null;
+   if(variant.hit==='cablelatbar'){
+    const type=await ev('d.active.sessionKind'),sameTypeLater=pre.weeks.findIndex((x,i)=>i>0&&x.kind===type&&x.plan.includes('cablelatbar'));
+    assert(sameTypeLater>0,'same type not stable in Parcours '+JSON.stringify(pre.weeks));
+    for(let i=0;i<3;i++){
+     await ev("document.getElementById('strideWorkSetAction').click()");
+     const logs=await ev("d.active.logs.filter(z=>z.k==='cablelatbar').map(z=>[z.setNumber,z.kg])");
+     assert.deepEqual(logs,Array.from({length:i+1},(_,k)=>[k+1,15]));
+     const resumed=await ev("(()=>{const b=[...document.querySelectorAll('#app button')].find(x=>x.textContent.trim()==='Reprendre maintenant');if(!b)return false;b.click();return true;})()");
+     assert(resumed,'real rest action missing for set '+i);
+    }
+    // Advance the fixture to the real end screen without performing the other movements. The three logged target sets are native.
+    await ev("d.active.i=d.active.plan.length;d.active.rest=0;show('train');Array.from(document.querySelectorAll('#app button')).find(b=>b.textContent==='Terminer la séance').click()");
+    await ev("document.getElementById('feedbackdialog').querySelector('.stride-feedback-actions button').click()");
+    replay=await ev("(()=>{const h=d.history.find(h=>h.programId===d.program.id);const projected=strideRouteProgramAt(d.program,"+sameTypeLater+",45);return {completed:d.program.completed,journal:h&&{kind:h.sessionKind,close:h.closureKind,original:h.originalPlan,marker:h.originalPrescription?.cablelatbar?.strideQaStationPreference,logs:h.logs.filter(z=>z.k==='cablelatbar').map(z=>[z.setNumber,z.kg])},projected:{kind:projected.kind,plan:projected.plan},i:sameTypeLater};})()");
+    assert.equal(replay.completed,1,JSON.stringify(replay));assert.equal(replay.journal?.close,'finished');
+    assert.equal(replay.journal?.marker,'qa-v1-lat-cable-bar');assert.equal(replay.journal?.kind,type);
+    assert.deepEqual(replay.journal.logs,[[1,15],[2,15],[3,15]]);assert(replay.projected.plan.includes('cablelatbar'),JSON.stringify(replay));
+   }
+   results.push({variant,opening:launched.plan,dose:launched.dose[variant.hit],view,trajectoryPreviews:pre.weeks,replay});
   }
   assert.deepEqual(failures,[],'runtime exceptions');
   console.log(JSON.stringify({expected,results,network:'loopback; fake profiles; cursor seeded for Guide, no performed workouts'},null,2));

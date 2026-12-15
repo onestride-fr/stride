@@ -1,7 +1,7 @@
 name: Coach Salle QA repère maîtrisé r245
 on:
   push:
-    branches: ['coach/qa-station-skill-r245']
+    branches: ['coach/qa-station-skill-r245-stable']
 permissions:
   contents: read
 jobs:
