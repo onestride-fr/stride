@@ -1,0 +1,31 @@
+--- a/demo2/index.html
++++ b/demo2/index.html
+@@ -4890,6 +4890,20 @@
+  if(step.state==='reference')return 'Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.';
+  return 'Garde ta charge tant que les répétitions ou la technique ne sont pas stables.';
+ }
++function strideCurrentGuideDifficultyHold(p,k,dose,step){
++ if(!['reps','load'].includes(step.state)||
++    !p||p!==d.program||!p.id||p.onceKind||p.trial||![2,3].includes(p.frequency)||
++    !['beginner','regular'].includes(d.level)||!['new','returning'].includes(d.strideResistanceExperience)||
++    externalSportFrequency(p)<1||strideAtHome()||strideJunior()||
++    dose?.techniqueGuidance||dose?.techniqueIntro||dose?.replacementBaseline)return false;
++ const a=d.active,gym=gymName();
++ if(!a||a.programId!==p.id||a.gym!==gym||a.once||a.supplemental||a.isSharedWorkout||
++    a.plan?.[a.i]!==k||
++    (a.resumeEvents||[]).some(z=>z.fromGym!==gym||z.toGym!==gym))return false;
++ return (a.logs||[]).some(z=>z.k===k&&z.gym===gym&&z.status==='complete'&&Number.isInteger(z.setNumber)&&z.setNumber>0&&
++   ['hard','pain'].includes(z.feel));
++}
++
+ function strideProgressionCue(p,k,dose){
+  if(!p||p.onceKind||p.trial||strideJunior())return '';
+  if(strideAtHome())return strideHomeProgressionCue(p,k,dose);
+@@ -4910,6 +4924,7 @@
+    return 'Cela fait plus de deux semaines que tu n’as pas noté ce mouvement sur ce poste. Retrouve un repère avec une charge que tu maîtrises, sans chercher à augmenter aujourd’hui.';
+  }
+  if(step.state==='stable_reps')return 'Tes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.';
++ if(typeof strideCurrentGuideDifficultyHold==='function'&&strideCurrentGuideDifficultyHold(p,k,dose,step))return 'Pas de hausse aujourd’hui : garde une marge confortable.';
+  if(step.state==='reps'&&step.afterPlateau)return 'Tes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer '+strideRepsForDisplay(step.target,dose)+' avec la même charge. Rien n’est imposé.';
+  if(step.state==='reps')return 'Si le mouvement reste propre, essaie '+strideRepsForDisplay(step.target,dose)+' avec la même charge. Rien n’est imposé.';
+  if(step.state==='load'&&['progress','build'].includes(cyclePhase(p).phase)&&eventContext(p).factor===1)
