@@ -22,7 +22,7 @@ for(const want of [2,3])for(const budget of [15,20,25,30,45,60,90])for(const cap
  check(total(ans.rows,'sets')<=total(input.baseline,'sets'),'volume');
  check(ans.rows[0].k===input.baseline[0].k&&ans.rows[0].sets===input.baseline[0].sets,'anchor');
  if(!counts.fixture)counts.fixture={want,budget,cap,already,pool,baseline:input.baseline,result:ans};
- for(const fix of [h=>h.gym='changed',h=>h.partial=true,h=>h.shortened=true,h=>h.feedback.stopReason='pain',h=>h.once=true,h=>h.end=now+1000,h=>h.sessionNumber=5,h=>h.resumeEvents=[{fromGym:'other',toGym:'gym'}]]){
+ for(const fix of [h=>h.gym='changed',h=>h.partial=true,h=>h.shortened=true,h=>h.feedback.stopReason='pain',h=>h.once=true,h=>h.end=now+1000,h=>h.sessionNumber=5,h=>h.resumeEvents=[{fromGym:'other',toGym:'gym'}],h=>h.closureKind='interrupted',h=>h.originalPrescription={},h=>h.logs=h.logs.slice(0,1),h=>h.logs=h.logs.map(z=>({...z,status:'partial'}))]){
   const modified=JSON.parse(JSON.stringify(h));fix(modified);check(!lib.chooseComplement({...input,history:[modified]}),'invalid history');counts.hardRefusals++;
  }
 }

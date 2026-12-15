@@ -11,7 +11,7 @@ function recentExposure({history,programId,sessionNumber,venue,now,since,health}
  const matches=history.filter(h=>h?.programId===programId&&h.sessionNumber===sessionNumber&&!h.supplemental&&!h.once&&!h.isSharedWorkout);
  if(matches.length!==1)return null;
  const h=matches[0];
- if(h.sessionKind!=='lowerA'||h.partial||h.shortened||h.cancelled||h.canceled||h.oneOff||h.shared||
+ if(h.sessionKind!=='lowerA'||(h.closureKind&&h.closureKind!=='finished')||h.partial||h.shortened||h.cancelled||h.canceled||h.oneOff||h.shared||
     !Number.isFinite(h.end)||h.end>now||h.end<since||h.end<now-7*86400000||h.gym!==venue||
     h.originalGym&&h.originalGym!==venue||Array.isArray(h.resumeEvents)&&h.resumeEvents.some(x=>x?.fromGym!==venue||x?.toGym!==venue)||
     h.feedback?.stopReason||!['normal','easy'].includes(h.feedback?.difficulty)||h.feedback?.fatigue==='high'||
@@ -25,6 +25,7 @@ function recentExposure({history,programId,sessionNumber,venue,now,since,health}
   if(!Number.isInteger(goal?.sets)||z.setNumber>goal.sets)continue;
   (sets[z.k]??=new Set()).add(z.setNumber);
  }
+ if(Object.values(sets).reduce((n,s)=>n+s.size,0)<2)return null;
  return Object.fromEntries(desired.map(m=>[m,Object.entries(sets).reduce((c,[k,s])=>c+(family.get(k)===m?s.size:0),0)]));
 }
 function chooseComplement({history,programId,sessionNumber,venue,now,since,health,baseline,pool,allocate,allowed}){
