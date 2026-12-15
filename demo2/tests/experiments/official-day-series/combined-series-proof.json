@@ -1,0 +1,17 @@
+{
+  "cases": 180,
+  "three": 32,
+  "two": 70,
+  "beginner": 26,
+  "regular": 0,
+  "strongUntouched": 90,
+  "guards": 7,
+  "example": {
+    "f": 2,
+    "duration": 60,
+    "focus": "balanced"
+  },
+  "uiSaved": true,
+  "previewMatchesStart": true,
+  "witnessUnchanged": true
+}

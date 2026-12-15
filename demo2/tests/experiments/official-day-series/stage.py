@@ -53,13 +53,32 @@ once('function strideSeriesBudget(p,pool,now,opts={}){',code+'\nfunction strideS
 i=s.index('function strideSeriesBudget');j=s.index('function performanceHistory',i)
 t=s[i:j]
 a=" const main=rows.filter(x=>!x.optional);";assert t.count(a)==1
-t=t.replace(a,a+"\n const preference=strideOfficialSeriesMode(p,now,opts);",1)
+t=t.replace(a,a+"\n const preference=opts.seriesPreference===true?strideOfficialSeriesMode(p,now,opts):'auto';",1)
 a=" return rows.filter(x=>x.n).map(x=>({k:x.k,sets:x.n,rest:x.rest,reps:x.reps,minutes:cost(x.n,x.rest),optional:x.optional}));"
-b=""" if(preference==='two')for(const row of main)if(row.n>2)assign(row,2-row.n);
+b=""" if(preference==='two')for(const row of main)if(row.n>2)row.preferenceN=2;
  if(preference==='three'){
   const anchor=main.find(row=>row.n===2&&fits(row,1)&&strideOfficialQualifiedThird(p,row.k,now));
-  if(anchor)assign(anchor,1);
+  if(anchor)anchor.preferenceN=3;
  }
+ return rows.filter(x=>x.n).map(x=>({k:x.k,sets:x.n,rest:x.rest,reps:x.reps,minutes:cost(x.n,x.rest),optional:x.optional,
+  ...(x.preferenceN?{preferenceN:x.preferenceN,preferenceMinutes:cost(x.preferenceN,x.rest)}:{})}));
+ """
+assert t.count(a)==1;t=t.replace(a,b,1);s=s[:i]+t+s[j:]
+i=s.index('function coachPrescription(');j=s.index('function recoveryAlternative',i)
+t=s[i:j]
+g="for(const row of strideSeriesBudget(p,pool,now,{counts,recent,factor,protectRecent,strength,chooseTraining,budget:"
+assert t.count(g)==1
+t=t.replace(g,"const seriesPreferences=[];\n"+g.replace('budget:','seriesPreference:true,budget:'),1)
+a=":'Garde 2–3 répétitions en réserve, sans dégrader la technique.')}"
+b=":'Garde 2–3 répétitions en réserve, sans dégrader la technique.');if(row.preferenceN)seriesPreferences.push(row)}"
+assert t.count(a)==1;t=t.replace(a,b,1)
+a="if(remaining>=8)warnings.push"
+b="""// Apply the optional dose after the original plan, cardio and time are known.
+for(const row of seriesPreferences){
+ const dose=details[row.k],change=row.preferenceMinutes-row.minutes;
+ if(!dose||dose.sets!==row.sets||change>remaining)continue;
+ dose.sets=row.preferenceN;dose.minutes=row.preferenceMinutes;remaining-=change;
+}
 """+a
 assert t.count(a)==1;t=t.replace(a,b,1);s=s[:i]+t+s[j:]
 once("+themeField('profiletheme',d.theme)+'<label>Photo de profil", "+themeField('profiletheme',d.theme)+strideOfficialSeriesField()+'<label>Photo de profil")

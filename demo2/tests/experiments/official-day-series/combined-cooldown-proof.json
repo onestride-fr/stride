@@ -1,0 +1,68 @@
+{
+  "scenarios": [
+    {
+      "kind": "complete",
+      "status": "complete",
+      "completed": 3,
+      "total": 2,
+      "active": false,
+      "other": true,
+      "prior": true,
+      "cooldown": {
+        "status": "partial",
+        "actual": 46,
+        "target": 180,
+        "reasons": [
+          "Retour au calme passé (facultatif)"
+        ]
+      },
+      "journalLabel": true,
+      "optionalLabel": true,
+      "oldSkip": false
+    },
+    {
+      "kind": "partial",
+      "status": "partial",
+      "completed": 2,
+      "total": 2,
+      "active": false,
+      "other": true,
+      "prior": true,
+      "cooldown": {
+        "status": "skipped",
+        "actual": 0,
+        "target": 180,
+        "reasons": [
+          "Retour au calme passé (facultatif)"
+        ]
+      },
+      "journalLabel": true,
+      "optionalLabel": true,
+      "oldSkip": false
+    },
+    {
+      "kind": "cancelled",
+      "status": "cancelled",
+      "completed": 2,
+      "total": 2,
+      "active": false,
+      "other": true,
+      "prior": true,
+      "cooldown": {
+        "status": "skipped",
+        "actual": 0,
+        "target": 180,
+        "reasons": [
+          "Retour au calme passé (facultatif)"
+        ]
+      },
+      "journalLabel": true,
+      "optionalLabel": true,
+      "oldSkip": false
+    }
+  ],
+  "nativeButtons": true,
+  "baseline": false,
+  "chromiumOnly": true,
+  "externalRequests": "blocked"
+}

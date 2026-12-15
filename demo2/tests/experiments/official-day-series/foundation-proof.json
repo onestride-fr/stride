@@ -1,0 +1,367 @@
+{
+  "results": [
+    {
+      "f": 2,
+      "level": "beginner",
+      "focus": "balanced",
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "calf",
+        "pal"
+      ],
+      "sets": [
+        [
+          "bike",
+          1
+        ],
+        [
+          "press",
+          2
+        ],
+        [
+          "row",
+          2
+        ],
+        [
+          "curl",
+          2
+        ],
+        [
+          "leg",
+          2
+        ],
+        [
+          "ham",
+          2
+        ],
+        [
+          "calf",
+          2
+        ],
+        [
+          "pal",
+          2
+        ]
+      ]
+    },
+    {
+      "f": 2,
+      "level": "beginner",
+      "focus": "muscle",
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "calf",
+        "pal"
+      ],
+      "sets": [
+        [
+          "bike",
+          1
+        ],
+        [
+          "press",
+          2
+        ],
+        [
+          "row",
+          2
+        ],
+        [
+          "curl",
+          2
+        ],
+        [
+          "leg",
+          2
+        ],
+        [
+          "ham",
+          2
+        ],
+        [
+          "calf",
+          2
+        ],
+        [
+          "pal",
+          2
+        ]
+      ]
+    },
+    {
+      "f": 2,
+      "level": "regular",
+      "focus": "balanced",
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham"
+      ],
+      "sets": [
+        [
+          "bike",
+          1
+        ],
+        [
+          "press",
+          3
+        ],
+        [
+          "row",
+          3
+        ],
+        [
+          "curl",
+          3
+        ],
+        [
+          "leg",
+          3
+        ],
+        [
+          "ham",
+          3
+        ]
+      ]
+    },
+    {
+      "f": 2,
+      "level": "regular",
+      "focus": "muscle",
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham"
+      ],
+      "sets": [
+        [
+          "bike",
+          1
+        ],
+        [
+          "press",
+          3
+        ],
+        [
+          "row",
+          3
+        ],
+        [
+          "curl",
+          3
+        ],
+        [
+          "leg",
+          3
+        ],
+        [
+          "ham",
+          3
+        ]
+      ]
+    },
+    {
+      "f": 3,
+      "level": "beginner",
+      "focus": "balanced",
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "calf",
+        "pal"
+      ],
+      "sets": [
+        [
+          "bike",
+          1
+        ],
+        [
+          "press",
+          2
+        ],
+        [
+          "row",
+          2
+        ],
+        [
+          "curl",
+          2
+        ],
+        [
+          "leg",
+          2
+        ],
+        [
+          "ham",
+          2
+        ],
+        [
+          "calf",
+          2
+        ],
+        [
+          "pal",
+          2
+        ]
+      ]
+    },
+    {
+      "f": 3,
+      "level": "beginner",
+      "focus": "muscle",
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "calf",
+        "pal"
+      ],
+      "sets": [
+        [
+          "bike",
+          1
+        ],
+        [
+          "press",
+          2
+        ],
+        [
+          "row",
+          2
+        ],
+        [
+          "curl",
+          2
+        ],
+        [
+          "leg",
+          2
+        ],
+        [
+          "ham",
+          2
+        ],
+        [
+          "calf",
+          2
+        ],
+        [
+          "pal",
+          2
+        ]
+      ]
+    },
+    {
+      "f": 3,
+      "level": "regular",
+      "focus": "balanced",
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham"
+      ],
+      "sets": [
+        [
+          "bike",
+          1
+        ],
+        [
+          "press",
+          3
+        ],
+        [
+          "row",
+          3
+        ],
+        [
+          "curl",
+          3
+        ],
+        [
+          "leg",
+          3
+        ],
+        [
+          "ham",
+          3
+        ]
+      ]
+    },
+    {
+      "f": 3,
+      "level": "regular",
+      "focus": "muscle",
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham"
+      ],
+      "sets": [
+        [
+          "bike",
+          1
+        ],
+        [
+          "press",
+          3
+        ],
+        [
+          "row",
+          3
+        ],
+        [
+          "curl",
+          3
+        ],
+        [
+          "leg",
+          3
+        ],
+        [
+          "ham",
+          3
+        ]
+      ]
+    }
+  ],
+  "guards": [
+    "existing",
+    "active",
+    "minor",
+    "sports",
+    "absent",
+    "elsewhere",
+    "medical",
+    "historical",
+    "legacy-started"
+  ]
+}

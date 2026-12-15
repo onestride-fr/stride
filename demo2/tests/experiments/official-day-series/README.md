@@ -17,3 +17,22 @@ multiappareil ni un iPhone physique. Le format de sauvegarde distante est
 distinct ; ne pas promettre la persistance de cette nouvelle préférence sur un
 autre appareil sans preuve. La mise à jour des programmes non commencés,
 la complémentarité et le retour au calme font l’objet de lots distincts.
+
+## Ensemble de répétition (non publiable automatiquement)
+1. À partir du HTML figé hors ligne, utiliser foundation-stage.py pour un
+   premier fichier sous un dossier séparé candidate/ (autres fichiers d'app
+   copiés hors ligne). N'introduit jamais le nouveau marqueur dans un programme
+   déjà commencé, ne modifie aucune date, aucun objectif ni aucune séance.
+2. Appliquer stage.py au premier fichier vers une deuxième copie
+   candidate/. Le choix des séries vient après le calcul du cardio : le
+   réglage « deux » ne déclenche pas l'ajout d'un tapis en fin de séance et le
+   réglage « trois » ne remplace ni le cardio ni les exercices déjà prévus.
+3. Appliquer le stage.cjs du commit séparé
+   9f3027920b9668b9608850fa2f39cb51520eab9e au HTML intermédiaire. Les preuves
+   Chromium combinées dans ce dossier concernent le résultat exact dont le SHA
+   est d680859ace357580d289a145bd5e816e36bc02653540ea2e7b79766150336623.
+Pas de changement des fichiers gelés, de la version, des caches ou de la
+sauvegarde en ligne. L'effet est limité aux profils éligibles, notamment sans
+sport extérieur déclaré dans cette version. Tester séparément l'extension
+d'activité habituelle et la persistance des préférences avant inclusion, puis
+montée de version/cache, tests physiques si disponibles, et accord explicite.
