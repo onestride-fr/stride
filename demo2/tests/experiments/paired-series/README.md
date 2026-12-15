@@ -162,3 +162,10 @@ valider : expérience sur téléphone réel et aux grandes tailles de texte,
 persistance d’un refus sur rechargement, intégration des écritures/synchronisation
 sur vrais comptes et décision du Coach au moment de la programmation. Ceci
 reste un prototype pour données fictives, non activé sur la Démo.
+
+### r224 : le choix du parcours classique reste après rechargement
+Fixture ancrée sur les ressources de la Démo 1.0.171 r224, Coach 0.3.120. Lancer `python3 build-native-fixture.py SOURCES_R224 COPIE_LOCALE_R224` après avoir copié les ressources publiques intactes (y compris les fichiers du cache de base) dans le dossier cible. Le JavaScript de cette fixture refuse tout hôte hors boucle locale. Exécuter `native-fixture.test.cjs COPIE_LOCALE_R224` depuis un répertoire où Chromium est installé au chemin prévu dans le script.
+
+Le refus volontaire est stocké atomiquement dans la séance active de la fixture, sans écrasement du journal, des séries ou de la prescription. Un double clic n’écrit qu’une fois. Recharger hors ligne revient directement aux séries séparées ; une autre séance éligible propose de nouveau le choix. Si le stockage échoue, l’utilisateur peut continuer immédiatement en séries séparées dans l’onglet sans écriture partielle ; le choix n’est alors pas garanti après un rechargement. Les mêmes tests ont rejoué la progression, les 19 entrées d’une séance complète et les 18 du parcours après remplacement, sans doublon.
+
+Toutes les données de test sont fictives. Aucun service réel, téléphone, données client, publication, ni nouvelle technique activée sur la Démo. Restent notamment la prescription automatique, le texte très agrandi, les téléphones réels et une stratégie de synchronisation réelle avant toute activation.

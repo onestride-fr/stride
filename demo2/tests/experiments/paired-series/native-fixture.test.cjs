@@ -7,7 +7,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function seed(skipWarmup=true){
  const now=Date.now(),gym='Salle fictive',settings={};
  gyms[gym]={present:['bike','walkmill','pal','dead','leg','ham','hip','dbshoulder','dblateral','hammercurl','triext','dbpress','dbrow'],absent:['press','row','lowrow','cablepress']};
- d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings,active:null,focus:'muscle',secondary:[],level:'advanced',preferredFrequency:2,birthDate:'1988-01-01',gym,coachScreen:'none',lastDuration:60,readiness:[],strideGymConfirmed:true,strideGoalsConfirmed:true};
+ d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings,gymSettings:{[gym]:{dbpress:{note:'',values:{}}}},active:null,focus:'muscle',secondary:[],level:'advanced',preferredFrequency:2,birthDate:'1988-01-01',gym,coachScreen:'none',lastDuration:60,readiness:[],strideGymConfirmed:true,strideGoalsConfirmed:true};
  profiles={current:'pair-fixture',items:{'pair-fixture':{id:'pair-fixture',name:d.name,data:d},witness:{name:'Témoin fictif',data:{history:[]}}}};
  const p=strideProgramDraft(8,2,null,now-21*86400000,'native-cycle');p.completed=4;d.program=p;
  const before=coachPrescription(60,p,now);
@@ -79,8 +79,8 @@ async function seed(skipWarmup=true){
  await wait("caches.match('./stride-pair-native-fixture.js?v=1').then(Boolean)");
  let baseline=await ev('('+seed.toString()+')()');
  await wait("!!document.querySelector('[data-stride-pair-offer]')");
- const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.116';persistProfiles();show('train');return same;})()");
- const r218Protected=await ev("(()=>{d.active.coachRevision='0.3.114';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.116';persistProfiles();show('train');return same;})()");
+ const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.120';persistProfiles();show('train');return same;})()");
+ const r218Protected=await ev("(()=>{d.active.coachRevision='0.3.114';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.120';persistProfiles();show('train');return same;})()");
  assert(r218Protected);
  assert.equal(oldProtected,true);
  const admissionViewports=[];
@@ -94,10 +94,32 @@ async function seed(skipWarmup=true){
  await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  const stock=await ev('JSON.stringify(pairNativeFixture.get())');
  assert(await ev("!!document.querySelector('[data-stride-pair-decline]')&&!d.active.coachPair"));
+ // First make storage unavailable: refusal must still go to the
+ // classic interface without rewriting any records.
+ await ev('window.pairFailWrite=true');
  await press('[data-stride-pair-decline]');
+ await wait("!!document.getElementById('strideWorkSetAction')&&!document.querySelector('[data-stride-pair-offer]')");
  assert.equal(await ev('JSON.stringify(pairNativeFixture.get())'),stock);
- await ev('pairNativeFixture.refresh()');
- assert(await ev("!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction')"));
+ await ev('window.pairFailWrite=false');
+ await clk(1200);
+ baseline=await ev('('+seed.toString()+')()');
+ await wait("!!document.querySelector('[data-stride-pair-decline]')");
+ const beforeDecline=JSON.parse(await ev('JSON.stringify(pairNativeFixture.get())'));
+ const persistedBefore=await ev('pairNativeFixture.backupWitness().length');
+ await ev("(()=>{const button=document.querySelector('[data-stride-pair-decline]');button.click();button.click()})()");
+ await wait("!!document.getElementById('strideWorkSetAction')&&!document.querySelector('[data-stride-pair-offer]')");
+ const afterDecline=JSON.parse(await ev('JSON.stringify(pairNativeFixture.get())'));
+ assert.deepEqual(afterDecline,{...beforeDecline,active:{...beforeDecline.active,pairOfferDeclined:true}});
+ assert.equal(await ev('pairNativeFixture.backupWitness().length'),persistedBefore+1);
+ // Replay the declined choice offline after a real browser reload.
+ offline=true;
+ await ask('Page.reload');
+ await wait("document.readyState==='complete'&&typeof pairNativeFixture==='object'&&d.active?.pairOfferDeclined===true");
+ await ev("show('train')");
+ await wait("!!document.getElementById('strideWorkSetAction')&&!document.querySelector('[data-stride-pair-offer]')");
+ assert.deepEqual(JSON.parse(await ev('JSON.stringify(pairNativeFixture.get())')),afterDecline);
+ offline=false;
+ await clk(1200);
  baseline=await ev('('+seed.toString()+')()');
  await wait("!!document.querySelector('[data-stride-pair-offer]')");
  // Hold the real profile write lock. While the confirmation is queued, a
@@ -460,6 +482,6 @@ async function seed(skipWarmup=true){
  assert.deepEqual(await ev('d.history.at(-1).logs'),full.logs);
  const fullMixedProof={moves:fullSeed.plan.length,ordinary:distinctOrdinary.size,logs:full.logs.length,pairLogs:repeated.length,programAdvancedOnce:true,journalReload:true,status:full.status,restAfterPair};
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,declineOfflineReload:true,declineStorageFailureClassic:true,declineNextWorkoutEligible:true,oneClickOneSet:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});

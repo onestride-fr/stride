@@ -1,5 +1,5 @@
 'use strict';
-// Bound by build-native-fixture.py to the real r220 page, localhost only.
+// Bound by build-native-fixture.py to the real r224 page, localhost only.
 const {install}=require('./native-fixture-runtime.cjs');
 const active=()=>d.active;
 const ownProfile=()=>profiles.current==='pair-fixture';
@@ -41,7 +41,7 @@ const runtime={
      a.occupiedGroupStage?.press)return null;
   const dose=strideReplacementDose('dbpress','press',a.prescription.dbpress,a.s);
   return dose?{key:'press',dose}:null;
- },ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.116'&&
+ },ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.120'&&
   !active().pairLeftAt&&['dbpress','dbrow'].every(k=>eligible(k,'attach',active())),
  context(a,station){
   return {now:Date.now(),program:d.program,history:d.history,dayKey:localDay,healthEvidence:strideHistoryHealthSignal,

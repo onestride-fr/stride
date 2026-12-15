@@ -1,8 +1,9 @@
 from pathlib import Path
 from hashlib import sha256
-w=Path('coach2/pair-prototype')
-stage=w/'native-stage'
-branch=w/'branch'
+import sys
+branch=Path(__file__).parent
+public=Path(sys.argv[1])
+stage=Path(sys.argv[2])
 modules=['pair-machine','session-adapter','pair-controller','pair-screen','live-fixture-bridge','pair-admission','native-fixture-runtime','native-fixture-entry']
 def save(name,text):
  p=stage/name
@@ -26,8 +27,8 @@ bundle+=""" };
 })();
 """
 save('stride-pair-native-fixture.js',bundle)
-html_source=(w/'r220/index.html').read_bytes()
-assert sha256(html_source).hexdigest()=='9cd4936f8edac1282ac42de7d582c6e81d687fbaeb955b0a0beff9a706b0c60b'
+html_source=(public/'index.html').read_bytes()
+assert sha256(html_source).hexdigest()=='ac017e76e403dd8714372c522d7d094b8cdcc7fee1a3108454da3793a71598a9'
 base=html_source.decode()
 assert base.count('</body>')==1
 style='''<style>
@@ -77,9 +78,9 @@ background:conic-gradient(currentColor calc(var(--pair-remaining,1)*1turn),trans
 .stride-pair-live button[hidden]{display:none}
 </style>'''
 save('index.html',base.replace('</body>',style+'<script src="./stride-pair-native-fixture.js?v=1"></script></body>'))
-sw_source=(w/'r220/sw.js').read_bytes()
-assert sha256(sw_source).hexdigest()=='2d8c3521ba91892a5e6c8e4fc9ca73d22938de8c5803371b9d86f6b0cce0d0ee'
+sw_source=(public/'sw.js').read_bytes()
+assert sha256(sw_source).hexdigest()=='64592226fdd385d8118c84ef4b79ae0031fbcafb7df4c509737b27a4978dd94a'
 sw=sw_source.decode()
 a="const core=['./','./index.html',"
-assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.167-r220-catalogue-5')==1
-save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.167-r220-catalogue-5','stride-demo-current-pair-native-test'))
+assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.171-r224-catalogue-5')==1
+save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.171-r224-catalogue-5','stride-demo-current-pair-native-test'))

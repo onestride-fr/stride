@@ -17,7 +17,7 @@ function install(storeAPI, runtime){
  }
  const keyFor=a=>JSON.stringify([a.start,a.gym,a.programId]);
  function candidate(active,station=null,workoutId='preview-no-write'){
-  if(!own()||!active||!runtime.ready()||declined===keyFor(active))return null;
+  if(!own()||!active||!runtime.ready()||(active.pairOfferDeclined===true||declined===keyFor(active)))return null;
   const context=runtime.context(active,station||stationContext(active));
   if(!context||context.now==null)return null;
   return requestPair(active,{...context,optIn:true,workoutId});
@@ -32,9 +32,19 @@ function install(storeAPI, runtime){
   const decline=document.createElement('button');decline.type='button';decline.textContent='Garder mes séries séparées';
   decline.dataset.stridePairDecline='';
   const status=document.createElement('small');status.setAttribute('role','status');
-  decline.onclick=()=>{
-   if(admitting||!own()||runtime.active()!==active)return;
-   declined=keyFor(active);mountPage(stock);
+  decline.onclick=async()=>{
+   if(admitting||!own()||!box.isConnected||runtime.active()!==active)return;
+   const remember=keyFor(active),rev=store.read();
+   admitting=true;ready.disabled=true;decline.disabled=true;
+   // Persist only the choice for this active workout, under the same lock
+   // as acceptance and series logging. Never overwrite another tab.
+   try{
+    if(rev)await store.compareAndSet(rev.version,{...rev.active,pairOfferDeclined:true},live=>
+      own()&&box.isConnected&&runtime.active()===live&&!live.coachPair&&!live.coachPairReview&&keyFor(live)===remember);
+   }catch{}finally{admitting=false;}
+   // Classic mode is always granted for this tab, even without storage.
+   declined=remember;
+   if(own()&&box.isConnected)mountPage(stock);
   };
   ready.onclick=async()=>{
    if(admitting||!own()||!box.isConnected||runtime.active()!==active)return;
