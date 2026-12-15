@@ -1,0 +1,6 @@
+0a5878b5eb3ba933ebd8a2b8a1c1d0b1b76f84252f7f56f75424af4acda289a6  ./README.md
+3100a7920f22a46424753b4fb9d30a62fee097a64af3652b6aac990fdad781ed  ./coach-salle-replacement-guidance.patch
+c6ea17110442b9a29d9430d0d43d34991d0f84274090c80dd1a3649ad1fc6190  ./logs/chromium-control.log
+0464159bac9dfe3569c1d0f802dac933c7a73aab1494474d47fe2d2f36710a63  ./logs/chromium-fixed.log
+4595b3dd411743623dfc746f85d3c554bb086a67411c0ae63b4b604cec2cb83b  ./logs/html.sha256
+9da5b45b6c28d399da6c145799a58967b69d8791de2aeeb1d5856b2719a3e123  ./replacement-native.py
