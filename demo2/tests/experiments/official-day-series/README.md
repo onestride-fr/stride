@@ -36,3 +36,18 @@ sauvegarde en ligne. L'effet est limité aux profils éligibles, notamment sans
 sport extérieur déclaré dans cette version. Tester séparément l'extension
 d'activité habituelle et la persistance des préférences avant inclusion, puis
 montée de version/cache, tests physiques si disponibles, et accord explicite.
+
+## Répétition plus large 1.2.17 r77, non publiée
+Après foundation-stage.py et avant stage.py, appliquer outside-stage.py dans
+un autre dossier candidate. Ce signal est limité à une activité extérieure
+déclarée une à deux fois et à un contexte neutre, sans objectif sport/épreuve,
+repli si salle, restriction, fatigue ou activité enregistrée incompatible.
+L'agrégat d'essai non versionné a pour SHA-256
+33a1e98391a13f0064880e4324112fdc19453a648535f896a354a2e3a14cb1e6. Après avoir
+copié ses fichiers dans une autre racine rehearsal-r77, utiliser
+rehearsal-pack.py pour préparer localement les six ressources. Ne pas publier.
+Les preuves exactes sont dans les deux rapports r77. Ni le réel programme
+personnel, ni iOS physique, ni la persistance du réglage par la sauvegarde
+connectée n'ont été validés. Candidats fessiers, bisets avancés et progression
+n'appartiennent pas à cet agrégat. Les changements bénéfiques ne sont pas
+universels pour les objectifs prioritaires haut/fessiers.
