@@ -10,7 +10,7 @@ const identical=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const calcWeek=(ss,m,indirect)=>ss.reduce((n,s)=>n+nonTimed(s).reduce((p,k)=>p+(indirect?(muscleCredits(k)[m]||0):Number(muscleFor(k)===m))*s.details[k].sets,0),0);
 function choose(ctx,mins,slots){
  const Q=window.qaGlute,base=Q.simulate(ctx,mins,slots),f=ctx.program.frequency;
- const metrics={scope:0,structure:0,matching:0,calendar:0,proposed:0,rejectNative:0,rejectFollowon:0,dose:0,anchor:0,safety:0,duration:0,accepted:0};
+ const metrics={scope:0,structure:0,matching:0,calendar:0,proposed:0,rejectNative:0,rejectFollowon:0,dose:0,anchor:0,safety:0,duration:0,accepted:0,noPushDonor:0,noPullDonor:0,coreAbsentOnLower:0,coreAlreadyInDonor:0,sameCoreBoth:0,unmatchedDose:0,alreadyRecall:0};
  const sig=JSON.stringify(ctx);
  if(!base)return {why:'stock_invalid',metrics};
  const plans=base.results,mask={plans,metrics};
@@ -22,11 +22,14 @@ function choose(ctx,mins,slots){
  const extras=r=>nonTimed(donor).filter(k=>upper(k)===r&&k!==first(donor,r)&&confirmed(k));
  const accessories=i=>nonTimed(plans[i]).filter(k=>muscleFor(k)==='core'&&!strideCompound(k)&&confirmed(k));
  const proposals=[];
+ if(!extras('push').length)metrics.noPushDonor++;
+ if(!extras('pull').length)metrics.noPullDonor++;
+ if(low.some(i=>accessories(i).length===0))metrics.coreAbsentOnLower++;
  for(const p of extras('push'))for(const q of extras('pull'))for(const rev of [0,1]){
   const a=low[rev],b=low[1-rev];
-  if(nonTimed(plans[a]).some(k=>upper(k)==='push')||nonTimed(plans[b]).some(k=>upper(k)==='pull'))continue;
+  if(nonTimed(plans[a]).some(k=>upper(k)==='push')||nonTimed(plans[b]).some(k=>upper(k)==='pull')){metrics.alreadyRecall++;continue;}
   for(const z of accessories(a))for(const w of accessories(b)){
-   if(z===w||donor.plan.includes(z)||donor.plan.includes(w)||dose(donor,p)[0]!==dose(plans[a],z)[0]||dose(donor,q)[0]!==dose(plans[b],w)[0])continue;
+   if(z===w){metrics.sameCoreBoth++;continue;} if(donor.plan.includes(z)||donor.plan.includes(w)){metrics.coreAlreadyInDonor++;continue;} if(dose(donor,p)[0]!==dose(plans[a],z)[0]||dose(donor,q)[0]!==dose(plans[b],w)[0]){metrics.unmatchedDose++;continue;}
    proposals.push({p,q,z,w,a,b});
   }
  }
