@@ -1,0 +1,71 @@
+=== coach-force-rotation
+Cadence : 2 témoins stables, 16 retours au contrôle prudent.
+=== coach-complementary-phase
+Phases complémentaires : 18 contrôles de périmètre, journal et non-régression des exercices principaux.
+=== coach-local-consolidation
+✔ real change: one fewer set, no changed inputs (2.829983ms)
+✔ fatigueSeule (0.287224ms)
+✔ effortSeul (0.16965ms)
+✔ reglageDifferent (0.205032ms)
+✔ lieuDifferent (0.1968ms)
+✔ chargeDifferent (0.202649ms)
+✔ tentativePartielle (0.147127ms)
+✔ douleur (0.301725ms)
+✔ douleurSerie (0.217771ms)
+✔ historiqueAncien (0.276448ms)
+✔ memeJour (0.19702ms)
+✔ autreRole (0.116662ms)
+✔ cycleDifferent (0.103413ms)
+✔ objectifModifie (0.090834ms)
+✔ seriesDejaAllegees (0.118255ms)
+✔ deuxSeries (0.12884ms)
+✔ unilaterale (0.307694ms)
+✔ chargeAssistee (0.116782ms)
+✔ serieIncomplete (0.096012ms)
+✔ noFeedback (0.099056ms)
+✔ the Coach rule is loaded in the page and kept by the offline worker (23.973802ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.915262
+=== coach-resistance-experience
+✔ deux réalisations comparables ouvrent la prescription habituelle sans changer le niveau (2.277688ms)
+✔ le silence ne déduit rien (0.167437ms)
+✔ pas_historique (0.235587ms)
+✔ une_exposition (0.151143ms)
+✔ lieu_non_confirme (0.411026ms)
+✔ lieu_different (0.832848ms)
+✔ ancienne_seance_interrompue (0.285621ms)
+✔ ressenti_difficile (0.690568ms)
+✔ sous_la_cible (0.267204ms)
+✔ cible_non_connue (0.270339ms)
+✔ retour_apres_pause (0.150542ms)
+✔ exercice_remplace (0.171142ms)
+✔ serie_non_comparable (0.167557ms)
+✔ série_non_validée (0.130282ms)
+✔ des séries courtes déjà prescrites et maîtrisées ne renvoient pas en introduction technique (2.306051ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.445045
+=== coach-gym-intro
+✔ explicit lifting experience is independent of general sporting level (1.480573ms)
+✔ all weekday subsets at five and six slots are deterministic and optimally spaced with a training start (19.39816ms)
+✔ the same rhythm helper is loaded and cached by the Demo shell (16.699905ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 181.248459
+ALL EXTRA WORKFLOW SUITES PASS
