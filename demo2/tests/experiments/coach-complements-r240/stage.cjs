@@ -41,7 +41,8 @@ edit(anchor,`function strideQaComplementTrade(p,kind,mins,now,opts,context,basel
     !Array.isArray(h.logs))return null;
  const performed=h.logs.filter(z=>z?.k===old),required=h.originalPrescription?.[old]?.sets;
  if(!Number.isInteger(required)||required<2||required>4||performed.length!==required||!performed.every(z=>
-   z.gym===venue&&['normal','easy'].includes(z.feel)&&z.status==='complete'&&Number.isInteger(z.reps)&&z.reps>0&&
+   z.gym===venue&&['normal','easy'].includes(z.feel)&&z.status==='complete'&&strideIsMemorySet(z,old)&&
+   Number.isFinite(z.date)&&z.date>=h.start&&z.date<=h.end&&
    Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=required)||
    new Set(performed.map(z=>z.setNumber)).size!==required)return null;
  const order=pool.filter(k=>k!==alt).map(k=>k===old?alt:k);
