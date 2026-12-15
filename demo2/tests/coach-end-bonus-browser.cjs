@@ -48,7 +48,7 @@ const srv=http.createServer((req,res)=>{
   await firstPreview.click();await pg.locator('#strideExerciseInfo').waitFor({state:'visible'});
   await pg.keyboard.press('Escape');await pg.locator('#strideExerciseInfo').waitFor({state:'hidden'});
   await inside().first().check();assert.deepEqual(await state(),start);
-  await dialog.getByRole('button',{name:'Retour au bilan',exact:true}).click();
+  await dialog.locator('[data-end-bonus-close]').last().click();
   await open();assert.equal(await inside().first().isChecked(),false);
   await inside().first().check();await inside().nth(1).check();
   await dialog.getByRole('button',{name:'Garder mes choix'}).click();
