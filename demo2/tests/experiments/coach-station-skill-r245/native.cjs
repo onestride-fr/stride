@@ -105,6 +105,44 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     assert.equal(replay.completed,1,JSON.stringify(replay));assert.equal(replay.journal?.close,'finished');
     assert.equal(replay.journal?.marker,'qa-v1-lat-cable-bar');assert.equal(replay.journal?.kind,type);
     assert.deepEqual(replay.journal.logs,[[1,15],[2,15],[3,15]]);assert(replay.projected.plan.includes('cablelatbar'),JSON.stringify(replay));
+    const guarded=await ev("(()=>{const j=d.history.find(h=>h.programId===d.program.id),mark=j.originalPrescription.cablelatbar.strideQaStationPreference,index="+sameTypeLater+",origin=d.gym,other='Seconde salle fictive',p=d.program;let badMarker,otherRoom,health;try{j.originalPrescription.cablelatbar.strideQaStationPreference='invalid';badMarker=strideRouteProgramAt(p,index,45).plan;j.originalPrescription.cablelatbar.strideQaStationPreference=mark;gyms[other]=structuredClone(gyms[origin]);d.gym=other;otherRoom=strideRouteProgramAt(p,index,45).plan;d.gym=origin;d.painExcluded=['cablelatbar'];health=strideRouteProgramAt(p,index,45).plan;}finally{delete gyms[other];d.gym=origin;delete d.painExcluded;j.originalPrescription.cablelatbar.strideQaStationPreference=mark;}return {badMarker,otherRoom,health};})()");
+    for(const [state,plan] of Object.entries(guarded))assert(!plan.includes('cablelatbar'),'refusal failed for '+state+' '+plan);
+    const compare=[];
+    for(let index=1;index<=sameTypeLater;index++){
+     const offset=index*3*864e5;
+     // Virtual time is confined to the disposable browser; comparable slots are days apart.
+     await ev("(()=>{window.qaActualClock||=(Date.now.bind(Date));Date.now=()=>window.qaActualClock()+"+offset+";show('home');if(document.getElementById('duration'))document.getElementById('duration').value='45';})()");
+     const plan=await ev("strideRouteProgramAt(d.program,d.program.completed,45)");
+     await ev("Array.from(document.querySelectorAll('#app button')).find(b=>b.textContent.includes('C’est parti')).click()");
+     for(let i=0;i<40&&!await ev('!!d.active');i++)await sleep(100);
+     const run=await ev("d.active&&{i:d.active.sessionNumber,kind:d.active.sessionKind,plan:d.active.plan,marker:d.active.originalPrescription?.cablelatbar?.strideQaStationPreference}");
+     assert(run,'subsequent native launch refused: '+await ev('app.textContent.slice(0,800)'));
+     assert.deepEqual(run.plan,plan.plan,'Parcours and actual launch disagree at slot '+index);
+     assert.equal(run.kind,pre.weeks[index].kind);
+     if(index!==sameTypeLater){
+      assert(!run.plan.includes('cablelatbar'),'preference drifted to another session type');
+      // Unrelated exercise execution is staged from prescription. We test native launch/closure here, not those exercises.
+      await ev("(()=>{const a=d.active,at=Date.now();a.plan.forEach(k=>{const info=a.prescription[k];if(info.reps&&typeof info.reps==='string')for(let i=0;i<info.sets;i++)a.logs.push({k,kg:12,reps:8,status:'complete',setNumber:i+1,feel:'normal',gym:a.gym,date:at-20});else a.logs.push({k,durationSeconds:Math.max(60,Number(info.minutes||5)*60),status:'complete',feel:'normal',gym:a.gym,date:at-20});});a.i=a.plan.length;a.rest=0;show('train');Array.from(document.querySelectorAll('#app button')).find(b=>b.textContent==='Terminer la séance').click();document.getElementById('feedbackdialog').querySelector('.stride-feedback-actions button').click();})()");
+      assert.equal(await ev('d.program.completed'),index+1,'native closure after staged work failed');
+     }else{
+      assert(run.plan.includes('cablelatbar')&&run.marker==='qa-v1-lat-cable-bar','compatible reminder did not retain the adopted station');
+      // Reload from the canonical saved active session at the same fixture time.
+      await ask('Page.addScriptToEvaluateOnNewDocument',{source:"{const wall=Date.now.bind(Date);Date.now=()=>wall()+"+offset+";}"});
+      await ask('Page.reload',{ignoreCache:false});
+      let resumed=null;
+      for(let j=0;j<40&&!resumed;j++){
+       const candidate=await ev("typeof d==='object'&&d.active&&{kind:d.active.sessionKind,plan:d.active.plan,marker:d.active.originalPrescription?.cablelatbar?.strideQaStationPreference,gym:d.active.gym}");
+       if(candidate)resumed=candidate;else await sleep(100);
+      }
+      assert(resumed,'canonical active restorable after reload');
+      assert.deepEqual(resumed,{kind:run.kind,plan:run.plan,marker:run.marker,gym:'Salle QA fictive'});
+      await ev("(()=>{const a=d.active;a.i=a.plan.indexOf('cablelatbar');a.rest=0;show('train');})()");
+      assert.equal(await ev("document.querySelector('#kg').value"),'15','reloading reminder must not change load');
+     }
+     compare.push(run);
+    }
+    replay={...replay,guarded,compare};
+
    }
    results.push({variant,opening:launched.plan,dose:launched.dose[variant.hit],view,trajectoryPreviews:pre.weeks,replay});
   }
