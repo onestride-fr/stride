@@ -24,9 +24,9 @@ s=s[:start]+""" for i in range(6):
   elif gear=='lost' and i>0:
    assert not action.count()
   else:
-   assert action.count()==1,(i, page.evaluate('window.qaGluteSeen||null'))
+   assert action.count()==1,(i, page.evaluate('window.qaGluteOpenVeto||null'))
    snap=page.evaluate('window.qaGluteSeen')
-   print(json.dumps({'weeksShown':snap,'nth':i+1},ensure_ascii=False),flush=True)
+   print(json.dumps({'weeksShown': [x['plan'] for x in snap['shown']],'following':[x['plan'] for x in snap['next']],'stock':[x['plan'] for x in snap['baseline']],'nth':i+1},ensure_ascii=False),flush=True)
   desired=page.evaluate('n=>strideRouteProgramAt(d.program,d.program.completed,n)',lt)
   if action.count():
    if gear=='lost':
@@ -38,7 +38,9 @@ s=s[:start]+""" for i in range(6):
     action.click()
     try:page.wait_for_function('!!d.active',timeout=3500)
     except Exception:
-     print(json.dumps({'nativeVeto':page.evaluate('window.qaGluteNativeDifference||null'),'nth':i+1}),flush=True);raise
+     print(json.dumps({'nativeVeto':page.evaluate('window.qaGluteNativeDifference||null'),'nth':i+1}),flush=True)
+     page.wait_for_function("!d.active&&document.querySelector('[data-qa-paired-preview] [role=status]').textContent.includes('plus applicable')")
+     desired=page.evaluate('n=>strideRouteProgramAt(d.program,d.program.completed,n)',lt)
   if not page.evaluate('!!d.active'):
    dlg.get_by_role('button',name='Fermer',exact=True).click()
    page.evaluate("show('home')")
@@ -50,7 +52,7 @@ s=s[:start]+""" for i in range(6):
   closed_before=page.evaluate('d.history.length')
   complete()
   assert page.evaluate('d.history.length')==closed_before+1
-  cases.append({'n':i+1,'plan':actual['plan'],'details':actual['details'],'samePrescription':True})
+  cases.append({'n':i+1,'plan':actual['plan'],'setRepsRest':{k:[v['sets'],v['reps'],v['rest']] for k,v in actual['details'].items()},'samePrescription':True})
   print(json.dumps(cases[-1],ensure_ascii=False),flush=True)
 """+s[end:]
 Path('glute-native-run.py').write_text(s)

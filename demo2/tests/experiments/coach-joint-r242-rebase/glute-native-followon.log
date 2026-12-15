@@ -1,0 +1,5 @@
+0890a8dad4be4ff5c2a826f5fa1e9c9ce67c78a9007efc1aa6cf5c1d779ea3d6  demo2/index.html
+{"nativeVeto": {"expectedPlan": ["bike", "hip", "leg", "ham", "legext", "calf", "adduct", "incline"], "freshPlan": ["bike", "hip", "leg", "ham", "legext", "calf", "adduct", "incline"], "reason": null, "expectedRemaining": 27, "freshRemaining": 27, "changedDose": [], "changedGuide": ["hip", "leg"]}, "nth": 3}
+{"focus": "glutes", "gear": "apply", "virtualDevice": "Chromium143", "naturalClosures": 6, "sha": "0890a8dad4be4ff5c2a826f5fa1e9c9ce67c78a9007efc1aa6cf5c1d779ea3d6"}
+{"focus": "glutes", "gear": "legacy", "virtualDevice": "Chromium143", "naturalClosures": 6, "sha": "0890a8dad4be4ff5c2a826f5fa1e9c9ce67c78a9007efc1aa6cf5c1d779ea3d6"}
+{"focus": "glutes", "gear": "lost", "virtualDevice": "Chromium143", "naturalClosures": 6, "sha": "0890a8dad4be4ff5c2a826f5fa1e9c9ce67c78a9007efc1aa6cf5c1d779ea3d6"}
