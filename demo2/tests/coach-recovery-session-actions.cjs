@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=process.argv[2]||path.resolve(__dirname,'..');
 const raw=['index.html','stride-session-ui.js'].map(x=>fs.readFileSync(path.join(root,x),'utf8')).join('\n');
-const functions=["strideCommitRecoveryEdit","strideRestProgramContext","strideRestProgramCandidates","strideApplyRestInsert","strideActiveRestSlots","strideActiveRestRows","strideRestCanWait","strideRestExtraSetContext","strideSelectedRestExtra","strideFinishExerciseRest","strideFinalExtraContext","strideAddFinalExtraSet","strideWorkoutProgress","strideRestWithinExercise"].map(name=>{
+const functions=["strideCommitRecoveryEdit","strideRestProgramContext","strideRestComplementFamily","strideRestComplementScores","strideRestKnownProgramKeys","strideRestProgramCandidates","strideApplyRestInsert","strideActiveRestSlots","strideActiveRestRows","strideRestCanWait","strideRestExtraSetContext","strideSelectedRestExtra","strideFinishExerciseRest","strideFinalExtraContext","strideAddFinalExtraSet","strideWorkoutProgress","strideRestWithinExercise"].map(name=>{
  const match=raw.match(new RegExp('function '+name+'\\([^\\n]*?\\)\\{[\\s\\S]*?\\n\\}'));
  if(!match)throw Error('Missing function: '+name);
  return match[0];
@@ -12,6 +12,7 @@ let count=0;
 function eq(got,want,label){
  if(JSON.stringify(got)!==JSON.stringify(want))throw Error(label+': '+JSON.stringify(got)+' != '+JSON.stringify(want));count++;
 }
+const strideUsesEffortClock=k=>k==='cool',goalMuscles={},timedMinutes={cool:3},strideSeriesMinutes=n=>n*2.5,strideCompound=()=>false;
 const now=Date.now(),dose={sets:2,reps:'8–12',rest:80,minutes:5};
 const E=Object.fromEntries(['press','row','leg','kick','absent','abandoned','noBudget','cool'].map(k=>[k,[k]])),equipmentDeps={absent:['machine']};
 let a,d,profiles,page='train',saved=null,fail=false,blocked=false,renderCount=0,mode='classic',backupThrows=false,queues=[];
@@ -51,7 +52,7 @@ eq([c.within,c.i,c.target],[false,0,3],'repos inter-exercices');
 strideFinishExerciseRest(a);
 eq([a.i,a.s,a.prescription.press.sets,a.logs.length],[0,2,3,2],'reprise inter sans log');
 init({i:1,n:0,completed:2});c=strideRestExtraSetContext(a,now);a.restSetChoice={...c,a:undefined};const before=snapshot(),until=a.rest;
-eq(strideRestProgramCandidates(a).map(x=>x.k),['kick'],'mouvement prescrit, disponible, pas passé, budget');
+eq(strideRestProgramCandidates(a).map(x=>x.k),['kick'],'mouvement ciblé du catalogue, disponible, pas passé, budget');
 eq(strideApplyRestInsert(a,'kick'),true,'insère sur repos inter');
 eq([a.plan,a.i,a.rest,a.restSetChoice.next],[['press','kick','row','leg'],1,until,'kick'],'position et chrono');
 eq(snapshot(),before,'aucune modification programme, historique, plan d’origine ou séries');
