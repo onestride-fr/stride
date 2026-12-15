@@ -1,0 +1,15 @@
+# Phase-based gym variety: familiar goblet squat
+
+Experimental branch only. Exact r233 base from commit `3ae5585359b6832170de64234badbf4aae06990b`, HTML SHA-256 `fc623cf4822bb3f1694052dc0f20758d6fb6dfde88674be1d20a83feeb2af91a`. Stage with `node stage.cjs /path/to/r233/index.html /path/to/candidate/index.html`; use equivalent static assets copied separately. Run `STRIDE_CHROMIUM=/path/to/chrome-headless-shell node browser.cjs path/to/r233 path/to/candidate` with Node 22+. Loopback-only Chromium and fictional profiles.
+
+## Availability diagnosis
+
+A fixed matrix of 972 synthetic situations/2,916 planned slots spans 2–4 contacts, 30/45/60 min, beginner/regular/advanced, glutes/muscle/legs, weeks 1/3/6/8 and confirmed or missing equipment. On exact public Demo r233 and independently on exact public Official r75 (HTML SHA-256 `a61f2411fa85f4f0e1578763ef51538dfa920119b19cb078b0b158f368a84008`) it selected no bodyweight squat, goblet squat, Smith squat, reverse lunge, Bulgarian, or exact donkey kick in this matrix. Glute Kickback was selected in 216 slots per baseline. These figures are fixture coverage, not a census of real use or a measurement of benefits. In the Gym context, goblet squat is an available illustrated movement if equipment is confirmed but templates did not select it. Bodyweight squat is present/illustrated but restricted by the Gym context filter. Reverse lunge is a separate, restricted Home installer; Smith/Bulgarian catalogue registrars are not active in Gym. Donkey kick has no exact exercise entry and must not be conflated with Glute Kickback. This branch neither registers those movements nor changes their equipment, visuals, safety or media gate.
+
+## Purposeful complement
+
+Only for a compatible adult 3–4-slot programme in build/progress, use the already released illustrated goblet squat when two recent comparable completed goblet workouts in the same confirmed gym demonstrate familiarity, and the same programme has two comparable press exposures. Keep the primary leg press, existing hamstring and hip work and every retained dose. Exchange a leg-extension accessory only when the exact allocator retains the anchors, number of exercises, no more sets and no longer estimated time. Do not prescribe a load increase, assume that machine leg work proves technical squat skill, cycle movements randomly, or rewrite existing session records. Week 1 and the final review preserve the existing prescription. Current constraints override the phase and the blocked posture or missing evidence means no change.
+
+Native comparison: 972 configurations / 2,916 slots; 28 observed changes (Régulier/Expérimenté, weeks 3 and 6). No positive Beginner result was established in this grid. Representative 45-min lower session: leg press + leg extension + leg curl + hip thrust → same anchor/others and two already demonstrated goblet sets replacing extension, 39 → 37 minutes. No revised loads, no additional series, no more estimated time. The described policy is a narrow product strategy, not an exercise type quota or a claim that free weights are generally superior.
+
+No deployment to Demo, Official, Main or Lab.
