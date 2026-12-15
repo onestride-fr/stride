@@ -1,0 +1,47 @@
+name: Five-week progression and local rotation QA only
+on:
+  push:
+    branches: [coach/qa-native-five-week-r242]
+permissions: {}
+jobs:
+  local-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Prepare exact app and use chrome loopback
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA} -o snapshot.tgz
+          tar -xzf snapshot.tgz --strip-components=1 -C code
+          cd code
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          F=demo2/tests/experiments
+          W="$F/coach-joint-r242-rebase"
+          QA=d54c5096c6a8d47daaaa0131a50dbc1f3358be21
+          for pair in "week:stage.cjs oracle.js native.py" "admission:admit.cjs" "ticket:handoff.cjs"; do
+            x=${pair%%:*}; target="coach-joint-$x-r241"; mkdir -p "$W/qa/$target"
+            for f in ${pair#*:}; do curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$QA/$F/$target/$f" -o "$W/qa/$target/$f"; done
+          done
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          node "$W/rebuild.cjs" demo2
+          node "$W/profile-solve.cjs" demo2/index.html reuse
+          node "$W/glute-recall.cjs" demo2/index.html stock
+          node "$W/glute-paired.cjs" demo2/index.html
+          cp "$W/glute-protected-local.js" "$W/glute-launch-local.js"
+          node "$W/rotation-five.cjs" "$W/glute-launch-local.js"
+          node "$W/glute-launch.cjs" demo2/index.html
+          sha256sum demo2/index.html
+          cp "$W/qa/coach-joint-week-r241/native.py" native.py
+          python3 "$W/glute-native-prep.py"
+          python3 "$W/glute-protected-prep.py"
+          python3 "$W/native-fifteen-prep.py"
+          for g in stock apply durable chest-stock; do
+            focus=glutes; if [ "$g" = chest-stock ]; then focus=chest; fi
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python run-fifteen.py demo2 "$focus" "$g" >"$g.log" 2>&1 || { tail -24 "$g.log"; exit 1; }
+            grep -E 'rotationOffered|naturalClosures' "$g.log"|cut -c1-1500 || true
+          done
+          python3 "$W/native-fifteen-report.py" stock.log apply.log durable.log chest-stock.log
