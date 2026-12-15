@@ -1,0 +1,3116 @@
+{
+  "control": {
+    "sha256": "4585864acae564680296dd2150dd565d80469035f0d1aba4eecc64aa72a582db",
+    "items": [
+      {
+        "config": {
+          "minutes": 60
+        },
+        "resume": null,
+        "initialLyingLoad": null,
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "ham",
+                1,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                2,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                3,
+                30,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "ham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": false
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "tri",
+              "pal"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "pal"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15
+        },
+        "resume": null,
+        "initialLyingLoad": null,
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "ham",
+                1,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                2,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                3,
+                30,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "ham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": false
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "compressed": true
+        },
+        "resume": null,
+        "initialLyingLoad": null,
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "ham",
+                1,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                2,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                3,
+                30,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "ham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": false
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "tri",
+              "pal"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "pal"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      }
+    ]
+  },
+  "lifecycle": {
+    "sha256": "105ab4bc4a44b6f3fc3bfee0a934eba041f70d4d5ddb2e1e621bc9e01ac05286",
+    "items": [
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "move": "same",
+          "expectChange": true
+        },
+        "resume": {
+          "move": "same",
+          "location": "Salle fictive origine",
+          "from": "Salle fictive origine",
+          "plan": [
+            "lyingham",
+            "hip",
+            "calf"
+          ],
+          "next": {
+            "k": "lyingham",
+            "sets": 1,
+            "date": 1797620176000
+          },
+          "nextPrefilled": "17",
+          "lyingDeclared": true,
+          "lyingSafe": true,
+          "notice": "Reprendre uniquement les étapes non terminées ?\nLes séries et durées déjà réalisées restent dans le journal.",
+          "priorLogs": [
+            {
+              "k": "lyingham",
+              "kg": 17,
+              "reps": 10
+            }
+          ],
+          "replacements": []
+        },
+        "initialLyingLoad": "0",
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "lyingham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "lyingham",
+                1,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                2,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                3,
+                17,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "lyingham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": true
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "move": "absent",
+          "expectChange": true
+        },
+        "resume": {
+          "move": "absent",
+          "location": "Salle fictive reprise",
+          "from": "Salle fictive origine",
+          "plan": [
+            "ham",
+            "hip",
+            "calf"
+          ],
+          "next": {
+            "k": "ham",
+            "sets": 0,
+            "date": 1797620176000
+          },
+          "nextPrefilled": "0",
+          "lyingDeclared": false,
+          "lyingSafe": false,
+          "notice": "Reprendre à Salle fictive reprise au lieu de Salle fictive origine ?\nLes séries et durées déjà réalisées restent dans le journal.\n\nAdaptations :\nLeg Curl allongé → Seated Leg Curl · ischio-jambiers",
+          "priorLogs": [
+            {
+              "k": "lyingham",
+              "kg": 17,
+              "reps": 10
+            }
+          ],
+          "replacements": [
+            {
+              "from": "lyingham",
+              "to": "ham"
+            }
+          ]
+        },
+        "initialLyingLoad": "0",
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "lyingham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "lyingham",
+                1,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                1,
+                30,
+                "Salle fictive reprise"
+              ],
+              [
+                "ham",
+                2,
+                30,
+                "Salle fictive reprise"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "lyingham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": true
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "move": "presumed",
+          "compressed": true,
+          "expectChange": true
+        },
+        "resume": {
+          "move": "presumed",
+          "location": "Salle fictive reprise",
+          "from": "Salle fictive origine",
+          "plan": [
+            "lyingham",
+            "hip",
+            "calf"
+          ],
+          "next": {
+            "k": "lyingham",
+            "sets": 1,
+            "date": 1797620176000
+          },
+          "nextPrefilled": "17",
+          "lyingDeclared": false,
+          "lyingSafe": true,
+          "notice": "Reprendre à Salle fictive reprise au lieu de Salle fictive origine ?\nLes séries et durées déjà réalisées restent dans le journal.",
+          "priorLogs": [
+            {
+              "k": "lyingham",
+              "kg": 17,
+              "reps": 10
+            }
+          ],
+          "replacements": []
+        },
+        "initialLyingLoad": "0",
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "lyingham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "lyingham",
+                1,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                2,
+                17,
+                "Salle fictive reprise"
+              ],
+              [
+                "lyingham",
+                3,
+                17,
+                "Salle fictive reprise"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "lyingham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": true
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "tri",
+              "pal"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "pal"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      }
+    ]
+  },
+  "controls": {
+    "sha256": "105ab4bc4a44b6f3fc3bfee0a934eba041f70d4d5ddb2e1e621bc9e01ac05286",
+    "items": [
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "busy": true,
+          "expectChange": true
+        },
+        "resume": {
+          "busy": true,
+          "label": "Garder pour la fin de la séancePasse au groupe suivant et reviens une dernière fois.",
+          "after": [
+            "bike",
+            "leg",
+            "legext",
+            "hip",
+            "calf",
+            "lyingham"
+          ],
+          "pending": 1,
+          "event": {
+            "k": "lyingham",
+            "reason": "occupied",
+            "note": "Reporté en fin de séance",
+            "completed": 1,
+            "date": 1797620176000
+          }
+        },
+        "initialLyingLoad": "0",
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "lyingham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "lyingham",
+                1,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                2,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                3,
+                17,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "lyingham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": true
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "moveBefore": true
+        },
+        "resume": null,
+        "initialLyingLoad": null,
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "ham",
+                1,
+                30,
+                "Salle fictive reprise"
+              ],
+              [
+                "ham",
+                2,
+                30,
+                "Salle fictive reprise"
+              ],
+              [
+                "ham",
+                3,
+                30,
+                "Salle fictive reprise"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "ham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": false
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "priorLongLog": true
+        },
+        "resume": null,
+        "initialLyingLoad": null,
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "ham",
+                1,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                2,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                3,
+                30,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "ham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": false
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "exclude": [
+            "lyingham"
+          ],
+          "extra": [
+            "standingham"
+          ]
+        },
+        "resume": null,
+        "initialLyingLoad": null,
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "ham",
+                1,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                2,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                3,
+                30,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "ham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": false
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "exclude": [
+            "lyingham"
+          ],
+          "absent": true
+        },
+        "resume": null,
+        "initialLyingLoad": null,
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "ham",
+                1,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                2,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                3,
+                30,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "ham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": false
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "extra": [
+            "standingham",
+            "hack",
+            "belt",
+            "seatedcalf",
+            "hipglute",
+            "highrow"
+          ]
+        },
+        "resume": null,
+        "initialLyingLoad": "0",
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "lyingham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "lyingham",
+                1,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                2,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                3,
+                17,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "lyingham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": true
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 15,
+          "startDrift": 15
+        },
+        "resume": null,
+        "initialLyingLoad": null,
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": false
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 35,
+          "startDrift": 15
+        },
+        "resume": null,
+        "initialLyingLoad": null,
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "row",
+              "shoulder"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "ham",
+                1,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                2,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                3,
+                30,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "ham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": false
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "row",
+              "shoulder"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 45,
+          "startDrift": 15
+        },
+        "resume": null,
+        "initialLyingLoad": "0",
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "row",
+              "lat",
+              "shoulder"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "lyingham",
+              "hip"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "lyingham",
+                1,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                2,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                3,
+                17,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "lyingham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": true
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "row",
+              "lat",
+              "shoulder"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 90,
+          "startDrift": 15
+        },
+        "resume": null,
+        "initialLyingLoad": "0",
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl",
+              "tri",
+              "pal",
+              "dead"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "legext",
+              "adduct",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "incline",
+              "rear",
+              "curl",
+              "tri",
+              "pal",
+              "dead"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "adduct",
+              "lyingham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "lyingham",
+                1,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                2,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                3,
+                17,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "lyingham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": true
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl",
+              "tri",
+              "pal",
+              "dead"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "adduct",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri",
+              "pal",
+              "dead"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "adduct",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 120,
+          "startDrift": 15
+        },
+        "resume": null,
+        "initialLyingLoad": "0",
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl",
+              "tri",
+              "pal",
+              "dead"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "legext",
+              "adduct",
+              "calf",
+              "dead"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "incline",
+              "rear",
+              "curl",
+              "tri",
+              "pal"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "adduct",
+              "lyingham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "lyingham",
+                1,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                2,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                3,
+                17,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "lyingham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": true
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl",
+              "tri",
+              "pal",
+              "dead"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "adduct",
+              "calf",
+              "dead"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri",
+              "pal"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "adduct",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "schedule": [
+            1,
+            3,
+            5,
+            6
+          ]
+        },
+        "resume": null,
+        "initialLyingLoad": "0",
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "lyingham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "lyingham",
+                1,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                2,
+                17,
+                "Salle fictive origine"
+              ],
+              [
+                "lyingham",
+                3,
+                17,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "lyingham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": true
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      }
+    ]
+  },
+  "fixedHourCandidate": {
+    "sha256": "105ab4bc4a44b6f3fc3bfee0a934eba041f70d4d5ddb2e1e621bc9e01ac05286",
+    "items": [
+      {
+        "config": {
+          "minutes": 60,
+          "move": "same"
+        },
+        "resume": null,
+        "initialLyingLoad": null,
+        "restObserved": true,
+        "completed": 8,
+        "alerts": [],
+        "sessionPlans": [
+          {
+            "slot": 1,
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "lat",
+              "shoulder",
+              "curl"
+            ],
+            "advanced": 1,
+            "journal": "finished"
+          },
+          {
+            "slot": 2,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "calf"
+            ],
+            "advanced": 2,
+            "journal": "finished"
+          },
+          {
+            "slot": 3,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "tri"
+            ],
+            "advanced": 3,
+            "journal": "finished"
+          },
+          {
+            "slot": 4,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 4,
+            "journal": "finished",
+            "curlLogs": [
+              [
+                "ham",
+                1,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                2,
+                30,
+                "Salle fictive origine"
+              ],
+              [
+                "ham",
+                3,
+                30,
+                "Salle fictive origine"
+              ]
+            ],
+            "doses": {
+              "leg": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              },
+              "ham": {
+                "sets": 3,
+                "reps": "10–15",
+                "rest": 90,
+                "minutes": 9
+              },
+              "hip": {
+                "sets": 3,
+                "reps": "8–12",
+                "rest": 90,
+                "minutes": 9
+              }
+            },
+            "explained": false
+          },
+          {
+            "slot": 5,
+            "plan": [
+              "bike",
+              "press",
+              "tri",
+              "pal"
+            ],
+            "advanced": 5,
+            "journal": "finished"
+          },
+          {
+            "slot": 6,
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "calf"
+            ],
+            "advanced": 6,
+            "journal": "finished"
+          },
+          {
+            "slot": 7,
+            "plan": [
+              "bike",
+              "lat",
+              "row",
+              "press",
+              "rear",
+              "curl",
+              "pal"
+            ],
+            "advanced": 7,
+            "journal": "finished"
+          },
+          {
+            "slot": 8,
+            "plan": [
+              "bike",
+              "leg",
+              "legext",
+              "ham",
+              "hip",
+              "calf"
+            ],
+            "advanced": 8,
+            "journal": "finished"
+          }
+        ]
+      }
+    ]
+  }
+}
