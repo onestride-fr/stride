@@ -1,0 +1,50 @@
+[
+  {
+    "version": "r80",
+    "hash": "1a86bf628970b59559ff7dbb46b8b7c708273b2fd7851ec287cddbf1a8703eaa",
+    "results": {
+      "pastWithoutAdvance": {
+        "buttonHidden": true,
+        "preserved": true
+      },
+      "pain": {
+        "buttonHidden": true,
+        "preserved": true
+      },
+      "late": {
+        "declinedUnchanged": true,
+        "existingSets": 3,
+        "finalSets": 4,
+        "beforeProgress": 3,
+        "afterProgress": 3,
+        "otherJournalRowsUnchanged": true,
+        "peerProfileUnchanged": true,
+        "nativeHistoryPath": true
+      }
+    }
+  },
+  {
+    "version": "r81",
+    "hash": "458c5a2f202912ccef1b2cb22893cf4d4d9685d3c3d886f848a5e8d976e5abe9",
+    "results": {
+      "pastWithoutAdvance": {
+        "buttonHidden": true,
+        "preserved": true
+      },
+      "pain": {
+        "buttonHidden": true,
+        "preserved": true
+      },
+      "late": {
+        "declinedUnchanged": true,
+        "existingSets": 3,
+        "finalSets": 4,
+        "beforeProgress": 3,
+        "afterProgress": 3,
+        "otherJournalRowsUnchanged": true,
+        "peerProfileUnchanged": true,
+        "nativeHistoryPath": true
+      }
+    }
+  }
+]
