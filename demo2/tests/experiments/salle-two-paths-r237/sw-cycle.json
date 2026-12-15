@@ -1,0 +1,58 @@
+{
+  "workerReports": [
+    {
+      "cache": "stride-demo-current-v1.0.184-r237-catalogue-5",
+      "html": "87300d44d52853863ae602f89bb4760333965ff3535f05f5bf07029ab40a003d",
+      "imports": {
+        "stride-coach-weekdays.js": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038",
+        "stride-coach-force.js": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352",
+        "stride-coach-safety.js": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2",
+        "stride-coach-gym-intro.js": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+      },
+      "htmlMarker": false,
+      "appVariant": false
+    },
+    {
+      "cache": "stride-demo-current-v1.0.184-r237-two-salle-local-catalogue-5",
+      "html": "cf1d0da522a6e588681a442ce11bb04d5f94e2037016e5792143a03405ac0bf3",
+      "imports": {
+        "stride-coach-weekdays.js": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038",
+        "stride-coach-force.js": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352",
+        "stride-coach-safety.js": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2",
+        "stride-coach-gym-intro.js": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+      },
+      "htmlMarker": true,
+      "appVariant": true
+    },
+    {
+      "cache": "stride-demo-current-v1.0.184-r237-catalogue-5",
+      "html": "87300d44d52853863ae602f89bb4760333965ff3535f05f5bf07029ab40a003d",
+      "imports": {
+        "stride-coach-weekdays.js": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038",
+        "stride-coach-force.js": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352",
+        "stride-coach-safety.js": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2",
+        "stride-coach-gym-intro.js": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+      },
+      "htmlMarker": false,
+      "appVariant": false
+    }
+  ],
+  "initial": {
+    "completed": 0,
+    "plan": [
+      "bike",
+      "press",
+      "row",
+      "leg"
+    ]
+  },
+  "closed": {
+    "active": null,
+    "completed": 1,
+    "history": 1,
+    "logs": 10
+  },
+  "missing": [
+    "/home-card-art/v181/emeraude-homme-large-00.webp"
+  ]
+}
