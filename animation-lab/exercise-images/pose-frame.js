@@ -7,7 +7,7 @@ function node(name,attrs={}){
 
 // One square per pose on every card. Preserve the subject and equipment;
 // extend only the outermost pixels of the existing background when needed.
-export function makeExerciseFrames({src,width,height,count,lockBaseFrom,sideASrc,oppositeSrc,centreSrc}){
+export function makeExerciseFrames({src,width,height,count,lockBaseFrom,sideASrc,oppositeSrc,centreSrc,compareOrder}){
  const sourceWidth=width/count;
  const side=Math.max(sourceWidth,height),padX=(side-sourceWidth)/2,padY=(side-height)/2;
  const svg=node('svg',{'aria-hidden':'true',viewBox:`0 0 ${side} ${side}`});
@@ -75,7 +75,7 @@ export function makeExerciseFrames({src,width,height,count,lockBaseFrom,sideASrc
   svg.setAttribute('viewBox',`0 0 ${side*(all?panes.length:1)} ${side}`);
   panes.forEach((g,i)=>{
    g.setAttribute('display',all||i===index?'inline':'none');
-   g.setAttribute('transform',`translate(${all?i*side:0} 0)`);
+   g.setAttribute('transform',`translate(${all?(compareOrder?.indexOf(i)??i)*side:0} 0)`);
   });
  };
  select(0);

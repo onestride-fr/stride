@@ -10,14 +10,19 @@ const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
 // triptych and side B in a separate native square. This validates declared
 // geometry/order only; the actual assets and anatomy need visual review.
 const stepUpPlayOrder=[0,1,2,1,0,3,2,3];
+const stepUpReuseOrder=[3,0,1,0,3,2,1,2];
 const validFourPosePlay=v=>{
  const leaf=/^[a-z0-9][a-z0-9-]*\.webp$/i;
- return Array.isArray(v.playSequence)&&v.playSequence.length===stepUpPlayOrder.length
-  &&stepUpPlayOrder.every((index,position)=>v.playSequence[position]===index)
-  &&v.columns===3&&Number.isInteger(v.height)&&v.height>0&&v.width===3*v.height
+ const native=v.columns===3&&!v.centreFile&&(v.centreSource==null||v.centreSource===0);
+ const reused=v.columns===2&&typeof v.centreFile==='string'&&leaf.test(v.centreFile)
+  &&v.centreFile!==v.file&&v.centreFile!==v.oppositeFile&&v.centreSource==null;
+ const order=native?stepUpPlayOrder:reused?stepUpReuseOrder:null;
+ return !!order&&Array.isArray(v.playSequence)&&v.playSequence.length===order.length
+  &&order.every((index,position)=>v.playSequence[position]===index)
+  &&Number.isInteger(v.height)&&v.height>0&&v.width===v.columns*v.height
   &&typeof v.file==='string'&&typeof v.oppositeFile==='string'
   &&leaf.test(v.file)&&leaf.test(v.oppositeFile)&&v.file!==v.oppositeFile
-  &&!v.centreFile&&!v.sideAFile&&!v.lockBaseFrom&&(v.centreSource==null||v.centreSource===0)
+  &&!v.sideAFile&&!v.lockBaseFrom
   &&Array.isArray(v.labels)&&v.labels.length===4
   &&[0,1,2,3].every(i=>typeof v.labels[i]==='string'&&v.labels[i].trim().length>0&&v.labels[i].length<=48)
   &&new Set(v.labels).size===4;
@@ -1255,7 +1260,7 @@ const variants={
  'amethyst-f:dbshoulder':{"file":"amethyst-f-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules assis : mêmes haltères, même dossier, épaules puis haut du mouvement."},
  'amethyst-f:ergstairs':{"file":"amethyst-f-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Escalier de cardio : deux marches distinctes et mains sur les rampes, machine entière."},
  'amethyst-f:belt':{"file":"amethyst-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat à la ceinture : même plateforme, ceinture reliée au levier."},
- 'amethyst-f:stepup':{"file":"amethyst-f-stepup-r3.webp","rev":3,"width":1440,"height":720,"columns":2,"note":"Vue de face pour distinguer les appuis : un pied sur la marche, puis les deux au centre, et on change de côté.","oppositeFile":"amethyst-f-stepup-opposite-r3.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
+ 'amethyst-f:stepup':{"file":"amethyst-f-stepup-r1.webp","rev":4,"width":1536,"height":768,"columns":2,"note":"Pars avec les deux pieds au sol, face à la marche. Monte puis redescends du même côté avant d’alterner le pied d’appel.","oppositeFile":"amethyst-f-stepup-opposite-r2.webp","labels":["Appui côté A","Debout sur la marche","Appui côté B","Départ au sol"],"centreFile":"amethyst-f-stepup-floor-r4.webp","playSequence":[3,0,1,0,3,2,1,2]},
  'amethyst-f:trxpress':{"file":"amethyst-f-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée en suspension : mêmes ancrages et pieds, coudes fléchis puis tendus."},
  'amethyst-f:adduct':{"file":"amethyst-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs assis : coussins à l’intérieur des cuisses, position ouverte puis rapprochée."},
  'amethyst-f:pal':{"file":"amethyst-f-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : même poignée, buste de face et appuis fixes."},
@@ -1609,7 +1614,7 @@ export function mount(panel,{future=false}={}){
  <div class="img-review-pose"><button type="button" data-sync>Synchroniser mes avis</button><button type="button" data-pair hidden>Activer la synchronisation privée</button><button type="button" data-export>Exporter mes avis images</button></div>
  </dialog>`;
  const q=x=>panel.querySelector(x),avatar=q('[data-pick=avatar]'),filter=q('[data-pick=filter]'),search=q('[data-pick=search]'),move=q('[data-pick=move]'),detail=q('[data-part=detail]'),notice=q('[data-part=save]');
- let rows=[],pose='left',undo=null,epoch=0,syncing=false,syncTimer=0,syncAgain=false,firstSync=true;
+ let rows=[],pose='',undo=null,epoch=0,syncing=false,syncTimer=0,syncAgain=false,firstSync=true;
  const dirty=new Set();
  const syncButton=q('[data-sync]'),pairButton=q('[data-pair]');
  const filters=q('[data-panel=filters]'),syncPanel=q('[data-panel=sync]');
@@ -1679,7 +1684,7 @@ export function mount(panel,{future=false}={}){
   const current=filter.value==='ready'&&!search.value.trim()&&hasReady(avatar.value)?avatar.value:'';
   const next=nextPending(current);
   if(next)avatar.value=next;
-  filter.value='ready';search.value='';pose='left';refresh(current?move.value:undefined);
+  filter.value='ready';search.value='';pose='';refresh(current?move.value:undefined);
  }
 
  const resume=readLocal(positionKey,null);
@@ -1691,9 +1696,9 @@ export function mount(panel,{future=false}={}){
  const summaryButtons=[...panel.querySelectorAll('[data-stat]')];
  for(const button of summaryButtons)button.onclick=()=>{
   filter.value=filter.value===button.dataset.stat?'':button.dataset.stat;
-  search.value='';pose='left';refresh();
+  search.value='';pose='';refresh();
  };
- q('[data-clear-filters]').onclick=()=>{filter.value='';search.value='';pose='left';refresh();};
+ q('[data-clear-filters]').onclick=()=>{filter.value='';search.value='';pose='';refresh();};
  function updateSummary(){
   const counts={ok:0,fix:0,bad:0,ready:0,missing:0};
   for(const x of catalogue)counts[state(x.id)]++;
@@ -1739,21 +1744,21 @@ export function mount(panel,{future=false}={}){
   if(filter.value==='ready'&&!search.value.trim()&&!hasReady(avatar.value)){
    const nextPerson=nextPending(avatar.value,false);
    if(nextPerson){
-    avatar.value=nextPerson;pose='left';
+    avatar.value=nextPerson;pose='';
     q('[data-part=feedback]').textContent=feedbackLabel+' · Personnage suivant';
     refresh(undefined,'Personnage suivant');
     return;
    }
   }
   const current=catalogue.indexOf(x),following=rest.find(row=>catalogue.indexOf(row)>current),next=following||rest[0];
-  pose='left';refresh(next?.id||x.id,next&&!following?'Retour au début':'');
+  pose='';refresh(next?.id||x.id,next&&!following?'Retour au début':'');
 
  }
  q('[data-undo]').onclick=()=>{
   if(!undo)return;
   const {key,prev,id,avatar:person,filter:previousFilter,search:previousSearch}=undo;
   if(!saveEntry(key,prev?.status||'ready',prev?.note||''))return;
-  undo=null;feedback.hidden=true;delete feedback.dataset.action;avatar.value=person;pose='left';filter.value=previousFilter;search.value=previousSearch;refresh(id);
+  undo=null;feedback.hidden=true;delete feedback.dataset.action;avatar.value=person;pose='';filter.value=previousFilter;search.value=previousSearch;refresh(id);
  };
  function fixDialog(x,v){
   if(panel.querySelector('.img-fix-comment'))return;
@@ -1803,17 +1808,20 @@ export function mount(panel,{future=false}={}){
    frame.setAttribute('role','group');
    frame.setAttribute('aria-label',count===1?'Illustration de l’exercice':'Image interactive : toucher pour alterner les poses');
    const width=v.width??1440,height=v.height??720;
-   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count:sourceCount,lockBaseFrom:v.lockBaseFrom,sideASrc:v.sideAFile?'./exercise-images/'+v.sideAFile:undefined,oppositeSrc:v.oppositeFile?'./exercise-images/'+v.oppositeFile:undefined,centreSrc:v.centreFile?'./exercise-images/'+v.centreFile:undefined});
+   const requestedPlay='playSequence' in v;
+   const customPlay=requestedPlay&&validFourPosePlay(v);
+   const compareOrder=customPlay&&v.centreFile?[3,0,1,2]:undefined;
+   const defaultPose=customPlay?keys[v.playSequence[0]]:'left';
+   if(!keys.includes(pose)&&pose!=='both')pose=defaultPose;
+   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count:sourceCount,lockBaseFrom:v.lockBaseFrom,sideASrc:v.sideAFile?'./exercise-images/'+v.sideAFile:undefined,oppositeSrc:v.oppositeFile?'./exercise-images/'+v.oppositeFile:undefined,centreSrc:v.centreFile?'./exercise-images/'+v.centreFile:undefined,compareOrder});
    frame.append(framed.svg);
-   const options=count===1?[]:[...keys.map((key,i)=>[key,v.labels?.[i]||names[i]]),['both','Comparer']];
+   const options=count===1?[]:[...(compareOrder||keys.map((_,i)=>i)).map(i=>[keys[i],v.labels?.[i]||names[i]]),['both','Comparer']];
    const selectPose=()=>{
-    if(!keys.includes(pose)&&(pose!=='both'||count===1))pose='left';
+    if(!keys.includes(pose)&&(pose!=='both'||count===1))pose=defaultPose;
     frame.dataset.pose=pose;framed.select(pose==='both'?null:Math.max(keys.indexOf(pose),0));
     for(const b of toggles.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===pose));
    };
    const stopLoop=()=>{clearInterval(poseTimer);poseTimer=undefined;if(loopButton)loopButton.setAttribute('aria-pressed','false');};
-   const requestedPlay='playSequence' in v;
-   const customPlay=requestedPlay&&validFourPosePlay(v);
    const loopButton=(customPlay||(!requestedPlay&&v.oppositeFile))?document.createElement('button'):null;
    const centre=v.centreFile?keys[sourceCount+1]:keys[v.centreSource??0];
    const sideA=keys[v.centreSource===1?0:1],sideB=keys[sourceCount];
@@ -1863,13 +1871,13 @@ export function mount(panel,{future=false}={}){
   for(const source of referencesFor(x)){if(source!==pulleyReference&&!/^(?:https:\/\/|data:image\/)/i.test(source.url))continue;const fig=document.createElement('figure'),i=new Image(),caption=document.createElement('figcaption');if(source.diptych){fig.style.flex='1 1 100%';i.style.aspectRatio='2 / 1';}i.loading='lazy';i.src=source.url;i.alt=source.label||x.name;caption.textContent=source.label||'Référence';fig.append(i,caption);refs.append(fig);}dlg.append(refs);
   dlg.addEventListener('close',()=>dlg.remove());panel.append(dlg);dlg.showModal();
  }
- for(const s of [avatar,filter,search])s.addEventListener(s===search?'input':'change',()=>{pose='left';refresh();});
- move.addEventListener('change',()=>{pose='left';loopNotice='';render();});
+ for(const s of [avatar,filter,search])s.addEventListener(s===search?'input':'change',()=>{pose='';refresh();});
+ move.addEventListener('change',()=>{pose='';loopNotice='';render();});
  for(const b of [stepBack,stepForward])b.onclick=()=>{
   if(move.selectedIndex<0||rows.length<2)return;
   const target=move.selectedIndex+Number(b.dataset.step);
   loopNotice=target===rows.length?'Retour au début':target<0?'Retour à la fin':'';
-  move.selectedIndex=(target+rows.length)%rows.length;pose='left';render();
+  move.selectedIndex=(target+rows.length)%rows.length;pose='';render();
  };
  q('[data-export]').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'stride-lab-image-reviews-v1',reviews},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='stride-lab-avis-images.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
  refresh(resume?.id||'press');queueSync(0);
@@ -1877,6 +1885,6 @@ export function mount(panel,{future=false}={}){
   if(selection.next){openPending();return}
   if(!localRoster.some(([key])=>key===selection.avatar))return;
   avatar.value=selection.avatar;filter.value=[...filter.options].some(o=>o.value===selection.filter)?selection.filter:'';
-  search.value='';pose='left';refresh(selection.id);
+  search.value='';pose='';refresh(selection.id);
  }};
 }

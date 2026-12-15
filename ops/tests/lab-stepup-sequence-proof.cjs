@@ -70,7 +70,22 @@ function prove({review,frameSource,gesturesSource}){
  bilateral.pick('Boucle');for(const i of [1,0,1,2,1,0,1,2]){eq(bilateral.visible(),[String(i)],'classic bilateral loop');bilateral.tick();}
  const separate=simulate({file:'existing.webp',columns:2,width:1440,height:720,centreSource:0,oppositeFile:'opposite.webp',centreFile:'central.webp',labels:['Unused','A','B','Centre']});
  separate.pick('Boucle');for(const i of [3,1,3,2,3,1,3,2]){eq(separate.visible(),[String(i)],'classic separate centre');separate.tick();}
- return {mockedDOM:true,rejectedCases:wrongs.length,classicSingleTwoThree:true,classicBilateralAndSeparateCentre:true,fourPosesTwoLoops:true,keyboardTapHoldCompareRotateFixture:true,physicalDevice:false,chromium:false,artReviewed:false};
+ const line=review.split('\n').find(row=>row.startsWith(" 'amethyst-f:stepup':"));
+ const reuse=JSON.parse(line.slice(line.indexOf(":{")+1,-1));
+ const vp=simulate(reuse,'');
+ const keyOrder=['left','right','third','fourth'];
+ eq(vp.visible(),['3'],'Vespera opens on floor');
+ eq(vp.buttons(),[reuse.labels[3],reuse.labels[0],reuse.labels[1],reuse.labels[2],'Comparer','Boucle','Référence'],'Vespera manual controls start on floor');
+ vp.pick('Boucle');for(let i=0;i<17;i++){eq(vp.visible(),[String(reuse.playSequence[i%8])],'two whole reused-image cycles');vp.tick();}
+ vp.pick('both');eq(vp.svg.attrs.viewBox,'0 0 3072 768','comparison uses four full sides');
+ const ordered=vp.svg.children.filter(g=>g.attrs['data-exercise-pose']!==undefined).map(g=>g.attrs.transform);
+ eq(ordered,['translate(768 0)','translate(1536 0)','translate(2304 0)','translate(0 0)'],'compare actually orders floor,A,top,B');
+ vp.pick('fourth');assert(vp.key('Enter'),'Vespera Enter');eq(vp.visible(),['0'],'Enter moves from floor to A');
+ assert(vp.key(' '),'Vespera Space');eq(vp.visible(),['1'],'Space moves from A to top');
+ vp.tap();eq(vp.visible(),['0'],'Vespera returns onto A');vp.tap();eq(vp.visible(),['3'],'Vespera returns to both feet on floor');
+ for(const patch of [{centreFile:undefined},{centreFile:reuse.file},{centreSource:1},{playSequence:[3,0,1,0,3,2,2,1]}])
+  assert(!simulate({...reuse,...patch},'').loop,'reject bad four-source reuse');
+ return {mockedDOM:true,rejectedCases:wrongs.length+4,classicSingleTwoThree:true,classicBilateralAndSeparateCentre:true,fourPosesTwoLoops:true,keyboardTapHoldCompareRotateFixture:true,VesperaFloorFirstActualRegistry:true,physicalDevice:false,chromium:false};
 }
 const root=process.argv[2]||path.resolve(__dirname,'..','..','animation-lab','exercise-images');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
