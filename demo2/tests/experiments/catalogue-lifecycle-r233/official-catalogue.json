@@ -1,0 +1,459 @@
+{
+  "registeredCount": 115,
+  "namedMoves": {
+    "romanian": [],
+    "pushups": [
+      "trxpress",
+      "strideWallPush"
+    ],
+    "classic": [],
+    "knees": [],
+    "benchIncline": [],
+    "donkey": []
+  },
+  "specified": [
+    {
+      "id": "rdl",
+      "label": null,
+      "registered": false,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": false,
+      "pattern": null,
+      "equipment": null
+    },
+    {
+      "id": "kbdead",
+      "label": "Soulevé de terre kettlebell",
+      "registered": true,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": true,
+      "pattern": "hinge",
+      "equipment": [
+        "kettlebell"
+      ]
+    },
+    {
+      "id": "deadlift",
+      "label": null,
+      "registered": false,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": false,
+      "pattern": null,
+      "equipment": null
+    },
+    {
+      "id": "strideWallPush",
+      "label": "Pompes au mur",
+      "registered": true,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": true,
+      "pattern": "pushH",
+      "equipment": null
+    },
+    {
+      "id": "trxpress",
+      "label": "Pompes TRX",
+      "registered": true,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": true,
+      "pattern": "pushH",
+      "equipment": [
+        "trx"
+      ]
+    },
+    {
+      "id": "pushup",
+      "label": null,
+      "registered": false,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": false,
+      "pattern": null,
+      "equipment": null
+    },
+    {
+      "id": "bench-incline-pushup",
+      "label": null,
+      "registered": false,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": false,
+      "pattern": null,
+      "equipment": null
+    },
+    {
+      "id": "reverse-lunge",
+      "label": null,
+      "registered": false,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": false,
+      "pattern": null,
+      "equipment": null
+    },
+    {
+      "id": "split-squat",
+      "label": null,
+      "registered": false,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": false,
+      "pattern": null,
+      "equipment": null
+    },
+    {
+      "id": "smithsquat",
+      "label": null,
+      "registered": false,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": false,
+      "pattern": null,
+      "equipment": null
+    },
+    {
+      "id": "strideSquat",
+      "label": "Squat sans charge",
+      "registered": true,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": true,
+      "pattern": "squat",
+      "equipment": null
+    },
+    {
+      "id": "kbgoblet",
+      "label": "Goblet squat",
+      "registered": true,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": true,
+      "pattern": "squat",
+      "equipment": [
+        "kettlebell"
+      ]
+    },
+    {
+      "id": "kick",
+      "label": "Glute Kickback",
+      "registered": true,
+      "definedOnlyInExpansion": false,
+      "assetMappedByDemoAtlas": false,
+      "mannequin": true,
+      "pattern": "kick",
+      "equipment": null
+    }
+  ],
+  "patternFamilies": {
+    "(sans famille)": [
+      "bike",
+      "cardio",
+      "plank",
+      "sledpush",
+      "ergrow",
+      "ergski",
+      "ergair",
+      "walkmill",
+      "ergellip",
+      "ergstairs",
+      "ropewaves",
+      "mobilityShoulder",
+      "mobilityHip",
+      "mobilityAnkle",
+      "strideWarm",
+      "strideCoord",
+      "strideBalance",
+      "strideCool",
+      "strideDance",
+      "strideRope",
+      "strideMarch",
+      "strideBox",
+      "strideCircuit",
+      "strideAgility",
+      "strideCorePlay",
+      "strideVid_CmSicT6syCw",
+      "strideVid_xyB-Hy8yg4g",
+      "strideVid_sVvTII-8ImY",
+      "strideVid_u0fmbiyTmWw",
+      "strideVid_nTGzoqYfz6o",
+      "strideVid_s8LozVdbHP4",
+      "strideVid_o1bm4pyrkzY",
+      "strideVid_6RmL5lFpPEs",
+      "strideVid_uMbwRtBTwmU",
+      "strideVid_EyAUWfEyLqY",
+      "strideVid_GnlpfJ1O0OU",
+      "strideVid_7eHPj9svgVE",
+      "strideVid_vUv-8WHHDPo",
+      "strideVid_lugeXEY2vYI",
+      "strideVid_V99h_6OuDtg",
+      "strideVid_nakPXpPDpCY",
+      "strideVid_YcmQkjADfXk",
+      "strideVid_Vma-kKYPtOE",
+      "strideVid_hM4pxV2mo68",
+      "strideVid_OEqi5uXWZ18",
+      "strideVid_PSj__KnlOhg"
+    ],
+    "pushH": [
+      "press",
+      "decline",
+      "dbpress",
+      "cablepress",
+      "trxpress",
+      "barbench",
+      "strideWallPush"
+    ],
+    "pullH": [
+      "row",
+      "highrow",
+      "lowrow",
+      "cableone",
+      "trxrow",
+      "dbrow"
+    ],
+    "squat": [
+      "leg",
+      "hack",
+      "belt",
+      "kbgoblet",
+      "stepup",
+      "strideSquat"
+    ],
+    "curl": [
+      "curl",
+      "preacher",
+      "hammercurl",
+      "cablecurl",
+      "cablebarcurl",
+      "cableezcurl"
+    ],
+    "core": [
+      "dead",
+      "bird"
+    ],
+    "pullV": [
+      "lat",
+      "assistpull",
+      "cablelatbar"
+    ],
+    "fly": [
+      "pec",
+      "cablefly",
+      "cableflylow",
+      "cableflyhigh"
+    ],
+    "kneeFlex": [
+      "ham",
+      "lyingham",
+      "standingham"
+    ],
+    "tri": [
+      "tri",
+      "triext",
+      "overheadtri",
+      "assistdip",
+      "cablebartri"
+    ],
+    "antiRotate": [
+      "pal"
+    ],
+    "hipExt": [
+      "hip",
+      "glutebridge"
+    ],
+    "abduct": [
+      "abduct"
+    ],
+    "kick": [
+      "kick",
+      "cablekick"
+    ],
+    "pushV": [
+      "shoulder",
+      "dbshoulder",
+      "wallpress"
+    ],
+    "rear": [
+      "rear",
+      "facepull"
+    ],
+    "calf": [
+      "calf",
+      "seatedcalf"
+    ],
+    "incline": [
+      "incline"
+    ],
+    "pullover": [
+      "pullover",
+      "straightpull"
+    ],
+    "lateral": [
+      "lateral",
+      "dblateral",
+      "cablelat"
+    ],
+    "kneeExt": [
+      "legext"
+    ],
+    "adduct": [
+      "adduct"
+    ],
+    "crunch": [
+      "crunch",
+      "cablecrunch"
+    ],
+    "hinge": [
+      "backext",
+      "kbdead",
+      "sandbaglift",
+      "strideHinge"
+    ]
+  },
+  "regions": {
+    "(sans region)": [
+      "bike",
+      "cardio",
+      "plank",
+      "sledpush",
+      "ergrow",
+      "ergski",
+      "ergair",
+      "walkmill",
+      "ergellip",
+      "ergstairs",
+      "ropewaves",
+      "mobilityShoulder",
+      "mobilityHip",
+      "mobilityAnkle",
+      "strideWarm",
+      "strideCoord",
+      "strideBalance",
+      "strideCool",
+      "strideDance",
+      "strideRope",
+      "strideMarch",
+      "strideBox",
+      "strideCircuit",
+      "strideAgility",
+      "strideCorePlay",
+      "strideVid_CmSicT6syCw",
+      "strideVid_xyB-Hy8yg4g",
+      "strideVid_sVvTII-8ImY",
+      "strideVid_u0fmbiyTmWw",
+      "strideVid_nTGzoqYfz6o",
+      "strideVid_s8LozVdbHP4",
+      "strideVid_o1bm4pyrkzY",
+      "strideVid_6RmL5lFpPEs",
+      "strideVid_uMbwRtBTwmU",
+      "strideVid_EyAUWfEyLqY",
+      "strideVid_GnlpfJ1O0OU",
+      "strideVid_7eHPj9svgVE",
+      "strideVid_vUv-8WHHDPo",
+      "strideVid_lugeXEY2vYI",
+      "strideVid_V99h_6OuDtg",
+      "strideVid_nakPXpPDpCY",
+      "strideVid_YcmQkjADfXk",
+      "strideVid_Vma-kKYPtOE",
+      "strideVid_hM4pxV2mo68",
+      "strideVid_OEqi5uXWZ18",
+      "strideVid_PSj__KnlOhg"
+    ],
+    "chest": [
+      "press",
+      "pec",
+      "incline",
+      "decline",
+      "cablefly",
+      "dbpress",
+      "cablepress",
+      "cableflylow",
+      "cableflyhigh",
+      "trxpress",
+      "barbench",
+      "strideWallPush"
+    ],
+    "back": [
+      "row",
+      "lat",
+      "highrow",
+      "lowrow",
+      "pullover",
+      "assistpull",
+      "straightpull",
+      "cableone",
+      "trxrow",
+      "dbrow",
+      "cablelatbar"
+    ],
+    "quads": [
+      "leg",
+      "legext",
+      "hack",
+      "belt",
+      "kbgoblet",
+      "stepup",
+      "strideSquat"
+    ],
+    "biceps": [
+      "curl",
+      "preacher",
+      "hammercurl",
+      "cablecurl",
+      "cablebarcurl",
+      "cableezcurl"
+    ],
+    "core": [
+      "dead",
+      "pal",
+      "crunch",
+      "bird",
+      "cablecrunch"
+    ],
+    "hamstrings": [
+      "ham",
+      "lyingham",
+      "standingham",
+      "backext",
+      "kbdead",
+      "sandbaglift",
+      "strideHinge"
+    ],
+    "triceps": [
+      "tri",
+      "triext",
+      "overheadtri",
+      "assistdip",
+      "cablebartri"
+    ],
+    "glutes": [
+      "hip",
+      "abduct",
+      "kick",
+      "glutebridge",
+      "cablekick"
+    ],
+    "shoulders": [
+      "shoulder",
+      "rear",
+      "lateral",
+      "dblateral",
+      "facepull",
+      "cablelat",
+      "dbshoulder",
+      "wallpress"
+    ],
+    "calves": [
+      "calf",
+      "seatedcalf"
+    ],
+    "adductors": [
+      "adduct"
+    ]
+  },
+  "unchanged": true
+}

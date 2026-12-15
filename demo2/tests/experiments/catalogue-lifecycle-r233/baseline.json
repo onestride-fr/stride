@@ -1,0 +1,93 @@
+{
+  "version": "1.0.180",
+  "revision": "r233",
+  "htmlSha256": "64ece3a462dbc27b19d5561b80fe63d16c7920780745e65ff4bd871aeed85023",
+  "passed": 14,
+  "total": 14,
+  "suites": [
+    {
+      "gate": "media",
+      "suite": "coach-approved-art",
+      "passed": true,
+      "proof": "Coach Démo : 112 fiches et 102 WebP approuvés, présents et exacts."
+    },
+    {
+      "gate": "replacement",
+      "suite": "coach-equivalence",
+      "passed": true,
+      "proof": "Coach remplacement : 17 paires vérifiées dans les deux sens, filtre unique de format et de sécurité."
+    },
+    {
+      "gate": "ppl eligibility",
+      "suite": "coach-ppl-gaps",
+      "passed": true,
+      "proof": "Coach semaine PPL : 11 contrôles d’affichage de la cause, sans modification de plan."
+    },
+    {
+      "gate": "ppl coverage",
+      "suite": "coach-ppl-coverage",
+      "passed": true,
+      "proof": "Coach PPL : 14 vérifications du placement des priorités, de la continuité et du filtre de matériel."
+    },
+    {
+      "gate": "optional closure",
+      "suite": "coach-complementary-phase",
+      "passed": true,
+      "proof": "Phases complémentaires : 18 contrôles de périmètre, journal et non-régression des exercices principaux."
+    },
+    {
+      "gate": "lower anchors",
+      "suite": "coach-lower-emphases",
+      "passed": true,
+      "proof": "Coach jambes A/B : 15 critères de périmètre et de continuité des mouvements."
+    },
+    {
+      "gate": "upper anchors",
+      "suite": "coach-upper-strategy",
+      "passed": true,
+      "proof": "Coach rôles avancés du haut du corps : 23 contrôles d’isolation, repères et équipements confirmés."
+    },
+    {
+      "gate": "target and time barriers",
+      "suite": "coach-gym-target-week",
+      "passed": true,
+      "proof": "Coach Salle : frontière de quatre heures, cible directe, choix conservateurs et témoins."
+    },
+    {
+      "gate": "house is isolated",
+      "suite": "coach-home-lunge",
+      "passed": true,
+      "proof": "Coach fente Maison : amorçage isolé, 14 contrôles de périmètre et de compatibilité."
+    },
+    {
+      "gate": "resistance experience",
+      "suite": "coach-resistance-experience",
+      "passed": true,
+      "proof": "ℹ duration_ms 13.096977"
+    },
+    {
+      "gate": "duration including sides",
+      "suite": "coach-time",
+      "passed": true,
+      "proof": "Coach durée : 16 combinaisons bilatéral / deux côtés comparées, cas sans série validé."
+    },
+    {
+      "gate": "limitations",
+      "suite": "coach-health-conditional",
+      "passed": true,
+      "proof": "Coach santé : 28 négations et exceptions locales plus 2 vérifications de priorité."
+    },
+    {
+      "gate": "history continuity",
+      "suite": "coach-progression-attempt",
+      "passed": true,
+      "proof": "Coach progression : 13 historiques avec interruptions ; 0 écarts charge/répétitions, 0 écarts volume."
+    },
+    {
+      "gate": "weekly work",
+      "suite": "coach-volume",
+      "passed": true,
+      "proof": "Coach volume : 12 cas de comparaison vérifiés."
+    }
+  ]
+}
