@@ -1,0 +1,3 @@
+# Témoin non corrigé : Journal → Reprendre sous panne de stockage
+
+Sur l’HTML public exact r238, Chromium depuis Journal ouvre la reprise après confirmation malgré un refus de l’écriture de profil. UI entraînement, un log et Journal vide en RAM, mais profil disque identique. Recharge : archive partielle à une série, aucune séance active, voisin intact. C’est une panne injectée localement ; aucun incident utilisateur ni serveur affirmé. Ne contient aucune correction. Exécuter `CHROME_BIN=/chemin/chromium node native.cjs /copie-du-site-demo-r238` avec Playwright disponible et l’HTML SHA exact vérifié au démarrage.
