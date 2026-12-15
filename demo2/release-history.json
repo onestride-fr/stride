@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.188",
+  "currentVersion": "1.0.189",
   "entries": [
+    {
+      "version": "1.0.189",
+      "displayVersion": "1.0.189",
+      "summary": [
+        "Pendant le repos, retrouve la progression, les raccourcis Ajouter une série et Ajouter un exercice du programme, et Voir la séance. Terminer reste séparé en bas.",
+        "Avant le bilan, ajoute si besoin une série au dernier exercice compatible sans clôturer ni créditer une série d'avance."
+      ]
+    },
     {
       "version": "1.0.188",
       "displayVersion": "1.0.188",

@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.189
+- Pendant le repos, retrouve la progression, les raccourcis Ajouter une série et Ajouter un exercice du programme, et Voir la séance. Terminer reste séparé en bas.
+- Avant le bilan, ajoute si besoin une série au dernier exercice compatible sans clôturer ni créditer une série d'avance.
+
 ## V1.0.188
 - Quand tu reprends une séance interrompue dans une autre salle, les séries déjà validées restent au journal. Pour une machine liée au lieu, la saisie de charge utilise seulement tes repères de cette salle ; si tu n’en as pas, choisis ta charge.
 
