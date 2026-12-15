@@ -44,7 +44,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   assert(ready,'candidate did not initialize');
   const install=function(){
    window.qa=(name,setup)=>{
-    const start=Date.now()-120000,gym='Salle fictive',keys=setup.keys||['press','row','leg','tri'];
+    const start=Date.now()-120000,gym=setup.home?'Maison':'Salle fictive',keys=setup.keys||['press','row','leg','tri'];
     const p={id:'fixture-program',name:'Programme fictif',focus:'balanced',secondary:[],total:24,weeks:8,frequency:3,completed:0,sessions:[],started:start-86400000,changes:[]};
     const doses=Object.fromEntries(keys.map(k=>[k,{sets:2,reps:'8–12',rest:90,minutes:6}]));
     const i=setup.i??0,completed=setup.completed??1,s=setup.s??(i===0?completed:0);
@@ -53,7 +53,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
      start,plannedMinutes:45,logs:Array.from({length:completed},(_,n)=>({k:keys[0],setNumber:n+1,status:'complete',reps:9,kg:15,feel:'normal',date:start+n})),
      skips:['lat'],skipEvents:[{k:'lat',reason:'abandon',date:start}],pendingSets:{}};
     d={...d,name:'Profil fictif',active:a,history:[],programHistory:[],health:[],photos:[],settings:{},focus:'balanced',secondary:[],level:'regular',
-      preferredFrequency:3,birthDate:'1990-01-01',gym,coachScreen:'none',lastDuration:45,readiness:[],strideGymConfirmed:true,strideGoalsConfirmed:true,
+      preferredFrequency:3,strideHomeGear:{items:[],custom:[],details:{}},birthDate:'1990-01-01',gym,coachScreen:'none',lastDuration:45,readiness:[],strideGymConfirmed:true,strideGoalsConfirmed:true,
       program:p};
     profiles={current:'fixture',items:{fixture:{name:d.name,data:d}}};
     gyms[gym]={present:[...keys,'hip','kick','lat'],absent:[]};
@@ -82,6 +82,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    await new Promise(r=>setTimeout(r,1100));
    check(document.querySelector('#clock').textContent!==timeBefore,'timer stopped while organizer is open');
    qaButton('#strideActiveRestSession','Fermer').click();
+   await new Promise(r=>setTimeout(r,30));
    check(d.active.rest===original.rest,'closing organizer reset deadline');
    qaButton(pause,'Voir la séance').click();
    document.querySelector('#strideActiveRestSession [data-route-handle="0"]').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
@@ -91,7 +92,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    const current=qaSnapshot();
    document.querySelector(pause+' .stride-rest-extra-set').click();
    check(document.querySelector(pause+' .stride-rest-series')?.textContent.includes('2 sur 3'),'intra addition changed cursor or total incorrectly');
-   qaButton(pause,'Reprendre maintenant').click();
+   check(qaButton(pause,'Reprendre maintenant'),'resume missing: '+app.textContent);qaButton(pause,'Reprendre maintenant').click();
    check(d.active.i===0&&d.active.s===1&&d.active.logs.length===current.logs&&d.active.prescription.press.sets===3,'intra addition double-logged or skipped work');
    qa('Inter-exercice',{i:1,s:0,completed:2});
    check(document.querySelector(pause+' .stride-rest-next')?.textContent.includes('REPÈRE LE PROCHAIN EXERCICE'),'inter-exercise next panel vanished');
@@ -112,17 +113,18 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     qaButton('#strideRestInsert','Fermer').click();await new Promise(r=>setTimeout(r,30));
     check(d.active.rest===scheduled.rest&&d.active.plan.join()===reordered.plan.join(),'cancel changed plan or timer');
     document.querySelector('.stride-rest-add-exercise').click();
-    document.querySelector('#strideRestInsert [data-rest-choice="0"]').click();await new Promise(r=>setTimeout(r,30));
+    check(document.querySelector('#strideRestInsert [data-rest-choice="0"]'), 'no inserted candidate '+document.getElementById('strideRestInsert')?.textContent+' '+JSON.stringify(strideRestProgramCandidates(d.active)));document.querySelector('#strideRestInsert [data-rest-choice="0"]').click();await new Promise(r=>setTimeout(r,30));
     check(d.active.plan[1]==='hip'&&d.active.i===1&&d.active.rest===scheduled.rest&&d.program.completed===0,'inter-exo insertion not after completed current move');
    }finally{strideRouteProgramAt=restorePlan;}
-   qa('Repos avant retour au calme',{keys:['press','strideCool'],i:1,s:0,completed:2});
+   qa('Repos avant retour au calme',{keys:['strideWallPush','strideCool'],home:true,i:1,s:0,completed:2});
+   check(document.querySelector(pause+' .stride-rest-extra-set'),'cooldown predecessor rest missing: '+JSON.stringify({partial:d.active.partial,rest:d.active.rest,safe:safeAvailable('strideCool'),text:app.textContent,keys:Object.keys(E).includes('strideCool')}));
    check(!document.querySelector(pause+' .stride-rest-upcoming'),'retour au calme annoncé comme prochain mouvement en haut');
    document.querySelector(pause+' .stride-rest-extra-set').click();
    qaButton(pause,'Reprendre maintenant').click();
    check(d.active.i===0&&d.active.s===2&&d.active.plan.at(-1)==='strideCool','prolongation avant retour au calme a modifié la phase facultative');
    qa('Dernière série',{keys:['press'],i:1,s:0,completed:2});
    d.active.skips=[];d.active.skipEvents=[];render();
-   qaButton('.routefinish','Ajouter une série au dernier exercice').click();
+   check(qaButton('.routefinish','Ajouter une série au dernier exercice'),'last exercise action absent: '+JSON.stringify({title:app.textContent,partial:d.active.partial,rest:d.active.rest,context:!!strideFinalExtraContext(d.active)}));qaButton('.routefinish','Ajouter une série au dernier exercice').click();
    const recommendation=document.getElementById('strideQuickModal');
    if(recommendation){await new Promise(r=>setTimeout(r,350));qaButton('#strideQuickModal','Ajouter quand même').click();}
    check(d.active.i===0&&d.active.logs.length===2&&d.program.completed===0&&d.active.rest===0,'last exercise back-added or prematurely advanced history');
