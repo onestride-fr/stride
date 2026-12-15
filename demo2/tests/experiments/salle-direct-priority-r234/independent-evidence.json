@@ -1,0 +1,2364 @@
+{
+  "a": {
+    "sourceHash": "4585864acae564680296dd2150dd565d80469035f0d1aba4eecc64aa72a582db",
+    "mode": "policy-base",
+    "rows": [
+      {
+        "glutes": [
+          {
+            "i": 0,
+            "completed": 1,
+            "valid": true,
+            "direct": [
+              "hip"
+            ],
+            "plan": [
+              "bike",
+              "row",
+              "press",
+              "hip",
+              "leg"
+            ]
+          },
+          {
+            "i": 1,
+            "completed": 2,
+            "valid": true,
+            "direct": [
+              "hip"
+            ],
+            "plan": [
+              "bike",
+              "lat",
+              "press",
+              "hip",
+              "leg"
+            ]
+          },
+          {
+            "i": 2,
+            "completed": 3,
+            "valid": true,
+            "direct": [
+              "hip"
+            ],
+            "plan": [
+              "bike",
+              "row",
+              "press",
+              "hip",
+              "leg"
+            ]
+          },
+          {
+            "i": 3,
+            "completed": 4,
+            "valid": true,
+            "direct": [],
+            "plan": [
+              "bike",
+              "shoulder",
+              "tri",
+              "pal"
+            ]
+          }
+        ],
+        "chest": [
+          {
+            "i": 0,
+            "completed": 1,
+            "valid": true,
+            "direct": [
+              "press"
+            ],
+            "plan": [
+              "bike",
+              "press",
+              "row",
+              "curl",
+              "leg",
+              "ham",
+              "pal"
+            ]
+          },
+          {
+            "i": 1,
+            "completed": 2,
+            "valid": true,
+            "direct": [
+              "press"
+            ],
+            "plan": [
+              "bike",
+              "press",
+              "lat",
+              "shoulder",
+              "tri",
+              "leg",
+              "hip"
+            ]
+          },
+          {
+            "i": 2,
+            "completed": 3,
+            "valid": true,
+            "direct": [
+              "press",
+              "pec"
+            ],
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "leg",
+              "ham",
+              "pal"
+            ]
+          },
+          {
+            "i": 3,
+            "completed": 4,
+            "valid": true,
+            "direct": [],
+            "plan": [
+              "bike",
+              "pal"
+            ]
+          }
+        ],
+        "fatigue": {
+          "choice": false,
+          "available": true,
+          "buttons": [],
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "normalHistoryUntouched": true
+        },
+        "eventChoice": {
+          "advice": "event_day",
+          "buttons": [
+            "Je me sens bien · Continuer ma séance",
+            "Vérifier mes objectifs",
+            "Vérifier ma salle",
+            "Fermer"
+          ],
+          "plan": [
+            "walkmill",
+            "press",
+            "leg",
+            "row",
+            "ham"
+          ],
+          "normalHistoryUntouched": true
+        },
+        "safety": {
+          "state": "stop",
+          "buttons": [
+            "Vérifier mes objectifs",
+            "Vérifier ma salle",
+            "Fermer"
+          ],
+          "preserved": true
+        },
+        "outOfScope": [
+          {
+            "focus": "chest",
+            "n": 3,
+            "secondary": [
+              "balanced"
+            ],
+            "level": "regular",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "press",
+                  "pec",
+                  "row",
+                  "lat",
+                  "shoulder",
+                  "curl"
+                ],
+                "kind": "upperA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "pec": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "leg",
+                  "ham",
+                  "hip",
+                  "abduct",
+                  "calf"
+                ],
+                "kind": "lowerA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "calf": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "abduct": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "press",
+                  "lat",
+                  "row",
+                  "rear",
+                  "curl",
+                  "tri"
+                ],
+                "kind": "upperB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "rear": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "tri": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "glutes",
+            "n": 4,
+            "secondary": [
+              "muscle"
+            ],
+            "level": "advanced",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "hip",
+                  "kick",
+                  "abduct",
+                  "ham",
+                  "calf"
+                ],
+                "kind": "lowerA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "kick": [
+                    3,
+                    75,
+                    "10–15 par côté"
+                  ],
+                  "abduct": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "calf": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "press",
+                  "pec",
+                  "row",
+                  "lat",
+                  "shoulder",
+                  "curl"
+                ],
+                "kind": "upperA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "pec": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "hip",
+                  "abduct",
+                  "leg",
+                  "legext",
+                  "ham",
+                  "calf"
+                ],
+                "kind": "lowerB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "abduct": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "legext": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "calf": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "lat",
+                  "row",
+                  "press",
+                  "rear",
+                  "curl",
+                  "tri"
+                ],
+                "kind": "upperB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "rear": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "tri": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "back",
+            "n": 3,
+            "secondary": [
+              "shoulders"
+            ],
+            "level": "regular",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "row",
+                  "lat",
+                  "shoulder",
+                  "press",
+                  "pec",
+                  "curl"
+                ],
+                "kind": "upperA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "pec": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "leg",
+                  "ham",
+                  "hip",
+                  "abduct",
+                  "calf"
+                ],
+                "kind": "lowerA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "calf": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "abduct": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "lat",
+                  "row",
+                  "rear",
+                  "lateral",
+                  "curl",
+                  "tri"
+                ],
+                "kind": "upperB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "rear": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "lateral": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "tri": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "shoulders",
+            "n": 2,
+            "secondary": [
+              "chest"
+            ],
+            "level": "regular",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "shoulder",
+                  "press",
+                  "row",
+                  "curl",
+                  "leg",
+                  "ham"
+                ],
+                "kind": "fullA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "rear",
+                  "shoulder",
+                  "lat",
+                  "press",
+                  "leg",
+                  "hip"
+                ],
+                "kind": "fullB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "rear": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "legs",
+            "n": 2,
+            "secondary": [
+              "glutes"
+            ],
+            "level": "regular",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "row",
+                  "press",
+                  "curl",
+                  "hip",
+                  "leg",
+                  "ham"
+                ],
+                "kind": "fullA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "lat",
+                  "press",
+                  "shoulder",
+                  "tri",
+                  "hip",
+                  "leg"
+                ],
+                "kind": "fullB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "tri": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "upper",
+            "n": 2,
+            "secondary": [
+              "glutes"
+            ],
+            "level": "regular",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "press",
+                  "row",
+                  "curl",
+                  "leg",
+                  "ham",
+                  "pal"
+                ],
+                "kind": "fullA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "pal": [
+                    3,
+                    75,
+                    "8 par côté"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "lat",
+                  "press",
+                  "shoulder",
+                  "tri",
+                  "leg",
+                  "hip"
+                ],
+                "kind": "fullB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "tri": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "glutes",
+            "n": 2,
+            "secondary": [
+              "balanced"
+            ],
+            "level": "beginner",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "row",
+                  "press",
+                  "curl",
+                  "hip",
+                  "leg",
+                  "ham",
+                  "pal"
+                ],
+                "kind": "fullA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    2,
+                    90,
+                    "10–15"
+                  ],
+                  "curl": [
+                    2,
+                    75,
+                    "10–15"
+                  ],
+                  "pal": [
+                    2,
+                    75,
+                    "8 par côté"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "lat",
+                  "press",
+                  "shoulder",
+                  "tri",
+                  "hip",
+                  "leg",
+                  "pal"
+                ],
+                "kind": "fullB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "tri": [
+                    2,
+                    75,
+                    "10–15"
+                  ],
+                  "pal": [
+                    2,
+                    75,
+                    "8 par côté"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "dates": "simulated, workouts completed through native controls"
+      }
+    ]
+  },
+  "b": {
+    "sourceHash": "dcb4d8dc5c3acec970c9dd8e4cd996bc956685e5218fdb983e6a30b56a566564",
+    "mode": "policy-candidate",
+    "rows": [
+      {
+        "glutes": [
+          {
+            "i": 0,
+            "completed": 1,
+            "valid": true,
+            "direct": [
+              "hip"
+            ],
+            "plan": [
+              "bike",
+              "row",
+              "press",
+              "hip",
+              "leg"
+            ]
+          },
+          {
+            "i": 1,
+            "completed": 2,
+            "valid": true,
+            "direct": [
+              "hip"
+            ],
+            "plan": [
+              "bike",
+              "lat",
+              "press",
+              "hip",
+              "leg"
+            ]
+          },
+          {
+            "i": 2,
+            "completed": 3,
+            "valid": true,
+            "direct": [
+              "hip"
+            ],
+            "plan": [
+              "bike",
+              "row",
+              "press",
+              "hip",
+              "leg"
+            ]
+          },
+          {
+            "i": 3,
+            "completed": 3,
+            "valid": false,
+            "prior": {
+              "valid": false,
+              "reason": "priority_unavailable",
+              "plan": [],
+              "kind": "fullB",
+              "advice": true,
+              "detail": {}
+            },
+            "attempts": [
+              [
+                "Suivre le conseil · 10 min",
+                "Vérifier mes objectifs",
+                "Vérifier ma salle",
+                "Fermer"
+              ],
+              [
+                "Suivre le conseil · 10 min",
+                "Vérifier mes objectifs",
+                "Vérifier ma salle",
+                "Fermer"
+              ],
+              [
+                "Suivre le conseil · 10 min",
+                "Vérifier mes objectifs",
+                "Vérifier ma salle",
+                "Fermer"
+              ]
+            ],
+            "continueVisible": false,
+            "unchanged": true
+          }
+        ],
+        "chest": [
+          {
+            "i": 0,
+            "completed": 1,
+            "valid": true,
+            "direct": [
+              "press"
+            ],
+            "plan": [
+              "bike",
+              "press",
+              "row",
+              "curl",
+              "leg",
+              "ham",
+              "pal"
+            ]
+          },
+          {
+            "i": 1,
+            "completed": 2,
+            "valid": true,
+            "direct": [
+              "press"
+            ],
+            "plan": [
+              "bike",
+              "press",
+              "lat",
+              "shoulder",
+              "tri",
+              "leg",
+              "hip"
+            ]
+          },
+          {
+            "i": 2,
+            "completed": 3,
+            "valid": true,
+            "direct": [
+              "press",
+              "pec"
+            ],
+            "plan": [
+              "bike",
+              "press",
+              "pec",
+              "row",
+              "leg",
+              "ham",
+              "pal"
+            ]
+          },
+          {
+            "i": 3,
+            "completed": 3,
+            "valid": false,
+            "prior": {
+              "valid": false,
+              "reason": "priority_unavailable",
+              "plan": [],
+              "kind": "fullB",
+              "advice": true,
+              "detail": {}
+            },
+            "attempts": [
+              [
+                "Suivre le conseil · 10 min",
+                "Vérifier mes objectifs",
+                "Vérifier ma salle",
+                "Fermer"
+              ],
+              [
+                "Suivre le conseil · 10 min",
+                "Vérifier mes objectifs",
+                "Vérifier ma salle",
+                "Fermer"
+              ],
+              [
+                "Suivre le conseil · 10 min",
+                "Vérifier mes objectifs",
+                "Vérifier ma salle",
+                "Fermer"
+              ]
+            ],
+            "continueVisible": false,
+            "unchanged": true
+          }
+        ],
+        "fatigue": {
+          "choice": false,
+          "available": true,
+          "buttons": [],
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "normalHistoryUntouched": true
+        },
+        "eventChoice": {
+          "advice": "event_day",
+          "buttons": [
+            "Je me sens bien · Continuer ma séance",
+            "Vérifier mes objectifs",
+            "Vérifier ma salle",
+            "Fermer"
+          ],
+          "plan": [
+            "walkmill",
+            "press",
+            "leg",
+            "row",
+            "ham"
+          ],
+          "normalHistoryUntouched": true
+        },
+        "safety": {
+          "state": "stop",
+          "buttons": [
+            "Vérifier mes objectifs",
+            "Vérifier ma salle",
+            "Fermer"
+          ],
+          "preserved": true
+        },
+        "outOfScope": [
+          {
+            "focus": "chest",
+            "n": 3,
+            "secondary": [
+              "balanced"
+            ],
+            "level": "regular",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "press",
+                  "pec",
+                  "row",
+                  "lat",
+                  "shoulder",
+                  "curl"
+                ],
+                "kind": "upperA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "pec": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "leg",
+                  "ham",
+                  "hip",
+                  "abduct",
+                  "calf"
+                ],
+                "kind": "lowerA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "calf": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "abduct": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "press",
+                  "lat",
+                  "row",
+                  "rear",
+                  "curl",
+                  "tri"
+                ],
+                "kind": "upperB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "rear": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "tri": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "glutes",
+            "n": 4,
+            "secondary": [
+              "muscle"
+            ],
+            "level": "advanced",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "hip",
+                  "kick",
+                  "abduct",
+                  "ham",
+                  "calf"
+                ],
+                "kind": "lowerA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "kick": [
+                    3,
+                    75,
+                    "10–15 par côté"
+                  ],
+                  "abduct": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "calf": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "press",
+                  "pec",
+                  "row",
+                  "lat",
+                  "shoulder",
+                  "curl"
+                ],
+                "kind": "upperA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "pec": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "hip",
+                  "abduct",
+                  "leg",
+                  "legext",
+                  "ham",
+                  "calf"
+                ],
+                "kind": "lowerB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "abduct": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "legext": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "calf": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "lat",
+                  "row",
+                  "press",
+                  "rear",
+                  "curl",
+                  "tri"
+                ],
+                "kind": "upperB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "rear": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "tri": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "back",
+            "n": 3,
+            "secondary": [
+              "shoulders"
+            ],
+            "level": "regular",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "row",
+                  "lat",
+                  "shoulder",
+                  "press",
+                  "pec",
+                  "curl"
+                ],
+                "kind": "upperA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "pec": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "leg",
+                  "ham",
+                  "hip",
+                  "abduct",
+                  "calf"
+                ],
+                "kind": "lowerA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "calf": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "abduct": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "lat",
+                  "row",
+                  "rear",
+                  "lateral",
+                  "curl",
+                  "tri"
+                ],
+                "kind": "upperB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "rear": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "lateral": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "tri": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "shoulders",
+            "n": 2,
+            "secondary": [
+              "chest"
+            ],
+            "level": "regular",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "shoulder",
+                  "press",
+                  "row",
+                  "curl",
+                  "leg",
+                  "ham"
+                ],
+                "kind": "fullA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "rear",
+                  "shoulder",
+                  "lat",
+                  "press",
+                  "leg",
+                  "hip"
+                ],
+                "kind": "fullB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "rear": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "legs",
+            "n": 2,
+            "secondary": [
+              "glutes"
+            ],
+            "level": "regular",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "row",
+                  "press",
+                  "curl",
+                  "hip",
+                  "leg",
+                  "ham"
+                ],
+                "kind": "fullA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "lat",
+                  "press",
+                  "shoulder",
+                  "tri",
+                  "hip",
+                  "leg"
+                ],
+                "kind": "fullB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "tri": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "upper",
+            "n": 2,
+            "secondary": [
+              "glutes"
+            ],
+            "level": "regular",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "press",
+                  "row",
+                  "curl",
+                  "leg",
+                  "ham",
+                  "pal"
+                ],
+                "kind": "fullA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    3,
+                    90,
+                    "10–15"
+                  ],
+                  "curl": [
+                    3,
+                    75,
+                    "10–15"
+                  ],
+                  "pal": [
+                    3,
+                    75,
+                    "8 par côté"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "lat",
+                  "press",
+                  "shoulder",
+                  "tri",
+                  "leg",
+                  "hip"
+                ],
+                "kind": "fullB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "lat": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "hip": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    3,
+                    90,
+                    "8–12"
+                  ],
+                  "tri": [
+                    3,
+                    75,
+                    "10–15"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "focus": "glutes",
+            "n": 2,
+            "secondary": [
+              "balanced"
+            ],
+            "level": "beginner",
+            "specs": [
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "row",
+                  "press",
+                  "curl",
+                  "hip",
+                  "leg",
+                  "ham",
+                  "pal"
+                ],
+                "kind": "fullA",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "row": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "ham": [
+                    2,
+                    90,
+                    "10–15"
+                  ],
+                  "curl": [
+                    2,
+                    75,
+                    "10–15"
+                  ],
+                  "pal": [
+                    2,
+                    75,
+                    "8 par côté"
+                  ]
+                }
+              },
+              {
+                "valid": true,
+                "plan": [
+                  "bike",
+                  "lat",
+                  "press",
+                  "shoulder",
+                  "tri",
+                  "hip",
+                  "leg",
+                  "pal"
+                ],
+                "kind": "fullB",
+                "advice": false,
+                "detail": {
+                  "bike": [
+                    1,
+                    0,
+                    ""
+                  ],
+                  "hip": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "lat": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "press": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "leg": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "shoulder": [
+                    2,
+                    90,
+                    "8–12"
+                  ],
+                  "tri": [
+                    2,
+                    75,
+                    "10–15"
+                  ],
+                  "pal": [
+                    2,
+                    75,
+                    "8 par côté"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "dates": "simulated, workouts completed through native controls"
+      }
+    ]
+  }
+}
