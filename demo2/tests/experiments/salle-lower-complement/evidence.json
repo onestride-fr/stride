@@ -1,0 +1,97 @@
+{
+  "scenarios": 840,
+  "corrected": 174,
+  "hardRefusals": 2088,
+  "fixture": {
+    "want": 2,
+    "budget": 15,
+    "cap": 4,
+    "already": [
+      "leg",
+      "hip"
+    ],
+    "pool": [
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "baseline": [
+      {
+        "k": "leg",
+        "sets": 2,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 6,
+        "optional": false
+      },
+      {
+        "k": "legext",
+        "sets": 2,
+        "rest": 60,
+        "reps": "10–15",
+        "minutes": 5,
+        "optional": false
+      }
+    ],
+    "result": {
+      "rows": [
+        {
+          "k": "leg",
+          "sets": 2,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 6,
+          "optional": false
+        },
+        {
+          "k": "ham",
+          "sets": 2,
+          "rest": 60,
+          "reps": "10–15",
+          "minutes": 5,
+          "optional": false
+        }
+      ],
+      "key": "ham",
+      "missing": "flexion"
+    }
+  },
+  "localChromium": {
+    "base": "7448581936183927350c1f935fc2d10045475f03",
+    "settings": [
+      "4/8/12 week length setting, sampled in week two",
+      "beginner/regular/advanced",
+      "30/45/60/90 minutes",
+      "with/without compatible hamstring curl",
+      "clean/pain history"
+    ],
+    "matchedComparisons": 144,
+    "changed": 12,
+    "changedRegular": 6,
+    "changedAdvanced": 6,
+    "changedBeginner": 0,
+    "activeLaunches": 2,
+    "launchReentry": "Same plan and prescriptions as preview, persisted locally, existing history and counter unchanged on re-entry",
+    "longitudinal": {
+      "cycleCount": 27,
+      "computedSlots": 864,
+      "invalid": 0,
+      "mutation": 0,
+      "changed": 0,
+      "trajectories": [
+        "complete",
+        "partial LowerA",
+        "LowerA in a different gym"
+      ]
+    },
+    "limits": [
+      "Synthetic profiles only",
+      "Loopback only; external requests blocked",
+      "No real phone, cache or true relaunch test",
+      "No production or Demo deployment",
+      "Targeted substitutions are not evidence of broad suitability"
+    ]
+  }
+}
