@@ -1,0 +1,4 @@
+M	demo2/index.html
+A	demo2/tests/coach-salle-movement-guidance.cjs
+A	demo2/tests/coach-salle-paired.cjs
+A	demo2/tests/coach-salle-replacement-guidance.cjs
