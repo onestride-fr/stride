@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-15T08:43:00Z",
+  "rows": [
+    {
+      "id": 1,
+      "title": "Difficulté et durée Maison",
+      "percent": null,
+      "built": "Reproduction avec profils fictifs",
+      "live": "Retours traités dans Coach 2.0.",
+      "tests": "64 configurations et 16 paires 60/90 min sans différence sur les profils comparés. Estimations, pas de séance chronométrée.",
+      "next": "Élargir les exercices compatibles ; expliquer la durée estimée sans remplir artificiellement.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 2,
+      "title": "Échauffement et retour au calme",
+      "percent": null,
+      "built": "Correctif dans Coach 2.0",
+      "live": "Démo 1.0.168 : passer une phase complémentaire ne pénalise plus le travail principal terminé.",
+      "tests": "11 scénarios fictifs : phases passées ou écourtées, exercice principal interrompu, douleur, séance ponctuelle et Journal.",
+      "next": "Vérifier sur téléphone réel.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 3,
+      "title": "Les quatre modes dans Objectifs",
+      "percent": null,
+      "built": "Parcours définis",
+      "live": "Aucun changement publié.",
+      "tests": "Aucun essai interface.",
+      "next": "Séparer les modes Coach et Autonomie et accéder à Mes créations.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 4,
+      "title": "Catalogue et inventaire par lieu",
+      "percent": null,
+      "built": "Règles de compatibilité en prototype",
+      "live": "Non raccordé à l’éditeur dans la Démo.",
+      "tests": "Filtres et statuts de matériel testés sur catalogue fictif.",
+      "next": "Raccorder l’inventaire existant et conserver les visuels.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 5,
+      "title": "Séance personnalisée",
+      "percent": null,
+      "built": "Socle d’édition en prototype",
+      "live": "Pas de séance personnalisée disponible dans la Démo.",
+      "tests": "6 tests sur le catalogue, les doses, le calcul du temps, les circuits et les doublons.",
+      "next": "Créer une séance simple et la lancer avec le moteur commun.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 6,
+      "title": "Programme personnalisé",
+      "percent": null,
+      "built": "Périmètre défini",
+      "live": "Non publié.",
+      "tests": "À tester.",
+      "next": "Réutiliser l’éditeur de séances pour composer les semaines et phases.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 7,
+      "title": "Programmes Maison et Salle",
+      "percent": null,
+      "built": "Lieu prévu par séance",
+      "live": "Non publié.",
+      "tests": "À tester.",
+      "next": "Conserver le lieu et valider un changement ponctuel sans réécrire le plan.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 8,
+      "title": "Mes créations",
+      "percent": null,
+      "built": "Périmètre défini",
+      "live": "Non publié.",
+      "tests": "À tester.",
+      "next": "Bibliothèque personnelle : modifier, dupliquer, retrouver et gérer les favoris.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 9,
+      "title": "Partage par copie",
+      "percent": null,
+      "built": "Architecture étudiée",
+      "live": "Partage actuel de la Démo limité aux profils locaux du navigateur.",
+      "tests": "Pas d’essai entre téléphones.",
+      "next": "Prévisualiser puis importer une copie indépendante, sans données personnelles ni écrasement.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 10,
+      "title": "Entraînement en binôme",
+      "percent": null,
+      "built": "Fonctionnement indépendant défini",
+      "live": "Non publié.",
+      "tests": "À tester.",
+      "next": "Même trame, paramètres individuels et historique distinct.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 11,
+      "title": "Binôme synchronisé",
+      "percent": null,
+      "built": "Faisabilité étudiée",
+      "live": "Aucune synchronisation activée.",
+      "tests": "Aucun test multiappareil.",
+      "next": "Mesurer le budget réseau réel et la reprise autonome en cas de déconnexion.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 12,
+      "title": "Expérience commune",
+      "percent": null,
+      "built": "Écran de séance actuel retenu",
+      "live": "Pas de nouveau parcours publié.",
+      "tests": "Référence : visuels, chronos, réactions aux indisponibilités et reprise.",
+      "next": "Faire tourner une séance personnalisée sur le même moteur.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 13,
+      "title": "Journal, statistiques et Coach",
+      "percent": null,
+      "built": "Règles de séparation définies",
+      "live": "Non publié pour les créations.",
+      "tests": "À tester.",
+      "next": "Tracer l’origine, conserver l’historique et ne pas avancer le programme Coach.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 14,
+      "title": "Architecture commune",
+      "percent": null,
+      "built": "Identifiants d’occurrence expérimentés",
+      "live": "Non publié.",
+      "tests": "Des doses indépendantes sur le même exercice sont distinguées en prototype.",
+      "next": "Adapter progressivement le moteur sans mêler les clés du catalogue et les séries réalisées.",
+      "blocker": "Le moteur actuel indexe les charges et les doses par exercice : circuits et doublons attendent le support complet des occurrences."
+    },
+    {
+      "id": 15,
+      "title": "Tests et validation",
+      "percent": null,
+      "built": "Premiers essais isolés",
+      "live": "Aucun programme personnalisé en ligne.",
+      "tests": "Tests fictifs uniquement.",
+      "next": "Couvrir les programmes mixtes, le hors-ligne, les petits écrans et les conflits.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 16,
+      "title": "Organisation et livraison",
+      "percent": null,
+      "built": "Suivi séparé ouvert",
+      "live": "Cet atelier de suivi est disponible.",
+      "tests": "Trois suivis distincts dans le Lab.",
+      "next": "Démo après validation ; Officielle seulement sur autorisation explicite.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 17,
+      "title": "Défis et habitudes sportives",
+      "percent": null,
+      "built": "Cahier des charges ajouté : objectifs fractionnables, validation rapide, calendrier, suivi et rappel facultatif.",
+      "live": "Pas encore déployé.",
+      "tests": "Faisabilité Web Push étudiée ; aucun essai sur appareil.",
+      "next": "Réutiliser le catalogue et le Journal sans double comptage ni changement du programme ; tester iOS et Android.",
+      "blocker": "Planifié sans changer les priorités actuelles."
+    },
+    {
+      "id": 18,
+      "title": "Défis partagés",
+      "percent": null,
+      "built": "Cahier des charges ajouté : invitation, objectifs communs ou individuels, progression et encouragements.",
+      "live": "Pas encore déployé.",
+      "tests": "Aucune fonctionnalité testée.",
+      "next": "Limiter le partage aux données choisies pour le défi ; tester invitation, refus et sortie.",
+      "blocker": "Planifié sans changer les priorités actuelles."
+    },
+    {
+      "id": 19,
+      "title": "Sports complémentaires personnalisés",
+      "percent": null,
+      "built": "Cahier des charges ajouté : boxe et sport libre, fréquence, durée et intensité.",
+      "live": "Pas encore déployé.",
+      "tests": "Aucune fonctionnalité testée.",
+      "next": "Vérifier que le Coach ne déduit pas la fatigue du nom du sport et garde le programme cohérent.",
+      "blocker": "Planifié sans changer les priorités actuelles."
+    }
+  ]
+}

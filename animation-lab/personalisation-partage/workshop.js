@@ -5,7 +5,8 @@ const priorityGroups=[
  {title:'Premier lot · la séance personnalisée',ids:[5,4,3,12,14,15]},
  {title:'Coach 2.0 · retours sur les séances Maison',ids:[1,2]},
  {title:'Programmes, bibliothèque et partage',ids:[6,7,8,9,13]},
- {title:'Binôme et organisation',ids:[10,11,16]}
+ {title:'Binôme et organisation',ids:[10,11,16]},
+ {title:'Défis et sports complémentaires · chantiers à venir',ids:[17,18,19]}
 ];
 const fields=[['Réalisé','built'],['Déployé','live'],['Tests','tests'],['À faire','next'],['Blocage','blocker']];
 const chapterCount=priorityGroups.reduce((count,group)=>count+group.ids.length,0);
@@ -18,11 +19,11 @@ function valid(x){
 }
 export async function mount(panel){
  const root=make('div',undefined,'quality-reliability');
- const h=make('h2','Personnalisation et partage'),intro=make('p','Les 16 chantiers de création et de partage des entraînements. La séance personnalisée passe en premier, sans ralentir le Coach 2.0. Ce tableau est distinct du Coach et de la Qualité.');
+ const h=make('h2','Personnalisation et partage'),intro=make('p','Les 19 chantiers de création et de partage des entraînements. La séance personnalisée passe en premier, sans ralentir le Coach 2.0. Ce tableau est distinct du Coach et de la Qualité.');
  const state=make('p','Chargement du dernier point…','quality-reliability-meta');state.setAttribute('role','status');
  root.append(h,intro,state);panel.replaceChildren(root);
  try{
-  const response=await fetch(new URL('./progress.json',import.meta.url),{cache:'no-cache'});
+  const response=await fetch(new URL('./progress-v2.json',import.meta.url),{cache:'no-cache'});
   if(!response.ok)throw Error('Indisponible');
   const snapshot=await response.json();if(!valid(snapshot))throw Error('Données incomplètes');
   state.textContent='Instantané du '+stamp.format(new Date(snapshot.date))+' (Paris)';
@@ -32,7 +33,7 @@ export async function mount(panel){
   const label=make('h3','Avancement global · Personnalisation et partage');label.id='quality-reliability-overall-title';
   const display=make('strong',formatPercent(overallPercent),'quality-reliability-overall-value');
   const meter=make('progress');meter.max=100;if(overallPercent!==null)meter.value=overallPercent;else meter.hidden=true;meter.setAttribute('aria-labelledby',label.id);
-  const method=make('p',overallPercent===null?estimated+' sur '+chapterCount+' chapitres estimés. La jauge s’affichera quand tous seront chiffrés.':'Moyenne des 16 chapitres à parts égales.','quality-reliability-count');
+  const method=make('p',overallPercent===null?estimated+' sur '+chapterCount+' chapitres estimés. La jauge s’affichera quand tous seront chiffrés.':'Moyenne des '+chapterCount+' chapitres à parts égales.','quality-reliability-count');
   overall.append(label,display,meter,method);
   const caveat=make('p','Les pourcentages estiment le travail réalisé. Ils ne garantissent pas une date de sortie.','quality-reliability-note');
   const controls=make('div',undefined,'quality-reliability-filters');controls.setAttribute('aria-label','Filtrer les chapitres');
