@@ -1,0 +1,35 @@
+
+ const seedState=await ev('('+seed.toString()+')(true,"positive")');
+ assert(seedState.preview&&seedState.previewReadOnly&&seedState.requestState);
+ await wait("!!document.querySelector('[data-stride-pair-offer]')");
+ await press('[data-stride-pair-offer]');await head('Développé');
+ const cutoff=await ev('d.active.start+d.active.targetMinutes*60000');
+ await clk(await ev(cutoff+'-Date.now()-28000'));
+ await log(10,22);await head('Transition');
+ const one=JSON.parse(await record());
+ assert.deepEqual(one.map(x=>[x.k,x.setNumber,x.kg]),[['dbpress',1,22]]);
+ // Position near the end; the crossing itself must use genuine browser time.
+ await clk(await ev(cutoff+'-Date.now()-1200'));
+ const near=await ev('({wall:performance.now(),fake:sessionStorage.getItem("pair-test-clock"),actual:Date.now(),due:d.active.coachPair.state.dueAt})');
+ assert(near.actual<cutoff&&near.due>cutoff,JSON.stringify({near,cutoff}));
+ const saved=await ev('localStorage.getItem(profileKey)');
+ await wait("document.querySelector('[data-pair-message]')?.textContent.includes('temps prévu pour la séance est écoulé')");
+ const late=await ev('({wall:performance.now(),fake:sessionStorage.getItem("pair-test-clock"),actual:Date.now(),phase:d.active.coachPair.state.phase})');
+ assert(late.actual>=near.due&&late.wall-near.wall>1200&&late.fake===near.fake,JSON.stringify({late,near,cutoff}));
+ assert.equal(late.phase,'transition');
+ assert.equal(await ev('localStorage.getItem(profileKey)'),saved);
+ assert.deepEqual(JSON.parse(await record()),one);
+ await press('[data-pair-action=continue]');
+ await wait("document.querySelector('[data-pair-message]')?.textContent.includes('temps prévu pour la séance est écoulé')");
+ assert.equal(await ev('localStorage.getItem(profileKey)'),saved);
+ await nav();await ev('show("train")');
+ await wait("document.querySelector('[data-pair-message]')?.textContent.includes('temps prévu pour la séance est écoulé')");
+ assert.deepEqual(JSON.parse(await record()),one);
+ await press('[data-pair-action=leave]');
+ await wait('!!d.active.coachPairReview');
+ await press('[data-pair-action=separate]');
+ await wait("!!document.querySelector('#strideWorkSetAction')");
+ assert.deepEqual(JSON.parse(await record()),one);
+ assert(await ev("d.active.plan[d.active.i]==='dbpress'&&d.active.s===1"));
+ console.log(JSON.stringify({genuineBrowserElapsedMs:Math.round(late.wall-near.wall),overrunMs:late.actual-cutoff,
+   autoAndManualAdvanceDenied:true,zeroClockCredit:true,reloadStayedBlocked:true,userChosenClassicFromA2:true}));
