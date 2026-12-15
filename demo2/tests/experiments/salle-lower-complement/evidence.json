@@ -1,0 +1,61 @@
+{
+  "scenarios": 840,
+  "corrected": 174,
+  "hardRefusals": 1392,
+  "fixture": {
+    "want": 2,
+    "budget": 15,
+    "cap": 4,
+    "already": [
+      "leg",
+      "hip"
+    ],
+    "pool": [
+      "leg",
+      "legext",
+      "ham",
+      "hip",
+      "calf"
+    ],
+    "baseline": [
+      {
+        "k": "leg",
+        "sets": 2,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 6,
+        "optional": false
+      },
+      {
+        "k": "legext",
+        "sets": 2,
+        "rest": 60,
+        "reps": "10–15",
+        "minutes": 5,
+        "optional": false
+      }
+    ],
+    "result": {
+      "rows": [
+        {
+          "k": "leg",
+          "sets": 2,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 6,
+          "optional": false
+        },
+        {
+          "k": "ham",
+          "sets": 2,
+          "rest": 60,
+          "reps": "10–15",
+          "minutes": 5,
+          "optional": false
+        }
+      ],
+      "key": "ham",
+      "missing": "flexion"
+    }
+  }
+}
