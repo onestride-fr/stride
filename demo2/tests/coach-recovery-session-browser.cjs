@@ -18,10 +18,12 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
  let chrome,ws;
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'onestride-rest-fixture-'));
  try{
-  chrome=spawn(process.env.CHROME_BIN,['--headless','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:'ignore'});
-  let port;
-  for(let i=0;i<60&&!port;i++){try{port=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\n')[0]);}catch{}if(!port)await sleep(100);}
-  assert(port,'Chrome did not start or expose its isolated debugger');
+  chrome=spawn(process.env.CHROME_BIN,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:['ignore','ignore','pipe']});
+  let port, spawnFailure, browserError='';
+  chrome.on('error',error=>{spawnFailure=error.message;});
+  chrome.stderr.on('data',data=>{browserError=(browserError+String(data)).slice(-3000);});
+  for(let i=0;i<300&&!port&&!spawnFailure&&chrome.exitCode===null;i++){try{port=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\n')[0]);}catch{}if(!port)await sleep(100);}
+  assert(port,'Chrome did not start or expose its isolated debugger; exit '+chrome.exitCode+' '+(spawnFailure||'')+'\n'+browserError);
   const tab=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page');
   ws=new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((ok,no)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',no,{once:true});});
