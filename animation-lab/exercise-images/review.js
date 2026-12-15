@@ -1,10 +1,32 @@
-import {makeExerciseFrames} from './pose-frame.js?v=1.92.106';
+import {makeExerciseFrames} from './pose-frame.js?v=1.92.289';
 import {bindReviewGestures} from './review-gestures.js?v=1.86';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
+
+// Four opt-in step-up sources: floor, side A, top in a native square
+// triptych and side B in a separate native square. This validates declared
+// geometry/order only; the actual assets and anatomy need visual review.
+const stepUpPlayOrder=[0,1,2,1,0,3,2,3];
+const stepUpReuseOrder=[3,0,1,0,3,2,1,2];
+const validFourPosePlay=v=>{
+ const leaf=/^[a-z0-9][a-z0-9-]*\.webp$/i;
+ const native=v.columns===3&&!v.centreFile&&(v.centreSource==null||v.centreSource===0);
+ const reused=v.columns===2&&typeof v.centreFile==='string'&&leaf.test(v.centreFile)
+  &&v.centreFile!==v.file&&v.centreFile!==v.oppositeFile&&v.centreSource==null;
+ const order=native?stepUpPlayOrder:reused?stepUpReuseOrder:null;
+ return !!order&&Array.isArray(v.playSequence)&&v.playSequence.length===order.length
+  &&order.every((index,position)=>v.playSequence[position]===index)
+  &&Number.isInteger(v.height)&&v.height>0&&v.width===v.columns*v.height
+  &&typeof v.file==='string'&&typeof v.oppositeFile==='string'
+  &&leaf.test(v.file)&&leaf.test(v.oppositeFile)&&v.file!==v.oppositeFile
+  &&!v.sideAFile&&!v.lockBaseFrom
+  &&Array.isArray(v.labels)&&v.labels.length===4
+  &&[0,1,2,3].every(i=>typeof v.labels[i]==='string'&&v.labels[i].trim().length>0&&v.labels[i].length<=48)
+  &&new Set(v.labels).size===4;
+};
 const futureCatalogue=[{"id":"future-bench-incline-pushup","ref":"future-bench-incline-pushup","name":"Pompes inclinées sur banc","group":"Pectoraux et triceps","guide":"Garde les mains et les pieds en place. Descends la poitrine vers le banc sans casser l’alignement du corps.","images":[]},{"id":"future-rear-fly-db","ref":"future-rear-fly-db","name":"Oiseau avec haltères","group":"Arrière des épaules","guide":"Garde le buste incliné et les coudes légèrement fléchis. Écarte les bras sans tirer les haltères vers les côtes.","images":[]},{"id":"future-spider-curl-db","ref":"future-spider-curl-db","name":"Curl spider avec haltères","group":"Biceps","guide":"Appuie la poitrine contre le banc incliné. Plie les coudes sans balancer les épaules.","images":[]},{"id":"future-parallel-bar-dips","ref":"future-parallel-bar-dips","name":"Dips aux barres parallèles","group":"Triceps et pectoraux","guide":"Version sans assistance. Contrôle la descente et garde une amplitude où le geste reste maîtrisé.","images":[]},{"id":"future-db-pullover-bench","ref":"future-db-pullover-bench","name":"Pull-over avec un haltère","group":"Dos et pectoraux","guide":"Allonge-toi sur le banc. Garde une légère flexion des coudes et guide l’haltère en arc sans creuser le dos.","images":[]}];
 const variants={
  'ruby-f:glutebridge':{"file":"ruby-f-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pont fessier sans matériel : appuis et épaules maintenus lors de la montée du bassin."},
@@ -1238,7 +1260,7 @@ const variants={
  'amethyst-f:dbshoulder':{"file":"amethyst-f-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules assis : mêmes haltères, même dossier, épaules puis haut du mouvement."},
  'amethyst-f:ergstairs':{"file":"amethyst-f-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Escalier de cardio : deux marches distinctes et mains sur les rampes, machine entière."},
  'amethyst-f:belt':{"file":"amethyst-f-belt-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Squat à la ceinture : même plateforme, ceinture reliée au levier."},
- 'amethyst-f:stepup':{"file":"amethyst-f-stepup-r3.webp","rev":3,"width":1440,"height":720,"columns":2,"note":"Vue de face pour distinguer les appuis : un pied sur la marche, puis les deux au centre, et on change de côté.","oppositeFile":"amethyst-f-stepup-opposite-r3.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
+ 'amethyst-f:stepup':{"file":"amethyst-f-stepup-r1.webp","rev":4,"width":1536,"height":768,"columns":2,"note":"Pars avec les deux pieds au sol, face à la marche. Monte puis redescends du même côté avant d’alterner le pied d’appel.","oppositeFile":"amethyst-f-stepup-opposite-r2.webp","labels":["Appui côté A","Debout sur la marche","Appui côté B","Départ au sol"],"centreFile":"amethyst-f-stepup-floor-r4.webp","playSequence":[3,0,1,0,3,2,1,2]},
  'amethyst-f:trxpress':{"file":"amethyst-f-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Poussée en suspension : mêmes ancrages et pieds, coudes fléchis puis tendus."},
  'amethyst-f:adduct':{"file":"amethyst-f-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adducteurs assis : coussins à l’intérieur des cuisses, position ouverte puis rapprochée."},
  'amethyst-f:pal':{"file":"amethyst-f-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pallof press : même poignée, buste de face et appuis fixes."},
@@ -1592,7 +1614,7 @@ export function mount(panel,{future=false}={}){
  <div class="img-review-pose"><button type="button" data-sync>Synchroniser mes avis</button><button type="button" data-pair hidden>Activer la synchronisation privée</button><button type="button" data-export>Exporter mes avis images</button></div>
  </dialog>`;
  const q=x=>panel.querySelector(x),avatar=q('[data-pick=avatar]'),filter=q('[data-pick=filter]'),search=q('[data-pick=search]'),move=q('[data-pick=move]'),detail=q('[data-part=detail]'),notice=q('[data-part=save]');
- let rows=[],pose='left',undo=null,epoch=0,syncing=false,syncTimer=0,syncAgain=false,firstSync=true;
+ let rows=[],pose='',undo=null,epoch=0,syncing=false,syncTimer=0,syncAgain=false,firstSync=true;
  const dirty=new Set();
  const syncButton=q('[data-sync]'),pairButton=q('[data-pair]');
  const filters=q('[data-panel=filters]'),syncPanel=q('[data-panel=sync]');
@@ -1662,7 +1684,7 @@ export function mount(panel,{future=false}={}){
   const current=filter.value==='ready'&&!search.value.trim()&&hasReady(avatar.value)?avatar.value:'';
   const next=nextPending(current);
   if(next)avatar.value=next;
-  filter.value='ready';search.value='';pose='left';refresh(current?move.value:undefined);
+  filter.value='ready';search.value='';pose='';refresh(current?move.value:undefined);
  }
 
  const resume=readLocal(positionKey,null);
@@ -1674,9 +1696,9 @@ export function mount(panel,{future=false}={}){
  const summaryButtons=[...panel.querySelectorAll('[data-stat]')];
  for(const button of summaryButtons)button.onclick=()=>{
   filter.value=filter.value===button.dataset.stat?'':button.dataset.stat;
-  search.value='';pose='left';refresh();
+  search.value='';pose='';refresh();
  };
- q('[data-clear-filters]').onclick=()=>{filter.value='';search.value='';pose='left';refresh();};
+ q('[data-clear-filters]').onclick=()=>{filter.value='';search.value='';pose='';refresh();};
  function updateSummary(){
   const counts={ok:0,fix:0,bad:0,ready:0,missing:0};
   for(const x of catalogue)counts[state(x.id)]++;
@@ -1722,21 +1744,21 @@ export function mount(panel,{future=false}={}){
   if(filter.value==='ready'&&!search.value.trim()&&!hasReady(avatar.value)){
    const nextPerson=nextPending(avatar.value,false);
    if(nextPerson){
-    avatar.value=nextPerson;pose='left';
+    avatar.value=nextPerson;pose='';
     q('[data-part=feedback]').textContent=feedbackLabel+' · Personnage suivant';
     refresh(undefined,'Personnage suivant');
     return;
    }
   }
   const current=catalogue.indexOf(x),following=rest.find(row=>catalogue.indexOf(row)>current),next=following||rest[0];
-  pose='left';refresh(next?.id||x.id,next&&!following?'Retour au début':'');
+  pose='';refresh(next?.id||x.id,next&&!following?'Retour au début':'');
 
  }
  q('[data-undo]').onclick=()=>{
   if(!undo)return;
   const {key,prev,id,avatar:person,filter:previousFilter,search:previousSearch}=undo;
   if(!saveEntry(key,prev?.status||'ready',prev?.note||''))return;
-  undo=null;feedback.hidden=true;delete feedback.dataset.action;avatar.value=person;pose='left';filter.value=previousFilter;search.value=previousSearch;refresh(id);
+  undo=null;feedback.hidden=true;delete feedback.dataset.action;avatar.value=person;pose='';filter.value=previousFilter;search.value=previousSearch;refresh(id);
  };
  function fixDialog(x,v){
   if(panel.querySelector('.img-fix-comment'))return;
@@ -1786,24 +1808,29 @@ export function mount(panel,{future=false}={}){
    frame.setAttribute('role','group');
    frame.setAttribute('aria-label',count===1?'Illustration de l’exercice':'Image interactive : toucher pour alterner les poses');
    const width=v.width??1440,height=v.height??720;
-   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count:sourceCount,lockBaseFrom:v.lockBaseFrom,sideASrc:v.sideAFile?'./exercise-images/'+v.sideAFile:undefined,oppositeSrc:v.oppositeFile?'./exercise-images/'+v.oppositeFile:undefined,centreSrc:v.centreFile?'./exercise-images/'+v.centreFile:undefined});
+   const requestedPlay='playSequence' in v;
+   const customPlay=requestedPlay&&validFourPosePlay(v);
+   const compareOrder=customPlay&&v.centreFile?[3,0,1,2]:undefined;
+   const defaultPose=customPlay?keys[v.playSequence[0]]:'left';
+   if(!keys.includes(pose)&&pose!=='both')pose=defaultPose;
+   const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count:sourceCount,lockBaseFrom:v.lockBaseFrom,sideASrc:v.sideAFile?'./exercise-images/'+v.sideAFile:undefined,oppositeSrc:v.oppositeFile?'./exercise-images/'+v.oppositeFile:undefined,centreSrc:v.centreFile?'./exercise-images/'+v.centreFile:undefined,compareOrder});
    frame.append(framed.svg);
-   const options=count===1?[]:[...keys.map((key,i)=>[key,v.labels?.[i]||names[i]]),['both','Comparer']];
+   const options=count===1?[]:[...(compareOrder||keys.map((_,i)=>i)).map(i=>[keys[i],v.labels?.[i]||names[i]]),['both','Comparer']];
    const selectPose=()=>{
-    if(!keys.includes(pose)&&(pose!=='both'||count===1))pose='left';
+    if(!keys.includes(pose)&&(pose!=='both'||count===1))pose=defaultPose;
     frame.dataset.pose=pose;framed.select(pose==='both'?null:Math.max(keys.indexOf(pose),0));
     for(const b of toggles.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===pose));
    };
    const stopLoop=()=>{clearInterval(poseTimer);poseTimer=undefined;if(loopButton)loopButton.setAttribute('aria-pressed','false');};
-   const loopButton=v.oppositeFile?document.createElement('button'):null;
+   const loopButton=(customPlay||(!requestedPlay&&v.oppositeFile))?document.createElement('button'):null;
    const centre=v.centreFile?keys[sourceCount+1]:keys[v.centreSource??0];
    const sideA=keys[v.centreSource===1?0:1],sideB=keys[sourceCount];
-   const cycle=loopButton?[centre,sideA,centre,sideB]:null;
+   const cycle=customPlay?v.playSequence.map(index=>keys[index]):loopButton?[centre,sideA,centre,sideB]:null;
    let step=cycle?cycle.indexOf(pose):-1;
    const selectCycle=n=>{step=n;pose=cycle[step];selectPose()};
    if(loopButton){
-    frame.setAttribute('aria-label','Toucher pour avancer : centre, côté A, centre, côté B');
-    loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label','Lire la boucle des deux côtés avec retour au centre');
+    frame.setAttribute('aria-label',customPlay?'Toucher ou appuyer sur Entrée pour avancer : départ au sol, montée, retour au sol, puis autre côté':'Toucher pour avancer : centre, côté A, centre, côté B');
+    loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label',customPlay?'Lire la montée et la descente des deux côtés, depuis le sol':'Lire la boucle des deux côtés avec retour au centre');
     const startLoop=()=>{
      stopLoop();selectCycle(0);loopButton.setAttribute('aria-pressed','true');
      poseTimer=setInterval(()=>{
@@ -1844,13 +1871,13 @@ export function mount(panel,{future=false}={}){
   for(const source of referencesFor(x)){if(source!==pulleyReference&&!/^(?:https:\/\/|data:image\/)/i.test(source.url))continue;const fig=document.createElement('figure'),i=new Image(),caption=document.createElement('figcaption');if(source.diptych){fig.style.flex='1 1 100%';i.style.aspectRatio='2 / 1';}i.loading='lazy';i.src=source.url;i.alt=source.label||x.name;caption.textContent=source.label||'Référence';fig.append(i,caption);refs.append(fig);}dlg.append(refs);
   dlg.addEventListener('close',()=>dlg.remove());panel.append(dlg);dlg.showModal();
  }
- for(const s of [avatar,filter,search])s.addEventListener(s===search?'input':'change',()=>{pose='left';refresh();});
- move.addEventListener('change',()=>{pose='left';loopNotice='';render();});
+ for(const s of [avatar,filter,search])s.addEventListener(s===search?'input':'change',()=>{pose='';refresh();});
+ move.addEventListener('change',()=>{pose='';loopNotice='';render();});
  for(const b of [stepBack,stepForward])b.onclick=()=>{
   if(move.selectedIndex<0||rows.length<2)return;
   const target=move.selectedIndex+Number(b.dataset.step);
   loopNotice=target===rows.length?'Retour au début':target<0?'Retour à la fin':'';
-  move.selectedIndex=(target+rows.length)%rows.length;pose='left';render();
+  move.selectedIndex=(target+rows.length)%rows.length;pose='';render();
  };
  q('[data-export]').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'stride-lab-image-reviews-v1',reviews},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='stride-lab-avis-images.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
  refresh(resume?.id||'press');queueSync(0);
@@ -1858,6 +1885,6 @@ export function mount(panel,{future=false}={}){
   if(selection.next){openPending();return}
   if(!localRoster.some(([key])=>key===selection.avatar))return;
   avatar.value=selection.avatar;filter.value=[...filter.options].some(o=>o.value===selection.filter)?selection.filter:'';
-  search.value='';pose='left';refresh(selection.id);
+  search.value='';pose='';refresh(selection.id);
  }};
 }
