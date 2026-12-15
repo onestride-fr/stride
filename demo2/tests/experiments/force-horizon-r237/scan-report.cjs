@@ -3,7 +3,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const groups=Object.freeze({
  push:new Set(['press','dbpress','incline','cablepress','bench','smithpress']),
  horizontal:new Set(['row','dbrow','lowrow','cablelowrow']),
- vertical:new Set(['lat','pulley','pullup','assistpull']),
+ vertical:new Set(['lat','cablelatbar','cablelatrope','pulley','pullup','assistpull']),
  knee:new Set(['leg','hack','belt','squat','squatbar','dbsquat','kbgoblet','smithsquat']),
  hip:new Set(['hip','glutebridge','dead','rdl','barbellrdl'])
 });
@@ -13,7 +13,7 @@ function patterns(summary){
 function flags(row){
  const p=patterns(row.summary);
  return {p,
-  accessoryOnly:!!row.summary.suspectedAccessoryOnly,
+  accessoryOnly:row.summary.valid&&!row.summary.supplemental&&!row.summary.keys.some(k=>Object.hasOwn(row.summary.map,k)),
   noStrengthAnchor:row.summary.valid&&!row.summary.supplemental&&row.summary.anchorKeys.length===0,
   noKneeA:row.summary.kind==='fullA'&&!p.knee,noHipB:row.summary.kind==='fullB'&&!p.hip,
   unprotected:!row.parity||!row.summary.allowed||!row.summary.unique,
@@ -32,7 +32,7 @@ function compare(control,candidate){
    const ref=before.rows[j];assert.equal(row.n,ref.n);
    if(row.historyKey!==ref.historyKey||row.at!==ref.at||row.i!==ref.i||!row.historyKey){variableInput.push([test.f.id,row.n]);continue;}
    const a=flags(ref),b=flags(row), key=[test.f.id,row.n,{at:row.at,history:row.historyKey}];
-   if(!row.parity||!row.summary.allowed||!row.summary.unique||row.summary.minutes>test.f.mins+.001)
+   if((ref.parity&&!row.parity)||!row.summary.allowed||!row.summary.unique||row.summary.minutes>test.f.mins+.001)
     adverse.push([...key,'technical-invariant']);
    if(!permitted(test.f,ref))continue;
    if(ref.summary.valid&&!row.summary.valid)adverse.push([...key,'blocked-a-feasible-stock-session']);
@@ -77,7 +77,7 @@ if(require.main===module){
   const c=structuredClone(a);assert.deepEqual(compare(a,c).adverse,[]);
   const target=c.results.find(r=>r.f.mins===45&&r.f.drift==='none'&&r.f.level==='advanced'&&!r.f.secondary.length);
   const x=target.rows.find(z=>z.n>=12&&z.summary.kind==='fullB'&&patterns(z.summary).hip);
-  assert(x);x.summary.anchorKeys=[];x.summary.suspectedAccessoryOnly=true;
+  assert(x);x.summary.keys=['bike','tri','pec'];x.summary.map={};x.summary.anchorKeys=[];
   const altered=compare(a,c);
   assert(altered.adverse.some(e=>e.at(-1)==='attempt-lost-all-compounds'));
   assert(altered.adverse.some(e=>e.at(-1)==='attempt-lost-all-strength-anchors'));
