@@ -22,7 +22,7 @@ function mountJournalExperiment(host,h,items,nativeBridge,adapter){
   e.preventDefault();
   const r=eligible.find(row=>row.k===select.value);
   const x=nativeBridge.input(h,r);
-  if(!x||!nativeBridge.isCurrent(h)||x.context.owner!==provenance.owner){status.textContent='Ce brouillon concernait une ancienne séance ou un autre profil.';return;}
+  if(!x||!nativeBridge.isCurrent(h)||x.context.currentOwner!==provenance.owner){status.textContent='Ce brouillon concernait une ancienne séance ou un autre profil.';return;}
   const ans=adapter.evidence(x,{owner:provenance.owner,workoutEnd:h.end,exercise:r.k,
    setup:setup.value.trim().toLowerCase().replace(/\s+/g,'-'),technique:check.checked?'controlled-self-report':null,
    tempo:check.checked?'controlled-self-report':null,rir:Number(rir.value)});
