@@ -62,3 +62,38 @@ leurs doses correspondent à l'aperçu et le lancement reste classique.
 L’étape suivante est de relier cet aperçu à la fixture complète et de
 comparer des paires admissibles avec du matériel différent, pas de déployer
 une offre inaccessible dans la majorité des programmes.
+
+## Liaison expérimentale de Parcours à la séance (r225)
+
+La fixture locale ajoute à la vraie fenêtre d’aperçu de la prochaine séance
+une seule ligne conditionnelle, sans sauvegarde. Lorsque l’utilisateur lance la
+séance depuis l’accueil, le choix du bloc reste caché jusqu’au premier mouvement.
+Il se présente seulement si le même plan, la même salle, le même numéro et la
+même durée sont encore valides. Une seule confirmation au poste ; le chemin
+classique reste disponible. L’aperçu est volontairement volatile : un
+rechargement avant confirmation rétablit le parcours classique sans modifier
+la séance. Si le bloc est effectivement entamé, l’état existant de l’expérience
+assure sa reprise.
+
+Le vrai écran Parcours, son aperçu et le bouton de démarrage ont été rejoués
+dans le navigateur isolé sur la Démo r225 exacte ; la séance complète a sept
+mouvements, 19 lignes dont six enchaînées, repos normal ensuite, et une seule
+progression du cycle. Confirmation jamais présentée pour un aperçu non vu,
+pour un autre créneau, après changement de durée ou après 30 minutes. Cas du
+rechargement pré-confirmation contrôlé avec instantané actif inchangé.
+Autres témoins rejoués : retrait de matériel sous verrou, refus volontaire
+et rechargement hors ligne, séries et journal sans doublons, variantes
+portrait et paysage sous Chromium, remplacement et fin du programme. Ni
+téléphone physique ni sauvegarde ou partage réels. Pas de code public activé.
+
+Planification alternative analysée, non proposée : élévations latérales
+haltères et curl marteau pour deux groupes différents, sans mobiliser deux
+machines ou déplacer un appareil. Dans 420 cycles fictifs (6 720 créneaux,
+sept inventaires), aucun plan Salle testé ne prescrivait ces deux mouvements
+ensemble. Le duo développé–rowing apparaît 384 fois et est toujours adjacent
+après l’ordre natif dans l’inventaire particulier limité aux haltères.
+Il n’est pas utile de forcer de nouveaux exercices pour afficher un biset.
+Voir `accessory-census.cjs` et les totaux associés ; ce ne sont pas des données
+de fréquence réelle en salle. Pour élargir le pilote, identifier les
+alternatives existantes en sortie du moteur et confirmer le matériel et le
+fonctionnement du poste avant de renforcer le catalogue de blocs.

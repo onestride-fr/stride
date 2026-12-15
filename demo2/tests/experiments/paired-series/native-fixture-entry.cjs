@@ -1,8 +1,49 @@
 'use strict';
-// Bound by build-native-fixture.py to the real r224 page, localhost only.
+// Bound by build-native-fixture.py to the real r225 page, localhost only.
 const {install}=require('./native-fixture-runtime.cjs');
+const {proposePair,matchesPlan}=require('./pair-plan.cjs');
 const active=()=>d.active;
 const ownProfile=()=>profiles.current==='pair-fixture';
+// This experimental prerequisite applies only to the route-fixture cases.
+// The original live-runtime test cases remain as independent witnesses.
+let announced=null,routeRead=null;
+const planPilot=()=>ownProfile()&&d.program?.pairPreviewPilot===true;
+function readyForAnnounced(a){
+ if(!planPilot())return true;
+ const elapsed=Date.now()-announced?.at;
+ return elapsed>=0&&elapsed<=30*60000&&matchesPlan(announced?.offer,a);
+}
+const originalRouteAt=strideRouteProgramAt;
+strideRouteProgramAt=function(p,i,m){
+ const spec=originalRouteAt(p,i,m);
+ if(routeRead&&p===routeRead.program&&i===routeRead.index)routeRead.spec={spec,minutes:m};
+ return spec;
+};
+const originalUpcoming=strideUpcomingSession;
+strideUpcomingSession=function(i=d.program?.completed){
+ if(!planPilot())return originalUpcoming(i);
+ announced=null;
+ const p=d.program, capture={program:p,index:i,spec:null};
+ routeRead=capture;
+ try {originalUpcoming(i);} finally {routeRead=null;}
+ const dialog=document.getElementById('strideUpcomingSession');
+ if(d.active||i!==p.completed||!capture.spec||!dialog?.open)return;
+ const at=Date.now(),gym=gymName();
+ const offer=proposePair(capture.spec.spec,{now:at,gym,minutes:capture.spec.minutes,program:p,history:d.history,
+  dayKey:localDay,healthEvidence:strideHistoryHealthSignal,
+  stationListed:k=>exercisePresent(k)&&safeAvailable(k),level:d.level,age:strideAge(),
+  safety:['none','cleared'].includes(d.coachScreen)&&!strideRecentDistress()&&!strideRecentHealthSignal(at)&&
+   !(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length?'clear':'review',
+  energy:readinessState().factor===1&&!hardFatigue(at)?'ready':'tired',
+  noUpcomingEvent:eventContext(p).stage==='none',place:strideAtHome()?'home':'gym',
+  liftingExperience:d.strideResistanceExperience,timeConstrained:p.pairDensityRequested===true,sessionOpen:false});
+ if(!offer)return;
+ announced={offer,at};
+ const note=document.createElement('p');note.dataset.stridePairPreview='';
+ note.textContent='Option : enchaîner le développé haltères et le rowing sur le même banc. Si le banc n’est pas libre ou si tu préfères, fais tes séries séparément.';
+ dialog.querySelector('header')?.after(note);
+};
+
 // Fixture transaction witness: regular writes from an older tab must
 // not silently replace a newer paired session. Keep the existing app's
 // sync functions disconnected here; the witness queue is synthetic.
@@ -41,7 +82,7 @@ const runtime={
      a.occupiedGroupStage?.press)return null;
   const dose=strideReplacementDose('dbpress','press',a.prescription.dbpress,a.s);
   return dose?{key:'press',dose}:null;
- },ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.120'&&
+ },ready:()=>!!navigator.locks&&active()?.coachRevision==='0.3.121'&&readyForAnnounced(active())&&
   !active().pairLeftAt&&['dbpress','dbrow'].every(k=>eligible(k,'attach',active())),
  context(a,station){
   return {now:Date.now(),program:d.program,history:d.history,dayKey:localDay,healthEvidence:strideHistoryHealthSignal,

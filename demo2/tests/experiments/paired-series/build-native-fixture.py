@@ -4,7 +4,7 @@ import sys
 branch=Path(__file__).parent
 public=Path(sys.argv[1])
 stage=Path(sys.argv[2])
-modules=['pair-machine','session-adapter','pair-controller','pair-screen','live-fixture-bridge','pair-admission','native-fixture-runtime','native-fixture-entry']
+modules=['pair-machine','session-adapter','pair-controller','pair-screen','live-fixture-bridge','pair-admission','pair-plan','native-fixture-runtime','native-fixture-entry']
 def save(name,text):
  p=stage/name
  if p.exists():p.unlink()
@@ -28,7 +28,7 @@ bundle+=""" };
 """
 save('stride-pair-native-fixture.js',bundle)
 html_source=(public/'index.html').read_bytes()
-assert sha256(html_source).hexdigest()=='ac017e76e403dd8714372c522d7d094b8cdcc7fee1a3108454da3793a71598a9'
+assert sha256(html_source).hexdigest()=='f57c57fad117f54cbd6b2d935d08b5101206517976356bae446f90e33fc79650'
 base=html_source.decode()
 assert base.count('</body>')==1
 style='''<style>
@@ -79,8 +79,8 @@ background:conic-gradient(currentColor calc(var(--pair-remaining,1)*1turn),trans
 </style>'''
 save('index.html',base.replace('</body>',style+'<script src="./stride-pair-native-fixture.js?v=1"></script></body>'))
 sw_source=(public/'sw.js').read_bytes()
-assert sha256(sw_source).hexdigest()=='64592226fdd385d8118c84ef4b79ae0031fbcafb7df4c509737b27a4978dd94a'
+assert sha256(sw_source).hexdigest()=='45fed269c0acd657e27649b1692a5d1eb32c3dd7d93a91aabed884fa845fff1b'
 sw=sw_source.decode()
 a="const core=['./','./index.html',"
-assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.171-r224-catalogue-5')==1
-save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.171-r224-catalogue-5','stride-demo-current-pair-native-test'))
+assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.172-r225-catalogue-5')==1
+save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.172-r225-catalogue-5','stride-demo-current-pair-route-native-test'))

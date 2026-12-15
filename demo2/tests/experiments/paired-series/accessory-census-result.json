@@ -1,0 +1,62 @@
+{
+  "sha256": "72928a23c5e322a1dc5c734e4345a2e6e4fd9eb7cd8b5705e9fd8aeb2b24201a",
+  "cycles": 420,
+  "invs": {
+    "all": {
+      "slots": 960,
+      "both": 0,
+      "adjacent": 0,
+      "accessories": 0,
+      "accessoryAdjacent": 0,
+      "accessorySameDose": 0
+    },
+    "partial": {
+      "slots": 960,
+      "both": 0,
+      "adjacent": 0,
+      "accessories": 0,
+      "accessoryAdjacent": 0,
+      "accessorySameDose": 0
+    },
+    "dumbbells": {
+      "slots": 960,
+      "both": 384,
+      "adjacent": 384,
+      "accessories": 0,
+      "accessoryAdjacent": 0,
+      "accessorySameDose": 0
+    },
+    "dumbbellsAndCable": {
+      "slots": 960,
+      "both": 0,
+      "adjacent": 0,
+      "accessories": 0,
+      "accessoryAdjacent": 0,
+      "accessorySameDose": 0
+    },
+    "noChestMachine": {
+      "slots": 960,
+      "both": 0,
+      "adjacent": 0,
+      "accessories": 0,
+      "accessoryAdjacent": 0,
+      "accessorySameDose": 0
+    },
+    "noRows": {
+      "slots": 960,
+      "both": 0,
+      "adjacent": 0,
+      "accessories": 0,
+      "accessoryAdjacent": 0,
+      "accessorySameDose": 0
+    },
+    "noAlternatives": {
+      "slots": 960,
+      "both": 0,
+      "adjacent": 0,
+      "accessories": 0,
+      "accessoryAdjacent": 0,
+      "accessorySameDose": 0
+    }
+  }
+}
