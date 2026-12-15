@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.186",
+  "currentVersion": "1.0.187",
   "entries": [
+    {
+      "version": "1.0.187",
+      "displayVersion": "1.0.187",
+      "summary": [
+        "En salle, certains nouveaux programmes (règle Corps entier v1) répartissent les séries sur la semaine pour conserver des exercices du haut et du bas du corps au fil des séances.",
+        "Quand le calendrier et la dernière séance permettent de situer l’intervalle, le Coach garde les exercices de référence sans ajouter de séries de triceps pour le combler. Les programmes déjà commencés ne sont pas recalculés."
+      ]
+    },
     {
       "version": "1.0.186",
       "displayVersion": "1.0.186",

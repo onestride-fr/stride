@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.187
+- En salle, certains nouveaux programmes (règle Corps entier v1) répartissent les séries sur la semaine pour conserver des exercices du haut et du bas du corps au fil des séances.
+- Quand le calendrier et la dernière séance permettent de situer l’intervalle, le Coach garde les exercices de référence sans ajouter de séries de triceps pour le combler. Les programmes déjà commencés ne sont pas recalculés.
+
 ## V1.0.186
 - En salle, le Guide ne conseille plus d’augmenter les répétitions ou la charge après une série signalée comme difficile sur le même exercice, dans certains programmes de reprise.
 - Les anciens programmes de salle conservent les séances et l’historique ; si des données sont illisibles, OneStride explique comment les sauvegarder au lieu de les réécrire.
