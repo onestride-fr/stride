@@ -16,7 +16,7 @@ const srv=http.createServer((req,res)=>{
 (async()=>{
  await new Promise(resolve=>srv.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+srv.address().port;
- const browser=await chromium.launch({executablePath:exe,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+ const browser=await chromium.launch({executablePath:exe,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost']});
  async function run(variant,width,height){
   const ctx=await browser.newContext({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce'});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
@@ -128,7 +128,6 @@ const srv=http.createServer((req,res)=>{
  try{
   await (async()=>{
    const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
-   await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
    const pg=await ctx.newPage();
    await pg.goto(origin+'/warm/',{waitUntil:'domcontentloaded'});
    await pg.waitForFunction(()=>navigator.serviceWorker.controller);
@@ -149,8 +148,10 @@ const srv=http.createServer((req,res)=>{
     const cache=await caches.open(newKey),index=await cache.match('./index.html');
     return navigator.serviceWorker.controller!==window.qaOldWorker&&!names.includes(oldKey)&&!!index&&(await index.text()).includes('application-version" content="1.2.23');
    },{oldKey:stockName,newKey:nextName});
+   await pg.goto(origin+'/warm/index.html?verify=online-r83',{waitUntil:'domcontentloaded'});
+   assert.equal(await pg.evaluate(()=>document.querySelector('meta[name=application-version]').content),'1.2.23');
    off=true;
-   await pg.reload({waitUntil:'domcontentloaded'});
+   await pg.goto(origin+'/warm/index.html?verify=offline-r83',{waitUntil:'domcontentloaded'});
    assert.equal(await pg.evaluate(()=>document.querySelector('meta[name=application-version]').content),'1.2.23');
    assert.equal(await pg.evaluate(()=>localStorage.getItem(profileKey)),before);
    assert.equal(await pg.evaluate(()=>!!navigator.serviceWorker.controller),true);
