@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.175",
+  "currentVersion": "1.0.176",
   "entries": [
+    {
+      "version": "1.0.176",
+      "displayVersion": "1.0.176",
+      "summary": [
+        "Les anciens bilans manquants n’empêchent plus le lancement depuis l’accueil après restauration. Les séances passées ne sont pas modifiées."
+      ]
+    },
     {
       "version": "1.0.175",
       "displayVersion": "1.0.175",
