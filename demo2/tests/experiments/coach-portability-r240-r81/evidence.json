@@ -1,0 +1,940 @@
+{
+  "static": {
+    "edition": {
+      "demo": {
+        "version": "1.0.187",
+        "build": "r240",
+        "shaHTML": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed",
+        "shaSW": "73a31963e5fc43f2dd2352c3ca089c118aeacb030617f38d81fc4ba77c9cfe6f",
+        "cache": [
+          {
+            "constant": "C",
+            "name": "stride-demo-current-v1.0.187-r240-catalogue-5"
+          },
+          {
+            "constant": "MEDIA",
+            "name": "stride-demo-illustrations-v7-1"
+          },
+          {
+            "constant": "AVATARS",
+            "name": "stride-demo-avatars-v1"
+          }
+        ],
+        "parseErrors": []
+      },
+      "official": {
+        "version": "1.2.21",
+        "build": "r81",
+        "shaHTML": "458c5a2f202912ccef1b2cb22893cf4d4d9685d3c3d886f848a5e8d976e5abe9",
+        "shaSW": "a7a65e320c434f82a631d9e7c6defb50d4697548d249b1ed4a49b0207cf9d2e3",
+        "cache": [
+          {
+            "constant": "C",
+            "name": "stride-officiel-shell-v1.2.21-r81-art"
+          },
+          {
+            "constant": "MEDIA",
+            "name": "stride-officiel-illustrations-v7-1"
+          },
+          {
+            "constant": "AVATARS",
+            "name": "stride-officiel-avatars-v1"
+          }
+        ],
+        "parseErrors": []
+      }
+    },
+    "shellDiff": {
+      "scripts": 24,
+      "stylesAndIcons": 4
+    },
+    "symbolDiff": [
+      {
+        "name": "strideGymSeriesPreference",
+        "depth": 0,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideRouteProgramAt",
+        "depth": 0,
+        "status": "different-tokens"
+      },
+      {
+        "name": "strideColdGymResolution",
+        "depth": 0,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideGymLocalConsolidation",
+        "depth": 0,
+        "status": "missing-official"
+      },
+      {
+        "name": "E",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "coachScreenAllows",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "d",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "eventContext",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "exercisePresent",
+        "depth": 1,
+        "status": "different-tokens"
+      },
+      {
+        "name": "externalExposure",
+        "depth": 1,
+        "status": "different-tokens"
+      },
+      {
+        "name": "gymName",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "hardFatigue",
+        "depth": 1,
+        "status": "different-tokens"
+      },
+      {
+        "name": "readinessState",
+        "depth": 1,
+        "status": "different-tokens"
+      },
+      {
+        "name": "safeAvailable",
+        "depth": 1,
+        "status": "different-tokens"
+      },
+      {
+        "name": "strideAge",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "strideAtHome",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "strideRecentAttemptDays",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideRecentHealthSignal",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideUntouchedProgram",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideVolumeEvidence",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "coachPrescription",
+        "depth": 1,
+        "status": "different-tokens"
+      },
+      {
+        "name": "strideAutoGymProgramPreview",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideGoalPilotOn",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideGymJournalIssue",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideGymJournalRefusal",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideHomePreview",
+        "depth": 1,
+        "status": "different-tokens"
+      },
+      {
+        "name": "strideJunior",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "strideProjectedEventDate",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideRouteFull",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "strideRouteOrdered",
+        "depth": 1,
+        "status": "different-tokens"
+      },
+      {
+        "name": "strideRouteProgramKey",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "strideRuntimeGymStrategy",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "isTimed",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "sessionKind",
+        "depth": 1,
+        "status": "different-tokens"
+      },
+      {
+        "name": "start",
+        "depth": 1,
+        "status": "different-tokens"
+      },
+      {
+        "name": "strideCompound",
+        "depth": 1,
+        "status": "same-tokens"
+      },
+      {
+        "name": "strideHistoryHealthSignal",
+        "depth": 1,
+        "status": "missing-official"
+      },
+      {
+        "name": "strideSeriesMinutes",
+        "depth": 1,
+        "status": "missing-official"
+      }
+    ]
+  },
+  "native": [
+    {
+      "edition": "beta-page",
+      "hashes": {
+        "index.html": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed",
+        "sw.js": "73a31963e5fc43f2dd2352c3ca089c118aeacb030617f38d81fc4ba77c9cfe6f"
+      },
+      "cases": [
+        {
+          "case": "auto",
+          "preferenceShown": true,
+          "preferenceSaved": null,
+          "programDeltaOnLaunch": {},
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip",
+            "pal"
+          ],
+          "dose": {
+            "bike": [
+              1,
+              "",
+              0,
+              6
+            ],
+            "press": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "row": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "leg": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "ham": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "curl": [
+              2,
+              "10–15",
+              75,
+              6
+            ],
+            "pal": [
+              2,
+              "8 par côté",
+              75,
+              6
+            ],
+            "hip": [
+              2,
+              "8–12",
+              90,
+              6
+            ]
+          }
+        },
+        {
+          "case": "try-three",
+          "preferenceShown": true,
+          "preferenceSaved": "three",
+          "programDeltaOnLaunch": {},
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip",
+            "pal"
+          ],
+          "dose": {
+            "bike": [
+              1,
+              "",
+              0,
+              6
+            ],
+            "press": [
+              3,
+              "8–12",
+              90,
+              9
+            ],
+            "row": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "leg": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "ham": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "curl": [
+              2,
+              "10–15",
+              75,
+              6
+            ],
+            "pal": [
+              2,
+              "8 par côté",
+              75,
+              6
+            ],
+            "hip": [
+              2,
+              "8–12",
+              90,
+              6
+            ]
+          }
+        },
+        {
+          "case": "declared-two",
+          "preferenceShown": true,
+          "preferenceSaved": "two",
+          "programDeltaOnLaunch": {
+            "strideWeekStrategy": "full-paired"
+          },
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "dose": {
+            "bike": [
+              1,
+              "",
+              0,
+              6
+            ],
+            "press": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "row": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "leg": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "ham": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "curl": [
+              2,
+              "10–15",
+              75,
+              6
+            ],
+            "pal": [
+              3,
+              "8 par côté",
+              75,
+              9
+            ]
+          }
+        },
+        {
+          "case": "three-not-confirmed",
+          "preferenceShown": true,
+          "preferenceSaved": "three",
+          "programDeltaOnLaunch": {},
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip",
+            "pal"
+          ],
+          "dose": {
+            "bike": [
+              1,
+              "",
+              0,
+              6
+            ],
+            "press": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "row": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "leg": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "ham": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "curl": [
+              2,
+              "10–15",
+              75,
+              6
+            ],
+            "pal": [
+              2,
+              "8 par côté",
+              75,
+              6
+            ],
+            "hip": [
+              2,
+              "8–12",
+              90,
+              6
+            ]
+          }
+        },
+        {
+          "case": "three-push-restricted",
+          "preferenceShown": true,
+          "preferenceSaved": "three",
+          "programDeltaOnLaunch": {},
+          "plan": [
+            "bike",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip",
+            "pal"
+          ],
+          "dose": {
+            "bike": [
+              1,
+              "",
+              0,
+              6
+            ],
+            "row": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "leg": [
+              2,
+              "8–12",
+              90,
+              6
+            ],
+            "ham": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "curl": [
+              2,
+              "10–15",
+              75,
+              6
+            ],
+            "pal": [
+              2,
+              "8 par côté",
+              75,
+              6
+            ],
+            "hip": [
+              2,
+              "8–12",
+              90,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "prod-page",
+      "hashes": {
+        "index.html": "458c5a2f202912ccef1b2cb22893cf4d4d9685d3c3d886f848a5e8d976e5abe9",
+        "sw.js": "a7a65e320c434f82a631d9e7c6defb50d4697548d249b1ed4a49b0207cf9d2e3"
+      },
+      "cases": [
+        {
+          "case": "auto",
+          "preferenceShown": false,
+          "preferenceSaved": null,
+          "programDeltaOnLaunch": {},
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip",
+            "pal"
+          ],
+          "dose": {
+            "bike": [
+              1,
+              "",
+              0,
+              6
+            ],
+            "press": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "row": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "leg": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "ham": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "curl": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "pal": [
+              2,
+              "8 par côté",
+              90,
+              6
+            ],
+            "hip": [
+              2,
+              "8–12",
+              120,
+              7
+            ]
+          }
+        },
+        {
+          "case": "try-three",
+          "preferenceShown": false,
+          "preferenceSaved": null,
+          "programDeltaOnLaunch": {},
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip",
+            "pal"
+          ],
+          "dose": {
+            "bike": [
+              1,
+              "",
+              0,
+              6
+            ],
+            "press": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "row": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "leg": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "ham": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "curl": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "pal": [
+              2,
+              "8 par côté",
+              90,
+              6
+            ],
+            "hip": [
+              2,
+              "8–12",
+              120,
+              7
+            ]
+          }
+        },
+        {
+          "case": "declared-two",
+          "preferenceShown": false,
+          "preferenceSaved": null,
+          "programDeltaOnLaunch": {},
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "dose": {
+            "bike": [
+              1,
+              "",
+              0,
+              6
+            ],
+            "press": [
+              3,
+              "8–12",
+              120,
+              10
+            ],
+            "row": [
+              3,
+              "8–12",
+              120,
+              10
+            ],
+            "leg": [
+              3,
+              "8–12",
+              120,
+              10
+            ],
+            "ham": [
+              3,
+              "10–15",
+              90,
+              9
+            ],
+            "curl": [
+              3,
+              "10–15",
+              90,
+              9
+            ]
+          }
+        },
+        {
+          "case": "three-not-confirmed",
+          "preferenceShown": false,
+          "preferenceSaved": null,
+          "programDeltaOnLaunch": {},
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip",
+            "pal"
+          ],
+          "dose": {
+            "bike": [
+              1,
+              "",
+              0,
+              6
+            ],
+            "press": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "row": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "leg": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "ham": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "curl": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "pal": [
+              2,
+              "8 par côté",
+              90,
+              6
+            ],
+            "hip": [
+              2,
+              "8–12",
+              120,
+              7
+            ]
+          }
+        },
+        {
+          "case": "three-push-restricted",
+          "preferenceShown": false,
+          "preferenceSaved": null,
+          "programDeltaOnLaunch": {},
+          "plan": [
+            "bike",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip",
+            "pal"
+          ],
+          "dose": {
+            "bike": [
+              1,
+              "",
+              0,
+              6
+            ],
+            "row": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "leg": [
+              2,
+              "8–12",
+              120,
+              7
+            ],
+            "ham": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "curl": [
+              2,
+              "10–15",
+              90,
+              6
+            ],
+            "pal": [
+              2,
+              "8 par côté",
+              90,
+              6
+            ],
+            "hip": [
+              2,
+              "8–12",
+              120,
+              7
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "negative": {
+    "html": "547bf5bf3335769193dddbdbad7a17ddab62db42100cf1916df61baf6fd373d3",
+    "cases": [
+      {
+        "enum": "beginner",
+        "futureColdPlanB": [
+          "bike",
+          "lat",
+          "press",
+          "tri",
+          "hip",
+          "leg"
+        ],
+        "activeB": [
+          "bike",
+          "lat",
+          "barbench",
+          "shoulder",
+          "hack",
+          "hip"
+        ],
+        "refreshedBMatchesActive": true,
+        "earlyEligibility": true,
+        "lateEligibility": false
+      },
+      {
+        "enum": "new",
+        "futureColdPlanB": [
+          "bike",
+          "lat",
+          "barbench",
+          "shoulder",
+          "hack",
+          "hip"
+        ],
+        "activeB": [
+          "bike",
+          "lat",
+          "barbench",
+          "shoulder",
+          "hack",
+          "hip"
+        ],
+        "refreshedBMatchesActive": true,
+        "earlyEligibility": false,
+        "lateEligibility": false
+      }
+    ]
+  }
+}
