@@ -24,9 +24,9 @@ s=s[:start]+""" for i in range(6):
   elif gear=='lost' and i>0:
    assert not action.count()
   else:
-   assert action.count()==1,(i, page.evaluate('window.qaGluteSeen||null'))
+   assert action.count()==1,(i, page.evaluate('window.qaGluteOpenVeto||null'))
    snap=page.evaluate('window.qaGluteSeen')
-   print(json.dumps({'weeksShown':snap,'nth':i+1},ensure_ascii=False),flush=True)
+   print(json.dumps({'weeksShown': [x['plan'] for x in snap['shown']],'following':[x['plan'] for x in snap['next']],'stock':[x['plan'] for x in snap['baseline']],'nth':i+1},ensure_ascii=False),flush=True)
   desired=page.evaluate('n=>strideRouteProgramAt(d.program,d.program.completed,n)',lt)
   if action.count():
    if gear=='lost':
