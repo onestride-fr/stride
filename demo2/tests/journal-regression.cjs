@@ -1,12 +1,20 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-const script=html.slice(html.indexOf('<script>')+8,html.lastIndexOf('</script>'));
-new Function(script);
+const html=fs.readFileSync(path.join(process.argv[2]||path.resolve(__dirname,'..'),'index.html'),'utf8');
+const inline=[...html.matchAll(/<script>([\s\S]*?)<\/script\s*>/gi)].map(m=>m[1]);
+const mains=inline.filter(js=>js.includes('function journalDuration('));
+if(mains.length!==1)throw Error('Expected exactly one inline journal script, found '+mains.length);
+const [script]=mains;
+for(const js of inline)new Function(js);
+function section(js,start,end){
+ const a=js.indexOf(start),b=js.indexOf(end,a+start.length);
+ if(a<0||b<=a)throw Error('Missing fixture boundaries: '+start+' → '+end);
+ return js.slice(a,b);
+}
 const checks=(function(script){
 
-const journal=script.slice(script.indexOf("function journalDuration("),script.indexOf("function sessionDetail("));
-const holds=script.slice(script.indexOf("function strideTimedSeries("),script.indexOf("function strideHoldSeconds("));
+const journal=section(script,"function journalDuration(","function sessionDetail(");
+const holds=section(script,"function strideTimedSeries(","function strideHoldSeconds(");
 const h=new Function("const E={bike:['Vélo'],press:['Chest Press'],row:['Row'],lat:['Lat'],cardio:['Cardio']};function isTimed(k){return ['bike','cardio'].includes(k)}\n"+holds+journal+"\nreturn {journalExercises,journalDuration}")();
 let checks=0;function ok(x,m){if(!x)throw Error(m);checks++}
 const x={plan:['bike','press','row'],prescription:{bike:{minutes:6},press:{sets:2},row:{sets:3}},logs:[{k:'bike',durationSeconds:60,feel:'normal'},{k:'press',reps:8,kg:0,feel:'normal'},{k:'press',reps:10,kg:3,feel:'normal'}],partial:true,shortened:true,feedback:{stopReason:'time'}};
