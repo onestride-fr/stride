@@ -1,0 +1,74 @@
+{
+  "anchorBase": "3ae5585359b6832170de64234badbf4aae06990b",
+  "inputSha256": "fc623cf4822bb3f1694052dc0f20758d6fb6dfde88674be1d20a83feeb2af91a",
+  "candidateSha256": "c665cfdbf948bb1683ea8540f6f8e58a33d36d79324218ab4271ac80d5220f17",
+  "releaseDiagnosis": {
+    "alsoOfficialReadOnly": "a61f2411fa85f4f0e1578763ef51538dfa920119b19cb078b0b158f368a84008",
+    "eachMatrix": {
+      "situations": 972,
+      "slots": 2916,
+      "bodySquat": 0,
+      "goblet": 0,
+      "smith": 0,
+      "reverseLunge": 0,
+      "bulgarian": 0,
+      "gluteKickback": 216,
+      "donkeyKickExact": 0
+    }
+  },
+  "matrix": {
+    "situations": 972,
+    "slots": 2916,
+    "targetedChanges": 28,
+    "beginnerPositive": 0,
+    "volumeIncreases": 0,
+    "estimatedDurationIncreases": 0,
+    "alteredRetainedDose": 0,
+    "representative": {
+      "beforeMinutes": 39,
+      "afterMinutes": 37
+    }
+  },
+  "launch": {
+    "scenarios": 12,
+    "matchedEligibleLaunches": 3,
+    "controlsRemainingOrdinary": [
+      "base",
+      "review",
+      "unfamiliar squat",
+      "missing press evidence",
+      "equipment absent",
+      "recent pain",
+      "other gym",
+      "active",
+      "shorter slot"
+    ],
+    "samePreviewLaunchAndLocalResume": true,
+    "unchangedPriorHistory": true,
+    "noPrescribedLoadOverride": true,
+    "syntheticEligibleHistoriesPrepared": true
+  },
+  "discovery": {
+    "testedPublicDemoBuild": "fc623cf4822bb3f1694052dc0f20758d6fb6dfde88674be1d20a83feeb2af91a",
+    "existingBonusUi": {
+      "completedWorkouts": 7,
+      "offeredGoblet": 0
+    },
+    "existingReplaceUi": {
+      "requestedMovementVarietyTwice": true,
+      "actualReplacements": 2,
+      "completedGobletDays": 2,
+      "matchedSetsPerDay": 3,
+      "comparablePressDaysStillAvailable": 2,
+      "historyInjected": false,
+      "loadAndTimeSimulated": true
+    },
+    "productLimitation": "The intervention does not discover the movement for an untouched catalogue novice. The current feasible entry requires an indirect repeat replacement and is not guaranteed. The UI-generated 3-set records were not separately verified as inputs triggering the new candidate; three matched candidate launches used explicit fictional eligible histories."
+  },
+  "limitations": [
+    "Fictional data, local Chromium only",
+    "No real phone, browser-process restart or remote storage test",
+    "Existing Exercise image fallback, no Lab approval or assets altered",
+    "No deployment"
+  ]
+}
