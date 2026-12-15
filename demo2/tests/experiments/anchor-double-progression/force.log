@@ -1,0 +1,4 @@
+Cadence : 2 témoins stables, 16 retours au contrôle prudent.
+Coach Force Salle : 71 assertions directes, branchement et cache vérifiés.
+Repère Force : 14 assertions d’ordre, groupement, cadrage et non-mutation.
+Repère Force par série : 16 contrôles du rang, de la dose, du poste et de non-mutation.
