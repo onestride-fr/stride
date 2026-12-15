@@ -1,0 +1,4 @@
+{"limit": 24, "profiles": 576, "windows": 1728, "equalNonCut": 1726, "failedClosed": 2, "priorWins": 13, "keptWins": 11, "lostWins": 2, "forecastPeak": 24, "forecasts": 6401, "prunedZeroScoreLeaves": 2, "cutByFocusWithLostWins": {"balanced": [2, 2]}}
+{"limit": 32, "profiles": 576, "windows": 1728, "equalNonCut": 1728, "failedClosed": 0, "priorWins": 13, "keptWins": 13, "lostWins": 0, "forecastPeak": 25, "forecasts": 6403, "prunedZeroScoreLeaves": 2, "cutByFocusWithLostWins": {}}
+{"limit": 48, "profiles": 576, "windows": 1728, "equalNonCut": 1728, "failedClosed": 0, "priorWins": 13, "keptWins": 13, "lostWins": 0, "forecastPeak": 25, "forecasts": 6403, "prunedZeroScoreLeaves": 2, "cutByFocusWithLostWins": {}}
+{"limit": 96, "profiles": 576, "windows": 1728, "equalNonCut": 1728, "failedClosed": 0, "priorWins": 13, "keptWins": 13, "lostWins": 0, "forecastPeak": 25, "forecasts": 6403, "prunedZeroScoreLeaves": 2, "cutByFocusWithLostWins": {}}
