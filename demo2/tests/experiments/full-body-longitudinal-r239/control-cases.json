@@ -1,0 +1,125 @@
+[
+  {
+    "id": "regular45",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 45,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 4,
+    "activeControl": true,
+    "expectCold": false
+  },
+  {
+    "id": "regular60",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 60,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 4,
+    "activeControl": true,
+    "expectCold": false
+  },
+  {
+    "id": "beginner45",
+    "level": "beginner",
+    "experience": "new",
+    "freq": 3,
+    "mins": 45,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 4,
+    "activeControl": true,
+    "expectCold": false
+  },
+  {
+    "id": "two-day",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 2,
+    "mins": 45,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      4
+    ],
+    "n": 0,
+    "nativeSlots": 4,
+    "activeControl": true,
+    "expectCold": false
+  },
+  {
+    "id": "glutes",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 45,
+    "focus": "glutes",
+    "secondary": [
+      "balanced"
+    ],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 4,
+    "activeControl": true,
+    "expectCold": false
+  },
+  {
+    "id": "chest",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 45,
+    "focus": "chest",
+    "secondary": [
+      "balanced"
+    ],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 4,
+    "activeControl": true,
+    "expectCold": false
+  }
+]
