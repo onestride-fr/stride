@@ -1,0 +1,1443 @@
+{
+  "version": "87300d44d52853863ae602f89bb4760333965ff3535f05f5bf07029ab40a003d",
+  "broad": {
+    "profiles": 192,
+    "slots": 2880,
+    "violations": [],
+    "reasons": {
+      "noComparableDose": 44,
+      "capRejected": 92,
+      "outOfTime": 0,
+      "repereFallback": 0,
+      "nextRejected": 0,
+      "strictAccepted": 16
+    }
+  },
+  "stock": {
+    "kind": "fullB",
+    "plan": [
+      "bike",
+      "shoulder",
+      "tri",
+      "dead"
+    ],
+    "valid": true,
+    "supplemental": false,
+    "doses": {
+      "bike": [
+        1,
+        "",
+        0,
+        4
+      ],
+      "shoulder": [
+        3,
+        "8–12",
+        90,
+        9
+      ],
+      "tri": [
+        3,
+        "10–15",
+        75,
+        8
+      ],
+      "dead": [
+        3,
+        "6–8 par côté",
+        75,
+        9
+      ]
+    },
+    "credits": {
+      "shoulders": 3,
+      "triceps": 4.5,
+      "core": 3
+    },
+    "mins": 30,
+    "families": [
+      "pushV",
+      "tri",
+      "core"
+    ]
+  },
+  "proposed": {
+    "kind": "fullB",
+    "plan": [
+      "bike",
+      "shoulder",
+      "ham",
+      "dead"
+    ],
+    "valid": true,
+    "supplemental": false,
+    "doses": {
+      "bike": [
+        1,
+        "",
+        0,
+        4
+      ],
+      "shoulder": [
+        3,
+        "8–12",
+        90,
+        9
+      ],
+      "ham": [
+        3,
+        "10–15",
+        90,
+        9
+      ],
+      "dead": [
+        3,
+        "6–8 par côté",
+        75,
+        9
+      ]
+    },
+    "credits": {
+      "shoulders": 3,
+      "triceps": 1.5,
+      "hamstrings": 3,
+      "core": 3
+    },
+    "mins": 31,
+    "families": [
+      "pushV",
+      "ham",
+      "core"
+    ]
+  },
+  "currentRaw": {
+    "chest": 9,
+    "triceps": 4.5,
+    "shoulders": 6,
+    "back": 9,
+    "biceps": 4.5,
+    "quads": 9,
+    "glutes": 7.5,
+    "hamstrings": 6
+  },
+  "currentEffective": {
+    "chest": 9,
+    "triceps": 4.5,
+    "shoulders": 6,
+    "back": 9,
+    "biceps": 4.5,
+    "quads": 9,
+    "glutes": 7.5,
+    "hamstrings": 6
+  },
+  "emulator": {
+    "native-stock-witness": {
+      "version": "87300d44d52853863ae602f89bb4760333965ff3535f05f5bf07029ab40a003d",
+      "cache": [
+        "stride-demo-current-v1.0.184-r237-catalogue-5"
+      ],
+      "rows": [
+        {
+          "scenario": {
+            "id": 112,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ],
+            "n": 7,
+            "i": 7,
+            "followup": true
+          },
+          "slot": 7,
+          "plan": [
+            "bike",
+            "shoulder",
+            "tri",
+            "dead"
+          ],
+          "kind": "fullB",
+          "minutes": 30,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 4,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "shoulder": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "tri": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "10–15",
+              "minutes": 8,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "dead": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "6–8 par côté",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": false,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "fullB",
+            "closure": "finished",
+            "sets": 10,
+            "slot": 8
+          },
+          "following": {
+            "kind": "fullA",
+            "keys": [
+              "bike",
+              "press",
+              "row",
+              "leg",
+              "ham"
+            ],
+            "slot": 8
+          }
+        }
+      ]
+    },
+    "native-optional": {
+      "version": "4c816decb9593c9150c97bc82cafd96b17dcb832d77c6a951dd01c2e085361af",
+      "cache": [
+        "stride-demo-current-v1.0.184-r237-catalogue-5"
+      ],
+      "rows": [
+        {
+          "scenario": {
+            "id": 112,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ],
+            "n": 7,
+            "i": 7,
+            "choice": "continue",
+            "followup": true
+          },
+          "slot": 7,
+          "plan": [
+            "bike",
+            "shoulder",
+            "ham",
+            "dead"
+          ],
+          "kind": "fullB",
+          "minutes": 31,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 4,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "shoulder": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "dead": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "6–8 par côté",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "ham": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 90,
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": true,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "fullB",
+            "closure": "finished",
+            "sets": 10,
+            "slot": 8
+          },
+          "following": {
+            "kind": "fullA",
+            "keys": [
+              "bike",
+              "press",
+              "row",
+              "leg",
+              "ham"
+            ],
+            "slot": 8
+          }
+        },
+        {
+          "scenario": {
+            "id": 112,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ],
+            "n": 7,
+            "i": 7,
+            "choice": "independent"
+          },
+          "slot": 7,
+          "plan": [
+            "bike"
+          ],
+          "kind": "recovery",
+          "minutes": 10,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 10,
+              "intensity": "Récupération très douce, respiration confortable. Arrête si douleur, malaise ou fatigue inhabituelle."
+            }
+          },
+          "offered": false,
+          "recoverySelected": true,
+          "finished": {
+            "kind": "recovery",
+            "closure": "finished",
+            "sets": 1,
+            "slot": 7
+          },
+          "following": null
+        },
+        {
+          "scenario": {
+            "id": 112,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "overrideSecondary": [
+              "arms"
+            ],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ],
+            "n": 7,
+            "i": 7
+          },
+          "slot": 7,
+          "plan": [
+            "bike",
+            "ham",
+            "calf"
+          ],
+          "kind": "lowerA",
+          "minutes": 21,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 4,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "ham": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "10–15",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "calf": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "10–15",
+              "minutes": 8,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": false,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "lowerA",
+            "closure": "finished",
+            "sets": 7,
+            "slot": 8
+          },
+          "following": null
+        },
+        {
+          "scenario": {
+            "id": 112,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "lostStation": "ham",
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ],
+            "n": 7,
+            "i": 7
+          },
+          "slot": 7,
+          "plan": [
+            "bike",
+            "shoulder",
+            "tri",
+            "pal"
+          ],
+          "kind": "fullB",
+          "minutes": 30,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 4,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "shoulder": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "tri": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "10–15",
+              "minutes": 8,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "pal": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "8 par côté",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": false,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "fullB",
+            "closure": "finished",
+            "sets": 10,
+            "slot": 8
+          },
+          "following": null
+        },
+        {
+          "scenario": {
+            "id": 112,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "restriction": [
+              "ham"
+            ],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ],
+            "n": 7,
+            "i": 7
+          },
+          "slot": 7,
+          "plan": [
+            "bike",
+            "shoulder",
+            "tri",
+            "pal"
+          ],
+          "kind": "fullB",
+          "minutes": 30,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 4,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "shoulder": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "tri": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "10–15",
+              "minutes": 8,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "pal": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "8 par côté",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": false,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "fullB",
+            "closure": "finished",
+            "sets": 10,
+            "slot": 8
+          },
+          "following": null
+        }
+      ]
+    },
+    "native-further-controls": {
+      "version": "4c816decb9593c9150c97bc82cafd96b17dcb832d77c6a951dd01c2e085361af",
+      "cache": [
+        "stride-demo-current-v1.0.184-r237-catalogue-5"
+      ],
+      "rows": [
+        {
+          "scenario": {
+            "id": 112,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ],
+            "n": 7,
+            "i": 7,
+            "overrideLayout": "ppl"
+          },
+          "slot": 7,
+          "plan": [
+            "bike",
+            "rear",
+            "curl"
+          ],
+          "kind": "pull",
+          "minutes": 20,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 4,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "rear": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "10–15",
+              "minutes": 8,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "curl": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "10–15",
+              "minutes": 8,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": false,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "pull",
+            "closure": "finished",
+            "sets": 7,
+            "slot": 8
+          },
+          "following": null
+        },
+        {
+          "scenario": {
+            "id": 112,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ],
+            "n": 7,
+            "i": 7,
+            "currentFatigue": true
+          },
+          "slot": 7,
+          "plan": [
+            "bike",
+            "shoulder",
+            "tri",
+            "dead"
+          ],
+          "kind": "fullB",
+          "minutes": 30,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 4,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "shoulder": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "tri": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "10–15",
+              "minutes": 8,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "dead": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "6–8 par côté",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": false,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "fullB",
+            "closure": "finished",
+            "sets": 10,
+            "slot": 8
+          },
+          "following": null
+        },
+        {
+          "scenario": {
+            "id": 802,
+            "level": "beginner",
+            "experience": "new",
+            "freq": 2,
+            "mins": 30,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              4
+            ],
+            "n": 5
+          },
+          "slot": 5,
+          "plan": [
+            "bike",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "kind": "fullB",
+          "minutes": 27,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 3,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "lat": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "press": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "leg": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "hip": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": false,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "fullB",
+            "closure": "finished",
+            "sets": 9,
+            "slot": 6
+          },
+          "following": null
+        }
+      ]
+    },
+    "native-baseline": {
+      "version": "87300d44d52853863ae602f89bb4760333965ff3535f05f5bf07029ab40a003d",
+      "cache": [
+        "stride-demo-current-v1.0.184-r237-catalogue-5"
+      ],
+      "rows": [
+        {
+          "scenario": {
+            "id": 801,
+            "focus": "balanced",
+            "secondary": [],
+            "mins": 30,
+            "freq": 3,
+            "level": "regular",
+            "experience": "familiar",
+            "mat": "confirmed",
+            "days": [
+              1,
+              3,
+              5
+            ],
+            "drift": "none",
+            "n": 7
+          },
+          "slot": 7,
+          "plan": [
+            "bike",
+            "shoulder",
+            "tri",
+            "hip"
+          ],
+          "kind": "fullB",
+          "minutes": 29,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 3,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "hip": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "shoulder": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "tri": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "10–15",
+              "minutes": 8,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": false,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "fullB",
+            "closure": "finished",
+            "sets": 10,
+            "slot": 8
+          }
+        },
+        {
+          "scenario": {
+            "id": 802,
+            "focus": "balanced",
+            "secondary": [],
+            "mins": 30,
+            "freq": 2,
+            "level": "beginner",
+            "experience": "new",
+            "mat": "confirmed",
+            "days": [
+              1,
+              4
+            ],
+            "drift": "none",
+            "n": 5
+          },
+          "slot": 5,
+          "plan": [
+            "bike",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "kind": "fullB",
+          "minutes": 27,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 3,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "lat": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "press": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "leg": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "hip": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": false,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "fullB",
+            "closure": "finished",
+            "sets": 9,
+            "slot": 6
+          }
+        }
+      ]
+    },
+    "native-paris": {
+      "version": "4c816decb9593c9150c97bc82cafd96b17dcb832d77c6a951dd01c2e085361af",
+      "cache": [
+        "stride-demo-current-v1.0.184-r237-catalogue-5"
+      ],
+      "rows": [
+        {
+          "scenario": {
+            "id": 112,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ],
+            "n": 7,
+            "i": 7,
+            "choice": "continue",
+            "activeControl": true,
+            "followup": true,
+            "dst": true
+          },
+          "slot": 7,
+          "plan": [
+            "bike",
+            "shoulder",
+            "ham",
+            "dead"
+          ],
+          "kind": "fullB",
+          "minutes": 31,
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 4,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "shoulder": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "dead": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "6–8 par côté",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "ham": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 90,
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "offered": true,
+          "recoverySelected": false,
+          "finished": {
+            "kind": "fullB",
+            "closure": "finished",
+            "sets": 10,
+            "slot": 8
+          },
+          "following": {
+            "kind": "fullA",
+            "keys": [
+              "bike",
+              "press",
+              "row",
+              "leg",
+              "ham"
+            ],
+            "slot": 8
+          }
+        }
+      ]
+    }
+  },
+  "reload": {
+    "reloadPreservedExactChoice": true,
+    "restriction": true,
+    "equipment": true,
+    "slot": 7,
+    "history": 7,
+    "iso": "2026-03-04T18:00:00.000Z"
+  },
+  "calendar": [
+    {
+      "season": "winter",
+      "drift": "nominal",
+      "offered": true,
+      "sameSeed": true,
+      "later": [
+        {
+          "slot": 8,
+          "at": "2026-03-06T18:00:00.000Z",
+          "local": "Fri Mar 06 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        },
+        {
+          "slot": 9,
+          "at": "2026-03-09T18:00:00.000Z",
+          "local": "Mon Mar 09 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "lat",
+            "press",
+            "hip",
+            "leg"
+          ],
+          "minutes": 40,
+          "raw": [
+            6,
+            9
+          ],
+          "effective": [
+            6,
+            9
+          ]
+        },
+        {
+          "slot": 10,
+          "at": "2026-03-11T18:00:00.000Z",
+          "local": "Wed Mar 11 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "season": "winter",
+      "drift": "earlier",
+      "offered": true,
+      "sameSeed": true,
+      "later": [
+        {
+          "slot": 8,
+          "at": "2026-03-05T18:00:00.000Z",
+          "local": "Thu Mar 05 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        },
+        {
+          "slot": 9,
+          "at": "2026-03-09T18:00:00.000Z",
+          "local": "Mon Mar 09 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "lat",
+            "press",
+            "hip",
+            "leg"
+          ],
+          "minutes": 40,
+          "raw": [
+            6,
+            9
+          ],
+          "effective": [
+            6,
+            9
+          ]
+        },
+        {
+          "slot": 10,
+          "at": "2026-03-11T18:00:00.000Z",
+          "local": "Wed Mar 11 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "season": "winter",
+      "drift": "later",
+      "offered": true,
+      "sameSeed": true,
+      "later": [
+        {
+          "slot": 8,
+          "at": "2026-03-07T18:00:00.000Z",
+          "local": "Sat Mar 07 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        },
+        {
+          "slot": 9,
+          "at": "2026-03-09T18:00:00.000Z",
+          "local": "Mon Mar 09 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "lat",
+            "press",
+            "hip",
+            "leg"
+          ],
+          "minutes": 40,
+          "raw": [
+            6,
+            9
+          ],
+          "effective": [
+            6,
+            9
+          ]
+        },
+        {
+          "slot": 10,
+          "at": "2026-03-11T18:00:00.000Z",
+          "local": "Wed Mar 11 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "season": "dst",
+      "drift": "nominal",
+      "offered": true,
+      "sameSeed": true,
+      "later": [
+        {
+          "slot": 8,
+          "at": "2026-03-27T18:00:00.000Z",
+          "local": "Fri Mar 27 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        },
+        {
+          "slot": 9,
+          "at": "2026-03-30T17:00:00.000Z",
+          "local": "Mon Mar 30 2026 19:00:00 GMT+0200 (Central European Summer Time)",
+          "anchors": [
+            "bike",
+            "lat",
+            "press",
+            "hip",
+            "leg"
+          ],
+          "minutes": 40,
+          "raw": [
+            6,
+            9
+          ],
+          "effective": [
+            6,
+            9
+          ]
+        },
+        {
+          "slot": 10,
+          "at": "2026-04-01T17:00:00.000Z",
+          "local": "Wed Apr 01 2026 19:00:00 GMT+0200 (Central European Summer Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "season": "dst",
+      "drift": "earlier",
+      "offered": true,
+      "sameSeed": true,
+      "later": [
+        {
+          "slot": 8,
+          "at": "2026-03-26T18:00:00.000Z",
+          "local": "Thu Mar 26 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        },
+        {
+          "slot": 9,
+          "at": "2026-03-30T17:00:00.000Z",
+          "local": "Mon Mar 30 2026 19:00:00 GMT+0200 (Central European Summer Time)",
+          "anchors": [
+            "bike",
+            "lat",
+            "press",
+            "hip",
+            "leg"
+          ],
+          "minutes": 40,
+          "raw": [
+            6,
+            9
+          ],
+          "effective": [
+            6,
+            9
+          ]
+        },
+        {
+          "slot": 10,
+          "at": "2026-04-01T17:00:00.000Z",
+          "local": "Wed Apr 01 2026 19:00:00 GMT+0200 (Central European Summer Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "season": "dst",
+      "drift": "later",
+      "offered": true,
+      "sameSeed": true,
+      "later": [
+        {
+          "slot": 8,
+          "at": "2026-03-28T18:00:00.000Z",
+          "local": "Sat Mar 28 2026 19:00:00 GMT+0100 (Central European Standard Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        },
+        {
+          "slot": 9,
+          "at": "2026-03-30T17:00:00.000Z",
+          "local": "Mon Mar 30 2026 19:00:00 GMT+0200 (Central European Summer Time)",
+          "anchors": [
+            "bike",
+            "lat",
+            "press",
+            "hip",
+            "leg"
+          ],
+          "minutes": 40,
+          "raw": [
+            6,
+            9
+          ],
+          "effective": [
+            6,
+            9
+          ]
+        },
+        {
+          "slot": 10,
+          "at": "2026-04-01T17:00:00.000Z",
+          "local": "Wed Apr 01 2026 19:00:00 GMT+0200 (Central European Summer Time)",
+          "anchors": [
+            "bike",
+            "press",
+            "row",
+            "leg",
+            "ham"
+          ],
+          "minutes": 40,
+          "raw": [
+            3,
+            6
+          ],
+          "effective": [
+            3,
+            6
+          ]
+        }
+      ]
+    }
+  ]
+}
