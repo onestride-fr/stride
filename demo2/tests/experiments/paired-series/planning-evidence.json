@@ -1,0 +1,119 @@
+{
+  "census": {
+    "hash": "ef681d669ed318b02a9ad11d0bc5d36470576a81a2c34c163f06b3319650823e",
+    "cycles": 243,
+    "slots": 6912,
+    "both": 0,
+    "adjacent": 0
+  },
+  "census-inventory": {
+    "hash": "a9c5f9f4705679820804a93680b86c1a12a8e2c9cbdcf003fddafb0726ed0512",
+    "cycles": 420,
+    "by": {
+      "all": {
+        "slots": 960,
+        "valid": 960,
+        "press": 0,
+        "row": 0,
+        "both": 0,
+        "adjacent": 0
+      },
+      "partial": {
+        "slots": 960,
+        "valid": 960,
+        "press": 0,
+        "row": 0,
+        "both": 0,
+        "adjacent": 0
+      },
+      "dumbbells": {
+        "slots": 960,
+        "valid": 960,
+        "press": 512,
+        "row": 448,
+        "both": 384,
+        "adjacent": 368
+      },
+      "dumbbellsAndCable": {
+        "slots": 960,
+        "valid": 960,
+        "press": 512,
+        "row": 0,
+        "both": 0,
+        "adjacent": 0
+      },
+      "noChestMachine": {
+        "slots": 960,
+        "valid": 960,
+        "press": 0,
+        "row": 0,
+        "both": 0,
+        "adjacent": 0
+      },
+      "noRows": {
+        "slots": 960,
+        "valid": 960,
+        "press": 0,
+        "row": 0,
+        "both": 0,
+        "adjacent": 0
+      },
+      "noAlternatives": {
+        "slots": 960,
+        "valid": 960,
+        "press": 0,
+        "row": 0,
+        "both": 0,
+        "adjacent": 0
+      }
+    }
+  },
+  "pair-plan-browser": {
+    "hash": "e3e6eb1ac85c31a6cb5e96ab9f01a5cd9de2733f576011593851c1aff9e31021",
+    "cycles": 240,
+    "slots": 3840,
+    "invalid": 0,
+    "adjacent": 1323,
+    "proposed": 103,
+    "exemplar": {
+      "p": "unrestricted-balanced-2-35",
+      "i": 4,
+      "kind": "fullA",
+      "pair": [
+        "dbpress",
+        "dbrow"
+      ],
+      "rounds": 3,
+      "blockSeconds": 762,
+      "plan": [
+        "bike",
+        "dbpress",
+        "dbrow",
+        "stepup"
+      ],
+      "classicNativeStart": true
+    },
+    "modes": {
+      "unrestricted": {
+        "positions": 378,
+        "count": 81,
+        "starts": 1
+      },
+      "novice": {
+        "positions": 378,
+        "count": 0,
+        "starts": 0
+      },
+      "limited": {
+        "positions": 378,
+        "count": 0,
+        "starts": 0
+      },
+      "station-lost": {
+        "positions": 189,
+        "count": 22,
+        "starts": 0
+      }
+    }
+  }
+}

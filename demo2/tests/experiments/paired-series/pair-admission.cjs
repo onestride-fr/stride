@@ -61,4 +61,5 @@ function requestPair(active,ctx={}){
   rounds:active.prescription?.[KEYS[0]]?.sets,familiar:[...KEYS],workoutId:ctx.workoutId,availableSeconds
  });
 }
-module.exports=Object.freeze({requestPair});
+module.exports=Object.freeze({counts,demonstrated,requestPair});
+

@@ -18,10 +18,13 @@ function stateOK(s){
  if(s.phase==='transition'&&s.next!==1||s.phase==='rest'&&s.next!==0)return false;
  return true;
 }
+function eligibleProfile(c){
+ return c?.level==='advanced'&&validInt(c.age,18,120)&&['muscle','upper','balanced'].includes(c.goal)&&
+  c.safety==='clear'&&c.energy==='ready'&&c.noUpcomingEvent===true;
+}
 function start(config){
- const c=config||{}, eligible=c.optIn===true&&c.level==='advanced'&&validInt(c.age,18,120)&&
-  ['muscle','upper','balanced'].includes(c.goal)&&c.safety==='clear'&&c.energy==='ready'&&
-  c.noUpcomingEvent===true&&c.singleStationConfirmed===true&&Array.isArray(c.familiar)&&
+ const c=config||{}, eligible=c.optIn===true&&eligibleProfile(c)&&
+  c.singleStationConfirmed===true&&Array.isArray(c.familiar)&&
   KEYS.every(k=>c.familiar.includes(k))&&Array.isArray(c.slots)&&
   c.slots.length===2&&c.slots.every((x,i)=>x?.key===KEYS[i]&&x.format==='reps'&&x.sets===c.rounds&&x.basis===(i===1?'per_side':'total'))&&
   typeof c.workoutId==='string'&&c.workoutId.length>0;
@@ -78,4 +81,5 @@ function advance(s,e){
  const next=s.next===0?1:0,phase=next?'transition':'rest',seconds=next?s.transitionSeconds:s.restSeconds;
  return pass({...base,next,phase,dueAt:e.now+seconds*1000},{action:phase,logged,next:nextMove({...base,next})});
 }
-module.exports=Object.freeze({VERSION,KEYS,start,advance,stateOK});
+module.exports=Object.freeze({VERSION,KEYS,eligibleProfile,start,advance,stateOK});
+

@@ -32,6 +32,15 @@ function handoffRest(active,index,fallback){
  const rest=Number(active.prescription?.[pair.KEYS[1]]?.rest);
  return Number.isFinite(rest)&&rest>0&&rest<=600?Math.round(rest):fallback;
 }
+function estimate(active,plan,paired,available){
+ const slots=pair.KEYS.map(k=>Number(active.prescription?.[k]?.minutes));
+ if(!slots.every(n=>Number.isFinite(n)&&n>0)||!Number.isSafeInteger(available)||available<1)return null;
+ // Loosely budget setup and all transitions, the two sides of the row,
+ // and recoveries between rounds. This is planning, not a paced target.
+ const work=3*plan.q[0].high+6*plan.q[1].high+8;
+ const estimatedSeconds=90+paired.rounds*(work+paired.transitionSeconds)+(paired.rounds-1)*paired.restSeconds+handoffRest(active,plan.i,paired.restSeconds);
+ return estimatedSeconds<=Math.min(available,Math.floor(slots.reduce((a,b)=>a+b,0)*60))?estimatedSeconds:null;
+}
 function attach(active,c){
  const plan=entry(active);
  if(!plan||active.i!==plan.i||active.s!==0||active.partial||active.rest||active.cardioTimer||
@@ -39,14 +48,8 @@ function attach(active,c){
     pair.KEYS.some(k=>active.pendingSets?.[k])||active.logs.some(x=>pair.KEYS.includes(x?.k)))return null;
  const paired=pair.start({...c,slots:plan.q});
  if(!paired)return null;
- const slots=pair.KEYS.map(k=>Number(active.prescription?.[k]?.minutes));
- const available=c?.availableSeconds;
- if(!slots.every(n=>Number.isFinite(n)&&n>0)||!Number.isSafeInteger(available)||available<1)return null;
- // Loosely budget setup and all transitions, the two sides of the row,
- // and recoveries between rounds. This is planning, not a paced target.
- const work=3*plan.q[0].high+6*plan.q[1].high+8;
- const estimatedSeconds=90+paired.rounds*(work+paired.transitionSeconds)+(paired.rounds-1)*paired.restSeconds+handoffRest(active,plan.i,paired.restSeconds);
- if(estimatedSeconds>Math.min(available,Math.floor(slots.reduce((a,b)=>a+b,0)*60)))return null;
+ const estimatedSeconds=estimate(active,plan,paired,c?.availableSeconds);
+ if(estimatedSeconds===null)return null;
  return {...active,coachPair:{index:plan.i,workoutId:paired.workoutId,state:paired,estimatedSeconds,doseSignature:plan.q.map(x=>[x.key,x.sets,x.high,x.basis]).flat().join(':')}};
 }
 function apply(active,e,eligible){
@@ -105,4 +108,5 @@ function apply(active,e,eligible){
  data.i=meta.index+next.next;data.s=next.done[next.next];
  return {ok:true,active:data,action:step.action};
 }
-module.exports=Object.freeze({attach,apply});
+module.exports=Object.freeze({entry,estimate,attach,apply});
+
