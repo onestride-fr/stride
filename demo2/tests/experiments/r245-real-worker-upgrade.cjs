@@ -20,7 +20,7 @@ try{
  await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  const p=await ctx.newPage();await p.goto(base,{waitUntil:'domcontentloaded'});
  await p.evaluate(()=>navigator.serviceWorker.register('./sw.js'));
- await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).includes('coach-demo2-v1.0.191-r244'));
+ await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).includes('stride-demo-current-v1.0.191-r244'));
  assert.equal(await p.locator('meta[name=application-version]').getAttribute('content'),'1.0.191');
  const before=await p.evaluate(()=>{
   const gym='Salle fictive',start=Date.now()-400000;
@@ -35,7 +35,7 @@ try{
  });
  serving=release;
  await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();});
- await p.waitForFunction(async()=>{const keys=await caches.keys();return !!navigator.serviceWorker.controller&&keys.includes('coach-demo2-v1.0.192-r245')&&!keys.includes('coach-demo2-v1.0.191-r244');});
+ await p.waitForFunction(async()=>{const keys=await caches.keys();return !!navigator.serviceWorker.controller&&keys.includes('stride-demo-current-v1.0.192-r245')&&!keys.includes('stride-demo-current-v1.0.191-r244');});
  await p.reload({waitUntil:'domcontentloaded'});
  await p.waitForFunction(()=>document.querySelector('meta[name=application-version]')?.content==='1.0.192');
  const after=await p.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
@@ -49,7 +49,7 @@ try{
    const hex=new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer()));
    hash[name]=Array.from(hex,b=>b.toString(16).padStart(2,'0')).join('');
   }
-  const c=await caches.open('coach-demo2-v1.0.192-r245');
+  const c=await caches.open('stride-demo-current-v1.0.192-r245');
   return {controlled:!!navigator.serviceWorker.controller,keys:await caches.keys(),cacheHasNewCss:!!await c.match('./stride-session-ui.css?v=rest-layout-4'),servedCss:!!document.querySelector('link[href="./stride-session-ui.css?v=rest-layout-4"]'),hash};
  });
  assert(info.controlled&&info.cacheHasNewCss&&info.servedCss);assert(attempts.includes('r244')&&attempts.includes('r245'));
