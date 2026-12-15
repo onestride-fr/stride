@@ -2,6 +2,15 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),
  crypto=require('node:crypto'),{chromium}=require('playwright');
 const [previous,release]=process.argv.slice(2).map(p=>path.resolve(p));
+const workerCache=root=>{
+ const src=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+ const match=src.match(/\bconst C\s*=\s*['"]([^'"]+)['"]/);
+ if(!match)throw Error('Missing built service worker cache name');
+ return match[1];
+};
+const oldCache=workerCache(previous),newCache=workerCache(release);
+assert.notEqual(oldCache,newCache);
+assert.match(oldCache,/1\.0\.191-r244/);assert.match(newCache,/1\.0\.192-r245/);
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
 let serving=previous;const attempts=[];
 const server=http.createServer((req,res)=>{
@@ -20,7 +29,7 @@ try{
  await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
  const p=await ctx.newPage();await p.goto(base,{waitUntil:'domcontentloaded'});
  await p.evaluate(()=>navigator.serviceWorker.register('./sw.js'));
- await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).includes('stride-demo-current-v1.0.191-r244'));
+ await p.waitForFunction(async expected=>!!navigator.serviceWorker.controller&&(await caches.keys()).includes(expected),oldCache);
  assert.equal(await p.locator('meta[name=application-version]').getAttribute('content'),'1.0.191');
  const before=await p.evaluate(()=>{
   const gym='Salle fictive',start=Date.now()-400000;
@@ -35,12 +44,12 @@ try{
  });
  serving=release;
  await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();});
- await p.waitForFunction(async()=>{const keys=await caches.keys();return !!navigator.serviceWorker.controller&&keys.includes('stride-demo-current-v1.0.192-r245')&&!keys.includes('stride-demo-current-v1.0.191-r244');});
+ await p.waitForFunction(async ({oldCache,newCache})=>{const keys=await caches.keys();return navigator.serviceWorker.controller?.state==='activated'&&keys.includes(newCache)&&!keys.includes(oldCache);},{oldCache,newCache});
  await p.reload({waitUntil:'domcontentloaded'});
  await p.waitForFunction(()=>document.querySelector('meta[name=application-version]')?.content==='1.0.192');
  const after=await p.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
  assert.equal(after,before);assert(await p.locator('.stride-rest-action-tiles').isVisible());
- const info=await p.evaluate(async()=>{
+ const info=await p.evaluate(async newCache=>{
   const cssLink=[...document.querySelectorAll('link[rel="stylesheet"]')].map(e=>e.getAttribute('href')).find(h=>h&&new URL(h,location.href).pathname.endsWith('/stride-session-ui.css'));
   if(!cssLink)throw Error('Missing built session CSS reference');
   const css=new URL(cssLink,location.href);
@@ -53,9 +62,10 @@ try{
    const hex=new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer()));
    hash[name]=Array.from(hex,b=>b.toString(16).padStart(2,'0')).join('');
   }
-  const c=await caches.open('stride-demo-current-v1.0.192-r245');
+  if(!(await caches.has(newCache)))throw Error('Published cache not active '+newCache);
+  const c=await caches.open(newCache);
   return {controlled:!!navigator.serviceWorker.controller,keys:await caches.keys(),cacheHasNewCss:!!await c.match(css.href),servedCss:css.search==='?v=1.0.192-r245',cssName,hash};
- });
+ },newCache);
  assert(info.controlled&&info.cacheHasNewCss&&info.servedCss,JSON.stringify(info));assert(attempts.includes('r244')&&attempts.includes('r245'));
  await ctx.setOffline(true);
  await p.reload({waitUntil:'domcontentloaded'});
