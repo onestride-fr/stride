@@ -1,0 +1,82 @@
+
+ const stockCache='stride-demo-current-v1.0.185-r238-catalogue-5';
+ const fixtureCache='stride-demo-current-pair-runtime-r238-local-only';
+ const stages=[];
+ const documents=[];
+ await ask('Network.enable');
+ ws.addEventListener('message',evt=>{
+  const m=JSON.parse(evt.data);
+  if(m.method==='Network.responseReceived'&&m.params.type==='Document')documents.push(m.params.response);
+ });
+ async function checkCache(cache,withModule){
+  await wait("navigator.serviceWorker.controller?.state==='activated'");
+  await wait("caches.keys().then(keys=>JSON.stringify(keys.filter(x=>x.startsWith('stride-demo-current-')))===JSON.stringify(["+JSON.stringify(cache)+"]))");
+  assert.equal(await ev("caches.match('./stride-pair-native-fixture.js?v=1').then(Boolean)"),withModule);
+  assert(await ev("navigator.serviceWorker.controller.scriptURL.endsWith('/sw.js')"));
+ }
+ async function realNavigate(cache,withModule,offlineProof=false){
+  const n=documents.length;
+  await ask('Page.navigate',{url:uri});
+  await wait("document.readyState==='complete' && (typeof pairNativeFixture==='object')==="+String(withModule));
+  await checkCache(cache,withModule);
+  if(offlineProof)assert(documents.slice(n).some(r=>r.url===uri&&r.fromServiceWorker===true),JSON.stringify(documents.slice(n)));
+  stages.push({cache,withModule,nativeWorker:true,offlineResponse:offlineProof});
+ }
+ async function takeover(newRoot,cache,withModule){
+  const sameRaw=await ev('localStorage.getItem(profileKey)');
+  await ev("window.pairControllers=0;navigator.serviceWorker.addEventListener('controllerchange',()=>window.pairControllers++)");
+  root=newRoot;
+  await ev('navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>true)');
+  await wait('window.pairControllers===1');
+  await checkCache(cache,withModule);
+  assert.equal(await ev('localStorage.getItem(profileKey)'),sameRaw,'worker takeover rewrote the profile');
+  offline=true;
+  await realNavigate(cache,withModule,true);
+  assert.equal(await ev('localStorage.getItem(profileKey)'),sameRaw,'offline navigation rewrote the profile');
+  offline=false;
+ }
+ await realNavigate(stockCache,false);
+ await takeover(fixtureRoot,fixtureCache,true);
+ const seedState=await ev('('+seed.toString()+')(true,"positive")');
+ assert(seedState.preview&&seedState.previewReadOnly&&seedState.requestState);
+ await wait("!!document.querySelector('[data-stride-pair-offer]')");
+ await press('[data-stride-pair-offer]');await head('Développé');
+ await log(10,22);await head('Transition');await clk(31000);await head('Tirage');
+ await log(9,18);await head('Récupération');
+ const two=JSON.parse(await record());
+ assert.deepEqual(two.map(l=>[l.k,l.setNumber]),[['dbpress',1],['dbrow',1]]);
+ await takeover(stockRoot,stockCache,false);
+ await ev('show("train")');
+ assert(await ev("d.active.plan[d.active.i]==='dbpress'&&d.active.s===1&&d.active.pendingSets.dbrow===1"));
+ await clk(await ev('d.active.rest-Date.now()+200'));
+ await press('button[onclick="strideFinishExerciseRest(d.active)"]');
+ await ev("(()=>{document.querySelector('#kg').value='14';document.querySelector('#reps').value='9';document.querySelector('#strideWorkSetAction').click()})()");
+ const three=JSON.parse(await record());
+ assert.deepEqual(three.slice(0,2),two);assert.deepEqual([three[2].k,three[2].setNumber],['dbpress',2]);
+ await takeover(fixtureRoot,fixtureCache,true);
+ await ev('show("train")');
+ assert(await ev("!document.querySelector('[data-pair-view]')&&d.active.logs.at(-1).setNumber===2"));
+ assert.deepEqual(JSON.parse(await record()),three);
+ for(let turn=0;turn<100;turn++){
+  const step=await ev("(()=>{const a=d.active;return {done:a.i===a.plan.length,k:a.plan[a.i],rest:a.rest,timer:a.cardioTimer?.end||null,strength:!!document.querySelector('#strideWorkSetAction'),timed:!!document.querySelector('#strideCardioAction')};})()");
+  if(step.done)break;
+  if(step.rest){await clk(await ev('Math.max(0,d.active.rest-Date.now())+200'));await press('button[onclick="strideFinishExerciseRest(d.active)"]');continue;}
+  if(step.strength){await ev("(()=>{document.querySelector('#kg').value='14';document.querySelector('#reps').value='9';document.querySelector('#strideWorkSetAction').click()})()");continue;}
+  if(step.timed){
+   if(!step.timer){await press('#strideCardioAction');await clk(await ev('d.active.cardioTimer.end-Date.now()+200'));}
+   await wait("!!document.querySelector('#strideCardioAction:not(:disabled)')");await press('#strideCardioAction');continue;
+  }
+  throw Error('Aucun contrôle visible après la reprise classique '+JSON.stringify(step));
+ }
+ assert(await ev("!d.active.partial && d.active.i === d.active.plan.length && !!document.querySelector('button[onclick=\"finish()\"]')"));
+ await press('button[onclick="finish()"]');
+ await press('#feedbackdialog button[onclick="commitFeedback()"]');
+ await ev('commitFeedback()');
+ const proof=await ev("(()=>{const h=d.history.at(-1);return {active:d.active,completed:d.program.completed,count:d.history.length,logs:h.logs,status:sessionStatus(h),sets:Object.values(muscleStats()).reduce((a,v)=>a+v.sets,0)};})()");
+ assert.equal(proof.active,null);assert.equal(proof.completed,seedState.progress+1);assert.equal(proof.count,seedState.history.length+1);assert.equal(proof.status,'complete');
+ assert.deepEqual(proof.logs.slice(0,3),three);
+ for(const key of ['dbpress','dbrow'])assert.deepEqual(proof.logs.filter(l=>l.k===key).map(l=>l.setNumber),[1,2,3]);
+ assert.equal(proof.sets,proof.logs.filter(x=>x.reps>0).length+seedState.history.flatMap(x=>x.logs).length);
+ await nav();await ev('show("history")');assert.deepEqual(await ev('d.history.at(-1).logs'),proof.logs);
+ assert.equal(await ev('d.history.length'),proof.count);
+ console.log(JSON.stringify({stages,A1B1Preserved:true,ordinaryA2WonAfterBundleRestore:true,journalCredit:1,programCredit:1,statsReconciled:true}));
