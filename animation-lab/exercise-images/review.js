@@ -5,6 +5,23 @@ const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Sap
  .flatMap(([key,name])=>[['h','Homme'],['f','Femme']].map(([sex,label])=>[key+'-'+sex,name+' · '+label]));
 const pulleyReference={url:'./exercise-images/ref-high-pulley-kneeling-r1.webp',label:'Poulie haute sans siège · départ à gauche, arrivée à droite',diptych:true};
 const referencesFor=x=>x.id==='cablelatbar'?[pulleyReference]:(x.images||[]);
+
+// Four opt-in step-up sources: floor, side A, top in a native square
+// triptych and side B in a separate native square. This validates declared
+// geometry/order only; the actual assets and anatomy need visual review.
+const stepUpPlayOrder=[0,1,2,1,0,3,2,3];
+const validFourPosePlay=v=>{
+ const leaf=/^[a-z0-9][a-z0-9-]*\.webp$/i;
+ return Array.isArray(v.playSequence)&&v.playSequence.length===stepUpPlayOrder.length
+  &&stepUpPlayOrder.every((index,position)=>v.playSequence[position]===index)
+  &&v.columns===3&&Number.isInteger(v.height)&&v.height>0&&v.width===3*v.height
+  &&typeof v.file==='string'&&typeof v.oppositeFile==='string'
+  &&leaf.test(v.file)&&leaf.test(v.oppositeFile)&&v.file!==v.oppositeFile
+  &&!v.centreFile&&!v.sideAFile&&!v.lockBaseFrom&&(v.centreSource==null||v.centreSource===0)
+  &&Array.isArray(v.labels)&&v.labels.length===4
+  &&[0,1,2,3].every(i=>typeof v.labels[i]==='string'&&v.labels[i].trim().length>0&&v.labels[i].length<=48)
+  &&new Set(v.labels).size===4;
+};
 const futureCatalogue=[{"id":"future-bench-incline-pushup","ref":"future-bench-incline-pushup","name":"Pompes inclinées sur banc","group":"Pectoraux et triceps","guide":"Garde les mains et les pieds en place. Descends la poitrine vers le banc sans casser l’alignement du corps.","images":[]},{"id":"future-rear-fly-db","ref":"future-rear-fly-db","name":"Oiseau avec haltères","group":"Arrière des épaules","guide":"Garde le buste incliné et les coudes légèrement fléchis. Écarte les bras sans tirer les haltères vers les côtes.","images":[]},{"id":"future-spider-curl-db","ref":"future-spider-curl-db","name":"Curl spider avec haltères","group":"Biceps","guide":"Appuie la poitrine contre le banc incliné. Plie les coudes sans balancer les épaules.","images":[]},{"id":"future-parallel-bar-dips","ref":"future-parallel-bar-dips","name":"Dips aux barres parallèles","group":"Triceps et pectoraux","guide":"Version sans assistance. Contrôle la descente et garde une amplitude où le geste reste maîtrisé.","images":[]},{"id":"future-db-pullover-bench","ref":"future-db-pullover-bench","name":"Pull-over avec un haltère","group":"Dos et pectoraux","guide":"Allonge-toi sur le banc. Garde une légère flexion des coudes et guide l’haltère en arc sans creuser le dos.","images":[]}];
 const variants={
  'ruby-f:glutebridge':{"file":"ruby-f-glutebridge-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pont fessier sans matériel : appuis et épaules maintenus lors de la montée du bassin."},
@@ -1795,15 +1812,17 @@ export function mount(panel,{future=false}={}){
     for(const b of toggles.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===pose));
    };
    const stopLoop=()=>{clearInterval(poseTimer);poseTimer=undefined;if(loopButton)loopButton.setAttribute('aria-pressed','false');};
-   const loopButton=v.oppositeFile?document.createElement('button'):null;
+   const requestedPlay='playSequence' in v;
+   const customPlay=requestedPlay&&validFourPosePlay(v);
+   const loopButton=(customPlay||(!requestedPlay&&v.oppositeFile))?document.createElement('button'):null;
    const centre=v.centreFile?keys[sourceCount+1]:keys[v.centreSource??0];
    const sideA=keys[v.centreSource===1?0:1],sideB=keys[sourceCount];
-   const cycle=loopButton?[centre,sideA,centre,sideB]:null;
+   const cycle=customPlay?v.playSequence.map(index=>keys[index]):loopButton?[centre,sideA,centre,sideB]:null;
    let step=cycle?cycle.indexOf(pose):-1;
    const selectCycle=n=>{step=n;pose=cycle[step];selectPose()};
    if(loopButton){
-    frame.setAttribute('aria-label','Toucher pour avancer : centre, côté A, centre, côté B');
-    loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label','Lire la boucle des deux côtés avec retour au centre');
+    frame.setAttribute('aria-label',customPlay?'Toucher ou appuyer sur Entrée pour avancer : départ au sol, montée, retour au sol, puis autre côté':'Toucher pour avancer : centre, côté A, centre, côté B');
+    loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label',customPlay?'Lire la montée et la descente des deux côtés, depuis le sol':'Lire la boucle des deux côtés avec retour au centre');
     const startLoop=()=>{
      stopLoop();selectCycle(0);loopButton.setAttribute('aria-pressed','true');
      poseTimer=setInterval(()=>{
