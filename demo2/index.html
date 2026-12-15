@@ -2945,7 +2945,7 @@ function strideSeriesBudget(p,pool,now,opts={}){
  // Only offer the third series after the planned exercises have their
  // normal dose. The sports strategy, repetitions and rest aren't replaced.
  const preferenceAnchor=main.find(row=>row.seriesPreference==='try-three'&&row.n>=2);
- if(preferenceAnchor?.n===2&&!opts.restManualComplement&&fits(preferenceAnchor,1))assign(preferenceAnchor,1);
+ if(preferenceAnchor?.n===2&&fits(preferenceAnchor,1))assign(preferenceAnchor,1);
  for(const row of main)if(row.seriesPreference==='cap-two'&&row.n>2)assign(row,2-row.n);
  // A short strength range is a progression of one already-tolerated anchor,
  // not a reason to increase every exercise, to add sets, or to change loads automatically.
