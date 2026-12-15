@@ -157,11 +157,16 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    }.toString()+')('+JSON.stringify(sample)+')');
    let thumb,detail;
    for(let j=0;j<20&&!thumb;j++){
-    thumb=await ev("document.querySelector('#strideActiveRestSession .stride-atlas-frame[data-pose-state=ready] img')?.src");
+    thumb=await ev('('+function(){
+     const button=[...document.querySelectorAll('#strideActiveRestSession button')].find(x=>x.getAttribute('onclick')==="strideExerciseInfo('leg')");
+     return button?.querySelector('.stride-atlas-frame[data-pose-state=ready] img')?.src;
+    }.toString()+')()');
     if(!thumb)await sleep(50);
    }
    assert(thumb?.includes('/'+sample.file+''),'incorrect Leg Press thumbnail: '+thumb);
-   await ev("document.querySelector('#strideActiveRestSession .stride-atlas-frame').closest('button').click()");
+   await ev('('+function(){
+    [...document.querySelectorAll('#strideActiveRestSession button')].find(x=>x.getAttribute('onclick')==="strideExerciseInfo('leg')").click();
+   }.toString()+')()');
    for(let j=0;j<20&&!detail;j++){
     detail=await ev("document.querySelector('#strideExerciseInfo .stride-atlas-frame[data-pose-state=ready] img')?.src");
     if(!detail)await sleep(50);
@@ -182,7 +187,8 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   let fallback=false;
   for(let j=0;j<20&&!fallback;j++){
    fallback=await ev('('+function(){
-    const frame=document.querySelector('#strideActiveRestSession .stride-atlas-frame[data-pose-state="missing"]');
+    const button=[...document.querySelectorAll('#strideActiveRestSession button')].find(x=>x.getAttribute('onclick')==="strideExerciseInfo('leg')");
+    const frame=button?.querySelector('.stride-atlas-frame[data-pose-state="missing"]');
     if(!frame)return false;
     const icon=frame.querySelector('.stride-atlas-fallback'),box=icon.getBoundingClientRect(),outer=frame.getBoundingClientRect();
     return getComputedStyle(frame.querySelector('img')).opacity==='0'&&getComputedStyle(icon).visibility==='visible'&&

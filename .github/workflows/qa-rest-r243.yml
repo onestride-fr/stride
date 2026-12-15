@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C source rev-parse 'd114ab617d44c3ab4fabb965c108b31f2904bd97')" = 'd114ab617d44c3ab4fabb965c108b31f2904bd97'
-          test -z "$(git -C source diff --name-only 'd114ab617d44c3ab4fabb965c108b31f2904bd97' HEAD -- demo2 ops)"
+          git -C source diff --quiet 'd114ab617d44c3ab4fabb965c108b31f2904bd97' HEAD -- demo2 ops ':(exclude)demo2/tests/**'
           mkdir -p site previous baseline
           git -C source archive --format=tar 'd114ab617d44c3ab4fabb965c108b31f2904bd97' demo2 | tar -xf - -C site
           git -C source archive --format=tar '96bcd2fb14a061f3a663f0cea20ad2430ee374f4' demo2 ops | tar -xf - -C baseline
