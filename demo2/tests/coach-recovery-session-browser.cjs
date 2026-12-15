@@ -6,9 +6,11 @@ const {spawn}=require('node:child_process');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
 if(!process.env.CHROME_BIN)throw Error('Set CHROME_BIN to a locally installed Chromium executable.');
 const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
+let artHits=0,artOriginDisabled=false;
 const server=http.createServer((req,res)=>{
  let file=path.resolve(root,'.'+new URL(req.url,'http://127.0.0.1').pathname);
  if(file===root)file=path.join(root,'index.html');
+ if(file.endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;res.setHeader('Cache-Control','no-store');if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
  if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
  res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
 });
@@ -38,7 +40,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const ev=async expression=>{const out=await ask('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(out.exceptionDetails)throw Error(out.exceptionDetails.exception?.description||out.exceptionDetails.text);return out.result.value;};
   await ask('Page.enable');await ask('Runtime.enable');await ask('Network.enable');
   await ask('Network.setBlockedURLs',{urls:['https://*','http://github*','http://localhost*']});
-  await ask('Page.addScriptToEvaluateOnNewDocument',{source:"navigator.serviceWorker?.register&&(navigator.serviceWorker.register=()=>Promise.resolve());window.alert=(message)=>{throw Error('Unexpected alert: '+message)};"});
+  await ask('Page.addScriptToEvaluateOnNewDocument',{source:"navigator.serviceWorker?.register&&(window.qaNativeRegister=navigator.serviceWorker.register.bind(navigator.serviceWorker),navigator.serviceWorker.register=()=>Promise.resolve());window.alert=(message)=>{throw Error('Unexpected alert: '+message)};"});
   await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await ask('Page.navigate',{url:'http://127.0.0.1:'+server.address().port});
   let ready=false;
@@ -107,9 +109,9 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    check(d.active.plan[1]===scheduled.plan[2]&&document.querySelector(pause+' .stride-rest-next')?.textContent.includes(strideExerciseTitle(scheduled.plan[2]))&&d.active.rest===scheduled.rest,'inter-exo future reorder did not refresh the announced next exercise');
    const reordered=qaSnapshot();
    // Only the planning seam is fixed here, so the exact UI/transaction can be tested independently of strategic exercise selection.
-   const restorePlan=strideRouteProgramAt;
+   const restorePlan=strideRestProgramCandidates;
    try{
-    strideRouteProgramAt=()=>({valid:true,plan:['hip']});
+    strideRestProgramCandidates=()=>[{k:'hip',sets:2,reps:'8–12',rest:75,minutes:6}];
     document.querySelector('.stride-rest-add-exercise').click();
     check(document.getElementById('strideRestInsert')?.open,'adding programme exercise did not open dialog');
     qaButton('#strideRestInsert','Fermer').click();await new Promise(r=>setTimeout(r,30));
@@ -117,7 +119,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     document.querySelector('.stride-rest-add-exercise').click();
     check(document.querySelector('#strideRestInsert [data-rest-choice="0"]'), 'no inserted candidate '+document.getElementById('strideRestInsert')?.textContent+' '+JSON.stringify(strideRestProgramCandidates(d.active)));document.querySelector('#strideRestInsert [data-rest-choice="0"]').click();await new Promise(r=>setTimeout(r,30));
     check(d.active.plan[1]==='hip'&&d.active.i===1&&d.active.rest===scheduled.rest&&d.program.completed===0,'inter-exo insertion not after completed current move');
-   }finally{strideRouteProgramAt=restorePlan;}
+   }finally{strideRestProgramCandidates=restorePlan;}
    qa('Repos avant retour au calme',{keys:['strideWallPush','strideCool'],home:true,i:1,s:0,completed:2});
    check(document.querySelector(pause+' .stride-rest-extra-set'),'cooldown predecessor rest missing: '+JSON.stringify({partial:d.active.partial,rest:d.active.rest,safe:safeAvailable('strideCool'),text:app.textContent,keys:Object.keys(E).includes('strideCool')}));
    check(!document.querySelector(pause+' .stride-rest-upcoming'),'retour au calme annoncé comme prochain mouvement en haut');
@@ -137,6 +139,60 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    check(!d.active&&d.history.length===1&&d.history[0].logs.length===3&&d.program.completed===1,'last exercise completion did not advance exactly once');
    return 'inter-série, inter-exercices, annulation, ordre, chrono, série finale, bilan';
   }.toString()+')()');
+  const assetFiles=[
+   {theme:'green',sex:'male',file:'viren-v1/emerald-leg-r2.webp',blob:'3a05de41e0a4856c82a13d86eafe86fb125758f0'},
+   {theme:'green',sex:'female',file:'lab-192287/emerald-f-leg-r1.webp',blob:'a9d726817103868e0ac0f04bedd5eb7c4a9e0cb6'},
+   {theme:'blue',sex:'female',file:'lab-192295-azura/sapphire-f-leg-r1.webp',blob:'08b24fc359d9868c5b637a62a1ca8e965fce55f6'}
+  ];
+  for(const sample of assetFiles){
+   const answer=await fetch('http://127.0.0.1:'+server.address().port+'/exercise-art/'+sample.file+'?asset=leg-strip-2');
+   assert.equal(answer.headers.get('content-type'),'image/webp');
+   const bytes=Buffer.from(await answer.arrayBuffer());
+   const blob=require('node:crypto').createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+   assert.equal(blob,sample.blob,'unexpected bytes for '+sample.file);
+   await ev('('+function(sample){
+    qa('Presse de contrôle',{keys:['press','leg','tri','row']});
+    d.theme=sample.theme;d.powerCharacter=sample.sex;render();
+    qaButton('.stride-rest-session-layout','Voir la séance').click();
+   }.toString()+')('+JSON.stringify(sample)+')');
+   let thumb,detail;
+   for(let j=0;j<20&&!thumb;j++){
+    thumb=await ev("document.querySelector('#strideActiveRestSession .stride-leg-strip-frame[data-pose-state=ready] img')?.src");
+    if(!thumb)await sleep(50);
+   }
+   assert(thumb?.includes('/'+sample.file+'?asset=leg-strip-2'),'incorrect Leg Press thumbnail: '+thumb);
+   await ev("document.querySelector('#strideActiveRestSession .stride-leg-strip-frame').closest('button').click()");
+   for(let j=0;j<20&&!detail;j++){
+    detail=await ev("document.querySelector('#strideExerciseInfo .stride-leg-strip-frame[data-pose-state=ready] img')?.src");
+    if(!detail)await sleep(50);
+   }
+   assert(detail?.includes('/'+sample.file+'?asset=leg-strip-2'),'incorrect Leg Press exercise details: '+detail);
+   assert(await ev("Array.from(document.querySelectorAll('#strideExerciseInfo .stride-leg-strip-image')).every(i=>i.naturalWidth===1536&&i.naturalHeight===768)"));
+   await ev("document.querySelector('#strideExerciseInfo').close();document.querySelector('#strideActiveRestSession').close()");
+   await sleep(60);
+  }
+  await ev('('+function(){
+   qa('Presse hors connexion',{keys:['press','leg','tri','row']});
+   d.theme='green';d.powerCharacter='male';render();
+   const entries=window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290['emerald-h'].entries;
+   window.qaOriginalLegStrip=entries.leg;
+   entries.leg=entries.leg.map(row=>['viren-v1/no-qa-fixture-leg-r99.webp',...row.slice(1)]);
+   qaButton('.stride-rest-session-layout','Voir la séance').click();
+  }.toString()+')()');
+  let fallback=false;
+  for(let j=0;j<20&&!fallback;j++){
+   fallback=await ev('('+function(){
+    const frame=document.querySelector('#strideActiveRestSession .stride-leg-strip-frame[data-pose-state="missing"]');
+    if(!frame)return false;
+    const icon=frame.querySelector('.stride-leg-strip-fallback'),box=icon.getBoundingClientRect(),outer=frame.getBoundingClientRect();
+    return getComputedStyle(frame.querySelector('img')).opacity==='0'&&getComputedStyle(icon).visibility==='visible'&&
+      box.width>0&&box.left>outer.left&&box.right<outer.right&&box.top>outer.top&&box.bottom<outer.bottom;
+   }.toString()+')()');
+   if(!fallback)await sleep(50);
+  }
+  assert(fallback,'the missing image exposes a visible, whole, neutral icon');
+  await ev("window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290['emerald-h'].entries.leg=window.qaOriginalLegStrip;document.querySelector('#strideActiveRestSession').close()");
+  await sleep(60);
   const sizes=[];
   for(const [w,h] of [[320,568],[390,844],[844,390],[640,360]]){
    await ask('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:true});
@@ -146,14 +202,52 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     const resume=qaButton('.stride-rest-session-layout','Reprendre maintenant').getBoundingClientRect();
     const stop=qaButton('.stride-rest-session-layout','Terminer').getBoundingClientRect();
     const buttons=[...p.querySelectorAll('.stride-rest-action-tiles>button')].map(e=>e.getBoundingClientRect());
+    const view=qaButton('.stride-rest-session-layout','Voir la séance').getBoundingClientRect();
+    const timer=p.querySelector('.stride-pause-timer').getBoundingClientRect();
+    const card=p.querySelector('.stride-rest-next:not(.stride-rest-upcoming)').getBoundingClientRect();
     return {visible:stop.bottom<=innerHeight+1&&stop.width>0,overflow:app.scrollHeight-app.clientHeight,
-      separated:stop.top-resume.bottom>=7,paired:buttons.length===2&&Math.abs(buttons[0].top-buttons[1].top)<2};
+      separated:stop.top-resume.bottom>=44,paired:buttons.length===2&&Math.abs(buttons[0].top-buttons[1].top)<2,
+      square:buttons.every(x=>Math.abs(x.width-x.height)<2&&x.width>=74),
+      grouped:innerWidth>innerHeight||(card.top-timer.bottom>=0&&card.top-timer.bottom<=12&&resume.top-card.bottom>=0&&resume.top-card.bottom<=12),
+      centered:Math.abs((view.top+view.bottom-resume.bottom-stop.top)/2)<=8};
    }.toString()+')()');
-   assert(box.visible&&box.overflow<=1&&box.separated&&box.paired,JSON.stringify({w,h,box}));
+   assert(box.visible&&box.overflow<=1&&box.separated&&box.paired&&box.square&&box.grouped&&box.centered,JSON.stringify({w,h,box}));
    sizes.push([w,h]);
   }
+  let warmCache='not run';
+  if(process.env.QA_CHECK_SW==='1'){
+   const cached=await ev('('+async function(){
+    await qaNativeRegister('./sw.js');
+    const deadline=Date.now()+10000;
+    while(!navigator.serviceWorker.controller&&Date.now()<deadline)await new Promise(r=>setTimeout(r,50));
+    if(!navigator.serviceWorker.controller)throw Error('candidate service worker did not claim the page');
+    const hex=async response=>response?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join(''):'';
+    const img='./exercise-art/viren-v1/emerald-leg-r2.webp?asset=leg-strip-2';
+    const response=await fetch(img,{cache:'reload'});
+    if(!response.ok)throw Error('could not warm Leg Press');
+    return {image:await hex(response), cachedImage:await hex(await caches.match(img)),
+     css:await hex(await caches.match('./stride-session-ui.css?v=rest-layout-2')),
+     js:await hex(await caches.match('./stride-session-ui.js?v=leg-strip-2')),
+     index:await hex(await caches.match('./index.html')),keys:await caches.keys()};
+   }.toString()+')()');
+   const h=file=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex');
+   assert.equal(cached.image,h('exercise-art/viren-v1/emerald-leg-r2.webp'));
+   assert.equal(cached.cachedImage,cached.image);
+   assert.equal(cached.css,h('stride-session-ui.css'));
+   assert.equal(cached.js,h('stride-session-ui.js'));
+   assert.equal(cached.index,h('index.html'));
+   const before=artHits;
+   artOriginDisabled=true;
+   const safe=await ev('('+async function(){
+    const a=await fetch('./exercise-art/viren-v1/emerald-leg-r2.webp?asset=leg-strip-2',{cache:'reload'});
+    return [a.ok,a.headers.get('Content-Type'),(await a.arrayBuffer()).byteLength];
+   }.toString()+')()');
+   assert.deepEqual(safe,[true,'image/webp',fs.statSync(path.join(root,'exercise-art/viren-v1/emerald-leg-r2.webp')).size]);
+   assert.equal(artHits,before,'hot service worker media should not hit the unavailable origin');
+   warmCache={reused:true,cacheNames:cached.keys,index:cached.index,css:cached.css,js:cached.js};
+  }
   assert.deepEqual(failures,[]);
-  console.log(JSON.stringify({checks,sizes,network:'loopback only',device:'Chromium emulation; not physical iPhone'}));
+  console.log(JSON.stringify({checks,sizes,warmCache,artwork:['Viren','Sylva','Azura','fallback entier'],network:'loopback only',device:'Chromium emulation; not physical iPhone'}));
  }finally{
   if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:-1,method:'Browser.close'}));
   if(chrome&&chrome.exitCode===null&&chrome.signalCode===null){

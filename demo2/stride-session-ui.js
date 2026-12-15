@@ -15,8 +15,8 @@ function strideApprovedCharacterImageURL(pack,file){
 }
 function strideAvatarAtlasEntry(k){
  const a=window.STRIDE_DEMO_EXERCISE_ATLAS;
- if(!a)return null;
  const selected=strideApprovedCharacterArt();
+ if(!a&&!selected)return null;
  const grouped={
   cardio:['Vélo droit','Elliptique'],
   strideWarm:['Marche sur place','Cercles de bras','Cercles de cheville'],
@@ -27,7 +27,7 @@ function strideAvatarAtlasEntry(k){
  };
  const make=(key,title='')=>{
   if(selected&&Object.hasOwn(selected.entries,key))return selected.entries[key].map(([file,x,w,total,h,phase])=>({url:strideApprovedCharacterImageURL(selected,file),label:[title,phase].filter(Boolean).join(' · ')||'Illustration',pose:[x,w,total,h]}));
-  if(!Object.hasOwn(a,key))return [];
+  if(!a||!Object.hasOwn(a,key))return [];
   const [file,width,height,count]=a[key],span=width/count;
   return Array.from({length:count},(_,i)=>{
    const phase=count===1?'':i===0?'Avant':i===count-1?'Après':'Milieu';
@@ -38,8 +38,27 @@ function strideAvatarAtlasEntry(k){
  const images=Object.hasOwn(grouped,k)?grouped[k].flatMap((title,i)=>make(k+'-'+(i+1),title)):make(k);
  return images.length?{art:true,images}:null;
 }
+function strideLegStripComplete(img){
+ const frame=img.parentElement,complete=img.naturalWidth===Number(img.dataset.poseWidth)&&img.naturalHeight===Number(img.dataset.poseHeight);
+ if(complete){frame.dataset.poseState='ready';return;}
+ strideLegStripMissing(img);
+}
+function strideLegStripMissing(img){
+ if(!img.dataset.retried){img.dataset.retried='1';img.src=img.dataset.poseOriginal;return;}
+ img.parentElement.dataset.poseState='missing';
+}
+// Render this verified two-frame strip with a real HTML image. WebKit's
+// broken SVG image icon must never be split by the atlas crop.
+function strideLegPressPose(src,pose,attrs){
+ const [x,w,total,h]=pose,request=src+(src.includes('?')?'&':'?')+'asset=leg-strip-2';
+ const style='--stride-pose-ratio:'+(w/h)+';--stride-pose-width:'+(100*total/w)+'%;--stride-pose-left:'+(-100*x/w)+'%';
+ return '<span class="stride-avatar-pose stride-leg-strip" '+attrs+' style="'+style+'"><span class="stride-leg-strip-frame" data-pose-state="loading">'+
+ '<svg class="stride-leg-strip-fallback" aria-hidden="true" viewBox="0 0 64 64" fill="none"><rect x="7" y="12" width="50" height="40" rx="8" stroke="currentColor" stroke-width="3"/><circle cx="23" cy="24" r="4" fill="currentColor"/><path d="m13 43 12-10 8 6 8-11 10 15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+ '<img class="stride-leg-strip-image" alt="" src="'+esc(request)+'" data-pose-original="'+esc(src)+'" data-pose-width="'+total+'" data-pose-height="'+h+'" onload="strideLegStripComplete(this)" onerror="strideLegStripMissing(this)"></span></span>';
+}
 let stridePoseClipId=0;
 function stridePoseSvg(src,pose,attrs=''){
+ if(/(?:^|\/)[a-z-]+-leg-r\d+\.webp(?:\?|$)/i.test(src))return strideLegPressPose(src,pose,attrs);
  const [x,w,total,h]=pose,id='stride-pose-clip-'+(++stridePoseClipId);
  return '<svg class="stride-avatar-pose" xmlns="http://www.w3.org/2000/svg" '+attrs+' viewBox="'+x+' 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" overflow="hidden"><defs><clipPath id="'+id+'"><rect x="'+x+'" y="0" width="'+w+'" height="'+h+'"/></clipPath></defs><image clip-path="url(#'+id+')" href="'+esc(src)+'" x="0" y="0" width="'+total+'" height="'+h+'"/></svg>';
 }
@@ -285,7 +304,7 @@ function strideInstallExerciseGallery(){
  window.strideLargeCarouselV1=true;
  strideBindPoseLoop();
  strideInstallSecondaryDialogs();
- if(window.STRIDE_DEMO_EXERCISE_ATLAS){
+ if(window.STRIDE_DEMO_EXERCISE_ATLAS||window.STRIDE_DEMO_APPROVED_CHARACTER_ART||window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290||window.STRIDE_DEMO_APPROVED_CHARACTER_ART_AZURA){
   const legacyEntry=strideMannequinEntry,legacyCard=strideMediaCard,legacyThumb=strideMediaThumb;
   strideMannequinEntry=k=>strideAvatarAtlasEntry(k)||legacyEntry(k);
   strideMediaCard=k=>{const a=strideAvatarAtlasEntry(k);return a?strideAvatarCard(k,a):legacyCard(k)};
