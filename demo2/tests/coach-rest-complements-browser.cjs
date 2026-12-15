@@ -32,7 +32,8 @@ async function zoomProcess(dlg,game,swipe=false){
  const check=card.getByRole('checkbox');await check.check();await check.uncheck();
  const m=card.locator('.stride-picker-motion');await m.locator('[data-pose-state="ready"]').waitFor();
  const start=await phase(card);
- await ensureChange('#'+await dlg.getAttribute('id')+' .stride-exercise-picker-row:first-child .stride-picker-motion',start);
+ const sel='#'+await dlg.getAttribute('id')+' [data-stride-picker-art='+JSON.stringify(await zoomButton.getAttribute('data-stride-picker-art'))+'] .stride-picker-motion';
+ await ensureChange(sel,start);
  const phaseNumber=await phase(card);
  await zoomButton.tap();await gallery.waitFor();assert.equal(await check.isChecked(),false);
  const css='#strideLargeViewer footer span',initial=await gallery.locator('footer span').textContent();
