@@ -75,15 +75,15 @@ def main():
  const expectedFull=958+projected.reduce((n,entry)=>n+entry[1],0)*14*9;
  assert.equal(await ev('volume(d.history.at(-1))'),expectedFull,'full ordinary+compound volume in the native Journal');""")
 
-        text=exact(text," const subSeed=await ev('('+seed.toString()+')(true,\"positive\")');",""" const ordinary=()=>ev("!d.active.coachPair && !document.querySelector('[data-stride-pair-offer]') && !!document.querySelector('#strideWorkSetAction') && d.active.logs.length===0");
+        text=exact(text," const subSeed=await ev('('+seed.toString()+')(true,\"positive\")');",""" const untouchedClassic=()=>ev("!d.active.coachPair && !document.querySelector('[data-stride-pair-offer]') && !!document.querySelector('#strideWorkSetAction') && d.active.logs.length===0");
  const presumed=await ev('('+seed.toString()+')(true,"presumed-at-request")');
- assert(presumed.previewBlock && presumed.requestState===false && await ordinary());
+ assert(presumed.previewBlock && presumed.requestState===false && await untouchedClassic());
  const changed=await ev('('+seed.toString()+')(true,"positive")');assert(changed.previewBlock && changed.requestState===true);
  await ev("d.active.prescription.dbrow={...d.active.prescription.dbrow,reps:'7–9'};persistProfiles();show('train')");
- assert(await ordinary(),'modified prescription did not return to native classic');
+ assert(await untouchedClassic(),'modified prescription did not return to native classic');
  const late=await ev('('+seed.toString()+')(true,"positive")');assert(late.previewBlock && late.requestState===true);
  await ev("d.active.start=Date.now()-((d.active.targetMinutes||60)*60-5)*1000;persistProfiles();show('train')");
- assert(await ordinary(),'elapsed budget did not return to native classic');
+ assert(await untouchedClassic(),'elapsed budget did not return to native classic');
  const subSeed=await ev('('+seed.toString()+')(true,"positive")');
  assert(subSeed.previewBlock && subSeed.previewBlock.technique==='biset');""")
         text=exact(text," const ticket=await ev('d.active.coachPair.workoutId');",""" const ticket=await ev('d.active.coachPair.workoutId');
