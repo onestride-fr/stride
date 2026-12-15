@@ -1,0 +1,62 @@
+name: QA Démo r244 (sans publication)
+on:
+  push:
+    branches: ['qa/run-demo-r244-rest-order-fit']
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout des deux versions exactes
+        uses: actions/checkout@v6
+        with:
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Node pour le banc local
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemblage Pages de la Démo uniquement
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse '99b7daf81b0cd6d48158b7a1f6b2d5c8280eee1d')" = '99b7daf81b0cd6d48158b7a1f6b2d5c8280eee1d'
+          git -C source diff --quiet '99b7daf81b0cd6d48158b7a1f6b2d5c8280eee1d' HEAD -- demo2 ops ':(exclude)demo2/tests/**'
+          mkdir -p site previous baseline
+          git -C source archive --format=tar '99b7daf81b0cd6d48158b7a1f6b2d5c8280eee1d' demo2 | tar -xf - -C site
+          git -C source archive --format=tar 'ccae558dc172bf5b30398ef84d5b3ea0a957e0a8' demo2 ops | tar -xf - -C baseline
+          cp -a baseline/demo2 previous/
+          rm -rf site/demo2/tests previous/demo2/tests
+          python3 source/ops/build-stride-demo-catalogue.py site/demo2
+          python3 baseline/ops/build-stride-demo-catalogue.py previous/demo2
+          sed -i 's|coach-demo2-|stride-demo-current-|g' site/demo2/sw.js previous/demo2/sw.js
+          test "$(cat site/demo2/VERSION)" = '1.0.191'
+          test "$(cat site/demo2/BUILD_REVISION)" = 'r244'
+          test "$(cat previous/demo2/VERSION)" = '1.0.190'
+          test "$(cat previous/demo2/BUILD_REVISION)" = 'r243'
+          sha256sum site/demo2/{index.html,stride-session-ui.css,stride-session-ui.js,sw.js}
+      - name: Huit tests GitHub et deux suites ciblées
+        shell: bash
+        run: |
+          set -euo pipefail
+          node source/demo2/tests/coach-safety.cjs site/demo2
+          node source/demo2/tests/coach-progression.cjs site/demo2
+          node source/demo2/tests/coach-force.cjs site/demo2
+          node source/demo2/tests/coach-force-rotation.cjs site/demo2
+          node source/demo2/tests/coach-complementary-phase.cjs site/demo2
+          node --test source/demo2/tests/coach-local-consolidation.cjs
+          node --test source/demo2/tests/coach-resistance-experience.cjs
+          node --test source/demo2/tests/coach-gym-intro.cjs
+          node source/demo2/tests/coach-recovery-session-actions.cjs site/demo2
+          node source/demo2/tests/coach-rest-complements.cjs site/demo2/index.html
+      - name: Chrome réel, quatre tailles, cache et mise à jour chaude
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome)"
+          "$CHROME_BIN" --version
+          node source/demo2/tests/coach-recovery-session-browser.cjs source/demo2
+          QA_CHECK_SW=1 QA_PREVIOUS_ROOT=previous/demo2 node source/demo2/tests/coach-recovery-session-browser.cjs site/demo2
