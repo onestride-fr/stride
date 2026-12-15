@@ -1,0 +1,50 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict');
+const {needsTechnique}=require('../stride-coach-resistance-experience.js');
+const html=fs.readFileSync(process.argv[2]||require.resolve('../index.html'),'utf8');
+const read=name=>html.match(new RegExp('function '+name+'\\([\\s\\S]*?\\n\\}'))[0];
+const D=86400000,t=Date.UTC(2026,11,15,12),gym='Salle témoin',d={strideResistanceExperience:'new',strideGymConfirmed:true,level:'regular',history:[]};
+let location=gym,adult=true,present=true,health=false,restriction=false;
+const ctx={d,window:{OneStrideCoachResistanceExperience:{needsTechnique}},strideAge:()=>adult?42:16,strideAtHome:()=>false,gymName:()=>location,exercisePresent:()=>present,
+ strideHistoryHealthSignal:()=>false,coachScreenAllows:()=>!restriction,strideRecentHealthSignal:()=>health,readinessState:()=>({level:'normal'}),safeAvailable:()=>true,localDay:x=>new Date(x).toISOString().slice(0,10)};
+const c=vm.runInNewContext(['recordedSessions','strideRecentAttemptDays','strideNormalTechniqueCue','strideNormalTechniqueHistory','strideResistanceGuidanceSafe','strideTechniqueWasSubstituted','strideLiftTechniqueState'].map(read).join('\n')+'\n;({strideNormalTechniqueCue,strideLiftTechniqueState})',ctx);
+const p={id:'cycle-one',started:t-100*D,focus:'muscle'};
+const row=(k,at,location=gym,opts={})=>({gym:location,end:at,programId:'old-program',originalPlan:[k],feedback:{difficulty:'normal'},originalPrescription:{[k]:{reps:'8–12',sets:2}},logs:[1,2].map(setNumber=>({k,kg:15,reps:9,status:'complete',feel:'normal',setNumber})),...opts});
+const get=(k,now=t,opts={},program=p)=>{const before=JSON.stringify(d);const x=c.strideLiftTechniqueState(program,k,now,opts);a.equal(JSON.stringify(d),before);return x;};
+a(c.strideNormalTechniqueCue('row').includes('poitrine'));
+a(c.strideNormalTechniqueCue('lat').includes('côtes'));
+a(!c.strideNormalTechniqueCue('rdl').includes('barre'));
+a.equal(get('row'),'intro');a.equal(get('lat'),'intro');
+d.history=[row('row',t)];a.equal(get('row',t+7*D),'intro');
+d.history.push(row('row',t+7*D));a.equal(get('row',t+7*D),'');
+a.equal(get('row',t+35*D),'');a.equal(get('row',t+4000*D,{futurePreview:true},{...p,id:'next',started:t+3600*D}),'');
+d.level='beginner';d.strideResistanceExperience='returning';d.sportFrequency=3;d.activity='padel';a.equal(get('row',t+9000*D),'');a.equal(get('lat',t+9000*D),'intro');
+location='Autre équipement';a.equal(get('row',t+9*D),'intro');location=gym;
+d.history.push(row('row',t+30*D,gym,{partial:true}));a.equal(get('row',t+500*D),'');
+d.history=[row('lat',t),row('lat',t+35*D)];a.equal(get('lat',t+50*D),'intro');
+d.history=[row('row',t,gym,{originalPrescription:{}})];a.equal(get('row',t+3*D),'');
+d.history=[row('row',t,'')];a.equal(get('row',t+3*D),'');
+d.history=[row('row',t+1)];a.equal(get('row',t),'intro');
+d.history=[];for(const value of [undefined,'familiar']){d.strideResistanceExperience=value;a.equal(get('row'),'');}
+d.strideResistanceExperience='new';d.strideGymConfirmed=false;a.equal(get('row'),'');d.strideGymConfirmed=true;
+present=false;a.equal(get('row'),'');present=true;
+adult=false;a.equal(get('row'),'');adult=true;
+a.equal(get('row',t,{home:true}),'');a.equal(get('row',t,{}, {...p,trial:true}),'');
+d.history=[row('row',t-50*D),row('row',t-45*D)];a.equal(get('row',t,{strength:true}),'intro','existing force gate remains time-limited, unlike guidance-only path');
+for(const reason of ['replacement','venue_adaptation','not_found','absent','still_occupied']){
+ d.history=[row('row',t-7*D),row('row',t-3*D,gym,{skipEvents:[{k:'lowrow',replacement:'row',reason}]})];
+ a.equal(get('row'),'intro',reason+' destination cannot retire guidance');
+}
+d.history=[row('row',t-7*D),row('row',t-3*D,gym,{originalPlan:['lowrow']})];
+a.equal(get('row'),'','unknown provenance means abstention, never proof of familiarity');
+d.history=[row('row',t-7*D),row('row',t-3*D,gym,{logs:row('row',t-3*D).logs.map(z=>({...z,gym:'Autre appareil'}))})];
+a.equal(get('row'),'intro','a different recorded gym does not confer familiarity');
+d.history=[row('row',t-2*D),row('lat',undefined),row('row',t-90*D)];
+a.equal(get('row'),'intro','undated other exercise cannot turn a negative 88-day gap into compatible history');
+d.history=[row('row',t-2*D),row('lat',undefined),row('row',t-17*D)];
+a.equal(get('row'),'','finite logs in reverse order still qualify at a positive gap under 28 days');
+d.history=[row('row',t-2*D),row('row',t-2*D)];
+a.equal(get('row'),'intro','same-day duplicate is not a second exposure');
+d.history=[];health=true;a.equal(get('row'),'');a.equal(get('row',t,{strength:true}),'intro');health=false;
+restriction=true;a.equal(get('row'),'');restriction=false;
+console.log('Pass: row/lat guides; per-movement and location; 35 days and multi-year repeat; incomplete and future history; no inferred level; force handoff separate.');

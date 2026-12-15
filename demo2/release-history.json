@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.184",
+  "currentVersion": "1.0.185",
   "entries": [
+    {
+      "version": "1.0.185",
+      "displayVersion": "1.0.185",
+      "summary": [
+        "En salle, le Guide adapte les conseils selon ton expérience en musculation, sans changer les séries ni les répétitions. Les tirages horizontal et vertical ont chacun leur repère.",
+        "Si tu remplaces un exercice, le conseil propre à l’ancien mouvement ne suit pas le nouvel exercice.",
+        "Quand les séries déjà faites atteignent la limite prévue par le Coach, Vérifier à nouveau actualise l’aperçu sans lancer la séance."
+      ]
+    },
     {
       "version": "1.0.184",
       "displayVersion": "1.0.184",

@@ -4,6 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.185
+- En salle, le Guide adapte les conseils selon ton expérience en musculation, sans changer les séries ni les répétitions. Les tirages horizontal et vertical ont chacun leur repère.
+- Si tu remplaces un exercice, le conseil propre à l’ancien mouvement ne suit pas le nouvel exercice.
+- Quand les séries déjà faites atteignent la limite prévue par le Coach, Vérifier à nouveau actualise l’aperçu sans lancer la séance.
+
 ## V1.0.184
 - Si une séance ne travaille pas directement ta priorité, le Coach te laisse faire la séance proposée, choisir une récupération indépendante ou fermer.
 - Sur certains programmes Salle, le leg curl allongé complète le leg curl assis ; les charges restent propres à chaque poste et la reprise vérifie le matériel déclaré.
