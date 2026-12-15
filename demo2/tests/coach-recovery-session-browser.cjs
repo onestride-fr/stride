@@ -322,7 +322,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   let warmUpdate='not run';
   if(process.env.QA_PREVIOUS_ROOT){
    const oldRoot=path.resolve(process.env.QA_PREVIOUS_ROOT);
-   assert.equal(fs.readFileSync(path.join(oldRoot,'VERSION'),'utf8').trim(),'1.0.189');
+   assert.equal(fs.readFileSync(path.join(oldRoot,'VERSION'),'utf8').trim(),'1.0.190');
    assert.equal(fs.readFileSync(path.join(oldRoot,'BUILD_REVISION'),'utf8').trim(),'r243');
    await ev('(async()=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const id of await caches.keys())await caches.delete(id);localStorage.clear();})()');
    await ask('Page.navigate',{url:'about:blank'});
@@ -337,7 +337,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     }
     throw Error('version '+version+' not initialized');
    };
-   await ready('1.0.189');
+   await ready('1.0.190');
    await ev('('+install.toString()+')()');
    await ev("qa('Programme fictif r243 conservé',{keys:['press','row','pec','tri']});save()");
    const args=await ev('qaSnapshot()');
