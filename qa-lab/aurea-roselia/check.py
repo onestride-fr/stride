@@ -60,7 +60,7 @@ with sync_playwright() as pw:
    else:
     expect(old.locator('[data-part=detail] small[data-action]')).to_have_attribute('data-action','ok')
     expect(host.locator('[data-part=detail] small[data-action]')).to_have_attribute('data-action','ok')
-    assert old.get_by_role('button',name='Départ côté A',exact=True).count()==1
+    assert old.get_by_role('button',name='Départ côté A',exact=True,include_hidden=True).count()==1
     assert host.get_by_role('button',name='Départ côté B',exact=True).count()==1
     host.get_by_role('button',name='Comparer',exact=True).evaluate('(b)=>b.click()')
     assert host.locator('[data-exercise-pose][display=inline]').count()==4

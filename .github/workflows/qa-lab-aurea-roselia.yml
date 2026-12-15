@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 4
+          fetch-depth: 5
           persist-credentials: false
       - run: python3 -m pip install --disable-pip-version-check playwright==1.53.0
       - run: python3 qa-lab/aurea-roselia/check.py
