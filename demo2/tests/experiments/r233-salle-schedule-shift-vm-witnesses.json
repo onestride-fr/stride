@@ -1,0 +1,4883 @@
+{
+  "cycles": 600,
+  "slots": 3600,
+  "native": [],
+  "violations": {},
+  "counts": {
+    "glutes|steady|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|steady|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|steady|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|steady|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|steady|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|steady|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|steady|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|steady|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|steady|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|steady|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|steady|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|steady|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-adjacent|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-adjacent|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-adjacent|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-adjacent|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|early-adjacent|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|early-adjacent|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|early-adjacent|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "glutes|early-adjacent|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-adjacent|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-adjacent|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "glutes|early-adjacent|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-adjacent|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|late-adjacent|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|late-adjacent|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|late-adjacent|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|late-adjacent|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|late-adjacent|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|late-adjacent|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|late-adjacent|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|late-adjacent|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|late-adjacent|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|late-adjacent|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|late-adjacent|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|late-adjacent|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-spread|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-spread|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-spread|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-spread|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|early-spread|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|early-spread|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|early-spread|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-spread|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-spread|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-spread|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-spread|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|early-spread|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|long-break|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|long-break|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|long-break|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|long-break|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|long-break|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|long-break|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "glutes|long-break|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|long-break|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|long-break|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|long-break|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|long-break|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "glutes|long-break|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|steady|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 1
+    },
+    "lower|steady|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|steady|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|steady|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|steady|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|steady|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|steady|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 2
+    },
+    "lower|steady|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|steady|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|steady|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 1
+    },
+    "lower|steady|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|steady|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|early-adjacent|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 1
+    },
+    "lower|early-adjacent|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "lower|early-adjacent|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "lower|early-adjacent|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|early-adjacent|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|early-adjacent|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|early-adjacent|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 3
+    },
+    "lower|early-adjacent|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 1
+    },
+    "lower|early-adjacent|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 1
+    },
+    "lower|early-adjacent|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 1
+    },
+    "lower|early-adjacent|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "lower|early-adjacent|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "lower|late-adjacent|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|late-adjacent|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|late-adjacent|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|late-adjacent|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|late-adjacent|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|late-adjacent|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|late-adjacent|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|late-adjacent|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|late-adjacent|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|late-adjacent|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|late-adjacent|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|late-adjacent|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|early-spread|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 1
+    },
+    "lower|early-spread|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|early-spread|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|early-spread|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|early-spread|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|early-spread|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|early-spread|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 1
+    },
+    "lower|early-spread|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|early-spread|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|early-spread|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 1
+    },
+    "lower|early-spread|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|early-spread|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|long-break|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|long-break|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|long-break|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|long-break|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|long-break|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|long-break|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 8
+    },
+    "lower|long-break|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|long-break|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|long-break|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "lower|long-break|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|long-break|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "lower|long-break|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 0
+    },
+    "chest|steady|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|steady|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-adjacent|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "chest|early-adjacent|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-adjacent|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-adjacent|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "chest|early-adjacent|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-adjacent|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-adjacent|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "chest|early-adjacent|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-adjacent|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-adjacent|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "chest|early-adjacent|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-adjacent|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|late-adjacent|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|early-spread|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "chest|long-break|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|steady|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-adjacent|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "back|early-adjacent|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|early-adjacent|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|early-adjacent|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "back|early-adjacent|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|early-adjacent|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|early-adjacent|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "back|early-adjacent|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|early-adjacent|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|early-adjacent|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-adjacent|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 2
+    },
+    "back|early-adjacent|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 2
+    },
+    "back|late-adjacent|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|late-adjacent|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|late-adjacent|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|late-adjacent|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|late-adjacent|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|late-adjacent|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|late-adjacent|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "back|late-adjacent|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "back|late-adjacent|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "back|late-adjacent|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|late-adjacent|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|late-adjacent|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-spread|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-spread|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-spread|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-spread|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|early-spread|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-spread|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-spread|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "back|early-spread|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-spread|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-spread|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-spread|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|early-spread|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|long-break|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|long-break|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|long-break|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|long-break|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|long-break|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|long-break|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 2
+    },
+    "back|long-break|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "back|long-break|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "back|long-break|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 1,
+      "noDirect": 1
+    },
+    "back|long-break|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|long-break|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "back|long-break|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|steady|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 2,
+      "noDirect": 0
+    },
+    "shoulders|steady|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|steady|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|steady|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 6,
+      "noDirect": 2
+    },
+    "shoulders|steady|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|steady|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|steady|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 6,
+      "noDirect": 2
+    },
+    "shoulders|steady|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|steady|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|steady|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|steady|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|steady|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|early-adjacent|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|early-adjacent|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 0
+    },
+    "shoulders|early-adjacent|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 0
+    },
+    "shoulders|early-adjacent|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 4
+    },
+    "shoulders|early-adjacent|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|early-adjacent|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 0
+    },
+    "shoulders|early-adjacent|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 4
+    },
+    "shoulders|early-adjacent|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|early-adjacent|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 0
+    },
+    "shoulders|early-adjacent|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 6
+    },
+    "shoulders|early-adjacent|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|early-adjacent|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|late-adjacent|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|late-adjacent|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|late-adjacent|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|late-adjacent|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|late-adjacent|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|late-adjacent|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|late-adjacent|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|late-adjacent|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|late-adjacent|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|late-adjacent|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|late-adjacent|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|late-adjacent|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|early-spread|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|early-spread|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|early-spread|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|early-spread|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 4
+    },
+    "shoulders|early-spread|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|early-spread|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|early-spread|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 4
+    },
+    "shoulders|early-spread|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|early-spread|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|early-spread|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|early-spread|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|early-spread|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|long-break|none|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|long-break|none|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|long-break|none|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 0
+    },
+    "shoulders|long-break|lower|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|long-break|lower|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|long-break|lower|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|long-break|knee|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|long-break|knee|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|long-break|knee|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 4,
+      "noDirect": 2
+    },
+    "shoulders|long-break|overhead|complete": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|long-break|overhead|partial-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    },
+    "shoulders|long-break|overhead|miss-second": {
+      "cases": 2,
+      "planned": 8,
+      "invalid": 0,
+      "loss": 0,
+      "noDirect": 4
+    }
+  },
+  "witness": [
+    {
+      "focus": "glutes",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "confirmed",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "press",
+            "curl",
+            "hip",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "hip"
+          ],
+          "anchor": "hip",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "glutes": 0
+          },
+          "adjusted": {
+            "glutes": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "tri",
+            "hip",
+            "leg"
+          ],
+          "direct": [
+            "hip"
+          ],
+          "anchor": "hip",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "glutes": 4.5
+          },
+          "adjusted": {
+            "glutes": 4.5
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "press",
+            "hip",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "hip"
+          ],
+          "anchor": "hip",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "hip",
+          "counts": {
+            "glutes": 9
+          },
+          "adjusted": {
+            "glutes": 9
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "hip",
+            "pal"
+          ],
+          "direct": [
+            "hip"
+          ],
+          "anchor": "hip",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "hip",
+          "counts": {
+            "glutes": 13.5
+          },
+          "adjusted": {
+            "glutes": 10.5
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "press",
+            "curl",
+            "hip",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "hip"
+          ],
+          "anchor": "hip",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "hip",
+          "counts": {
+            "glutes": 7.5
+          },
+          "adjusted": {
+            "glutes": 4.5
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "tri",
+            "hip",
+            "leg"
+          ],
+          "direct": [
+            "hip"
+          ],
+          "anchor": "hip",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "hip",
+          "counts": {
+            "glutes": 7.5
+          },
+          "adjusted": {
+            "glutes": 4.5
+          }
+        }
+      ]
+    },
+    {
+      "focus": "lower",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "confirmed",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "leg",
+            "ham"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "glutes": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "leg",
+            "ham"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 6,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 6,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "pal"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 7.5,
+            "quads": 9,
+            "hamstrings": 6,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 7.5,
+            "quads": 9,
+            "hamstrings": 6,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "leg",
+            "ham"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        }
+      ]
+    },
+    {
+      "focus": "chest",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "confirmed",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "chest": 0
+          },
+          "adjusted": {
+            "chest": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "lat",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "chest": 3
+          },
+          "adjusted": {
+            "chest": 3
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "pec",
+            "row",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "press",
+            "pec"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 6
+          },
+          "adjusted": {
+            "chest": 6
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "pal"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 12
+          },
+          "adjusted": {
+            "chest": 9
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 6
+          },
+          "adjusted": {
+            "chest": 0
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "lat",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 3
+          },
+          "adjusted": {
+            "chest": 3
+          }
+        }
+      ]
+    },
+    {
+      "focus": "back",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "confirmed",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "press",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "row"
+          ],
+          "anchor": "row",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "back": 0
+          },
+          "adjusted": {
+            "back": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "lat"
+          ],
+          "anchor": "lat",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "back": 3
+          },
+          "adjusted": {
+            "back": 3
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "lat",
+            "press",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "row",
+            "lat"
+          ],
+          "anchor": "row",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "row",
+          "counts": {
+            "back": 6
+          },
+          "adjusted": {
+            "back": 6
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "pal"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "lat",
+          "counts": {
+            "back": 12
+          },
+          "adjusted": {
+            "back": 9
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "press",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "row"
+          ],
+          "anchor": "row",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "row",
+          "counts": {
+            "back": 6
+          },
+          "adjusted": {
+            "back": 0
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "lat"
+          ],
+          "anchor": "lat",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "lat",
+          "counts": {
+            "back": 3
+          },
+          "adjusted": {
+            "back": 3
+          }
+        }
+      ]
+    },
+    {
+      "focus": "shoulders",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "confirmed",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "shoulder",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "shoulders": 0
+          },
+          "adjusted": {
+            "shoulders": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "shoulder",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "rear",
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "shoulders": 5.25
+          },
+          "adjusted": {
+            "shoulders": 5.25
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 12.75
+          },
+          "adjusted": {
+            "shoulders": 12.75
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "tri",
+            "pal"
+          ],
+          "direct": [
+            "rear"
+          ],
+          "anchor": "rear",
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 13.5
+          },
+          "adjusted": {
+            "shoulders": 10.5
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "shoulder",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 3.75
+          },
+          "adjusted": {
+            "shoulders": 3.75
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "shoulder",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "rear",
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 8.25
+          },
+          "adjusted": {
+            "shoulders": 5.25
+          }
+        }
+      ]
+    }
+  ],
+  "missingWitness": [
+    {
+      "focus": "lower",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "steady",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "limited",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "ham",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "glutes": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "triext",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "glutes": 4.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 4.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 2,
+          "day": 7,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "ham"
+          ],
+          "direct": [
+            "ham"
+          ],
+          "anchor": "ham",
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 9,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 9,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 3,
+          "day": 9,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 4.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 4.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 4,
+          "day": 14,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "ham",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 4.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 4.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 5,
+          "day": 16,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "triext"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 9,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 9,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        }
+      ]
+    },
+    {
+      "focus": "lower",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "confirmed",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "leg",
+            "ham"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "glutes": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "leg",
+            "ham"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 6,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 6,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "pal"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 7.5,
+            "quads": 9,
+            "hamstrings": 6,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 7.5,
+            "quads": 9,
+            "hamstrings": 6,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "leg",
+            "ham"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 1.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        }
+      ]
+    },
+    {
+      "focus": "lower",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-spread",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "limited",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "ham",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "glutes": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "triext",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "glutes": 4.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 4.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "ham"
+          ],
+          "direct": [
+            "ham"
+          ],
+          "anchor": "ham",
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 9,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 9,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 3,
+          "day": 10,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "triext",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 0,
+            "quads": 0,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 0,
+            "quads": 0,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip"
+          ],
+          "direct": [
+            "leg",
+            "ham",
+            "hip"
+          ],
+          "anchor": "leg",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 4.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 4.5,
+            "quads": 3,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        },
+        {
+          "i": 5,
+          "day": 17,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "leg",
+          "counts": {
+            "glutes": 9,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          },
+          "adjusted": {
+            "glutes": 9,
+            "quads": 6,
+            "hamstrings": 3,
+            "adductors": 0
+          }
+        }
+      ]
+    },
+    {
+      "focus": "chest",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "confirmed",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "chest": 0
+          },
+          "adjusted": {
+            "chest": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "lat",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "chest": 3
+          },
+          "adjusted": {
+            "chest": 3
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "pec",
+            "row",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "press",
+            "pec"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 6
+          },
+          "adjusted": {
+            "chest": 6
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "pal"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 12
+          },
+          "adjusted": {
+            "chest": 9
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 6
+          },
+          "adjusted": {
+            "chest": 0
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "lat",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 3
+          },
+          "adjusted": {
+            "chest": 3
+          }
+        }
+      ]
+    },
+    {
+      "focus": "chest",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "limited",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "chest": 0
+          },
+          "adjusted": {
+            "chest": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "lat",
+            "shoulder",
+            "triext",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "chest": 3
+          },
+          "adjusted": {
+            "chest": 3
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "pec",
+            "row",
+            "ham"
+          ],
+          "direct": [
+            "press",
+            "pec"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 6
+          },
+          "adjusted": {
+            "chest": 6
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "leg"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 13
+          },
+          "adjusted": {
+            "chest": 10
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "hip"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 7
+          },
+          "adjusted": {
+            "chest": 0
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "press",
+            "lat",
+            "shoulder",
+            "triext",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "press"
+          ],
+          "anchor": "press",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "press",
+          "counts": {
+            "chest": 3
+          },
+          "adjusted": {
+            "chest": 3
+          }
+        }
+      ]
+    },
+    {
+      "focus": "back",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "confirmed",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "press",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "row"
+          ],
+          "anchor": "row",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "back": 0
+          },
+          "adjusted": {
+            "back": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "lat"
+          ],
+          "anchor": "lat",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "back": 3
+          },
+          "adjusted": {
+            "back": 3
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "lat",
+            "press",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "row",
+            "lat"
+          ],
+          "anchor": "row",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "row",
+          "counts": {
+            "back": 6
+          },
+          "adjusted": {
+            "back": 6
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "pal"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "lat",
+          "counts": {
+            "back": 12
+          },
+          "adjusted": {
+            "back": 9
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "press",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [
+            "row"
+          ],
+          "anchor": "row",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "row",
+          "counts": {
+            "back": 6
+          },
+          "adjusted": {
+            "back": 0
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "lat",
+            "press",
+            "shoulder",
+            "tri",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "lat"
+          ],
+          "anchor": "lat",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "lat",
+          "counts": {
+            "back": 3
+          },
+          "adjusted": {
+            "back": 3
+          }
+        }
+      ]
+    },
+    {
+      "focus": "shoulders",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "confirmed",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "shoulder",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "shoulders": 0
+          },
+          "adjusted": {
+            "shoulders": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "shoulder",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "rear",
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "shoulders": 5.25
+          },
+          "adjusted": {
+            "shoulders": 5.25
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 12.75
+          },
+          "adjusted": {
+            "shoulders": 12.75
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "tri",
+            "pal"
+          ],
+          "direct": [
+            "rear"
+          ],
+          "anchor": "rear",
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 13.5
+          },
+          "adjusted": {
+            "shoulders": 10.5
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "shoulder",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 3.75
+          },
+          "adjusted": {
+            "shoulders": 3.75
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "shoulder",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "rear",
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 8.25
+          },
+          "adjusted": {
+            "shoulders": 5.25
+          }
+        }
+      ]
+    },
+    {
+      "focus": "shoulders",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-adjacent",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "limited",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "shoulder",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "shoulders": 0
+          },
+          "adjusted": {
+            "shoulders": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "shoulder",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "rear",
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "shoulders": 5.25
+          },
+          "adjusted": {
+            "shoulders": 5.25
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "leg",
+            "ham"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 12.75
+          },
+          "adjusted": {
+            "shoulders": 12.75
+          }
+        },
+        {
+          "i": 3,
+          "day": 7,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "triext"
+          ],
+          "direct": [
+            "rear"
+          ],
+          "anchor": "rear",
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 13.5
+          },
+          "adjusted": {
+            "shoulders": 10.5
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "shoulder",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 3.75
+          },
+          "adjusted": {
+            "shoulders": 3.75
+          }
+        },
+        {
+          "i": 5,
+          "day": 14,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "shoulder",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "rear",
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 8.25
+          },
+          "adjusted": {
+            "shoulders": 5.25
+          }
+        }
+      ]
+    },
+    {
+      "focus": "shoulders",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-spread",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "confirmed",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "shoulder",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "shoulders": 0
+          },
+          "adjusted": {
+            "shoulders": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "shoulder",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "rear",
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "shoulders": 5.25
+          },
+          "adjusted": {
+            "shoulders": 5.25
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 12.75
+          },
+          "adjusted": {
+            "shoulders": 12.75
+          }
+        },
+        {
+          "i": 3,
+          "day": 10,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "shoulder",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "rear",
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 0.75
+          },
+          "adjusted": {
+            "shoulders": 0.75
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "shoulder",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 8.25
+          },
+          "adjusted": {
+            "shoulders": 8.25
+          }
+        },
+        {
+          "i": 5,
+          "day": 17,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "lat",
+            "press",
+            "leg",
+            "pal"
+          ],
+          "direct": [
+            "rear"
+          ],
+          "anchor": "rear",
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 12.75
+          },
+          "adjusted": {
+            "shoulders": 6.75
+          }
+        }
+      ]
+    },
+    {
+      "focus": "shoulders",
+      "level": "regular",
+      "layout": "auto",
+      "mins": 60,
+      "availability": "early-spread",
+      "restrict": "none",
+      "carry": "complete",
+      "equipment": "limited",
+      "trace": [
+        {
+          "i": 0,
+          "day": 0,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "shoulder",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "shoulders": 0
+          },
+          "adjusted": {
+            "shoulders": 0
+          }
+        },
+        {
+          "i": 1,
+          "day": 2,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "shoulder",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "rear",
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": null,
+          "counts": {
+            "shoulders": 5.25
+          },
+          "adjusted": {
+            "shoulders": 5.25
+          }
+        },
+        {
+          "i": 2,
+          "day": 6,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "row",
+            "leg",
+            "ham"
+          ],
+          "direct": [],
+          "anchor": null,
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 12.75
+          },
+          "adjusted": {
+            "shoulders": 12.75
+          }
+        },
+        {
+          "i": 3,
+          "day": 10,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "shoulder",
+            "lat",
+            "press",
+            "leg",
+            "hip"
+          ],
+          "direct": [
+            "rear",
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 0.75
+          },
+          "adjusted": {
+            "shoulders": 0.75
+          }
+        },
+        {
+          "i": 4,
+          "day": 13,
+          "kind": "fullA",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "shoulder",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham"
+          ],
+          "direct": [
+            "shoulder"
+          ],
+          "anchor": "shoulder",
+          "matchingKind": true,
+          "lostComparableAnchor": false,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 8.25
+          },
+          "adjusted": {
+            "shoulders": 8.25
+          }
+        },
+        {
+          "i": 5,
+          "day": 17,
+          "kind": "fullB",
+          "reason": null,
+          "valid": true,
+          "strength": [
+            "rear",
+            "lat",
+            "press",
+            "leg"
+          ],
+          "direct": [
+            "rear"
+          ],
+          "anchor": "rear",
+          "matchingKind": true,
+          "lostComparableAnchor": true,
+          "priorAnchor": "shoulder",
+          "counts": {
+            "shoulders": 12.75
+          },
+          "adjusted": {
+            "shoulders": 6.75
+          }
+        }
+      ]
+    }
+  ]
+}
