@@ -26,8 +26,27 @@ for(const back of [6,13,14,15,20,25,26,27,28,29])for(const [reps,t] of [[12,'inc
  assert.equal(JSON.stringify(d),prior);n++;
 }
 d.history=[h(20,12),h(16,12)];d.active={coachRevision:'0.3.118'};
-assert(f.strideProgressionCue(d.program,k,{sets:3,reps:'8–12'}).includes('incrément'));
+const workDose={sets:3,reps:'8–12'},workDecision=()=>f.strideProgressionDecision(k,workDose,now,gym,d.program);
+assert.equal(workDecision().trainingContextChanged,true,'missing programme/venue cannot substantiate active continuation');
+assert(!f.strideProgressionCue(d.program,k,workDose).includes('incrément'));
+d.active={coachRevision:'0.3.127',programId:d.program.id,gym,logs:[]};
+assert(f.strideProgressionCue(d.program,k,workDose).includes('Après cette pause'),'known active slot matches the truthful return guidance');
+d.history=[h(6,12),h(3,12)];
+assert.equal(workDecision().state,'load','a comparable active programme still earns a load suggestion');
+assert(f.strideProgressionCue(d.program,k,workDose).includes('incrément'));
+for(const patch of [{programId:'autre'},{gym:'Autre salle'},{once:true},{supplemental:true},{isSharedWorkout:true},
+                   {resumeEvents:[{fromGym:'Autre salle',toGym:gym}]}]){
+ d.active={coachRevision:'0.3.127',programId:d.program.id,gym,logs:[],...patch};
+ assert.equal(workDecision().trainingContextChanged,true,JSON.stringify(patch));
+ assert(!f.strideProgressionCue(d.program,k,workDose).includes('incrément'),JSON.stringify(patch));
+}
+for(const feel of ['hard','pain']){
+ d.active={coachRevision:'0.3.127',programId:d.program.id,gym,logs:[{k,feel}]};
+ assert.equal(workDecision().state,'recover',feel);
+ assert(!f.strideProgressionCue(d.program,k,workDose).includes('incrément'),feel);
+}
 d.active=null;
+d.history=[h(20,12),h(16,12)];
 assert(f.strideProgressionCue({...d.program},k,{sets:3,reps:'8–12'}).includes('Après cette pause'),'same program identity receives the same advice on an immutable snapshot');
 const dose={sets:3,reps:'8–12'}, decision=()=>f.strideProgressionDecision(k,dose,now,gym,d.program);
 d.history=[{...h(5,12),programId:'previous'},h(3,12)];assert.equal(decision().trainingContextChanged,true);
@@ -45,4 +64,4 @@ d.history[0].originalPrescription[k].rest=75;
 assert.equal(restDecision().state,'reps');
 delete d.history[0].originalPrescription[k].rest;
 assert.equal(restDecision().state,'reps','unknown legacy rest is not a recorded mismatch');
-console.log((n+11)+' checks; source '+(expected?'candidate':'baseline'));
+console.log((n+28)+' checks; source '+(expected?'candidate':'baseline'));

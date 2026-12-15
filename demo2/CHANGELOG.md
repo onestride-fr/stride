@@ -4,6 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.184
+- Si une séance ne travaille pas directement ta priorité, le Coach te laisse faire la séance proposée, choisir une récupération indépendante ou fermer.
+- Sur certains programmes Salle, le leg curl allongé complète le leg curl assis ; les charges restent propres à chaque poste et la reprise vérifie le matériel déclaré.
+- Pour certains exercices repères, le Coach privilégie la progression en répétitions ou en charge à l’ajout simultané d’une série.
+
 ## V1.0.183
 - Les 112 fiches illustrées d’Azura (Saphir Femme) suivent le personnage sélectionné.
 - La montée sur step démarre au sol et alterne les deux côtés. La fente arrière repasse debout entre les côtés.

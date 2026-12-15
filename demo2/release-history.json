@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.183",
+  "currentVersion": "1.0.184",
   "entries": [
+    {
+      "version": "1.0.184",
+      "displayVersion": "1.0.184",
+      "summary": [
+        "Si une séance ne travaille pas directement ta priorité, le Coach te laisse faire la séance proposée, choisir une récupération indépendante ou fermer.",
+        "Sur certains programmes Salle, le leg curl allongé complète le leg curl assis ; les charges restent propres à chaque poste et la reprise vérifie le matériel déclaré.",
+        "Pour certains exercices repères, le Coach privilégie la progression en répétitions ou en charge à l’ajout simultané d’une série."
+      ]
+    },
     {
       "version": "1.0.183",
       "displayVersion": "1.0.183",
