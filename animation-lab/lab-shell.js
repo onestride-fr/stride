@@ -33,7 +33,7 @@
   const menuHead=el('div','lab-menu-heading'),menuTitle=el('h2','', 'Ateliers du Lab');menuTitle.id='lab-menu-title';
   const close=button('×',()=>menu.close(),'lab-nav-icon');close.setAttribute('aria-label','Fermer le menu');
   menuHead.append(menuTitle,close);menu.append(menuHead);
-  const tabs=el('div','lab-module-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Ateliers STRIDE');tabs.setAttribute('aria-orientation','vertical');
+  const tabs=el('div','lab-module-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Ateliers OneStride');tabs.setAttribute('aria-orientation','vertical');
   for(const [index,module] of modules.entries()){
     const item=button(module.label,()=>{
       if(menu.open){suppressRestore=true;menu.close();}
@@ -55,7 +55,7 @@
   openButton.addEventListener('click',()=>openButton.setAttribute('aria-expanded','true'));
   openButton.setAttribute('aria-expanded','false');
   menu.addEventListener('click',event=>{if(event.target===menu)menu.close();});
-  const header=document.querySelector('body>.top'),headButton=button('STRIDE Lab',()=>activate('accueil',null,true),'lab-home-button');
+  const header=document.querySelector('body>.top'),headButton=button('OneStride Lab',()=>activate('accueil',null,true),'lab-home-button');
   headButton.setAttribute('aria-label','Revenir à l’accueil du Lab');
   const homeControl=button('Accueil',()=>activate('accueil',null,true),'lab-nav-home');
   homeControl.id='labHomeControl';homeControl.hidden=true;
@@ -251,7 +251,7 @@
       <p class="muted lab-card-hint">Le vrai rendu de « Ton parcours », sans créer de profil ni faire de séance.</p>
       <label class="lab-card-select">Personnage<select id="lab-card-character"></select></label>
       <div class="lab-card-window" aria-busy="true">
-        <iframe title="Carte Ton parcours de STRIDE" class="lab-card-frame" tabindex="-1"></iframe>
+        <iframe title="Carte Ton parcours de OneStride" class="lab-card-frame" tabindex="-1"></iframe>
       </div>
       <p class="lab-avatar-notice" id="lab-card-status" role="status" hidden></p>
       <label class="lab-card-progress" for="lab-card-percent"><span>Transformation</span><output id="lab-card-value" for="lab-card-percent">100 %</output></label>
@@ -354,7 +354,7 @@
     message.textContent = 'La galerie intégrée ne répond pas. Essaie le lien ci-dessus.';
 
     const frame = document.createElement('iframe');
-    frame.title = 'STRIDE : galerie interactive des sept énergies';
+    frame.title = 'OneStride : galerie interactive des sept énergies';
     frame.className = 'lab-avatar-frame';
     frame.addEventListener('error', () => { message.hidden = false; });
     frame.addEventListener('load', () => {

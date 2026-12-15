@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "STRIDE Lab",
-  "short_name": "STRIDE Lab",
-  "description": "L’espace de développement STRIDE : animations et évolution des avatars.",
+  "name": "OneStride Lab",
+  "short_name": "OneStride Lab",
+  "description": "L’espace de développement OneStride : animations et évolution des avatars.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
