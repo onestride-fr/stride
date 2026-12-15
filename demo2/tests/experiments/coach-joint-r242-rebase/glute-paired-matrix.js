@@ -33,11 +33,29 @@ function choose(ctx,mins,slots){
    proposals.push({p,q,z,w,a,b});
   }
  }
+
+ if(processStyle==='single'){
+  proposals.length=0;
+  for(const receiver of low)for(const role of ['push','pull'])for(const exercise of extras(role)){
+   const opposite=role==='push'?'pull':'push';
+   if(nonTimed(plans[receiver]).some(k=>upper(k)===role)||!first(donor,opposite))continue;
+   for(const accessory of accessories(receiver)){
+    if(donor.plan.includes(accessory)||!confirmed(accessory))continue;
+    proposals.push({simple:true,receiver,exercise,accessory,role});
+   }
+  }
+ }
  if(!proposals.length){metrics.matching++;return {...mask,why:'no_confirmed_dose_matched_exchange'};}
  for(const v of proposals){
   metrics.proposed++;
   const recipes=plans.slice(0,f).map((s,i)=>{
    const map=new Map(nonTimed(s).map(k=>[k,dose(s,k)]));
+
+   if(v.simple){
+    if(i===tx){map.delete(v.exercise);map.set(v.accessory,[dose(plans[v.receiver],v.accessory)[0]]);}
+    if(i===v.receiver){map.delete(v.accessory);map.set(v.exercise,[dose(donor,v.exercise)[0]]);}
+    return map;
+   }
    if(i===tx){map.delete(v.p);map.delete(v.q);map.set(v.z,dose(plans[v.a],v.z));map.set(v.w,dose(plans[v.b],v.w));}
    if(i===v.a){map.delete(v.z);map.set(v.p,dose(donor,v.p));}
    if(i===v.b){map.delete(v.w);map.set(v.q,dose(donor,v.q));}
@@ -48,13 +66,21 @@ function choose(ctx,mins,slots){
    const map=recipes[j],newer=Q.packet(state,mins,slots[j],{ids:[...map.keys()],doses:Object.fromEntries([...map].map(([k,v])=>[k,v[0]]))});
    if(!newer?.valid||newer.supplemental||newer.kind!==plans[j].kind){metrics.safety++;break;}
    if(newer.remaining<0||mins-newer.remaining>mins){metrics.duration++;break;}
-   if(nonTimed(newer).length!==map.size||!nonTimed(newer).every(k=>identical(dose(newer,k),map.get(k)))){metrics.dose++;break;}
+   if(nonTimed(newer).length!==map.size||!nonTimed(newer).every(k=>map.has(k)&&(map.get(k).length===1?dose(newer,k)[0]===map.get(k)[0]:identical(dose(newer,k),map.get(k))))){metrics.dose++;break;}
    if(plans[j].plan.some(k=>(isTimed(k)||muscleFor(k)==='glutes')&&!identical(dose(plans[j],k),dose(newer,k)))){metrics.anchor++;break;}
    seq.push(newer);state=Q.advance(state,slots[j],newer,mins);
   }
   if(seq.length!==f){metrics.rejectNative++;continue;}
   const tail=Q.simulate(state,mins,slots.slice(f));
-  if(!tail||!identical(plans.slice(f).map(s=>[s.plan,s.details]),tail.results.map(s=>[s.plan,s.details]))||muscles.some(m=>[false,true].some(mode=>calcWeek(seq,m,mode)+1e-8<calcWeek(plans.slice(0,f),m,mode)))){metrics.rejectFollowon++;continue;}
+
+  const future=tail?.results;
+  const protectedFuture=v.simple?future&&future.every((s,i)=>{
+   const old=plans[f+i];if(!s.valid||s.supplemental||s.kind!==old.kind||s.remaining<0)return false;
+   if(nonTimed(old).some(k=>(muscleFor(k)==='glutes'||k===first(old,'push')||k===first(old,'pull'))&&!identical(dose(old,k),dose(s,k))))return false;
+   if(nonTimed(s).some(k=>!old.plan.includes(k)&&!confirmed(k)))return false;
+   return true;})&&muscles.some(m=>[true,false].some(mode=>calcWeek(future,m,mode)+1e-8<calcWeek(plans.slice(f),m,mode)))===false:
+   future&&identical(plans.slice(f).map(s=>[s.plan,s.details]),future.map(s=>[s.plan,s.details]));
+  if(!protectedFuture||muscles.some(m=>[false,true].some(mode=>calcWeek(seq,m,mode)+1e-8<calcWeek(plans.slice(0,f),m,mode)))){metrics.rejectFollowon++;continue;}
   if(JSON.stringify(ctx)!==sig)throw Error('unexpected source-state mutation');
   metrics.accepted++;return {...mask,why:'accepted_pair',result:{exchange:v,seq},metrics};
  }
