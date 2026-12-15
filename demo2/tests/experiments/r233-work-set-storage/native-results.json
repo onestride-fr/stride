@@ -1,0 +1,106 @@
+[
+  {
+    "version": "base",
+    "hash": "64ece3a462dbc27b19d5561b80fe63d16c7920780745e65ff4bd871aeed85023",
+    "failed": {
+      "memory": 1,
+      "stored": 0,
+      "set": 1,
+      "storedSet": 0,
+      "rest": true,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 0,
+      "peer": "unchanged",
+      "alerts": [
+        "Stockage indisponible ou plein : exporte ta sauvegarde."
+      ]
+    },
+    "afterReload": {
+      "memory": 0,
+      "stored": 0,
+      "set": 0,
+      "storedSet": 0,
+      "rest": false,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 0,
+      "peer": "unchanged",
+      "alerts": []
+    }
+  },
+  {
+    "version": "candidate",
+    "hash": "7387a62765ef6c43e61c943fb21d2da3daad28d0d5536c1e8b355424f7784fca",
+    "failed": {
+      "memory": 0,
+      "stored": 0,
+      "set": 0,
+      "storedSet": 0,
+      "rest": false,
+      "work": true,
+      "ex": "press",
+      "kg": "27.5",
+      "reps": "9",
+      "queue": 0,
+      "gym": 0,
+      "peer": "unchanged",
+      "alerts": [
+        "Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie."
+      ]
+    },
+    "retry": {
+      "memory": 1,
+      "stored": 1,
+      "set": 1,
+      "storedSet": 1,
+      "rest": true,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 1,
+      "peer": "unchanged",
+      "alerts": [
+        "Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie."
+      ]
+    },
+    "afterReload": {
+      "memory": 1,
+      "stored": 1,
+      "set": 1,
+      "storedSet": 1,
+      "rest": true,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 1,
+      "peer": "unchanged",
+      "alerts": []
+    },
+    "next": {
+      "memory": 2,
+      "stored": 2,
+      "set": 0,
+      "storedSet": 0,
+      "rest": true,
+      "work": false,
+      "ex": "row",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 1,
+      "peer": "unchanged",
+      "alerts": []
+    }
+  }
+]
