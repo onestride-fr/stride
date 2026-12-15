@@ -1,0 +1,55 @@
+{
+  "note": "Exact strideUpcomingSession() function executed with DOM stubs on r233; only HTML generation verified, not real Chromium user flow or launch.",
+  "fixture": "Tuesday day 7 after settling usual Tue/Thu and moving to Mon/Tue, Regular, confirmed equipment, completed history, 60 min, no movement restrictions.",
+  "native": [
+    {
+      "focus": "glutes",
+      "matched": true,
+      "route": [
+        "bike",
+        "hip",
+        "pal"
+      ],
+      "teaser": "<h2>Séance 4 · Aperçu</h2></header><p>Salle fictive · 60 min choisies · ≈ 24 min prévues</p><section data-stride-progression><small>TON REPÈRE · Hip Thrust · poussée de hanches</small><p>Si le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.</p></section><p>Le coach peut ajuster la séance au lancement. "
+    },
+    {
+      "focus": "lower",
+      "matched": true,
+      "route": [
+        "bike",
+        "pal"
+      ],
+      "teaser": "<h2>Séance 4 · Aperçu</h2></header><p>Salle fictive · 60 min choisies · ≈ 15 min prévues</p><p>Le coach peut ajuster la séance au lancement. "
+    },
+    {
+      "focus": "chest",
+      "matched": true,
+      "route": [
+        "bike",
+        "pal"
+      ],
+      "teaser": "<h2>Séance 4 · Aperçu</h2></header><p>Salle fictive · 60 min choisies · ≈ 15 min prévues</p><p>Le coach peut ajuster la séance au lancement. "
+    },
+    {
+      "focus": "back",
+      "matched": true,
+      "route": [
+        "bike",
+        "pal"
+      ],
+      "teaser": "<h2>Séance 4 · Aperçu</h2></header><p>Salle fictive · 60 min choisies · ≈ 15 min prévues</p><p>Le coach peut ajuster la séance au lancement. "
+    },
+    {
+      "focus": "shoulders",
+      "matched": true,
+      "route": [
+        "bike",
+        "rear",
+        "tri",
+        "pal"
+      ],
+      "teaser": "<h2>Séance 4 · Aperçu</h2></header><p>Salle fictive · 60 min choisies · ≈ 31 min prévues</p><p>Le coach peut ajuster la séance au lancement. "
+    }
+  ],
+  "violations": {}
+}
