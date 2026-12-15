@@ -155,14 +155,15 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   assert.deepEqual(failures,[]);
   console.log(JSON.stringify({checks,sizes,network:'loopback only',device:'Chromium emulation; not physical iPhone'}));
  }finally{
-  ws?.close();
+  if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:-1,method:'Browser.close'}));
   if(chrome&&chrome.exitCode===null&&chrome.signalCode===null){
    const exited=new Promise(resolve=>chrome.once('exit',resolve));
-   chrome.kill();
-   await Promise.race([exited,sleep(3000)]);
+   await Promise.race([exited,sleep(750)]);
+   if(chrome.exitCode===null&&chrome.signalCode===null){chrome.kill();await Promise.race([exited,sleep(2000)]);}
    if(chrome.exitCode===null&&chrome.signalCode===null){chrome.kill('SIGKILL');await Promise.race([exited,sleep(1000)]);}
   }
-  server.close();server.closeAllConnections?.();
-  fs.rmSync(dir,{recursive:true,force:true,maxRetries:10,retryDelay:100});
+  ws?.close();server.close();server.closeAllConnections?.();
+  try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:10,retryDelay:100});}
+  catch(error){if(!['EBUSY','ENOTEMPTY'].includes(error?.code))throw error;console.warn('Disposable Chrome profile cleanup deferred to the isolated runner:',error.code);}
  }
 })().catch(err=>{console.error(err);process.exitCode=1;});
