@@ -4,6 +4,9 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.188
+- Quand tu reprends une séance interrompue dans une autre salle, les séries déjà validées restent au journal. Pour une machine liée au lieu, la saisie de charge utilise seulement tes repères de cette salle ; si tu n’en as pas, choisis ta charge.
+
 ## V1.0.187
 - En salle, certains nouveaux programmes (règle Corps entier v1) répartissent les séries sur la semaine pour conserver des exercices du haut et du bas du corps au fil des séances.
 - Quand le calendrier et la dernière séance permettent de situer l’intervalle, le Coach garde les exercices de référence sans ajouter de séries de triceps pour le combler. Les programmes déjà commencés ne sont pas recalculés.

@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.187",
+  "currentVersion": "1.0.188",
   "entries": [
+    {
+      "version": "1.0.188",
+      "displayVersion": "1.0.188",
+      "summary": [
+        "Quand tu reprends une séance interrompue dans une autre salle, les séries déjà validées restent au journal. Pour une machine liée au lieu, la saisie de charge utilise seulement tes repères de cette salle ; si tu n’en as pas, choisis ta charge."
+      ]
+    },
     {
       "version": "1.0.187",
       "displayVersion": "1.0.187",
