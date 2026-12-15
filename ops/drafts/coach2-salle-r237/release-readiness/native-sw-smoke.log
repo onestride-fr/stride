@@ -1,0 +1,19 @@
+cached ['stride-demo-current-v1.0.184-r237-catalogue-5'] http://127.0.0.1:33405/demo2/sw.js
+r237 SW active activated ['stride-demo-current-v1.0.184-r237-catalogue-5']
+same-origin worker activated; old core cache pruned ['stride-demo-avatars-v1', 'stride-demo-illustrations-v7-1', 'stride-demo-current-v1.0.184-r237-salle-draft-c784a38d-catalogue-5']
+offline loaded True True [['http://127.0.0.1:33405/home-card-art/v181/emeraude-homme-large-00.webp', 'net::ERR_FAILED']]
+offline logged 1 bike
+offline logged 2 press
+offline logged 3 press
+offline logged 4 press
+offline logged 5 row
+offline logged 6 row
+offline logged 7 row
+offline logged 8 leg
+offline logged 9 leg
+offline logged 10 leg
+offline logged 11 ham
+offline logged 12 ham
+offline logged 13 ham
+offline completed once with 13 logs, journal=1, increment=1; legacy setting remains absent; native SW response verified
+diagnostics [["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-press-r6.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-press-r6.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-row-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-row-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-press-r6.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-row-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-press-r6.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-row-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-leg-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-row-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-leg-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-row-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-leg-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-ham-r4.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-leg-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-ham-r4.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-leg-r2.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-ham-r4.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-ham-r4.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-ham-r4.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/demo2/exercise-art/viren-v1/emerald-ham-r4.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/home-card-art/v181/emeraude-homme-large-00.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/home-card-art/v181/emeraude-homme-large-00.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/home-card-art/v181/emeraude-homme-large-00.webp", "net::ERR_FAILED"], ["http://127.0.0.1:33405/home-card-art/v181/emeraude-homme-large-00.webp", "net::ERR_FAILED"]]
