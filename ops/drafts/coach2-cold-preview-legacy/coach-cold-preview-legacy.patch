@@ -1,0 +1,120 @@
+From 3cfdde147620ad5db030ffd94f91463fdcbb3d1c Mon Sep 17 00:00:00 2001
+From: STRIDE preview QA <qa@local>
+Date: Tue, 15 Dec 2026 16:56:58 +0100
+Subject: [PATCH] Keep cold gym preview and launch aligned for legacy
+ programmes
+
+---
+ demo2/index.html                          | 25 +++++++++++++++------
+ demo2/tests/coach-cold-gym-resolution.cjs | 27 +++++++++++++++++++++++
+ 2 files changed, 45 insertions(+), 7 deletions(-)
+ create mode 100644 demo2/tests/coach-cold-gym-resolution.cjs
+
+diff --git a/demo2/index.html b/demo2/index.html
+index d21e214..4d71b4f 100644
+--- a/demo2/index.html
++++ b/demo2/index.html
+@@ -1702,7 +1702,10 @@ if(h&&!chosen&&!allowRecovery&&stridePartialDuration(h)===mins){stridePartialLau
+ const advance=h&&chosen!=='redo'&&allowRecovery!==true&&(!allowRecovery||chosen==='next')&&base.completed+1<base.total&&strideMayAdvancePartial(h,base,h.feedback,false);
+ let p=advance?{...base,completed:base.completed+1}:base;
+ const decision=advance?{session:h,minutes:mins,mode:'next'}:null;
+-let prescription=coachPrescription(mins,p);
++const coldPlan=strideColdGymResolution(p,p.completed),planning=coldPlan?.p||p;
++ if(coldPlan&&[p.sessions,p.changes,p.partialSessions].some(x=>x!=null&&!Array.isArray(x)))
++  return showLaunchAdvice({warnings:['Le journal de ce programme est illisible. Tes données sont conservées et la séance n’a pas démarré.']});
++ let prescription=coachPrescription(mins,planning);
+ if(prescription.reason==='no_video'){
+  const alternate=strideAtHome()&&strideAge()!==null?coachPrescription(mins,p,Date.now(),{classicOnly:true}):null;
+  if(allowRecovery!=='classic_once'||!alternate?.valid){
+@@ -1723,8 +1726,8 @@ if(prescription.priorityAdvisory){
+ }else if(allowRecovery==='priority_original'||allowRecovery==='priority_independent'){
+  return showLaunchAdvice({warnings:['La séance proposée a changé. Vérifie l’aperçu et relance quand tu veux.']});
+ }
+-const choice=allowRecovery==='priority_independent'?null:strideTrainingChoice(prescription,mins,p);if(allowRecovery==='continue'){if(!choice){showLaunchAdvice(prescription,decision);return}prescription=choice}else if(allowRecovery===true){if(!prescription.valid&&prescription.alternative)prescription=prescription.alternative}else if(choice){showLaunchAdvice({...prescription,trainingChoice:choice},decision);return}if(allowRecovery==='lighter'){const adjusted=strideCoachLightSpec(prescription,p);if(adjusted===prescription)return showLaunchAdvice({warnings:['L’option plus légère ne correspond plus à la séance. Vérifie ton nouvel aperçu avant de commencer.']},decision);prescription=adjusted;}prescription=strideRouteOrdered(prescription,strideRouteProgramKey(p,mins),strideRouteFull(prescription));let plan=prescription.plan,recent=p.sessions.slice(-2).map(x=>x?.feedback),lastFeedback=(p.partialSessions?.at(-1)?.end||0)>(p.sessions.at(-1)?.end||0)&&p.partialSessions.at(-1).feedback?.fatigue==='high'?p.partialSessions.at(-1).feedback:recent.at(-1),sets=lastFeedback&&(lastFeedback.difficulty==='extreme'||lastFeedback.fatigue==='high')?1:recent.length===2&&recent.every(x=>x?.difficulty==='easy'&&x.fatigue!=='high')?3:d.level==='advanced'?3:2;if(!prescription.valid||!plan.length){showLaunchAdvice(prescription);return}if(advance&&!prescription.supplemental)strideAdvancePastPartial(h,base);else p=base;
+-const strategyAtLaunch=!advance&&!prescription.supplemental&&!base.strideWeekStrategy?strideRuntimeGymStrategy(base):'';
++const choice=allowRecovery==='priority_independent'?null:strideTrainingChoice(prescription,mins,planning);if(allowRecovery==='continue'){if(!choice){showLaunchAdvice(prescription,decision);return}prescription=choice}else if(allowRecovery===true){if(!prescription.valid&&prescription.alternative)prescription=prescription.alternative}else if(choice){showLaunchAdvice({...prescription,trainingChoice:choice},decision);return}if(allowRecovery==='lighter'){const adjusted=strideCoachLightSpec(prescription,p);if(adjusted===prescription)return showLaunchAdvice({warnings:['L’option plus légère ne correspond plus à la séance. Vérifie ton nouvel aperçu avant de commencer.']},decision);prescription=adjusted;}prescription=strideRouteOrdered(prescription,strideRouteProgramKey(p,mins),strideRouteFull(prescription));let plan=prescription.plan,sessions=coldPlan&&p.sessions==null?[]:p.sessions,recent=sessions.slice(-2).map(x=>x?.feedback),lastFeedback=(p.partialSessions?.at(-1)?.end||0)>(sessions.at(-1)?.end||0)&&p.partialSessions.at(-1).feedback?.fatigue==='high'?p.partialSessions.at(-1).feedback:recent.at(-1),sets=lastFeedback&&(lastFeedback.difficulty==='extreme'||lastFeedback.fatigue==='high')?1:recent.length===2&&recent.every(x=>x?.difficulty==='easy'&&x.fatigue!=='high')?3:d.level==='advanced'?3:2;if(!prescription.valid||!plan.length){showLaunchAdvice(prescription);return}if(advance&&!prescription.supplemental)strideAdvancePastPartial(h,base);else p=base;
++const strategyAtLaunch=!advance&&!prescription.supplemental&&!base.strideWeekStrategy?(coldPlan?.strategy??strideRuntimeGymStrategy(base)):'';
+ if(['balanced-five','full-paired',strideGymIntro?.key,STRIDE_BEGINNER_WEEK_COMPLEMENT,STRIDE_CHEST_GYM_FALLBACK].includes(strategyAtLaunch))base.strideWeekStrategy=strategyAtLaunch;
+ d.active={coachRevision:strideCoachRevision,plan,supplemental:!!prescription.supplemental,coachNotes:prescription.warnings||[],originalPlan:[...plan],originalPrescription:structuredClone(prescription.details),prescription:prescription.details,sessionKind:prescription.kind,sessionName:prescription.name||(prescription.supplemental?'Récupération complémentaire':sessionName(p,p.completed)),videoMeta:prescription.videoMeta||{},i:0,s:0,logs:[],start:Date.now(),mins:prescription.duration??mins,targetMinutes:mins,plannedMinutes:strideEstimateTarget(prescription,mins).planned,gym:gymName(),rest:0,skips:[],deferred:[],programId:p.id,programName:p.name,programNumber:journalProgram({programId:p.id}).num,programTotal:p.total,sessionNumber:p.completed+1,sets};save();show('train')}finally{launchingSession=false}}
+ function strideShowNoVideo(spec,alternate=null,partialChoice=null){
+@@ -2043,6 +2046,14 @@ function strideAutoGymProgramPreview(p,i){
+  const fresh=strideRuntimeGymStrategy(p);
+  return {...p,completed:i,...(fresh?{strideWeekStrategy:fresh}:{})};
+ }
++function strideColdGymResolution(p,i){
++ // Use the same read-only resolution for the current preview and launch.
++ // Never infer a new strategy for a begun, imported-in-progress or open session.
++ if(p!==d.program||i!==0||!strideUntouchedProgram(p)||strideAtHome()||strideJunior()||
++    d.strideGymConfirmed!==true)return null;
++ const strategy=strideRuntimeGymStrategy(p);
++ return {p:strategy&&strategy!==p.strideWeekStrategy?{...p,strideWeekStrategy:strategy}:p,strategy};
++}
+ function strideUsesBalancedFive(p){
+  // Safety and actual equipment remain checked for each session, including after a change of gym.
+  return (p?.strideWeekStrategy==='balanced-five'||p===d.program&&strideRuntimeGymStrategy(p)==='balanced-five')&&p.frequency===5&&!p.trial&&!p.onceKind&&
+@@ -4211,9 +4222,9 @@ function strideFeedbackDraftRequiresReview(){
+  const dlg=document.getElementById('feedbackdialog');
+  return !!dlg&&(dlg.querySelector('#stopreason')?.value==='pain'||strideCoachHealth(dlg.querySelector('#fn')?.value).blocked);
+ }
+-function commitFeedback(advancePartial=false){let a=d.active;if(!a)return;let feedback={difficulty:document.getElementById('fd').value,fatigue:document.getElementById('ff').value,pleasure:document.getElementById('fp').value,note:document.getElementById('fn').value,stopReason:document.getElementById('stopreason')?.value||null};feedback.interpretation=interpretFeedback(feedback.note);if(feedback.interpretation.pain){alert((strideCoachHealthNotice(feedback.note)||'Ne reprends pas sans réévaluation.')+' Ton bilan et tes séries sont conservés.');feedback.fatigue='high'}else if(feedback.interpretation.hard&&feedback.difficulty==='normal')feedback.difficulty='hard';else if(feedback.interpretation.easy&&feedback.difficulty==='normal')feedback.difficulty='easy';if(feedback.interpretation.bored)feedback.pleasure='bad';a.feedback=feedback;a.closureKind=!a.partial&&!feedback.stopReason&&a.i>=a.plan.length?'finished':'interrupted';let strength=a.logs.filter(z=>z.reps>0),pain=a.logs.some(z=>z.feel==='pain');let complete=!a.partial&&!a.shortened&&a.logs.some(z=>z.k&&!strideComplementaryPhase(z.k))&&a.i>=a.plan.length&&strideOptionalWorkVerified(a)&&!(a.skips||[]).length&&!pain&&!feedback.interpretation.pain&&feedback.stopReason!=='pain'&&(!a.prescription||['recovery','endurance','mobility','guided'].includes(a.sessionKind)||a.logs.some(z=>z.reps>0&&!isTimed(z.k)));if(!complete&&strideBonusOriginalDone(a,feedback)){complete=true;delete a.partial;a.closureKind='finished'}if(!complete)a.partial=true;if(feedback.stopReason==='fatigue'||feedback.stopReason==='pain')feedback.fatigue='high';let p=d.program,oldPower=p?Math.round(p.completed/p.total*100):0,advanced=false;let delta=complete&&!pain&&!a.supplemental&&!a.progressionAdvanced?(feedback.difficulty==='easy'?.12:feedback.difficulty==='normal'?.07:feedback.difficulty==='hard'?.02:-.12):0;if(feedback.fatigue==='high')delta=Math.min(0,delta);if(!a.once&&!strideJunior()&&!p?.trial)d.coachLevel=Math.max(0,Math.min(10,coachLevel()+delta));if(p&&a.programId===p.id&&complete&&!a.supplemental&&(!a.sessionNumber||a.sessionNumber===p.completed+1)){advanced=true;p.completed=Math.min(p.total,p.completed+1);p.sessions.push({start:a.start,end:Date.now(),feedback});let recent=p.sessions.slice(-2).map(x=>x.feedback);p.changes.push(a.sessionKind==='guided'?(feedback.fatigue==='high'||feedback.difficulty==='extreme'?'Séance suivante plus douce et plus courte.':feedback.pleasure==='bad'?'Le coach variera les activités.':'Activités variées, progression graduelle et récupération respectée.'):pain?'Douleur signalée : mouvement exclu jusqu’à réévaluation.':feedback.difficulty==='extreme'||feedback.fatigue==='high'?'Prochaine séance allégée : moins de séries.':recent.length===2&&recent.every(x=>x?.difficulty==='easy'&&x.fatigue!=='high')?'Progression prudente : une série supplémentaire si bien tolérée.':feedback.pleasure==='bad'?'Variantes prévues, exercices repères conservés.':'Maintien du programme et progression graduelle.')}if(!complete&&advancePartial&&strideMayAdvancePartial(a,p,feedback)){
++function commitFeedback(advancePartial=false){let a=d.active;if(!a)return;let feedback={difficulty:document.getElementById('fd').value,fatigue:document.getElementById('ff').value,pleasure:document.getElementById('fp').value,note:document.getElementById('fn').value,stopReason:document.getElementById('stopreason')?.value||null};feedback.interpretation=interpretFeedback(feedback.note);if(feedback.interpretation.pain){alert((strideCoachHealthNotice(feedback.note)||'Ne reprends pas sans réévaluation.')+' Ton bilan et tes séries sont conservés.');feedback.fatigue='high'}else if(feedback.interpretation.hard&&feedback.difficulty==='normal')feedback.difficulty='hard';else if(feedback.interpretation.easy&&feedback.difficulty==='normal')feedback.difficulty='easy';if(feedback.interpretation.bored)feedback.pleasure='bad';a.feedback=feedback;a.closureKind=!a.partial&&!feedback.stopReason&&a.i>=a.plan.length?'finished':'interrupted';let strength=a.logs.filter(z=>z.reps>0),pain=a.logs.some(z=>z.feel==='pain');let complete=!a.partial&&!a.shortened&&a.logs.some(z=>z.k&&!strideComplementaryPhase(z.k))&&a.i>=a.plan.length&&strideOptionalWorkVerified(a)&&!(a.skips||[]).length&&!pain&&!feedback.interpretation.pain&&feedback.stopReason!=='pain'&&(!a.prescription||['recovery','endurance','mobility','guided'].includes(a.sessionKind)||a.logs.some(z=>z.reps>0&&!isTimed(z.k)));if(!complete&&strideBonusOriginalDone(a,feedback)){complete=true;delete a.partial;a.closureKind='finished'}if(!complete)a.partial=true;if(feedback.stopReason==='fatigue'||feedback.stopReason==='pain')feedback.fatigue='high';let p=d.program,oldPower=p?Math.round(p.completed/p.total*100):0,advanced=false;let delta=complete&&!pain&&!a.supplemental&&!a.progressionAdvanced?(feedback.difficulty==='easy'?.12:feedback.difficulty==='normal'?.07:feedback.difficulty==='hard'?.02:-.12):0;if(feedback.fatigue==='high')delta=Math.min(0,delta);if(!a.once&&!strideJunior()&&!p?.trial)d.coachLevel=Math.max(0,Math.min(10,coachLevel()+delta));if(p&&a.programId===p.id&&complete&&!a.supplemental&&(!a.sessionNumber||a.sessionNumber===p.completed+1)){advanced=true;p.sessions??=[];p.changes??=[];p.completed=Math.min(p.total,p.completed+1);p.sessions.push({start:a.start,end:Date.now(),feedback});let recent=p.sessions.slice(-2).map(x=>x.feedback);p.changes.push(a.sessionKind==='guided'?(feedback.fatigue==='high'||feedback.difficulty==='extreme'?'Séance suivante plus douce et plus courte.':feedback.pleasure==='bad'?'Le coach variera les activités.':'Activités variées, progression graduelle et récupération respectée.'):pain?'Douleur signalée : mouvement exclu jusqu’à réévaluation.':feedback.difficulty==='extreme'||feedback.fatigue==='high'?'Prochaine séance allégée : moins de séries.':recent.length===2&&recent.every(x=>x?.difficulty==='easy'&&x.fatigue!=='high')?'Progression prudente : une série supplémentaire si bien tolérée.':feedback.pleasure==='bad'?'Variantes prévues, exercices repères conservés.':'Maintien du programme et progression graduelle.')}if(!complete&&advancePartial&&strideMayAdvancePartial(a,p,feedback)){
+  advanced=true;strideAdvancePastPartial(a,p);
+-}if(a.partial&&!a.supplemental&&p&&a.programId===p.id&&a.logs.length){p.partialSessions??=[];p.partialSessions.push({start:a.start,end:a.stoppedAt||Date.now(),feedback,validated:a.logs.length});if(feedback.fatigue==='high')p.changes.push('Séance interrompue pour fatigue ou inconfort : récupération à privilégier.')}const onceProgress=a.once?strideOncePercent(a):0;d.history.push({...a,end:a.stoppedAt||Date.now()});d.active=null;if(a.once?.incomingId){strideSharedFinishToHome(a,complete);return;}if(a.once){const q=d.strideOnce||a.once;d.strideOnce={...q,notes:'',done:true,percent:complete?100:onceProgress,status:sessionStatusLabel(d.history.at(-1)),start:a.start};save();document.getElementById('feedbackdialog').remove();show('home');if(complete&&!matchMedia('(prefers-reduced-motion: reduce)').matches){drawPower(0);animatePower(0,100);}return;}save();document.getElementById('feedbackdialog').remove();if(advanced&&!d.pendingGoalReview){show('home');animatePower(oldPower,Math.round(p.completed/p.total*100))}else show('history');if(d.pendingGoalReview)reviewGoals()}
++}if(a.partial&&!a.supplemental&&p&&a.programId===p.id&&a.logs.length){p.partialSessions??=[];p.partialSessions.push({start:a.start,end:a.stoppedAt||Date.now(),feedback,validated:a.logs.length});if(feedback.fatigue==='high'){p.changes??=[];p.changes.push('Séance interrompue pour fatigue ou inconfort : récupération à privilégier.')}}const onceProgress=a.once?strideOncePercent(a):0;d.history.push({...a,end:a.stoppedAt||Date.now()});d.active=null;if(a.once?.incomingId){strideSharedFinishToHome(a,complete);return;}if(a.once){const q=d.strideOnce||a.once;d.strideOnce={...q,notes:'',done:true,percent:complete?100:onceProgress,status:sessionStatusLabel(d.history.at(-1)),start:a.start};save();document.getElementById('feedbackdialog').remove();show('home');if(complete&&!matchMedia('(prefers-reduced-motion: reduce)').matches){drawPower(0);animatePower(0,100);}return;}save();document.getElementById('feedbackdialog').remove();if(advanced&&!d.pendingGoalReview){show('home');animatePower(oldPower,Math.round(p.completed/p.total*100))}else show('history');if(d.pendingGoalReview)reviewGoals()}
+ function chart(values){if(!values.length)return '<p>Aucune donnée enregistrée.</p>';let lo=Math.min(...values),hi=Math.max(...values);return '<svg viewBox="0 0 320 120"><polyline fill="none" stroke="#b9f45b" stroke-width="3" points="'+values.map((v,i)=>(15+i*290/Math.max(1,values.length-1))+','+(100-(v-lo)*80/Math.max(1,hi-lo))).join(' ')+'"/>'+values.map((v,i)=>'<circle fill="#b9f45b" r="4" cx="'+(15+i*290/Math.max(1,values.length-1))+'" cy="'+(100-(v-lo)*80/Math.max(1,hi-lo))+'"/>').join('')+'</svg><small>'+values.join(' → ')+'</small>'}function volume(h){return h.logs.reduce((s,x)=>s+(x.loadKind==='assistance'?0:x.kg*x.reps),0)}function avatarMarkup(p){return p.avatar&&/^data:image\/(jpeg|png|webp);base64,/.test(p.avatar)?'<img alt="" src="'+esc(p.avatar)+'">':'<span>'+esc(p.name.slice(0,2).toUpperCase())+'</span>'}
+ /* Keep WebKit's horizontal rubber band out of the profile dialog; vertical and multi-touch stay native. */
+ function strideLockProfilePan(dialog){
+@@ -4622,7 +4633,7 @@ function strideHomeForecastDate(program,i,now){
+  return strideProjectedSessionDate(program,i,now);
+ }
+ function strideRouteProgramAt(program,i,target){
+- const p=strideAutoGymProgramPreview(program,i),now=Date.now();
++ const p=strideColdGymResolution(program,i)?.p||strideAutoGymProgramPreview(program,i),now=Date.now();
+  const projected=strideGoalPilotOn()&&!strideAtHome()&&!strideJunior()?strideProjectedEventDate(program,i,now):null;
+  const opts={futurePreview:i>program.completed,...(projected?{eventNow:projected}:{})};
+  const spec=strideAtHome()||strideJunior()?strideHomePreview(program,i,target):coachPrescription(target,p,now,opts);
+@@ -5978,7 +5989,7 @@ function strideLastPartial(p=d.program){
+ }
+ function strideAdvancePastPartial(h,p){
+  h.progressionAdvanced=true;p.completed=Math.min(p.total,p.completed+1);
+- p.changes.push('Séance partielle : passage à la suite choisi, sans hausse automatique de difficulté.');
++ (p.changes??=[]).push('Séance partielle : passage à la suite choisi, sans hausse automatique de difficulté.');
+ }
+ function stridePartialLaunchDialog(h,minutes){
+  document.getElementById('stridePartialLaunch')?.remove();
+diff --git a/demo2/tests/coach-cold-gym-resolution.cjs b/demo2/tests/coach-cold-gym-resolution.cjs
+new file mode 100644
+index 0000000..f3afc00
+--- /dev/null
++++ b/demo2/tests/coach-cold-gym-resolution.cjs
+@@ -0,0 +1,27 @@
++'use strict';
++const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict');
++const h=fs.readFileSync(process.argv[2]||require.resolve('../index.html'),'utf8');
++const read=name=>h.match(new RegExp('function '+name+'\\([\\s\\S]*?\\n\\}'))[0];
++const p={id:'cycle',completed:0,started:3,created:3,total:10,focus:'muscle',secondary:['balanced']};
++const d={program:p,strideGymConfirmed:true,history:[]};
++let home=false,junior=false,strategy='full-paired';
++const ctx={d,strideAtHome:()=>home,strideJunior:()=>junior,strideRuntimeGymStrategy:()=>strategy};
++const resolve=vm.runInNewContext(['strideUntouchedProgram','strideColdGymResolution'].map(read).join('\n')+'\n;strideColdGymResolution',ctx);
++const saved=JSON.stringify(p);
++let r=resolve(p,0);
++a.equal(r.strategy,'full-paired');a.equal(r.p.strideWeekStrategy,'full-paired');a.notEqual(r.p,p);
++a.equal(JSON.stringify(p),saved);a.equal(Object.hasOwn(p,'sessions'),false);a.equal(Object.hasOwn(p,'changes'),false);
++for(const k of ['id','completed','started','created','total','focus','secondary'])a.equal(r.p[k],p[k],k);
++strategy='';a.equal(resolve(p,0).p,p);strategy='full-paired';
++a.equal(resolve({...p},0),null);a.equal(resolve(p,1),null);
++p.completed=1;a.equal(resolve(p,0),null);p.completed=0;
++d.active={plan:['row']};a.equal(resolve(p,0),null);delete d.active;
++p.partialSessions=[{start:8}];a.equal(resolve(p,0),null);delete p.partialSessions;
++d.history=[{programId:p.id,start:8,logs:[]}];a.equal(resolve(p,0),null);
++d.history=[{programId:'previous',start:1,logs:[{k:'row',kg:20}]}];a.equal(resolve(p,0).p.id,p.id);
++home=true;a.equal(resolve(p,0),null);home=false;junior=true;a.equal(resolve(p,0),null);junior=false;
++d.strideGymConfirmed=false;a.equal(resolve(p,0),null);d.strideGymConfirmed=true;
++p.trial=true;a.equal(resolve(p,0),null);delete p.trial;
++p.onceKind='fullA';a.equal(resolve(p,0),null);delete p.onceKind;
++a.equal(JSON.stringify(p),saved);
++console.log('PASS cold-gym current resolution: read-only, real identity/date/settings, started/partial/open/trial/home/junior refused, old fields remain absent.');
+-- 
+2.56.1
+
