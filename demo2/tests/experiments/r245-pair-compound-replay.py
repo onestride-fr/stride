@@ -42,7 +42,12 @@ def main():
         print('r245 local classic reader',digest(fallback),flush=True)
         m(work/'r240-classic-health-compat.py','writer').stage_writer(work/'r239-safety-transform.py')
         native=work/'native-fixture.test.cjs'
-        native.write_text(exact(native.read_text(),"'--no-sandbox','--disable-dev-shm-usage'", "'--headless=new','--no-sandbox','--disable-dev-shm-usage'"))
+        native_src=exact(native.read_text(),"'--no-sandbox','--disable-dev-shm-usage'", "'--headless=new','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check'")
+        native_src=exact(native_src,"'--remote-debugging-port='+port","'--remote-debugging-port=0'")
+        native_src=exact(native_src,"{stdio:'ignore'});","{stdio:['ignore','ignore','pipe']});\n let chromeErrors='', launchError;child.stderr.on('data',data=>{chromeErrors=(chromeErrors+data).slice(-2000);});child.on('error',e=>{launchError=e;});")
+        native_src=exact(native_src,"  for(let i=0;i<80;i++){try{tab=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page');if(tab)break;}catch{}await sleep(100)}assert(tab);",
+         "  for(let i=0;i<220&&!launchError&&child.exitCode===null;i++){try{const debugPort=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\\n')[0]);if(!debugPort)throw Error('port not ready');tab=(await(await fetch('http://127.0.0.1:'+debugPort+'/json/list')).json()).find(x=>x.type==='page');if(tab)break;}catch{}await sleep(100)}assert(tab,'Chrome CDP startup failed: '+child.exitCode+' '+(launchError||'')+'\\n'+chromeErrors);")
+        native.write_text(native_src)
         text=witness.read_text().replace('1.0.187-r240','1.0.192-r245').replace('r240-scoped-classic-local-only','r245-scoped-classic-local-only').replace('runtime-r240-local','runtime-r245-local')
         text=exact(text," await takeover(fixtureRoot,fixture240,true);",""" await takeover(fixtureRoot,fixture240,true);
  await ev('('+seed.toString()+')(true,"unseen")');
