@@ -1,0 +1,25 @@
+from pathlib import Path
+s=Path('ticket-trial.py').read_text()
+s=s.replace(" for i in range(3 if focus=='glutes' else 4):"," for i in range(9):")
+s=s.replace("  day=i//3*7+[0,2,4][i%3]-(1 if i==4 and gear=='advance' else 0)","  day=i//3*7+[0,2,4][i%3]-(1 if i==7 else 0)")
+s=s.replace("  if i==3:page.evaluate('window.strideWeekQaOptIn=true')","  if i==3:page.evaluate('window.strideWeekQaOptIn=true')")
+s=s.replace("assert bool(selected)==(gear!='arms')","assert bool(selected)==(gear not in ('arms','stock-same'))")
+s=s.replace("  if i==3:page.evaluate('window.strideWeekQaOptIn=true')","  if i==3:page.evaluate('window.strideWeekQaOptIn=true')")
+s=s.replace("   assert bool(selected)==(gear not in ('arms','stock-same'))","   assert bool(selected)==(gear!='arms')")
+s=s.replace("  direct=i==3 and gear in ('normal','return')","  direct=i==3 and gear in ('normal','return')")
+s=s.replace("('date','duration','venue','future','expiry','closed')","('date','duration','venue','future','expiry','closed','stock-same')")
+s=s.replace("  before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')", """  before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+  if i==7:
+   planned=page.evaluate("n=>strideRouteProgramAt(d.program,d.program.completed,n)",lt)
+   page.clock.set_fixed_time(t0+timedelta(days=16))
+   open_on_planned=page.evaluate("n=>strideRouteProgramAt(d.program,d.program.completed,n)",lt)
+   page.clock.set_fixed_time(t0+timedelta(days=15))
+   assert before==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   print(json.dumps({'movedSnapshot':True,'plannedAt':(t0+timedelta(days=16)).isoformat(),'realAt':(t0+timedelta(days=15)).isoformat(),'planned':open_on_planned['plan'],'actualDay':planned['plan'],'sameHistory':True}),flush=True)""")
+s=s.replace("  history=page.evaluate", "  history=page.evaluate")
+s=s.replace("  old_history=page.evaluate('JSON.stringify(d.history)')","""  old_history=page.evaluate('JSON.stringify(d.history)')
+  stock_same_input=page.evaluate("n=>strideRouteProgramAt(d.program,d.program.completed,n)",lt)
+  if i>=4:assert desired['plan']==stock_same_input['plan'] and desired['details']==stock_same_input['details']
+  if i>=3:
+   print(json.dumps({'compareSameInput':i+1,'beforeLaunch':page.evaluate("()=>({completed:d.program.completed,dates:d.history.map(x=>x.start),days:d.program.strideWeekdays})"),'stockPlan':stock_same_input['plan'],'stockDose':stock_same_input['details'],'actualPreview':desired['plan']},ensure_ascii=False),flush=True)""")
+Path('long-trial.py').write_text(s)
