@@ -1,0 +1,41 @@
+{
+  "anchorBase": "9ccc0c61534aef3dff81717ebfd278b2717e4fcf",
+  "inputSha256": "44551bb4d66751fa5ac92506abe69edb7b15c60fbcc90633293396f5655f1be0",
+  "candidateSha256": "6c3b6561dab3861fa14845b257f633b48bb217cbde8355377bfeb5ed0b32fae6",
+  "matrix": {
+    "situations": 192,
+    "slots": 672,
+    "targetedChanges": 8,
+    "volumeIncreases": 0,
+    "estimatedDurationIncreases": 0,
+    "changedRetainedDose": 0,
+    "representative": {
+      "beforeMinutes": 38,
+      "afterMinutes": 36
+    }
+  },
+  "launch": {
+    "scenarios": 12,
+    "matchedEligibleLaunches": 3,
+    "controlsRemainingOrdinary": [
+      "no proven previous hinge",
+      "partial workout",
+      "different gym",
+      "high fatigue",
+      "hinge restriction",
+      "alternative leg curl confirmed",
+      "hinge material not confirmed",
+      "active workout",
+      "previous workouts expired"
+    ],
+    "samePreviewLaunchAndLocalResume": true,
+    "unchangedPriorHistory": true,
+    "noPrescribedLoadOverride": true
+  },
+  "limitations": [
+    "Fictional data, local Chromium only",
+    "No real phone, browser-process restart or remote storage test",
+    "A hip hinge is not equivalent to knee flexion; no generic substitution is provided",
+    "No deployment"
+  ]
+}
