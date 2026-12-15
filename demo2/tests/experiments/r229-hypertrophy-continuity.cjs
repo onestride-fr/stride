@@ -40,7 +40,7 @@ function replaceOnce(input,from,to){
 const sourcePath=process.argv.slice(2).find(x=>!x.startsWith('--'))||'demo2/index.html';
 const original=fs.readFileSync(sourcePath,'utf8');
 const candidate=replaceOnce(replaceOnce(original,marker,update),cueMarker,patchCue);
-if(process.argv.includes('--emit-index')){process.stdout.write(candidate);process.exit(0);}
+if(process.argv.includes('--emit-index')){fs.writeFileSync(1,candidate);process.exit(0);}
 function body(code,head,next){
  const a=code.indexOf(head),b=code.indexOf('\nfunction '+next+'(',a);
  assert.ok(a>=0&&b>a,head);
