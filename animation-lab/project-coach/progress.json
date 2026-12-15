@@ -336,5 +336,54 @@
       "tests": "Statuts et chiffres par catégorie",
       "next": "Compléter la mission et documenter les limites et preuves finales"
     }
-  ]
+  ],
+  "indicators": {
+    "coachDevelopments": {
+      "text": "Livrables vérifiés depuis la Démo r101, suivis par statut et première mise en ligne. Pas de pourcentage rétrospectif fiable.",
+      "evidence": "Comparaison du moteur initial aux versions publiées et aux bancs de test.",
+      "milestones": [
+        {
+          "label": "Sécurité : douleur et restrictions",
+          "status": "demo",
+          "evidence": "Garde à la saisie, au démarrage et à la reprise sur la Démo."
+        },
+        {
+          "label": "Historique : conseil sur des séries comparables",
+          "status": "demo",
+          "evidence": "Conseils Force et retour après pause sur un périmètre ciblé."
+        }
+      ]
+    },
+    "prioritySports": {
+      "text": "Sur cinq familles suivies : quatre partiellement disponibles sur la Démo, une encore en prototype. Aucune n’est déclarée terminée.",
+      "evidence": "Périmètre contrôlé : stratégie Salle, niveaux, variété, progression et techniques avancées.",
+      "milestones": [
+        {
+          "label": "Périodisation générale sur plusieurs cycles",
+          "status": "planned",
+          "evidence": "Au-delà du cas déjà publié d’alternance Force/Technique."
+        },
+        {
+          "label": "Rotation raisonnée des compléments Salle",
+          "status": "developing",
+          "evidence": "Les repères, le temps, le volume et les priorités doivent rester protégés."
+        },
+        {
+          "label": "Biset guidé : A → B → repos",
+          "status": "prototype",
+          "evidence": "Six parcours Chromium isolés, aucune activation publique."
+        },
+        {
+          "label": "Niveaux : distinguer expérience muscu et niveau général",
+          "status": "demo",
+          "evidence": "Préférence de séries, aide technique et profils de reprise sur cas éligibles."
+        },
+        {
+          "label": "Corps entier : protéger les repères haut et bas",
+          "status": "demo",
+          "evidence": "Démo r240, nouveaux cycles éligibles ; aucun transfert Officielle."
+        }
+      ]
+    }
+  }
 }
