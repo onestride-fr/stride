@@ -1,0 +1,248 @@
+{
+  "fix-same": [
+    {
+      "naturalVariant": {
+        "from": "tri",
+        "to": "overheadtri"
+      },
+      "ordinal": 9
+    },
+    {
+      "travel": "same",
+      "selectedGym": "Salle jumelle fictive",
+      "variant": "overheadtri",
+      "resumedAt": "overheadtri",
+      "newDisplayedKg": "17",
+      "oldValidatedKg": 17,
+      "remaining": 2,
+      "resumeEvents": [
+        {
+          "date": 1769192927000,
+          "fromGym": "Salle fictive",
+          "toGym": "Salle jumelle fictive",
+          "feedback": {
+            "difficulty": "normal",
+            "fatigue": "medium",
+            "pleasure": "good",
+            "note": "",
+            "stopReason": "time",
+            "interpretation": {
+              "pain": false,
+              "healthKind": "none",
+              "hard": false,
+              "easy": false,
+              "bored": false
+            }
+          },
+          "skips": [],
+          "skipEvents": []
+        }
+      ],
+      "priorLogRetained": true,
+      "cancelWasReadOnly": true,
+      "originalPrescription": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "resumedPrescription": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "appDialogs": [
+        "Termine ta séance avant de changer de lieu.",
+        "Terminer maintenant ? Les exercices réalisés, partiels et non réalisés seront enregistrés.",
+        "Reprendre à Salle jumelle fictive au lieu de Salle fictive ?\nLes séries et durées déjà réalisées restent dans le journal.",
+        "Reprendre à Salle jumelle fictive au lieu de Salle fictive ?\nLes séries et durées déjà réalisées restent dans le journal."
+      ],
+      "resumeAdaptations": []
+    },
+    {
+      "travel": "same",
+      "closedOnce": true,
+      "after": [
+        [
+          "overheadtri",
+          13.5,
+          "Salle jumelle fictive"
+        ],
+        [
+          "overheadtri",
+          13.5,
+          "Salle jumelle fictive"
+        ]
+      ],
+      "hash": "56bd482dc0ac27b85ca315d6a373d7f06520f2614e279ab96df03c60c4dc84dc"
+    }
+  ],
+  "fix-different": [
+    {
+      "naturalVariant": {
+        "from": "tri",
+        "to": "overheadtri"
+      },
+      "ordinal": 9
+    },
+    {
+      "travel": "different",
+      "selectedGym": "Salle differente fictive",
+      "variant": "overheadtri",
+      "resumedAt": "tri",
+      "newDisplayedKg": "0",
+      "oldValidatedKg": 17,
+      "remaining": 2,
+      "resumeEvents": [
+        {
+          "date": 1769192927000,
+          "fromGym": "Salle fictive",
+          "toGym": "Salle differente fictive",
+          "feedback": {
+            "difficulty": "normal",
+            "fatigue": "medium",
+            "pleasure": "good",
+            "note": "",
+            "stopReason": "time",
+            "interpretation": {
+              "pain": false,
+              "healthKind": "none",
+              "hard": false,
+              "easy": false,
+              "bored": false
+            }
+          },
+          "skips": [],
+          "skipEvents": []
+        }
+      ],
+      "priorLogRetained": true,
+      "cancelWasReadOnly": true,
+      "originalPrescription": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "resumedPrescription": {
+        "sets": 2,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 6,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "appDialogs": [
+        "Termine ta séance avant de changer de lieu.",
+        "Terminer maintenant ? Les exercices réalisés, partiels et non réalisés seront enregistrés.",
+        "Reprendre à Salle differente fictive au lieu de Salle fictive ?\nLes séries et durées déjà réalisées restent dans le journal.\n\nAdaptations :\nExtension triceps poulie haute → Triceps Pushdown · extension triceps",
+        "Reprendre à Salle differente fictive au lieu de Salle fictive ?\nLes séries et durées déjà réalisées restent dans le journal.\n\nAdaptations :\nExtension triceps poulie haute → Triceps Pushdown · extension triceps"
+      ],
+      "resumeAdaptations": [
+        {
+          "k": "overheadtri",
+          "reason": "venue_adaptation",
+          "note": "Adapté au lieu sélectionné",
+          "replacement": "tri",
+          "completed": 1,
+          "date": 1769192927000,
+          "gym": "Salle differente fictive"
+        }
+      ]
+    },
+    {
+      "travel": "different",
+      "closedOnce": true,
+      "after": [
+        [
+          "tri",
+          57.5,
+          "Salle differente fictive"
+        ],
+        [
+          "tri",
+          57.5,
+          "Salle differente fictive"
+        ]
+      ],
+      "hash": "56bd482dc0ac27b85ca315d6a373d7f06520f2614e279ab96df03c60c4dc84dc"
+    }
+  ],
+  "stock-same": [
+    {
+      "travel": "same",
+      "selectedGym": "Salle jumelle fictive",
+      "variant": "tri",
+      "resumedAt": "tri",
+      "newDisplayedKg": "17",
+      "oldValidatedKg": 17,
+      "remaining": 2,
+      "resumeEvents": [
+        {
+          "date": 1769192927000,
+          "fromGym": "Salle fictive",
+          "toGym": "Salle jumelle fictive",
+          "feedback": {
+            "difficulty": "normal",
+            "fatigue": "medium",
+            "pleasure": "good",
+            "note": "",
+            "stopReason": "time",
+            "interpretation": {
+              "pain": false,
+              "healthKind": "none",
+              "hard": false,
+              "easy": false,
+              "bored": false
+            }
+          },
+          "skips": [],
+          "skipEvents": []
+        }
+      ],
+      "priorLogRetained": true,
+      "cancelWasReadOnly": true,
+      "originalPrescription": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "resumedPrescription": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "appDialogs": [
+        "Termine ta séance avant de changer de lieu.",
+        "Terminer maintenant ? Les exercices réalisés, partiels et non réalisés seront enregistrés.",
+        "Reprendre à Salle jumelle fictive au lieu de Salle fictive ?\nLes séries et durées déjà réalisées restent dans le journal.",
+        "Reprendre à Salle jumelle fictive au lieu de Salle fictive ?\nLes séries et durées déjà réalisées restent dans le journal."
+      ],
+      "resumeAdaptations": []
+    },
+    {
+      "travel": "same",
+      "closedOnce": true,
+      "after": [
+        [
+          "tri",
+          57.5,
+          "Salle jumelle fictive"
+        ],
+        [
+          "tri",
+          57.5,
+          "Salle jumelle fictive"
+        ]
+      ],
+      "hash": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed"
+    }
+  ]
+}
