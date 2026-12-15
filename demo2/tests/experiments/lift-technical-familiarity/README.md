@@ -1,0 +1,13 @@
+# Expérience en musculation distincte du niveau sportif (prototype)
+Démo isolée 1.0.171 r224, Coach 0.3.120. Aucun déploiement.
+
+« Je débute » ou « Je reprends » est un renseignement facultatif dans le profil. Le Coach ne change pas le niveau déclaré, les créneaux, la sélection d’exercices ou le nombre de séries sur ce seul renseignement. Pour un adulte qui a choisi la force en salle, certains mouvements de force bilatéraux peu familiers passent de 6–8 à 8–10 répétitions à charge maîtrisée. Une séance commencée ne change pas. Si deux expositions complètes démontrent que le mouvement sur le même poste a été bien toléré, le Coach revient à la prescription habituelle de ce mouvement, sans hausse automatique de charge. Ce n’est ni une mesure de la technique ni une décision médicale. L’absence de renseignement et la case « je pratique déjà » n’activent aucune inférence. Les règles existantes de sécurité et de matériel restent prioritaires.
+
+Le seuil de deux expositions est une règle de produit ; il ne découle pas d’une validation clinique (référence générale ACSM 2026, PMID 41843416, sur l’individualisation de la programmation de renforcement). Le sport extérieur n’établit pas l’expérience en musculation. Pas de nouveau test d’endurance, ni d’application initiale à la Maison, aux programmes ponctuels ou aux mineurs. Le nouveau champ est testé en stockage navigateur seulement ; filière réelle de sauvegarde et cas longs à valider avant diffusion.
+
+- `node --test lift-start.test.cjs` : 14 cas.
+- `python3 stage.py SOURCE_PUBLIQUE_R224/index.html COPIE/index.html` : copie de test uniquement, jamais une source de publication. Servir chaque dossier avec les mêmes modules statiques.
+- `node matrix.cjs SOURCE_R224` et `node matrix.cjs COPIE`, puis `python3 compare.py TEMOIN.json CANDIDAT.json` : 1 728 paires, 1 152 identiques, 576 où l’introduction technique modifie les répétitions d’au moins un mouvement, sans changer dose de séries, temps, repos ou liste des exercices. Le mouvement témoin retrouve sa cible habituelle dans les 96 cas d’historique comparable.
+- `node profile-ui.cjs COPIE` : profil fictif « régulier » qui pratique aussi le padel. Le réglage facultatif est enregistré, l’aperçu correspond au lancement, et repasser de « je débute » à « je reprends », puis « ne pas préciser », ne change ni l’entraînement commencé ni le journal. Ce n’est pas un test sur téléphone réel.
+
+À vérifier : cycles complets, choix de l’utilisateur et réglages en cours de programme ; continuité et restauration après export ; validation de l’ergonomie sur téléphone ; pas de publication de ce HTML de test.
