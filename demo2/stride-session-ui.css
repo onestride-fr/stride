@@ -48,7 +48,7 @@ body :is(#strideLargeViewer,#strideBikePilotZones)[open]{
 .stride-pause-actions button{margin:0}
 .stride-pause-actions>.stride-rest-extra-set{min-height:44px;min-width:0;white-space:normal}
 .stride-rest-set-status:not([hidden]){
- display:block;grid-column:1/-1;font-size:.8rem;line-height:1.2;
+ display:block;grid-column:1/-1;grid-row:2;font-size:.8rem;line-height:1.2;
 }
 .stride-rest-extra-set small{display:block;color:inherit;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
 @media (orientation:landscape) and (min-width:550px){
@@ -713,4 +713,70 @@ body.training .routepause .stride-rest-upcoming b{
   padding-block:4px;
   min-height:48px;
  }
+}
+
+/* Same progress strip as the exercise screen; keep the end action out of the action cluster. */
+body.training .routepause.stride-gym-pause.stride-rest-session-layout{
+ display:grid;flex:1;min-height:0;width:100%;box-sizing:border-box;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-areas:"progress" "upcoming" "tiles" "timer" "next" "actions" "stop";
+ grid-template-rows:auto auto auto minmax(min-content,1fr) auto auto auto;
+ justify-content:stretch;align-items:center;gap:6px;padding:4px 0 2px;
+}
+body.training .stride-rest-session-layout>.routeprogress{grid-area:progress;align-self:start;margin:0;}
+body.training .stride-rest-session-layout>.stride-rest-action-tiles{
+ grid-area:tiles;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0;
+}
+body.training .stride-rest-session-layout>.stride-rest-upcoming{grid-area:upcoming;}
+body.training .stride-rest-session-layout>.stride-pause-timer{grid-area:timer;}
+body.training .stride-rest-session-layout>.stride-rest-next:not(.stride-rest-upcoming){grid-area:next;}
+body.training .stride-rest-session-layout>.stride-pause-actions{grid-area:actions;gap:5px;}
+body.training .stride-rest-session-layout>.stride-rest-stop{grid-area:stop;align-self:end;margin-top:8px;}
+body.training .stride-rest-session-layout .stride-rest-stop>button{
+ min-height:44px;width:100%;font-size:.875rem;margin:0;box-shadow:none;
+}
+body.training .stride-rest-action-tiles>button{
+ display:grid;place-content:center;justify-items:center;min-height:52px;min-width:0;
+ margin:0;padding:4px 6px;border-radius:13px;font-size:clamp(12px,3.8vw,15px);line-height:1.12;box-sizing:border-box;
+}
+body.training .stride-rest-action-tiles>button>small{
+ font-size:clamp(10px,2.7vw,12px);max-width:100%;line-height:1.15;
+}
+body.training .stride-rest-action-tiles>button:first-of-type{grid-column:1;grid-row:1;}
+body.training .stride-rest-action-tiles>button:nth-of-type(2){grid-column:2;grid-row:1;}
+body.training .stride-rest-action-tiles>button:disabled{opacity:.55;}
+body.training .stride-rest-action-tiles>.stride-rest-set-status:not([hidden]){grid-column:1/-1;font-size:.8rem;}
+body.training .stride-rest-session-layout>.stride-pause-actions>button{margin:0;min-height:44px;}
+body.training .stride-rest-session-layout>.stride-pause-actions>.stride-busy-return{margin:0;}
+.stride-active-rest-dialog .stride-route-preview-row{
+ position:relative;padding-bottom:1rem;
+}
+.stride-active-rest-dialog .stride-rest-row-state{
+ position:absolute;bottom:.16rem;inset-inline-end:.4rem;font-size:.75rem;
+}
+.stride-final-extra{display:grid;gap:2px;margin-block:.6rem;}
+.stride-final-extra>button{min-height:44px;margin:0;}
+@media (orientation:portrait) and (max-height:680px){
+ body.training .routepause.stride-gym-pause.stride-rest-session-layout{
+  gap:4px;padding-top:2px;
+ }
+ body.training .stride-rest-session-layout>.stride-rest-stop{margin-top:4px;}
+ body.training .stride-rest-session-layout .stride-pause-timer #clock{
+  width:clamp(84px,20dvh,126px);height:clamp(84px,20dvh,126px);margin-inline:auto;
+  display:grid;place-items:center;font-size:clamp(35px,8dvh,54px);
+ }
+ body.training .stride-rest-session-layout>.stride-pause-timer{gap:4px;}
+}
+@media (orientation:landscape) and (min-width:550px){
+ body.training .routepause.stride-gym-pause.stride-rest-session-layout{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"progress progress" "upcoming tiles" "timer next" "actions actions" "stop stop";
+  grid-template-rows:auto auto minmax(min-content,1fr) auto auto;gap:4px 10px;
+ }
+ body.training .stride-rest-session-layout:not(:has(>.stride-rest-upcoming))>.stride-rest-action-tiles{grid-column:1/-1;}
+ body.training .stride-rest-session-layout>.stride-pause-actions{display:flex;justify-content:center;align-items:center;gap:8px;}
+ body.training .stride-rest-session-layout>.stride-pause-actions>button{flex:1 1 0;max-width:320px;}
+ body.training .stride-rest-session-layout>.stride-pause-actions>.stride-busy-return{max-width:220px;}
+ body.training .stride-rest-session-layout>.stride-rest-stop{margin-top:4px;}
+ body.training .stride-rest-session-layout .stride-rest-stop>button{width:min(100%,260px);}
 }
