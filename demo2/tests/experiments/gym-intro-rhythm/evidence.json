@@ -1,0 +1,84 @@
+{
+  "initialRejected": {
+    "cycles": 1152,
+    "slots": 7872,
+    "controls": 1024,
+    "changedControls": 0,
+    "eligible": 128,
+    "weeks": 512,
+    "weeksWithoutFullBodyCoverage": 0,
+    "weeklySetIncreases": 48,
+    "maxIncrease": 24,
+    "strengthBefore": 1920,
+    "strengthAfter": 1536,
+    "undercoveredStrengthSlots": 0,
+    "invalidOrUnavailableOrOverBudget": 0,
+    "setsBefore": 26472,
+    "setsAfter": 24528,
+    "minimum": null,
+    "sha256Before": "610879c58a7be0ad94bae05d1a620dc590ef87b3ff038c8d505500a315777e19",
+    "sha256After": "22cc8a608ef37e253ac3bacc8cd9b10610dff26b28b627b8f9efe28a229af35c"
+  },
+  "capped": {
+    "cycles": 1152,
+    "slots": 7872,
+    "controls": 1024,
+    "changedControls": 0,
+    "eligible": 128,
+    "weeks": 512,
+    "weeksWithoutFullBodyCoverage": 0,
+    "weeklySetIncreases": 0,
+    "maxIncrease": 0,
+    "strengthBefore": 1920,
+    "strengthAfter": 1536,
+    "undercoveredStrengthSlots": 0,
+    "invalidOrUnavailableOrOverBudget": 0,
+    "setsBefore": 26472,
+    "setsAfter": 21504,
+    "minimum": null,
+    "sha256Before": "610879c58a7be0ad94bae05d1a620dc590ef87b3ff038c8d505500a315777e19",
+    "sha256After": "f924f21f4b05b5b5274895287179d1669f339c77a1cc2342a464de3ae28bbf35"
+  },
+  "boundary": {
+    "cycles": 1152,
+    "slots": 7872,
+    "controls": 1024,
+    "changedControls": 0,
+    "eligible": 128,
+    "weeks": 512,
+    "weeksWithoutFullBodyCoverage": 0,
+    "weeklySetIncreases": 0,
+    "maxIncrease": 0,
+    "strengthBefore": 1920,
+    "strengthAfter": 1536,
+    "undercoveredStrengthSlots": 1152,
+    "invalidOrUnavailableOrOverBudget": 0,
+    "setsBefore": 16776,
+    "setsAfter": 12288,
+    "minimum": {
+      "duration": 15,
+      "slots": 5,
+      "level": "regular",
+      "kind": "fullA",
+      "groups": [
+        "chest"
+      ]
+    },
+    "sha256Before": "397384d1f23c04fae68aa55a21780a4ec7428bf1623286c07a8ba5c7e072438e",
+    "sha256After": "8fd32c6c15fd4801a96e5256a09d74ced55b525973b5ded3cd1b848f2bcf3a6f"
+  },
+  "native": {
+    "noteDraft": "gym-lifting-intro",
+    "weekly": [
+      "fullA",
+      "recovery",
+      "fullB",
+      "recovery",
+      "fullA",
+      "recovery"
+    ],
+    "previewMatchesStart": true,
+    "activeWasIntact": true,
+    "recoverySkipDoesNotCreateHistory": true
+  }
+}
