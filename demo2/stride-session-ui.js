@@ -15,8 +15,8 @@ function strideApprovedCharacterImageURL(pack,file){
 }
 function strideAvatarAtlasEntry(k){
  const a=window.STRIDE_DEMO_EXERCISE_ATLAS;
- if(!a)return null;
  const selected=strideApprovedCharacterArt();
+ if(!a&&!selected)return null;
  const grouped={
   cardio:['Vélo droit','Elliptique'],
   strideWarm:['Marche sur place','Cercles de bras','Cercles de cheville'],
@@ -27,7 +27,7 @@ function strideAvatarAtlasEntry(k){
  };
  const make=(key,title='')=>{
   if(selected&&Object.hasOwn(selected.entries,key))return selected.entries[key].map(([file,x,w,total,h,phase])=>({url:strideApprovedCharacterImageURL(selected,file),label:[title,phase].filter(Boolean).join(' · ')||'Illustration',pose:[x,w,total,h]}));
-  if(!Object.hasOwn(a,key))return [];
+  if(!a||!Object.hasOwn(a,key))return [];
   const [file,width,height,count]=a[key],span=width/count;
   return Array.from({length:count},(_,i)=>{
    const phase=count===1?'':i===0?'Avant':i===count-1?'Après':'Milieu';
@@ -38,10 +38,82 @@ function strideAvatarAtlasEntry(k){
  const images=Object.hasOwn(grouped,k)?grouped[k].flatMap((title,i)=>make(k+'-'+(i+1),title)):make(k);
  return images.length?{art:true,images}:null;
 }
-let stridePoseClipId=0;
-function stridePoseSvg(src,pose,attrs=''){
- const [x,w,total,h]=pose,id='stride-pose-clip-'+(++stridePoseClipId);
- return '<svg class="stride-avatar-pose" xmlns="http://www.w3.org/2000/svg" '+attrs+' viewBox="'+x+' 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid meet" overflow="hidden"><defs><clipPath id="'+id+'"><rect x="'+x+'" y="0" width="'+w+'" height="'+h+'"/></clipPath></defs><image clip-path="url(#'+id+')" href="'+esc(src)+'" x="0" y="0" width="'+total+'" height="'+h+'"/></svg>';
+function strideAtlasPoseGeometry(pose){
+ if(!Array.isArray(pose)||pose.length!==4||!pose.every(Number.isFinite))return null;
+ const [x,w,total,h]=pose;
+ if(x<0||w<=0||total<=0||h<=0||x+w>total+1e-6)return null;
+ return {ratio:w/h,width:(100*total/w)+'%',left:(-100*x/w)+'%',total,h};
+}
+const strideAtlasMediaCache='stride-demo-illustrations-v7-1',strideAtlasRepairs=new Map();
+function strideAtlasImageLoaded(img){
+ const frame=img.parentElement;
+ if(img.naturalWidth===Number(img.dataset.poseWidth)&&img.naturalHeight===Number(img.dataset.poseHeight)){
+  frame.dataset.poseState='ready';
+  frame.dispatchEvent(new Event('stride-atlas-image-ready',{bubbles:true}));
+  return;
+ }
+ strideAtlasImageMissing(img);
+}
+function strideAtlasRepairURL(src,width,height){
+ let url;
+ try{url=new URL(src,document.baseURI);}catch{return null;}
+ const prefix=new URL('./exercise-art/',document.baseURI).pathname;
+ if(url.origin!==location.origin||!url.pathname.startsWith(prefix)||!url.pathname.endsWith('.webp')||url.search||url.hash||navigator.onLine===false)return null;
+ if(strideAtlasRepairs.has(url.href))return strideAtlasRepairs.get(url.href);
+ if(strideAtlasRepairs.size>=24)return null; // A broken connection cannot retry the entire catalogue.
+ const repair=(async()=>{
+  let cache=null,objectURL='';
+  const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),6000);
+  try{
+   if(typeof caches!=='undefined'&&(await caches.has(strideAtlasMediaCache))){
+    cache=await caches.open(strideAtlasMediaCache);
+    await cache.delete(url.href,{ignoreVary:true});
+   }
+   const response=await fetch(url.href,{cache:'reload',signal:abort.signal});
+   if(!response.ok||!/^image\/webp(?:\s*;|$)/i.test(response.headers.get('Content-Type')||''))return null;
+   // Decode before sharing the replacement with any phase: a 200 + MIME alone is not proof.
+   const confirmed=response.clone();
+   objectURL=URL.createObjectURL(await response.blob());
+   const probe=new Image();probe.src=objectURL;await probe.decode();
+   if(probe.naturalWidth!==width||probe.naturalHeight!==height)throw Error('Incorrect atlas dimensions');
+   // Commit verified bytes to the canonical key even when the network request bypassed the worker.
+   if(cache){await cache.delete(url.href,{ignoreVary:true});await cache.put(url.href,confirmed).catch(()=>{});}
+   if(document.visibilityState!=='prerender')window.addEventListener('pagehide',e=>{if(!e.persisted)URL.revokeObjectURL(objectURL);},{once:true});
+   return objectURL;
+  }catch{
+   if(objectURL)URL.revokeObjectURL(objectURL);
+   await cache?.delete(url.href,{ignoreVary:true}).catch(()=>{});
+   return null;
+  }finally{clearTimeout(timeout);}
+ })();
+ strideAtlasRepairs.set(url.href,repair);return repair;
+}
+function strideAtlasImageMissing(img){
+ const frame=img.parentElement;
+ frame.dataset.poseState='missing';
+ frame.dispatchEvent(new Event('stride-atlas-image-missing',{bubbles:true}));
+ if(img.dataset.poseRetried)return;
+ img.dataset.poseRetried='1';
+ strideAtlasRepairURL(img.dataset.poseOriginal,Number(img.dataset.poseWidth),Number(img.dataset.poseHeight))?.then(src=>{
+  if(src&&img.isConnected)img.src=src;
+ });
+}
+function strideAtlasPose(src,pose,attrs=''){
+ const g=strideAtlasPoseGeometry(pose);
+ const style='--stride-pose-ratio:'+(g?.ratio||1)+';--stride-pose-width:'+(g?.width||'100%')+';--stride-pose-left:'+(g?.left||'0%');
+ return '<span class="stride-avatar-pose stride-atlas-pose" '+attrs+' style="'+style+'"><span class="stride-atlas-frame" data-pose-state="'+(g?'loading':'missing')+'">'+
+ '<svg class="stride-atlas-fallback" aria-hidden="true" viewBox="0 0 64 64" fill="none"><rect x="7" y="12" width="50" height="40" rx="8" stroke="currentColor" stroke-width="3"/><circle cx="23" cy="24" r="4" fill="currentColor"/><path d="m13 43 12-10 8 6 8-11 10 15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+ (g?'<img class="stride-atlas-image" alt="" draggable="false" src="'+esc(src)+'" data-pose-original="'+esc(src)+'" data-pose-width="'+g.total+'" data-pose-height="'+g.h+'" onload="strideAtlasImageLoaded(this)" onerror="strideAtlasImageMissing(this)">':'')+'</span></span>';
+}
+function strideReuseAtlasPose(root,item){
+ const img=root?.querySelector('.stride-atlas-image'),g=strideAtlasPoseGeometry(item.pose);
+ if(!img||!g||img.dataset.poseOriginal!==item.src||
+    Number(img.dataset.poseWidth)!==g.total||Number(img.dataset.poseHeight)!==g.h)return false;
+ root.style.setProperty('--stride-pose-ratio',g.ratio);
+ root.style.setProperty('--stride-pose-width',g.width);
+ root.style.setProperty('--stride-pose-left',g.left);
+ root.setAttribute('aria-label',item.alt||item.label||'Illustration');
+ return true;
 }
 // Animate only the currently visible exercise artwork; never the muscle silhouettes.
 const stridePoseTracks='.routevisual .stride-mannequin-track,#techdialog .stride-mannequin-track,#strideExerciseInfo .stride-mannequin-track';
@@ -166,7 +238,7 @@ function strideOpenBikePilotZones(trigger){
 function strideAvatarCard(k,entry){
  const n=entry.images.length,title=strideExerciseTitle(k);
  const zone=strideZoneSelection(k),pilot=strideZonePanel(zone);
- const slides=entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame" style="--stride-pose-ratio:'+(im.pose[1]/im.pose[3])+'"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+stridePoseSvg(im.url,im.pose,'aria-hidden="true"')+'</button></div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('');
+ const slides=entry.images.map((im,i)=>'<figure class="stride-mannequin-slide"><div class="stride-mannequin-frame" style="--stride-pose-ratio:'+(im.pose[1]/im.pose[3])+'"><button class="stride-avatar-frame-button" type="button" aria-label="'+esc(title+' — '+im.label+' : agrandir')+'" data-avatar-index="'+i+'" data-avatar-key="'+esc(k)+'" onclick="strideOpenAvatarExercise(this)">'+strideAtlasPose(im.url,im.pose,'aria-hidden="true"')+'</button></div><figcaption>'+esc(im.label)+'</figcaption></figure>').join('');
  const dots=n>1?'<div class="stride-mannequin-dots">'+entry.images.map((im,i)=>'<button type="button" aria-label="'+esc(im.label)+'" aria-current="'+String(i===0)+'" onclick="strideCarouselGo(this,'+i+')"></button>').join('')+'</div>':'';
  const track='<div class="stride-mannequin-track" tabindex="0" aria-label="Illustrations de '+esc(title)+'" onscroll="strideAvatarPreviewSync(this)" onkeydown="strideCarouselKey(event,this)">'+slides+'</div>';
  const preview=pilot?'<div class="stride-bike-pilot-media">'+track+pilot+'</div>':track;
@@ -195,17 +267,25 @@ function strideOpenExerciseGallery(sources,start=0,trigger=null){
   stridePoseResume(stage);
   index=Math.max(0,Math.min(sources.length-1,i));
   const x=sources[index];err.hidden=true;photo.style.visibility='';photo.alt=x.alt||x.label;
-  atlasPose?.remove();atlasPose=null;photo.hidden=!!x.pose;
+  photo.hidden=!!x.pose;err.classList.toggle('slv-atlas-error',!!x.pose);
   if(x.pose){
-   err.insertAdjacentHTML('beforebegin',stridePoseSvg(x.src,x.pose,'role="img" aria-label="'+esc(x.alt||x.label)+'"'));
-   atlasPose=err.previousElementSibling;
-   atlasPose.querySelector('image').addEventListener('error',()=>{err.hidden=false},{once:true});
-  }else if(photo.getAttribute('src')!==x.src)photo.src=x.src;
+   if(!strideReuseAtlasPose(atlasPose,x)){
+    atlasPose?.remove();
+    err.insertAdjacentHTML('beforebegin',strideAtlasPose(x.src,x.pose,'role="img" aria-label="'+esc(x.alt||x.label||'Illustration')+'"'));
+    atlasPose=err.previousElementSibling;
+   }
+   if(atlasPose.querySelector('[data-pose-state="missing"]'))err.hidden=false;
+  }else{
+   atlasPose?.remove();atlasPose=null;
+   if(photo.getAttribute('src')!==x.src)photo.src=x.src;
+  }
   caption.textContent=(x.label?x.label+' · ':'')+(index+1)+' / '+sources.length;
   prev.disabled=index===0;next.disabled=index===sources.length-1;
   prev.hidden=next.hidden=sources.length===1;
  }
- photo.addEventListener('error',()=>{photo.style.visibility='hidden';err.hidden=false});
+ photo.addEventListener('error',()=>{photo.style.visibility='hidden';if(!photo.hidden)err.hidden=false});
+ stage.addEventListener('stride-atlas-image-missing',e=>{if(atlasPose?.contains(e.target))err.hidden=false;});
+ stage.addEventListener('stride-atlas-image-ready',e=>{if(atlasPose?.contains(e.target))err.hidden=true;});
  function cleanup(){
   if(closed)return;closed=true;dlg.remove();
   if(sourceTrack?.isConnected&&sourceTrack.clientWidth){sourceTrack.scrollLeft=index*sourceTrack.clientWidth;strideAvatarPreviewSync(sourceTrack)}
@@ -285,11 +365,11 @@ function strideInstallExerciseGallery(){
  window.strideLargeCarouselV1=true;
  strideBindPoseLoop();
  strideInstallSecondaryDialogs();
- if(window.STRIDE_DEMO_EXERCISE_ATLAS){
+ if(window.STRIDE_DEMO_EXERCISE_ATLAS||window.STRIDE_DEMO_APPROVED_CHARACTER_ART||window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290||window.STRIDE_DEMO_APPROVED_CHARACTER_ART_AZURA){
   const legacyEntry=strideMannequinEntry,legacyCard=strideMediaCard,legacyThumb=strideMediaThumb;
   strideMannequinEntry=k=>strideAvatarAtlasEntry(k)||legacyEntry(k);
   strideMediaCard=k=>{const a=strideAvatarAtlasEntry(k);return a?strideAvatarCard(k,a):legacyCard(k)};
-  strideMediaThumb=k=>{const a=strideAvatarAtlasEntry(k)?.images[0];return a?'<span class="stride-exercise-thumb">'+stridePoseSvg(a.url,a.pose,'aria-hidden="true"')+'</span>':legacyThumb(k)};
+  strideMediaThumb=k=>{const a=strideAvatarAtlasEntry(k)?.images[0];return a?'<span class="stride-exercise-thumb">'+strideAtlasPose(a.url,a.pose,'aria-hidden="true"')+'</span>':legacyThumb(k)};
  }
 
  const fallback=window.viewMachine;
@@ -311,7 +391,7 @@ function strideRestNextMarkup(a,extraSeries=0){
  const next=Number.isInteger(total)&&Number.isInteger(completed)&&completed>=1&&completed<total?completed+1:0;
  const series=extraSeries?'À suivre : série '+extraSeries+' sur '+extraSeries:same&&next?'À suivre : série '+next+' sur '+total:'';
  const title=strideExerciseTitle(k),original=E[k]?.[0],entry=strideMannequinEntry(k),im=entry?.images?.[0],video=a.videoMeta?.[k];
- return '<div class="routenext stride-rest-next">'+(im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir la photo de l’exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)">'+(im.pose?stridePoseSvg(im.url,im.pose,'aria-hidden="true"'):'<img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true">')+'</button>':'')+'<div><small>'+(same?'APRÈS LE REPOS · MÊME EXERCICE':original==='Fin de séance'?'FIN DE SÉANCE':'REPÈRE LE PROCHAIN EXERCICE')+'</small><b>'+esc(video?.title||title||'Bilan')+'</b>'+
+ return '<div class="routenext stride-rest-next">'+(im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir la photo de l’exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)">'+(im.pose?strideAtlasPose(im.url,im.pose,'aria-hidden="true"'):'<img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true">')+'</button>':'')+'<div><small>'+(same?'APRÈS LE REPOS · MÊME EXERCICE':original==='Fin de séance'?'FIN DE SÉANCE':'REPÈRE LE PROCHAIN EXERCICE')+'</small><b>'+esc(video?.title||title||'Bilan')+'</b>'+
  (!video&&original&&title!==original?'<small>'+esc(original)+'</small>':'')+
  (series?'<small class="stride-rest-series">'+esc(series)+'</small>':'')+'</div></div>';
 }
@@ -322,7 +402,7 @@ function strideRestUpcomingMarkup(a,extra=null){
  const title=a.videoMeta?.[k]?.title||strideExerciseTitle(k);
  if(!title)return '';
  const im=a.videoMeta?.[k]?null:strideMannequinEntry(k)?.images?.[0];
- const photo=im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir la photo du prochain exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)">'+(im.pose?stridePoseSvg(im.url,im.pose,'aria-hidden="true"'):'<img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true">')+'</button>':'';
+ const photo=im?'<button type="button" class="stride-rest-photo" aria-label="Agrandir la photo du prochain exercice" data-rest-key="'+esc(k)+'" onclick="strideOpenRestGallery(this)">'+(im.pose?strideAtlasPose(im.url,im.pose,'aria-hidden="true"'):'<img src="'+esc(im.url)+'" alt="" onerror="this.parentElement.hidden=true">')+'</button>':'';
  return '<aside class="routenext stride-rest-next stride-rest-upcoming" aria-label="Prochain exercice">'+photo+'<div><small>PROCHAIN EXERCICE · APRÈS TES SÉRIES</small><b>'+esc(title)+'</b></div></aside>';
 }
 function strideOpenRestGallery(button){
