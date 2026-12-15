@@ -84,12 +84,12 @@ function run(quick){
  }
  
  const inWorkspace=(state,at,fn)=>{const before=d, clock=now;try{d=state;now=at;return fn();}finally{d=before;now=clock;}};
- const doProject=(p,startDay,min,count,stepDay,knownInterrupt=false)=>rollForward({
+ const doProject=(p,startDay,min,count)=>rollForward({
   profile:d,
-  slots:Array.from({length:count},(_,i)=>({at:startDay+stepDay(i),minutes:min})),
+  slots:Array.from({length:count},(_,i)=>({at:i===0?startDay:strideProjectedSessionDate(p,p.completed+i,startDay),minutes:min})),
   read:(state,at,budget)=>inWorkspace(state,at,()=>strideRouteProgramAt(state.program,state.program.completed,budget)),
   simulate:(state,plan,at)=>inWorkspace(state,at,()=>{
-   append(state.program,plan,at,knownInterrupt?'part':'none');return state.history.at(-1);
+   append(state.program,plan,at,'none');return state.history.at(-1);
   })
  });
 
@@ -112,7 +112,7 @@ function run(quick){
    const rollAhead=[15,16].includes(n)&&preview.valid?Array.from({length:3},(_,j)=>{
     const x=strideRouteProgramAt(p,i+j+1,mins);return summarize(x,mins,now,secondary[0]==='glutes'?'lower':secondary[0]??null);
    }):[];
-   const forecast=[0,9,15,16].includes(n)?doProject(p,now,mins,Math.min(4,start.length-n),j=>(start[n+j]-start[n])*day):null;
+   const forecast=[0,9,15,16].includes(n)?doProject(p,now,mins,Math.min(4,start.length-n)):null;
    const summary=summarize(preview,mins,now,secondary[0]==='glutes'?'lower':secondary[0]??null);
    const week=cyclePhase(p).week;
    if(prior!==snap())violations.push([f.id,n,'previewMutation']);
