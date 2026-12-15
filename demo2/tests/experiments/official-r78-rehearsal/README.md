@@ -23,6 +23,8 @@ This experiment is built and reviewed in a disposable copy. It is not approval t
 - Chromium: 18 glute scenarios, 36 starts identical to preview; 6 alternate prescriptions and 12 controls. Fixture histories, settings and identity preserved.
 - Chromium: experience positive and negative default/decline, local save/reopen, device-profile isolation, disabled while active, hidden for minors, recovery from storage error, manual export/import, malformed value rejection, explicit reset. No remote connected I/O.
 - Connected codec minimal/full exercised on original bundle with fictional profiles, no remote access.
+- Cumulative Chromium matrix vs exact r77: 192 configurations / 480 preview slots. Eight intended chest changes, no change to any first slot, no extra series or estimated time. This matrix omitted confirmed alternate squat hardware and did not add changes on the glute controls; the separate 18-case glute real-start suite covered confirmed alternate hardware.
+- Active workout survives local Chromium r77 → r78 cache update, offline reopen and rollback r78 → r77; keeps program, workout/rest and logs, settings and history; no runtime exceptions.
 - No physical Android/iPhone or deployment test.
 
 ## r77 six hashes
