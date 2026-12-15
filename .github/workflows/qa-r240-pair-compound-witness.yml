@@ -1,0 +1,32 @@
+name: Demo r240 pair compound witness
+on:
+  push:
+    branches: ['qa/run-demo-r240-pair-compound-witness']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          for sha in af16be87f61580b8b76e198eac5611716db27264 96309b74faf998feab7f6a891594e17299d41747 f8124a5d8b1e647bff61d330d93af44ec5cc0aef ff24569d1011373afffe6501efa6ca3f25231ddd 078c83c813df43d396d6bcfd073520912c6c78e9 50851f941d8f1029202d3cd9d54a506dd54c88cc; do
+            git -c protocol.file.allow=never fetch --depth=1 --no-tags origin "$sha"
+          done
+          mkdir source240 stage240
+          git archive 078c83c813df43d396d6bcfd073520912c6c78e9 demo2 animation-lab ops | tar -xf - -C source240
+          mv source240/demo2 source240/animation-lab stage240/
+          python3 source240/ops/build-stride-demo-catalogue.py stage240/demo2
+          python3 source240/ops/build-stride-lab-cards.py stage240/demo2 stage240/animation-lab
+          sed -i 's|coach-demo2-|stride-demo-current-|g' stage240/demo2/sw.js
+          sha256sum stage240/demo2/{index.html,sw.js}
+          git show 50851f941d8f1029202d3cd9d54a506dd54c88cc:demo2/tests/experiments/classic-health-review/classic-health-review-scoped-r240.py > /tmp/stride-classic-reader.py
+          export SRC=demo2/tests/experiments/pair-compound-r240
+          python3 "$SRC/assemble-compound-kit.py" . /tmp/stride-compound-kit
+          cp "$SRC/compound-controller.test.cjs" /tmp/stride-compound-kit/
+          node /tmp/stride-compound-kit/compound-controller.test.cjs
+          python3 "$SRC/r240-compound-replay.py" /tmp/stride-compound-kit stage240/demo2 "$(command -v google-chrome)" /tmp/stride-classic-reader.py "$SRC/compound-witness.txt"
