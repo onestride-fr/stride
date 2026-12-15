@@ -79,15 +79,35 @@ const srv=http.createServer((req,res)=>{
   assert.deepEqual(calls.calls[0].args.payload,calls.calls[1].args.payload);
   assert.equal(calls.program.completed,1);assert.equal(calls.program.id,'qa-prog');assert.deepEqual(calls.history,[]);
   assert.deepEqual(calls.invite,['Test-alpha','Test-beta']);
-  await ctx.close();return {nativeFields,payload:calls.calls[0].args.payload,errors};
+  await share.locator('[data-share-close]').click();
+  const openPrepared=async selector=>{
+   const shortcut=pg.locator(selector).first();await shortcut.click();
+   const preview=pg.locator('#strideUpcomingSession');
+   await preview.getByRole('button',{name:'Inviter des utilisateurs OneStride'}).click();
+   await share.waitFor({state:'visible'});
+   await share.locator('[data-share-close]').click();
+  };
+  await openPrepared('button[onclick="stridePreviewPreparedOnce()"]');
+  await pg.locator('nav button[data-route="journey"]').click();
+  await openPrepared('button[onclick="stridePreviewPreparedOnce()"]');
+  await pg.locator('nav button[data-route="home"]').click();
+  await pg.locator('button[onclick="goalEditor()"]').first().click();
+  await goals.locator('#focus').selectOption('upper');
+  await goals.locator('button[onclick="saveGoals()"]').click();
+  const final=await pg.evaluate(()=>({program:d.program,history:d.history,focus:d.focus,shared:d.strideOnce.shareRecipients,invites:window.qaShareCalls.filter(x=>x.n==='onestride_invite_workout').length}));
+  assert.equal(final.program.id,'qa-prog');assert.equal(final.program.completed,1);assert.equal(final.program.frequency,3);
+  assert.equal(final.focus,'upper');assert.equal(final.program.focus,'upper');assert.equal(final.invites,2);
+  assert.deepEqual(final.history,[]);
+  await ctx.close();return {nativeFields,payload:calls.calls[0].args.payload,final,errors};
  }
  try{
   for(const [w,h] of [[390,844],[844,390]]){
    const stock=await run('stock',w,h),tested=await run('candidate',w,h);
    assert.deepEqual(tested.nativeFields,stock.nativeFields);
    assert.deepEqual(tested.payload,stock.payload);
+   assert.deepEqual(tested.final,stock.final);
    assert.deepEqual(tested.errors,stock.errors);
-   console.log('PASS '+w+'×'+h+': Objectifs → aperçu sans écriture → Séance ponctuelle stock → retour → partage à deux comptes fictifs, payload stock identique');
+   console.log('PASS '+w+'×'+h+': Objectifs → aperçu sans écriture → Séance ponctuelle stock → retour → partage à deux comptes fictifs et liens Accueil/Parcours, payload et sauvegarde stock identiques');
   }
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;}).finally(()=>srv.close());
