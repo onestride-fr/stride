@@ -15,6 +15,7 @@ edit('return function(kind,mins,p,at,opts){','function evaluate(kind,mins,p,at,o
 edit('const ordinary=()=>coachPrescription(mins,p,at,opts);','const ordinary=()=>kind==="launch"?null:coachPrescription(mins,p,at,opts);');
 edit('const saved=ticket;ticket=null;', 'const saved=ticket;ticket=null;');
 edit('if(saved?.stamp!==stamp)return ordinary();','if(!request?.dlg?.open||saved?.request!==request||saved?.stamp!==stamp)return ordinary();');
+edit('const fresh=ordinary();','const fresh=coachPrescription(mins,p,at,opts);');
 edit('if(JSON.stringify(fresh)!==saved.control)return fresh;','if(JSON.stringify(fresh)!==saved.control)return null;');
 edit('if(!changed||!control.valid||JSON.stringify','if(!changed||!control.valid||control.priorityAdvisory||results.win.all[0]?.priorityAdvisory||strideTrainingChoice(control,mins,p)||strideTrainingChoice(results.win.all[0],mins,p)||JSON.stringify');
 edit('ticket={stamp,control:JSON.stringify(control),spec:proposal};','ticket={stamp,control:JSON.stringify(control),spec:proposal,request:null};');
