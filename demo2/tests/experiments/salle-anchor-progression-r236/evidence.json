@@ -1,0 +1,996 @@
+{
+  "matrix": {
+    "version": [
+      "316746d85371d7402c496e94766d5f23858485e3d2ee6134058dd3ab9939643f",
+      "3ba4baa6325327dbbb1a4dbafc3dc13961da538fe755a5c904d7e35f5d080a27"
+    ],
+    "counter": {
+      "distinct": 1776,
+      "baseCount": 1782,
+      "candidateCount": 1782,
+      "exactPositiveMismatchBefore": 102,
+      "exactPositiveMismatchAfter": 0,
+      "changesWithEarnedCue": 153,
+      "remainingArbitrationFallback": 6,
+      "membershipChanges": 0,
+      "otherDoseChanges": 0,
+      "totalIncreases": 0,
+      "preferencePlansUnchanged": 96,
+      "plansPruned": 0,
+      "marked": 171,
+      "multipleMarkers": 0,
+      "memoryChanges": 0,
+      "allCueMismatchesBefore": 159,
+      "allCueMismatchesAfter": 0,
+      "volumeCreditIncreases": 0,
+      "timeIncrease": 0
+    },
+    "remaining": [
+      {
+        "id": "beginner|new|0|muscle|three|true|press|reps|no|75",
+        "scope": "three",
+        "phase": "base",
+        "sets": [
+          3,
+          3
+        ]
+      },
+      {
+        "id": "beginner|some|0|muscle|three|false|press|reps|no|75",
+        "scope": "three",
+        "phase": "base",
+        "sets": [
+          3,
+          3
+        ]
+      },
+      {
+        "id": "regular|new|5|muscle|three|true|hip|reps|no|75",
+        "scope": "three",
+        "phase": "build",
+        "sets": [
+          4,
+          4
+        ]
+      },
+      {
+        "id": "regular|some|5|muscle|three|false|hip|reps|no|75",
+        "scope": "three",
+        "phase": "build",
+        "sets": [
+          4,
+          4
+        ]
+      },
+      {
+        "id": "regular|new|11|muscle|three|true|hip|reps|no|75",
+        "scope": "three",
+        "phase": "build",
+        "sets": [
+          4,
+          4
+        ]
+      },
+      {
+        "id": "regular|some|11|muscle|three|false|hip|reps|no|75",
+        "scope": "three",
+        "phase": "build",
+        "sets": [
+          4,
+          4
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "regular|new|13|muscle||true|hip|reps|no|15",
+        "anchor": [
+          4,
+          3
+        ],
+        "cue": [
+          "reference",
+          "reps"
+        ],
+        "plan": [
+          "bike",
+          "hip"
+        ],
+        "changedPlan": [
+          "bike",
+          "hip"
+        ],
+        "others": [],
+        "counts": [
+          5,
+          4
+        ]
+      },
+      {
+        "id": "regular|new|13|muscle||true|hip|easyTop|no|15",
+        "anchor": [
+          4,
+          3
+        ],
+        "cue": [
+          "reference",
+          "load"
+        ],
+        "plan": [
+          "bike",
+          "hip"
+        ],
+        "changedPlan": [
+          "bike",
+          "hip"
+        ],
+        "others": [],
+        "counts": [
+          5,
+          4
+        ]
+      },
+      {
+        "id": "regular|new|13|muscle||true|hip|reps|earlier|15",
+        "anchor": [
+          4,
+          3
+        ],
+        "cue": [
+          "reference",
+          "reps"
+        ],
+        "plan": [
+          "bike",
+          "hip"
+        ],
+        "changedPlan": [
+          "bike",
+          "hip"
+        ],
+        "others": [],
+        "counts": [
+          5,
+          4
+        ]
+      },
+      {
+        "id": "beginner|new|10|muscle||true|press|reps|no|120",
+        "anchor": [
+          3,
+          2
+        ],
+        "cue": [
+          "reference",
+          "reps"
+        ],
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "leg",
+          "legext",
+          "hip",
+          "lyingham",
+          "calf",
+          "pal"
+        ],
+        "changedPlan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "leg",
+          "legext",
+          "hip",
+          "lyingham",
+          "calf",
+          "pal"
+        ],
+        "others": [],
+        "counts": [
+          22,
+          21
+        ]
+      },
+      {
+        "id": "beginner|new|10|muscle||true|press|easyTop|no|120",
+        "anchor": [
+          3,
+          2
+        ],
+        "cue": [
+          "reference",
+          "load"
+        ],
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "leg",
+          "legext",
+          "hip",
+          "lyingham",
+          "calf",
+          "pal"
+        ],
+        "changedPlan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "leg",
+          "legext",
+          "hip",
+          "lyingham",
+          "calf",
+          "pal"
+        ],
+        "others": [],
+        "counts": [
+          22,
+          21
+        ]
+      },
+      {
+        "id": "beginner|new|10|muscle||true|press|unmoved|no|120",
+        "anchor": [
+          3,
+          2
+        ],
+        "cue": [
+          "reference",
+          "stable_reps"
+        ],
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "leg",
+          "legext",
+          "hip",
+          "lyingham",
+          "calf",
+          "pal"
+        ],
+        "changedPlan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "leg",
+          "legext",
+          "hip",
+          "lyingham",
+          "calf",
+          "pal"
+        ],
+        "others": [],
+        "counts": [
+          22,
+          21
+        ]
+      }
+    ]
+  },
+  "native": {
+    "baseline": {
+      "version": "316746d85371d7402c496e94766d5f23858485e3d2ee6134058dd3ab9939643f",
+      "rows": [
+        {
+          "name": "other-cycle",
+          "kind": "upperB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+          "preview": "reference",
+          "active": "load",
+          "nativePreview": "TON REPÈRE · Lat Pulldown · tirage verticalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Tes deux séances comparables ont été faciles en haut de la fourchette. Si tu utilises le même appareil et que la technique reste bonne, tu peux essayer le plus petit incrément. Sinon, garde ta charge.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "rest-changed",
+          "kind": "upperB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Le temps de repos prévu a changé sur ce mouvement. Retrouve tes repères avec ta charge habituelle si elle reste maîtrisée.",
+          "preview": "reference",
+          "active": "load",
+          "nativePreview": "TON REPÈRE · Lat Pulldown · tirage verticalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Garde ta charge tant que les répétitions ou la technique ne sont pas stables.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "missing-dose",
+          "kind": "upperB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+          "preview": "reference",
+          "active": "load",
+          "nativePreview": "TON REPÈRE · Lat Pulldown · tirage verticalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Garde ta charge tant que les répétitions ou la technique ne sont pas stables.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "lower-B-double-reps",
+          "kind": "lowerB",
+          "sets": 4,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Leg Press · presse à cuissesPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "protection": null,
+          "nextA": {
+            "actualB": {
+              "kind": "lowerB",
+              "reps": [
+                10,
+                10,
+                10,
+                10
+              ],
+              "dose": {
+                "sets": 4,
+                "rest": 90,
+                "reps": "8–12",
+                "minutes": 11,
+                "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+              }
+            },
+            "upper": "upperA",
+            "kind": "lowerA",
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "legext",
+              "adduct",
+              "calf"
+            ],
+            "slot": 13,
+            "caps": {
+              "glutes": {
+                "before": 5.5,
+                "slot": 4.5,
+                "cap": 12
+              },
+              "hamstrings": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              },
+              "quads": {
+                "before": 6,
+                "slot": 6,
+                "cap": 12
+              },
+              "adductors": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              },
+              "calves": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              }
+            },
+            "dose": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          }
+        },
+        {
+          "name": "lower-B-load-cue",
+          "kind": "lowerB",
+          "sets": 4,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Leg Press · presse à cuissesPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "protection": null,
+          "nextA": {
+            "actualB": {
+              "kind": "lowerB",
+              "reps": [
+                12,
+                12,
+                12,
+                12
+              ],
+              "dose": {
+                "sets": 4,
+                "rest": 90,
+                "reps": "8–12",
+                "minutes": 11,
+                "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+              }
+            },
+            "upper": "upperA",
+            "kind": "lowerA",
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "legext",
+              "adduct",
+              "calf"
+            ],
+            "slot": 13,
+            "caps": {
+              "glutes": {
+                "before": 5.5,
+                "slot": 4.5,
+                "cap": 12
+              },
+              "hamstrings": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              },
+              "quads": {
+                "before": 6,
+                "slot": 6,
+                "cap": 12
+              },
+              "adductors": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              },
+              "calves": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              }
+            },
+            "dose": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          }
+        },
+        {
+          "name": "lower-A-plateau",
+          "kind": "lowerA",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Tes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "preview": "stable_reps",
+          "active": "stable_reps",
+          "nativePreview": "TON REPÈRE · Hip Thrust · poussée de hanchesTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "exerciseText": "Tes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "lower-A-plateau-now-easy",
+          "kind": "lowerA",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Tes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer 11 répétitions avec la même charge. Rien n’est imposé.",
+          "preview": "reps",
+          "active": "stable_reps",
+          "nativePreview": "TON REPÈRE · Hip Thrust · poussée de hanchesTes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer 11 répétitions avec la même charge. Rien n’est imposé.",
+          "exerciseText": "Tes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "beginner-sport-set-independence",
+          "kind": "fullB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Lat Pulldown · tirage verticalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "regular-prefers-two",
+          "kind": "upperB",
+          "sets": 2,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "0",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Lat Pulldown · tirage verticalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Commence léger, garde 3–4 répétitions en réserve. Garde 2–3 répétitions en réserve, sans dégrader la technique.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "beginner-prefers-three",
+          "kind": "fullA",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "0",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Commence léger, garde 3–4 répétitions en réserve. Apprends le mouvement : garde 3–4 répétitions en réserve.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "moved-and-partial",
+          "kind": "lowerB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Leg Press · presse à cuissesPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "moved-and-hard-in-workout",
+          "kind": "lowerB",
+          "sets": 4,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Leg Press · presse à cuissesPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "protection": {
+            "state": "reference",
+            "text": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables."
+          },
+          "nextA": null
+        },
+        {
+          "name": "pain-stops-current-exercise",
+          "kind": "lowerB",
+          "sets": 4,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Leg Press · presse à cuissesPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "protection": {
+            "state": "unavailable",
+            "partial": true,
+            "k": "hip",
+            "skips": {
+              "k": "hip",
+              "reason": "pain",
+              "note": "Douleur ou inconfort",
+              "completed": 0,
+              "date": 1771265701000
+            },
+            "dosesUnchanged": true
+          },
+          "nextA": null
+        }
+      ]
+    },
+    "candidate": {
+      "version": "3ba4baa6325327dbbb1a4dbafc3dc13961da538fe755a5c904d7e35f5d080a27",
+      "rows": [
+        {
+          "name": "other-cycle",
+          "kind": "upperB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Lat Pulldown · tirage verticalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Prends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "rest-changed",
+          "kind": "upperB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Le temps de repos prévu a changé sur ce mouvement. Retrouve tes repères avec ta charge habituelle si elle reste maîtrisée.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Lat Pulldown · tirage verticalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Le temps de repos prévu a changé sur ce mouvement. Retrouve tes repères avec ta charge habituelle si elle reste maîtrisée.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "missing-dose",
+          "kind": "upperB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Lat Pulldown · tirage verticalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Prends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "lower-B-double-reps",
+          "kind": "lowerB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": true,
+          "prefilled": "30",
+          "cue": "Si le mouvement reste propre, essaie 11 répétitions avec la même charge. Rien n’est imposé.",
+          "preview": "reps",
+          "active": "reps",
+          "nativePreview": "TON REPÈRE · Hip Thrust · poussée de hanchesSi le mouvement reste propre, essaie 11 répétitions avec la même charge. Rien n’est imposé.",
+          "exerciseText": "Si le mouvement reste propre, essaie 11 répétitions avec la même charge. Rien n’est imposé.",
+          "protection": null,
+          "nextA": {
+            "actualB": {
+              "kind": "lowerB",
+              "reps": [
+                10,
+                10,
+                10
+              ],
+              "dose": {
+                "sets": 3,
+                "rest": 90,
+                "reps": "8–12",
+                "minutes": 9,
+                "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique.",
+                "doubleProgressionPriority": true
+              }
+            },
+            "upper": "upperA",
+            "kind": "lowerA",
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "legext",
+              "adduct",
+              "calf"
+            ],
+            "slot": 13,
+            "caps": {
+              "glutes": {
+                "before": 4.5,
+                "slot": 4.5,
+                "cap": 12
+              },
+              "hamstrings": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              },
+              "quads": {
+                "before": 6,
+                "slot": 6,
+                "cap": 12
+              },
+              "adductors": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              },
+              "calves": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              }
+            },
+            "dose": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique.",
+              "doubleProgressionPriority": true
+            }
+          }
+        },
+        {
+          "name": "lower-B-load-cue",
+          "kind": "lowerB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": true,
+          "prefilled": "30",
+          "cue": "Tes deux séances comparables ont été faciles en haut de la fourchette. Si tu utilises le même appareil et que la technique reste bonne, tu peux essayer le plus petit incrément. Sinon, garde ta charge.",
+          "preview": "load",
+          "active": "load",
+          "nativePreview": "TON REPÈRE · Hip Thrust · poussée de hanchesTes deux séances comparables ont été faciles en haut de la fourchette. Si tu utilises le même appareil et que la technique reste bonne, tu peux essayer le plus petit incrément. Sinon, garde ta charge.",
+          "exerciseText": "Tes deux séances comparables ont été faciles en haut de la fourchette. Si tu utilises le même appareil et que la technique reste bonne, tu peux essayer le plus petit incrément. Sinon, garde ta charge.",
+          "protection": null,
+          "nextA": {
+            "actualB": {
+              "kind": "lowerB",
+              "reps": [
+                12,
+                12,
+                12
+              ],
+              "dose": {
+                "sets": 3,
+                "rest": 90,
+                "reps": "8–12",
+                "minutes": 9,
+                "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique.",
+                "doubleProgressionPriority": true
+              }
+            },
+            "upper": "upperA",
+            "kind": "lowerA",
+            "plan": [
+              "bike",
+              "hip",
+              "ham",
+              "leg",
+              "legext",
+              "adduct",
+              "calf"
+            ],
+            "slot": 13,
+            "caps": {
+              "glutes": {
+                "before": 4.5,
+                "slot": 5.5,
+                "cap": 12
+              },
+              "hamstrings": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              },
+              "quads": {
+                "before": 6,
+                "slot": 6,
+                "cap": 12
+              },
+              "adductors": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              },
+              "calves": {
+                "before": 3,
+                "slot": 3,
+                "cap": 12
+              }
+            },
+            "dose": {
+              "sets": 4,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 11,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          }
+        },
+        {
+          "name": "lower-A-plateau",
+          "kind": "lowerA",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Tes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "preview": "stable_reps",
+          "active": "stable_reps",
+          "nativePreview": "TON REPÈRE · Hip Thrust · poussée de hanchesTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "exerciseText": "Tes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "lower-A-plateau-now-easy",
+          "kind": "lowerA",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Tes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer 11 répétitions avec la même charge. Rien n’est imposé.",
+          "preview": "reps",
+          "active": "reps",
+          "nativePreview": "TON REPÈRE · Hip Thrust · poussée de hanchesTes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer 11 répétitions avec la même charge. Rien n’est imposé.",
+          "exerciseText": "Tes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer 11 répétitions avec la même charge. Rien n’est imposé.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "beginner-sport-set-independence",
+          "kind": "fullB",
+          "sets": 2,
+          "range": "8–12",
+          "rest": 90,
+          "marked": true,
+          "prefilled": "30",
+          "cue": "Tes deux séances comparables ont été faciles en haut de la fourchette. Si tu utilises le même appareil et que la technique reste bonne, tu peux essayer le plus petit incrément. Sinon, garde ta charge.",
+          "preview": "load",
+          "active": "load",
+          "nativePreview": "TON REPÈRE · Chest Press · pectorauxTes deux séances comparables ont été faciles en haut de la fourchette. Si tu utilises le même appareil et que la technique reste bonne, tu peux essayer le plus petit incrément. Sinon, garde ta charge.",
+          "exerciseText": "Tes deux séances comparables ont été faciles en haut de la fourchette. Si tu utilises le même appareil et que la technique reste bonne, tu peux essayer le plus petit incrément. Sinon, garde ta charge.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "regular-prefers-two",
+          "kind": "upperB",
+          "sets": 2,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "0",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Lat Pulldown · tirage verticalPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Commence léger, garde 3–4 répétitions en réserve. Garde 2–3 répétitions en réserve, sans dégrader la technique.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "beginner-prefers-three",
+          "kind": "fullA",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "0",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Commence léger, garde 3–4 répétitions en réserve. Apprends le mouvement : garde 3–4 répétitions en réserve.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "moved-and-partial",
+          "kind": "lowerB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": false,
+          "prefilled": "30",
+          "cue": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "preview": "reference",
+          "active": "reference",
+          "nativePreview": "TON REPÈRE · Leg Press · presse à cuissesPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "exerciseText": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+          "protection": null,
+          "nextA": null
+        },
+        {
+          "name": "moved-and-hard-in-workout",
+          "kind": "lowerB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": true,
+          "prefilled": "30",
+          "cue": "Si le mouvement reste propre, essaie 11 répétitions avec la même charge. Rien n’est imposé.",
+          "preview": "reps",
+          "active": "reps",
+          "nativePreview": "TON REPÈRE · Hip Thrust · poussée de hanchesSi le mouvement reste propre, essaie 11 répétitions avec la même charge. Rien n’est imposé.",
+          "exerciseText": "Si le mouvement reste propre, essaie 11 répétitions avec la même charge. Rien n’est imposé.",
+          "protection": {
+            "state": "recover",
+            "text": "Pas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire."
+          },
+          "nextA": null
+        },
+        {
+          "name": "pain-stops-current-exercise",
+          "kind": "lowerB",
+          "sets": 3,
+          "range": "8–12",
+          "rest": 90,
+          "marked": true,
+          "prefilled": "30",
+          "cue": "Si le mouvement reste propre, essaie 11 répétitions avec la même charge. Rien n’est imposé.",
+          "preview": "reps",
+          "active": "reps",
+          "nativePreview": "TON REPÈRE · Hip Thrust · poussée de hanchesSi le mouvement reste propre, essaie 11 répétitions avec la même charge. Rien n’est imposé.",
+          "exerciseText": "Si le mouvement reste propre, essaie 11 répétitions avec la même charge. Rien n’est imposé.",
+          "protection": {
+            "state": "unavailable",
+            "partial": true,
+            "k": "hip",
+            "skips": {
+              "k": "hip",
+              "reason": "pain",
+              "note": "Douleur ou inconfort",
+              "completed": 0,
+              "date": 1771265701000
+            },
+            "dosesUnchanged": true
+          },
+          "nextA": null
+        }
+      ]
+    }
+  }
+}
