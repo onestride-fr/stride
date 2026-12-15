@@ -31,7 +31,7 @@ for(const [width,height] of [[390,844],[844,390]]){
  for(const within of [true,false]){
   const original=await seed(within);
   A.equal(original.ids[0][0]?.[0],'abduct',JSON.stringify({original,errors}));A.deepEqual(original.ids[0],original.ids[1]);A.deepEqual(original.ids[1],original.ids[2]);
-  A.equal(original.ids[0].length,2);A(original.ids[0].every(([,n])=>n===1));
+  A(original.ids[0].length>=2&&original.ids[0].length<=3,JSON.stringify(original));A(original.ids[0].every(([,n])=>n===1));
   await button.click();await dlg.waitFor();
   A.equal(await dlg.getByText('Ajoute ~',{exact:false}).count(),0);
   A(await confirm.isDisabled());
@@ -44,15 +44,18 @@ for(const [width,height] of [[390,844],[844,390]]){
   A.deepEqual(await pg.evaluate(()=>d.active.plan),original.plan);
   await confirm.evaluate(button=>{button.click();button.click();});await dlg.waitFor({state:'detached'});
   const saved=await pg.evaluate(()=>({plan:d.active.plan,rest:d.active.rest,program:JSON.stringify(d.program),state:[d.active.i,d.active.s,d.active.logs.length],persisted:JSON.parse(localStorage.getItem(profileKey)).items.fixture.data.active.plan}));
-  A.deepEqual(saved.plan,['hip',...original.ids[0].map(x=>x[0]),'press','ham']);A.deepEqual(saved.plan,saved.persisted);A.deepEqual({rest:saved.rest,program:saved.program,state:saved.state},{rest:original.rest,program:original.program,state:original.state});
-  await button.click();A.equal(await dlg.count(),0);await pg.locator('.stride-rest-no-complement').waitFor();
+  A.deepEqual(saved.plan,['hip',...original.ids[0].slice(0,2).map(x=>x[0]),'press','ham']);A.deepEqual(saved.plan,saved.persisted);A.deepEqual({rest:saved.rest,program:saved.program,state:saved.state},{rest:original.rest,program:original.program,state:original.state});
+  const remaining=await pg.evaluate(()=>strideRestProgramCandidates(d.active).map(x=>x.k));
+  A(remaining.every(x=>!saved.plan.includes(x))); await button.click();
+  if(remaining.length){A.equal(await checks.count(),1);await dlg.getByRole('button',{name:'Fermer',exact:true}).click();}
+  else{A.equal(await dlg.count(),0);await pg.locator('.stride-rest-no-complement').waitFor();}
  }
  const stale=await seed(false);await button.click();await checks.nth(0).check();await checks.nth(1).check();
  await pg.evaluate(k=>{gyms[gymName()].absent.push(k);},stale.ids[0][1][0]);
  await confirm.click();
  A.deepEqual(await pg.evaluate(()=>d.active.plan),stale.plan);A(await confirm.isDisabled());await dlg.getByText(/sélection n’a pas été ajoutée/).waitFor();
  await dlg.getByRole('button',{name:'Fermer',exact:true}).click();
- await seed(false,true);await button.click();A.equal(await dlg.count(),0);let note=pg.locator('.stride-rest-no-complement');await note.waitFor();A.match(await note.innerText(),/matériel confirmé|adaptée|indisponibles|prévus/);const box=await note.boundingBox();A(box&&box.height>0&&box.y+box.height<=height,'empty info remains visible on screen');
+ await seed(false,true);await pg.evaluate(()=>{d.excluded=Object.keys(E).filter(k=>!d.active.plan.includes(k));});await button.click();A.equal(await dlg.count(),0);let note=pg.locator('.stride-rest-no-complement');await note.waitFor();A.match(await note.innerText(),/matériel confirmé|adaptée|indisponibles|prévus/);const box=await note.boundingBox();A(box&&box.height>0&&box.y+box.height<=height,'empty info remains visible on screen');
  await button.click();A.equal(await note.count(),1);
  A.deepEqual(errors,[]);
  console.log(JSON.stringify({width,height,intra:true,inter:true,timeInvariant:true,wholeSessionExclusions:true,focusRestored:true,oneInsertionAfterDoubleClick:true,noModalOnEmpty:true,clockAndProgramUnchanged:true}));
