@@ -939,7 +939,7 @@ const variants={
  'sapphire-f:mobilityHip':{"file":"sapphire-f-mobilityHip-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:overheadtri':{"file":"sapphire-f-overheadtri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:pal':{"file":"sapphire-f-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
- 'sapphire-f:reverse-lunge':{"file":"sapphire-f-reverse-lunge-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude.","oppositeFile":"sapphire-f-reverse-lunge-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
+ 'sapphire-f:reverse-lunge':{"file":"sapphire-f-reverse-lunge-r1.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Fente arrière : la position debout sépare les côtés A et B dans la comparaison et dans la boucle.","oppositeFile":"sapphire-f-reverse-lunge-opposite-r2.webp","labels":["Centre","Côté A","Côté B"],"compareOrder":[1,0,2]},
  'sapphire-f:seatedcalf':{"file":"sapphire-f-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:sideplank':{"file":"sapphire-f-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:split-squat':{"file":"sapphire-f-split-squat-r1.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude.","oppositeFile":"sapphire-f-split-squat-opposite-r2.webp","labels":["Départ côté A","Côté A","Côté B","Centre"],"centreFile":"sapphire-f-split-squat-centre-r3.webp"},
@@ -1810,12 +1810,16 @@ export function mount(panel,{future=false}={}){
    const width=v.width??1440,height=v.height??720;
    const requestedPlay='playSequence' in v;
    const customPlay=requestedPlay&&validFourPosePlay(v);
-   const compareOrder=customPlay&&v.centreFile?[3,0,1,2]:undefined;
+   const optionOrder=customPlay&&v.centreFile?[3,0,1,2]:undefined;
+   const requestedCompare=v.compareOrder;
+   const comparisonOnly=Array.isArray(requestedCompare)&&requestedCompare.length===count
+    &&keys.every((_,i)=>requestedCompare.includes(i))?requestedCompare:undefined;
+   const compareOrder=optionOrder??comparisonOnly;
    const defaultPose=customPlay?keys[v.playSequence[0]]:'left';
    if(!keys.includes(pose)&&pose!=='both')pose=defaultPose;
    const framed=makeExerciseFrames({src:'./exercise-images/'+v.file,width,height,count:sourceCount,lockBaseFrom:v.lockBaseFrom,sideASrc:v.sideAFile?'./exercise-images/'+v.sideAFile:undefined,oppositeSrc:v.oppositeFile?'./exercise-images/'+v.oppositeFile:undefined,centreSrc:v.centreFile?'./exercise-images/'+v.centreFile:undefined,compareOrder});
    frame.append(framed.svg);
-   const options=count===1?[]:[...(compareOrder||keys.map((_,i)=>i)).map(i=>[keys[i],v.labels?.[i]||names[i]]),['both','Comparer']];
+   const options=count===1?[]:[...(optionOrder||keys.map((_,i)=>i)).map(i=>[keys[i],v.labels?.[i]||names[i]]),['both','Comparer']];
    const selectPose=()=>{
     if(!keys.includes(pose)&&(pose!=='both'||count===1))pose=defaultPose;
     frame.dataset.pose=pose;framed.select(pose==='both'?null:Math.max(keys.indexOf(pose),0));
