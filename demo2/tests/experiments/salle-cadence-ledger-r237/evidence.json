@@ -1,0 +1,854 @@
+{
+  "b60": [
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "pal"
+      ],
+      "sets": 19,
+      "minutes": 59,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "lat",
+        "shoulder",
+        "tri",
+        "leg",
+        "hip"
+      ],
+      "sets": 19,
+      "minutes": 59,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "row",
+        "leg",
+        "ham",
+        "pal"
+      ],
+      "sets": 19,
+      "minutes": 59,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "lat",
+        "leg",
+        "pal"
+      ],
+      "sets": 14,
+      "minutes": 44,
+      "press": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": null,
+      "notes": [
+        "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+      ]
+    }
+  ],
+  "c60": [
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "pal"
+      ],
+      "sets": 19,
+      "minutes": 59,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "lat",
+        "shoulder",
+        "leg",
+        "hip"
+      ],
+      "sets": 18,
+      "minutes": 57,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": {
+        "sets": 2,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 6,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "notes": [
+        "Après la presse pectorale du premier jour, les écartés à la machine complètent le travail des pectoraux. Ta presse et tes autres mouvements repères restent ; démarre sans reprendre la charge d’un autre poste."
+      ]
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "row",
+        "leg",
+        "ham",
+        "pal"
+      ],
+      "sets": 19,
+      "minutes": 59,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "lat",
+        "tri",
+        "leg",
+        "pal"
+      ],
+      "sets": 17,
+      "minutes": 52,
+      "press": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": null,
+      "notes": [
+        "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+      ]
+    }
+  ],
+  "b75": [
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "hip",
+        "pal"
+      ],
+      "sets": 22,
+      "minutes": 68,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "lat",
+        "shoulder",
+        "tri",
+        "leg",
+        "hip",
+        "pal"
+      ],
+      "sets": 22,
+      "minutes": 68,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "row",
+        "ham",
+        "legext",
+        "calf",
+        "pal"
+      ],
+      "sets": 23,
+      "minutes": 68,
+      "press": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "lat",
+        "leg",
+        "hip",
+        "lyingham",
+        "pal"
+      ],
+      "sets": 22,
+      "minutes": 67,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "notes": [
+        "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+      ]
+    }
+  ],
+  "c75": [
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "hip",
+        "pal"
+      ],
+      "sets": 22,
+      "minutes": 68,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "lat",
+        "shoulder",
+        "leg",
+        "hip",
+        "pal"
+      ],
+      "sets": 21,
+      "minutes": 66,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": {
+        "sets": 2,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 6,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "notes": [
+        "Après la presse pectorale du premier jour, les écartés à la machine complètent le travail des pectoraux. Ta presse et tes autres mouvements repères restent ; démarre sans reprendre la charge d’un autre poste.",
+        "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+      ]
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "row",
+        "ham",
+        "legext",
+        "calf",
+        "pal"
+      ],
+      "sets": 23,
+      "minutes": 68,
+      "press": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "lat",
+        "tri",
+        "leg",
+        "hip",
+        "lyingham",
+        "pal"
+      ],
+      "sets": 25,
+      "minutes": 75,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "notes": []
+    }
+  ],
+  "f90": [
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "row",
+        "curl",
+        "leg",
+        "legext",
+        "ham",
+        "hip",
+        "pal"
+      ],
+      "sets": 28,
+      "minutes": 84,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "lat",
+        "shoulder",
+        "tri",
+        "leg",
+        "hip",
+        "lyingham",
+        "pal"
+      ],
+      "sets": 28,
+      "minutes": 84,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "notes": []
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "row",
+        "ham",
+        "calf",
+        "adduct",
+        "pal"
+      ],
+      "sets": 23,
+      "minutes": 68,
+      "press": {
+        "sets": 4,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 11,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "notes": [
+        "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+      ]
+    },
+    {
+      "kind": null,
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "pec",
+        "lat",
+        "leg",
+        "legext",
+        "hip",
+        "pal"
+      ],
+      "sets": 22,
+      "minutes": 67,
+      "press": {
+        "sets": 3,
+        "rest": 90,
+        "reps": "8–12",
+        "minutes": 9,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "notes": [
+        "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+      ]
+    }
+  ],
+  "rf": [
+    {
+      "kind": "fullA",
+      "marker": "full-strength-rotation-v1",
+      "pv": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ],
+      "sets": 13,
+      "minutes": 43,
+      "press": {
+        "sets": 3,
+        "rest": 120,
+        "reps": "6–8",
+        "minutes": 10,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": "fullB",
+      "marker": "full-strength-rotation-v1",
+      "pv": [
+        "bike",
+        "lat",
+        "press",
+        "leg",
+        "hip"
+      ],
+      "sets": 13,
+      "minutes": 44,
+      "press": {
+        "sets": 3,
+        "rest": 120,
+        "reps": "6–8",
+        "minutes": 10,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": "fullA",
+      "marker": "full-strength-rotation-v1",
+      "pv": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ],
+      "sets": 13,
+      "minutes": 43,
+      "press": {
+        "sets": 3,
+        "rest": 120,
+        "reps": "6–8",
+        "minutes": 10,
+        "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": "fullB",
+      "marker": "full-strength-rotation-v1",
+      "pv": [
+        "bike",
+        "shoulder",
+        "tri",
+        "pal"
+      ],
+      "sets": 10,
+      "minutes": 31,
+      "press": null,
+      "pec": null,
+      "notes": [
+        "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+      ]
+    },
+    {
+      "kind": "fullA",
+      "marker": "full-strength-rotation-v1",
+      "pv": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ],
+      "sets": 13,
+      "minutes": 43,
+      "press": {
+        "sets": 3,
+        "rest": 120,
+        "reps": "6–8",
+        "minutes": 10,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": "fullB",
+      "marker": "full-strength-rotation-v1",
+      "pv": [
+        "bike",
+        "lat",
+        "press",
+        "leg",
+        "hip"
+      ],
+      "sets": 13,
+      "minutes": 44,
+      "press": {
+        "sets": 3,
+        "rest": 120,
+        "reps": "6–8",
+        "minutes": 10,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": null,
+      "notes": []
+    }
+  ],
+  "rn": [
+    {
+      "kind": "fullA",
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ],
+      "sets": 13,
+      "minutes": 43,
+      "press": {
+        "sets": 3,
+        "rest": 120,
+        "reps": "8–10",
+        "minutes": 10,
+        "intensity": "Technique d’abord : choisis une résistance maîtrisée et garde une marge. Les séries restent celles du programme.",
+        "techniqueIntro": true
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": "fullB",
+      "marker": null,
+      "pv": [
+        "bike",
+        "lat",
+        "press",
+        "leg",
+        "hip"
+      ],
+      "sets": 13,
+      "minutes": 44,
+      "press": {
+        "sets": 3,
+        "rest": 120,
+        "reps": "8–10",
+        "minutes": 10,
+        "intensity": "Technique d’abord : choisis une résistance maîtrisée et garde une marge. Les séries restent celles du programme.",
+        "techniqueIntro": true
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": "fullA",
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ],
+      "sets": 13,
+      "minutes": 43,
+      "press": {
+        "sets": 3,
+        "rest": 120,
+        "reps": "6–8",
+        "minutes": 10,
+        "intensity": "Tu retrouves la plage de force sur cet exercice. Garde une charge maîtrisée ; aucune hausse n’est imposée.",
+        "techniqueHandoff": true
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": "fullA",
+      "marker": null,
+      "pv": [
+        "bike",
+        "curl",
+        "ham",
+        "pal"
+      ],
+      "sets": 10,
+      "minutes": 30,
+      "press": null,
+      "pec": null,
+      "notes": [
+        "Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage."
+      ]
+    },
+    {
+      "kind": "fullB",
+      "marker": null,
+      "pv": [
+        "bike",
+        "lat",
+        "press",
+        "shoulder",
+        "leg"
+      ],
+      "sets": 13,
+      "minutes": 44,
+      "press": {
+        "sets": 3,
+        "rest": 120,
+        "reps": "6–8",
+        "minutes": 10,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": null,
+      "notes": []
+    },
+    {
+      "kind": "fullA",
+      "marker": null,
+      "pv": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ],
+      "sets": 13,
+      "minutes": 43,
+      "press": {
+        "sets": 3,
+        "rest": 120,
+        "reps": "6–8",
+        "minutes": 10,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "pec": null,
+      "notes": []
+    }
+  ]
+}
