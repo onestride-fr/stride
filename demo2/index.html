@@ -6606,7 +6606,7 @@ function strideRestComplementScores(a,p){
  const trainingRegion=focused&&new Set(focus.map(region)).size===1?region(focus[0]):region(anchor);
  return k=>{
   const m=muscleFor(k);
-  if(!m||region(m)!==trainingRegion)return 0;
+  if(!m||region(m)!==trainingRegion||focused&&focus.length===1&&!focus.includes(m))return 0;
   if(m===anchor)return 300;
   if(focused&&focus.includes(m)&&weights.has(m))return 220;
   // A different prime mover must account for >=30% of original strength dose.
