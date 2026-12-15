@@ -24,3 +24,4 @@ for(const f of names){
 console.log('Coach Démo : '+entries.length+' fiches et '+names.length+' WebP approuvés, présents et exacts.');
 
 if(fs.existsSync(path.join(root,'stride-exercise-avatar-approved-pair.js')))require('./approved-art-pair.cjs');
+if(fs.existsSync(path.join(root,"stride-exercise-avatar-approved-viren.js")))require("./approved-art-viren.cjs");
