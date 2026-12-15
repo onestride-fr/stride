@@ -1,0 +1,176 @@
+=== coach-safety
+Coach safety : 216 formulations et variantes, 4 cas limites, 5 vérifications d’intégration statique.
+{"total":26,"errors":[]}
+Coach bilan : 8 formulations, 3 cas historiques/explicites, 2 vérifications de branchement.
+{"total":33,"errors":[]}
+Coach mouvement : 16 formulations × 2 actions, deux parcours de reprise liés, notes anciennes inchangées.
+Coach remplacement : 17 paires vérifiées dans les deux sens, filtre unique de format et de sécurité.
+Coach historique : 11 cas de signal relus sans écrire, volume, charge et endurance raccordés.
+Coach rythme libre : 30 formulations et clic obsolète vérifiés.
+Coach repos : 13 cas avec historique comparable, effort difficile et plafond.
+Coach récupération passée : éligibilité, écriture limitée et compteur sans faux journal.
+Coach santé : 28 négations et exceptions locales plus 2 vérifications de priorité.
+Coach compatibilité : 128 révisions de séance reconnues, futures et états malformés refusés.
+18 formulations et 455 dates synthétiques, zone Europe/Paris
+22 formulations contrastées et 3 vérifications de priorité.
+50 échéances ou absences d’échéance vérifiées, Europe/Paris
+16 dossiers récents, 0 écarts ; zéro série inventée.
+Coach vigilance : 141 formulations utiles, 0 écarts sur mots, nuances ou orientation ; quatre garde-fous ciblés.
+Vigilance oppression et respiration : 112 contrôles, 0 écarts.
+Vigilance autour de minuit : 16 contrôles, y compris reprise de la même séance.
+Coach partage : 7 scénarios santé et matériel, vérification commune au lancement et à l’aperçu.
+Coach dérobement et blocage articulaire : 29 formulations contrastées et cache d’amorçage vérifié.
+Coach IA locale : délai, réponse périmée, édition, requête unique et erreur simulés.
+=== coach-progression
+Coach progression : 13 cas et régression de navigation vérifiés.
+Coach volume : 12 cas de comparaison vérifiés.
+Coach durée : 16 combinaisons bilatéral / deux côtés comparées, cas sans série validé.
+{"total":32,"failures":0,"results":[{"name":"first","expected":20,"actual":20,"pass":true},{"name":"baseline-beginner","expected":15,"actual":15,"pass":true},{"name":"single overtime 20→42","expected":20,"actual":20,"pass":true},{"name":"two comparable","expected":22,"actual":22,"pass":true},{"name":"last done prior contextual lower","expected":20,"actual":20,"pass":true},{"name":"ready status caution","expected":20,"actual":20,"pass":true},{"name":"recent high fatigue","expected":20,"actual":20,"pass":true},{"name":"hold at consolidation","expected":20,"actual":20,"pass":true},{"name":"two on same day","expected":20,"actual":20,"pass":true},{"name":"last same day hard stays hard","expected":17,"actual":17,"pass":true},{"name":"reduce after poor tolerance","expected":17,"actual":17,"pass":true},{"name":"interruption 25 days","expected":20,"actual":20,"pass":true},{"name":"interruption between comparables","expected":20,"actual":20,"pass":true},{"name":"other venue","expected":20,"actual":20,"pass":true},{"name":"log venue overrides session","expected":20,"actual":20,"pass":true},{"name":"other modality","expected":20,"actual":20,"pass":true},{"name":"other program","expected":20,"actual":20,"pass":true},{"name":"future history","expected":20,"actual":20,"pass":true},{"name":"incomplete","expected":20,"actual":20,"pass":true},{"name":"shortened","expected":20,"actual":20,"pass":true},{"name":"partial timer","expected":20,"actual":20,"pass":true},{"name":"actual too short","expected":20,"actual":20,"pass":true},{"name":"one-second rounding","expected":22,"actual":22,"pass":true},{"name":"no planned target","expected":20,"actual":20,"pass":true},{"name":"pain flagged","expected":20,"actual":20,"pass":true},{"name":"once","expected":20,"actual":20,"pass":true},{"name":"supplemental","expected":20,"actual":20,"pass":true},{"name":"self reported","expected":20,"actual":20,"pass":true},{"name":"duplicated timed row","expected":20,"actual":20,"pass":true},{"name":"beginner cap","expected":30,"actual":30,"pass":true},{"name":"maximum single increase","expected":43,"actual":43,"pass":true},{"name":"all days different, current expected model","expected":30,"actual":30,"pass":true}]}
+6 interruptions ciblées ; 0 écarts.
+Coach force : garde-fous de démarrage, de continuité et d’arrêt validés.
+Coach progression : 13 historiques avec interruptions ; 0 écarts charge/répétitions, 0 écarts volume.
+Coach complément sportif : 14 cas et vérification des garde-fous du budget.
+Coach randonnée : 20 critères, appui confirmé et budget des deux côtés.
+Coach randonnée Maison : 14 cas et garde de récupération.
+Coach répétitions : 6 dossiers × 4 vérifications (conseil, repos, rappel par série, volume), aucune écriture.
+Coach série supplémentaire : 6 dossiers santé sans modification, durée des deux côtés et prescription d’origine préservée.
+Coach substitution : temps par côté, format, étapes et ancien journal vérifiés.
+Coach consignes par côté : 7 libellés, dont action douleur explicite.
+Coach bilan de cycle : 10 vérifications de périmètre, dose, récupération et intégrité.
+Coach clarté : noms sportifs, reprise des réglages et limites du bilan vérifiés.
+Coach explication préparation sportive : 10 contrôles sur le cardio réel et les limites.
+Coach cardio Maison : 19 dossiers guidés, 0 écart(s) de comparabilité ou d’adaptation.
+Coach sans appareil : 15 limites (durée, matériel, niveau, discipline et éligibilité).
+Coach rythme Endurance Maison : 7 fréquences sur 3 semaines, exemptions et non-régression renforcement.
+16 contrôles de saisie : cible, mémoire et séances existantes.
+Force Maison : 24 contrôles de niveau, charges déclarées, budget et exemptions.
+Prévision Maison : 17 contrôles du calendrier, bilans et restrictions.
+Coach PPL : 14 vérifications du placement des priorités, de la continuité et du filtre de matériel.
+Coach explication : 8 plans synthétiques, couverture directe, indirecte et absente.
+Coach jambes A/B : 15 critères de périmètre et de continuité des mouvements.
+Coach 5 créneaux : 30 vérifications de périmètre, équipement, état et structure enregistrée.
+Coach semaine PPL : 11 contrôles d’affichage de la cause, sans modification de plan.
+Coach durée : 34 formulations, créneaux, négations et ambiguïtés.
+Coach sangles Maison : 19 contrôles du matériel, âge, priorité, prudence et niveau.
+Coach semaine visible : 13 contrôles des créneaux restants.
+Coach Démo : 112 fiches et 102 WebP approuvés, présents et exacts.
+Sylva + Noctis : 224 fiches, 218 WebP du commit Lab exact et révisions actives verrouillées.
+Viren et Vespera : 224 fiches, 219 objets vérifiés, 97 réutilisés et 122 copie(s) locale(s). Montée sur step : quatre poses, huit étapes exactes.
+Azura : 112 fiches, 110 images exactes; step r4 depuis le sol et fente r3 avec retour au centre.
+Coach fente Maison : amorçage isolé, 14 contrôles de périmètre et de compatibilité.
+Coach PPL barre confirmée : 21 contrôles d’isolation, matériel, niveau et couverture.
+Coach mémoire de salle : 16 cas de repère local, autre salle, machine et séance déjà commencée.
+Coach retour après interruption : 14 cas comparés sans réécriture, y compris le seuil, 0 kg et l’assistance.
+Coach contrepoids : 34 assertions sur dose comparable, repos, douleur et mémoire de version.
+Coach rythme Maison : 120 positions perte de masse grasse et 18 contrôles de périmètre.
+Coach objectif préserver les muscles : 21 formulations, priorité, renforcement, ambiguïtés et sécurité.
+Coach vidéo guidée : 18 durées déclarées et 12 contrôles du passage sans crédit.
+Coach repères stables : 25 historiques, garde-fous et séries conseillées.
+Coach Maison mixte : 16 cas de durée, formats, séparation des modes et catalogue inchangé.
+Coach comparaison : 15 cas de prescriptions passées et de priorité sécurité.
+Coach volume : 13 historiques du même cycle et témoins incompatibles.
+Coach déclarations postopératoires : 35 formulations contrastées ; 0 écarts.
+Coach rythme et durée liés : 25 formulations contrastées ; 0 écarts.
+Coach cardio en salle : 21 contrôles de préférence confirmée, sécurité et explication.
+Coach kickbacks : 16 contrôles sur le côté, le temps, les anciennes doses et les remplacements.
+Coach chutes et équilibre : 43 entrées contrastées, 0 écarts.
+Coach progression après sport : 26 garde-fous sur groupe sollicité, effort déclaré et compatibilité.
+Coach séance haut du corps après endurance jambes : 23 contrôles d’isolation.
+Coach rôles avancés du haut du corps : 23 contrôles d’isolation, repères et équipements confirmés.
+Coach Maison : cadence, deux régions, alternance, mouvement réel et compatibilité.
+Coach indice personnel : séances programme, ponctuelles, partagées, seuil et historique en lecture seule.
+Coach Maison mixte ciblé : 20 contrôles du bloc, de la réserve et du repli classique.
+Coach Salle : frontière de quatre heures, cible directe, choix conservateurs et témoins.
+Coach Salle : stratégie automatique avant premier départ, pas de réécriture après un premier essai.
+Coach corps entier : alternance sur deux semaines, repères, niveau et exclusions.
+Coach deux créneaux : dernière séance attendue, travail de genou effectivement journalisé et priorité sans réécriture.
+Coach séries facultatives : défaut inchangé, tiers de séance borné, sécurité et reprise.
+48 checks; source candidate
+=== coach-force
+Coach Force Salle : 71 assertions directes, branchement et cache vérifiés.
+Repère Force : 14 assertions d’ordre, groupement, cadrage et non-mutation.
+Repère Force par série : 16 contrôles du rang, de la dose, du poste et de non-mutation.
+=== coach-force-rotation
+Cadence : 2 témoins stables, 16 retours au contrôle prudent.
+=== coach-complementary-phase
+Phases complémentaires : 18 contrôles de périmètre, journal et non-régression des exercices principaux.
+=== coach-salle-paired
+{
+  "novice": [
+    {
+      "k": "press",
+      "sets": 3,
+      "rest": 120,
+      "reps": "8–12",
+      "minutes": 10,
+      "optional": false,
+      "techniqueGuidance": true
+    },
+    {
+      "k": "fly",
+      "sets": 2,
+      "rest": 60,
+      "reps": "10–15",
+      "minutes": 5,
+      "optional": false
+    },
+    {
+      "k": "curl",
+      "sets": 2,
+      "rest": 60,
+      "reps": "10–15",
+      "minutes": 5,
+      "optional": false
+    }
+  ],
+  "regular": [
+    {
+      "k": "press",
+      "sets": 3,
+      "rest": 120,
+      "reps": "8–12",
+      "minutes": 10,
+      "optional": false
+    },
+    {
+      "k": "fly",
+      "sets": 2,
+      "rest": 60,
+      "reps": "10–15",
+      "minutes": 5,
+      "optional": false
+    },
+    {
+      "k": "curl",
+      "sets": 2,
+      "rest": 60,
+      "reps": "10–15",
+      "minutes": 5,
+      "optional": false
+    }
+  ],
+  "short": [
+    {
+      "k": "press",
+      "sets": 2,
+      "rest": 120,
+      "reps": "8–12",
+      "minutes": 7,
+      "optional": false
+    },
+    {
+      "k": "fly",
+      "sets": 2,
+      "rest": 60,
+      "reps": "10–15",
+      "minutes": 5,
+      "optional": false
+    }
+  ]
+}
+=== coach-salle-movement-guidance
+Pass: row/lat guides; per-movement and location; 35 days and multi-year repeat; incomplete and future history; no inferred level; force handoff separate.
+=== coach-salle-replacement-guidance
+PASS: exercise substitution removes only flagged original cue and flag; original unchanged, RPE/recovery, Force fallback and remaining dose preserved.
+PASS cold-gym current resolution: read-only, real identity/date/settings, started/partial/open/trial/home/junior refused, old fields remain absent.
+ALL SUITES PASS
