@@ -1,0 +1,911 @@
+{
+  "version": 1,
+  "digest": "87300d44d52853863ae602f89bb4760333965ff3535f05f5bf07029ab40a003d",
+  "candidate": "c1b5085cb4b681e480a147096a7309291a99ad1408c26937c0416316aa569c1e",
+  "serviceWorker": "a8817fb672983fc5095c65267fc1618c4c424c583e7b63678d183765fe15e2ef",
+  "culture": "only fictitious, loopback and emulated",
+  "baseline": [
+    {
+      "scenario": {
+        "id": 30,
+        "focus": "chest",
+        "secondary": [
+          "balanced"
+        ],
+        "mins": 60,
+        "freq": 3,
+        "level": "regular",
+        "mat": "confirmed",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "n": 8,
+        "i": 8
+      },
+      "startingSlot": 8,
+      "kind": "upperB",
+      "keys": [
+        "bike",
+        "pal"
+      ],
+      "pec": null,
+      "confirmed": [
+        "bike",
+        "pal"
+      ],
+      "ledger": {
+        "muscle": "chest",
+        "raw": 10,
+        "effective": 7,
+        "cap": 14,
+        "directAvailable": [
+          "press",
+          "dbpress",
+          "incline",
+          "pec"
+        ],
+        "creditsByRole": {
+          "press": 7,
+          "pec": 3
+        },
+        "byKey": {
+          "press": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "dbpress": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "incline": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "pec": {
+            "chest": 1
+          },
+          "cablefly": {
+            "chest": 1
+          }
+        }
+      },
+      "offered": false,
+      "recoverySelected": false,
+      "today": {
+        "kind": "upperB",
+        "closure": "finished",
+        "sets": 4,
+        "slot": 9
+      },
+      "next": null
+    },
+    {
+      "scenario": {
+        "id": 30,
+        "focus": "chest",
+        "secondary": [
+          "balanced"
+        ],
+        "secondaryAtSet": [],
+        "historyMins": 60,
+        "mins": 30,
+        "freq": 3,
+        "level": "regular",
+        "mat": "confirmed",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "n": 8,
+        "i": 8
+      },
+      "startingSlot": 8,
+      "kind": "upperB",
+      "keys": [
+        "bike",
+        "pal"
+      ],
+      "pec": null,
+      "confirmed": [
+        "bike",
+        "pal"
+      ],
+      "ledger": {
+        "muscle": "chest",
+        "raw": 10,
+        "effective": 7,
+        "cap": 14,
+        "directAvailable": [
+          "press",
+          "dbpress",
+          "incline",
+          "pec"
+        ],
+        "creditsByRole": {
+          "press": 7,
+          "pec": 3
+        },
+        "byKey": {
+          "press": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "dbpress": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "incline": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "pec": {
+            "chest": 1
+          },
+          "cablefly": {
+            "chest": 1
+          }
+        }
+      },
+      "offered": false,
+      "recoverySelected": false,
+      "today": {
+        "kind": "upperB",
+        "closure": "finished",
+        "sets": 4,
+        "slot": 9
+      },
+      "next": null
+    },
+    {
+      "scenario": {
+        "id": 30,
+        "focus": "chest",
+        "secondary": [
+          "balanced"
+        ],
+        "historyMins": 60,
+        "mins": 30,
+        "offsetDay": 1,
+        "freq": 3,
+        "level": "regular",
+        "mat": "confirmed",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "n": 8,
+        "i": 8
+      },
+      "startingSlot": 8,
+      "kind": "upperB",
+      "keys": [
+        "bike",
+        "press",
+        "lat",
+        "row"
+      ],
+      "pec": null,
+      "confirmed": [
+        "bike",
+        "press",
+        "lat",
+        "row"
+      ],
+      "ledger": {
+        "muscle": "chest",
+        "raw": 7,
+        "effective": 7,
+        "cap": 14,
+        "directAvailable": [
+          "press",
+          "dbpress",
+          "incline",
+          "pec"
+        ],
+        "creditsByRole": {
+          "press": 4,
+          "pec": 3
+        },
+        "byKey": {
+          "press": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "dbpress": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "incline": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "pec": {
+            "chest": 1
+          },
+          "cablefly": {
+            "chest": 1
+          }
+        }
+      },
+      "offered": false,
+      "recoverySelected": false,
+      "today": {
+        "kind": "upperB",
+        "closure": "finished",
+        "sets": 10,
+        "slot": 9
+      },
+      "next": null
+    }
+  ],
+  "candidateChoices": [
+    {
+      "scenario": {
+        "id": 30,
+        "focus": "chest",
+        "secondary": [
+          "balanced"
+        ],
+        "historyMins": 60,
+        "mins": 30,
+        "choice": "continue",
+        "followup": true,
+        "freq": 3,
+        "level": "regular",
+        "mat": "confirmed",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "n": 8,
+        "i": 8
+      },
+      "startingSlot": 8,
+      "kind": "upperB",
+      "keys": [
+        "bike",
+        "pec",
+        "pal"
+      ],
+      "pec": {
+        "sets": 3,
+        "reps": "10–15",
+        "rest": 75,
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "confirmed": [
+        "bike",
+        "pec",
+        "pal"
+      ],
+      "ledger": {
+        "muscle": "chest",
+        "raw": 10,
+        "effective": 7,
+        "cap": 14,
+        "directAvailable": [
+          "press",
+          "dbpress",
+          "incline",
+          "pec"
+        ],
+        "creditsByRole": {
+          "press": 7,
+          "pec": 3
+        },
+        "byKey": {
+          "press": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "dbpress": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "incline": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "pec": {
+            "chest": 1
+          },
+          "cablefly": {
+            "chest": 1
+          }
+        }
+      },
+      "offered": true,
+      "recoverySelected": false,
+      "today": {
+        "kind": "upperB",
+        "closure": "finished",
+        "sets": 7,
+        "slot": 9
+      },
+      "next": {
+        "kind": "upperA",
+        "keys": [
+          "bike",
+          "press",
+          "pec",
+          "row"
+        ],
+        "direct": [
+          [
+            "press",
+            3
+          ],
+          [
+            "pec",
+            3
+          ]
+        ],
+        "slot": 9
+      }
+    },
+    {
+      "scenario": {
+        "id": 30,
+        "focus": "chest",
+        "secondary": [
+          "balanced"
+        ],
+        "historyMins": 60,
+        "mins": 30,
+        "choice": "independent",
+        "freq": 3,
+        "level": "regular",
+        "mat": "confirmed",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "n": 8,
+        "i": 8
+      },
+      "startingSlot": 8,
+      "kind": "recovery",
+      "keys": [
+        "bike"
+      ],
+      "pec": null,
+      "confirmed": [
+        "bike",
+        "pec",
+        "pal"
+      ],
+      "ledger": {
+        "muscle": "chest",
+        "raw": 10,
+        "effective": 7,
+        "cap": 14,
+        "directAvailable": [
+          "press",
+          "dbpress",
+          "incline",
+          "pec"
+        ],
+        "creditsByRole": {
+          "press": 7,
+          "pec": 3
+        },
+        "byKey": {
+          "press": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "dbpress": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "incline": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "pec": {
+            "chest": 1
+          },
+          "cablefly": {
+            "chest": 1
+          }
+        }
+      },
+      "offered": false,
+      "recoverySelected": true,
+      "today": {
+        "kind": "recovery",
+        "closure": "finished",
+        "sets": 1,
+        "slot": 8
+      },
+      "next": null
+    },
+    {
+      "scenario": {
+        "id": 30,
+        "focus": "chest",
+        "secondary": [
+          "balanced"
+        ],
+        "historyMins": 60,
+        "mins": 30,
+        "restriction": [
+          "pec",
+          "press"
+        ],
+        "freq": 3,
+        "level": "regular",
+        "mat": "confirmed",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "n": 8,
+        "i": 8
+      },
+      "startingSlot": 8,
+      "kind": "upperB",
+      "keys": [
+        "bike",
+        "pal"
+      ],
+      "pec": null,
+      "confirmed": [
+        "bike",
+        "pal"
+      ],
+      "ledger": {
+        "muscle": "chest",
+        "raw": 10,
+        "effective": 10,
+        "cap": 14,
+        "directAvailable": [
+          "incline"
+        ],
+        "creditsByRole": {
+          "press": 7,
+          "pec": 3
+        },
+        "byKey": {
+          "press": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "dbpress": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "incline": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "pec": {
+            "chest": 1
+          },
+          "cablefly": {
+            "chest": 1
+          }
+        }
+      },
+      "offered": false,
+      "recoverySelected": false,
+      "today": {
+        "kind": "upperB",
+        "closure": "finished",
+        "sets": 4,
+        "slot": 9
+      },
+      "next": null
+    },
+    {
+      "scenario": {
+        "id": 30,
+        "focus": "chest",
+        "secondary": [
+          "balanced"
+        ],
+        "historyMins": 60,
+        "mins": 30,
+        "offsetDay": 1,
+        "freq": 3,
+        "level": "regular",
+        "mat": "confirmed",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "n": 8,
+        "i": 8
+      },
+      "startingSlot": 8,
+      "kind": "upperB",
+      "keys": [
+        "bike",
+        "press",
+        "lat",
+        "row"
+      ],
+      "pec": null,
+      "confirmed": [
+        "bike",
+        "press",
+        "lat",
+        "row"
+      ],
+      "ledger": {
+        "muscle": "chest",
+        "raw": 7,
+        "effective": 7,
+        "cap": 14,
+        "directAvailable": [
+          "press",
+          "dbpress",
+          "incline",
+          "pec"
+        ],
+        "creditsByRole": {
+          "press": 4,
+          "pec": 3
+        },
+        "byKey": {
+          "press": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "dbpress": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "incline": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "pec": {
+            "chest": 1
+          },
+          "cablefly": {
+            "chest": 1
+          }
+        }
+      },
+      "offered": false,
+      "recoverySelected": false,
+      "today": {
+        "kind": "upperB",
+        "closure": "finished",
+        "sets": 10,
+        "slot": 9
+      },
+      "next": null
+    }
+  ],
+  "candidateGuards": [
+    {
+      "scenario": {
+        "id": 30,
+        "focus": "chest",
+        "secondary": [
+          "balanced"
+        ],
+        "historyMins": 60,
+        "mins": 30,
+        "choice": "continue",
+        "activeControl": true,
+        "freq": 3,
+        "level": "regular",
+        "mat": "confirmed",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "n": 8,
+        "i": 8
+      },
+      "startingSlot": 8,
+      "kind": "upperB",
+      "keys": [
+        "bike",
+        "pec",
+        "pal"
+      ],
+      "pec": {
+        "sets": 3,
+        "reps": "10–15",
+        "rest": 75,
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "confirmed": [
+        "bike",
+        "pec",
+        "pal"
+      ],
+      "ledger": {
+        "muscle": "chest",
+        "raw": 10,
+        "effective": 7,
+        "cap": 14,
+        "directAvailable": [
+          "press",
+          "dbpress",
+          "incline",
+          "pec"
+        ],
+        "creditsByRole": {
+          "press": 7,
+          "pec": 3
+        },
+        "byKey": {
+          "press": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "dbpress": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "incline": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "pec": {
+            "chest": 1
+          },
+          "cablefly": {
+            "chest": 1
+          }
+        }
+      },
+      "offered": true,
+      "recoverySelected": false,
+      "today": {
+        "kind": "upperB",
+        "closure": "finished",
+        "sets": 7,
+        "slot": 9
+      },
+      "next": null
+    },
+    {
+      "scenario": {
+        "id": 30,
+        "focus": "chest",
+        "secondary": [
+          "balanced"
+        ],
+        "historyMins": 60,
+        "mins": 30,
+        "historyVariant": "other-venue-pec",
+        "freq": 3,
+        "level": "regular",
+        "mat": "confirmed",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "n": 8,
+        "i": 8
+      },
+      "startingSlot": 8,
+      "kind": "upperB",
+      "keys": [
+        "bike",
+        "pal"
+      ],
+      "pec": null,
+      "confirmed": [
+        "bike",
+        "pal"
+      ],
+      "ledger": {
+        "muscle": "chest",
+        "raw": 10,
+        "effective": 7,
+        "cap": 14,
+        "directAvailable": [
+          "press",
+          "dbpress",
+          "incline",
+          "pec"
+        ],
+        "creditsByRole": {
+          "press": 7,
+          "pec": 3
+        },
+        "byKey": {
+          "press": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "dbpress": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "incline": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "pec": {
+            "chest": 1
+          },
+          "cablefly": {
+            "chest": 1
+          }
+        }
+      },
+      "offered": false,
+      "recoverySelected": false,
+      "today": {
+        "kind": "upperB",
+        "closure": "finished",
+        "sets": 4,
+        "slot": 9
+      },
+      "next": null
+    },
+    {
+      "scenario": {
+        "id": 30,
+        "focus": "chest",
+        "secondary": [
+          "balanced"
+        ],
+        "historyMins": 60,
+        "mins": 30,
+        "historyVariant": "no-pec",
+        "freq": 3,
+        "level": "regular",
+        "mat": "confirmed",
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "n": 8,
+        "i": 8
+      },
+      "startingSlot": 8,
+      "kind": "upperB",
+      "keys": [
+        "bike",
+        "pal"
+      ],
+      "pec": null,
+      "confirmed": [
+        "bike",
+        "pal"
+      ],
+      "ledger": {
+        "muscle": "chest",
+        "raw": 7,
+        "effective": 4,
+        "cap": 14,
+        "directAvailable": [
+          "press",
+          "dbpress",
+          "incline",
+          "pec"
+        ],
+        "creditsByRole": {
+          "press": 7
+        },
+        "byKey": {
+          "press": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "dbpress": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "incline": {
+            "chest": 1,
+            "triceps": 0.5,
+            "shoulders": 0.5
+          },
+          "pec": {
+            "chest": 1
+          },
+          "cablefly": {
+            "chest": 1
+          }
+        }
+      },
+      "offered": false,
+      "recoverySelected": false,
+      "today": {
+        "kind": "upperB",
+        "closure": "finished",
+        "sets": 4,
+        "slot": 9
+      },
+      "next": null
+    }
+  ],
+  "reload": {
+    "reloadPreservedExactChoice": true,
+    "restriction": true,
+    "equipment": true,
+    "slot": 8,
+    "history": 8
+  },
+  "nextThreePlansAndDosesIdentical": true,
+  "nextThree": [
+    [
+      9,
+      "upperA",
+      [
+        "bike",
+        "press",
+        "pec",
+        "row"
+      ],
+      6,
+      29
+    ],
+    [
+      10,
+      "lowerA",
+      [
+        "bike",
+        "leg",
+        "ham",
+        "calf"
+      ],
+      0,
+      29
+    ],
+    [
+      11,
+      "upperB",
+      [
+        "bike",
+        "press",
+        "lat",
+        "row"
+      ],
+      3,
+      30
+    ]
+  ]
+}
