@@ -1,0 +1,318 @@
+{
+  "pinnedSourceCommit": "3ae5585359b6832170de64234badbf4aae06990b",
+  "pinnedSourceBlob": "8bc0790b044168c95b4d666ee41621e4e09a47fd",
+  "experimentCommit": "d76c2f6a9e8394524c0655671c93f18d523323b7",
+  "scope": "48 synthetic six-week advanced Dos trajectories, frequencies 3/4/5 × durations 60/75 × eight events. Real r233 coach inline code and seven modules through strideRouteProgramAt, mock DOM; no device/browser run in this pass.",
+  "conclusion": "Do not integrate. Credits change from biceps to back, so later repère displacement is possible even with no local increase in duration or sets. Keep hard caps and restrictions when developing a reserve.",
+  "witnesses": [
+    {
+      "t": {
+        "focus": "back",
+        "freq": 3,
+        "min": 60,
+        "level": "advanced",
+        "what": "restriction"
+      },
+      "trigger": {
+        "week": 1,
+        "position": 3,
+        "plan": [
+          "bike",
+          "lat",
+          "row",
+          "straightpull",
+          "press",
+          "rear",
+          "tri"
+        ],
+        "move": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+        }
+      },
+      "witness": {
+        "week": 3,
+        "position": 1,
+        "old": {
+          "credits": {
+            "chest": 6,
+            "triceps": 6,
+            "shoulders": 6.75,
+            "core": 6,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3,
+            "back": 6,
+            "biceps": 6
+          },
+          "plan": [
+            "bike",
+            "row",
+            "lat",
+            "press",
+            "pec",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "row": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "lat": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          }
+        },
+        "next": {
+          "credits": {
+            "back": 12,
+            "biceps": 9,
+            "shoulders": 6,
+            "chest": 6,
+            "triceps": 7.5,
+            "core": 3,
+            "quads": 3,
+            "glutes": 4.5,
+            "hamstrings": 3,
+            "calves": 3
+          },
+          "plan": [
+            "bike",
+            "row",
+            "press",
+            "pec",
+            "shoulder",
+            "pal"
+          ],
+          "dose": {
+            "row": {
+              "sets": 4,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 11,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          }
+        }
+      }
+    },
+    {
+      "t": {
+        "focus": "back",
+        "freq": 4,
+        "min": 60,
+        "level": "advanced",
+        "what": "restriction"
+      },
+      "trigger": {
+        "week": 1,
+        "position": 3,
+        "plan": [
+          "bike",
+          "lat",
+          "row",
+          "straightpull",
+          "press",
+          "rear",
+          "tri"
+        ],
+        "move": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+        }
+      },
+      "witness": {
+        "week": 3,
+        "position": 1,
+        "old": {
+          "credits": {
+            "chest": 6,
+            "triceps": 6,
+            "shoulders": 6.75,
+            "core": 6,
+            "quads": 6,
+            "glutes": 6,
+            "hamstrings": 6,
+            "calves": 6,
+            "back": 6,
+            "biceps": 6
+          },
+          "plan": [
+            "bike",
+            "row",
+            "lat",
+            "press",
+            "pec",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "row": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "lat": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          }
+        },
+        "next": {
+          "credits": {
+            "back": 12,
+            "biceps": 9,
+            "shoulders": 6,
+            "chest": 6,
+            "triceps": 7.5,
+            "core": 3,
+            "quads": 6,
+            "glutes": 6,
+            "hamstrings": 6,
+            "calves": 6
+          },
+          "plan": [
+            "bike",
+            "row",
+            "press",
+            "pec",
+            "shoulder",
+            "pal"
+          ],
+          "dose": {
+            "row": {
+              "sets": 4,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 11,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          }
+        }
+      }
+    },
+    {
+      "t": {
+        "focus": "back",
+        "freq": 5,
+        "min": 60,
+        "level": "advanced",
+        "what": "restriction"
+      },
+      "trigger": {
+        "week": 1,
+        "position": 4,
+        "plan": [
+          "bike",
+          "lat",
+          "row",
+          "straightpull",
+          "press",
+          "rear",
+          "tri"
+        ],
+        "move": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+        }
+      },
+      "witness": {
+        "week": 3,
+        "position": 1,
+        "old": {
+          "credits": {
+            "chest": 6,
+            "triceps": 6,
+            "shoulders": 6.75,
+            "core": 6,
+            "quads": 6,
+            "glutes": 6,
+            "hamstrings": 6,
+            "calves": 6,
+            "back": 6,
+            "biceps": 6
+          },
+          "plan": [
+            "bike",
+            "row",
+            "lat",
+            "press",
+            "pec",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "row": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "lat": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          }
+        },
+        "next": {
+          "credits": {
+            "back": 12,
+            "biceps": 9,
+            "shoulders": 6,
+            "chest": 6,
+            "triceps": 7.5,
+            "core": 3,
+            "quads": 6,
+            "glutes": 6,
+            "hamstrings": 6,
+            "calves": 6
+          },
+          "plan": [
+            "bike",
+            "row",
+            "press",
+            "pec",
+            "shoulder",
+            "pal"
+          ],
+          "dose": {
+            "row": {
+              "sets": 4,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 11,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          }
+        }
+      }
+    }
+  ]
+}
