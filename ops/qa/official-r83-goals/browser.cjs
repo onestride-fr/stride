@@ -16,7 +16,7 @@ const srv=http.createServer((req,res)=>{
 (async()=>{
  await new Promise(resolve=>srv.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+srv.address().port;
- const browser=await chromium.launch({executablePath:exe,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost']});
+ const browser=await chromium.launch({executablePath:exe,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1']});
  async function run(variant,width,height){
   const ctx=await browser.newContext({viewport:{width,height},serviceWorkers:'block',reducedMotion:'reduce'});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
@@ -71,6 +71,18 @@ const srv=http.createServer((req,res)=>{
     assert.equal(await dates.locator('option').count(),weeks===1?0:Math.min(weeks,3));
     if(weeks!==1)assert.match(await dates.locator('option[value="last"]').textContent(),new RegExp('Semaine '+weeks+' \\/ '+weeks));
    }
+   await pg.evaluate(()=>{d.program.weeks=5;d.program.total=15;d.program.completed=0;});
+   await preview.click();
+   assert.equal(await goals.locator('#strideOfficialWeek ol li').count(),3);
+   await dates.selectOption('last');
+   assert.equal(await goals.locator('#strideOfficialWeek ol li').count(),3);
+   await pg.evaluate(()=>{window.qaProgramInProgress=d.program;d.program=null;delete document.getElementById('goaldialog').dataset.strideOfficialWeek;});
+   await preview.click();
+   assert.equal(await dates.locator('option').count(),3);
+   await dates.selectOption('middle');assert.equal(await dates.inputValue(),'middle');
+   await dates.selectOption('last');assert.equal(await dates.inputValue(),'last');
+   assert.equal(await pg.evaluate(()=>d.program),null);
+   await pg.evaluate(()=>{d.program=window.qaProgramInProgress;d.program.completed=1;delete document.getElementById('goaldialog').dataset.strideOfficialWeek;});
    // Move the in-memory fixture back to its saved snapshot before protection comparisons.
    await pg.evaluate(()=>{d.program.weeks=5;d.program.total=15;});
    await preview.click();
