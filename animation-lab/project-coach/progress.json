@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-15T17:07:14Z",
-  "demo": "1.0.187 r240",
+  "date": "2026-12-15T19:47:54Z",
+  "demo": "1.0.188 r241",
   "coach": "0.3.127",
   "rows": [
     {
@@ -117,7 +117,7 @@
       "percent": 72,
       "built": "Planification Salle : récupération facultative pour certains nouveaux programmes, complémentarité de séances courtes fessiers ou haut/bas.",
       "live": "Démo 1.0.180 : la troisième séance peut intégrer les mollets si la première a déjà couvert le mouvement remplacé, sans ajouter de séries. Démo 1.0.184 : après certains changements de jours, l’aperçu et le Guide signalent qu’une priorité manque sans bloquer une séance sûre. Démo 1.0.187 : nouveau cycle Corps entier pour certains profils Réguliers déjà familiers de la musculation, à trois créneaux espacés de 45 ou 60 minutes, en salle équipée et avec le renforcement global comme seule priorité.",
-      "tests": "168 situations fessiers, 3 améliorations ; 432 scénarios haut/bas, 30 améliorations ; quatre vrais lancements depuis les fichiers publics, en Chromium. Sur r237, reprise de l’aperçu avec priorité absente et démarrage possible ; les restrictions de sécurité restent bloquantes.",
+      "tests": "168 situations fessiers, 3 améliorations ; 432 scénarios haut/bas, 30 améliorations ; quatre vrais lancements depuis les fichiers publics, en Chromium. Sur r237, reprise de l’aperçu avec priorité absente et démarrage possible ; les restrictions de sécurité restent bloquantes. Répartition des accessoires sur la semaine : travaux en cours, non validés.",
       "next": "Étendre la couverture et vérifier sur téléphone réel."
     },
     {
@@ -144,7 +144,7 @@
       "percent": 41,
       "built": "Biset en branche : le chrono se met en pause même si le second mouvement est bloqué ; reprise interdite tant que la restriction demeure.",
       "live": "Aucun biset ni superset mis en ligne.",
-      "tests": "Sur r229 isolée : séance complète, scénario de remplacement et huit replis vers le parcours classique dans Chromium. Pas de téléphone réel. Sur le prototype r237 non publié : deux parcours dans Chromium, avec reprise du chrono et remplacement ; à quatre séries, le parcours reste classique.",
+      "tests": "Sur r229 isolée : séance complète, scénario de remplacement et huit replis vers le parcours classique dans Chromium. Pas de téléphone réel. Sur le prototype r237 non publié : deux parcours dans Chromium, avec reprise du chrono et remplacement ; à quatre séries, le parcours reste classique. Repli vers les séries classiques testé en branche, sans biset activé.",
       "next": "Tester sur téléphone et vérifier la synchronisation, les remplacements et la compatibilité de nouvelles paires sans bouleverser les exercices repères."
     },
     {
@@ -153,7 +153,7 @@
       "percent": 66,
       "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée. Un prototype distinct prévoit le deuxième passage Force à la date estimée et contrôle à nouveau le budget de séries.",
       "live": "Démo 1.0.180 : après deux passages comparables faciles, conseil facultatif d’essayer une répétition de plus à charge identique. Démo 1.0.184 : en phase de construction des programmes Salle à quatre jours, le conseil facultatif de progression du repère à charge égale est cohérent entre aperçu, Guide et séance. Ni série ni hausse de charge automatique. Sur ce cycle, les exercices repères conservent l’équilibre haut/bas. Le Coach ne réécrit ni l’historique ni les programmes déjà commencés.",
-      "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés. Sur r237 : 1 776 configurations fictives et 13 parcours Chromium par version ; désaccords aperçu/séance de 159 à 0.",
+      "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés. Sur r237 : 1 776 configurations fictives et 13 parcours Chromium par version ; désaccords aperçu/séance de 159 à 0. Prototype Salle : premiers cycles fictifs de 4, 8 et 12 semaines testés en branche non intégrée. Périodisation générale, cache et vérifications restent à poursuivre.",
       "next": "Tester la progression sur téléphone et les variantes sans modifier arbitrairement les exercices repères ni transférer de charge."
     },
     {
@@ -161,7 +161,7 @@
       "title": "Historique utilisateur",
       "percent": 72,
       "built": "Repères par appareil, cycle et type de séance ; en Force, rappel de charge du même rôle seulement. L’indice Statistiques relit les séances terminées, y compris les ponctuelles et partagées",
-      "live": "Démo 1.0.164 : reprise dans une autre salle sans transférer l’ancien réglage ni le rôle Force, séries réalisées conservées Démo 1.0.167 : sur les nouvelles séances Force concernées, rappel de la charge de la même série si le poste et la prescription correspondent. Il n’annule pas une baisse choisie en séance. Démo 1.0.170 : prochain entraînement en salle, conseil de reprendre ses repères plutôt que d’augmenter après une pause prolongée sur le même appareil. La séance reste inchangée.",
+      "live": "Démo 1.0.164 : reprise dans une autre salle sans transférer l’ancien réglage ni le rôle Force, séries réalisées conservées Démo 1.0.167 : sur les nouvelles séances Force concernées, rappel de la charge de la même série si le poste et la prescription correspondent. Il n’annule pas une baisse choisie en séance. Démo 1.0.170 : prochain entraînement en salle, conseil de reprendre ses repères plutôt que d’augmenter après une pause prolongée sur le même appareil. La séance reste inchangée. Démo r241 : lors d’une reprise dans une autre salle, les séries déjà faites restent attribuées au lieu précédent ; les charges des postes pris en charge restent séparées.",
       "tests": "Deux reprises fictives depuis le Journal dans Chromium : même salle et autre salle avec le même exercice logique Seize contrôles ciblés et chemin de saisie vérifié dans Chromium : rang exact, pas d’augmentation après une baisse choisie, séance ancienne et historique conservés. Neuf parcours Chromium et 63 contextes comparés : avant/après, aperçu, lancement et journal, sans modification de l’entraînement.",
       "next": "Couvrir davantage de matériels, les historiques irréguliers et les interruptions prolongées"
     },
@@ -261,7 +261,7 @@
       "percent": 68,
       "built": "PWA hors réseau, repli IA/vidéo, données et reprise préservées",
       "live": "Démo : cache et garde-fous vérifiés",
-      "tests": "Chromium, cache sécurité v12 réellement hors ligne, témoins de stockage Reprise d’une séance et aller-retour du cache PWA r239 → r240 → r239 testés dans Chromium en local.",
+      "tests": "Chromium, cache sécurité v12 réellement hors ligne, témoins de stockage Reprise d’une séance et aller-retour du cache PWA r239 → r240 → r239 testés dans Chromium en local. Démo r241 : reprise multisalle vérifiée dans la PWA Chromium sur profil fictif.",
       "next": "iOS et Android physiques ; pannes amont réelles et WebGPU"
     },
     {
@@ -323,8 +323,8 @@
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
-      "live": "Démo 1.0.187 r240, Coach 0.3.127 : nouveau cycle Corps entier sur un périmètre Salle ciblé, sans modifier les séances et programmes déjà commencés. L’Officielle est inchangée par ce lot Coach.",
-      "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium. Démo r237 : huit suites CI, contrôle des fichiers publics et reprise hors ligne après mise à jour du cache r236 → r237, avec clôture unique dans Chromium. Démo r238 : 16 ressources publiques exactes, mise à jour du service worker et reprise de séance contrôlées dans Chromium. Démo r240 : déploiement public contrôlé ; la vérification avec profils fictifs dans Chromium ne remplace pas un essai sur téléphone réel.",
+      "live": "Démo 1.0.188 r241, Coach 0.3.127 : reprise multisalle avec conservation des séries du lieu précédent et charges séparées pour les postes couverts. Officielle inchangée.",
+      "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium. Démo r237 : huit suites CI, contrôle des fichiers publics et reprise hors ligne après mise à jour du cache r236 → r237, avec clôture unique dans Chromium. Démo r238 : 16 ressources publiques exactes, mise à jour du service worker et reprise de séance contrôlées dans Chromium. Démo r240 : déploiement public contrôlé ; la vérification avec profils fictifs dans Chromium ne remplace pas un essai sur téléphone réel. Démo r241 : publication Pages réussie et fichiers publics vérifiés ; test de reprise en Chromium sur profil fictif, pas sur téléphone réel.",
       "next": "Valider sur téléphone réel. Toute publication Officielle nécessite une autorisation séparée."
     },
     {
@@ -351,6 +351,16 @@
           "label": "Historique : conseil sur des séries comparables",
           "status": "demo",
           "evidence": "Conseils Force et retour après pause sur un périmètre ciblé."
+        },
+        {
+          "label": "Progression Salle sur plusieurs semaines",
+          "status": "prototype",
+          "evidence": "Premiers cycles fictifs de 4, 8 et 12 semaines testés en branche non intégrée ; périodisation générale, cache et vérifications à poursuivre."
+        },
+        {
+          "label": "Reprise d’une séance après changement de salle",
+          "status": "demo",
+          "evidence": "r241 : séries du lieu précédent conservées, charges séparées pour les postes couverts. Reprise testée dans la PWA Chromium sur profil fictif."
         }
       ]
     },
