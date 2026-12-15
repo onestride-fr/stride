@@ -1,0 +1,518 @@
+{
+  "countPerBuild": 360,
+  "changed": 24,
+  "proof": [
+    [
+      {
+        "level": "regular",
+        "exp": "familiar",
+        "proof": "qualified",
+        "focus": "chest",
+        "mins": 30,
+        "plan": [
+          "bike",
+          "decline",
+          "pec",
+          "row"
+        ],
+        "details": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 3,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "decline": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pec": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "remaining": 1,
+        "valid": true,
+        "pref": [
+          "decline",
+          "pec",
+          "row",
+          "shoulder",
+          "lat",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "level": "regular",
+        "exp": "familiar",
+        "proof": "qualified",
+        "focus": "chest",
+        "mins": 30,
+        "plan": [
+          "bike",
+          "dbpress",
+          "pec",
+          "row"
+        ],
+        "details": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 3,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "dbpress": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pec": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "remaining": 1,
+        "valid": true,
+        "pref": [
+          "decline",
+          "pec",
+          "row",
+          "shoulder",
+          "lat",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      }
+    ],
+    [
+      {
+        "level": "regular",
+        "exp": "familiar",
+        "proof": "qualified",
+        "focus": "chest",
+        "mins": 45,
+        "plan": [
+          "bike",
+          "decline",
+          "pec",
+          "row",
+          "shoulder"
+        ],
+        "details": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "decline": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pec": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "remaining": 6,
+        "valid": true,
+        "pref": [
+          "decline",
+          "pec",
+          "row",
+          "shoulder",
+          "lat",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "level": "regular",
+        "exp": "familiar",
+        "proof": "qualified",
+        "focus": "chest",
+        "mins": 45,
+        "plan": [
+          "bike",
+          "dbpress",
+          "pec",
+          "row",
+          "shoulder"
+        ],
+        "details": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "dbpress": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pec": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "remaining": 6,
+        "valid": true,
+        "pref": [
+          "decline",
+          "pec",
+          "row",
+          "shoulder",
+          "lat",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      }
+    ],
+    [
+      {
+        "level": "regular",
+        "exp": "familiar",
+        "proof": "qualified",
+        "focus": "chest",
+        "mins": 60,
+        "plan": [
+          "bike",
+          "decline",
+          "pec",
+          "row",
+          "shoulder",
+          "lat",
+          "curl"
+        ],
+        "details": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "decline": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pec": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "curl": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "remaining": 2,
+        "valid": true,
+        "pref": [
+          "decline",
+          "pec",
+          "row",
+          "shoulder",
+          "lat",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "level": "regular",
+        "exp": "familiar",
+        "proof": "qualified",
+        "focus": "chest",
+        "mins": 60,
+        "plan": [
+          "bike",
+          "dbpress",
+          "pec",
+          "row",
+          "shoulder",
+          "lat",
+          "curl"
+        ],
+        "details": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "dbpress": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pec": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "curl": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "remaining": 2,
+        "valid": true,
+        "pref": [
+          "decline",
+          "pec",
+          "row",
+          "shoulder",
+          "lat",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      }
+    ],
+    [
+      {
+        "level": "regular",
+        "exp": "familiar",
+        "proof": "qualified",
+        "focus": "upper",
+        "mins": 30,
+        "plan": [
+          "bike",
+          "decline",
+          "row",
+          "shoulder"
+        ],
+        "details": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 3,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "decline": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "remaining": 0,
+        "valid": true,
+        "pref": [
+          "decline",
+          "row",
+          "shoulder",
+          "lat",
+          "pec",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "level": "regular",
+        "exp": "familiar",
+        "proof": "qualified",
+        "focus": "upper",
+        "mins": 30,
+        "plan": [
+          "bike",
+          "dbpress",
+          "row",
+          "shoulder"
+        ],
+        "details": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 3,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "dbpress": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "remaining": 0,
+        "valid": true,
+        "pref": [
+          "decline",
+          "row",
+          "shoulder",
+          "lat",
+          "pec",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      }
+    ]
+  ]
+}
