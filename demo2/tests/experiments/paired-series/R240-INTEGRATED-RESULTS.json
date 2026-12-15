@@ -1,0 +1,341 @@
+{
+  "base": "078c83c813df43d396d6bcfd073520912c6c78e9",
+  "measurement": "Seconds on local Chromium runner; includes phase-specific QA staging and native cases, not real exercise time",
+  "build": {
+    "stock": {
+      "index.html": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed",
+      "sw.js": "73a31963e5fc43f2dd2352c3ca089c118aeacb030617f38d81fc4ba77c9cfe6f"
+    },
+    "paired": {
+      "index.html": "921fdb5cddd82a3b35f9037a3567243d917a03b78a75d794cf7ee0192adcd13b",
+      "sw.js": "55f844b68bf8705102f59764a26472387fc701ff1c347d55efcfffa54493335d",
+      "stride-pair-native-fixture.js": "d82b2412559ee06fe8a929c449cf93a6e365eb3f1fd10eee8fe9b18555b70056"
+    },
+    "fallback": {
+      "index.html": "99c5eec83d27db2b46e6cdccadc8dce8c128872a8545805e7c35502c80fa8f33",
+      "sw.js": "1781bc5fb445f0dc1801051bc3b1174ff7021d65a0c8fb1c1e9072f6cca69b2b"
+    },
+    "schema": "health_review_required_v1",
+    "fallbackCache": "stride-demo-current-classic-health-compat-r240-local-only",
+    "localOnly": true,
+    "invalidFallbackRejected": 3,
+    "staleHelperRejected": true
+  },
+  "final": {
+    "modes": [
+      "build",
+      "mixed",
+      "health",
+      "ordinary",
+      "busy",
+      "overrun",
+      "stops"
+    ],
+    "elapsedSeconds": {
+      "build": 0.395,
+      "mixed": 6.585,
+      "health": 12.486,
+      "ordinary": 7.29,
+      "busy": 4.099,
+      "overrun": 5.854,
+      "stops": 4.7
+    },
+    "noDeployment": true,
+    "exactArtifactsStillMatch": true
+  },
+  "evidence": {
+    "mixed": {
+      "replacementFullProof": {
+        "logs": 18,
+        "originalSets": 1,
+        "replacementSets": 2,
+        "pairedRowSets": 3,
+        "reopenedJournal": true,
+        "statsSetCount": true,
+        "programAdvancedOnce": true
+      },
+      "fullMixedProof": {
+        "moves": 7,
+        "ordinary": 5,
+        "logs": 19,
+        "pairLogs": 6,
+        "programAdvancedOnce": true,
+        "journalReload": true,
+        "status": "complete",
+        "restAfterPair": true
+      },
+      "routeFallback": [
+        {
+          "mode": "unseen",
+          "classic": true,
+          "offer": false,
+          "pair": false,
+          "logs": 0
+        },
+        {
+          "mode": "stale",
+          "classic": true,
+          "offer": false,
+          "pair": false,
+          "logs": 0
+        },
+        {
+          "mode": "expired",
+          "classic": true,
+          "offer": false,
+          "pair": false,
+          "logs": 0
+        },
+        {
+          "mode": "future",
+          "classic": true,
+          "offer": false,
+          "pair": false,
+          "logs": 0
+        },
+        {
+          "mode": "not-requested",
+          "classic": true,
+          "offer": false,
+          "pair": false,
+          "logs": 0
+        },
+        {
+          "mode": "withdrawn",
+          "classic": true,
+          "offer": false,
+          "pair": false,
+          "logs": 0
+        },
+        {
+          "mode": "equipment-at-request",
+          "classic": true,
+          "offer": false,
+          "pair": false,
+          "logs": 0
+        },
+        {
+          "mode": "reloaded-before-consenting",
+          "classic": true,
+          "offer": false,
+          "pair": false,
+          "logs": 0
+        }
+      ]
+    },
+    "health": {
+      "proofs": [
+        {
+          "scenario": "profile-isolation",
+          "stock": "r240-compatible",
+          "beginnerUnaffected": true,
+          "advancedActiveByteEqual": true
+        },
+        {
+          "scenario": "direct-pain",
+          "baselineOld": {
+            "partial": true,
+            "readiness": "unknown",
+            "nativeHealthEvidence": true,
+            "blockedMoves": [
+              "dbpress"
+            ],
+            "noB": true,
+            "otherHistory": 0
+          },
+          "oldArchiveResumeFlag": false,
+          "restoredArchiveResumeFlag": false,
+          "partialRecords": 1,
+          "progressCredit": 0,
+          "newSetCredit": 1
+        },
+        {
+          "scenario": "active-readiness",
+          "baselineOld": {
+            "partial": true,
+            "readiness": "stop",
+            "nativeHealthEvidence": true,
+            "blockedMoves": [],
+            "noB": true,
+            "otherHistory": 0
+          },
+          "oldArchiveResumeFlag": false,
+          "restoredArchiveResumeFlag": false,
+          "partialRecords": 1,
+          "progressCredit": 0,
+          "newSetCredit": 1
+        },
+        {
+          "scenario": "patched-classic-neutral",
+          "day0Blocked": true,
+          "day2Blocked": true,
+          "archiveByteEqual": true,
+          "legacyUnmarkedAllowed": true,
+          "fatigueAllowed": true,
+          "equipmentOnlyAllowed": true,
+          "markerNoteFree": true,
+          "malformedNeverClearsNativePain": true,
+          "journalDetailsStillVisible": true,
+          "programCredit": 0,
+          "newSetCredit": 1
+        }
+      ],
+      "stages": [
+        {
+          "cache": "stride-demo-current-v1.0.187-r240-catalogue-5",
+          "withModule": false,
+          "offlineResponse": false
+        },
+        {
+          "cache": "stride-demo-current-pair-runtime-r240-local-only",
+          "withModule": true,
+          "offlineResponse": true
+        },
+        {
+          "cache": "stride-demo-current-classic-health-compat-r240-local-only",
+          "withModule": false,
+          "offlineResponse": true
+        },
+        {
+          "cache": "stride-demo-current-pair-runtime-r240-local-only",
+          "withModule": true,
+          "offlineResponse": true
+        },
+        {
+          "cache": "stride-demo-current-classic-health-compat-r240-local-only",
+          "withModule": false,
+          "offlineResponse": true
+        },
+        {
+          "cache": "stride-demo-current-pair-runtime-r240-local-only",
+          "withModule": true,
+          "offlineResponse": true
+        },
+        {
+          "cache": "stride-demo-current-classic-health-compat-r240-local-only",
+          "withModule": false,
+          "offlineResponse": true
+        },
+        {
+          "cache": "stride-demo-current-classic-health-compat-r240-local-only",
+          "withModule": false,
+          "offlineResponse": false
+        }
+      ],
+      "fit": [
+        {
+          "width": 390,
+          "height": 844,
+          "h": 44,
+          "within": true,
+          "hit": true
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "h": 44,
+          "within": true,
+          "hit": true
+        },
+        {
+          "width": 667,
+          "height": 375,
+          "h": 44,
+          "within": true,
+          "hit": true
+        }
+      ]
+    },
+    "ordinary": {
+      "stages": [
+        {
+          "cache": "stride-demo-current-v1.0.187-r240-catalogue-5",
+          "withModule": false,
+          "nativeWorker": true,
+          "offlineResponse": false
+        },
+        {
+          "cache": "stride-demo-current-pair-runtime-r240-local-only",
+          "withModule": true,
+          "nativeWorker": true,
+          "offlineResponse": true
+        },
+        {
+          "cache": "stride-demo-current-classic-health-compat-r240-local-only",
+          "withModule": false,
+          "nativeWorker": true,
+          "offlineResponse": true
+        },
+        {
+          "cache": "stride-demo-current-pair-runtime-r240-local-only",
+          "withModule": true,
+          "nativeWorker": true,
+          "offlineResponse": true
+        }
+      ],
+      "A1B1Preserved": true,
+      "ordinaryA2WonAfterBundleRestore": true,
+      "journalCredit": 1,
+      "programCredit": 1,
+      "statsReconciled": true
+    },
+    "busy": {
+      "scenario": "a1-only-b-occupied",
+      "elapsedBeforeClassic": 67,
+      "estimatedRemaining": 3060,
+      "budgetSeconds": 3600,
+      "journalCredits": 1,
+      "plannedPairSetNumbers": [
+        1,
+        2,
+        3
+      ],
+      "firstSeriesStable": true,
+      "reloadReview": true,
+      "reloadClassic": true,
+      "remainingOriginalB": 3,
+      "substituteBilateralRejected": true
+    },
+    "overrun": {
+      "genuineBrowserElapsedMs": 3475,
+      "overrunMs": 2278,
+      "autoAndManualAdvanceDenied": true,
+      "zeroClockCredit": true,
+      "reloadStayedBlocked": true,
+      "userChosenClassicFromA2": true
+    },
+    "stops": [
+      {
+        "reason": "pain",
+        "loggedA": 1,
+        "loggedB": 0,
+        "programCredit": 0,
+        "journalRecords": 1
+      },
+      {
+        "reason": "unusual_symptom",
+        "loggedA": 1,
+        "loggedB": 0,
+        "programCredit": 0,
+        "journalRecords": 1
+      },
+      {
+        "signalDuringTransition": true,
+        "autoB": false,
+        "manualB": false,
+        "noReplacement": true,
+        "priorLogsKept": true
+      },
+      {
+        "reloadMidTransition": true,
+        "autoB": false,
+        "ordinary": "A2"
+      },
+      {
+        "ordinaryStopResume": "A2",
+        "nextBSet": 1,
+        "noDuplicate": true
+      }
+    ]
+  }
+}
