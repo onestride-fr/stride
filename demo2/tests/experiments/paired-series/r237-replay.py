@@ -12,7 +12,10 @@ parser.add_argument('chromium',type=Path)
 parser.add_argument('--venue',choices=('primary','secondary','outside'),default='primary')
 parser.add_argument('--calculated',action='store_true',help='Apply the isolated computed timing delta to the temporary copy')
 parser.add_argument('--native-admission',action='store_true',help='Run the short stale-offer and observed timer witness')
+parser.add_argument('--native-midpoint',action='store_true',help='Run the synthetic A1-only fallback, reload, time estimate and Journal witness')
 args=parser.parse_args()
+if args.native_midpoint and (args.native_admission or args.venue!='primary'):
+    parser.error('--native-midpoint requires primary venue and cannot combine with --native-admission')
 if args.native_admission and (not args.calculated or args.venue!='primary'):
     parser.error('--native-admission requires --calculated and the primary venue')
 release=args.r237.resolve(strict=True)
@@ -72,10 +75,11 @@ with TemporaryDirectory(prefix='coach-biset-r237-qa-') as name:
  console.log(JSON.stringify(witness));return;
 '''
         body=body[:a]+report+body[a:]
-    if args.native_admission:
+    if args.native_admission or args.native_midpoint:
         a=body.index(' let baseline=await ev(')
         b=body.rfind(' }finally')
-        body=body[:a]+(prototype/'calculated-native-check.txt').read_text()+body[b:]
+        report='native-midpoint-check.txt' if args.native_midpoint else 'calculated-native-check.txt'
+        body=body[:a]+(prototype/report).read_text()+body[b:]
     native.write_text(body)
     for artifact in release.iterdir(): (stage/artifact.name).symlink_to(artifact)
     tests=sorted(str(p) for p in patch.glob('*.test.cjs') if p!=native)
