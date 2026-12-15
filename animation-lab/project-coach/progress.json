@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15T01:38:21Z",
-  "demo": "1.0.170 r223",
-  "coach": "0.3.119",
+  "date": "2026-12-15T03:06:54Z",
+  "demo": "1.0.171 r224",
+  "coach": "0.3.120",
   "rows": [
     {
       "id": 1,
@@ -152,8 +152,8 @@
       "title": "Progression et périodisation",
       "percent": 66,
       "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée",
-      "live": "Démo 1.0.164 : adultes expérimentés à 4 créneaux, objectif Force, deux séances comparables et deux créneaux compatibles ; repli sur le plan habituel sinon ; Démo 1.0.166 : l’exercice repère et son groupe passent au début du travail musculaire sur la séance Force, sauf ordre choisi manuellement. Démo 1.0.169 : conseil dans l’aperçu éligible, sans modifier la séance.",
-      "tests": "405 cycles fictifs, 10 080 créneaux par version : 17 paires observées dans 12 cycles, dont à 60 min. Aperçu, lancement, Journal et reprise vérifiés dans Chromium Ordre : 60 plans comparés, 35 corrigés, séries et répétitions identiques. Six lancements et reprises vérifiés. Dernier lot : 18 parcours Chromium, 126 contextes fictifs, plan et journal inchangés ; fichiers publics rejoués.",
+      "live": "Démo 1.0.164 : adultes expérimentés à 4 créneaux, objectif Force, deux séances comparables et deux créneaux compatibles ; repli sur le plan habituel sinon ; Démo 1.0.166 : l’exercice repère et son groupe passent au début du travail musculaire sur la séance Force, sauf ordre choisi manuellement. Démo 1.0.169 : conseil dans l’aperçu éligible, sans modifier la séance. Démo 1.0.171 : l’aperçu explique un ajustement ponctuel fondé sur deux séances comparables, sans changer les exercices repères ni la suite du cycle.",
+      "tests": "405 cycles fictifs, 10 080 créneaux par version : 17 paires observées dans 12 cycles, dont à 60 min. Aperçu, lancement, Journal et reprise vérifiés dans Chromium Ordre : 60 plans comparés, 35 corrigés, séries et répétitions identiques. Six lancements et reprises vérifiés. Dernier lot : 18 parcours Chromium, 126 contextes fictifs, plan et journal inchangés ; fichiers publics rejoués. Après quatre parcours complets Chromium, les traces de la Démo publique correspondent à l’aperçu, au lancement, à la reprise et au Journal.",
       "next": "Tester sur téléphone réel et poursuivre la progression Salle sur d’autres profils."
     },
     {
@@ -170,8 +170,8 @@
       "title": "Récupération et adaptation",
       "percent": 62,
       "built": "Conseils après effort concurrent ; prototype distinct pour travail, marche, trajets vélo classiques ou assistés, sport et effort inhabituel",
-      "live": "Démo : cas ciblés de vélo, course ou marche ; habitudes liées au travail et déplacements encore hors application",
-      "tests": "1 944 profils, 6 480 prescriptions, 81 séances du haut restaurées et 14 tests d’interface ; garde en prototype contre les réductions automatiques",
+      "live": "Démo : cas ciblés de vélo, course ou marche ; habitudes liées au travail et déplacements encore hors application Démo 1.0.171 : en salle, une série en moins sur un exercice secondaire chez certains adultes expérimentés si plusieurs séries restent sous la cible et que la fatigue est forte lors de deux séances comparables. Pas de baisse pour fatigue seule.",
+      "tests": "1 944 profils, 6 480 prescriptions, 81 séances du haut restaurées et 14 tests d’interface ; garde en prototype contre les réductions automatiques 21 tests de logique et mise en cache ; 1 320 comparaisons ciblées, dont 1 188 inchangées.",
       "next": "Relier la récupération à l’effort ressenti et à l’historique ; ne rien déduire du seul niveau d’assistance"
     },
     {
