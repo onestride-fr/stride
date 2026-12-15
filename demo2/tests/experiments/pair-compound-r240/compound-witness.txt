@@ -1,0 +1,168 @@
+ const stock240='stride-demo-current-v1.0.187-r240-catalogue-5';
+ const compat=process.env.STRIDE_HEALTH_COMPAT==='1';
+ const stock239=compat?'stride-demo-current-r240-scoped-classic-local-only':'stride-demo-current-v1.0.186-r239-catalogue-5';
+ const fixture240='stride-demo-current-pair-runtime-r240-local-only';
+ const stages=[],documents=[],jsDialogs=[],proofs=[];
+ const rollbackRoot=path.resolve(process.env.STRIDE_ROLLBACK_ROOT);
+ await ask('Network.enable');
+ ws.addEventListener('message',evt=>{
+  const m=JSON.parse(evt.data);
+  if(m.method==='Network.responseReceived'&&m.params.type==='Document')documents.push(m.params.response);
+  if(m.method==='Page.javascriptDialogOpening'){
+   jsDialogs.push(m.params.message);
+   void ask('Page.handleJavaScriptDialog',{accept:true});
+  }
+ });
+ async function checkCache(cache,withModule){
+  await wait("navigator.serviceWorker.controller?.state==='activated'");
+  await wait("caches.keys().then(keys=>JSON.stringify(keys.filter(x=>x.startsWith('stride-demo-current-')))===JSON.stringify(["+JSON.stringify(cache)+"]))");
+  assert.equal(await ev("caches.match('./stride-pair-native-fixture.js?v=1').then(Boolean)"),withModule);
+  assert(await ev("navigator.serviceWorker.controller.scriptURL.endsWith('/sw.js')"));
+ }
+ async function realNavigate(cache,withModule,offlineProof=false){
+  const n=documents.length;
+  await ask('Page.navigate',{url:uri});
+  await wait("document.readyState==='complete' && (typeof pairNativeFixture==='object')==="+String(withModule));
+  await checkCache(cache,withModule);
+  if(offlineProof)assert(documents.slice(n).some(r=>r.url===uri&&r.fromServiceWorker===true),JSON.stringify(documents.slice(n)));
+  stages.push({cache,withModule,offlineResponse:offlineProof});
+ }
+ async function takeover(newRoot,cache,withModule){
+  const sameRaw=await ev('localStorage.getItem(profileKey)');
+  await ev("window.pairControllers=0;navigator.serviceWorker.addEventListener('controllerchange',()=>window.pairControllers++)");
+  root=newRoot;
+  await ev('navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>true)');
+  await wait('window.pairControllers===1');
+  await checkCache(cache,withModule);
+  assert.equal(await ev('localStorage.getItem(profileKey)'),sameRaw,'worker takeover rewrote the profile');
+  offline=true;
+  await realNavigate(cache,withModule,true);
+  assert.equal(await ev('localStorage.getItem(profileKey)'),sameRaw,'offline navigation rewrote the profile');
+  offline=false;
+ }
+
+ await realNavigate(stock240,false);
+ await takeover(fixtureRoot,fixture240,true);
+ const subSeed=await ev('('+seed.toString()+')(true,"positive")');
+ assert(subSeed.preview&&subSeed.previewReadOnly&&subSeed.requestState);
+ await press('[data-stride-pair-offer]');await head('Développé');
+ const ticket=await ev('d.active.coachPair.workoutId');
+ await log(10,22);await head('Transition');const oneDone=await record();
+ assert.deepEqual(JSON.parse(oneDone).map(z=>[z.k,z.setNumber,z.kg,z.reps]),[['dbpress',1,22,10]]);
+ await press('[data-pair-action=pause]');await head('Bloc en pause');
+ const paused=await ev('JSON.stringify(d.active.coachPair.state)');
+ const clockBefore=await ev('d.active.coachPair.state.leftMs');
+ offline=true;
+ await realNavigate(fixture240,true,true);await ev('show("train")');
+ await head('Bloc en pause');
+ assert.equal(await ev('JSON.stringify(d.active.coachPair.state)'),paused);
+ assert.equal(await record(),oneDone);
+ offline=false;
+ await press('[data-pair-action=resume]');await head('Transition');
+ const remaining=await ev('d.active.coachPair.state.dueAt-Date.now()');
+ assert(remaining>clockBefore-1200&&remaining<=clockBefore);
+ await clk(31000);await head('Tirage');
+ await log(9,18);await head('Récupération');
+ const twoDone=await record();
+ assert.deepEqual(JSON.parse(twoDone).map(z=>[z.k,z.pairTicket,z.setNumber,z.kg,z.reps,z.repetitionBasis]),
+  [['dbpress',ticket,1,22,10,'total'],['dbrow',ticket,1,18,9,'per_side']]);
+ await clk(91000);await head('Développé');
+ const originalGym=await ev('structuredClone(gyms[gymName()])');
+ await ev('pairNativeFixture.inventory('+JSON.stringify([...originalGym.present,'press'])+','+
+  JSON.stringify(originalGym.absent.filter(k=>k!=='press'))+')');
+ await press('[data-pair-action=equipment]');
+ await wait("!!document.querySelector('[data-pair-action=replace]')");
+ const reviewRaw=await ev('localStorage.getItem(profileKey)');
+ offline=true;await realNavigate(fixture240,true,true);await ev('show("train")');
+ assert.equal(await record(),twoDone);
+ assert.equal(await ev('localStorage.getItem(profileKey)'),reviewRaw);
+ await wait("!!document.querySelector('[data-pair-action=replace]')");
+ offline=false;
+ await press('[data-pair-action=replace]');
+ await wait("!!document.getElementById('strideWorkSetAction')");
+ const sub=await ev('pairNativeFixture.get()');const sa=sub.active;
+ assert.equal(sa.plan[subSeed.i],'press');assert.equal(sa.plan[subSeed.i+1],'dbrow');
+ assert.equal(sa.s,0);assert.equal(sa.pendingSets.dbrow,1);
+ assert.equal(sa.prescription.press.sets,subSeed.dose.dbpress.sets-1);
+ assert(!('onceKg' in sa.prescription.press));
+ assert.equal(sa.skipEvents.filter(z=>z.reason==='still_occupied'&&z.replacement==='press').length,1);
+ assert.equal(JSON.stringify(sa.logs),twoDone);assert.deepEqual(sub.history,subSeed.history);
+ assert.equal(sub.program.completed,subSeed.progress);
+ await takeover(rollbackRoot,stock239,false);
+ await ev('show("train")');
+ await wait("!!document.getElementById('strideWorkSetAction')");
+ assert.notEqual(await ev("Number(document.getElementById('kg').value)"),22);
+ await ev("(()=>{document.getElementById('kg').value='14';document.getElementById('reps').value='9';document.getElementById('strideWorkSetAction').click()})()");
+ await wait("d.active.logs.length===3");
+ const beforeStop=await ev('structuredClone(d.active.logs)');
+ assert.deepEqual(beforeStop.slice(0,2),JSON.parse(twoDone));
+ assert.deepEqual([beforeStop[2].k,beforeStop[2].setNumber,beforeStop[2].kg,beforeStop[2].reps],['press',1,14,9]);
+ await press('button[onclick="stopSession()"]');
+ await press('#feedbackdialog button[onclick="commitFeedback()"]');
+ await wait('!d.active');
+ const beforeResume=await ev('localStorage.getItem(profileKey)'),archiveIndex=await ev('d.history.length-1');
+ const archived=await ev('structuredClone(d.history.at(-1))');
+ assert.deepEqual(archived.logs,beforeStop);assert.equal(archived.partial,true);
+ assert.equal(await ev('d.program.completed'),subSeed.progress);
+ assert(!(archived.skipEvents||[]).some(z=>z.healthReview==='health_review_required_v1'));
+ offline=true;await realNavigate(stock239,false,true);
+ assert.equal(await ev('localStorage.getItem(profileKey)'),beforeResume);
+ await ev('show("history")');await press('#sessionpage button[onclick="sessionDetail('+archiveIndex+')"]');
+ await press('#sessionpage button[onclick="reopenSession('+archiveIndex+')"]');
+ await wait('!!d.active');
+ assert.equal(await ev('d.active.start'),archived.start);
+ assert.equal(await ev('d.active.sessionNumber'),archived.sessionNumber);
+ assert.deepEqual(await ev('structuredClone(d.active.logs)'),beforeStop);
+ assert.equal(await ev('d.history.length'),subSeed.history.length);
+ assert.equal(await ev('d.program.completed'),subSeed.progress);
+ assert(await ev('!d.active.plan.includes("dbpress")&&d.active.plan.includes("press")&&d.active.plan.includes("dbrow")'));
+ assert(!await ev('!!d.active.coachPair || typeof pairNativeFixture!=="undefined"'));
+ offline=false;
+ // Continue the confirmed substitution with real stock actions, including
+ // the saved unilateral set counter, until the regular session report.
+ let interExercise=false,returnToRow=false;
+ for(let attempt=0;attempt<100;attempt++){
+  const step=await ev(`(()=>{const a=d.active;return {done:a.i===a.plan.length,i:a.i,s:a.s,k:a.plan[a.i],rest:a.rest,partial:!!a.partial,timer:a.cardioTimer?.end||null,
+   strength:!!document.querySelector('#strideWorkSetAction'),timed:!!document.querySelector('#strideCardioAction')};})()`);
+  assert(!step.partial);
+  if(step.done)break;
+  if(step.rest){
+   if(step.k==='dbrow')interExercise=true;
+   const delay=await ev('Math.max(0,d.active.rest-Date.now())');await clk(delay+200);
+   await press('button[onclick="strideFinishExerciseRest(d.active)"]');continue;
+  }
+  if(step.strength){
+   if(step.k==='dbrow'&&!returnToRow){assert.equal(step.s,1);returnToRow=true;}
+   await ev(`(()=>{document.getElementById('kg').value=${step.k==='dbrow'?18:14};document.getElementById('reps').value='9';document.getElementById('strideWorkSetAction').click()})()`);
+   continue;
+  }
+  if(step.timed){
+   if(!step.timer){await press('#strideCardioAction');const end=await ev('d.active.cardioTimer.end-Date.now()');await clk(end+100);}
+   await wait("!!document.querySelector('#strideCardioAction:not(:disabled)')");await press('#strideCardioAction');continue;
+  }
+  throw Error('Aucun contrôle visible après remplacement '+JSON.stringify(step));
+ }
+ assert(returnToRow);
+ assert(await ev("!d.active.partial && d.active.i === d.active.plan.length && !!document.querySelector('button[onclick=\"finish()\"]')"));
+ await press('button[onclick="finish()"]');
+ await press('#feedbackdialog button[onclick="commitFeedback()"]');
+ await ev('commitFeedback()');
+ const replacementFull=await ev(`(()=>{const x=d.history.at(-1),stats=muscleStats();return {
+   status:sessionStatus(x),history:d.history.length,completed:d.program.completed,logs:x.logs,
+   skips:x.skipEvents,sets:Object.values(stats).reduce((a,v)=>a+v.sets,0),
+   active:d.active};})()`);
+ assert.equal(replacementFull.status,'complete');assert.equal(replacementFull.history,subSeed.history.length+1);
+ assert.equal(replacementFull.completed,subSeed.progress+1);assert.equal(replacementFull.active,null);
+ assert.deepEqual(replacementFull.logs.slice(0,2),JSON.parse(twoDone));
+ assert.equal(replacementFull.logs.filter(x=>x.k==='dbpress').length,1);
+ assert.deepEqual(replacementFull.logs.filter(x=>x.k==='dbrow').map(z=>z.setNumber),[1,2,3]);
+ assert.deepEqual(replacementFull.logs.filter(x=>x.k==='press').map(z=>z.setNumber),[1,2]);
+ assert.equal(replacementFull.skips.filter(x=>x.reason==='still_occupied'&&x.k==='dbpress'&&x.replacement==='press').length,1);
+ assert.equal(replacementFull.sets,replacementFull.logs.filter(x=>x.reps>0).length+subSeed.history.flatMap(x=>x.logs).length);
+ await realNavigate(stock239,false);await ev('show("history")');
+ assert.deepEqual(await ev('d.history.at(-1).logs'),replacementFull.logs);
+ assert.deepEqual(await ev('d.history.slice(0,-1)'),subSeed.history);assert.equal(await ev('d.program.completed'),subSeed.progress+1);
+ assert.deepEqual(replacementFull.logs.filter(x=>x.k==='dbrow').map(z=>[z.setNumber,z.kg,z.reps]),[[1,18,9],[2,18,9],[3,18,9]]);
+ assert.deepEqual(replacementFull.logs.filter(x=>x.k==='press').map(z=>[z.setNumber,z.kg,z.reps]),[[1,14,9],[2,14,9]]);
+ assert.equal(await ev('volume(d.history.at(-1))'),958);
+ console.log(JSON.stringify({scopedClassic:true,pausedReload:true,reviewOfflineReload:true,compoundResume:true,durableTransitions:stages,originalSets:1,replacementSets:2,pairedRowSets:3,initialRows:JSON.parse(twoDone),volume:replacementFull.logs.reduce((v,z)=>v+(z.kg||0)*(z.reps||0),0),statsSetCount:true,programAdvancedOnce:true,exactlyOneJournalRow:true}));
