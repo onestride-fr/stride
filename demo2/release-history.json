@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.174",
+  "currentVersion": "1.0.175",
   "entries": [
+    {
+      "version": "1.0.175",
+      "displayVersion": "1.0.175",
+      "summary": [
+        "Coach 0.3.123 : sur les programmes Force éligibles de quatre séances, le Coach prévoit le deuxième passage sur le même appareil à partir des créneaux réellement suivis.",
+        "Si le rythme est irrégulier ou qu’un retour manque, le Coach garde le contrôle prudent. Aucun ajout de séries, de repos ou de charge automatique."
+      ]
+    },
     {
       "version": "1.0.174",
       "displayVersion": "1.0.174",

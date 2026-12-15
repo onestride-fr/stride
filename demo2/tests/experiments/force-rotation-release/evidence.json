@@ -1,0 +1,63 @@
+{
+  "baseline": {
+    "app": "1.0.174",
+    "coach": "0.3.122",
+    "roles": 205,
+    "stablePairedWeeks": 12
+  },
+  "candidate": {
+    "app": "1.0.175",
+    "coach": "0.3.123"
+  },
+  "longitudinal": {
+    "cycles": 520,
+    "slots": 14560,
+    "roleSessions": 403,
+    "force": 239,
+    "technique": 164,
+    "controlDrift": 0,
+    "changedDoseWithoutRole": 0,
+    "changedMovementsOrSets": 0,
+    "maxMinutes": 88
+  },
+  "stable": {
+    "pairedWeeks": 36,
+    "unpairedWeeks": 0
+  },
+  "changed": {
+    "counters": {
+      "cycles": 5,
+      "slots": 160,
+      "roleSessions": 11,
+      "force": 7,
+      "technique": 4,
+      "controlDrift": 0,
+      "changedDoseWithoutRole": 0,
+      "changedMovementsOrSets": 0,
+      "maxMinutes": 60
+    },
+    "pairedWeeks": 4,
+    "unpairedWeeks": 3
+  },
+  "native": {
+    "out": [
+      {
+        "role": "force",
+        "k": "press",
+        "reps": "5–7",
+        "sets": 3,
+        "minutes": 49
+      },
+      {
+        "role": "technique",
+        "k": "press",
+        "reps": "8–10",
+        "sets": 3,
+        "minutes": 52
+      }
+    ],
+    "nativeSeriesAndRestClock": true,
+    "rolePrefillFromDifferentDose": false,
+    "historyWriteOnPreview": false
+  }
+}

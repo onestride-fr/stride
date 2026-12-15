@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.175
+- Coach 0.3.123 : sur les programmes Force éligibles de quatre séances, le Coach prévoit le deuxième passage sur le même appareil à partir des créneaux réellement suivis.
+- Si le rythme est irrégulier ou qu’un retour manque, le Coach garde le contrôle prudent. Aucun ajout de séries, de repos ou de charge automatique.
+
 ## V1.0.174
 - Coach 0.3.122 : en salle, si tu débutes ou reprends la musculation et que tu indiques cinq ou six disponibilités, un programme compatible peut prévoir trois séances et des créneaux de récupération facultatifs.
 - La durée choisie reste disponible. Le Coach ne remplit pas le créneau à tout prix et explique si un poste jambes manque. Les cycles déjà commencés gardent leur rythme.

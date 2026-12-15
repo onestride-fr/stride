@@ -329,7 +329,7 @@ body.training .routeworkhead .stride-session-menu{display:grid!important;place-i
 body.training dialog.stride-quick-modal[open]{inset:0!important;margin:auto!important;width:calc(100% - 32px)!important;max-width:380px!important;height:fit-content!important;max-height:calc(100dvh - 48px)!important;overflow:auto!important;padding:16px!important;border:1px solid var(--stride-border,#405451)!important;border-radius:22px!important;gap:7px!important;justify-content:flex-start!important;background:var(--stride-surface,#211b2a)!important}
 .stride-quick-modal h2,.stride-quick-modal p{margin:0 0 5px!important}.stride-quick-modal button{width:100%;min-height:44px;text-align:left!important;padding:9px 12px!important;margin:0!important}.stride-quick-modal button small{display:block;font-weight:400;white-space:normal;margin-top:3px}.stride-quick-modal button:last-child{text-align:center!important}
 </style>
-<link rel="stylesheet" href="./release-history.css"><script src="./stride-coach-force.js?v=2"></script><script src="./stride-coach-consolidation.js?v=1"></script><script src="./stride-coach-resistance-experience.js?v=1"></script>
+<link rel="stylesheet" href="./release-history.css"><script src="./stride-coach-force.js?v=3"></script><script src="./stride-coach-consolidation.js?v=1"></script><script src="./stride-coach-resistance-experience.js?v=1"></script>
 <script src="./stride-coach-gym-intro.js?v=1"></script><script src="./release-history.js" defer></script>
 <style id="stride-v0439">
 body.training .stride-target-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:7px;margin:0 0 7px;flex-shrink:0}
@@ -2619,7 +2619,7 @@ function strideForceLabPick(p,rows,now,opts,budget){
  // exposure twice. Retain the standard prescription until a later pilot.
  if(lastRole===(slot==='upperA'?'force':'technique'))return null;
  const activation=live.length?{programId:p.id,station:locked,venue,week:Math.floor((live[0].sessionNumber-1)/p.frequency)+1,timestamp:live[0].start,firstTechniqueDone:live.some(h=>h.originalPrescription?.[locked]?.strideForceRole==='technique')}:null;
- for(const row of rows.filter(x=>x.n===3&&!x.optional&&x.reps==='6–8'&&['press','row','lat'].includes(x.k))){
+ candidate: for(const row of rows.filter(x=>x.n===3&&!x.optional&&x.reps==='6–8'&&['press','row','lat'].includes(x.k))){
   const k=row.k;
   if((locked&&k!==locked)||!commonKeys.includes(k)||!exercisePresent(k)||!safeAvailable(k))continue;
   const decision=globalThis.forcePilot.decideFromHistory({stationKey:k,history:d.history,healthSignal:strideHistoryHealthSignal,dayKey:localDay,activation,
@@ -2632,7 +2632,15 @@ function strideForceLabPick(p,rows,now,opts,budget){
     // This proves compatibility now, not that recovery will be unchanged later.
     const next=base+where('upperB');
     if(next<=p.completed)return null;
+    // Evaluate each intervening slot on its projected calendar day. Adding
+    // A to today's rolling total double-counts the prior week's A when it
+    // will already have aged out before B. Never increase the rolling cap.
+    const dated=strideCheckedWeekdays(p.strideWeekdays,p.frequency);
+    if(!globalThis.forcePilot.followsRotation({completed:p.completed,programId:p.id,venue,now,weekdays:dated,
+      history:d.history,dayKey:localDay})){
+     // Legacy or off-day workouts retain the conservative original estimate.
     const baseCounts={...opts.counts},withA={...baseCounts};
+
     for(const prescribed of rows)for(const [m,c] of Object.entries(prescribed.credits))
       if(prescribed.n>0)withA[m]=(withA[m]||0)+c*prescribed.n;
     const canRepeat=counts=>{
@@ -2642,7 +2650,34 @@ function strideForceLabPick(p,rows,now,opts,budget){
        check.rows?.some(x=>x.k===k&&x.n===3&&!x.optional&&x.reps==='6–8'&&
         check.budget>=strideForceLabExtra(x,'technique'));
     };
-    if(!canRepeat(baseCounts)||!canRepeat(withA))continue;
+    if(!canRepeat(baseCounts)||!canRepeat(withA))continue candidate;
+    }else{
+    const planned=rows.filter(x=>x.n>0).flatMap(x=>
+      Object.entries(x.credits).map(([m,c])=>({m,c:c*x.n,at:now})));
+    const dates=[];
+    for(let i=p.completed+1;i<=next;i++){
+     const estimate=strideProjectedSessionDate(p,i,now);
+     if(!Number.isFinite(estimate)||estimate<=now)return null;
+     const date=new Date(estimate),source=new Date(now);
+     date.setHours(source.getHours(),source.getMinutes(),source.getSeconds(),source.getMilliseconds());
+     const at=+date;
+     if(at<=now||at<=(dates.at(-1)||0))return null;
+     dates.push(at);
+     const projectedCounts=strideGymTargetWeeklyCounts(p,at);
+     for(const z of planned)if(z.at>=at-7*86400000&&z.at<=at)projectedCounts[z.m]=(projectedCounts[z.m]||0)+z.c;
+     const check={projectedCounts};
+     const future=coachPrescription(opts.forceDuration,{...p,completed:i},at,{forceCheck:check,eventNow:at});
+     if(!future.valid||future.supplemental||!check.ok)return null;
+     if(i===next){
+      if(future.kind!=='upperB'||!check.rows?.some(x=>x.k===k&&x.n===3&&!x.optional&&x.reps==='6–8'&&
+        check.budget>=strideForceLabExtra(x,'technique')))continue candidate;
+     }else{
+      // Simulated volume is used for this decision only. Record nothing.
+      for(const row of check.rows||[])for(const [m,c] of Object.entries(muscleCredits(row.k)))
+       if(row.n>0)planned.push({m,c:c*row.n,at});
+     }
+    }
+    }
    }
    const extra=strideForceLabExtra(row,decision.role);
    if(extra<=budget)return {k,decision,extra};
@@ -2823,7 +2858,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.122';
+const strideCoachRevision='0.3.123';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
