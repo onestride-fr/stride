@@ -11,7 +11,8 @@ const server=http.createServer((req,res)=>{
  if(simulatedOriginOffline){req.socket.destroy();return;}
  let file=path.resolve(servingRoot,'.'+new URL(req.url,'http://127.0.0.1').pathname);
  if(file===servingRoot)file=path.join(servingRoot,'index.html');
- if(file.endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;res.setHeader('Cache-Control','no-store');if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
+ if(file.endsWith('.webp')||file.endsWith('/index.html'))res.setHeader('Cache-Control','no-store');
+ if(file.endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
  if(!file.startsWith(servingRoot+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
  res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
 });
@@ -81,6 +82,30 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    qaButton(pause,'Voir la séance').click();
    const dlg=document.getElementById('strideActiveRestSession');
    check(dlg?.open,'missing organizer');
+   check(dlg.querySelectorAll('.stride-rest-row').length===5,'unexpected number of exercise cards');
+   function badge(row,state,expected,label){
+    const el=row.querySelector('.journey-step .stride-rest-row-state');
+    check(row.dataset.restState===state&&el&&el.textContent.includes(label),'missing state inside card '+state);
+    const a=el.getBoundingClientRect(),b=el.closest('.journey-step').getBoundingClientRect(),style=getComputedStyle(el);
+    check(a.width>0&&a.height>0&&a.left>=b.left&&a.right<=b.right+1&&a.top>=b.top&&a.bottom<=b.bottom+1,'badge outside card '+state);
+    check(style.color===expected&&style.backgroundColor==='rgb(32, 37, 35)','lost Journal contrast '+state+' '+style.color+' '+style.backgroundColor);
+   }
+   badge(dlg.querySelector('[data-rest-state="current"]'),'current','rgb(255, 193, 109)','En cours · repos');
+   badge(dlg.querySelector('[data-rest-state="passed"]'),'passed','rgb(121, 219, 161)','✓ Passé');
+   badge(dlg.querySelector('[data-rest-state="future"]'),'future','rgb(255, 139, 145)','À venir');
+   check(dlg.querySelector('[aria-current="step"]')?.dataset.restState==='current','missing accessible active state');
+   check(!dlg.querySelector('[data-rest-state="current"] [data-route-handle]'),'in-progress row could be moved');
+   const originalTheme=document.documentElement.getAttribute('data-stride-input');
+   document.documentElement.setAttribute('data-stride-input','keyboard');
+   // Force the rare native dialog focus path without losing the normal heading focus behavior.
+   dlg.tabIndex=-1;
+   dlg.focus();
+   const dialogStyle=getComputedStyle(dlg);
+   check(document.activeElement===dlg&&dlg.matches(':focus-visible')&&dialogStyle.outlineStyle==='solid'&&dialogStyle.outlineWidth==='2px'&&dialogStyle.outlineColor!=='rgb(0, 95, 204)','native blue dialog focus not replaced or focus lost '+dialogStyle.outlineColor);
+   dlg.removeAttribute('tabindex');
+   dlg.querySelector('h2').focus({preventScroll:true});
+   if(originalTheme===null)document.documentElement.removeAttribute('data-stride-input');else document.documentElement.setAttribute('data-stride-input',originalTheme);
+
    check([...dlg.querySelectorAll('.stride-route-preview-row')].find(x=>x.textContent.includes('✓ Passé'))?.querySelector('[data-route-handle]')==null,'passed row has an edit handle');
    const handles=[...dlg.querySelectorAll('[data-route-handle]')];
    check(handles.length>=2,'future rows are not reorderable');
@@ -103,6 +128,9 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    check(document.querySelector(pause+' .stride-rest-next')?.textContent.includes('REPÈRE LE PROCHAIN EXERCICE'),'inter-exercise next panel vanished');
    const scheduled=qaSnapshot();
    qaButton(pause,'Voir la séance').click();
+   const interDialog=document.getElementById('strideActiveRestSession');
+   badge(interDialog.querySelector('[data-rest-state="done"]'),'done','rgb(121, 219, 161)','✓ Terminé');
+   badge(interDialog.querySelector('[data-rest-state="next"]'),'next','rgb(255, 139, 145)','À venir · prochain exercice');
    const firstFuture=document.querySelector('#strideActiveRestSession [data-route-handle="0"]');
    check(firstFuture,'unstarted next exercise cannot be moved');
    firstFuture.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
@@ -203,23 +231,38 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const sizes=[];
   for(const [w,h] of [[320,568],[390,844],[844,390],[640,360]]){
    await ask('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:true});
-   const box=await ev('('+function(){
-    qa('Zone tactile',{});
-    const p=document.querySelector('.stride-rest-session-layout'),app=document.getElementById('app');
-    const resume=qaButton('.stride-rest-session-layout','Reprendre maintenant').getBoundingClientRect();
-    const stop=qaButton('.stride-rest-session-layout','Terminer').getBoundingClientRect();
-    const buttons=[...p.querySelectorAll('.stride-rest-action-tiles>button')].map(e=>e.getBoundingClientRect());
-    const view=qaButton('.stride-rest-session-layout','Voir la séance').getBoundingClientRect();
-    const timer=p.querySelector('.stride-pause-timer').getBoundingClientRect();
-    const card=p.querySelector('.stride-rest-next:not(.stride-rest-upcoming)').getBoundingClientRect();
-    return {visible:stop.bottom<=innerHeight+1&&stop.width>0,overflow:app.scrollHeight-app.clientHeight,
-      separated:stop.top-resume.bottom>=44,paired:buttons.length===2&&Math.abs(buttons[0].top-buttons[1].top)<2,
-      square:buttons.every(x=>Math.abs(x.width-x.height)<2&&x.width>=74),
-      grouped:innerWidth>innerHeight||(card.top-timer.bottom>=0&&card.top-timer.bottom<=12&&resume.top-card.bottom>=0&&resume.top-card.bottom<=12),
-      centered:Math.abs((view.top+view.bottom-resume.bottom-stop.top)/2)<=8};
-   }.toString()+')()');
-   assert(box.visible&&box.overflow<=1&&box.separated&&box.paired&&box.square&&box.grouped&&box.centered,JSON.stringify({w,h,box}));
-   sizes.push([w,h]);
+   for(const inter of [false,true]){
+    const box=await ev('('+function(inter){
+     qa('Zone tactile',inter?{i:1,s:0,completed:2}:{});
+     const p=document.querySelector('.stride-rest-session-layout'),app=document.getElementById('app');
+     const start=qaButton('.stride-rest-session-layout','Reprendre maintenant');
+     const end=qaButton('.stride-rest-session-layout','Terminer');
+     const see=qaButton('.stride-rest-session-layout','Voir la séance');
+     const timer=p.querySelector('.stride-pause-timer');
+     const card=p.querySelector('.stride-rest-core>.stride-rest-next'),photo=card.querySelector('button');
+     const rect=e=>e.getBoundingClientRect();
+     const a=rect(start),b=rect(end),v=rect(see),t=rect(timer),c=rect(card);
+     const tiles=[...p.querySelectorAll('.stride-rest-action-tiles>button')].map(rect);
+     const landscape=innerWidth>innerHeight;
+     start.focus();
+     return {visible:b.bottom<=innerHeight+1&&b.width>0,overflow:app.scrollHeight-app.clientHeight,
+       safe:b.top-a.bottom>=44,touch:[a,v,b].every(x=>x.width>=44&&x.height>=44),
+       square:tiles.length===2&&Math.abs(tiles[0].top-tiles[1].top)<2&&tiles.every(x=>Math.abs(x.width-x.height)<2&&x.width>=74),
+       t:[t.top,t.bottom],a:[a.top,a.bottom],c:[c.top,c.bottom],v:[v.top,v.bottom],b:[b.top,b.bottom],
+       grouped:a.top>=t.bottom-.5&&a.top-t.bottom<=12&&(landscape?
+         c.left>=a.right&&c.top>=a.top-.5&&c.top-a.top<=12:c.top>=a.bottom-.5&&c.top-a.bottom<=12),
+       centered:Math.abs((v.top+v.bottom-Math.max(a.bottom,c.bottom)-b.top)/2)<=8,
+       hasPhoto:!!photo&&rect(photo).width>=44&&rect(photo).height>=44,
+       dom:[timer,start,card,see,end].every((node,i,x)=>!i||Boolean(x[i-1].compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING))};
+    }.toString()+')('+inter+')');
+    assert(box.visible&&box.overflow<=1&&box.safe&&box.touch&&box.square&&box.grouped&&box.centered&&box.hasPhoto&&box.dom,JSON.stringify({w,h,inter,box}));
+    for(const selector of ['.stride-rest-core>.stride-rest-next button','.stride-rest-view button','.stride-rest-stop button']){
+      await ask('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      await ask('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      assert(await ev('document.activeElement.matches('+JSON.stringify(selector)+')'),JSON.stringify({w,h,inter,selector}));
+    }
+    sizes.push([w,h,inter?'inter-exercice':'inter-série']);
+   }
   }
   const phaseCases=[
    {theme:'green',sex:'male',k:'bike',n:1,width:720,height:720},
@@ -306,8 +349,8 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   let warmUpdate='not run';
   if(process.env.QA_PREVIOUS_ROOT){
    const oldRoot=path.resolve(process.env.QA_PREVIOUS_ROOT);
-   assert.equal(fs.readFileSync(path.join(oldRoot,'VERSION'),'utf8').trim(),'1.0.189');
-   assert.equal(fs.readFileSync(path.join(oldRoot,'BUILD_REVISION'),'utf8').trim(),'r242');
+   assert.equal(fs.readFileSync(path.join(oldRoot,'VERSION'),'utf8').trim(),'1.0.190');
+   assert.equal(fs.readFileSync(path.join(oldRoot,'BUILD_REVISION'),'utf8').trim(),'r243');
    await ev('(async()=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const id of await caches.keys())await caches.delete(id);localStorage.clear();})()');
    await ask('Page.navigate',{url:'about:blank'});
    artOriginDisabled=false;servingRoot=oldRoot;
@@ -321,9 +364,9 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     }
     throw Error('version '+version+' not initialized');
    };
-   await ready('1.0.189');
+   await ready('1.0.190');
    await ev('('+install.toString()+')()');
-   await ev("qa('Programme fictif r242 conservé',{keys:['press','row','pec','tri']});save()");
+   await ev("qa('Programme fictif r243 conservé',{keys:['press','row','pec','tri']});save()");
    const args=await ev('qaSnapshot()');
    await ev('qaNativeRegister("./sw.js")');
    const cacheKeys=async (rev,retired='')=>{
@@ -335,17 +378,20 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     }
     throw Error('worker '+rev+' not activated: '+JSON.stringify(keys));
    };
-   const before=await cacheKeys('1.0.189-r242');
+   const before=await cacheKeys('1.0.190-r243');
    const artPath='./exercise-art/viren-v1/emerald-leg-r2.webp';
    await ev("(async()=>{const c=await caches.open('stride-demo-illustrations-v7-1');await c.put("+JSON.stringify(artPath)+",new Response('not a WebP',{headers:{'Content-Type':'image/webp'}}));})()");
    await ask('Network.clearBrowserCache');
-   await ask('Network.setCacheDisabled',{cacheDisabled:true});
    const originBeforeRepair=artHits;
    servingRoot=root;
    await ev("(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()})()");
-   const after=await cacheKeys('1.0.190-r243','1.0.189-r242');
-   await ask('Page.reload',{ignoreCache:true});
-   await ready('1.0.190');
+   const after=await cacheKeys('1.0.191-r244','1.0.190-r243');
+   await ask('Page.reload',{ignoreCache:false});
+   await ready('1.0.191');await cacheKeys('1.0.191-r244','1.0.190-r243');
+   assert(await ev('!!navigator.serviceWorker.controller'),'candidate reload bypassed service worker');
+   await ask('Network.setBypassServiceWorker',{bypass:false});
+   const poison=await ev("(async()=>{const c=await caches.open('stride-demo-illustrations-v7-1');const r=await c.match(new URL("+JSON.stringify(artPath)+",location.href),{ignoreVary:true});return r?.text()})()");
+   assert.equal(poison,'not a WebP','missing pre-existing corrupt MEDIA key before opening exercise');
    const resumed=await ev('('+function(){
     show('train');
     const p=localStorage.getItem(profileKey),a=JSON.parse(p).items.fixture.data.active;
@@ -365,7 +411,8 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     repaired=lastRepair.length===2&&lastRepair.every(([state,width,height])=>state==='ready'&&width===1536&&height===768);
     if(!repaired)await sleep(50);
    }
-   assert(repaired,'could not repair the cached but undecodable r242 image: '+JSON.stringify({lastRepair,originHits:artHits-originBeforeRepair}));
+   assert(repaired,'could not repair the cached but undecodable r243 image: '+JSON.stringify({lastRepair,originHits:artHits-originBeforeRepair}));
+   assert(lastRepair.some(([, , , src,retried])=>src?.startsWith('blob:')&&retried==='1'),'valid image was not produced by atlas repair');
    assert.equal(artHits-originBeforeRepair,1,'an invalid shared atlas needs exactly one origin repair');
    const healthyPath='./exercise-art/lab-192290/emerald-h-bike-fixed-r4.webp';
    const imageHash=path=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path)).digest('hex');
@@ -381,7 +428,8 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    const expectedArtHits=artHits;
    simulatedOriginOffline=true;
    try{
-    await ask('Page.reload',{ignoreCache:true});await ready('1.0.190');
+    await ask('Page.reload',{ignoreCache:false});await ready('1.0.191');
+    assert(await ev('!!navigator.serviceWorker.controller'),'offline reload lost its worker');
     const offline=await ev('('+async function(paths){
      return await Promise.all(paths.map(async path=>{
       const r=await fetch(path,{cache:'reload'});
