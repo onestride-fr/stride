@@ -32,6 +32,8 @@ with TemporaryDirectory(prefix='coach-biset-r237-qa-') as name:
         if f.is_file() and (f.name.endswith('.cjs') or f.name=='build-native-fixture.py'):
             shutil.copyfile(f,patch/f.name)
     if args.calculated:
+        for p in patch.glob('*.cjs'):
+            p.write_text(p.read_text().rstrip('\n')+'\n')
         subprocess.run(['patch','--batch','--forward','-p1','-i',str(prototype/'r237-calculated-admission.patch')],cwd=patch,check=True)
     else:
         (patch/'calculated-timing.test.cjs').unlink(missing_ok=True)
