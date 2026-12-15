@@ -1,0 +1,296 @@
+[
+  {
+    "sourceHash": "151bfc45c8e7e1395adba6b9eb8396501dac638e2ec235944a409f01658d2257",
+    "mode": "original",
+    "count": 19,
+    "lastByGoal": {
+      "glutes": {
+        "status": "acknowledged-original",
+        "slotBefore": 3,
+        "slotAfter": 4,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "legs": {
+        "status": "started",
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "chest": {
+        "status": "acknowledged-original",
+        "slotBefore": 3,
+        "slotAfter": 4,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "back": {
+        "status": "acknowledged-original",
+        "slotBefore": 3,
+        "slotAfter": 4,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "shoulders": {
+        "status": "acknowledged-original",
+        "slotBefore": 2,
+        "slotAfter": 3,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      }
+    }
+  },
+  {
+    "sourceHash": "151bfc45c8e7e1395adba6b9eb8396501dac638e2ec235944a409f01658d2257",
+    "mode": "independent",
+    "count": 19,
+    "lastByGoal": {
+      "glutes": {
+        "status": "independent-finished",
+        "slotBefore": 3,
+        "slotAfter": 3,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "legs": {
+        "status": "started",
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "chest": {
+        "status": "independent-finished",
+        "slotBefore": 3,
+        "slotAfter": 3,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "back": {
+        "status": "independent-finished",
+        "slotBefore": 3,
+        "slotAfter": 3,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "shoulders": {
+        "status": "independent-finished",
+        "slotBefore": 2,
+        "slotAfter": 2,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      }
+    }
+  },
+  {
+    "sourceHash": "151bfc45c8e7e1395adba6b9eb8396501dac638e2ec235944a409f01658d2257",
+    "mode": "ordinary",
+    "count": 20,
+    "lastByGoal": {
+      "glutes": {
+        "status": "started",
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "legs": {
+        "status": "started",
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "chest": {
+        "status": "started",
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "back": {
+        "status": "started",
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "shoulders": {
+        "status": "started",
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      }
+    }
+  },
+  {
+    "sourceHash": null,
+    "mode": null,
+    "count": 4,
+    "lastByGoal": {
+      "chest": {
+        "status": null,
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": true,
+        "safetyUntouched": true,
+        "activeResumeUnchanged": true
+      },
+      "back": {
+        "status": null,
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": true,
+        "safetyUntouched": true,
+        "activeResumeUnchanged": true
+      },
+      "shoulders": {
+        "status": null,
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": true,
+        "safetyUntouched": true,
+        "activeResumeUnchanged": true
+      },
+      "glutes": {
+        "status": null,
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": true,
+        "safetyUntouched": true,
+        "activeResumeUnchanged": true
+      }
+    }
+  },
+  {
+    "sourceHash": null,
+    "mode": null,
+    "count": 4,
+    "lastByGoal": {
+      "chest": {
+        "status": null,
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "back": {
+        "status": null,
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "shoulders": {
+        "status": null,
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "glutes": {
+        "status": null,
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      }
+    }
+  },
+  {
+    "sourceHash": "151bfc45c8e7e1395adba6b9eb8396501dac638e2ec235944a409f01658d2257",
+    "mode": "drift",
+    "count": 19,
+    "lastByGoal": {
+      "glutes": {
+        "status": "safety-after-dialog",
+        "slotBefore": 3,
+        "slotAfter": 3,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "legs": {
+        "status": "started",
+        "slotBefore": null,
+        "slotAfter": null,
+        "closedAndReopened": null,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "chest": {
+        "status": "safety-after-dialog",
+        "slotBefore": 3,
+        "slotAfter": 3,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "back": {
+        "status": "safety-after-dialog",
+        "slotBefore": 3,
+        "slotAfter": 3,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      },
+      "shoulders": {
+        "status": "safety-after-dialog",
+        "slotBefore": 2,
+        "slotAfter": 2,
+        "closedAndReopened": true,
+        "missingEquipmentPreservesBaseline": null,
+        "safetyUntouched": null,
+        "activeResumeUnchanged": null
+      }
+    }
+  }
+]
