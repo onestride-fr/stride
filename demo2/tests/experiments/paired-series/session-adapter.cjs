@@ -2,6 +2,8 @@
 // Experimental adapter. It creates a new in-memory active snapshot: the
 // application still needs an explicitly reviewed UI and persistence wiring.
 const pair=require('./pair-machine.cjs');
+// Freezing or exiting a block never advances an exercise. Resume always rechecks.
+const requiresEligible=type=>!['pause','pain','unusual_symptom','equipment_unavailable','leave'].includes(type);
 function entry(active){
  if(!active||!Array.isArray(active.plan)||!Array.isArray(active.logs)||!Number.isSafeInteger(active.i))return null;
  const i=active.plan.indexOf(pair.KEYS[0]);
@@ -64,7 +66,7 @@ function apply(active,e,eligible){
  if(typeof eligible!=='function')return reject('missing_safety_check');
  // Recheck the affected exercise on every attempt. A guard may stop the
  // pair, never silently change apparatus, bypass pain, or invent a series.
- if(!['pain','unusual_symptom','equipment_unavailable','leave'].includes(e?.type)){
+ if(requiresEligible(e?.type)){
   const unavailable=pair.KEYS.find((k,i)=>st.done[i]<st.rounds&&!eligible(k,e?.type));
   if(unavailable)return reject('recheck_or_stop');
  }
@@ -108,5 +110,5 @@ function apply(active,e,eligible){
  data.i=meta.index+next.next;data.s=next.done[next.next];
  return {ok:true,active:data,action:step.action};
 }
-module.exports=Object.freeze({entry,estimate,attach,apply});
+module.exports=Object.freeze({entry,estimate,attach,apply,requiresEligible});
 

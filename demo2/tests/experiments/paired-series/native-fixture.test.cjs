@@ -92,7 +92,7 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
 }
 (async()=>{
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
- const port=19990,dir=fs.mkdtempSync('/tmp/onestride-pair-native-');
+ const port=19988,dir=fs.mkdtempSync('/tmp/onestride-pair-native-');
  const child=spawn(path.resolve('local-browser/chrome-headless-shell-linux64/chrome-headless-shell'),[
   '--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port='+port,'--user-data-dir='+dir,
   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost','about:blank'],{stdio:'ignore'});
@@ -194,12 +194,42 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
   assert.deepEqual(await ev('({start:d.active.start,id:d.active.coachPair.workoutId,sessionNumber:d.active.sessionNumber})'),confirmed);
   return {sameTab:true,stockStopAndClose:true,sameSessionNumber:true,samePlanAndPrescription:true,newStart:true,classicWithoutNewConsent:true,confirmedSessionIdPreserved:true};
  }
+ async function guardedPauseAfterFirstMovement(){
+  await ev('('+seed.toString()+')(true,"positive")');
+  await wait("!!document.querySelector('[data-stride-pair-offer]')");
+  await press('[data-stride-pair-offer]');await head('Développé');
+  await log(10,22);await head('Transition');
+  const first=await ev('structuredClone(d.active.logs)');
+  assert.deepEqual(first.map(x=>[x.k,x.setNumber]),[['dbpress',1]]);
+  await ev("d.movementRestrictions=['hinge'];persistProfiles()");
+  await press('[data-pair-action=pause]');
+  await wait("document.querySelector('[data-pair-heading]')?.textContent.includes('Bloc en pause')||!!document.querySelector('[data-pair-message]')?.textContent");
+  assert(await ev("document.querySelector('[data-pair-heading]')?.textContent.includes('Bloc en pause')"),'a restriction on future work must still let the user freeze the pair');
+  const hold=await ev('structuredClone(d.active.coachPair.state)');
+  assert(hold.leftMs>0);await clk(46000);
+  assert.deepEqual(await ev('d.active.coachPair.state'),hold);
+  await press('[data-pair-action=resume]');
+  await wait("document.querySelector('[data-pair-message]')?.textContent.includes('compatible')");
+  assert.deepEqual(await ev('d.active.coachPair.state'),hold);
+  assert.deepEqual(await ev('d.active.logs'),first);
+  await ev('d.movementRestrictions=[];persistProfiles()');
+  await press('[data-pair-action=resume]');await head('Transition');
+  await clk(hold.leftMs+300);await head('Tirage');
+  assert.deepEqual(await ev('d.active.logs'),first);
+  await log(9,18);await head('Récupération');
+  const after=await ev('d.active.logs');
+  assert.deepEqual(after.slice(0,1),first);
+  assert.deepEqual(after.map(x=>[x.k,x.setNumber]),[['dbpress',1],['dbrow',1]]);
+  return {pausedWithRestriction:true,noAdvanceAfterOldDeadline:true,resumeBlockedUntilClear:true,journalPreserved:true,nextSetOnce:true};
+ }
+ const guardedTimerPause=await guardedPauseAfterFirstMovement();
+ if(process.argv.includes('--pause-probe')){console.log(JSON.stringify({guardedTimerPause}));ws.close();return;}
  const sameTabAbortRelaunch=await sameTabIntentScope();
  if(process.argv.includes('--scope-probe')){console.log(JSON.stringify({sameTabAbortRelaunch}));ws.close();return;}
  let baseline=await ev('('+seed.toString()+')()');
  await wait("!!document.querySelector('[data-stride-pair-offer]')");
- const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.125';persistProfiles();show('train');return same;})()");
- const r218Protected=await ev("(()=>{d.active.coachRevision='0.3.114';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.125';persistProfiles();show('train');return same;})()");
+ const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.126';persistProfiles();show('train');return same;})()");
+ const r218Protected=await ev("(()=>{d.active.coachRevision='0.3.114';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.126';persistProfiles();show('train');return same;})()");
  assert(r218Protected);
  assert.equal(oldProtected,true);
  const admissionViewports=[];
@@ -769,6 +799,6 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
  assert(another.start!==confirmed.start&&!another.paired&&!another.offered&&another.logs===0,JSON.stringify(another));
  await fresh.close();
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,previewToFullWorkout:true,optionalExplicitSessionSelection:true,sameTabAbortRelaunch,nativeWallClockAutomaticAdvanceAfterPausedReload:true,guardedAdmission,actualTabCloseReopen:{pendingChoiceDiscarded:true,confirmedSessionResumed:true,newSyntheticSessionRequiresOwnChoice:true},layoutParity,routeFallback,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,declineOfflineReload:true,declineStorageFailureClassic:true,declineNextWorkoutEligible:true,oneClickOneSet:true,stationLostDuringPairedSetLockRejected:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,previewToFullWorkout:true,optionalExplicitSessionSelection:true,guardedTimerPause,sameTabAbortRelaunch,nativeWallClockAutomaticAdvanceAfterPausedReload:true,guardedAdmission,actualTabCloseReopen:{pendingChoiceDiscarded:true,confirmedSessionResumed:true,newSyntheticSessionRequiresOwnChoice:true},layoutParity,routeFallback,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,declineOfflineReload:true,declineStorageFailureClassic:true,declineNextWorkoutEligible:true,oneClickOneSet:true,stationLostDuringPairedSetLockRejected:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});
