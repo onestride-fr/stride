@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15T03:06:54Z",
-  "demo": "1.0.171 r224",
-  "coach": "0.3.120",
+  "date": "2026-12-15T04:36:00Z",
+  "demo": "1.0.173 r226",
+  "coach": "0.3.121",
   "rows": [
     {
       "id": 1,
@@ -124,10 +124,10 @@
       "id": 14,
       "title": "Niveaux sportifs",
       "percent": 53,
-      "built": "Dose par exercice dissociée du niveau par une préférence facultative ; activité générale et expérience muscu distinctes dans un prototype séparé",
-      "live": "Démo 1.0.162 : Profil, préférence de séries en salle. Sans réglage, fonctionnement inchangé",
-      "tests": "360 situations chacune avec trois choix ; 28 cas Débutant avec une troisième série sur un mouvement, 70 cas Expérimenté adaptés avec le choix deux. Test Chromium : aperçu et lancement identiques, séance ouverte intacte",
-      "next": "Adapter plus automatiquement le volume au mouvement, au budget hebdomadaire et aux performances ; profil multisignal non déployé"
+      "built": "L’expérience en musculation est indépendante de la pratique d’autres sports. Préférence de séries facultative et travail technique sur les mouvements de force moins familiers.",
+      "live": "Démo 1.0.162 : préférence de séries. Démo 1.0.172 : « Mon expérience en musculation » dans le profil ; retour expliqué à la plage habituelle, sans hausse de charge ni changement de séries.",
+      "tests": "1 728 comparaisons fictives et 15 tests ciblés pour le lot 1.0.172. Aperçu et lancement concordants en Chromium ; séance ouverte intacte.",
+      "next": "Adapter davantage la dose au mouvement, au budget hebdomadaire et aux performances. L’activité du quotidien n’est pas encore intégrée à ce réglage."
     },
     {
       "id": 15,
@@ -141,11 +141,11 @@
     {
       "id": 16,
       "title": "Bisets, supersets et techniques avancées",
-      "percent": 22,
-      "built": "Prototype A/B isolé : séries, repos, arrêt et reprise ; dosage unilatéral séparé",
-      "live": "Aucun biset ni superset en Démo",
-      "tests": "378 trajectoires synthétiques du prototype, écran séparé testé",
-      "next": "Brancher vrai chrono, journal, reprise et sécurité ; autres méthodes non intégrées"
+      "percent": 41,
+      "built": "Prototype : Parcours propose conditionnellement deux exercices déjà prévus sur le même poste. Une confirmation permet de les enchaîner, puis l’interface lance le repos ; les séries séparées restent disponibles.",
+      "live": "Expérience locale sur la Démo r225, aucun biset ni superset mis en ligne.",
+      "tests": "240 cycles fictifs et une séance complète dans Chromium : 7 mouvements, 19 lignes dont 6 en biset. Cinq replis en séries classiques, notamment si l’aperçu change ou après rechargement avant confirmation.",
+      "next": "Tester sur téléphone et vérifier la synchronisation, les remplacements et la compatibilité de nouvelles paires sans bouleverser les exercices repères."
     },
     {
       "id": 17,
@@ -323,8 +323,8 @@
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
-      "live": "Démo 1.0.164 r217, Coach 0.3.114 ; Officielle 1.2.15 r75 sans changement du moteur Coach",
-      "tests": "14 fichiers exacts dont le nouveau module et le service worker ; deux reprises Chromium rejouées sur les mêmes octets",
+      "live": "Démo 1.0.173 r226, Coach 0.3.121 depuis r225 ; r226 est un correctif Journal, pas une nouvelle version du Coach. Officielle 1.2.15 r75 inchangée.",
+      "tests": "Huit fichiers de r226 comparés à la version publique, reprise et rechargement rejoués sur la copie vérifiée.",
       "next": "Validation physique iOS/Android ; autorisation distincte avant tout transfert Officielle"
     },
     {

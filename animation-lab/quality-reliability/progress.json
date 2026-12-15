@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T20:35:25Z",
+  "date": "2026-12-15T04:36:00Z",
   "rows": [
     {
       "id": 1,
@@ -15,9 +15,9 @@
       "id": 2,
       "title": "Protection contre les pertes de données",
       "percent": null,
-      "built": "La restauration locale conserve les données précédentes si l’enregistrement échoue.",
-      "live": "Correctif vérifié sur la Démo 1.0.165 r218. Officielle inchangée.",
-      "tests": "Cinq cas unitaires et essai navigateur sur données fictives, dont stockage plein.",
+      "built": "La restauration conserve les données précédentes si l’enregistrement échoue. Une séance reprise peut se terminer même si une ancienne séance n’a pas de bilan.",
+      "live": "Correctifs vérifiés sur la Démo 1.0.165 et 1.0.173. Officielle inchangée.",
+      "tests": "Cinq cas unitaires de restauration ; en Chromium, reprise et rechargement sans perte d’historique ni double progression.",
       "next": "Tester les autres interruptions, puis la restauration lors d’un changement d’appareil.",
       "blocker": "Aucun blocage confirmé pour ce correctif."
     },
@@ -45,10 +45,10 @@
       "id": 5,
       "title": "Journal d’entraînement",
       "percent": null,
-      "built": "Pas de réalisation vérifiée dans ce suivi.",
-      "live": "Aucune livraison attribuée à ce chapitre.",
-      "tests": "Aucun résultat publié dans ce suivi.",
-      "next": "Vérifier les statuts, les séances ponctuelles et partagées, les filtres et la conservation de l’historique.",
+      "built": "Correction de la clôture d’une séance reprise avec un ancien historique.",
+      "live": "Vérifié en Démo 1.0.173 r226.",
+      "tests": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement.",
+      "next": "Vérifier davantage de statuts, les séances ponctuelles et partagées ainsi que les filtres.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
@@ -135,10 +135,10 @@
       "id": 14,
       "title": "Tests et non-régressions",
       "percent": null,
-      "built": "Deux tests de restauration versionnés : cas unitaires et parcours navigateur avec cache.",
-      "live": "Aucune livraison attribuée à ce chapitre.",
-      "tests": "Les cas ciblés passent sur des profils fictifs. Publication et contenu servis vérifiés. Export et réimport testés séparément sur 420 séances fictives, avec protection de la séance ouverte.",
-      "next": "Étendre ces vérifications à l’ensemble de l’application et aux interactions entre écrans.",
+      "built": "Tests ciblés de restauration, reprise et clôture ajoutés au dépôt.",
+      "live": "La correction de reprise est vérifiée sur la Démo 1.0.173 ; les tests ne sont pas un mode visible dans l’application.",
+      "tests": "Échec reproduit sur r225 et correction vérifiée sur le build public en Chromium, avec les six suites de publication réussies séparément.",
+      "next": "Étendre ces vérifications aux autres interactions et aux appareils physiques.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
