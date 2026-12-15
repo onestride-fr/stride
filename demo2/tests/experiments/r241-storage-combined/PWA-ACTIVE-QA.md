@@ -1,0 +1,8 @@
+# Repli PWA pendant une reprise active — QA locale seulement
+Base publique r241 exacte : 070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969 (HTML) et 0191a07b45de86ccde05645d4018c5cf5fddd9c3777136614d8d13f9bf6322d5 (SW).
+Copier le paquet dans un répertoire de test, sous pack-stock et pack-candidate. Générer l’HTML candidat selon OWNER-QA.md (86643fa), SHA cd3156529b7f61769e71ef184b8b4ab8897da3728ba8e1a3f7911b46c829a81e. Dans le SW candidat seulement : `sed -i '1s|stride-demo-current-|stride-demo-current-local-only-quality-owner-r241-|' sw.js` ; SHA d87929e5d485030cfbf16830427652beb7f3d2044b51242f9d16ce3455840562.
+**Seuls index.html et sw.js de la copie candidate diffèrent.** Namespace cache local de répétition distinct, numéro public conservé sans fausse release. Les huit commandes Pages exactes repassent sur le paquet ainsi emballé.
+
+Exécuter `CHROME_BIN=… node pwa-active.cjs REPERTOIRE_QA` avec Playwright. CDP observe trois versions du service worker activées, puis une prise de contrôle à chaque permutation ; les navigations hors réseau sont confirmées SW par CDP et les SHA du shell en cache correspondent. Stock→candidat : 1 archive partielle, aucun actif. Reprise par Journal dans une autre salle, puis candidat→stock alors que reprise active : 1 série conservée, aucune archive dupliquée, provenance initiale et état sauvegardé inchangés. Clôture ensuite sous stock hors ligne, puis rechargement : quatre séries, un Journal, +1 programme.
+
+Avant admission, lecture indépendante des seules deux zones de transaction/identité et de l’empreinte réellement servie par le paquet de publication ; contrôles Safari physique et multi-onglet toujours non qualifiés. Aucun commit déployable, aucune publication, aucun accès backend ni profil réel.
