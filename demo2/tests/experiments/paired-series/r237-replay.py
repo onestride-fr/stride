@@ -10,7 +10,11 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('r237',type=Path)
 parser.add_argument('chromium',type=Path)
 parser.add_argument('--venue',choices=('primary','secondary','outside'),default='primary')
+parser.add_argument('--calculated',action='store_true',help='Apply the isolated computed timing delta to the temporary copy')
+parser.add_argument('--native-admission',action='store_true',help='Run the short stale-offer and observed timer witness')
 args=parser.parse_args()
+if args.native_admission and (not args.calculated or args.venue!='primary'):
+    parser.error('--native-admission requires --calculated and the primary venue')
 release=args.r237.resolve(strict=True)
 chromium=str(args.chromium.resolve(strict=True))
 def digest(path): return sha256(path.read_bytes()).hexdigest()
@@ -27,6 +31,10 @@ with TemporaryDirectory(prefix='coach-biset-r237-qa-') as name:
     for f in prototype.iterdir():
         if f.is_file() and (f.name.endswith('.cjs') or f.name=='build-native-fixture.py'):
             shutil.copyfile(f,patch/f.name)
+    if args.calculated:
+        subprocess.run(['patch','--batch','--forward','-p1','-i',str(prototype/'r237-calculated-admission.patch')],cwd=patch,check=True)
+    else:
+        (patch/'calculated-timing.test.cjs').unlink(missing_ok=True)
     build=patch/'build-native-fixture.py'
     s=build.read_text()
     for old,new,n in [('ecf1edec6db66cc0bc1adf24b6138649b4eaf667bf39e10b58b353e2cb7c2cbc',html_expected,1),
@@ -62,6 +70,10 @@ with TemporaryDirectory(prefix='coach-biset-r237-qa-') as name:
  console.log(JSON.stringify(witness));return;
 '''
         body=body[:a]+report+body[a:]
+    if args.native_admission:
+        a=body.index(' let baseline=await ev(')
+        b=body.rfind(' }finally')
+        body=body[:a]+(prototype/'calculated-native-check.txt').read_text()+body[b:]
     native.write_text(body)
     for artifact in release.iterdir(): (stage/artifact.name).symlink_to(artifact)
     tests=sorted(str(p) for p in patch.glob('*.test.cjs') if p!=native)
