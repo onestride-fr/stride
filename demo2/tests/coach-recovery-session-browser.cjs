@@ -322,7 +322,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    };
    await ready('1.0.189');
    await ev('('+install.toString()+')()');
-   await ev("qa('Programme fictif r242 conservé',{});save()");
+   await ev("qa('Programme fictif r242 conservé',{keys:['press','row','pec','tri']});save()");
    const args=await ev('qaSnapshot()');
    await ev('qaNativeRegister("./sw.js")');
    const cacheKeys=async (rev,retired='')=>{
@@ -358,12 +358,13 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    await ev('('+function(){
     d.theme='green';d.powerCharacter='male';strideExerciseInfo('leg');
    }.toString()+')()');
-   let repaired=false;
-   for(let j=0;j<40&&!repaired;j++){
-    repaired=await ev("[...document.querySelectorAll('#strideExerciseInfo .stride-atlas-frame')].length===2&&[...document.querySelectorAll('#strideExerciseInfo .stride-atlas-frame')].every(e=>e.dataset.poseState==='ready'&&e.querySelector('img').src.startsWith('blob:'))");
+   let repaired=false,lastRepair=[];
+   for(let j=0;j<50&&!repaired;j++){
+    lastRepair=await ev("[...document.querySelectorAll('#strideExerciseInfo .stride-atlas-frame')].map(e=>{const i=e.querySelector('img');return [e.dataset.poseState,i?.naturalWidth,i?.naturalHeight,i?.src,i?.dataset.poseRetried]})");
+    repaired=lastRepair.length===2&&lastRepair.every(([state,width,height])=>state==='ready'&&width===1536&&height===768);
     if(!repaired)await sleep(50);
    }
-   assert(repaired,'could not repair the cached but undecodable r242 image on the new app');
+   assert(repaired,'could not repair the cached but undecodable r242 image: '+JSON.stringify({lastRepair,originHits:artHits-originBeforeRepair}));
    assert.equal(artHits-originBeforeRepair,1,'an invalid shared atlas needs exactly one origin repair');
    const oldKeyHealthy=await ev("(async()=>{const r=await caches.match("+JSON.stringify(artPath)+");return (await r.arrayBuffer()).byteLength})()");
    assert.equal(oldKeyHealthy,fs.statSync(path.join(root,'exercise-art/viren-v1/emerald-leg-r2.webp')).size);
