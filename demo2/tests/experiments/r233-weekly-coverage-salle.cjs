@@ -68,7 +68,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    profiles={current:name,items:{[name]:{name:d.name,data:d}}};
    current=t0;
    // If launch would lock a specific strategy, use precisely the decision helper.
-   const strategy=strideRuntimeGymStrategy(p,current);
+   const strategy=typeof strideRuntimeGymStrategy==='function'?strideRuntimeGymStrategy(p,current):null;
    if(strategy)p.strideWeekStrategy=strategy;
    const week={}, slotLast={},acc={name,focus,level,frequency,venue,duration,weekCount,layout,visits:0,planned:0,invalid:0,invalidReasons:{},
     sameSlot:0,anchorSame:0,anchorChanged:0,repeatedList:0,differentList:0,equalSetsChanges:0,comparableComplementChanges:0,
