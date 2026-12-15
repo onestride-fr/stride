@@ -329,7 +329,7 @@ body.training .routeworkhead .stride-session-menu{display:grid!important;place-i
 body.training dialog.stride-quick-modal[open]{inset:0!important;margin:auto!important;width:calc(100% - 32px)!important;max-width:380px!important;height:fit-content!important;max-height:calc(100dvh - 48px)!important;overflow:auto!important;padding:16px!important;border:1px solid var(--stride-border,#405451)!important;border-radius:22px!important;gap:7px!important;justify-content:flex-start!important;background:var(--stride-surface,#211b2a)!important}
 .stride-quick-modal h2,.stride-quick-modal p{margin:0 0 5px!important}.stride-quick-modal button{width:100%;min-height:44px;text-align:left!important;padding:9px 12px!important;margin:0!important}.stride-quick-modal button small{display:block;font-weight:400;white-space:normal;margin-top:3px}.stride-quick-modal button:last-child{text-align:center!important}
 </style>
-<link rel="stylesheet" href="./release-history.css"><script src="./stride-coach-force.js?v=2"></script><script src="./release-history.js" defer></script>
+<link rel="stylesheet" href="./release-history.css"><script src="./stride-coach-force.js?v=2"></script><script src="./stride-coach-consolidation.js?v=1"></script><script src="./release-history.js" defer></script>
 <style id="stride-v0439">
 body.training .stride-target-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:7px;margin:0 0 7px;flex-shrink:0}
 body.training .stride-target-box{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;background:var(--stride-card,#24352e);border:1px solid var(--stride-border,#394641);border-radius:16px;padding:7px 3px}
@@ -2784,7 +2784,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.119';
+const strideCoachRevision='0.3.120';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -3315,6 +3315,40 @@ function strideGymTargetWeeklyCounts(p,now){
  }
  return counts;
 }
+
+
+function strideGymLocalConsolidation(p,opts,now,plan,details,kind){
+ if(!p?.id||p.onceKind||p.trial||p.focus!=='muscle'||p.secondary?.some(x=>['strength','sport'].includes(x))||
+    !Number.isInteger(p.completed)||p.completed<p.frequency*2||d.level!=='advanced'||
+    strideAtHome()||strideJunior()||opts.futurePreview||opts.forceCheck||opts.chooseTraining||
+    d.active||!d.strideGymConfirmed||!coachScreenAllows(d.coachScreen)||
+    hardFatigue(now)||readinessState(now).factor!==1||eventContext(p,opts.eventNow||now).factor!==1||
+    (d.painExcluded||[]).length||(d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length)
+   return null;
+ const gym=gymName();
+ for (const k of plan){
+  const dose=details[k];
+  if(isTimed(k)||strideCompound(k)||!exercisePresent(k)||!safeAvailable(k)||
+    dose.strideForceRole||dose.strengthPhase||['assistpull','assistdip'].includes(k))continue;
+  const attempts=strideRecentAttemptDays(k,now).map(({h,logs,interrupted})=>({
+   at:h.end||h.start, gym:h.gym, programId:h.programId,kind:h.sessionKind,
+   interrupted,health:strideHistoryHealthSignal(h),fatigue:h.feedback?.fatigue,
+   adjusted:h.originalPrescription?.[k]?.strideLocalConsolidation,
+   baseline:h.originalPrescription?.[k],
+   logs:logs.map(z=>({...z,gym:Object.hasOwn(z,'gym')?z.gym:h.gym}))
+  }));
+  const r=window.OneStrideCoachConsolidation?.localRecovery({...dose,now,gym,programId:p.id,kind,
+    goalSince:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),attempts});
+  if(!r)continue;
+  const minutes=strideSeriesMinutes(r.sets,dose.rest,dose.reps);
+  if(minutes>=dose.minutes) continue;
+  details[k]={...dose,sets:r.sets,minutes,strideLocalConsolidation:true,
+    intensity:'Tes deux dernières séances comparables ont été fatigantes et plusieurs séries sont restées sous la cible. Une série de moins ici, sans changer l’exercice.'};
+  return {k,minutes:dose.minutes-minutes};
+ }
+ return null;
+}
+
 function coachPrescription(mins,p,now=Date.now(),opts={}){const chooseTraining=!!opts.chooseTraining&&strideCanChooseTraining(p,now);mins=Math.max(15,Math.min(120,Number(mins)||60));let kind=sessionKind(p,p.completed),counts=opts.futurePreview?{}:strideGymTargetWeeklyCounts(p,now),recent=opts.futurePreview?new Set():recentMuscles(now),plan=[],details={},remaining=mins,tired=false,warnings=[],allocation={},phase=cyclePhase(p),ext=opts.futurePreview?{muscles:new Set(),hard:false}:externalExposure(now),ready=readinessState(now),event=eventContext(p,opts.eventNow??now),factor=chooseTraining&&event.stage==='event'?.5:event.factor;if(ready.level==='stop'||event.stage==='event'&&!chooseTraining)return {plan:[],details:{},kind,remaining:mins,warnings:ready.level==='stop'?ready.reasons:['Jour de ton épreuve : le coach conseille de ne pas ajouter d’entraînement.'],valid:false,reason:ready.level==='stop'?'safety':'event_day'};if(ready.reasons.length)warnings.push(...ready.reasons);if(event.stage!=='none')warnings.push(event.stage==='post'?'Après l’épreuve : récupération prioritaire.':'Épreuve dans '+event.days+' jour(s) : charge de salle réduite, sans rattrapage.');for(let m of ext.muscles)recent.add(m);const separate=!chooseTraining&&ext.hard&&strideSeparateHardEnduranceFromUpper(p,kind,now,event,ready);
 if(opts.forceCheck?.projectedCounts)counts={...opts.forceCheck.projectedCounts};
 let protectRecent=event.stage==='post'||ext.hard&&!separate;tired=protectRecent;
@@ -3408,6 +3442,8 @@ if(strideSportCoreSlot(p,kind,mins)&&factor===1&&event.stage==='none'&&ready.fac
 }
 if(remaining>=8)warnings.push('Séance plus courte que le créneau choisi : les limites de volume et le matériel compatible passent avant des exercices de remplissage.');
 if(protectRecent&&plan.some(k=>Object.keys(muscleCredits(k)).some(g=>recent.has(g))))warnings.push('Cette séance tient compte de l’activité extérieure ou de l’épreuve enregistrée.');if(chooseTraining)warnings.push('Tu as choisi le renforcement malgré le conseil de récupération. Volume supplémentaire limité ; garde une marge confortable et arrête si douleur, malaise ou fatigue inhabituelle.');
+const recoveryProbe=strideGymLocalConsolidation(p,opts,now,plan,details,kind);
+if(recoveryProbe)remaining+=recoveryProbe.minutes;
 return {plan,details,kind,remaining,warnings,valid:true}}
 function recoveryAlternative(mins,p,now=Date.now(),eventNow=now){if(!coachScreenAllows(d.coachScreen)||readinessState(now).level==='stop'||eventContext(p,eventNow).stage==='event')return null;let k=coachCardio([],p,false);if(!k)return null;let duration=Math.min(10,Math.max(5,Math.floor(mins*.25)));return {plan:[k],details:{[k]:{sets:1,rest:0,reps:'',minutes:duration,intensity:'Récupération très douce, respiration confortable. Arrête si douleur, malaise ou fatigue inhabituelle.'}},kind:'recovery',remaining:mins-duration,warnings:['Récupération complémentaire : cette activité ne valide pas la séance de renforcement prévue.'],valid:true,supplemental:true}}
 function programPlan(mins,p){return coachPrescription(mins,p).plan}
@@ -4390,7 +4426,9 @@ function strideUpcomingSession(i=d.program?.completed){
  const editable=spec.plan?.filter(k=>!strideRouteFixed(k)).length>1;
  const est=strideEstimateTarget(spec,target);
  const entries=strideRouteRows(spec,editable);
- dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(!future?strideNextProgression(p,spec):'')+
+ const reduced=spec.valid&&spec.plan.find(k=>spec.details[k]?.strideLocalConsolidation);
+ const consolidationNote=reduced?'<p data-stride-local-consolidation>Une série de moins sur '+esc(strideExerciseTitle(reduced))+' : tu as signalé une forte fatigue lors des deux dernières séances comparables, et plusieurs séries sont restées sous la cible. Tes autres exercices restent inchangés.</p>':'';
+ dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+consolidationNote+(!future?strideNextProgression(p,spec):'')+
  (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
  (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+

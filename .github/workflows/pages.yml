@@ -122,6 +122,7 @@ jobs:
           node source/demo2/tests/coach-progression.cjs site/demo2
           node source/demo2/tests/coach-force.cjs site/demo2
           node source/demo2/tests/coach-complementary-phase.cjs site/demo2
+          node --test source/demo2/tests/coach-local-consolidation.cjs
       - name: Charger le site
         uses: actions/upload-pages-artifact@v4
         with:

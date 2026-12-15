@@ -1,20 +1,28 @@
 {
   "currentVersion": "1.0.170",
   "entries": [
-{
-  "version": "1.0.170",
-  "displayVersion": "1.0.170",
-  "summary": [
-    "À la reprise en salle, si ton dernier passage comparable sur un exercice remonte à plus de deux semaines, l’aperçu propose de retrouver tes repères plutôt que d’augmenter. Le contenu de ta séance ne change pas."
-  ]
-},
-{
-  "version": "1.0.169",
-  "displayVersion": "1.0.169",
-  "summary": [
-    "En salle, l’aperçu peut proposer une répétition de plus à la même charge sur certains exercices du cycle Force, si tes séances comparables montrent une progression. Rien ne change automatiquement dans ta séance."
-  ]
-},
+    {
+      "version": "1.0.171",
+      "displayVersion": "1.0.171",
+      "summary": [
+        "Coach 0.3.120 : allègement ponctuel d’un exercice secondaire lorsque deux séances comparables difficiles le justifient.",
+        "Le Coach explique la raison dans l’aperçu. Les autres exercices, la charge et les repos ne changent pas."
+      ]
+    },
+    {
+      "version": "1.0.170",
+      "displayVersion": "1.0.170",
+      "summary": [
+        "À la reprise en salle, si ton dernier passage comparable sur un exercice remonte à plus de deux semaines, l’aperçu propose de retrouver tes repères plutôt que d’augmenter. Le contenu de ta séance ne change pas."
+      ]
+    },
+    {
+      "version": "1.0.169",
+      "displayVersion": "1.0.169",
+      "summary": [
+        "En salle, l’aperçu peut proposer une répétition de plus à la même charge sur certains exercices du cycle Force, si tes séances comparables montrent une progression. Rien ne change automatiquement dans ta séance."
+      ]
+    },
     {
       "version": "1.0.168",
       "displayVersion": "1.0.168",

@@ -1,0 +1,9 @@
+# Vérifier l’allègement ponctuel en salle
+
+Ces tests utilisent Chromium et exclusivement des historiques et profils fictifs. Lancer `native-workout.cjs` en argument le répertoire du site Démo compilé. Pour le comparer à une autre version, lancer le même script avec un port distinct (variable `CDP_PORT`) et des fichiers de cette édition ; fournir Chromium local au chemin utilisé dans le banc. Aucun appel n’est envoyé hors de la boucle locale. Le script journalise les séries réellement saisies et vérifie le journal. Le banc n’invente pas d’exercices et ne mesure aucune adaptation physiologique.
+
+Les quatre trajectoires parcourent les écrans de la Démo : aperçu → lancement → saisie et validation → repos → retour à l’accueil puis reprise → enregistrement du bilan → Journal. On saute les créneaux intermédiaires non testés dans la fixture. Le témoin enregistre 3/3/3/3 séries sur l’accessoire. Le candidat enregistre 3/3/2/3, soit un seul ajustement, et explique pourquoi avant le départ. Les informations des séances précédentes demeurent intactes.
+
+Le témoin et le candidat peuvent en outre être comparés, séparément, via `prescriptions.cjs` suivi de `compare-prescriptions.py témoin.json candidat.json`. Le jeu d’essai ciblé peut vérifier que les garde-fous refusent une baisse lorsque seul le ressenti est défavorable, ou quand les données étaient incomplètes, d’un autre lieu ou incohérentes, et pendant une séance existante. Les seuils de la règle sont des choix de produit prudents, pas des critères de diagnostic.
+
+Sources primaires : Bell et coll. (2023), consensus Delphi d’entraîneurs, DOI 10.1186/s40798-023-00633-0 ; Coleman et coll. (2024), essai DOI 10.7717/peerj.16777 sur une semaine d’arrêt complet (ce n’est pas le protocole de cette règle). Pas de preuve d’efficacité ni de test sur téléphone réel.
