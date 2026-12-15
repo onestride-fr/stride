@@ -1,0 +1,21 @@
+{
+  "out": [
+    {
+      "role": "force",
+      "k": "press",
+      "reps": "5–7",
+      "sets": 3,
+      "minutes": 49
+    },
+    {
+      "role": "technique",
+      "k": "press",
+      "reps": "8–10",
+      "sets": 3,
+      "minutes": 52
+    }
+  ],
+  "nativeSeriesAndRestClock": true,
+  "rolePrefillFromDifferentDose": false,
+  "historyWriteOnPreview": false
+}

@@ -1,0 +1,708 @@
+{
+  "published": {
+    "counters": {
+      "cycles": 520,
+      "slots": 14560,
+      "roleSessions": 205,
+      "force": 115,
+      "technique": 90,
+      "byCase": {
+        "4:30:stable:strength": 2,
+        "4:30:fatigue:strength": 1,
+        "4:30:partial:strength": 1,
+        "4:30:health:strength": 2,
+        "4:30:foreign:strength": 1,
+        "4:30:resumed:strength": 1,
+        "4:30:missing-ledger:strength": 1,
+        "4:30:no-calendar:strength": 2,
+        "4:30:off-calendar:strength": 2,
+        "4:45:health:strength": 2,
+        "4:45:missing-ledger:strength": 2,
+        "4:60:health:strength": 2,
+        "4:60:missing-ledger:strength": 2,
+        "5:30:stable:strength": 2,
+        "5:30:slow:strength": 2,
+        "5:30:fatigue:strength": 1,
+        "5:30:partial:strength": 1,
+        "5:30:health:strength": 2,
+        "5:30:foreign:strength": 1,
+        "5:30:resumed:strength": 1,
+        "5:30:missing-ledger:strength": 1,
+        "5:30:no-calendar:strength": 2,
+        "5:30:off-calendar:strength": 2,
+        "5:45:health:strength": 2,
+        "5:45:missing-ledger:strength": 2,
+        "5:60:health:strength": 2,
+        "5:60:missing-ledger:strength": 2,
+        "6:30:stable:strength": 4,
+        "6:30:slow:strength": 4,
+        "6:30:fatigue:strength": 1,
+        "6:30:partial:strength": 1,
+        "6:30:equipment:strength": 2,
+        "6:30:health:strength": 4,
+        "6:30:foreign:strength": 1,
+        "6:30:resumed:strength": 1,
+        "6:30:missing-ledger:strength": 1,
+        "6:30:no-calendar:strength": 4,
+        "6:30:off-calendar:strength": 4,
+        "6:45:health:strength": 2,
+        "6:45:missing-ledger:strength": 2,
+        "6:60:health:strength": 2,
+        "6:60:missing-ledger:strength": 2,
+        "8:30:stable:strength": 6,
+        "8:30:slow:strength": 6,
+        "8:30:fatigue:strength": 1,
+        "8:30:partial:strength": 1,
+        "8:30:venue:strength": 2,
+        "8:30:equipment:strength": 4,
+        "8:30:health:strength": 6,
+        "8:30:foreign:strength": 1,
+        "8:30:resumed:strength": 1,
+        "8:30:missing-ledger:strength": 1,
+        "8:30:no-calendar:strength": 6,
+        "8:30:off-calendar:strength": 6,
+        "8:45:health:strength": 2,
+        "8:45:missing-ledger:strength": 2,
+        "8:60:health:strength": 2,
+        "8:60:missing-ledger:strength": 2,
+        "12:30:stable:strength": 10,
+        "12:30:slow:strength": 10,
+        "12:30:fatigue:strength": 1,
+        "12:30:partial:strength": 1,
+        "12:30:venue:strength": 6,
+        "12:30:equipment:strength": 8,
+        "12:30:health:strength": 10,
+        "12:30:foreign:strength": 1,
+        "12:30:resumed:strength": 1,
+        "12:30:missing-ledger:strength": 1,
+        "12:30:no-calendar:strength": 10,
+        "12:30:off-calendar:strength": 10,
+        "12:45:health:strength": 2,
+        "12:45:missing-ledger:strength": 2,
+        "12:60:health:strength": 2,
+        "12:60:missing-ledger:strength": 2
+      },
+      "controlDrift": 0,
+      "changedDoseWithoutRole": 0,
+      "changedMovementsOrSets": 0,
+      "maxMinutes": 88
+    },
+    "first": [
+      {
+        "i": 8,
+        "w": 2,
+        "kind": "upperA",
+        "ok": true,
+        "dose": [
+          [
+            "press",
+            3,
+            120,
+            "5–7"
+          ],
+          [
+            "row",
+            3,
+            120,
+            "6–8"
+          ]
+        ],
+        "minutes": 23,
+        "roles": [
+          [
+            "press",
+            "force",
+            "5–7"
+          ]
+        ]
+      },
+      {
+        "i": 10,
+        "w": 2,
+        "kind": "upperB",
+        "ok": true,
+        "dose": [
+          [
+            "lat",
+            3,
+            120,
+            "6–8"
+          ],
+          [
+            "press",
+            3,
+            120,
+            "8–10"
+          ]
+        ],
+        "minutes": 23,
+        "roles": [
+          [
+            "press",
+            "technique",
+            "8–10"
+          ]
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "counters": {
+      "cycles": 520,
+      "slots": 14560,
+      "roleSessions": 544,
+      "force": 314,
+      "technique": 230,
+      "byCase": {
+        "4:30:stable:strength": 2,
+        "4:30:fatigue:strength": 1,
+        "4:30:partial:strength": 1,
+        "4:30:health:strength": 2,
+        "4:30:foreign:strength": 1,
+        "4:30:resumed:strength": 1,
+        "4:30:missing-ledger:strength": 1,
+        "4:30:no-calendar:strength": 2,
+        "4:30:off-calendar:strength": 2,
+        "4:45:stable:strength": 2,
+        "4:45:fatigue:strength": 1,
+        "4:45:partial:strength": 1,
+        "4:45:health:strength": 2,
+        "4:45:foreign:strength": 1,
+        "4:45:resumed:strength": 1,
+        "4:45:missing-ledger:strength": 1,
+        "4:60:stable:strength": 2,
+        "4:60:fatigue:strength": 1,
+        "4:60:partial:strength": 1,
+        "4:60:health:strength": 2,
+        "4:60:foreign:strength": 1,
+        "4:60:resumed:strength": 1,
+        "4:60:missing-ledger:strength": 1,
+        "4:90:stable:strength": 2,
+        "4:90:fatigue:strength": 2,
+        "4:90:partial:strength": 2,
+        "4:90:health:strength": 2,
+        "4:90:foreign:strength": 2,
+        "4:90:resumed:strength": 2,
+        "4:90:missing-ledger:strength": 2,
+        "5:30:stable:strength": 2,
+        "5:30:slow:strength": 2,
+        "5:30:fatigue:strength": 1,
+        "5:30:partial:strength": 1,
+        "5:30:health:strength": 2,
+        "5:30:foreign:strength": 1,
+        "5:30:resumed:strength": 1,
+        "5:30:missing-ledger:strength": 1,
+        "5:30:no-calendar:strength": 2,
+        "5:30:off-calendar:strength": 2,
+        "5:45:stable:strength": 2,
+        "5:45:slow:strength": 2,
+        "5:45:fatigue:strength": 1,
+        "5:45:partial:strength": 1,
+        "5:45:health:strength": 2,
+        "5:45:foreign:strength": 1,
+        "5:45:resumed:strength": 1,
+        "5:45:missing-ledger:strength": 1,
+        "5:60:stable:strength": 2,
+        "5:60:slow:strength": 2,
+        "5:60:fatigue:strength": 1,
+        "5:60:partial:strength": 1,
+        "5:60:health:strength": 2,
+        "5:60:foreign:strength": 1,
+        "5:60:resumed:strength": 1,
+        "5:60:missing-ledger:strength": 1,
+        "5:90:stable:strength": 2,
+        "5:90:slow:strength": 2,
+        "6:30:stable:strength": 4,
+        "6:30:slow:strength": 4,
+        "6:30:fatigue:strength": 1,
+        "6:30:partial:strength": 1,
+        "6:30:equipment:strength": 2,
+        "6:30:health:strength": 4,
+        "6:30:foreign:strength": 1,
+        "6:30:resumed:strength": 1,
+        "6:30:missing-ledger:strength": 1,
+        "6:30:no-calendar:strength": 4,
+        "6:30:off-calendar:strength": 4,
+        "6:45:stable:strength": 4,
+        "6:45:slow:strength": 4,
+        "6:45:fatigue:strength": 1,
+        "6:45:partial:strength": 1,
+        "6:45:equipment:strength": 2,
+        "6:45:health:strength": 4,
+        "6:45:foreign:strength": 1,
+        "6:45:resumed:strength": 1,
+        "6:45:missing-ledger:strength": 1,
+        "6:60:stable:strength": 4,
+        "6:60:slow:strength": 4,
+        "6:60:fatigue:strength": 1,
+        "6:60:partial:strength": 1,
+        "6:60:equipment:strength": 2,
+        "6:60:health:strength": 4,
+        "6:60:foreign:strength": 1,
+        "6:60:resumed:strength": 1,
+        "6:60:missing-ledger:strength": 1,
+        "6:90:stable:strength": 4,
+        "6:90:slow:strength": 4,
+        "6:90:fatigue:strength": 2,
+        "6:90:partial:strength": 2,
+        "6:90:equipment:strength": 2,
+        "6:90:foreign:strength": 1,
+        "6:90:resumed:strength": 2,
+        "8:30:stable:strength": 6,
+        "8:30:slow:strength": 6,
+        "8:30:fatigue:strength": 1,
+        "8:30:partial:strength": 1,
+        "8:30:venue:strength": 2,
+        "8:30:equipment:strength": 4,
+        "8:30:health:strength": 6,
+        "8:30:foreign:strength": 1,
+        "8:30:resumed:strength": 1,
+        "8:30:missing-ledger:strength": 1,
+        "8:30:no-calendar:strength": 6,
+        "8:30:off-calendar:strength": 6,
+        "8:45:stable:strength": 6,
+        "8:45:slow:strength": 6,
+        "8:45:fatigue:strength": 1,
+        "8:45:partial:strength": 1,
+        "8:45:venue:strength": 2,
+        "8:45:equipment:strength": 4,
+        "8:45:health:strength": 6,
+        "8:45:foreign:strength": 1,
+        "8:45:resumed:strength": 1,
+        "8:45:missing-ledger:strength": 1,
+        "8:60:stable:strength": 6,
+        "8:60:slow:strength": 6,
+        "8:60:fatigue:strength": 1,
+        "8:60:partial:strength": 1,
+        "8:60:venue:strength": 2,
+        "8:60:equipment:strength": 4,
+        "8:60:health:strength": 6,
+        "8:60:foreign:strength": 1,
+        "8:60:resumed:strength": 1,
+        "8:60:missing-ledger:strength": 1,
+        "8:90:stable:strength": 5,
+        "8:90:slow:strength": 5,
+        "8:90:fatigue:strength": 5,
+        "8:90:partial:strength": 2,
+        "8:90:venue:strength": 3,
+        "8:90:equipment:strength": 5,
+        "8:90:foreign:strength": 5,
+        "8:90:resumed:strength": 5,
+        "8:90:off-calendar:strength": 2,
+        "12:30:stable:strength": 10,
+        "12:30:slow:strength": 10,
+        "12:30:fatigue:strength": 1,
+        "12:30:partial:strength": 1,
+        "12:30:venue:strength": 6,
+        "12:30:equipment:strength": 8,
+        "12:30:health:strength": 10,
+        "12:30:foreign:strength": 1,
+        "12:30:resumed:strength": 1,
+        "12:30:missing-ledger:strength": 1,
+        "12:30:no-calendar:strength": 10,
+        "12:30:off-calendar:strength": 10,
+        "12:45:stable:strength": 10,
+        "12:45:slow:strength": 10,
+        "12:45:fatigue:strength": 1,
+        "12:45:partial:strength": 1,
+        "12:45:venue:strength": 6,
+        "12:45:equipment:strength": 8,
+        "12:45:health:strength": 10,
+        "12:45:foreign:strength": 1,
+        "12:45:resumed:strength": 1,
+        "12:45:missing-ledger:strength": 1,
+        "12:60:stable:strength": 10,
+        "12:60:slow:strength": 10,
+        "12:60:fatigue:strength": 1,
+        "12:60:partial:strength": 1,
+        "12:60:venue:strength": 6,
+        "12:60:equipment:strength": 8,
+        "12:60:health:strength": 10,
+        "12:60:foreign:strength": 1,
+        "12:60:resumed:strength": 1,
+        "12:60:missing-ledger:strength": 1,
+        "12:90:stable:strength": 8,
+        "12:90:slow:strength": 8,
+        "12:90:fatigue:strength": 8,
+        "12:90:partial:strength": 8,
+        "12:90:venue:strength": 6,
+        "12:90:equipment:strength": 1,
+        "12:90:health:strength": 8,
+        "12:90:foreign:strength": 8,
+        "12:90:resumed:strength": 8,
+        "12:90:missing-ledger:strength": 8,
+        "12:90:off-calendar:strength": 2
+      },
+      "controlDrift": 0,
+      "changedDoseWithoutRole": 0,
+      "changedMovementsOrSets": 0,
+      "maxMinutes": 88
+    },
+    "first": [
+      {
+        "i": 8,
+        "w": 2,
+        "dayAllowed": true,
+        "kind": "upperA",
+        "ok": true,
+        "dose": [
+          [
+            "press",
+            3,
+            120,
+            "5–7"
+          ],
+          [
+            "row",
+            3,
+            120,
+            "6–8"
+          ]
+        ],
+        "minutes": 23,
+        "roles": [
+          [
+            "press",
+            "force",
+            "5–7"
+          ]
+        ]
+      },
+      {
+        "i": 10,
+        "w": 2,
+        "dayAllowed": true,
+        "kind": "upperB",
+        "ok": true,
+        "dose": [
+          [
+            "lat",
+            3,
+            120,
+            "6–8"
+          ],
+          [
+            "press",
+            3,
+            120,
+            "8–10"
+          ]
+        ],
+        "minutes": 23,
+        "roles": [
+          [
+            "press",
+            "technique",
+            "8–10"
+          ]
+        ]
+      }
+    ]
+  },
+  "pairBefore": {
+    "counters": {
+      "cycles": 20,
+      "slots": 560,
+      "roleSessions": 24,
+      "force": 12,
+      "technique": 12,
+      "byCase": {
+        "4:30:stable:strength": 2,
+        "5:30:stable:strength": 2,
+        "6:30:stable:strength": 4,
+        "8:30:stable:strength": 6,
+        "12:30:stable:strength": 10
+      },
+      "controlDrift": 0,
+      "changedDoseWithoutRole": 0,
+      "changedMovementsOrSets": 0,
+      "maxMinutes": 88
+    },
+    "pairedWeeks": 12,
+    "unpairedWeeks": 0,
+    "first": [
+      {
+        "i": 8,
+        "w": 2,
+        "dayAllowed": true,
+        "kind": "upperA",
+        "ok": true,
+        "dose": [
+          [
+            "press",
+            3,
+            120,
+            "5–7"
+          ],
+          [
+            "row",
+            3,
+            120,
+            "6–8"
+          ]
+        ],
+        "minutes": 23,
+        "roles": [
+          [
+            "press",
+            "force",
+            "5–7"
+          ]
+        ]
+      },
+      {
+        "i": 10,
+        "w": 2,
+        "dayAllowed": true,
+        "kind": "upperB",
+        "ok": true,
+        "dose": [
+          [
+            "lat",
+            3,
+            120,
+            "6–8"
+          ],
+          [
+            "press",
+            3,
+            120,
+            "8–10"
+          ]
+        ],
+        "minutes": 23,
+        "roles": [
+          [
+            "press",
+            "technique",
+            "8–10"
+          ]
+        ]
+      }
+    ]
+  },
+  "pairAfter": {
+    "counters": {
+      "cycles": 20,
+      "slots": 560,
+      "roleSessions": 93,
+      "force": 47,
+      "technique": 46,
+      "byCase": {
+        "4:30:stable:strength": 2,
+        "4:45:stable:strength": 2,
+        "4:60:stable:strength": 2,
+        "4:90:stable:strength": 2,
+        "5:30:stable:strength": 2,
+        "5:45:stable:strength": 2,
+        "5:60:stable:strength": 2,
+        "5:90:stable:strength": 2,
+        "6:30:stable:strength": 4,
+        "6:45:stable:strength": 4,
+        "6:60:stable:strength": 4,
+        "6:90:stable:strength": 4,
+        "8:30:stable:strength": 6,
+        "8:45:stable:strength": 6,
+        "8:60:stable:strength": 6,
+        "8:90:stable:strength": 5,
+        "12:30:stable:strength": 10,
+        "12:45:stable:strength": 10,
+        "12:60:stable:strength": 10,
+        "12:90:stable:strength": 8
+      },
+      "controlDrift": 0,
+      "changedDoseWithoutRole": 0,
+      "changedMovementsOrSets": 0,
+      "maxMinutes": 88
+    },
+    "pairedWeeks": 41,
+    "unpairedWeeks": 10,
+    "first": [
+      {
+        "i": 8,
+        "w": 2,
+        "dayAllowed": true,
+        "kind": "upperA",
+        "ok": true,
+        "dose": [
+          [
+            "press",
+            3,
+            120,
+            "5–7"
+          ],
+          [
+            "row",
+            3,
+            120,
+            "6–8"
+          ]
+        ],
+        "minutes": 23,
+        "roles": [
+          [
+            "press",
+            "force",
+            "5–7"
+          ]
+        ]
+      },
+      {
+        "i": 10,
+        "w": 2,
+        "dayAllowed": true,
+        "kind": "upperB",
+        "ok": true,
+        "dose": [
+          [
+            "lat",
+            3,
+            120,
+            "6–8"
+          ],
+          [
+            "press",
+            3,
+            120,
+            "8–10"
+          ]
+        ],
+        "minutes": 23,
+        "roles": [
+          [
+            "press",
+            "technique",
+            "8–10"
+          ]
+        ]
+      }
+    ],
+    "unpaired": [
+      {
+        "id": "4:90:stable:strength",
+        "week": 3,
+        "matched": false,
+        "roles": [
+          [
+            "press",
+            "force",
+            "5–7"
+          ]
+        ]
+      },
+      {
+        "id": "4:90:stable:strength",
+        "week": 4,
+        "matched": false,
+        "roles": [
+          [
+            "press",
+            "technique",
+            "8–10"
+          ]
+        ]
+      },
+      {
+        "id": "5:90:stable:strength",
+        "week": 4,
+        "matched": false,
+        "roles": [
+          [
+            "press",
+            "force",
+            "5–7"
+          ]
+        ]
+      },
+      {
+        "id": "5:90:stable:strength",
+        "week": 5,
+        "matched": false,
+        "roles": [
+          [
+            "press",
+            "technique",
+            "8–10"
+          ]
+        ]
+      },
+      {
+        "id": "6:90:stable:strength",
+        "week": 4,
+        "matched": false,
+        "roles": [
+          [
+            "press",
+            "force",
+            "5–7"
+          ]
+        ]
+      },
+      {
+        "id": "6:90:stable:strength",
+        "week": 5,
+        "matched": false,
+        "roles": [
+          [
+            "press",
+            "technique",
+            "8–10"
+          ]
+        ]
+      },
+      {
+        "id": "8:90:stable:strength",
+        "week": 8,
+        "matched": false,
+        "roles": [
+          [
+            "press",
+            "force",
+            "5–7"
+          ]
+        ]
+      },
+      {
+        "id": "12:90:stable:strength",
+        "week": 8,
+        "matched": false,
+        "roles": [
+          [
+            "press",
+            "force",
+            "5–7"
+          ]
+        ]
+      },
+      {
+        "id": "12:90:stable:strength",
+        "week": 9,
+        "matched": false,
+        "roles": [
+          [
+            "press",
+            "technique",
+            "8–10"
+          ],
+          [
+            "press",
+            "force",
+            "5–7"
+          ]
+        ]
+      },
+      {
+        "id": "12:90:stable:strength",
+        "week": 10,
+        "matched": false,
+        "roles": [
+          [
+            "press",
+            "technique",
+            "8–10"
+          ]
+        ]
+      }
+    ]
+  }
+}
