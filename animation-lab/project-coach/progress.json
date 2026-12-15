@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15T07:39:00Z",
-  "demo": "1.0.177 r230",
-  "coach": "0.3.124",
+  "date": "2026-12-15T09:35:00Z",
+  "demo": "1.0.180 r233",
+  "coach": "0.3.126",
   "rows": [
     {
       "id": 1,
@@ -116,7 +116,7 @@
       "title": "Stratégie de programmation",
       "percent": 72,
       "built": "Planification Salle : récupération facultative pour certains nouveaux programmes, complémentarité de séances courtes fessiers ou haut/bas.",
-      "live": "Démo 1.0.177 : la seconde séance complète mieux la première dans certains programmes, sans ajouter de séries.",
+      "live": "Démo 1.0.180 : la troisième séance peut intégrer les mollets si la première a déjà couvert le mouvement remplacé, sans ajouter de séries.",
       "tests": "168 situations fessiers, 3 améliorations ; 432 scénarios haut/bas, 30 améliorations ; quatre vrais lancements depuis les fichiers publics, en Chromium.",
       "next": "Étendre la couverture et vérifier sur téléphone réel."
     },
@@ -134,16 +134,16 @@
       "title": "Bibliothèque et variété",
       "percent": 59,
       "built": "À domicile : sélection par région et famille de geste ; alternance si le matériel le permet",
-      "live": "Démo 1.0.177 : meilleure variété avec les exercices existants, sans rendre de nouveaux gestes disponibles.",
+      "live": "Démo 1.0.180 : une presse inclinée confirmée peut compléter certaines séances pectoraux si la presse habituelle est déclarée absente.",
       "tests": "Les 8 772 prescriptions spécialisées réalisables travaillent la cible ; pas de substitution hors cible quand le matériel manque",
-      "next": "Enrichir les mouvements sans matériel, avec élastiques et pour les autres inventaires ; valider les nouveaux visuels"
+      "next": "Étendre les compléments utiles en Salle et à la Maison. Les pompes classiques, sur genoux et inclinées sur banc ne sont pas au catalogue actif. Vérifier les variantes sans activer de gestes non validés."
     },
     {
       "id": 16,
       "title": "Bisets, supersets et techniques avancées",
       "percent": 41,
-      "built": "Prototype uniquement : A puis B, repos du bloc, journal cohérent et option visible et réversible dans l’aperçu.",
-      "live": "Expérience locale sur la Démo r225, aucun biset ni superset mis en ligne.",
+      "built": "Biset en branche : le chrono se met en pause même si le second mouvement est bloqué ; reprise interdite tant que la restriction demeure.",
+      "live": "Aucun biset ni superset mis en ligne.",
       "tests": "Sur r229 isolée : séance complète, scénario de remplacement et huit replis vers le parcours classique dans Chromium. Pas de téléphone réel.",
       "next": "Tester sur téléphone et vérifier la synchronisation, les remplacements et la compatibilité de nouvelles paires sans bouleverser les exercices repères."
     },
@@ -152,9 +152,9 @@
       "title": "Progression et périodisation",
       "percent": 66,
       "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée. Un prototype distinct prévoit le deuxième passage Force à la date estimée et contrôle à nouveau le budget de séries.",
-      "live": "Démo : second passage Force fondé sur la cadence suivie ; progression après interruption encore expérimentale.",
+      "live": "Démo 1.0.180 : après deux passages comparables faciles, conseil facultatif d’essayer une répétition de plus à charge identique.",
       "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés.",
-      "next": "Projection non publiée : corriger les décalages entre les deux passages à 90 min et vérifier les changements de créneau et de salle. Test sur téléphone à prévoir."
+      "next": "Tester la progression sur téléphone et les variantes sans modifier arbitrairement les exercices repères ni transférer de charge."
     },
     {
       "id": 18,
@@ -243,8 +243,8 @@
       "percent": 48,
       "built": "Grille indépendante et banc Salle pour perte de masse grasse et pectoraux, fessiers, sport collectif et course, force et hypertrophie",
       "live": "Démo 1.0.158 : travail ciblé maintenu après un décalage d’horaire sur les profils concernés.",
-      "tests": "À horaires fixes, fessiers 297 → 414 et pectoraux 396 → 432 créneaux ciblés ; sept profils témoins inchangés",
-      "next": "Comparer les prochains lots à cette référence et faire valider des plans sur le terrain"
+      "tests": "Programmes fictifs en Salle et à la Maison sur les deux éditions. Comparaison des listes sur plusieurs semaines, de la stabilité des repères et du volume. Les listes se répètent encore souvent dans ce banc.",
+      "next": "Corriger la pertinence des compléments et faire valider les programmes sur le terrain."
     },
     {
       "id": 28,
@@ -323,8 +323,8 @@
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
-      "live": "Démo 1.0.177 r230, Coach 0.3.124 ; Officielle non modifiée.",
-      "tests": "Treize fichiers publics identiques ; quatre lancements vérifiés dans Chromium.",
+      "live": "Démo 1.0.180 r233, Coach 0.3.126 ; Officielle inchangée.",
+      "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium.",
       "next": "Valider sur téléphone réel. Toute publication Officielle nécessite une autorisation séparée."
     },
     {

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15T07:39:00Z",
+  "date": "2026-12-15T09:35:00Z",
   "rows": [
     {
       "id": 1,
@@ -16,8 +16,8 @@
       "title": "Protection contre les pertes de données",
       "percent": null,
       "built": "La restauration conserve les données précédentes si l’enregistrement échoue. Une séance reprise peut se terminer même si une ancienne séance n’a pas de bilan. Les anciens bilans manquants ne bloquent plus le lancement après restauration.",
-      "live": "Correctifs vérifiés sur les Démo 1.0.165, 1.0.173 et 1.0.176. Officielle inchangée.",
-      "tests": "Cinq cas unitaires de restauration ; en Chromium, reprise et rechargement sans perte d’historique ni double progression.",
+      "live": "Démo 1.0.179 : une sauvegarde JSON avec un journal ou une séance incompatibles est refusée avant écriture. Correctif conservé en 1.0.180. Officielle inchangée.",
+      "tests": "Neuf cas d’import dans Chromium : six sauvegardes incompatibles refusées et trois valides chargées, sur données fictives.",
       "next": "Tester les autres interruptions, puis la restauration lors d’un changement d’appareil.",
       "blocker": "Aucun blocage confirmé pour ce correctif."
     },
@@ -26,9 +26,9 @@
       "title": "Gestion des profils",
       "percent": null,
       "built": "Pas de réalisation vérifiée dans ce suivi.",
-      "live": "Aucune livraison attribuée à ce chapitre.",
+      "live": "Démo 1.0.179 : un import multiple refuse le fichier incompatible sans modifier le profil préexistant.",
       "tests": "Aucun résultat publié dans ce suivi.",
-      "next": "Vérifier l’isolation des profils, les changements de profil en cours d’opération et les parcours de restauration.",
+      "next": "Étendre la vérification à la synchronisation connectée et aux appareils physiques.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
@@ -137,7 +137,7 @@
       "percent": null,
       "built": "Tests ciblés de restauration, reprise et clôture ajoutés au dépôt.",
       "live": "La correction de reprise est vérifiée sur la Démo 1.0.173 ; les tests ne sont pas un mode visible dans l’application.",
-      "tests": "Échec reproduit sur r225 et correction vérifiée sur le build public en Chromium, avec les six suites de publication réussies séparément. Nouveau cas de lancement après restauration reproduit puis corrigé ; relecture de l’historique vérifiée.",
+      "tests": "Correctifs de restauration et de reprise rejoués sur les fichiers publics avec profils fictifs. Aucun verdict sur la synchronisation multiappareil.",
       "next": "Étendre ces vérifications aux autres interactions et aux appareils physiques.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
@@ -146,7 +146,7 @@
       "title": "Organisation et livraison",
       "percent": null,
       "built": "Tableau distinct de 15 chapitres et premier lot de fiabilité vérifié.",
-      "live": "Premier correctif sur la Démo uniquement ; Coach inchangé.",
+      "live": "Les correctifs récents de restauration sont publiés uniquement sur la Démo.",
       "tests": "Build et ressources publiques comparés. Retour en arrière vérifié en environnement isolé.",
       "next": "Maintenir ce suivi séparé du Coach et distinguer tests navigateur et appareils physiques.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
