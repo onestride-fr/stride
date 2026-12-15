@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.179
+- Une sauvegarde dont le journal ou la séance en cours n’a pas un format compatible est refusée avant d’écrire dans le profil. Les sauvegardes valides restent restaurables.
+
+
 ## V1.0.178
 - Coach 0.3.125 : après une pause, un nouveau programme ou un changement d’objectif, le conseil de progression attend des passages comparables au lieu de reprendre des résultats anciens. Un changement de repos prévu est également pris en compte.
 - Le Coach distingue une reprise d’un véritable palier. Le mouvement repère, les séries, la prescription et les charges enregistrées restent inchangés.

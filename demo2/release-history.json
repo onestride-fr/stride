@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.178",
+  "currentVersion": "1.0.179",
   "entries": [
+    {
+      "version": "1.0.179",
+      "displayVersion": "1.0.179",
+      "summary": [
+        "Une sauvegarde dont le journal ou la séance en cours n’a pas un format compatible est refusée avant d’écrire dans le profil. Les sauvegardes valides restent restaurables."
+      ]
+    },
     {
       "version": "1.0.178",
       "displayVersion": "1.0.178",

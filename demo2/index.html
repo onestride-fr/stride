@@ -4876,6 +4876,16 @@ async function strideBackupAll(){
 }
 function strideBackupData(x){
  if(!x||typeof x!=='object'||Array.isArray(x)||!Array.isArray(x.history)||!Array.isArray(x.health))throw Error('Données de profil invalides');
+ const object=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+ const key=k=>typeof k==='string'&&k.length>0;
+ const keys=a=>Array.isArray(a)&&a.every(key);
+ const records=a=>Array.isArray(a)&&a.every(row=>object(row)&&key(row.k));
+ const entry=o=>object(o)&&records(o.logs)&&
+   ['plan','originalPlan','skips','deferred'].every(field=>o[field]==null||keys(o[field]))&&
+   (o.skipEvents==null||records(o.skipEvents));
+ if(!x.history.every(entry)||x.active!=null&&(!entry(x.active)||!keys(x.active.plan)||!x.active.plan.length||
+    !Number.isInteger(x.active.i)||x.active.i<0||x.active.i>x.active.plan.length||
+    !Number.isInteger(x.active.s)||x.active.s<0))throw Error('Journal ou séance en cours incompatibles');
  return x
 }
 async function strideRestoreAll(x){

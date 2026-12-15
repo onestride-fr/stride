@@ -48,7 +48,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
     const nativeRender=render; let paints=0;render=(...a)=>{paints++;return nativeRender(...a)};
     Storage.prototype.setItem=function(k,v){if(k===profileKey){writes++;if(${fail})throw new DOMException('fixture','QuotaExceededError');}else otherWrites++;return native.call(this,k,v);};
     routeBackup();const el=document.querySelector('#restorefile');const transfer=new DataTransfer();
-    transfer.items.add(new File([JSON.stringify({kind:strideStorageKey,data:{history:[{key:'imported'}],health:[],settings:{},active:null,photos:[{date:'test',data:'local-new'}],marker:'new'}})],'fixture.json',{type:'application/json'}));
+    transfer.items.add(new File([JSON.stringify({kind:strideStorageKey,data:{history:[{key:'imported',logs:[]}],health:[],settings:{},active:null,photos:[{date:'test',data:'local-new'}],marker:'new'}})],'fixture.json',{type:'application/json'}));
     el.files=transfer.files;el.dispatchEvent(new Event('change'));
     try{for(let i=0;i<100&&el.value;i++)await new Promise(r=>setTimeout(r,10));return {tag:d.marker,photo:d.photos[0].data,other:profiles.items.b.data.marker,paints,writes,otherWrites,reports};}
     finally{Storage.prototype.setItem=native;render=nativeRender;}

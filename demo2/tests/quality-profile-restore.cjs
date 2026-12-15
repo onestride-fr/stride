@@ -11,8 +11,8 @@ const code=read('function strideBackupData','function strideRestoreMarkup')
   + '\n' + read('function save()','function esc(')
   + '\n' + src.split('\n').find(x=>x.startsWith('function persistProfiles()'));
 function setup({fail=false, active=false, switchDuringRead=false, inputData}={}){
-  const original={current:'a',items:{a:{name:'A',data:{active:active?{id:'active'}:null,history:[{key:'old'}],health:[]}},b:{name:'B',data:{history:[],health:[]}}}};
-  const restored=inputData??{active:null,history:[{key:'new'}],health:[{weight:80}],program:{completed:2}};
+  const original={current:'a',items:{a:{name:'A',data:{active:active?{id:'active'}:null,history:[{key:'old',logs:[]}],health:[]}},b:{name:'B',data:{history:[],health:[]}}}};
+  const restored=inputData??{active:null,history:[{key:'new',logs:[]}],health:[{weight:80}],program:{completed:2}};
   const disk=new Map([['profiles',JSON.stringify(original)]]);
   const alerts=[], writes=[];
   const quota=Object.assign(new Error('fixture quota'),{name:'QuotaExceededError'});
@@ -45,3 +45,13 @@ for(const flags of [{active:true},{switchDuringRead:true},{inputData:{history:[]
   assert.equal(x.c.renders,0); assert.equal(x.original.items.a.data.history[0].key,'old');
  });
 }
+
+for (const inputData of [
+ {history:[{logs:[null]}],health:[]},
+ {history:[],health:[],active:{plan:['press'],i:2,s:0,logs:[]}},
+]) test('invalid nested state is rejected before profile storage',async()=>{
+ const x=setup({inputData}),before=x.disk.get('profiles');await x.run();
+ assert.deepEqual(x.writes,[]);assert.equal(x.disk.get('profiles'),before);
+ assert.equal(x.c.d,x.original.items.a.data);assert.equal(x.c.renders,0);
+ assert.match(x.alerts[0],/Sauvegarde incompatible/);
+});

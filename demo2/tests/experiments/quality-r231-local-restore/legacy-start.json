@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "missing-completed",
+    "restored": 420,
+    "launched": true,
+    "fallbackSets": 2,
+    "matches": true,
+    "terminal": [],
+    "denied": false
+  },
+  {
+    "kind": "missing-partial",
+    "restored": 420,
+    "launched": true,
+    "fallbackSets": 3,
+    "matches": true,
+    "terminal": [],
+    "denied": false
+  },
+  {
+    "kind": "easy-control",
+    "restored": 420,
+    "launched": true,
+    "fallbackSets": 3,
+    "matches": true,
+    "terminal": [],
+    "denied": false
+  },
+  {
+    "kind": "hard-control",
+    "restored": 420,
+    "launched": true,
+    "fallbackSets": 1,
+    "matches": true,
+    "terminal": [],
+    "denied": false
+  },
+  {
+    "kind": "safety-control",
+    "restored": 420,
+    "launched": false,
+    "fallbackSets": null,
+    "matches": false,
+    "terminal": [],
+    "denied": true
+  }
+]
