@@ -34,3 +34,5 @@ jobs:
           python3 "$W/glute-paired-report.py" paired.json
           TZ=Europe/Paris node "$W/qa/coach-joint-week-r241/week.cjs" demo2 glute-paired-matrix.js single > single.json
           python3 "$W/glute-paired-report.py" single.json
+          TZ=Europe/Paris node "$W/qa/coach-joint-week-r241/week.cjs" demo2 glute-paired-matrix.js existing > existing.json
+          python3 "$W/glute-paired-report.py" existing.json

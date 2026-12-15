@@ -10,7 +10,7 @@ const identical=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const calcWeek=(ss,m,indirect)=>ss.reduce((n,s)=>n+nonTimed(s).reduce((p,k)=>p+(indirect?(muscleCredits(k)[m]||0):Number(muscleFor(k)===m))*s.details[k].sets,0),0);
 function choose(ctx,mins,slots){
  const Q=window.qaGlute,base=Q.simulate(ctx,mins,slots),f=ctx.program.frequency;
- const metrics={scope:0,structure:0,matching:0,calendar:0,proposed:0,rejectNative:0,rejectFollowon:0,dose:0,anchor:0,safety:0,duration:0,accepted:0,noPushDonor:0,noPullDonor:0,coreAbsentOnLower:0,coreAlreadyInDonor:0,sameCoreBoth:0,unmatchedDose:0,alreadyRecall:0};
+ const metrics={scope:0,structure:0,matching:0,calendar:0,proposed:0,rejectNative:0,rejectFollowon:0,dose:0,anchor:0,safety:0,duration:0,accepted:0,noPushDonor:0,noPullDonor:0,coreAbsentOnLower:0,coreAlreadyInDonor:0,sameCoreBoth:0,unmatchedDose:0,alreadyRecall:0,invalid:0,supplemental:0,changedKind:0,packetStation:0,invalidWithoutPacketStation:0,packetReasons:{}};
  const sig=JSON.stringify(ctx);
  if(!base)return {why:'stock_invalid',metrics};
  const plans=base.results,mask={plans,metrics};
@@ -34,7 +34,7 @@ function choose(ctx,mins,slots){
   }
  }
 
- if(processStyle==='single'){
+ if(['single','existing'].includes(processStyle)){
   proposals.length=0;
   for(const receiver of low)for(const role of ['push','pull'])for(const exercise of extras(role)){
    const opposite=role==='push'?'pull':'push';
@@ -63,8 +63,8 @@ function choose(ctx,mins,slots){
   });
   let state=ctx;const seq=[];
   for(let j=0;j<f;j++){
-   const map=recipes[j],newer=Q.packet(state,mins,slots[j],{ids:[...map.keys()],doses:Object.fromEntries([...map].map(([k,v])=>[k,v[0]]))});
-   if(!newer?.valid||newer.supplemental||newer.kind!==plans[j].kind){metrics.safety++;break;}
+   const map=recipes[j];window.qaGlutePacketReject=null;const unchanged=processStyle==='existing'?nonTimed(plans[j]).filter(k=>map.has(k)&&identical(map.get(k),dose(plans[j],k))):[];const newer=Q.packet(state,mins,slots[j],{ids:[...map.keys()],doses:Object.fromEntries([...map].map(([k,v])=>[k,v[0]])),sameExisting:unchanged});
+   if(!newer?.valid||newer.supplemental||newer.kind!==plans[j].kind){metrics.safety++;if(!newer?.valid)metrics.invalid++;if(newer?.supplemental)metrics.supplemental++;if(newer?.kind!==plans[j].kind)metrics.changedKind++;const x=window.qaGlutePacketReject;if(x){metrics.packetStation++;const reason=x.unsafe.length?'unsafe_station':'existing_or_required_station_unconfirmed';metrics.packetReasons[reason]=(metrics.packetReasons[reason]||0)+1;}else{metrics.invalidWithoutPacketStation++;const k=newer?.reason||'unknown';metrics.packetReasons[k]=(metrics.packetReasons[k]||0)+1;}break;}
    if(newer.remaining<0||mins-newer.remaining>mins){metrics.duration++;break;}
    if(nonTimed(newer).length!==map.size||!nonTimed(newer).every(k=>map.has(k)&&(map.get(k).length===1?dose(newer,k)[0]===map.get(k)[0]:identical(dose(newer,k),map.get(k))))){metrics.dose++;break;}
    if(plans[j].plan.some(k=>(isTimed(k)||muscleFor(k)==='glutes')&&!identical(dose(plans[j],k),dose(newer,k)))){metrics.anchor++;break;}
@@ -82,6 +82,7 @@ function choose(ctx,mins,slots){
    future&&identical(plans.slice(f).map(s=>[s.plan,s.details]),future.map(s=>[s.plan,s.details]));
   if(!protectedFuture||muscles.some(m=>[false,true].some(mode=>calcWeek(seq,m,mode)+1e-8<calcWeek(plans.slice(0,f),m,mode)))){metrics.rejectFollowon++;continue;}
   if(JSON.stringify(ctx)!==sig)throw Error('unexpected source-state mutation');
+  if(processStyle==='existing'&&seq.some((s,i)=>nonTimed(s).some(k=>!confirmed(k)&&!identical(dose(s,k),dose(plans[i],k)))))throw Error('unconfirmed movement changed');
   metrics.accepted++;return {...mask,why:'accepted_pair',result:{exchange:v,seq},metrics};
  }
  if(JSON.stringify(ctx)!==sig)throw Error('unexpected source-state mutation');
