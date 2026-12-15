@@ -114,8 +114,8 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          if [[ -n "${BEFORE}" && ! "${BEFORE}" =~ ^0+$ ]] && git -C source cat-file -e "${BEFORE}^{commit}" 2>/dev/null && git -C source diff --quiet "${BEFORE}" HEAD -- demo2/ .github/workflows/pages.yml; then
-            echo "Pas de changement Démo."
+          if [[ -n "${BEFORE}" && ! "${BEFORE}" =~ ^0+$ ]] && git -C source cat-file -e "${BEFORE}^{commit}" 2>/dev/null && git -C source diff --quiet "${BEFORE}" HEAD -- demo2/ ops/build-stride-demo-catalogue.py ops/stride_catalogue_build.py .github/workflows/pages.yml; then
+            echo "Pas de changement Démo ni de son build Pages."
             exit 0
           fi
           node source/demo2/tests/coach-safety.cjs site/demo2
@@ -126,6 +126,7 @@ jobs:
           node --test source/demo2/tests/coach-local-consolidation.cjs
           node --test source/demo2/tests/coach-resistance-experience.cjs
           node --test source/demo2/tests/coach-gym-intro.cjs
+          node source/demo2/tests/coach-pages-guide.cjs site/demo2
       - name: Charger le site
         uses: actions/upload-pages-artifact@v4
         with:
