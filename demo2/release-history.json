@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.192",
+  "currentVersion": "1.0.193",
   "entries": [
+    {
+      "version": "1.0.193",
+      "displayVersion": "1.0.193",
+      "summary": [
+        "Les sélecteurs affichent directement l’illustration de chaque exercice. Touche-la pour voir le mouvement en grand.",
+        "Dans Voir la séance, fais glisser les exercices à venir avec une poignée plus facile à saisir, même quand la liste défile.",
+        "Au repos, la carte de la suite est de nouveau entre le chrono et Reprendre maintenant. Terminer reste isolé en bas."
+      ]
+    },
     {
       "version": "1.0.192",
       "displayVersion": "1.0.192",
