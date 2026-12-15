@@ -10,7 +10,7 @@
   "background_color": "#101614",
   "theme_color": "#101916",
   "icons": [
-    {"src": "./icons/stride-lab-app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "./icons/stride-lab-app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+    {"src": "./icons/onestride-lab-192-r290.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/onestride-lab-512-r290.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }
