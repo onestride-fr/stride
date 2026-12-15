@@ -28,20 +28,47 @@ strideUpcomingSession=function(i=d.program?.completed){
  try {originalUpcoming(i);} finally {routeRead=null;}
  const dialog=document.getElementById('strideUpcomingSession');
  if(d.active||i!==p.completed||!capture.spec||!dialog?.open)return;
- const at=Date.now(),gym=gymName();
- const offer=proposePair(capture.spec.spec,{now:at,gym,minutes:capture.spec.minutes,program:p,history:d.history,
-  dayKey:localDay,healthEvidence:strideHistoryHealthSignal,
-  stationListed:k=>exercisePresent(k)&&safeAvailable(k),level:d.level,age:strideAge(),
-  safety:['none','cleared'].includes(d.coachScreen)&&!strideRecentDistress()&&!strideRecentHealthSignal(at)&&
-   !(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length?'clear':'review',
-  energy:readinessState().factor===1&&!hardFatigue(at)?'ready':'tired',
-  noUpcomingEvent:eventContext(p).stage==='none',place:strideAtHome()?'home':'gym',
-  liftingExperience:d.strideResistanceExperience,timeConstrained:p.pairDensityRequested===true,sessionOpen:false});
- if(!offer)return;
- announced={offer,at};
+ // The option is available only in the synthetic route fixture. Opening
+ // a preview never authorizes or schedules an exercise transition.
+ const previewCandidate=()=>{
+  if(!ownProfile()||d.program!==p||d.active||i!==p.completed||!dialog.open||!choice.isConnected)return null;
+  const at=Date.now(),gym=gymName();
+  const offer=proposePair(capture.spec.spec,{now:at,gym,minutes:capture.spec.minutes,program:p,history:d.history,
+   dayKey:localDay,healthEvidence:strideHistoryHealthSignal,
+   stationListed:k=>exercisePresent(k)&&safeAvailable(k),level:d.level,age:strideAge(),
+   safety:['none','cleared'].includes(d.coachScreen)&&!strideRecentDistress()&&!strideRecentHealthSignal(at)&&
+    !(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length?'clear':'review',
+   energy:readinessState().factor===1&&!hardFatigue(at)?'ready':'tired',
+   noUpcomingEvent:eventContext(p).stage==='none',place:strideAtHome()?'home':'gym',
+   liftingExperience:d.strideResistanceExperience,timeConstrained:true,sessionOpen:false});
+  return offer?{offer,at}:null;
+ };
+ const host=dialog.querySelector('header');
+ if(!host)return;
+ const choice=document.createElement('div');choice.className='stride-pair-preview-choice';
  const note=document.createElement('p');note.dataset.stridePairPreview='';
- note.textContent='Option : enchaîner le développé haltères et le rowing sur le même banc. Si le banc n’est pas libre ou si tu préfères, fais tes séries séparément.';
- dialog.querySelector('header')?.after(note);
+ note.textContent='Option séries enchaînées : développé haltères puis tirage sur le même banc, avec un repos après les deux mouvements. Les séries et les répétitions ne changent pas.';
+ const status=document.createElement('small');status.setAttribute('role','status');
+ const button=document.createElement('button');button.type='button';button.dataset.stridePairRequest='';
+ button.setAttribute('aria-pressed','false');
+ button.textContent='Prévoir les séries enchaînées';
+ button.addEventListener('click',()=>{
+  if(!choice.isConnected||!dialog.open)return;
+  if(button.getAttribute('aria-pressed')==='true'){
+   announced=null;
+   button.textContent='Prévoir les séries enchaînées';
+   button.setAttribute('aria-pressed','false');
+   status.textContent='Séries séparées prévues.';
+   return;
+  }
+  announced=previewCandidate();
+  if(!announced){status.textContent='Cette option n’est plus disponible. Tes séries restent séparées.';return;}
+  button.textContent='Retirer l’option séries enchaînées';
+  button.setAttribute('aria-pressed','true');
+  status.textContent='Option prévue pour cette séance. Tu confirmeras au poste si le banc est libre.';
+ });
+ choice.append(note,button,status);host.after(choice);
+ if(!previewCandidate())choice.remove();
 };
 
 // Fixture transaction witness: regular writes from an older tab must
