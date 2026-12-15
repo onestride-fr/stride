@@ -1,0 +1,6 @@
+# Allocation conjointe, expérimentation Salle
+- Stock exact Démo r241 et mêmes doses natives. Une réservation optionnelle passe dans l'allocateur natif AVANT remplissage ; aucune hausse de plafond, de séries par séance ou d'estimation de durée.
+- Un plan est un ensemble ordonné de créneaux datés, pas une règle affectant une séance isolée. Pas de données réelles ni de prévision présumée certaine : le banc distingue ce qui est réalisé des expositions virtuelles, en mémoire temporaire distincte.
+- Garde comparative sous les mêmes entrées : pas de perte de séries directes des objectifs explicitement choisis par séance ni par semaine; pas de disparition de travail par région pour Global. Tous les repères existants gardent les répétitions, repos et dose à calendrier commun; aucune substitution en dehors de l'inventaire confirmé.
+- Comparer la semaine complète ET la semaine suivante sans réservations, sur les deux historiques projetés, en injectant les fermetures de la première semaine séparément. Gains = couverture directe auparavant absente, pas rendement ni progression physiologique.
+- Changement de jour/état, dates passées, activité récente, absence de confirmation ou plan incomplet : retour ordinaire, sans alerte ni écriture. Une future activation ne doit pas traiter un journal projeté comme effectivement réalisé ni fabriquer des charges.
