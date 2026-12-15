@@ -30,13 +30,26 @@ jobs:
           test "$(cat candidate/demo2/VERSION)" = 1.0.192
           test "$(cat candidate/demo2/BUILD_REVISION)" = r245
           node demo2/tests/experiments/r244-bonus-integrated.cjs
+      - name: Build exact Pages copies of old and candidate Demo
+        run: |
+          set -euxo pipefail
+          mkdir stage-old stage-new
+          git archive --format=tar HEAD demo2 animation-lab | tar -xf - -C stage-old
+          git -C candidate archive --format=tar HEAD demo2 animation-lab | tar -xf - -C stage-new
+          for stage in stage-old stage-new; do
+            rm -rf "$stage/demo2/tests"
+            python3 candidate/ops/build-stride-demo-catalogue.py "$stage/demo2"
+            python3 candidate/ops/build-stride-lab-cards.py "$stage/demo2" "$stage/animation-lab"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$stage/demo2/sw.js"
+          done
+          sha256sum stage-new/demo2/{index.html,stride-session-ui.css,sw.js,VERSION,BUILD_REVISION}
       - name: Eight standard Coach checks on the release
         run: |
-          node candidate/demo2/tests/coach-safety.cjs candidate/demo2
-          node candidate/demo2/tests/coach-progression.cjs candidate/demo2
-          node candidate/demo2/tests/coach-force.cjs candidate/demo2
-          node candidate/demo2/tests/coach-force-rotation.cjs candidate/demo2
-          node candidate/demo2/tests/coach-complementary-phase.cjs candidate/demo2
+          node candidate/demo2/tests/coach-safety.cjs stage-new/demo2
+          node candidate/demo2/tests/coach-progression.cjs stage-new/demo2
+          node candidate/demo2/tests/coach-force.cjs stage-new/demo2
+          node candidate/demo2/tests/coach-force-rotation.cjs stage-new/demo2
+          node candidate/demo2/tests/coach-complementary-phase.cjs stage-new/demo2
           node --test candidate/demo2/tests/coach-local-consolidation.cjs
           node --test candidate/demo2/tests/coach-resistance-experience.cjs
           node --test candidate/demo2/tests/coach-gym-intro.cjs
@@ -45,5 +58,5 @@ jobs:
         run: |
           npm install --prefix /tmp/stride-qa --no-audit --no-fund --ignore-scripts playwright@1.58.2
           export NODE_PATH=/tmp/stride-qa/node_modules CHROME_BIN="$(command -v google-chrome)"
-          node demo2/tests/experiments/r244-bonus-integrated-browser.cjs candidate/demo2
-          node demo2/tests/experiments/r245-real-worker-upgrade.cjs demo2 candidate/demo2
+          node demo2/tests/experiments/r244-bonus-integrated-browser.cjs stage-new/demo2
+          node demo2/tests/experiments/r245-real-worker-upgrade.cjs stage-old/demo2 stage-new/demo2
