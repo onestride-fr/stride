@@ -7,7 +7,11 @@ function strideApprovedCharacterArt(){
  const theme=strideTheme(d?.theme),slug=theme==='green'?'emerald':theme==='purple'?'amethyst':'';
  if(!slug)return null;
  const sex=stridePowerCharacter(theme,d?.powerCharacter);
- return window.STRIDE_DEMO_APPROVED_CHARACTER_ART?.[slug+'-'+(sex==='female'?'f':'h')]||null;
+ const id=slug+'-'+(sex==='female'?'f':'h');
+ return window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290?.[id]||window.STRIDE_DEMO_APPROVED_CHARACTER_ART?.[id]||null;
+}
+function strideApprovedCharacterImageURL(pack,file){
+ return (pack.pathRelative?'./exercise-art/':strideApprovedCharacterArtRoot)+file;
 }
 function strideAvatarAtlasEntry(k){
  const a=window.STRIDE_DEMO_EXERCISE_ATLAS;
@@ -22,7 +26,7 @@ function strideAvatarAtlasEntry(k){
   strideCorePlay:['Pont fessier','Bird Dog','Appui mains et genoux']
  };
  const make=(key,title='')=>{
-  if(selected&&Object.hasOwn(selected.entries,key))return selected.entries[key].map(([file,x,w,total,h,phase])=>({url:strideApprovedCharacterArtRoot+file,label:[title,phase].filter(Boolean).join(' · ')||'Illustration',pose:[x,w,total,h]}));
+  if(selected&&Object.hasOwn(selected.entries,key))return selected.entries[key].map(([file,x,w,total,h,phase])=>({url:strideApprovedCharacterImageURL(selected,file),label:[title,phase].filter(Boolean).join(' · ')||'Illustration',pose:[x,w,total,h]}));
   if(!Object.hasOwn(a,key))return [];
   const [file,width,height,count]=a[key],span=width/count;
   return Array.from({length:count},(_,i)=>{
