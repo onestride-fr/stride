@@ -1,0 +1,153 @@
+[
+  {
+    "id": 90,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "none",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 0,
+    "recheck": true
+  },
+  {
+    "id": 91,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "none",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 20
+  },
+  {
+    "id": 92,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "none",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 21
+  },
+  {
+    "id": 95,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "pain",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 0,
+    "recheck": false
+  },
+  {
+    "id": 96,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "fatigue",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 0,
+    "recheck": false
+  },
+  {
+    "id": 97,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "missing",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 0,
+    "recheck": false
+  },
+  {
+    "id": 98,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "medical",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 0,
+    "recheck": false
+  },
+  {
+    "id": 107,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "no-stations",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 0,
+    "recheck": false
+  },
+  {
+    "id": 108,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 15,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "none",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 0,
+    "recheck": false
+  }
+]
