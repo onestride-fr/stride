@@ -6565,6 +6565,9 @@ function strideCommitRecoveryEdit(a,mutate){
  // Keep the live reference used by the running timer. Only publish after durable storage.
  for(const k of Object.keys(a))if(!Object.hasOwn(draft,k))delete a[k];
  Object.assign(a,draft);
+ try{window.StrideBackupPilot?.queue();}catch{}
+ try{window.StrideGooglePilot?.queue();}catch{}
+ if(owner==='initial')try{localStorage.setItem(key,JSON.stringify(d));}catch{}
  return true;
 }
 function strideRestProgramContext(a,now=Date.now()){

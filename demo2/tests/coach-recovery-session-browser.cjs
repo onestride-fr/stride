@@ -115,6 +115,11 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     document.querySelector('#strideRestInsert [data-rest-choice="0"]').click();await new Promise(r=>setTimeout(r,30));
     check(d.active.plan[1]==='hip'&&d.active.i===1&&d.active.rest===scheduled.rest&&d.program.completed===0,'inter-exo insertion not after completed current move');
    }finally{strideRouteProgramAt=restorePlan;}
+   qa('Repos avant retour au calme',{keys:['press','strideCool'],i:1,s:0,completed:2});
+   check(!document.querySelector(pause+' .stride-rest-upcoming'),'retour au calme annoncé comme prochain mouvement en haut');
+   document.querySelector(pause+' .stride-rest-extra-set').click();
+   qaButton(pause,'Reprendre maintenant').click();
+   check(d.active.i===0&&d.active.s===2&&d.active.plan.at(-1)==='strideCool','prolongation avant retour au calme a modifié la phase facultative');
    qa('Dernière série',{keys:['press'],i:1,s:0,completed:2});
    d.active.skips=[];d.active.skipEvents=[];render();
    qaButton('.routefinish','Ajouter une série au dernier exercice').click();
