@@ -347,6 +347,9 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    await ask('Page.reload',{ignoreCache:false});
    await ready('1.0.190');await cacheKeys('1.0.190-r243','1.0.189-r242');
    assert(await ev('!!navigator.serviceWorker.controller'),'candidate reload bypassed service worker');
+   await ask('Network.setBypassServiceWorker',{bypass:false});
+   const poison=await ev("(async()=>{const c=await caches.open('stride-demo-illustrations-v7-1');const r=await c.match(new URL("+JSON.stringify(artPath)+",location.href),{ignoreVary:true});return r?.text()})()");
+   assert.equal(poison,'not a WebP','missing pre-existing corrupt MEDIA key before opening exercise');
    const resumed=await ev('('+function(){
     show('train');
     const p=localStorage.getItem(profileKey),a=JSON.parse(p).items.fixture.data.active;
@@ -367,6 +370,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     if(!repaired)await sleep(50);
    }
    assert(repaired,'could not repair the cached but undecodable r242 image: '+JSON.stringify({lastRepair,originHits:artHits-originBeforeRepair}));
+   assert(lastRepair.some(([, , , src,retried])=>src?.startsWith('blob:')&&retried==='1'),'valid image was not produced by atlas repair');
    assert.equal(artHits-originBeforeRepair,1,'an invalid shared atlas needs exactly one origin repair');
    const healthyPath='./exercise-art/lab-192290/emerald-h-bike-fixed-r4.webp';
    const imageHash=path=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path)).digest('hex');
