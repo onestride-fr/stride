@@ -323,7 +323,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   if(process.env.QA_PREVIOUS_ROOT){
    const oldRoot=path.resolve(process.env.QA_PREVIOUS_ROOT);
    assert.equal(fs.readFileSync(path.join(oldRoot,'VERSION'),'utf8').trim(),'1.0.189');
-   assert.equal(fs.readFileSync(path.join(oldRoot,'BUILD_REVISION'),'utf8').trim(),'r242');
+   assert.equal(fs.readFileSync(path.join(oldRoot,'BUILD_REVISION'),'utf8').trim(),'r243');
    await ev('(async()=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const id of await caches.keys())await caches.delete(id);localStorage.clear();})()');
    await ask('Page.navigate',{url:'about:blank'});
    artOriginDisabled=false;servingRoot=oldRoot;
@@ -339,7 +339,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    };
    await ready('1.0.189');
    await ev('('+install.toString()+')()');
-   await ev("qa('Programme fictif r242 conservé',{keys:['press','row','pec','tri']});save()");
+   await ev("qa('Programme fictif r243 conservé',{keys:['press','row','pec','tri']});save()");
    const args=await ev('qaSnapshot()');
    await ev('qaNativeRegister("./sw.js")');
    const cacheKeys=async (rev,retired='')=>{
@@ -384,7 +384,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     repaired=lastRepair.length===2&&lastRepair.every(([state,width,height])=>state==='ready'&&width===1536&&height===768);
     if(!repaired)await sleep(50);
    }
-   assert(repaired,'could not repair the cached but undecodable r242 image: '+JSON.stringify({lastRepair,originHits:artHits-originBeforeRepair}));
+   assert(repaired,'could not repair the cached but undecodable r243 image: '+JSON.stringify({lastRepair,originHits:artHits-originBeforeRepair}));
    assert(lastRepair.some(([, , , src,retried])=>src?.startsWith('blob:')&&retried==='1'),'valid image was not produced by atlas repair');
    assert.equal(artHits-originBeforeRepair,1,'an invalid shared atlas needs exactly one origin repair');
    const healthyPath='./exercise-art/lab-192290/emerald-h-bike-fixed-r4.webp';
@@ -401,7 +401,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    const expectedArtHits=artHits;
    simulatedOriginOffline=true;
    try{
-    await ask('Page.reload',{ignoreCache:false});await ready('1.0.190');
+    await ask('Page.reload',{ignoreCache:false});await ready('1.0.191');
     assert(await ev('!!navigator.serviceWorker.controller'),'offline reload lost its worker');
     const offline=await ev('('+async function(paths){
      return await Promise.all(paths.map(async path=>{
