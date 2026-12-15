@@ -1,0 +1,194 @@
+{
+  "accessory-census.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/accessory-census.cjs"
+  },
+  "build-native-fixture.py": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/build-native-fixture.py"
+  },
+  "calculated-native-check.txt": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/calculated-native-check.txt"
+  },
+  "calculated-timing.test.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/calculated-timing.test.cjs"
+  },
+  "census-inventory.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/census-inventory.cjs"
+  },
+  "census.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/census.cjs"
+  },
+  "live-fixture-admission.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/live-fixture-admission.cjs"
+  },
+  "live-fixture-bridge.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/live-fixture-bridge.cjs"
+  },
+  "live-fixture-script.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/live-fixture-script.cjs"
+  },
+  "live-fixture-selection.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/live-fixture-selection.cjs"
+  },
+  "live-fixture.test.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/live-fixture.test.cjs"
+  },
+  "native-fixture-entry.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/native-fixture-entry.cjs"
+  },
+  "native-fixture-runtime.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/native-fixture-runtime.cjs"
+  },
+  "native-fixture.test.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/native-fixture.test.cjs"
+  },
+  "native-midpoint-check.txt": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/native-midpoint-check.txt"
+  },
+  "native-overrun-r238.txt": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/native-overrun-r238.txt"
+  },
+  "native-pwa-cycle-r238.txt": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/native-pwa-cycle-r238.txt"
+  },
+  "native-stock-missing-r238.txt": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/native-stock-missing-r238.txt"
+  },
+  "native-stock-projected-r238.txt": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/native-stock-projected-r238.txt"
+  },
+  "pair-admission.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-admission.cjs"
+  },
+  "pair-admission.test.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-admission.test.cjs"
+  },
+  "pair-browser.test.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-browser.test.cjs"
+  },
+  "pair-controller.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-controller.cjs"
+  },
+  "pair-controller.test.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-controller.test.cjs"
+  },
+  "pair-machine.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-machine.cjs"
+  },
+  "pair-machine.test.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-machine.test.cjs"
+  },
+  "pair-plan-browser.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-plan-browser.cjs"
+  },
+  "pair-plan.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-plan.cjs"
+  },
+  "pair-plan.test.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-plan.test.cjs"
+  },
+  "pair-report.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-report.cjs"
+  },
+  "pair-report.test.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-report.test.cjs"
+  },
+  "pair-screen.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/pair-screen.cjs"
+  },
+  "r237-calculated-admission.patch": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/r237-calculated-admission.patch"
+  },
+  "r237-replay.py": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/r237-replay.py"
+  },
+  "r238-expiry.patch": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/r238-expiry.patch"
+  },
+  "r238-replay.py": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/r238-replay.py"
+  },
+  "r238-stock-projection-check.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/r238-stock-projection-check.cjs"
+  },
+  "r238-stock-projection.patch": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/r238-stock-projection.patch"
+  },
+  "session-adapter.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/session-adapter.cjs"
+  },
+  "session-adapter.test.cjs": {
+    "ref": "af16be87f61580b8b76e198eac5611716db27264",
+    "path": "demo2/tests/experiments/paired-series/session-adapter.test.cjs"
+  },
+  "native-safety-r239.txt": {
+    "ref": "96309b74faf998feab7f6a891594e17299d41747",
+    "path": "demo2/tests/experiments/paired-series/native-safety-r239.txt"
+  },
+  "r239-replay.py": {
+    "ref": "96309b74faf998feab7f6a891594e17299d41747",
+    "path": "demo2/tests/experiments/paired-series/r239-replay.py"
+  },
+  "r239-safety-transform.py": {
+    "ref": "96309b74faf998feab7f6a891594e17299d41747",
+    "path": "demo2/tests/experiments/paired-series/r239-safety-transform.py"
+  },
+  "native-health-rollback-r240.txt": {
+    "ref": "f8124a5d8b1e647bff61d330d93af44ec5cc0aef",
+    "path": "demo2/tests/experiments/paired-series/native-health-rollback-r240.txt"
+  },
+  "r240-classic-health-compat.py": {
+    "ref": "f8124a5d8b1e647bff61d330d93af44ec5cc0aef",
+    "path": "demo2/tests/experiments/paired-series/r240-classic-health-compat.py"
+  },
+  "r240-health-replay.py": {
+    "ref": "f8124a5d8b1e647bff61d330d93af44ec5cc0aef",
+    "path": "demo2/tests/experiments/paired-series/r240-health-replay.py"
+  },
+  "r240-integrated-bench.py": {
+    "ref": "ff24569d1011373afffe6501efa6ca3f25231ddd",
+    "path": "demo2/tests/experiments/paired-series/r240-integrated-bench.py"
+  },
+  "r240-integrated-build.py": {
+    "ref": "ff24569d1011373afffe6501efa6ca3f25231ddd",
+    "path": "demo2/tests/experiments/paired-series/r240-integrated-build.py"
+  }
+}
