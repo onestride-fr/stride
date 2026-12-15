@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.185",
+  "currentVersion": "1.0.186",
   "entries": [
+    {
+      "version": "1.0.186",
+      "displayVersion": "1.0.186",
+      "summary": [
+        "En salle, le Guide ne conseille plus d’augmenter les répétitions ou la charge après une série signalée comme difficile sur le même exercice, dans certains programmes de reprise.",
+        "Les anciens programmes de salle conservent les séances et l’historique ; si des données sont illisibles, OneStride explique comment les sauvegarder au lieu de les réécrire."
+      ]
+    },
     {
       "version": "1.0.185",
       "displayVersion": "1.0.185",
