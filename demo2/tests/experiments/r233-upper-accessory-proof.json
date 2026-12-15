@@ -1,0 +1,1414 @@
+{
+  "sourceHash": "64ece3a462dbc27b19d5561b80fe63d16c7920780745e65ff4bd871aeed85023",
+  "mobile": "Chromium emulation 390×844, HTTP loopback only",
+  "comparisons": 1080,
+  "structured": 1080,
+  "observedOverlap": [
+    [
+      "back|beginner|3|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "back|beginner|3|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "back|beginner|3|90|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "back|beginner|3|105|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "back|beginner|4|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "back|beginner|4|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "back|beginner|4|90|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "back|beginner|4|105|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "back|beginner|5|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "back|beginner|5|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "back|beginner|5|90|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "back|beginner|5|105|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "back|advanced|3|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri"
+      ]
+    ],
+    [
+      "back|advanced|4|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri"
+      ]
+    ],
+    [
+      "back|advanced|5|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri"
+      ]
+    ],
+    [
+      "upper|beginner|3|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|beginner|3|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "upper|beginner|3|90|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "upper|beginner|3|105|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "upper|beginner|4|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|beginner|4|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "upper|beginner|4|90|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "upper|beginner|4|105|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "upper|beginner|5|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|beginner|5|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "upper|beginner|5|90|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "upper|beginner|5|105|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal",
+        "dead"
+      ]
+    ],
+    [
+      "upper|regular|3|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri"
+      ]
+    ],
+    [
+      "upper|regular|3|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|regular|3|90|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|regular|3|105|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|regular|4|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri"
+      ]
+    ],
+    [
+      "upper|regular|4|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|regular|4|90|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|regular|4|105|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|regular|5|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri"
+      ]
+    ],
+    [
+      "upper|regular|5|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|regular|5|90|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|regular|5|105|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "incline",
+        "rear",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|advanced|3|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl"
+      ]
+    ],
+    [
+      "upper|advanced|3|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|advanced|4|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl"
+      ]
+    ],
+    [
+      "upper|advanced|4|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ],
+    [
+      "upper|advanced|5|60|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl"
+      ]
+    ],
+    [
+      "upper|advanced|5|75|clear",
+      [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl",
+        "tri",
+        "pal"
+      ]
+    ]
+  ],
+  "changed": [
+    {
+      "label": "back|advanced|3|60|clear",
+      "old": [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri"
+      ],
+      "now": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "tri"
+      ],
+      "dose": [
+        3,
+        "10–15",
+        75,
+        8
+      ]
+    },
+    {
+      "label": "back|advanced|4|60|clear",
+      "old": [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri"
+      ],
+      "now": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "tri"
+      ],
+      "dose": [
+        3,
+        "10–15",
+        75,
+        8
+      ]
+    },
+    {
+      "label": "back|advanced|5|60|clear",
+      "old": [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "curl",
+        "tri"
+      ],
+      "now": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "tri"
+      ],
+      "dose": [
+        3,
+        "10–15",
+        75,
+        8
+      ]
+    },
+    {
+      "label": "upper|advanced|3|60|clear",
+      "old": [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl"
+      ],
+      "now": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "lateral"
+      ],
+      "dose": [
+        3,
+        "10–15",
+        75,
+        8
+      ]
+    },
+    {
+      "label": "upper|advanced|3|75|clear",
+      "old": [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl",
+        "tri",
+        "pal"
+      ],
+      "now": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "lateral",
+        "tri",
+        "pal"
+      ],
+      "dose": [
+        3,
+        "10–15",
+        75,
+        8
+      ]
+    },
+    {
+      "label": "upper|advanced|4|60|clear",
+      "old": [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl"
+      ],
+      "now": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "lateral"
+      ],
+      "dose": [
+        3,
+        "10–15",
+        75,
+        8
+      ]
+    },
+    {
+      "label": "upper|advanced|4|75|clear",
+      "old": [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl",
+        "tri",
+        "pal"
+      ],
+      "now": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "lateral",
+        "tri",
+        "pal"
+      ],
+      "dose": [
+        3,
+        "10–15",
+        75,
+        8
+      ]
+    },
+    {
+      "label": "upper|advanced|5|60|clear",
+      "old": [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl"
+      ],
+      "now": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "lateral"
+      ],
+      "dose": [
+        3,
+        "10–15",
+        75,
+        8
+      ]
+    },
+    {
+      "label": "upper|advanced|5|75|clear",
+      "old": [
+        "bike",
+        "lat",
+        "row",
+        "press",
+        "rear",
+        "lateral",
+        "curl",
+        "tri",
+        "pal"
+      ],
+      "now": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "lateral",
+        "tri",
+        "pal"
+      ],
+      "dose": [
+        3,
+        "10–15",
+        75,
+        8
+      ]
+    }
+  ],
+  "native": [
+    {
+      "label": "back|advanced|3|60|clear",
+      "eligibleStructure": true,
+      "gate": "clear",
+      "focus": "back",
+      "level": "advanced",
+      "minutes": 60,
+      "frequency": 3,
+      "aCurl": true,
+      "aPullover": false,
+      "bCurl": false,
+      "bPullover": true,
+      "bKinds": [
+        "upperA",
+        "lowerA",
+        "upperB"
+      ],
+      "valid": true,
+      "replacement": true,
+      "plan": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "tri"
+      ],
+      "dose": {
+        "bike": {
+          "sets": 1,
+          "rest": 0,
+          "reps": "",
+          "minutes": 6,
+          "intensity": "Allure facile, respiration confortable."
+        },
+        "lat": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "row": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "press": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "rear": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "straightpull": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "tri": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      "remaining": 3,
+      "note": "Les biceps ont déjà travaillé sur la première séance. Ici, je garde tes mouvements repères et je complète le dos par un tirage bras tendus, sans ajouter de séries.",
+      "launched": true,
+      "inventoryProof": [
+        "Poulies · Poulie haute",
+        "Accessoires · Barre droite"
+      ]
+    },
+    {
+      "label": "back|advanced|4|60|clear",
+      "eligibleStructure": true,
+      "gate": "clear",
+      "focus": "back",
+      "level": "advanced",
+      "minutes": 60,
+      "frequency": 4,
+      "aCurl": true,
+      "aPullover": false,
+      "bCurl": false,
+      "bPullover": true,
+      "bKinds": [
+        "upperA",
+        "lowerA",
+        "upperB",
+        "lowerB"
+      ],
+      "valid": true,
+      "replacement": true,
+      "plan": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "tri"
+      ],
+      "dose": {
+        "bike": {
+          "sets": 1,
+          "rest": 0,
+          "reps": "",
+          "minutes": 6,
+          "intensity": "Allure facile, respiration confortable."
+        },
+        "lat": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "row": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "press": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "rear": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "straightpull": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "tri": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      "remaining": 3,
+      "note": "Les biceps ont déjà travaillé sur la première séance. Ici, je garde tes mouvements repères et je complète le dos par un tirage bras tendus, sans ajouter de séries.",
+      "launched": false
+    },
+    {
+      "label": "back|advanced|5|60|clear",
+      "eligibleStructure": true,
+      "gate": "clear",
+      "focus": "back",
+      "level": "advanced",
+      "minutes": 60,
+      "frequency": 5,
+      "aCurl": true,
+      "aPullover": false,
+      "bCurl": false,
+      "bPullover": true,
+      "bKinds": [
+        "upperA",
+        "lowerA",
+        "recovery",
+        "upperB",
+        "lowerB"
+      ],
+      "valid": true,
+      "replacement": true,
+      "plan": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "tri"
+      ],
+      "dose": {
+        "bike": {
+          "sets": 1,
+          "rest": 0,
+          "reps": "",
+          "minutes": 6,
+          "intensity": "Allure facile, respiration confortable."
+        },
+        "lat": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "row": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "press": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "rear": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "straightpull": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "tri": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      "remaining": 3,
+      "note": "Les biceps ont déjà travaillé sur la première séance. Ici, je garde tes mouvements repères et je complète le dos par un tirage bras tendus, sans ajouter de séries.",
+      "launched": false
+    },
+    {
+      "label": "upper|advanced|3|60|clear",
+      "eligibleStructure": true,
+      "gate": "clear",
+      "focus": "upper",
+      "level": "advanced",
+      "minutes": 60,
+      "frequency": 3,
+      "aCurl": true,
+      "aPullover": false,
+      "bCurl": false,
+      "bPullover": true,
+      "bKinds": [
+        "upperA",
+        "lowerA",
+        "upperB"
+      ],
+      "valid": true,
+      "replacement": true,
+      "plan": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "lateral"
+      ],
+      "dose": {
+        "bike": {
+          "sets": 1,
+          "rest": 0,
+          "reps": "",
+          "minutes": 6,
+          "intensity": "Allure facile, respiration confortable."
+        },
+        "lat": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "press": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "row": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "rear": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "lateral": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "straightpull": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      "remaining": 3,
+      "note": "Les biceps ont déjà travaillé sur la première séance. Ici, je garde tes mouvements repères et je complète le dos par un tirage bras tendus, sans ajouter de séries.",
+      "launched": false
+    },
+    {
+      "label": "upper|advanced|3|75|clear",
+      "eligibleStructure": true,
+      "gate": "clear",
+      "focus": "upper",
+      "level": "advanced",
+      "minutes": 75,
+      "frequency": 3,
+      "aCurl": true,
+      "aPullover": false,
+      "bCurl": false,
+      "bPullover": true,
+      "bKinds": [
+        "upperA",
+        "lowerA",
+        "upperB"
+      ],
+      "valid": true,
+      "replacement": true,
+      "plan": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "lateral",
+        "tri",
+        "pal"
+      ],
+      "dose": {
+        "bike": {
+          "sets": 1,
+          "rest": 0,
+          "reps": "",
+          "minutes": 6,
+          "intensity": "Allure facile, respiration confortable."
+        },
+        "lat": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "press": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "row": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "rear": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "lateral": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "straightpull": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "tri": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "pal": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "8 par côté",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      "remaining": 1,
+      "note": "Les biceps ont déjà travaillé sur la première séance. Ici, je garde tes mouvements repères et je complète le dos par un tirage bras tendus, sans ajouter de séries.",
+      "launched": false
+    },
+    {
+      "label": "upper|advanced|4|60|clear",
+      "eligibleStructure": true,
+      "gate": "clear",
+      "focus": "upper",
+      "level": "advanced",
+      "minutes": 60,
+      "frequency": 4,
+      "aCurl": true,
+      "aPullover": false,
+      "bCurl": false,
+      "bPullover": true,
+      "bKinds": [
+        "upperA",
+        "lowerA",
+        "upperB",
+        "lowerB"
+      ],
+      "valid": true,
+      "replacement": true,
+      "plan": [
+        "bike",
+        "lat",
+        "row",
+        "straightpull",
+        "press",
+        "rear",
+        "lateral"
+      ],
+      "dose": {
+        "bike": {
+          "sets": 1,
+          "rest": 0,
+          "reps": "",
+          "minutes": 6,
+          "intensity": "Allure facile, respiration confortable."
+        },
+        "lat": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "press": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "row": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "rear": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "lateral": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "straightpull": {
+          "sets": 3,
+          "rest": 75,
+          "reps": "10–15",
+          "minutes": 8,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      "remaining": 3,
+      "note": "Les biceps ont déjà travaillé sur la première séance. Ici, je garde tes mouvements repères et je complète le dos par un tirage bras tendus, sans ajouter de séries.",
+      "launched": false
+    }
+  ],
+  "failures": []
+}
