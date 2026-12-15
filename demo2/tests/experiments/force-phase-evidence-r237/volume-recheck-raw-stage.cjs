@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const [src,dst]=process.argv.slice(2);let h=fs.readFileSync(src,'utf8');
-assert.equal(crypto.createHash('sha256').update(h).digest('hex'),'13e19577f875f485b16935aae3a646bfeb5420257bfed370dd9c57145256673e');
+assert.equal(crypto.createHash('sha256').update(h).digest('hex'),process.argv.includes('--public-fixture')?'87300d44d52853863ae602f89bb4760333965ff3535f05f5bf07029ab40a003d':'13e19577f875f485b16935aae3a646bfeb5420257bfed370dd9c57145256673e');
 function replace(a,b){assert.equal(h.split(a).length,2,'ambiguous anchor: '+a.slice(0,60));h=h.replace(a,b);}
 replace('function coachPrescription(mins,p,now=Date.now(),opts={}){',`function strideConfirmedUpperVolumeLimit(p,kind,now,pool,series,ctx){
  // Diagnostic only: hold duration and confirmed exercises fixed, vary only
