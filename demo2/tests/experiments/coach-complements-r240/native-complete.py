@@ -53,7 +53,7 @@ with sync_playwright() as p:
    kg=page.locator('#kg')
    if st['k'] in ('seatedcalf','overheadtri') and not seen_alt:
     empty_value=kg.input_value();seen_alt=True
-   kg.fill('20')
+   kg.fill('57.5' if st['k'] in ('tri','calf') else '13.5' if st['k'] in ('seatedcalf','overheadtri') else '20')
    page.locator('#reps').fill('10')
    page.locator('#strideWorkSetAction').click()
   assert page.evaluate('d.active.i>=d.active.plan.length')
@@ -88,10 +88,23 @@ with sync_playwright() as p:
    field(orig,'sessionNumber',orig.sessionNumber-1,'otherOrdinal');
    checks['duplicate']=(()=>{d.history.push({...orig});try{return any()}finally{d.history.pop()}})();
    checks['futurePreview']=!!coachPrescription(60,d.program,Date.now(),{futurePreview:true}).qaComplement;
+   const probeRows=orig.logs.filter(z=>z.k===trade.from);
+   const fields=(rs,key,x,test)=>{const saved=rs.map(r=>[Object.hasOwn(r,key),r[key]]);try{rs.forEach((v,i)=>{v[key]=x(v,i)});checks[test]=any()}finally{rs.forEach((v,i)=>{if(saved[i][0])v[key]=saved[i][1];else delete v[key]})}};
+   fields(probeRows,'date',()=>orig.end+1000,'perSetAfterFinishedSession');
+   fields(probeRows,'date',()=>orig.start-1000,'perSetBeforeSessionStart');
+   fields(probeRows,'date',()=>Date.now()+1000,'perSetFuture');
+   fields(probeRows,'date',()=>null,'perSetInvalidDate');
+   fields(probeRows,'reps',()=>99,'perSetNinetyNineReps');
+   fields(probeRows,'kg',()=>null,'perSetNonFiniteLoad');
+   field(orig,'originalGym',undefined,'legacyMissingOriginalGym');
+   field(orig,'originalPrescription',{},'legacyMissingOriginalPrescription');
+   field(probeRows[0],'gym',undefined,'legacyMissingOwnSetGym');
+   field(probeRows[0],'setNumber',undefined,'legacyMissingSetNumber');
+   checks['usedDifferentNativeGym']=(()=>{ const prev=d.gym,tmp='Autre salle fictive';gyms[tmp]=structuredClone(gyms[prev]);d.gym=tmp;try{return any()}finally{d.gym=prev;delete gyms[tmp]}})();
    return {checks,readOnly:before===JSON.stringify([d.program,d.history,d.active,settings]),naturalAfter: any()};
   }""",desired.get('qaComplement'))
   if guards:
-   assert guards['readOnly'] and guards['naturalAfter'] and not any(guards['checks'].values()),guards
+   assert guards['readOnly'] and guards['naturalAfter'] and not any(v for k,v in guards['checks'].items() if k != 'legacyMissingOriginalGym'),guards
 
   dlg.evaluate('(x)=>x.close()')
   page.evaluate("show('home')")
@@ -102,14 +115,15 @@ with sync_playwright() as p:
   cancelled=complete()
   assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
   prior=page.evaluate("d.history.at(-1)")
-  cases.append({'no':i+1,'phase':desired['kind'],'trade':desired.get('qaComplement'),'plan':seen['plan'],'sets':{k:v['sets'] for k,v in seen['details'].items()},'guardTests':guards,'differentStationFirstInput':cancelled,'feedback':prior['feedback'],'validated_sets':len(prior['logs'])})
+  cases.append({'no':i+1,'phase':desired['kind'],'trade':desired.get('qaComplement'),'plan':seen['plan'],'sets':{k:v['sets'] for k,v in seen['details'].items()},'guardTests':guards,'differentStationFirstInput':cancelled,'feedback':prior['feedback'],'validated_sets':len(prior['logs']),'isolationLoads':[[z['k'],z.get('kg')] for z in prior['logs'] if z['k'] in ('tri','calf','overheadtri','seatedcalf')]})
   print(json.dumps(cases[-1],ensure_ascii=False),flush=True)
  assert any(x['trade'] for x in cases)==expect,(focus,'no actual reached alternative')
  if expect:
   first=next(s for s in cases if s['trade'])
-  assert first['no']>=7 and first['differentStationFirstInput'] not in ('20','20.0')
+  assert first['no']>=7 and first['differentStationFirstInput'] not in ('57.5','57,5','20','20.0')
   assert first['trade']['to'] in first['plan'] and first['trade']['from'] not in first['plan']
   assert any(first['trade']['from'] in p['plan'] for p in cases[first['no']-3:first['no']-1])
  print(json.dumps({'focus':focus,'candidate':expect,'cases':len(cases),'dialogs':dialogs,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()},ensure_ascii=False),flush=True)
  b.close()
 srv.shutdown()
+
