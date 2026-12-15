@@ -1,0 +1,99 @@
+{
+  "native": [
+    {
+      "travel": "same",
+      "selectedGym": "Salle jumelle fictive",
+      "variant": "tri",
+      "resumedAt": "tri",
+      "newDisplayedKg": "0",
+      "oldValidatedKg": 17,
+      "remaining": 2,
+      "resumeEvents": [
+        {
+          "date": 1769192927000,
+          "fromGym": "Salle fictive",
+          "toGym": "Salle jumelle fictive",
+          "feedback": {
+            "difficulty": "normal",
+            "fatigue": "medium",
+            "pleasure": "good",
+            "note": "",
+            "stopReason": "time",
+            "interpretation": {
+              "pain": false,
+              "healthKind": "none",
+              "hard": false,
+              "easy": false,
+              "bored": false
+            }
+          },
+          "skips": [],
+          "skipEvents": []
+        }
+      ],
+      "priorLogRetained": true,
+      "cancelWasReadOnly": true,
+      "originalPrescription": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "resumedPrescription": {
+        "sets": 3,
+        "rest": 75,
+        "reps": "10–15",
+        "minutes": 8,
+        "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+      },
+      "appDialogs": [
+        "Termine ta séance avant de changer de lieu.",
+        "Terminer maintenant ? Les exercices réalisés, partiels et non réalisés seront enregistrés.",
+        "Reprendre à Salle jumelle fictive au lieu de Salle fictive ?\nLes séries et durées déjà réalisées restent dans le journal.",
+        "Reprendre à Salle jumelle fictive au lieu de Salle fictive ?\nLes séries et durées déjà réalisées restent dans le journal."
+      ],
+      "resumeAdaptations": []
+    },
+    {
+      "backup": "native-download-and-native-restore",
+      "hostname": "localhost",
+      "resumeRoundsPreserved": 2,
+      "restoredDisplayedKg": "0",
+      "journalAndActiveRestoredExactly": true,
+      "originLoadStillRecorded": true
+    },
+    {
+      "travel": "same",
+      "closedOnce": true,
+      "after": [
+        [
+          "tri",
+          57.5,
+          "Salle jumelle fictive"
+        ],
+        [
+          "tri",
+          57.5,
+          "Salle jumelle fictive"
+        ]
+      ],
+      "hash": "070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969"
+    }
+  ],
+  "legacy": {
+    "sha": "070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969",
+    "cases": {
+      "legacy-no-coach-revision-cross": null,
+      "modern-cross-foreign-only": null,
+      "modern-cross-missing-set-venue": null,
+      "modern-cross-explicit-destination-current": 13.5,
+      "unbound-exercise-stays-unchanged": 17,
+      "same-venue-current-preserved": 17,
+      "destination-history-exact-slot": 11,
+      "assist-foreign-not-reused": null,
+      "assist-destination-current-retained": 18,
+      "completed-logs-preserved": 2
+    }
+  }
+}

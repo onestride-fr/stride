@@ -1,0 +1,29 @@
+# Qualification isolée Démo — provenance de charge à la reprise multisalle
+
+**Aucun déploiement.** Lot commun seul, sans rotation, progression Codex, Lab ni Officielle. Base Démo du commit principal `0d417999d7ce29d8d9e1d17e1ec17b80f3025886`, qui conserve le produit public 1.0.187 r240 (SHA HTML Pages 908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed). Parent expérimental `coach/qa-resume-load-provenance-r240@6ed685c7fb95450ab6be2bf77e491ce07731ac90`. Cette qualification utilise une règle sans garde liée au hostname, au nom `strideResumedVenueLoad`, et une répétition de version locale **provisoire** 1.0.188 r241 : ce n’est pas une attribution de version publique. Les autres réglages et révisions du Coach restent inchangés. Les six seules différences source sont index, VERSION, BUILD_REVISION, CHANGELOG, release-history et clé du worker local; aucun changement de stratégie de cache. Prendre à nouveau la base exacte et vérifier l’absence de collision avant une éventuelle intégration.
+
+| Fichier | SHA256 candidat source | SHA256 candidat Pages |
+|---|---|---|
+| index.html | 6d959f7f4439db69fa693dd1f4067013b2381bb8983f692253dda984fc2c0946 | 070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969 |
+| sw.js | 8c4c8770d4e282647775091528373a4e7476dadf5d6a4694aba2be335fcce89b | 0191a07b45de86ccde05645d4018c5cf5fddd9c3777136614d8d13f9bf6322d5 |
+
+## Périmètre
+Reprise explicite inter-salles via le Journal avec lieu d’origine et destination vérifiables dans les événements de reprise, exercices des familles natives `strideStationVenueBound` (par exemple presses, tirages sur station, machines de jambes, mollets assis, extensions triceps à la poulie) et assistance. À la reprise, préremplir seulement la mémoire valide de la destination ou une série de la séance déjà enregistrée au même poste codé à la destination; sinon, laisser la valeur par défaut de saisie. Ne modifier ni les logs d’origine, ni le nombre de séries, répétitions, progression, choix d’exercice, confirmation de voyage, historique, anciennes photos ou stockage. Les protections Force et leg curl déjà spécifiques ne sont pas contournées. Même salle ordinaires, exercices libres non liés, séances ponctuelles/partagées non ciblés.
+
+Le profil ancien sans révision Coach est traité lorsque l’événement de reprise inter-salles est explicite. Une ancienne série sans lieu n’est alors pas utilisée comme repère de la destination. Pas de garantie pour la reprise dont le lieu d’origine de la **séance entière** est inconnu, un actif ancien sans événement de changement de salle, des appareils non couverts par le catalogue de postes liés, une modification sur un autre appareil en cours de séance, sync/stockage distant, PWA avec cache réel ou téléphone physique. Ce n’est pas une détection des appareils identiques à l’intérieur du même lieu. Le travail préalable couvert sur même salle et remplacement explicite B a testé la règle équivalente sous garde de boucle locale ; le présent banc ciblé l’a retestée sur `localhost`, sans la garde 127.0.0.1, pour une reprise même identifiant + sauvegarde plutôt que recopier les quatre marches.
+
+## Preuves locales
+- Chromium 143, profil fictif, réel « Accepter mon programme », huit séances enregistrées en passant par les vrais contrôles; au 9e créneau triceps classique, une série saisie à 17 kg dans la salle A, fermeture partielle, vraie sélection B, Journal → Reprendre. Annuler est en lecture seule, accepter laisse le champ B à 0 et deux séries restantes. Identité, chronologie, anciennes séries et clôture unique conservées. Les valeurs saisies pour terminer n’ont pas été proposées par l’app.
+- Sauvegarde locale téléchargée via le bouton actif au stade partiel ET après reprise. Restauration de l’export actif via le vrai sélecteur fichier, dans un autre profil fictif vierge. Journal et séance restaurés identiques; l’ancien 17 kg reste dans A; vrai « Reprendre » de la copie fait apparaître 0 dans B. Aucun backend ou données réelles.
+- 10 sondes mémoire (legacy, ancien lieu, lieu omis sur une série, nouveau lieu confirmé avec mémoire locale, assistance et exercice libre) réussies sous ce démarrage. Six suites existantes réussies sur trois arbres (stock Pages, candidat source et candidat Pages) : sauvegarde de profil, chronologie/admission Journal, récupération, deux suites remplacement et sécurité.
+- Le harnais Journal historique concatène deux balises script adjacentes et échoue sur le stock comme sur les deux candidats. Le harnais **QA** extrait les blocs avant parse, sans changer une assertion et sans toucher le dépôt testé : 15 contrôles réussissent sur chaque arbre.
+
+## Reproduire et décision de stabilité
+Copier le `demo2` exact source en stage neuf, lancer `node qualify.cjs HEAD/demo2 STAGE stage-load.cjs`, puis dans un stage séparé `python3 HEAD/ops/build-stride-demo-catalogue.py STAGE-PAGES` et remplacer exclusivement le préfixe `coach-demo2-` par `stride-demo-current-` dans le SW préparé, comme Pages. Vérifier les quatre empreintes avant navigateur. Exemples :
+```sh
+export STRIDE_CHROMIUM=/path/to/linux-chromium-143
+python -u native-qualification.py STAGE-PAGES upper same
+python -u qualification-legacy.py STAGE-PAGES
+node journal-harness-explicit.cjs STAGE-PAGES/index.html
+```
+Ce pass qualifie une répétition locale, pas une publication. Pour une admission Démo demander une validation indépendante du paquet app exact, puis vrai cache d’installation r240→candidat→r240 à faire en environnement isolé, plus contrôle appareil réel si disponible. Si Démo ensuite autorisée, observer au moins un cycle réel de reprise dans la même salle ET un changement de salle avec séance partielle/sauvegarde, et prendre un jour de recul avant toute recommandation de promotion. Ce nombre de contrôles n’est pas garanti par le seul écoulement du temps. Toute reprise de charge d’un autre appareil ou perte de séries bloque la promotion; l’Officielle reste à part.
