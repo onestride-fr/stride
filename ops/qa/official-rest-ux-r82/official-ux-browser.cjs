@@ -1,0 +1,174 @@
+'use strict';
+// Run with Node 22+ and CHROME_BIN pointing to a local Chrome/Chromium executable.
+// Only loopback and an empty disposable Chromium profile are used.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),assert=require('node:assert/strict');
+const {spawn}=require('node:child_process');
+const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
+if(!process.env.CHROME_BIN)throw Error('Set CHROME_BIN to a locally installed Chromium executable.');
+const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
+const server=http.createServer((req,res)=>{
+ let file=path.resolve(root,'.'+new URL(req.url,'http://127.0.0.1').pathname);
+ if(file===root)file=path.join(root,'index.html');
+ if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
+ res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
+});
+const sleep=n=>new Promise(r=>setTimeout(r,n));
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ let chrome,ws;
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'onestride-rest-fixture-'));
+ try{
+  chrome=spawn(process.env.CHROME_BIN,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:['ignore','ignore','pipe']});
+  let port, spawnFailure, browserError='';
+  chrome.on('error',error=>{spawnFailure=error.message;});
+  chrome.stderr.on('data',data=>{browserError=(browserError+String(data)).slice(-3000);});
+  for(let i=0;i<300&&!port&&!spawnFailure&&chrome.exitCode===null;i++){try{port=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\n')[0]);}catch{}if(!port)await sleep(100);}
+  assert(port,'Chrome did not start or expose its isolated debugger; exit '+chrome.exitCode+' '+(spawnFailure||'')+'\n'+browserError);
+  const tab=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page');
+  ws=new WebSocket(tab.webSocketDebuggerUrl);
+  await new Promise((ok,no)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',no,{once:true});});
+  let id=0;
+  const pending=new Map(),failures=[];
+  ws.addEventListener('message',e=>{
+   const m=JSON.parse(e.data);
+   if(m.id&&pending.has(m.id)){const [ok,no]=pending.get(m.id);pending.delete(m.id);m.error?no(Error(JSON.stringify(m.error))):ok(m.result);}
+   if(m.method==='Runtime.exceptionThrown')failures.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);
+  });
+  const ask=(method,params={})=>new Promise((ok,no)=>{const ticket=++id;pending.set(ticket,[ok,no]);ws.send(JSON.stringify({id:ticket,method,params}));});
+  const ev=async expression=>{const out=await ask('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(out.exceptionDetails)throw Error(out.exceptionDetails.exception?.description||out.exceptionDetails.text);return out.result.value;};
+  await ask('Page.enable');await ask('Runtime.enable');await ask('Network.enable');
+  await ask('Network.setBlockedURLs',{urls:['https://*','http://github*','http://localhost*']});
+  await ask('Page.addScriptToEvaluateOnNewDocument',{source:"navigator.serviceWorker?.register&&(navigator.serviceWorker.register=()=>Promise.resolve());window.alert=(message)=>{throw Error('Unexpected alert: '+message)};"});
+  await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await ask('Page.navigate',{url:'http://127.0.0.1:'+server.address().port});
+  let ready=false;
+  for(let i=0;i<80;i++){if(await ev("typeof strideOpenRestInsert==='function' && typeof strideWorkoutProgress==='function'")){ready=true;break;}await sleep(100);}
+  assert(ready,'candidate did not initialize');
+  const install=function(){
+   window.qa=(name,setup)=>{
+    const start=Date.now()-120000,gym=setup.home?'Maison':'Salle fictive',keys=setup.keys||['press','row','leg','tri'];
+    const p={id:'fixture-program',name:'Programme fictif',focus:'balanced',secondary:[],total:24,weeks:8,frequency:3,completed:0,sessions:[],started:start-86400000,changes:[]};
+    const doses=Object.fromEntries(keys.map(k=>[k,{sets:2,reps:'8–12',rest:90,minutes:6}]));
+    const i=setup.i??0,completed=setup.completed??1,s=setup.s??(i===0?completed:0);
+    const a={gym,programId:p.id,sessionNumber:1,sessionKind:'fullA',sessionName:name,
+     plan:[...keys],originalPlan:[...keys],prescription:doses,originalPrescription:structuredClone(doses),videoMeta:{},i,s,sets:2,rest:Date.now()+65000,
+     start,plannedMinutes:45,logs:Array.from({length:completed},(_,n)=>({k:keys[0],setNumber:n+1,status:'complete',reps:9,kg:15,feel:'normal',date:start+n})),
+     skips:['lat'],skipEvents:[{k:'lat',reason:'abandon',date:start}],pendingSets:{}};
+    d={...d,name:'Profil fictif',active:a,history:[],programHistory:[],health:[],photos:[],settings:{},focus:'balanced',secondary:[],level:'regular',
+      preferredFrequency:3,strideHomeGear:{items:[],custom:[],details:{}},birthDate:'1990-01-01',gym,coachScreen:'none',lastDuration:45,readiness:[],strideGymConfirmed:true,strideGoalsConfirmed:true,
+      program:p};
+    profiles={current:'fixture',items:{fixture:{name:d.name,data:d}}};
+    gyms[gym]={present:[...keys,'hip','kick','lat'],absent:[]};
+    show('train');
+   };
+   window.qaSnapshot=()=>({plan:[...d.active.plan],rest:d.active.rest,work:d.active.i,s:d.active.s,logs:d.active.logs.length,
+     done:d.program.completed,history:d.history.length});
+   window.qaButton=(root,name)=>[...document.querySelectorAll(root+' button')].find(x=>x.textContent.trim()===name);
+  };
+  await ev('('+install.toString()+')()');
+  const checks=await ev('('+async function(){
+   function check(x,msg){if(!x)throw Error(msg);}
+   const pause='.stride-rest-session-layout';
+   qa('Inter-série',{});
+   check(document.querySelector(pause+' .stride-rest-upcoming'), 'original inter-series banner is absent');
+   check(document.querySelector(pause+' .stride-rest-upcoming .stride-rest-photo'), 'photo no longer enlarges');
+   check(document.querySelector(pause+' .stride-rest-series').textContent.includes('2 sur 2'),'wrong original series');
+   check(document.querySelector(pause+' .routeprogress').firstElementChild.classList.contains('on'),'missing real progress strip');
+   const original=qaSnapshot(),timeBefore=document.querySelector('#clock').textContent;
+   qaButton(pause,'Voir la séance').click();
+   const dlg=document.getElementById('strideActiveRestSession');
+   check(dlg?.open,'missing organizer');
+   check([...dlg.querySelectorAll('.stride-route-preview-row')].find(x=>x.textContent.includes('✓ Passé'))?.querySelector('[data-route-handle]')==null,'passed row has an edit handle');
+   const handles=[...dlg.querySelectorAll('[data-route-handle]')];
+   check(handles.length>=2,'future rows are not reorderable');
+   await new Promise(r=>setTimeout(r,1100));
+   check(document.querySelector('#clock').textContent!==timeBefore,'timer stopped while organizer is open');
+   qaButton('#strideActiveRestSession','Fermer').click();
+   await new Promise(r=>setTimeout(r,30));
+   check(d.active.rest===original.rest,'closing organizer reset deadline');
+   qaButton(pause,'Voir la séance').click();
+   document.querySelector('#strideActiveRestSession [data-route-handle="0"]').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
+   qaButton('#strideActiveRestSession','Fermer').click();
+   await new Promise(r=>setTimeout(r,30));
+   check(d.active.plan[0]==='press'&&d.active.plan[1]===original.plan[2]&&d.active.rest===original.rest,'future reorder touched current state or timer');
+   const current=qaSnapshot();
+   document.querySelector(pause+' .stride-rest-extra-set').click();
+   check(document.querySelector(pause+' .stride-rest-series')?.textContent.includes('2 sur 3'),'intra addition changed cursor or total incorrectly');
+   check(qaButton(pause,'Reprendre maintenant'),'resume missing: '+app.textContent);qaButton(pause,'Reprendre maintenant').click();
+   check(d.active.i===0&&d.active.s===1&&d.active.logs.length===current.logs&&d.active.prescription.press.sets===3,'intra addition double-logged or skipped work');
+   qa('Expiration du repos officiel',{});
+   d.active.rest=Date.now()+400;render();
+   qaButton(pause,'Voir la séance').click();
+   await new Promise(r=>setTimeout(r,700));
+   check(d.active.rest===0&&!document.querySelector('#strideActiveRestSession')&&d.active.i===0&&d.active.s===1,'expiration officielle n’a pas repris automatiquement sans mutation');
+   qa('Inter-exercice',{i:1,s:0,completed:2});
+   check(document.querySelector(pause+' .stride-rest-next')?.textContent.includes('REPÈRE LE PROCHAIN EXERCICE'),'inter-exercise next panel vanished');
+   const scheduled=qaSnapshot();
+   qaButton(pause,'Voir la séance').click();
+   const firstFuture=document.querySelector('#strideActiveRestSession [data-route-handle="0"]');
+   check(firstFuture,'unstarted next exercise cannot be moved');
+   firstFuture.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
+   qaButton('#strideActiveRestSession','Fermer').click();await new Promise(r=>setTimeout(r,30));
+   check(d.active.plan[1]===scheduled.plan[2]&&document.querySelector(pause+' .stride-rest-next')?.textContent.includes(strideExerciseTitle(scheduled.plan[2]))&&d.active.rest===scheduled.rest,'inter-exo future reorder did not refresh the announced next exercise');
+   const reordered=qaSnapshot();
+   // Only the planning seam is fixed here, so the exact UI/transaction can be tested independently of strategic exercise selection.
+   const restorePlan=strideRouteProgramAt;
+   try{
+    strideRouteProgramAt=()=>({valid:true,plan:['hip']});
+    document.querySelector('.stride-rest-add-exercise').click();
+    check(document.getElementById('strideRestInsert')?.open,'adding programme exercise did not open dialog');
+    qaButton('#strideRestInsert','Fermer').click();await new Promise(r=>setTimeout(r,30));
+    check(d.active.rest===scheduled.rest&&d.active.plan.join()===reordered.plan.join(),'cancel changed plan or timer');
+    document.querySelector('.stride-rest-add-exercise').click();
+    check(document.querySelector('#strideRestInsert [data-rest-choice="0"]'), 'no inserted candidate '+document.getElementById('strideRestInsert')?.textContent+' '+JSON.stringify(strideRestProgramCandidates(d.active)));document.querySelector('#strideRestInsert [data-rest-choice="0"]').click();await new Promise(r=>setTimeout(r,30));
+    check(d.active.plan[1]==='hip'&&d.active.i===1&&d.active.rest===scheduled.rest&&d.program.completed===0,'inter-exo insertion not after completed current move');
+   }finally{strideRouteProgramAt=restorePlan;}
+   qa('Repos avant retour au calme',{keys:['strideWallPush','strideCool'],home:true,i:1,s:0,completed:2});
+   check(document.querySelector(pause+' .stride-rest-extra-set'),'cooldown predecessor rest missing: '+JSON.stringify({partial:d.active.partial,rest:d.active.rest,safe:safeAvailable('strideCool'),text:app.textContent,keys:Object.keys(E).includes('strideCool')}));
+   check(!document.querySelector(pause+' .stride-rest-upcoming'),'retour au calme annoncé comme prochain mouvement en haut');
+   document.querySelector(pause+' .stride-rest-extra-set').click();
+   qaButton(pause,'Reprendre maintenant').click();
+   check(d.active.i===0&&d.active.s===2&&d.active.plan.at(-1)==='strideCool','prolongation avant retour au calme a modifié la phase facultative');
+   qa('Dernière série',{keys:['press'],i:1,s:0,completed:2});
+   d.active.skips=[];d.active.skipEvents=[];render();
+   check(qaButton('.routefinish','Ajouter une série au dernier exercice'),'last exercise action absent: '+JSON.stringify({title:app.textContent,partial:d.active.partial,rest:d.active.rest,context:!!strideFinalExtraContext(d.active)}));qaButton('.routefinish','Ajouter une série au dernier exercice').click();
+   const recommendation=document.getElementById('strideQuickModal');
+   if(recommendation){await new Promise(r=>setTimeout(r,350));qaButton('#strideQuickModal','Ajouter quand même').click();}
+   check(d.active.i===0&&d.active.logs.length===2&&d.program.completed===0&&d.active.rest===0,'last exercise back-added or prematurely advanced history');
+   document.getElementById('kg').value='15';document.getElementById('reps').value='9';log();
+   check(d.active.i===1&&d.active.logs.length===3&&d.program.completed===0&&d.history.length===0,'new set was not logged exactly once before confirmation');
+   qaButton('.routefinish','Terminer la séance').click();
+   qaButton('#feedbackdialog','Enregistrer mon bilan').click();
+   check(!d.active&&d.history.length===1&&d.history[0].logs.length===3&&d.program.completed===1,'last exercise completion did not advance exactly once');
+   return 'inter-série, inter-exercices, annulation, ordre, chrono, série finale, bilan';
+  }.toString()+')()');
+  const sizes=[];
+  for(const [w,h] of [[320,568],[390,844],[844,390],[640,360]]){
+   await ask('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:true});
+   const box=await ev('('+function(){
+    qa('Zone tactile',{});
+    const p=document.querySelector('.stride-rest-session-layout'),app=document.getElementById('app');
+    const resume=qaButton('.stride-rest-session-layout','Reprendre maintenant').getBoundingClientRect();
+    const stop=qaButton('.stride-rest-session-layout','Terminer').getBoundingClientRect();
+    const buttons=[...p.querySelectorAll('.stride-rest-action-tiles>button')].map(e=>e.getBoundingClientRect());
+    return {visible:stop.bottom<=innerHeight+1&&stop.width>0,overflow:app.scrollHeight-app.clientHeight,
+      separated:stop.top-resume.bottom>=7,paired:buttons.length===2&&Math.abs(buttons[0].top-buttons[1].top)<2};
+   }.toString()+')()');
+   assert(box.visible&&box.overflow<=1&&box.separated&&box.paired,JSON.stringify({w,h,box}));
+   sizes.push([w,h]);
+  }
+  assert.deepEqual(failures,[]);
+  console.log(JSON.stringify({checks,sizes,network:'loopback only',device:'Chromium emulation; not physical iPhone'}));
+ }finally{
+  if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:-1,method:'Browser.close'}));
+  if(chrome&&chrome.exitCode===null&&chrome.signalCode===null){
+   const exited=new Promise(resolve=>chrome.once('exit',resolve));
+   await Promise.race([exited,sleep(750)]);
+   if(chrome.exitCode===null&&chrome.signalCode===null){chrome.kill();await Promise.race([exited,sleep(2000)]);}
+   if(chrome.exitCode===null&&chrome.signalCode===null){chrome.kill('SIGKILL');await Promise.race([exited,sleep(1000)]);}
+  }
+  ws?.close();server.close();server.closeAllConnections?.();
+  try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:10,retryDelay:100});}
+  catch(error){if(!['EBUSY','ENOTEMPTY'].includes(error?.code))throw error;console.warn('Disposable Chrome profile cleanup deferred to the isolated runner:',error.code);}
+ }
+})().catch(err=>{console.error(err);process.exitCode=1;});
