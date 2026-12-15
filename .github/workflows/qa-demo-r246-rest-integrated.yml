@@ -32,6 +32,7 @@ jobs:
           node --test demo2/tests/coach-local-consolidation.cjs
           node --test demo2/tests/coach-resistance-experience.cjs
           node --test demo2/tests/coach-gym-intro.cjs
+          node demo2/tests/coach-recovery-session-browser.cjs stage-new/demo2
           node demo2/tests/coach-rest-complements-browser.cjs stage-new/demo2
           node demo2/tests/experiments/r245-active-rest-touch-drag.cjs stage-new/demo2
           node demo2/tests/experiments/r246-real-worker-upgrade.cjs stage-old/demo2 stage-new/demo2

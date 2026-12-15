@@ -9,6 +9,7 @@ Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/
 - Les sélecteurs affichent directement l’illustration de chaque exercice. Touche-la pour voir le mouvement en grand.
 - Dans Voir la séance, fais glisser les exercices à venir avec une poignée plus facile à saisir, même quand la liste défile.
 - Au repos, la carte de la suite est de nouveau entre le chrono et Reprendre maintenant. Terminer reste isolé en bas.
+- Sur « Objectif atteint ! », trois boutons permettent d’ajouter une série ou des exercices. Terminer la séance reste à part, tout en bas.
 
 ## V1.0.192
 

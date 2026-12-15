@@ -766,10 +766,6 @@ body.training .stride-rest-session-layout .stride-rest-stop>button{opacity:.88;}
 }
 .stride-active-rest-dialog .stride-rest-row>.journey-step{grid-area:exercise;min-width:0;}
 .stride-active-rest-dialog .stride-rest-row>.stride-route-handle{grid-area:grip;justify-self:end;}
-#strideActiveRestSession .stride-route-handle{
- touch-action:none!important;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
- min-width:48px;min-height:48px;width:48px;
-}
 .stride-active-rest-dialog .stride-rest-row .stride-rest-row-state{
  display:table;max-width:100%;margin-block-start:.25rem;padding:.12rem .42rem;
  border:1px solid currentColor;border-radius:999px;
@@ -891,5 +887,52 @@ body.training .stride-rest-action-tiles>.stride-rest-no-complement{
  .stride-exercise-picker-row>.stride-picker-art,.stride-exercise-picker-row>.stride-picker-no-art{height:46px;width:72px;}
 }
 
-/* Allow natural scrolling outside the grip and edge scrolling during exercise reorder. */
+/* Long pickers must not center overflow above the scroll origin in landscape. */
+body.training :is(#strideRestInsert,#strideEndBonusDialog)[open]{justify-content:flex-start;max-width:100%;}
+body.training :is(#strideRestInsert,#strideEndBonusDialog)[open]>*{flex-shrink:0;}
+/* Keep the end-of-session commitment well apart from optional actions. */
+body.training .routefinish.stride-final-layout{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;
+ align-content:start;gap:clamp(6px,2dvh,17px);min-height:0;max-height:100%;overflow-y:auto;
+ padding-block:clamp(4px,2dvh,12px) 3px;
+}
+body.training .stride-final-layout .stride-final-stop{grid-row:4;align-self:end;margin-top:8px;}
+body.training .stride-final-layout .stride-final-stop>button{
+ width:min(100%,330px);min-height:44px;margin:0;box-shadow:none;text-shadow:none;
+}
+body.training .stride-final-layout>.stride-final-heading{grid-row:1;color:inherit;}
+.stride-final-heading>div{font-size:clamp(23px,7dvh,49px);font-weight:750;color:var(--stride-highlight,#82d7a8);line-height:1.05;}
+body.training .stride-final-layout h2{font-size:clamp(23px,6vw,34px)!important;line-height:1.1;margin:4px 0;}
+body.training .stride-final-layout>.stride-end-actions{
+ grid-row:2;display:grid;gap:7px;text-align:center;width:min(100%,430px);margin:0 auto;font-size:1rem;color:inherit;
+}
+.stride-final-help{font-size:.86rem;line-height:1.3;text-wrap:balance;}
+.stride-final-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,2vw,12px);}
+.stride-final-tiles-single{grid-template-columns:minmax(0,130px);justify-content:center;}
+body.training .stride-final-tiles .stride-final-tile{
+ min-width:0;width:100%;min-height:clamp(59px,11dvh,92px);margin:0;
+ display:grid;place-content:center;justify-items:center;gap:3px;
+ font-size:clamp(12px,3.3vw,15px);line-height:1.12;padding:4px;border-radius:15px;
+ border:1px solid currentColor;background:#1b2b23;color:#d2eddc;
+ text-wrap:balance;overflow-wrap:anywhere;
+}
+.stride-final-tile svg{width:21px;height:21px;}
+body.training .stride-final-tile-program{color:#a7e3b8!important;}
+body.training .stride-final-tile-other{color:#c6d5fa!important;}
+.stride-final-tile:disabled{opacity:.58;cursor:default;}
+.stride-final-tile:focus-visible{outline:2px solid var(--stride-highlight,#a6d9b8);outline-offset:2px;}
+.stride-final-layout .stride-end-actions p:empty{display:none;}
+.stride-final-layout .stride-bonus-start{margin:2px auto;min-height:44px;width:min(100%,300px);}
+@media(orientation:landscape) and (max-height:540px){
+ body.training .routefinish.stride-final-layout{gap:4px;padding-block:2px;}
+ body.training .stride-final-layout>.stride-end-actions{gap:4px;}
+ body.training .stride-final-tiles .stride-final-tile{min-height:47px;}
+ .stride-final-tile svg{width:17px;height:17px;}
+ .stride-final-layout .stride-final-stop{margin-top:4px;}
+}
+
+#strideActiveRestSession .stride-route-handle{
+ touch-action:none!important;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;
+ min-width:48px;min-height:48px;width:48px;
+}
 body.training dialog#strideActiveRestSession[open]{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;}
