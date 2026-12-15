@@ -759,28 +759,33 @@ body.training .stride-rest-session-layout :is(.stride-rest-view,.stride-rest-sto
 body.training .stride-rest-session-layout .stride-rest-view>button{width:min(100%,268px);}
 body.training .stride-rest-session-layout .stride-rest-stop>button{opacity:.88;}
 .stride-active-rest-dialog .stride-rest-row{
- display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"exercise grip" "state grip";
- gap:2px 6px;align-items:center;padding:3px 4px 5px;
+ --stride-rest-status:#ff8b91;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"exercise grip";
+ gap:6px;align-items:center;padding:3px 4px 5px;
  border:1px solid transparent;border-radius:14px;
 }
 .stride-active-rest-dialog .stride-rest-row>.journey-step{grid-area:exercise;min-width:0;}
 .stride-active-rest-dialog .stride-rest-row>.stride-route-handle{grid-area:grip;justify-self:end;}
-.stride-active-rest-dialog .stride-rest-row-state{
- grid-area:state;justify-self:start;max-width:100%;margin-inline-start:.35rem;padding:.1rem .42rem;
- border:1px solid currentColor;border-radius:999px;font-size:.73rem;line-height:1.2;
+.stride-active-rest-dialog .stride-rest-row .stride-rest-row-state{
+ display:table;max-width:100%;margin-block-start:.25rem;padding:.12rem .42rem;
+ border:1px solid currentColor;border-radius:999px;
+ color:var(--stride-rest-status);background:#202523;
+ font-size:.73rem;font-weight:750;line-height:1.2;white-space:normal;overflow-wrap:anywhere;
 }
-.stride-active-rest-dialog .stride-rest-row[data-rest-state="done"] .stride-rest-row-state{
- color:var(--stride-highlight,#a6d9b8);
+.stride-active-rest-dialog .stride-rest-row:is([data-rest-state="done"],[data-rest-state="passed"]){
+ --stride-rest-status:#79dba1;
 }
-.stride-active-rest-dialog .stride-rest-row[data-rest-state="passed"] .stride-rest-row-state{
- color:inherit;opacity:.82;
+.stride-active-rest-dialog .stride-rest-row:is([data-rest-state="current"],[data-rest-state="deferred"]){
+ --stride-rest-status:#ffc16d;
 }
 .stride-active-rest-dialog .stride-rest-row[data-rest-state="current"]{
- border-color:var(--stride-highlight,#a6d9b8);
- box-shadow:inset 3px 0 0 var(--stride-highlight,#a6d9b8);
+ border-color:var(--stride-rest-status);box-shadow:inset 3px 0 0 var(--stride-rest-status);
 }
-.stride-active-rest-dialog .stride-rest-row[data-rest-state="next"] .stride-rest-row-state{
- font-weight:750;color:var(--stride-highlight,#a6d9b8);
+:is(dialog.stride-active-rest-dialog,body:has(.stride-active-rest-dialog[open]) #strideExerciseInfo):focus:not(:focus-visible){
+ outline:none;
+}
+:is(dialog.stride-active-rest-dialog,body:has(.stride-active-rest-dialog[open]) #strideExerciseInfo):focus-visible{
+ outline:2px solid var(--stride-highlight,#a6d9b8)!important;outline-offset:-2px;
 }
 .stride-final-extra{display:grid;gap:2px;margin-block:.6rem;}
 .stride-final-extra>button{min-height:44px;margin:0;}

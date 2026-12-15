@@ -6436,7 +6436,7 @@ function strideJourneyExercise(x,state,label){const k=x.k,status=({complete:'✓
 function strideGuidedTextStep(k){return strideAtHome()&&strideMode()==='video'&&(['strideWarm','strideCool'].includes(k)||
  (strideJunior()&&strideJuniorVideoChallenges.includes(k)))}
 function strideGuidedChallenge(k){return strideJuniorVideoChallenges.includes(k)&&strideGuidedTextStep(k)}
-function stridePreviewExercise(k,dose=''){const doseLabel=dose?'<small>'+esc(dose)+'</small>':'';if(strideGuidedTextStep(k))return '<div class="journey-step"><div><b>'+esc(E[k][0])+'</b>'+strideMuscleBadge(k)+doseLabel+'<small>'+esc(E[k][3])+'</small></div></div>';return '<button type="button" class="journey-step stride-exercise-row" onclick="strideExerciseInfo(\''+esc(k)+'\')">'+strideMediaThumb(k)+'<div><b>'+esc(strideRouteExerciseName(k))+'</b>'+strideMuscleBadge(k)+doseLabel+'</div><span>›</span></button>'}
+function stridePreviewExercise(k,dose='',stateBadge=''){const doseLabel=dose?'<small>'+esc(dose)+'</small>':'';if(strideGuidedTextStep(k))return '<div class="journey-step"><div><b>'+esc(E[k][0])+'</b>'+strideMuscleBadge(k)+doseLabel+stateBadge+'<small>'+esc(E[k][3])+'</small></div></div>';return '<button type="button" class="journey-step stride-exercise-row" onclick="strideExerciseInfo(\''+esc(k)+'\')">'+strideMediaThumb(k)+'<div><b>'+esc(strideRouteExerciseName(k))+'</b>'+strideMuscleBadge(k)+doseLabel+stateBadge+'</div><span>›</span></button>'}
 
 
 /* Existing profiles: require an explicit venue selection, preserving sessions and histories. */
@@ -6742,10 +6742,10 @@ function strideActiveRestRows(a,spec){
   const idx=spec.plan.indexOf(k),slot=movable.indexOf(idx),record=outcomes.get(k);
   const started=idx<a.i||idx===-1,current=idx===a.i&&(within||a.s>0);
   const state=started?record?.status==='complete'?'done':'passed':current?'current':idx===a.i?'next':movable.includes(idx)?'future':a.pendingSets?.[k]||a.logs.some(z=>z.k===k)?'deferred':'fixed';
-  const label=state==='done'?'✓ Terminé':state==='passed'?(record?.status==='partial'?'✓ Passé · partiel':'✓ Passé'):state==='current'?'En cours · repos':state==='next'?'Prochain exercice':state==='deferred'?'Reprise prévue':'À venir';
+  const label=state==='done'?'✓ Terminé':state==='passed'?(record?.status==='partial'?'✓ Passé · partiel':'✓ Passé'):state==='current'?'En cours · repos':state==='next'?'À venir · prochain exercice':state==='deferred'?'Reprise prévue':'À venir';
   const title=esc(strideExerciseTitle(k));
   const handle=slot>=0&&movable.length>1?'<button type="button" class="stride-route-handle" data-route-handle="'+slot+'" aria-label="Déplacer '+title+' : glisser ou utiliser les flèches du clavier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button>':'';
-  return '<div class="stride-route-preview-row stride-rest-row" data-rest-state="'+state+'"'+(state==='current'?' aria-current="step"':'')+(handle?' data-route-row="'+slot+'"':'')+'>'+stridePreviewExercise(k,strideRouteDose(k,spec))+'<small class="stride-rest-row-state">'+label+'</small>'+handle+'</div>';
+  return '<div class="stride-route-preview-row stride-rest-row" data-rest-state="'+state+'"'+(state==='current'?' aria-current="step"':'')+(handle?' data-route-row="'+slot+'"':'')+'>'+stridePreviewExercise(k,strideRouteDose(k,spec),'<span class="stride-rest-row-state">'+label+'</span>')+handle+'</div>';
  }).join('');
 }
 function strideOpenActiveRestSession(trigger){
