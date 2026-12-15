@@ -125,7 +125,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
       await ev("(()=>{const a=d.active,at=Date.now();a.plan.forEach(k=>{const info=a.prescription[k];if(info.reps&&typeof info.reps==='string')for(let i=0;i<info.sets;i++)a.logs.push({k,kg:12,reps:8,status:'complete',setNumber:i+1,feel:'normal',gym:a.gym,date:at-20});else a.logs.push({k,durationSeconds:Math.max(60,Number(info.minutes||5)*60),status:'complete',feel:'normal',gym:a.gym,date:at-20});});a.i=a.plan.length;a.rest=0;show('train');Array.from(document.querySelectorAll('#app button')).find(b=>b.textContent==='Terminer la séance').click();document.getElementById('feedbackdialog').querySelector('.stride-feedback-actions button').click();})()");
       assert.equal(await ev('d.program.completed'),index+1,'native closure after staged work failed');
      }else{
-      assert(run.plan.includes('cablelatbar')&&run.marker==='qa-v1-lat-cable-bar','compatible reminder did not retain the adopted station');
+      assert(run.plan.includes('cablelatbar')&&run.marker==='qa-v1-lat-cable-bar','compatible reminder did not retain the adopted station '+JSON.stringify({run,plan,expected:pre.weeks[index]}));
       // Reload from the canonical saved active session at the same fixture time.
       await ask('Page.addScriptToEvaluateOnNewDocument',{source:"{const wall=Date.now.bind(Date);Date.now=()=>wall()+"+offset+";}"});
       await ask('Page.reload',{ignoreCache:false});
