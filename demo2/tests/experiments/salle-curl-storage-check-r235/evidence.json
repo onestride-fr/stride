@@ -1,0 +1,594 @@
+{
+  "native": {
+    "sha256": "0d8f80e8669206b8825f932d1599279adde0d5858ee93773c13b5ed939529850",
+    "results": [
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "move": "presumed",
+          "backup": "single",
+          "expectChange": true,
+          "expectMove": "ham",
+          "expectLoad": 0
+        },
+        "resume": {
+          "fileRestored": {
+            "exported": "lying-curl-v1",
+            "restored": "lying-curl-v1",
+            "kg": 17,
+            "origin": "Salle fictive origine",
+            "profiles": 1
+          },
+          "syncProof": null,
+          "activeCopy": null,
+          "move": "presumed",
+          "location": "Salle fictive reprise",
+          "from": "Salle fictive origine",
+          "plan": [
+            "ham",
+            "hip",
+            "calf"
+          ],
+          "next": {
+            "k": "ham",
+            "sets": 0,
+            "date": 1797620176000
+          },
+          "nextPrefilled": "0",
+          "lyingDeclared": false,
+          "lyingSafe": true,
+          "notice": "Reprendre à Salle fictive reprise au lieu de Salle fictive origine ?\nLes séries et durées déjà réalisées restent dans le journal.\n\nAdaptations :\nLeg Curl allongé → Seated Leg Curl · ischio-jambiers",
+          "priorLogs": [
+            {
+              "k": "lyingham",
+              "kg": 17,
+              "reps": 10
+            }
+          ],
+          "replacements": [
+            {
+              "from": "lyingham",
+              "to": "ham"
+            }
+          ]
+        },
+        "completed": 8,
+        "firstLyingLoad": "0",
+        "alerts": [],
+        "slot4": {
+          "slot": 4,
+          "day": 4.043240740740741,
+          "pre": [
+            "bike",
+            "leg",
+            "legext",
+            "lyingham",
+            "hip",
+            "calf"
+          ],
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "reps": "",
+              "rest": 0,
+              "minutes": 6
+            },
+            "leg": {
+              "sets": 3,
+              "reps": "8–12",
+              "rest": 90,
+              "minutes": 9
+            },
+            "legext": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 75,
+              "minutes": 8
+            },
+            "lyingham": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 90,
+              "minutes": 9
+            },
+            "hip": {
+              "sets": 3,
+              "reps": "8–12",
+              "rest": 90,
+              "minutes": 9
+            },
+            "calf": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 75,
+              "minutes": 8
+            }
+          },
+          "explained": true,
+          "completed": 4,
+          "journal": "finished",
+          "actualLogs": [
+            [
+              "lyingham",
+              1,
+              17,
+              "Salle fictive origine"
+            ],
+            [
+              "ham",
+              1,
+              30,
+              "Salle fictive reprise"
+            ],
+            [
+              "ham",
+              2,
+              30,
+              "Salle fictive reprise"
+            ]
+          ]
+        }
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "move": "presumed",
+          "backup": "all",
+          "expectChange": true,
+          "expectMove": "ham",
+          "expectLoad": 0
+        },
+        "resume": {
+          "fileRestored": {
+            "exported": "lying-curl-v1",
+            "restored": "lying-curl-v1",
+            "kg": 17,
+            "origin": "Salle fictive origine",
+            "profiles": 2
+          },
+          "syncProof": null,
+          "activeCopy": null,
+          "move": "presumed",
+          "location": "Salle fictive reprise",
+          "from": "Salle fictive origine",
+          "plan": [
+            "ham",
+            "hip",
+            "calf"
+          ],
+          "next": {
+            "k": "ham",
+            "sets": 0,
+            "date": 1797620176000
+          },
+          "nextPrefilled": "0",
+          "lyingDeclared": false,
+          "lyingSafe": true,
+          "notice": "Reprendre à Salle fictive reprise au lieu de Salle fictive origine ?\nLes séries et durées déjà réalisées restent dans le journal.\n\nAdaptations :\nLeg Curl allongé → Seated Leg Curl · ischio-jambiers",
+          "priorLogs": [
+            {
+              "k": "lyingham",
+              "kg": 17,
+              "reps": 10
+            }
+          ],
+          "replacements": [
+            {
+              "from": "lyingham",
+              "to": "ham"
+            }
+          ]
+        },
+        "completed": 8,
+        "firstLyingLoad": "0",
+        "alerts": [],
+        "slot4": {
+          "slot": 4,
+          "day": 4.043240740740741,
+          "pre": [
+            "bike",
+            "leg",
+            "legext",
+            "lyingham",
+            "hip",
+            "calf"
+          ],
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "reps": "",
+              "rest": 0,
+              "minutes": 6
+            },
+            "leg": {
+              "sets": 3,
+              "reps": "8–12",
+              "rest": 90,
+              "minutes": 9
+            },
+            "legext": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 75,
+              "minutes": 8
+            },
+            "lyingham": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 90,
+              "minutes": 9
+            },
+            "hip": {
+              "sets": 3,
+              "reps": "8–12",
+              "rest": 90,
+              "minutes": 9
+            },
+            "calf": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 75,
+              "minutes": 8
+            }
+          },
+          "explained": true,
+          "completed": 4,
+          "journal": "finished",
+          "actualLogs": [
+            [
+              "lyingham",
+              1,
+              17,
+              "Salle fictive origine"
+            ],
+            [
+              "ham",
+              1,
+              30,
+              "Salle fictive reprise"
+            ],
+            [
+              "ham",
+              2,
+              30,
+              "Salle fictive reprise"
+            ]
+          ]
+        }
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "move": "presumed",
+          "mockSync": true,
+          "expectChange": true,
+          "expectMove": "ham",
+          "expectLoad": 0
+        },
+        "resume": {
+          "fileRestored": null,
+          "syncProof": {
+            "catalogueOnly": [
+              "/rest/v1/demo_gyms",
+              "/rest/v1/demo_equipment",
+              "/rest/v1/rpc/stride_demo_catalogue_reviews"
+            ],
+            "historyUnchanged": true,
+            "persisted": "lying-curl-v1",
+            "variantConfirmed": false,
+            "fallbackConfirmed": true
+          },
+          "activeCopy": null,
+          "move": "presumed",
+          "location": "Salle fictive reprise",
+          "from": "Salle fictive origine",
+          "plan": [
+            "ham",
+            "hip",
+            "calf"
+          ],
+          "next": {
+            "k": "ham",
+            "sets": 0,
+            "date": 1797620176000
+          },
+          "nextPrefilled": "0",
+          "lyingDeclared": false,
+          "lyingSafe": true,
+          "notice": "Reprendre à Salle fictive reprise au lieu de Salle fictive origine ?\nLes séries et durées déjà réalisées restent dans le journal.\n\nAdaptations :\nLeg Curl allongé → Seated Leg Curl · ischio-jambiers",
+          "priorLogs": [
+            {
+              "k": "lyingham",
+              "kg": 17,
+              "reps": 10
+            }
+          ],
+          "replacements": [
+            {
+              "from": "lyingham",
+              "to": "ham"
+            }
+          ]
+        },
+        "completed": 8,
+        "firstLyingLoad": "0",
+        "alerts": [],
+        "slot4": {
+          "slot": 4,
+          "day": 4.043240740740741,
+          "pre": [
+            "bike",
+            "leg",
+            "legext",
+            "lyingham",
+            "hip",
+            "calf"
+          ],
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "reps": "",
+              "rest": 0,
+              "minutes": 6
+            },
+            "leg": {
+              "sets": 3,
+              "reps": "8–12",
+              "rest": 90,
+              "minutes": 9
+            },
+            "legext": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 75,
+              "minutes": 8
+            },
+            "lyingham": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 90,
+              "minutes": 9
+            },
+            "hip": {
+              "sets": 3,
+              "reps": "8–12",
+              "rest": 90,
+              "minutes": 9
+            },
+            "calf": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 75,
+              "minutes": 8
+            }
+          },
+          "explained": true,
+          "completed": 4,
+          "journal": "finished",
+          "actualLogs": [
+            [
+              "lyingham",
+              1,
+              17,
+              "Salle fictive origine"
+            ],
+            [
+              "ham",
+              1,
+              30,
+              "Salle fictive reprise"
+            ],
+            [
+              "ham",
+              2,
+              30,
+              "Salle fictive reprise"
+            ]
+          ]
+        }
+      },
+      {
+        "config": {
+          "minutes": 60,
+          "startDrift": 15,
+          "move": "confirmed",
+          "activeBackup": true,
+          "expectChange": true,
+          "expectMove": "lyingham",
+          "expectLoad": 0
+        },
+        "resume": {
+          "fileRestored": null,
+          "syncProof": null,
+          "activeCopy": {
+            "reset": true,
+            "original": "lying-curl-v1",
+            "retainedKg": 17,
+            "prefilled": "0",
+            "sourceUnchanged": true
+          },
+          "move": "confirmed",
+          "location": "Salle fictive reprise",
+          "from": "Salle fictive origine",
+          "plan": [
+            "lyingham",
+            "hip",
+            "calf"
+          ],
+          "next": {
+            "k": "lyingham",
+            "sets": 1,
+            "date": 1797620176000
+          },
+          "nextPrefilled": "0",
+          "lyingDeclared": true,
+          "lyingSafe": true,
+          "notice": "Remplacer uniquement les données du profil actif ?",
+          "priorLogs": [
+            {
+              "k": "lyingham",
+              "kg": 17,
+              "reps": 10
+            }
+          ],
+          "replacements": []
+        },
+        "completed": 8,
+        "firstLyingLoad": "0",
+        "alerts": [],
+        "slot4": {
+          "slot": 4,
+          "day": 4.043240740740741,
+          "pre": [
+            "bike",
+            "leg",
+            "legext",
+            "lyingham",
+            "hip",
+            "calf"
+          ],
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "reps": "",
+              "rest": 0,
+              "minutes": 6
+            },
+            "leg": {
+              "sets": 3,
+              "reps": "8–12",
+              "rest": 90,
+              "minutes": 9
+            },
+            "legext": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 75,
+              "minutes": 8
+            },
+            "lyingham": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 90,
+              "minutes": 9
+            },
+            "hip": {
+              "sets": 3,
+              "reps": "8–12",
+              "rest": 90,
+              "minutes": 9
+            },
+            "calf": {
+              "sets": 3,
+              "reps": "10–15",
+              "rest": 75,
+              "minutes": 8
+            }
+          },
+          "explained": true,
+          "completed": 4,
+          "journal": "finished",
+          "actualLogs": [
+            [
+              "lyingham",
+              1,
+              17,
+              "Salle fictive origine"
+            ],
+            [
+              "lyingham",
+              2,
+              17,
+              "Salle fictive reprise"
+            ],
+            [
+              "lyingham",
+              3,
+              17,
+              "Salle fictive reprise"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "offline": [
+    {
+      "version": "r235",
+      "htmlSha256": "e40da322b9cc5e18d76fac793523c4ecf4ceff761e4b6f432764113eeea41a68",
+      "backupCoreSha256": "13ca7894f6d6574885a8c51daa7c20b3968ad4174983eb0447134b64cb4032ba",
+      "pilotSha256": "91b77ec4457e6f1ba195fb143ad95542474cf3b8dfe6d5b2ae03ef2e1609d270",
+      "ordinaryDocPilotLoads": [],
+      "migrations": {
+        "exactLegacyCopy": true,
+        "idempotent": true,
+        "existingModernPreserved": true,
+        "simulatedQuotaFallbackRestoredLegacy": true,
+        "activeResetPreserved": true,
+        "historicalMarkerPreserved": true
+      },
+      "dormantPilot": {
+        "activatedByPublicDemo": false,
+        "transport": "mock only",
+        "writes": 1,
+        "markerSurvivesActive": false,
+        "resetSurvivesActive": false,
+        "historyPrescriptionSurvives": false,
+        "historyClosureSurvives": false,
+        "logRetains17": true,
+        "exactResumeBody": "executed with DOM/inventory stubs",
+        "restoredDose": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 90,
+          "minutes": 9,
+          "intensity": "Charge maîtrisée"
+        },
+        "selectedGym": "Salle fictive reprise",
+        "reportedActiveGym": "Salle fictive origine",
+        "actualPrefill": 17,
+        "prompt": "Reprendre cette séance sur cet appareil ? Ne la poursuis pas en même temps sur l’autre téléphone."
+      }
+    },
+    {
+      "version": "r236",
+      "htmlSha256": "316746d85371d7402c496e94766d5f23858485e3d2ee6134058dd3ab9939643f",
+      "backupCoreSha256": "13ca7894f6d6574885a8c51daa7c20b3968ad4174983eb0447134b64cb4032ba",
+      "pilotSha256": "91b77ec4457e6f1ba195fb143ad95542474cf3b8dfe6d5b2ae03ef2e1609d270",
+      "ordinaryDocPilotLoads": [],
+      "migrations": {
+        "exactLegacyCopy": true,
+        "idempotent": true,
+        "existingModernPreserved": true,
+        "simulatedQuotaFallbackRestoredLegacy": true,
+        "activeResetPreserved": true,
+        "historicalMarkerPreserved": true
+      },
+      "dormantPilot": {
+        "activatedByPublicDemo": false,
+        "transport": "mock only",
+        "writes": 1,
+        "markerSurvivesActive": false,
+        "resetSurvivesActive": false,
+        "historyPrescriptionSurvives": false,
+        "historyClosureSurvives": false,
+        "logRetains17": true,
+        "exactResumeBody": "executed with DOM/inventory stubs",
+        "restoredDose": {
+          "sets": 3,
+          "reps": "10–15",
+          "rest": 90,
+          "minutes": 9,
+          "intensity": "Charge maîtrisée"
+        },
+        "selectedGym": "Salle fictive reprise",
+        "reportedActiveGym": "Salle fictive origine",
+        "actualPrefill": 17,
+        "prompt": "Reprendre cette séance sur cet appareil ? Ne la poursuis pas en même temps sur l’autre téléphone."
+      }
+    }
+  ]
+}
