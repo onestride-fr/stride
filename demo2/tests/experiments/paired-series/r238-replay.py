@@ -16,7 +16,10 @@ parser.add_argument('--native-midpoint',action='store_true',help='Run the synthe
 parser.add_argument('--native-stock-missing',action='store_true',help='Replay the independent stock downgrade with B pending and no fixture module')
 parser.add_argument('--native-overrun',action='store_true',help='Use the isolated wall-clock cutoff guard and replay a real elapsed overrun')
 parser.add_argument('--stock-projection',action='store_true',help='Stage the separate stock-compatible cursor experiment')
+parser.add_argument('--native-pwa-cycle',action='store_true',help='Use actual same-origin SW takeovers between exact stock r238 and the staged fixture')
 args=parser.parse_args()
+if args.native_pwa_cycle and (not args.stock_projection or args.native_stock_missing or args.native_admission or args.native_midpoint or args.native_overrun):
+    parser.error('--native-pwa-cycle requires --stock-projection and no other native mode')
 if args.stock_projection and (not args.calculated or args.native_admission or args.venue!='primary'):
     parser.error('--stock-projection requires calculated primary-venue admission')
 if args.native_overrun and (not args.calculated or args.native_admission or args.native_midpoint or args.native_stock_missing or args.venue!='primary'):
@@ -93,10 +96,14 @@ with TemporaryDirectory(prefix='coach-biset-r238-qa-') as name:
     if args.native_stock_missing:
         body=replace(body,'let offline=false;', 'let offline=false,stockOnly=false;')
         body=replace(body, 'if(offline){q.socket.destroy();return;}', "if(offline){q.socket.destroy();return;}if(stockOnly&&q.url.includes('stride-pair-native-fixture.js')){s.writeHead(404).end();return;}")
-    if args.native_admission or args.native_midpoint or args.native_stock_missing or args.native_overrun:
+    if args.native_pwa_cycle:
+        body=replace(body,'const root=path.resolve(process.argv[2]);let offline=false;', 'const fixtureRoot=path.resolve(process.argv[2]),stockRoot=path.resolve(process.env.STRIDE_STOCK_ROOT);let root=stockRoot,offline=false;')
+        start=' await nav();\n await wait("navigator.serviceWorker && !!navigator.serviceWorker.controller");\n await wait("caches.match(\'./stride-pair-native-fixture.js?v=1\').then(Boolean)");\n'
+        body=replace(body,start,'')
+    if args.native_admission or args.native_midpoint or args.native_stock_missing or args.native_overrun or args.native_pwa_cycle:
         a=body.index(' let baseline=await ev(')
         b=body.rfind(' }finally')
-        report='native-stock-projected-r238.txt' if args.stock_projection and args.native_stock_missing else 'native-overrun-r238.txt' if args.native_overrun else 'native-stock-missing-r238.txt' if args.native_stock_missing else 'native-midpoint-check.txt' if args.native_midpoint else 'calculated-native-check.txt'
+        report='native-pwa-cycle-r238.txt' if args.native_pwa_cycle else 'native-stock-projected-r238.txt' if args.stock_projection and args.native_stock_missing else 'native-overrun-r238.txt' if args.native_overrun else 'native-stock-missing-r238.txt' if args.native_stock_missing else 'native-midpoint-check.txt' if args.native_midpoint else 'calculated-native-check.txt'
         body=body[:a]+(prototype/report).read_text()+body[b:]
     native.write_text(body)
     for artifact in release.iterdir(): (stage/artifact.name).symlink_to(artifact)
@@ -105,4 +112,4 @@ with TemporaryDirectory(prefix='coach-biset-r238-qa-') as name:
     if args.stock_projection:
         subprocess.run(['node',str(patch/'r238-stock-projection-check.cjs'),str(patch)],check=True)
     subprocess.run(['python3',str(build),str(release),str(stage)],check=True)
-    subprocess.run(['node',str(native),str(stage)],check=True,env={**os.environ,'STRIDE_CHROMIUM':chromium})
+    subprocess.run(['node',str(native),str(stage)],check=True,env={**os.environ,'STRIDE_CHROMIUM':chromium,'STRIDE_STOCK_ROOT':str(release)})
