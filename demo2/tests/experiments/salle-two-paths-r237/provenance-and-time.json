@@ -1,0 +1,24 @@
+{
+  "stockTiming": {
+    "p50": 11.5,
+    "p95": 28.5,
+    "peak": 50.5,
+    "meanShadow": 0,
+    "offered": 0
+  },
+  "candidateTiming": {
+    "p50": 124.60000000009313,
+    "p95": 326.9000000001397,
+    "peak": 378.69999999995343,
+    "meanShadow": 18,
+    "offered": 24
+  },
+  "legacy": {
+    "originalGymMissing": 2,
+    "logGymMissing": 2,
+    "setNumberMissing": 2,
+    "initialPlanMissing": 2,
+    "incomingNotFound": 2,
+    "outgoingNotFound": 0
+  }
+}
