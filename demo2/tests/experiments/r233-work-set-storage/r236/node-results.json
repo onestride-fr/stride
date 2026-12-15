@@ -1,0 +1,312 @@
+{
+  "sha": "316746d85371d7402c496e94766d5f23858485e3d2ee6134058dd3ab9939643f",
+  "base": {
+    "failed": {
+      "inMemory": 1,
+      "persisted": 0,
+      "inMemorySet": 1,
+      "persistedSet": 0,
+      "rest": true,
+      "exercise": 0,
+      "renders": 1,
+      "backup": 0,
+      "alerts": [
+        "Stockage indisponible ou plein : exporte ta sauvegarde."
+      ],
+      "queue": 1,
+      "inventory": 0,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "q"
+      ],
+      "err": null
+    },
+    "recovery": {
+      "inMemory": 2,
+      "persisted": 2,
+      "inMemorySet": 0,
+      "persistedSet": 0,
+      "rest": true,
+      "exercise": 1,
+      "renders": 2,
+      "backup": 2,
+      "alerts": [
+        "Stockage indisponible ou plein : exporte ta sauvegarde."
+      ],
+      "queue": 1,
+      "inventory": 1,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "q",
+        "q",
+        "p",
+        "g"
+      ],
+      "err": null
+    },
+    "double": {
+      "inMemory": 3,
+      "persisted": 3,
+      "inMemorySet": 1,
+      "persistedSet": 1,
+      "rest": true,
+      "exercise": 1,
+      "renders": 3,
+      "backup": 4,
+      "alerts": [
+        "Stockage indisponible ou plein : exporte ta sauvegarde."
+      ],
+      "queue": 2,
+      "inventory": 2,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "q",
+        "q",
+        "p",
+        "g",
+        "q",
+        "p",
+        "g"
+      ],
+      "err": null
+    },
+    "queueFailure": {
+      "inMemory": 1,
+      "persisted": 0,
+      "inMemorySet": 0,
+      "persistedSet": 0,
+      "rest": false,
+      "exercise": 0,
+      "renders": 0,
+      "backup": 0,
+      "alerts": [],
+      "queue": 0,
+      "inventory": 0,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [],
+      "err": "Error: QuotaExceededError"
+    },
+    "inventoryFailure": {
+      "inMemory": 1,
+      "persisted": 1,
+      "inMemorySet": 1,
+      "persistedSet": 1,
+      "rest": true,
+      "exercise": 0,
+      "renders": 1,
+      "backup": 0,
+      "alerts": [
+        "Stockage indisponible ou plein : exporte ta sauvegarde."
+      ],
+      "queue": 1,
+      "inventory": 0,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "q",
+        "p"
+      ],
+      "err": null
+    },
+    "legacyFailure": {
+      "inMemory": 1,
+      "persisted": 1,
+      "inMemorySet": 1,
+      "persistedSet": 1,
+      "rest": true,
+      "exercise": 0,
+      "renders": 1,
+      "backup": 2,
+      "alerts": [
+        "Stockage indisponible ou plein : exporte ta sauvegarde."
+      ],
+      "queue": 1,
+      "inventory": 1,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "q",
+        "p",
+        "g"
+      ],
+      "err": null
+    },
+    "normal": {
+      "inMemory": 2,
+      "persisted": 2,
+      "inMemorySet": 0,
+      "persistedSet": 0,
+      "rest": true,
+      "exercise": 1,
+      "renders": 2,
+      "backup": 4,
+      "alerts": [],
+      "queue": 1,
+      "inventory": 1,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "q",
+        "p",
+        "g",
+        "q",
+        "p",
+        "g"
+      ]
+    }
+  },
+  "fixed": {
+    "failed": {
+      "inMemory": 0,
+      "persisted": 0,
+      "inMemorySet": 0,
+      "persistedSet": 0,
+      "rest": false,
+      "exercise": 0,
+      "renders": 0,
+      "backup": 0,
+      "alerts": [
+        "Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie."
+      ],
+      "queue": 0,
+      "inventory": 0,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [],
+      "err": null
+    },
+    "recovery": {
+      "inMemory": 1,
+      "persisted": 1,
+      "inMemorySet": 1,
+      "persistedSet": 1,
+      "rest": true,
+      "exercise": 0,
+      "renders": 1,
+      "backup": 2,
+      "alerts": [
+        "Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie."
+      ],
+      "queue": 1,
+      "inventory": 1,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "p",
+        "g",
+        "q"
+      ],
+      "err": null
+    },
+    "double": {
+      "inMemory": 1,
+      "persisted": 1,
+      "inMemorySet": 1,
+      "persistedSet": 1,
+      "rest": true,
+      "exercise": 0,
+      "renders": 1,
+      "backup": 2,
+      "alerts": [
+        "Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie."
+      ],
+      "queue": 1,
+      "inventory": 1,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "p",
+        "g",
+        "q"
+      ],
+      "err": null
+    },
+    "queueFailure": {
+      "inMemory": 1,
+      "persisted": 1,
+      "inMemorySet": 1,
+      "persistedSet": 1,
+      "rest": true,
+      "exercise": 0,
+      "renders": 1,
+      "backup": 2,
+      "alerts": [],
+      "queue": 0,
+      "inventory": 1,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "p",
+        "g"
+      ],
+      "err": null
+    },
+    "inventoryFailure": {
+      "inMemory": 1,
+      "persisted": 1,
+      "inMemorySet": 1,
+      "persistedSet": 1,
+      "rest": true,
+      "exercise": 0,
+      "renders": 1,
+      "backup": 2,
+      "alerts": [],
+      "queue": 0,
+      "inventory": 0,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "p"
+      ],
+      "err": null
+    },
+    "legacyFailure": {
+      "inMemory": 1,
+      "persisted": 1,
+      "inMemorySet": 1,
+      "persistedSet": 1,
+      "rest": true,
+      "exercise": 0,
+      "renders": 1,
+      "backup": 2,
+      "alerts": [],
+      "queue": 1,
+      "inventory": 1,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "p",
+        "g",
+        "q"
+      ],
+      "err": null
+    },
+    "normal": {
+      "inMemory": 2,
+      "persisted": 2,
+      "inMemorySet": 0,
+      "persistedSet": 0,
+      "rest": true,
+      "exercise": 1,
+      "renders": 2,
+      "backup": 4,
+      "alerts": [],
+      "queue": 1,
+      "inventory": 1,
+      "legacy": 0,
+      "peer": 1,
+      "writes": [
+        "p",
+        "g",
+        "q",
+        "p",
+        "g",
+        "q"
+      ]
+    }
+  }
+}
