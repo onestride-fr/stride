@@ -59,6 +59,8 @@ def main():
         native_src=exact(native_src,"gyms[gym].present=original.present.filter(k=>k!=='dbrow');gyms[gym].absent=[...original.absent,'dbrow'];",
           "gyms[gym].present=original.present.filter(k=>k!=='dbrow');gyms[gym].absent=routeMode==='equipment-at-request'?[...original.absent,'dbrow']:original.absent.filter(k=>k!=='dbrow');\n    if(routeMode==='presumed-at-request'&&(!safeAvailable('dbrow')||exercisePresent('dbrow')))throw Error('Station fixture is not presumed-only');")
         native_src=exact(native_src,'progress:p.completed,preview,previewReadOnly,requestState};','progress:p.completed,preview,previewReadOnly,requestState,previewBlock};')
+
+        native_src=exact(native_src," const before=coachPrescription(60,p,now);"," sessionStorage.removeItem('stride:r245-biset-intention:v1:pair-fixture');\n const before=coachPrescription(60,p,now);")
         native.write_text(native_src)
         text=witness.read_text().replace('1.0.187-r240','1.0.192-r245').replace('r240-scoped-classic-local-only','r245-scoped-classic-local-only').replace('runtime-r240-local','runtime-r245-local')
         text=exact(text," await takeover(fixtureRoot,fixture240,true);",""" await takeover(fixtureRoot,fixture240,true);
@@ -99,7 +101,7 @@ def main():
   const raw=await ev('localStorage.getItem(profileKey)');
   assert.equal(never.previewBlock,null);
   assert(await ev("!!document.querySelector('#strideWorkSetAction')&&!d.active.coachPair&&!document.querySelector('[data-stride-pair-offer]')"));
-  await ev("sessionStorage.setItem('stride:r245-biset-intention:v1:pair-fixture',JSON.stringify({version:1,scope:['pair-fixture',d.program.id,d.active.sessionNumber,d.active.gym],at:Date.now()}))");
+  await ev("(()=>{const a=d.active, keys=['dbpress','dbrow'], index=a.plan.indexOf(keys[0]), rounds=a.prescription.dbpress.sets, signature=JSON.stringify([a.programId,a.sessionNumber,a.gym,a.targetMinutes,a.plan.map(k=>[k,a.prescription[k]?.sets,a.prescription[k]?.reps,a.prescription[k]?.minutes,a.prescription[k]?.rest]),index]);const offer={version:1,index,moves:keys,rounds,blockSeconds:762,transitionSeconds:30,restSeconds:90,condition:'same_station_confirmation_required',signature};const block={schema:'stride-training-block-v1',technique:'biset',index,rounds,dose:keys.map((key,i)=>({key,sets:a.prescription[key].sets,reps:a.prescription[key].reps,basis:i?'per_side':'total'})),transitionSeconds:30,restBetweenRoundsSeconds:90,worstCaseBlockSeconds:762,signature};sessionStorage.setItem('stride:r245-biset-intention:v1:pair-fixture',JSON.stringify({version:1,scope:['pair-fixture',d.program.id,a.sessionNumber,a.gym],at:Date.now(),offer,block}));})()");
   await realNavigate(fixture240,true);await ev('show("train")');
   assert(await ev("!!document.querySelector('#strideWorkSetAction')&&!d.active.coachPair&&!document.querySelector('[data-stride-pair-offer]')"));
   assert.equal(await ev('localStorage.getItem(profileKey)'),raw);
