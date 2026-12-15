@@ -1,0 +1,31 @@
+name: QA isolated explicit finish choices
+on:
+  push:
+    branches: ['qa/end-bonus-draft-r244']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -eux
+          test "$(cat demo2/VERSION)" = '1.0.191'
+          git merge-base --is-ancestor 99b7daf81b0cd6d48158b7a1f6b2d5c8280eee1d HEAD
+          mkdir -p /tmp/bonus-site
+          git archive HEAD demo2 | tar -xf - -C /tmp/bonus-site
+          python3 ops/build-stride-demo-catalogue.py /tmp/bonus-site/demo2
+      - run: |
+          set -eux
+          for n in coach-safety coach-progression coach-force coach-force-rotation coach-complementary-phase coach-recovery-session-actions; do node demo2/tests/"$n".cjs /tmp/bonus-site/demo2; done
+          node demo2/tests/coach-rest-complements.cjs /tmp/bonus-site/demo2/index.html
+          node --test demo2/tests/{coach-local-consolidation,coach-resistance-experience,coach-gym-intro}.cjs
+      - run: npm install --prefix /tmp/bonus-site --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+      - run: |
+          CHROME="$(command -v google-chrome || command -v chromium)"
+          NODE_PATH=/tmp/bonus-site/node_modules node demo2/tests/coach-end-bonus-browser.cjs /tmp/bonus-site/demo2 "$CHROME"
