@@ -1,0 +1,305 @@
+{
+  "cases": 16,
+  "proof": [
+    {
+      "label": "archive partial No. 9",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": [
+        [
+          "press",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ]
+    },
+    {
+      "label": "archive partial No. 18",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": [
+        [
+          "press",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ]
+    },
+    {
+      "label": "extreme overlap no press",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": null
+    },
+    {
+      "label": "triceps hard ceiling no press",
+      "old": [
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": null
+    },
+    {
+      "label": "already adequate press stays unchanged",
+      "old": [
+        [
+          "press",
+          3
+        ],
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": null
+    },
+    {
+      "label": "Back vertical witness",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": [
+        [
+          "lat",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ]
+    },
+    {
+      "label": "Back horizontal witness",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": [
+        [
+          "row",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ]
+    },
+    {
+      "label": "Glute hinge witness",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": [
+        [
+          "hip",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ]
+    },
+    {
+      "label": "Upper push witness",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": [
+        [
+          "press",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ]
+    },
+    {
+      "label": "Balanced lower repère witness",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": [
+        [
+          "leg",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ]
+    },
+    {
+      "label": "Advanced pull when unrelated accessory wants 3",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": [
+        [
+          "lat",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ]
+    },
+    {
+      "label": "Beginner already allocates feasible two",
+      "old": [
+        [
+          "hip",
+          2
+        ],
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          2
+        ]
+      ],
+      "new": null
+    },
+    {
+      "label": "unconfirmed press remains unavailable to new rule",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": null
+    },
+    {
+      "label": "blocked press stays ruled out",
+      "old": [
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": null
+    },
+    {
+      "label": "one desired repère set is never forced to two",
+      "old": [
+        [
+          "press",
+          1
+        ],
+        [
+          "tri",
+          2
+        ],
+        [
+          "pal",
+          3
+        ]
+      ],
+      "new": null
+    },
+    {
+      "label": "no rescue if budget only supports two non-anchor sets",
+      "old": [
+        [
+          "press",
+          1
+        ]
+      ],
+      "new": null
+    }
+  ]
+}

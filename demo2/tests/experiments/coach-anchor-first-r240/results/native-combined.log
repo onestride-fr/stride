@@ -1,0 +1,3 @@
+2026-12-15T18:13:11Z
+{"hash": "fd86a08bb432aec05dbb9c1fb708d99ac2da63ae6188c16e0fcfd61a8bb57ff3", "cases": [{"test": "first", "plan": ["bike", "press", "pec", "row", "lat", "shoulder", "curl"], "sets": [["bike", 1], ["press", 3], ["pec", 3], ["row", 3], ["shoulder", 3], ["lat", 3], ["curl", 3]], "marker": true}, {"test": "late", "plan": ["bike", "press", "pal"], "sets": [["bike", 1], ["press", 2], ["pal", 3]], "marker": true}]}
+2026-12-15T18:13:14Z
