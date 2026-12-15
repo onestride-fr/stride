@@ -1,6 +1,6 @@
 'use strict';
 // A bounded, deterministic admission gate for optional work. Never mutates history.
-// All capacity quantities are integer half-set units, never rounded.
+// All capacity quantities are integer credit ticks, never rounded.
 function reserveHorizon({slots, usage=[], caps, windowDays=7, maxNodes=2048}){
  const natural=n=>Number.isSafeInteger(n)&&n>=0;
  const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
