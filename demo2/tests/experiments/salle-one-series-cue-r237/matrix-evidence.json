@@ -1,0 +1,429 @@
+{
+  "control": {
+    "stage": "control",
+    "profiles": 108,
+    "slots": 2172,
+    "moves": 2160,
+    "violations": [],
+    "newCues": 0,
+    "cases": [],
+    "byMode": {}
+  },
+  "candidate": {
+    "stage": "candidate",
+    "profiles": 108,
+    "slots": 2172,
+    "moves": 2160,
+    "violations": [],
+    "newCues": 359,
+    "cases": [
+      {
+        "weeks": 4,
+        "frequency": 2,
+        "level": "beginner",
+        "mode": "nominal",
+        "n": 2,
+        "i": 2,
+        "lead": "press",
+        "dose": {
+          "sets": 2,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 6,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "prior": [
+          [
+            1,
+            [
+              12,
+              9
+            ]
+          ],
+          [
+            2,
+            [
+              12,
+              9
+            ]
+          ]
+        ],
+        "probe": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 2e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère."
+      },
+      {
+        "weeks": 4,
+        "frequency": 2,
+        "level": "beginner",
+        "mode": "nominal",
+        "n": 4,
+        "i": 4,
+        "lead": "press",
+        "dose": {
+          "sets": 2,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 6,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "prior": [
+          [
+            2,
+            [
+              12,
+              9
+            ]
+          ],
+          [
+            3,
+            [
+              12,
+              10
+            ]
+          ],
+          [
+            4,
+            [
+              12,
+              10
+            ]
+          ]
+        ],
+        "probe": "Garde la même charge. Si le geste reste propre, essaie 11 répétitions sur la 2e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère."
+      },
+      {
+        "weeks": 4,
+        "frequency": 2,
+        "level": "beginner",
+        "mode": "nominal",
+        "n": 5,
+        "i": 5,
+        "lead": "lat",
+        "dose": {
+          "sets": 2,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 6,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "prior": [
+          [
+            3,
+            []
+          ],
+          [
+            4,
+            [
+              12,
+              9
+            ]
+          ],
+          [
+            5,
+            []
+          ]
+        ],
+        "probe": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 2e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère."
+      },
+      {
+        "weeks": 4,
+        "frequency": 2,
+        "level": "regular",
+        "mode": "nominal",
+        "n": 2,
+        "i": 2,
+        "lead": "press",
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "prior": [
+          [
+            1,
+            [
+              12,
+              11,
+              9
+            ]
+          ],
+          [
+            2,
+            [
+              12,
+              11,
+              9
+            ]
+          ]
+        ],
+        "probe": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère."
+      },
+      {
+        "weeks": 4,
+        "frequency": 2,
+        "level": "regular",
+        "mode": "nominal",
+        "n": 4,
+        "i": 4,
+        "lead": "press",
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "prior": [
+          [
+            2,
+            [
+              12,
+              11,
+              9
+            ]
+          ],
+          [
+            3,
+            [
+              12,
+              12,
+              10
+            ]
+          ],
+          [
+            4,
+            [
+              12,
+              12,
+              10
+            ]
+          ]
+        ],
+        "probe": "Garde la même charge. Si le geste reste propre, essaie 11 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère."
+      },
+      {
+        "weeks": 4,
+        "frequency": 2,
+        "level": "regular",
+        "mode": "nominal",
+        "n": 5,
+        "i": 5,
+        "lead": "lat",
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "prior": [
+          [
+            3,
+            []
+          ],
+          [
+            4,
+            [
+              12,
+              11,
+              9
+            ]
+          ],
+          [
+            5,
+            []
+          ]
+        ],
+        "probe": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère."
+      },
+      {
+        "weeks": 4,
+        "frequency": 3,
+        "level": "beginner",
+        "mode": "nominal",
+        "n": 6,
+        "i": 6,
+        "lead": "press",
+        "dose": {
+          "sets": 2,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 6,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "prior": [
+          [
+            4,
+            [
+              12,
+              10
+            ]
+          ],
+          [
+            5,
+            [
+              12,
+              11
+            ]
+          ],
+          [
+            6,
+            [
+              12,
+              11
+            ]
+          ]
+        ],
+        "probe": "Garde la même charge. Si le geste reste propre, essaie 12 répétitions sur la 2e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère."
+      },
+      {
+        "weeks": 4,
+        "frequency": 3,
+        "level": "beginner",
+        "mode": "nominal",
+        "n": 7,
+        "i": 7,
+        "lead": "lat",
+        "dose": {
+          "sets": 2,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 6,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        },
+        "prior": [
+          [
+            5,
+            [
+              12,
+              9
+            ]
+          ],
+          [
+            6,
+            []
+          ],
+          [
+            7,
+            []
+          ]
+        ],
+        "probe": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 2e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère."
+      }
+    ],
+    "byMode": {
+      "nominal:4w:2d:beginner": 3,
+      "miss:4w:2d:beginner": 3,
+      "hard:4w:2d:beginner": 1,
+      "partial:4w:2d:beginner": 1,
+      "gap:4w:2d:beginner": 1,
+      "venue:4w:2d:beginner": 2,
+      "restart:4w:2d:beginner": 1,
+      "unconfirmed:4w:2d:beginner": 2,
+      "unknown-set:4w:2d:beginner": 2,
+      "nominal:4w:2d:regular": 3,
+      "miss:4w:2d:regular": 3,
+      "hard:4w:2d:regular": 1,
+      "partial:4w:2d:regular": 1,
+      "gap:4w:2d:regular": 1,
+      "venue:4w:2d:regular": 2,
+      "restart:4w:2d:regular": 1,
+      "unconfirmed:4w:2d:regular": 2,
+      "unknown-set:4w:2d:regular": 2,
+      "nominal:4w:3d:beginner": 2,
+      "miss:4w:3d:beginner": 2,
+      "venue:4w:3d:beginner": 1,
+      "unconfirmed:4w:3d:beginner": 1,
+      "unknown-set:4w:3d:beginner": 1,
+      "nominal:4w:3d:regular": 2,
+      "miss:4w:3d:regular": 2,
+      "hard:4w:3d:regular": 1,
+      "partial:4w:3d:regular": 1,
+      "gap:4w:3d:regular": 1,
+      "venue:4w:3d:regular": 1,
+      "restart:4w:3d:regular": 1,
+      "unconfirmed:4w:3d:regular": 2,
+      "unknown-set:4w:3d:regular": 1,
+      "nominal:8w:2d:beginner": 6,
+      "miss:8w:2d:beginner": 6,
+      "hard:8w:2d:beginner": 4,
+      "partial:8w:2d:beginner": 3,
+      "gap:8w:2d:beginner": 4,
+      "venue:8w:2d:beginner": 4,
+      "restart:8w:2d:beginner": 4,
+      "unconfirmed:8w:2d:beginner": 5,
+      "unknown-set:8w:2d:beginner": 5,
+      "nominal:8w:2d:regular": 6,
+      "miss:8w:2d:regular": 6,
+      "hard:8w:2d:regular": 4,
+      "partial:8w:2d:regular": 4,
+      "gap:8w:2d:regular": 4,
+      "venue:8w:2d:regular": 4,
+      "restart:8w:2d:regular": 4,
+      "unconfirmed:8w:2d:regular": 5,
+      "unknown-set:8w:2d:regular": 5,
+      "nominal:8w:3d:beginner": 4,
+      "miss:8w:3d:beginner": 4,
+      "hard:8w:3d:beginner": 2,
+      "partial:8w:3d:beginner": 2,
+      "gap:8w:3d:beginner": 2,
+      "venue:8w:3d:beginner": 3,
+      "restart:8w:3d:beginner": 2,
+      "unconfirmed:8w:3d:beginner": 3,
+      "unknown-set:8w:3d:beginner": 3,
+      "nominal:8w:3d:regular": 6,
+      "miss:8w:3d:regular": 3,
+      "hard:8w:3d:regular": 4,
+      "partial:8w:3d:regular": 2,
+      "gap:8w:3d:regular": 2,
+      "venue:8w:3d:regular": 5,
+      "restart:8w:3d:regular": 3,
+      "unconfirmed:8w:3d:regular": 6,
+      "unknown-set:8w:3d:regular": 5,
+      "nominal:12w:2d:beginner": 6,
+      "miss:12w:2d:beginner": 6,
+      "hard:12w:2d:beginner": 4,
+      "partial:12w:2d:beginner": 3,
+      "gap:12w:2d:beginner": 4,
+      "venue:12w:2d:beginner": 4,
+      "restart:12w:2d:beginner": 4,
+      "unconfirmed:12w:2d:beginner": 5,
+      "unknown-set:12w:2d:beginner": 5,
+      "nominal:12w:2d:regular": 6,
+      "miss:12w:2d:regular": 6,
+      "hard:12w:2d:regular": 4,
+      "partial:12w:2d:regular": 4,
+      "gap:12w:2d:regular": 4,
+      "venue:12w:2d:regular": 4,
+      "restart:12w:2d:regular": 4,
+      "unconfirmed:12w:2d:regular": 5,
+      "unknown-set:12w:2d:regular": 5,
+      "nominal:12w:3d:beginner": 4,
+      "miss:12w:3d:beginner": 4,
+      "hard:12w:3d:beginner": 2,
+      "partial:12w:3d:beginner": 2,
+      "gap:12w:3d:beginner": 2,
+      "venue:12w:3d:beginner": 3,
+      "restart:12w:3d:beginner": 2,
+      "unconfirmed:12w:3d:beginner": 3,
+      "unknown-set:12w:3d:beginner": 3,
+      "nominal:12w:3d:regular": 8,
+      "miss:12w:3d:regular": 6,
+      "hard:12w:3d:regular": 6,
+      "partial:12w:3d:regular": 4,
+      "gap:12w:3d:regular": 5,
+      "venue:12w:3d:regular": 7,
+      "restart:12w:3d:regular": 5,
+      "unconfirmed:12w:3d:regular": 8,
+      "unknown-set:12w:3d:regular": 7
+    }
+  },
+  "comparison": {
+    "planDoseChanges": 0,
+    "genericChanged": 359,
+    "lateNegative": 0,
+    "positiveAfterMiss": 51,
+    "negativeCount": 84
+  }
+}
