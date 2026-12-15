@@ -26,3 +26,7 @@ STRIDE_CHROMIUM=/path/to/chrome-headless-shell node demo2/tests/experiments/r233
 ```
 
 Browser runner uses local-only HTTP, disposable Chromium storage and an offline guard. It additionally exercises current-slot native Parcours preview for five profiles and compares names to the prescription from the exact same journal, profile, day and slot. The browser part is prepared but not yet executed: the current executor allows only filesystem reads, Chromium requires a writable isolated profile. No actual user/device or `launchSession`/resume path is represented. Future previews with unlogged workouts can legitimately change as the schedule and performed work change; do not compare those as if both runs had identical inputs. If an anchor is genuinely infeasible within hard limits or restrictions, explain the tradeoff, don't exceed a safe cap just to preserve a name.
+
+## Correction on fixture nomenclature
+
+The `lower` fixture in this first r233 experiment is not a user-selectable public goal. It tests an unsupported imported value, **not** the real « Jambes » goal, which uses the `legs` key. Do not combine its totals or describe its isolated witness as public « Jambes ». The Glutes, Chest, Back and Shoulders fixtures use supported goal keys. The independent r234 follow-up uses `legs` in the same position.
