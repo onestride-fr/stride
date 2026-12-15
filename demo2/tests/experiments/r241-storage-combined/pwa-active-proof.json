@@ -1,0 +1,29 @@
+{
+  "cdpActivations": 3,
+  "transitions": [
+    {
+      "next": "candidate",
+      "cacheHash": "cd3156529b7f61769e71ef184b8b4ab8897da3728ba8e1a3f7911b46c829a81e",
+      "oneControllerChange": true,
+      "documentFromSW": true,
+      "active": false,
+      "history": 1,
+      "series": null
+    },
+    {
+      "next": "stock",
+      "cacheHash": "070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969",
+      "oneControllerChange": true,
+      "documentFromSW": true,
+      "active": true,
+      "history": 0,
+      "series": 1
+    }
+  ],
+  "final": {
+    "archives": 1,
+    "sets": 4,
+    "credit": 1,
+    "offlineReload": true
+  }
+}
