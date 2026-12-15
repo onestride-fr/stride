@@ -28,7 +28,7 @@ bundle+=""" };
 """
 save('stride-pair-native-fixture.js',bundle)
 html_source=(public/'index.html').read_bytes()
-assert sha256(html_source).hexdigest()=='ecf1edec6db66cc0bc1adf24b6138649b4eaf667bf39e10b58b353e2cb7c2cbc'
+assert sha256(html_source).hexdigest()=='b4a6427a48ab41a40e5a48864461c7470f4da6431c06eeea42caaf3adb623236'
 base=html_source.decode()
 assert base.count('</body>')==1
 style='''<style>
@@ -79,8 +79,8 @@ background:conic-gradient(currentColor calc(var(--pair-remaining,1)*1turn),trans
 </style>'''
 save('index.html',base.replace('</body>',style+'<script src="./stride-pair-native-fixture.js?v=1"></script></body>'))
 sw_source=(public/'sw.js').read_bytes()
-assert sha256(sw_source).hexdigest()=='1bbdeca45e3acbaeb0fe0532c9d1b318a222369a2a7e597bd90238e6fff5e051'
+assert sha256(sw_source).hexdigest()=='80a9fb0319791d34ebac0968c8c88a96866a33daa24ad9a2acc308306d174b2d'
 sw=sw_source.decode()
 a="const core=['./','./index.html',"
-assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.177-r230-catalogue-5')==1
-save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.177-r230-catalogue-5','stride-demo-current-pair-runtime-r230-local-only'))
+assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.178-r231-catalogue-5')==1
+save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.178-r231-catalogue-5','stride-demo-current-pair-runtime-r231-local-only'))

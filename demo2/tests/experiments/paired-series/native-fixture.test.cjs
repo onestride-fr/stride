@@ -4,7 +4,7 @@ const root=path.resolve(process.argv[2]);let offline=false;
 const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
 const srv=http.createServer((q,s)=>{if(offline){q.socket.destroy();return;}s.setHeader('Cache-Control','no-store');let p=path.join(root,new URL(q.url,'http://127.0.0.1').pathname);if(p.endsWith('/'))p+='index.html';if(!p.startsWith(root+'/')||!fs.existsSync(p)||!fs.statSync(p).isFile()){s.writeHead(404).end();return} s.setHeader('content-type',mime[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(s)});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function seed(skipWarmup=true,routeMode="off"){
+async function seed(skipWarmup=true,routeMode="off",levelTest=null){
  const now=Date.now(),gym='Salle fictive',settings={};
  gyms[gym]={present:['bike','walkmill','pal','dead','leg','ham','hip','dbshoulder','dblateral','hammercurl','triext','dbpress','dbrow'],absent:['press','row','lowrow','cablepress']};
  d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings,gymSettings:{[gym]:{dbpress:{note:'',values:{}}}},active:null,focus:'muscle',secondary:[],level:'advanced',preferredFrequency:2,birthDate:'1988-01-01',gym,coachScreen:'none',lastDuration:60,readiness:[],strideGymConfirmed:true,strideGoalsConfirmed:true};
@@ -18,6 +18,7 @@ async function seed(skipWarmup=true,routeMode="off"){
   d.history.push({programId:p.id,gym,start:end-3600000,end,originalPrescription:structuredClone(before.details),
    feedback:{fatigue:'normal',difficulty:'normal'},logs:['dbpress','dbrow'].flatMap(k=>Array.from({length:before.details[k].sets},(_,i)=>({k,gym,kg:k==='dbpress'?20:16,reps:reps(k),setNumber:i+1,status:'complete',feel:'normal',date:end})))});
  }
+ if(levelTest)d.level=levelTest;
  show('home');document.querySelector('#duration').value='60';
  let preview=false,previewReadOnly=false,requestState=null;
  if(['positive','stale','expired','future','not-requested','withdrawn','equipment-at-request'].includes(routeMode)){
@@ -59,9 +60,9 @@ async function seed(skipWarmup=true,routeMode="off"){
  startButton.click();
  for(let j=0;j<90&&!d.active;j++)await new Promise(r=>setTimeout(r,25));
 
- const a=d.active,i=a.plan.indexOf('dbpress');if(i<0||a.plan[i+1]!=='dbrow')throw Error('bloc absent du plan généré');
+ const a=d.active,i=a.plan.indexOf('dbpress');if(!levelTest&&(i<0||a.plan[i+1]!=='dbrow'))throw Error('bloc absent du plan généré');
  // Simulate arriving at the first movement of the pair after warm-up.
- if(skipWarmup){a.i=i;a.s=0;a.rest=0;persistProfiles();show('train');}
+ if(skipWarmup){a.i=i>=0?i:a.plan.findIndex(k=>Number(a.prescription[k]?.reps?.match?.(/\d+/)?.[0])>0);a.s=0;a.rest=0;persistProfiles();show('train');}
  return {i,plan:a.plan,dose:a.prescription,history:d.history,progress:p.completed,preview,previewReadOnly,requestState};
 }
 async function lowerLayout(pilot,i,focus,secondary,minutes){
@@ -91,7 +92,7 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
 }
 (async()=>{
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
- const port=19995,dir=fs.mkdtempSync('/tmp/onestride-pair-native-');
+ const port=19991,dir=fs.mkdtempSync('/tmp/onestride-pair-native-');
  const child=spawn(path.resolve('local-browser/chrome-headless-shell-linux64/chrome-headless-shell'),[
   '--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port='+port,'--user-data-dir='+dir,
   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost','about:blank'],{stdio:'ignore'});
@@ -145,8 +146,8 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
  await wait("caches.match('./stride-pair-native-fixture.js?v=1').then(Boolean)");
  let baseline=await ev('('+seed.toString()+')()');
  await wait("!!document.querySelector('[data-stride-pair-offer]')");
- const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.124';persistProfiles();show('train');return same;})()");
- const r218Protected=await ev("(()=>{d.active.coachRevision='0.3.114';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.124';persistProfiles();show('train');return same;})()");
+ const oldProtected=await ev("(()=>{d.active.coachRevision='0.3.112';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.125';persistProfiles();show('train');return same;})()");
+ const r218Protected=await ev("(()=>{d.active.coachRevision='0.3.114';persistProfiles();const before=localStorage.getItem(profileKey);show('train');const same=localStorage.getItem(profileKey)===before&&!document.querySelector('[data-stride-pair-offer]')&&!!document.getElementById('strideWorkSetAction');d.active.coachRevision='0.3.125';persistProfiles();show('train');return same;})()");
  assert(r218Protected);
  assert.equal(oldProtected,true);
  const admissionViewports=[];
@@ -623,7 +624,99 @@ async function lowerLayout(pilot,i,focus,secondary,minutes){
  assert(Date.now()-wallStart>=resumeDue-500,'must not advance before timer deadline');
  assert.equal(await ev("sessionStorage.getItem('pair-test-clock')"),wallClockBefore);
  assert.equal(await record(),timerLogs);
+ const guardedAdmission=[];
+ for(const level of ['beginner','regular']){
+  const probe=await ev('('+seed.toString()+')(true,"positive",'+JSON.stringify(level)+')');
+  assert(!probe.preview&&probe.previewReadOnly&&probe.requestState===null,JSON.stringify(probe));
+  assert(await ev("!!document.querySelector('#strideWorkSetAction')&&!document.querySelector('[data-stride-pair-offer]')&&!d.active.coachPair&&!d.active.logs.length"));
+  guardedAdmission.push(level+':classic');
+ }
+ for(const change of ['readiness','fatigue','restriction','station']){
+  const clean=await ev('('+seed.toString()+')(true,"positive")');
+  assert(clean.preview&&clean.requestState);
+  await wait("!!document.querySelector('[data-stride-pair-offer]')");
+  const data=await ev(`(()=>{const gym=gyms[gymName()];
+   if(${JSON.stringify(change)}==='readiness')d.readiness=[{day:localDay(Date.now()),sleep:null,sleepQuality:'unknown',stress:'unknown',energy:'low',soreness:'unknown',symptoms:'no'}];
+   else if(${JSON.stringify(change)}==='fatigue')d.history.push({end:Date.now()-10000,feedback:{fatigue:'high',difficulty:'normal'},logs:[{k:'bike',durationSeconds:120}]});
+   else if(${JSON.stringify(change)}==='restriction')d.movementRestrictions=['hinge'];
+   else gyms[gymName()]={...gym,present:gym.present.filter(k=>k!=='dbrow'),absent:[...gym.absent,'dbrow']};
+   persistProfiles();
+   const active=JSON.stringify(d.active),raw=localStorage.getItem(profileKey);
+   document.querySelector('[data-stride-pair-offer]').click();
+   return {active,raw,factor:readinessState().factor,hard:!!hardFatigue(Date.now())};
+  })()`);
+  if(change==='readiness')assert(data.factor<1,'readiness fixture must be recognized');
+  if(change==='fatigue')assert(data.hard,'fatigue fixture must be recognized');
+  await wait("document.querySelector('.stride-pair-offer [role=status]')?.textContent?.includes('plus compatible')");
+  assert.equal(await ev('localStorage.getItem(profileKey)'),data.raw);
+  await ev('pairNativeFixture.refresh()');
+  const before=JSON.parse(data.active),after=await ev('structuredClone(d.active)');
+  assert.deepEqual(after.plan,before.plan);assert.deepEqual(after.prescription,before.prescription);
+  assert.deepEqual(after.logs,before.logs);assert.equal(after.start,before.start);
+  assert(await ev("!document.querySelector('[data-stride-pair-offer]')&&!d.active.coachPair"));
+  if(after.partial){
+   // The ordinary application may still invoke its pre-existing safety
+   // pause. Declining an optional technique must not circumvent that.
+   assert(after.skipEvents?.at(-1)?.reason==='restriction',JSON.stringify({change,after}));
+   assert(['fatigue','restriction','station'].includes(change),JSON.stringify({change,after}));
+   guardedAdmission.push(change+':stock-safety-pause');
+  }else{
+   assert.deepEqual(after,before);
+   assert(await ev("!!document.querySelector('#strideWorkSetAction')"));
+   guardedAdmission.push(change+':classic');
+  }
+ }
+ async function freshAppTab(){
+  const target=await ask('Target.createTarget',{url:uri});
+  const tabInfo=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.id===target.targetId);
+  assert(tabInfo);
+  const local=new WebSocket(tabInfo.webSocketDebuggerUrl);
+  require('node:events').setMaxListeners(0,local);
+  await new Promise(resolve=>local.onopen=resolve);
+  let localId=0;
+  const call=(method,params={})=>new Promise((resolve,reject)=>{
+   const id=++localId,listen=evt=>{const message=JSON.parse(evt.data);if(message.id!==id)return;local.removeEventListener('message',listen);message.error?reject(message.error):resolve(message.result);};
+   local.addEventListener('message',listen);local.send(JSON.stringify({id,method,params}));
+  });
+  const evaluate=async expression=>{const v=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(v.exceptionDetails)throw Error(JSON.stringify(v.exceptionDetails));return v.result.value;};
+  await call('Runtime.enable');
+  await call('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});
+  local.addEventListener('message',async event=>{
+   const m=JSON.parse(event.data);if(m.method!=='Fetch.requestPaused')return;
+   const {requestId,request}=m.params,allow=new URL(request.url).hostname==='127.0.0.1';
+   await call(allow?'Fetch.continueRequest':'Fetch.failRequest',allow?{requestId}:{requestId,errorReason:'BlockedByClient'}).catch(()=>{});
+  });
+  const waiting=async query=>{for(let i=0;i<100;i++){if(await evaluate(query))return;await sleep(100);}throw Error('tab wait failed: '+query);};
+  await waiting("document.readyState==='complete'&&typeof pairNativeFixture==='object'");
+  return {e:evaluate,w:waiting,close:async()=>{local.close();await ask('Target.closeTarget',{targetId:target.targetId});}};
+ }
+ let fresh=await freshAppTab();
+ const pending=await fresh.e('('+seed.toString()+')(true,"positive")');
+ assert(pending.preview&&pending.requestState);
+ await fresh.w("!!document.querySelector('[data-stride-pair-offer]')");
+ const futurePlain=await fresh.e('JSON.stringify(d.active)');
+ await fresh.close();
+ fresh=await freshAppTab();
+ await fresh.e("show('train')");
+ await fresh.w("!!document.querySelector('#strideWorkSetAction')");
+ assert.equal(await fresh.e('JSON.stringify(d.active)'),futurePlain);
+ assert(await fresh.e("!d.active.coachPair&&!document.querySelector('[data-stride-pair-offer]')"));
+ await fresh.e('('+seed.toString()+')(true,"positive")');
+ await fresh.w("!!document.querySelector('[data-stride-pair-offer]')");
+ await fresh.e("document.querySelector('[data-stride-pair-offer]').click()");
+ await fresh.w("!!d.active.coachPair&&!!document.querySelector('[data-pair-view] form')");
+ const confirmed=await fresh.e('({start:d.active.start,id:d.active.coachPair.workoutId,sessionNumber:d.active.sessionNumber})');
+ await fresh.close();
+ fresh=await freshAppTab();
+ await fresh.e("show('train')");
+ await fresh.w("!!document.querySelector('[data-pair-view] form')");
+ assert.deepEqual(await fresh.e('({start:d.active.start,id:d.active.coachPair.workoutId,sessionNumber:d.active.sessionNumber})'),confirmed);
+ await fresh.e('('+seed.toString()+')(true,"not-requested")');
+ await fresh.w("!!document.querySelector('#strideWorkSetAction')");
+ const another=await fresh.e("({start:d.active.start,paired:!!d.active.coachPair,offered:!!document.querySelector('[data-stride-pair-offer]'),logs:d.active.logs.length})");
+ assert(another.start!==confirmed.start&&!another.paired&&!another.offered&&another.logs===0,JSON.stringify(another));
+ await fresh.close();
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({nativeOffer:true,previewToFullWorkout:true,optionalExplicitSessionSelection:true,nativeWallClockAutomaticAdvanceAfterPausedReload:true,layoutParity,routeFallback,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,declineOfflineReload:true,declineStorageFailureClassic:true,declineNextWorkoutEligible:true,oneClickOneSet:true,stationLostDuringPairedSetLockRejected:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
+ console.log(JSON.stringify({nativeOffer:true,previewToFullWorkout:true,optionalExplicitSessionSelection:true,nativeWallClockAutomaticAdvanceAfterPausedReload:true,guardedAdmission,actualTabCloseReopen:{pendingChoiceDiscarded:true,confirmedSessionResumed:true,newSyntheticSessionRequiresOwnChoice:true},layoutParity,routeFallback,oneConfirmationAtStation:true,admissionViewports,unsafeAdmissionUnderLockRejected:true,legacyWorkoutUntouched:true,r218WorkoutUntouched:true,declinePreserved:true,declineOfflineReload:true,declineStorageFailureClassic:true,declineNextWorkoutEligible:true,oneClickOneSet:true,stationLostDuringPairedSetLockRejected:true,twoTabsOneSet:true,staleStockWriteRejected:true,backupWitnessAfterCommit:true,failedWritePreservesSessionAndQueue:true,offlineNavigation:true,offlineReload:true,automaticAToB:true,automaticAfterBlockRest:true,unavailableBStopsAdvance:true,roundTimer:true,nativeIllustrationAndZones:true,allWorkActionsFitFiveViewports:true,workViewports,threeViewportHorizontalFit:true,ordinaryReturn:true,missingStationPreserved:true,painAndSymptomSeparated:true,nonResumableHealthClosures:true,activeAndHistoryPreserved:true,completeBlockToOrdinaryRest:true,partialJournalReload:true,exactlyOneJournalRow:true,statsSetCountVerified:true,perSideVolumeUsesLegacyConvention:true,pauseRetainsTransitionDeadline:true,occupiedStationActionPreservesGymInventory:true,occupiedSubstitution:{completedOriginalSets:1,completedRowSets:1,confirmedAlternative:"press",staleInventoryRejected:true,failedWriteAtomic:true,ordinaryAfterReload:true,ordinarySubstituteSeriesLogged:true},fullMixedProof,replacementFullProof,synthetic:true}));
  }finally{child.kill();srv.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});
