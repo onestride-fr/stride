@@ -76,5 +76,5 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(labels.missingDraftReason,'attestation-incomplete');
  assert.equal(labels.explicitDraft,'self-report-only');
  console.log(JSON.stringify({sha,labels,fictional:true,remote:'blocked',noActivation:true},null,2));
- }finally{child.kill();srv.close();fs.rmSync(testProfile,{recursive:true,force:true})}
+ }finally{if(child.exitCode===null)await new Promise(resolve=>{child.once('exit',resolve);child.kill();});srv.close();fs.rmSync(testProfile,{recursive:true,force:true,maxRetries:4,retryDelay:30})}
 })().catch(err=>{console.error(err);process.exitCode=1;});
