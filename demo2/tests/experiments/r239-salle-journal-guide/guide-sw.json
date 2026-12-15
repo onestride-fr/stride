@@ -1,0 +1,127 @@
+{
+  "workerReports": [
+    {
+      "cache": "stride-demo-current-v1.0.185-r238-catalogue-5",
+      "html": "7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8",
+      "cacheRoot": "7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8",
+      "imports": {
+        "stride-coach-weekdays.js": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038",
+        "stride-coach-force.js": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352",
+        "stride-coach-safety.js": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2",
+        "stride-coach-gym-intro.js": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+      },
+      "htmlMarker": false,
+      "appVariant": false
+    },
+    {
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "145b354700f119224093b556b0ae3417de9a8f831362260c71b0c4efe4c376db",
+      "cacheRoot": "145b354700f119224093b556b0ae3417de9a8f831362260c71b0c4efe4c376db",
+      "imports": {
+        "stride-coach-weekdays.js": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038",
+        "stride-coach-force.js": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352",
+        "stride-coach-safety.js": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2",
+        "stride-coach-gym-intro.js": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+      },
+      "htmlMarker": true,
+      "appVariant": true
+    },
+    {
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "145b354700f119224093b556b0ae3417de9a8f831362260c71b0c4efe4c376db",
+      "cacheRoot": "145b354700f119224093b556b0ae3417de9a8f831362260c71b0c4efe4c376db",
+      "imports": {
+        "stride-coach-weekdays.js": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038",
+        "stride-coach-force.js": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352",
+        "stride-coach-safety.js": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2",
+        "stride-coach-gym-intro.js": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+      },
+      "htmlMarker": true,
+      "appVariant": true
+    },
+    {
+      "cache": "stride-demo-current-v1.0.185-r238-catalogue-5",
+      "html": "7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8",
+      "cacheRoot": "7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8",
+      "imports": {
+        "stride-coach-weekdays.js": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038",
+        "stride-coach-force.js": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352",
+        "stride-coach-safety.js": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2",
+        "stride-coach-gym-intro.js": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+      },
+      "htmlMarker": false,
+      "appVariant": false
+    },
+    {
+      "cache": "stride-demo-current-v1.0.185-r238-catalogue-5",
+      "html": "7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8",
+      "cacheRoot": "7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8",
+      "imports": {
+        "stride-coach-weekdays.js": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038",
+        "stride-coach-force.js": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352",
+        "stride-coach-safety.js": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2",
+        "stride-coach-gym-intro.js": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+      },
+      "htmlMarker": false,
+      "appVariant": false
+    },
+    {
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "145b354700f119224093b556b0ae3417de9a8f831362260c71b0c4efe4c376db",
+      "cacheRoot": "145b354700f119224093b556b0ae3417de9a8f831362260c71b0c4efe4c376db",
+      "imports": {
+        "stride-coach-weekdays.js": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038",
+        "stride-coach-force.js": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352",
+        "stride-coach-safety.js": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2",
+        "stride-coach-gym-intro.js": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+      },
+      "htmlMarker": true,
+      "appVariant": true
+    },
+    {
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "145b354700f119224093b556b0ae3417de9a8f831362260c71b0c4efe4c376db",
+      "cacheRoot": "145b354700f119224093b556b0ae3417de9a8f831362260c71b0c4efe4c376db",
+      "imports": {
+        "stride-coach-weekdays.js": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038",
+        "stride-coach-force.js": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352",
+        "stride-coach-safety.js": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2",
+        "stride-coach-gym-intro.js": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+      },
+      "htmlMarker": true,
+      "appVariant": true
+    }
+  ],
+  "target": {
+    "first": "press",
+    "other": "row",
+    "plan": [
+      "bike",
+      "press",
+      "row",
+      "leg",
+      "ham"
+    ],
+    "origin": 2
+  },
+  "stockHard": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+  "candidateHard": "Pas de hausse aujourd’hui : garde une marge confortable.",
+  "candidateOther": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+  "stockOther": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+  "prefill": "27.5",
+  "stockTechnique": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+  "newTechnique": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+  "stockPain": "Douleur ou restriction : ne reprends pas sans avis adapté.",
+  "newPain": "Douleur ou restriction : ne reprends pas sans avis adapté.",
+  "done": {
+    "completed": 3,
+    "active": null,
+    "records": 3,
+    "logs": 13
+  },
+  "missing": [
+    "/home-card-art/v181/emeraude-homme-large-00.webp",
+    "/home-card-art/v181/emeraude-homme-large-01.webp",
+    "/home-card-art/v181/emeraude-homme-large-02.webp"
+  ]
+}
