@@ -1,0 +1,36 @@
+{
+  "anchorBase": "3609563c2df1a6bdc5dae0cc0f5659239e662468",
+  "inputSha256": "aa2b523d44b2dbd81c89aa56a2a02c472583dd8dd7dec804df04fa921c234693",
+  "candidateSha256": "4e20f4a12dfc8c1c85bc9d689097bff750eb50a08ea566d0d1cc754d5739013a",
+  "matrix": {
+    "situations": 576,
+    "slots": 3168,
+    "targetedChanges": 16,
+    "nonBeginnerChanges": 0,
+    "volumeIncreases": 0,
+    "estimatedDurationIncreases": 0,
+    "lostWeeklyMovementFamilies": 0
+  },
+  "launch": {
+    "scenarios": 10,
+    "matchedEligibleLaunches": 2,
+    "controlsRemainingOrdinary": [
+      "missing earlier session",
+      "pain",
+      "older than window",
+      "other gym",
+      "calf station absent",
+      "no experience declaration",
+      "started legacy without a marker",
+      "active workout"
+    ],
+    "samePreviewLaunchAndLocalResume": true,
+    "unchangedPriorHistory": true
+  },
+  "limitations": [
+    "Fictional data, local Chromium only",
+    "No real phone, browser-process restart or remote storage test",
+    "A future preview is provisional; if historical conditions are not fulfilled at the actual third workout, fall back to the baseline plan",
+    "No deployment"
+  ]
+}
