@@ -1,0 +1,25 @@
+{
+  "fault": {
+    "active": true,
+    "logs": 1,
+    "history": 0,
+    "ui": "train",
+    "diskUnchanged": true
+  },
+  "restored": {
+    "active": false,
+    "history": 1,
+    "logs": 1,
+    "peer": "unchanged"
+  },
+  "dialogs": [
+    {
+      "type": "confirm",
+      "text": "Reprendre uniquement les étapes non terminées ?\nLes séries et durées déjà réalisées restent dans le journal."
+    },
+    {
+      "type": "alert",
+      "text": "Stockage indisponible ou plein : exporte ta sauvegarde."
+    }
+  ]
+}
