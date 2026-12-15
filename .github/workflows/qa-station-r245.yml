@@ -1,0 +1,22 @@
+name: Coach Salle QA repère maîtrisé r245
+on:
+  push:
+    branches: ['coach/qa-station-skill-r245']
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Comparer le moteur r245 exact et le prototype isolé
+        run: |
+          git diff --quiet ef178ecee06c88b242951fcfde8aa0b4fcc9f4a9 HEAD -- demo2 ':(exclude)demo2/tests/**'
+          node demo2/tests/experiments/coach-station-skill-r245/matrix.cjs demo2
