@@ -1,0 +1,147 @@
+{
+  "native": {
+    "chromium": "143.0.7499.0",
+    "stock": [
+      "070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969",
+      "0191a07b45de86ccde05645d4018c5cf5fddd9c3777136614d8d13f9bf6322d5"
+    ],
+    "candidate": [
+      "c395c8aabe7e6139b02611c1abca04d910521c8bd1986c3c31e61329eff06e32",
+      "9286b4f9c5ffa4a54cb0136ba82553c00097ae0d96c8f12d9edb3cfb8a894fbb"
+    ],
+    "offlineHtml": "c395c8aabe7e6139b02611c1abca04d910521c8bd1986c3c31e61329eff06e32",
+    "fromServiceWorker": true,
+    "cdpVersion": "1",
+    "cache": "stride-demo-current-r241-scoped-classic-local-only",
+    "markedPartialInherited": true,
+    "archiveAgedBlocked": true,
+    "programCredit": 0,
+    "loggedSetCredit": 1,
+    "journalVisibleWithoutMarker": true,
+    "detachedRecommendationUnaffected": true,
+    "completedBilanRetour": true,
+    "fixtureOnly": true,
+    "bisetNeverLoaded": true
+  },
+  "multi": [
+    {
+      "tree": "demo2",
+      "cache": "stride-demo-current-r241-scoped-classic-local-only",
+      "expected": "c395c8aabe7e6139b02611c1abca04d910521c8bd1986c3c31e61329eff06e32",
+      "actual": "c395c8aabe7e6139b02611c1abca04d910521c8bd1986c3c31e61329eff06e32",
+      "fromServiceWorker": true,
+      "cdpWitness": true,
+      "controlledVersion": "1",
+      "domCandidate": true,
+      "stateIntact": true
+    },
+    {
+      "tree": "pages-candidate",
+      "cache": "stride-demo-current-v1.0.188-r241-catalogue-5",
+      "expected": "070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969",
+      "actual": "070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969",
+      "fromServiceWorker": true,
+      "cdpWitness": true,
+      "controlledVersion": "2",
+      "domCandidate": false,
+      "stateIntact": true
+    },
+    {
+      "tree": "demo2",
+      "cache": "stride-demo-current-r241-scoped-classic-local-only",
+      "expected": "c395c8aabe7e6139b02611c1abca04d910521c8bd1986c3c31e61329eff06e32",
+      "actual": "c395c8aabe7e6139b02611c1abca04d910521c8bd1986c3c31e61329eff06e32",
+      "fromServiceWorker": true,
+      "cdpWitness": true,
+      "controlledVersion": "3",
+      "domCandidate": true,
+      "stateIntact": true
+    },
+    {
+      "backupActiveA": true,
+      "journalReloadExact": true,
+      "stockCandidateStockCandidateInputs": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "travel": "same",
+      "closedOnce": true,
+      "after": [
+        [
+          "tri",
+          57.5,
+          "Salle jumelle fictive"
+        ],
+        [
+          "tri",
+          57.5,
+          "Salle jumelle fictive"
+        ]
+      ],
+      "hash": "c395c8aabe7e6139b02611c1abca04d910521c8bd1986c3c31e61329eff06e32"
+    }
+  ],
+  "gate": {
+    "base": "4670074eef8314cf13684169efb1d7b56af903d1",
+    "stock": {
+      "index.html": "070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969",
+      "sw.js": "0191a07b45de86ccde05645d4018c5cf5fddd9c3777136614d8d13f9bf6322d5"
+    },
+    "patched": {
+      "index.html": "c395c8aabe7e6139b02611c1abca04d910521c8bd1986c3c31e61329eff06e32",
+      "sw.js": "9286b4f9c5ffa4a54cb0136ba82553c00097ae0d96c8f12d9edb3cfb8a894fbb"
+    },
+    "changedTests": [
+      "coach-history-source.cjs",
+      "coach-history-health.cjs"
+    ],
+    "commands": [
+      [
+        "node",
+        "source/demo2/tests/coach-safety.cjs",
+        "site/demo2"
+      ],
+      [
+        "node",
+        "source/demo2/tests/coach-progression.cjs",
+        "site/demo2"
+      ],
+      [
+        "node",
+        "source/demo2/tests/coach-force.cjs",
+        "site/demo2"
+      ],
+      [
+        "node",
+        "source/demo2/tests/coach-force-rotation.cjs",
+        "site/demo2"
+      ],
+      [
+        "node",
+        "source/demo2/tests/coach-complementary-phase.cjs",
+        "site/demo2"
+      ],
+      [
+        "node",
+        "--test",
+        "source/demo2/tests/coach-local-consolidation.cjs"
+      ],
+      [
+        "node",
+        "--test",
+        "source/demo2/tests/coach-resistance-experience.cjs"
+      ],
+      [
+        "node",
+        "--test",
+        "source/demo2/tests/coach-gym-intro.cjs"
+      ]
+    ]
+  },
+  "gatePassed": true,
+  "markerCasesExecuted": 5
+}
