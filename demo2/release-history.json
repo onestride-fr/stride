@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.191",
+  "currentVersion": "1.0.192",
   "entries": [
+    {
+      "version": "1.0.192",
+      "displayVersion": "1.0.192",
+      "summary": [
+        "Au repos, coche un ou plusieurs compléments cohérents avec la séance, puis ajoute-les en une fois. Le chrono et le programme ne changent pas.",
+        "En fin de séance, garde des compléments ou choisis des exercices par groupe musculaire, puis reprends quand tu veux. Ouvrir un aperçu, revenir ou annuler n’ajoute rien.",
+        "Les exercices déjà prévus, les doublons et les incompatibilités sont écartés. Au repos, la carte distingue clairement la prochaine série du prochain exercice."
+      ]
+    },
     {
       "version": "1.0.191",
       "displayVersion": "1.0.191",
