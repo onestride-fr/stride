@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15T00:06:48Z",
-  "demo": "1.0.169 r222",
-  "coach": "0.3.118",
+  "date": "2026-12-15T01:38:21Z",
+  "demo": "1.0.170 r223",
+  "coach": "0.3.119",
   "rows": [
     {
       "id": 1,
@@ -161,8 +161,8 @@
       "title": "Historique utilisateur",
       "percent": 72,
       "built": "Repères par appareil, cycle et type de séance ; en Force, rappel de charge du même rôle seulement. L’indice Statistiques relit les séances terminées, y compris les ponctuelles et partagées",
-      "live": "Démo 1.0.164 : reprise dans une autre salle sans transférer l’ancien réglage ni le rôle Force, séries réalisées conservées Démo 1.0.167 : sur les nouvelles séances Force concernées, rappel de la charge de la même série si le poste et la prescription correspondent. Il n’annule pas une baisse choisie en séance.",
-      "tests": "Deux reprises fictives depuis le Journal dans Chromium : même salle et autre salle avec le même exercice logique Seize contrôles ciblés et chemin de saisie vérifié dans Chromium : rang exact, pas d’augmentation après une baisse choisie, séance ancienne et historique conservés.",
+      "live": "Démo 1.0.164 : reprise dans une autre salle sans transférer l’ancien réglage ni le rôle Force, séries réalisées conservées Démo 1.0.167 : sur les nouvelles séances Force concernées, rappel de la charge de la même série si le poste et la prescription correspondent. Il n’annule pas une baisse choisie en séance. Démo 1.0.170 : prochain entraînement en salle, conseil de reprendre ses repères plutôt que d’augmenter après une pause prolongée sur le même appareil. La séance reste inchangée.",
+      "tests": "Deux reprises fictives depuis le Journal dans Chromium : même salle et autre salle avec le même exercice logique Seize contrôles ciblés et chemin de saisie vérifié dans Chromium : rang exact, pas d’augmentation après une baisse choisie, séance ancienne et historique conservés. Neuf parcours Chromium et 63 contextes comparés : avant/après, aperçu, lancement et journal, sans modification de l’entraînement.",
       "next": "Couvrir davantage de matériels, les historiques irréguliers et les interruptions prolongées"
     },
     {

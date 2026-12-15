@@ -1424,7 +1424,7 @@ const variants={
  'emerald-h:crunch':{file:'emerald-crunch-r3.webp',rev:3,width:1774,height:887,note:"Bassin et pieds stables, le coussin suit l’enroulement du tronc."},
  'emerald-h:lateral':{file:'emerald-lateral-r4.webp',rev:4,width:1774,height:887,note:"Deux coussins relevés à hauteur d’épaules, pivots solidaires du châssis."},
 
- 'emerald-h:stepup':{"file":"emerald-stepup-r7.webp","rev":8,"width":1774,"height":887,"note":"Marche basse et stable. Un pied déjà posé sur la marche ; à la fin les deux pieds sont visibles sur la plateforme.","oppositeFile":"emerald-h-stepup-opposite-r8.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
+ 'emerald-h:stepup':{"file":"emerald-h-stepup-r9.webp","rev":9,"width":1440,"height":720,"note":"Vue de face pour distinguer les appuis : un pied sur la marche, puis les deux au centre, et on change de côté.","oppositeFile":"emerald-h-stepup-opposite-r9.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
  'emerald-h:adduct':{"file":"emerald-adduct-r4.webp","rev":4,"width":1536,"height":768,"columns":2,"note":"Adducteurs : deux carrés, appuis mobiles et poignées fixes, coussins à l’intérieur des genoux."},
  'emerald-h:seatedcalf':{"file":"emerald-seatedcalf-r3.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Mollets assis : avant-pieds en appui ; siège, base et cale-pieds fixes. Le coussin et la charge suivent les talons."},
 
