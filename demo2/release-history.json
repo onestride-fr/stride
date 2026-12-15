@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.177",
+  "currentVersion": "1.0.178",
   "entries": [
+    {
+      "version": "1.0.178",
+      "displayVersion": "1.0.178",
+      "summary": [
+        "Coach 0.3.125 : après une pause, un nouveau programme ou un changement d’objectif, le conseil de progression attend des passages comparables au lieu de reprendre des résultats anciens. Un changement de repos prévu est également pris en compte.",
+        "Le Coach distingue une reprise d’un véritable palier. Le mouvement repère, les séries, la prescription et les charges enregistrées restent inchangés."
+      ]
+    },
     {
       "version": "1.0.177",
       "displayVersion": "1.0.177",

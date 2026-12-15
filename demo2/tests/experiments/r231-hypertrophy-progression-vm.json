@@ -1,0 +1,162 @@
+{
+  "scenarios": 198,
+  "stateComparisons": 396,
+  "expectedChanges": 72,
+  "scope": "VM exact r230 progression decision, cue and history helpers; synthetic examples, stubbed surrounding UI and context; no device run, no whole-cycle simulation.",
+  "summary": [
+    {
+      "name": "same-load advance reps",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "reps"
+    },
+    {
+      "name": "new load allowed after two easy passes",
+      "level": "regular",
+      "weeks": 8,
+      "before": "load",
+      "after": "load"
+    },
+    {
+      "name": "post-pause needs a second fresh exposure",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "return_to_anchor"
+    },
+    {
+      "name": "after two exposures do not hold progression",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "reps"
+    },
+    {
+      "name": "old history but no change in workout",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "return_to_anchor"
+    },
+    {
+      "name": "one sample from another program",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "reference"
+    },
+    {
+      "name": "old goal below the new cutoff",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "reference"
+    },
+    {
+      "name": "prior rest 120 versus prescribed 90",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "reference"
+    },
+    {
+      "name": "old dose missing",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "reference"
+    },
+    {
+      "name": "different device/gym does not compare",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reference",
+      "after": "reference"
+    },
+    {
+      "name": "fatigue beats progression",
+      "level": "regular",
+      "weeks": 8,
+      "before": "recover",
+      "after": "recover"
+    },
+    {
+      "name": "health restriction beats progression",
+      "level": "regular",
+      "weeks": 8,
+      "before": "unavailable",
+      "after": "unavailable"
+    },
+    {
+      "name": "old skipped attempt never positive",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reference",
+      "after": "reference"
+    },
+    {
+      "name": "older rest mismatch must not explain plateau",
+      "level": "regular",
+      "weeks": 8,
+      "before": "stable_reps",
+      "after": "reps"
+    },
+    {
+      "name": "old-goal plateau expires once two fresh passages are logged",
+      "level": "regular",
+      "weeks": 8,
+      "before": "stable_reps",
+      "after": "reps"
+    },
+    {
+      "name": "stable comparable four-pass plateau",
+      "level": "regular",
+      "weeks": 8,
+      "before": "stable_reps",
+      "after": "stable_reps"
+    },
+    {
+      "name": "hard overlapping activity preserves rest",
+      "level": "regular",
+      "weeks": 8,
+      "before": "hold_external",
+      "after": "hold_external"
+    },
+    {
+      "name": "return boundary 14 days",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "reps"
+    },
+    {
+      "name": "one exposure not enough",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reference",
+      "after": "reference"
+    },
+    {
+      "name": "home unchanged",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "reps"
+    },
+    {
+      "name": "active workout does not adopt candidate",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "reps"
+    },
+    {
+      "name": "strength unchanged",
+      "level": "regular",
+      "weeks": 8,
+      "before": "reps",
+      "after": "reps"
+    }
+  ]
+}

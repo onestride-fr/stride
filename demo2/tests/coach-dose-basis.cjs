@@ -30,7 +30,7 @@ const list=[
  ['changed sets despite three logged',{}, {dose:{sets:4}},dose,'reference',true],
  ['unknown explicit target',{}, {dose:{reps:'technique libre'}},dose,'reference',true],
  ['same per-side notation', {dose:{reps:'6-8 par côté'}},{dose:{reps:'6 – 8 par côté'}},{sets:3,reps:'6–8 par côté'},'load'],
- ['legacy without a target',{legacy:true},{legacy:true},dose,'load'],
+ ['legacy without a target is reference-only for a modern gym programme',{legacy:true},{legacy:true},dose,'reference'],
  ['fatigue after an incomparable attempt',{dose:{reps:'8-12'}},{fatigue:'high'},dose,'recover'],
  ['hard after an incomparable attempt',{dose:{reps:'8-12'}},{feel:'hard'},dose,'recover'],
  ['skip cannot be credited',{skipEvents:[{k,reason:'pain'}],dose:{reps:'8-12'}},{},dose,'reference'],
@@ -44,7 +44,9 @@ for(const [name,a,b,wanted,state,changed] of list){
  if(changed)assert.equal(actual.doseChanged,true,name);
  assert.equal(JSON.stringify(d),snapshot,name);
 }
+d.history=[row(10,{legacy:true}),row(3,{legacy:true})];
+assert.equal(c.strideProgressionDecision(k,dose,t,gym,null).state,'load','legacy non-program context remains compatible');
 d.history=[row(10,{dose:{reps:'8-12'}}),row(3)];fatigue=true;
 assert.equal(c.strideProgressionDecision(k,dose,t,gym,p).state,'recover');fatigue=false;
 safe=false;assert.equal(c.strideProgressionDecision(k,dose,t,gym,p).state,'unavailable');
-console.log('Coach comparaison : 14 cas de prescriptions passées et de priorité sécurité.');
+console.log('Coach comparaison : 15 cas de prescriptions passées et de priorité sécurité.');

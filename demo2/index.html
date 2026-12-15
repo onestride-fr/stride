@@ -2858,7 +2858,7 @@ function strideEstimateTarget(spec,requested){
  return {target,planned,short:Math.max(0,target-planned)};
 }
 /* Coach update: programme dates and perceived effort no longer force a lower dose. */
-const strideCoachRevision='0.3.124';
+const strideCoachRevision='0.3.125';
 // The saved 0.3-series contract uses one bounded check. Each feature
 // retains its first supported revision; future minor series need review.
 function strideHasModernCoachRules(revision,firstPatch=0){
@@ -4452,13 +4452,35 @@ function strideProgressionDecision(k,dose,now=Date.now(),gym=gymName(),program=n
  }
  if(doseChanged)return {state:'reference',doseChanged:true};
  if(unknownAssistance)return {state:'reference'};
+ // An adult gym hypertrophy cue must not inherit momentum from another
+ // plan, an old goal, an unknown prescription, or a gap at this exercise.
+ const continuity=!!program?.id&&!program.onceKind&&!program.trial&&!assisted&&
+   ['muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(program.focus)&&
+   !program.secondary?.includes('strength')&&!d.active&&!strideAtHome()&&!strideJunior();
+ const continuitySince=continuity?Math.max(Number(program.started)||0,Number(program.strideVolumeGoalChangedAt)||0):0;
+ const changedRest=h=>Number.isInteger(dose.rest)&&Number.isInteger(h.originalPrescription?.[k]?.rest)&&dose.rest!==h.originalPrescription[k].rest;
+ if(continuity){
+  if(recent.some(({h})=>h.programId!==program.id||(h.end||h.start)<continuitySince||
+     !Number.isInteger(h.originalPrescription?.[k]?.sets)||!range(h.originalPrescription?.[k]?.reps)))
+   return {state:'reference',trainingContextChanged:true};
+  if(recent.some(({h})=>changedRest(h)))return {state:'reference',recoveryPrescriptionChanged:true};
+  const ts=recent.map(({h})=>h.end||h.start);
+  if(now-ts.at(-1)>14*86400000||ts[1]-ts[0]>14*86400000)return {state:'return_to_anchor'};
+ }
  const [a,b]=profiles;
  if(a.kg!==b.kg||a.min<low||b.min<low||a.max>high||b.max>high)return {state:'reference'};
  if(b.min<a.min)return {state:'maintain'};
  if(a.min===high&&b.min===high&&a.allEasy&&b.allEasy&&b.kg>0)return holdForSport?{state:'hold_external'}:{state:assisted?'less_assistance':'load',kg:b.kg};
  if(b.min<high){
   const stable=program?.id&&strideStableRepEvidence(program,k,now,gym,sets,strideDosePerSide(dose),{low,high});
-  if(stable)return {state:'stable_reps',minimum:stable.minimum,days:stable.days};
+  // Old-goal or pre-hiatus logs cannot explain a plateau in the new context.
+  // This is a cue-specific evidence check; the separate volume calculator is unchanged.
+  const stableAttempts=continuity&&stable?strideRecentAttemptDays(k,now,4):[];
+  const recentStableTimes=stableAttempts.map(({h})=>h.end||h.start);
+  const stableInContext=!continuity||!stable||recentStableTimes.length===4&&
+   !stableAttempts.some(({h})=>changedRest(h))&&
+   recentStableTimes.every((at,i)=>at>=continuitySince&&(!i||at-recentStableTimes[i-1]<=14*86400000));
+  if(stable&&stableInContext)return {state:'stable_reps',minimum:stable.minimum,days:stable.days};
   return holdForSport?{state:'hold_external'}:{state:'reps',target:b.min+1};
  }
  return {state:'maintain'};
@@ -4503,6 +4525,9 @@ function strideProgressionCue(p,k,dose){
  const step=strideProgressionDecision(k,dose,now,gymName(),p,events);
  if(step.state==='unavailable')return '';
  if(step.state==='recover')return 'Pas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire.';
+ if(step.state==='return_to_anchor')return 'Après cette pause sur ce mouvement, retrouve la même technique avec une charge que tu maîtrises. On réévalue après deux passages rapprochés et comparables.';
+ if(step.state==='reference'&&step.recoveryPrescriptionChanged)return 'Le temps de repos prévu a changé sur ce mouvement. Retrouve tes repères avec ta charge habituelle si elle reste maîtrisée.';
+ if(step.state==='reference'&&step.trainingContextChanged)return 'Prends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.';
  if(step.state==='hold_external')return 'Tu as noté une activité difficile qui sollicitait déjà cette zone. Garde ton repère aujourd’hui ; tu pourras progresser lors d’une séance où tu te sens prêt.';
  if(!d.active&&p===d.program&&(step.state==='reps'||step.state==='load')){
   const last=strideRecentAttemptDays(k,now,1)[0]?.h;
