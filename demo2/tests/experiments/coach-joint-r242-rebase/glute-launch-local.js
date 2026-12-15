@@ -52,7 +52,7 @@ function take(req,mins,p){
  const sameDay=new Date(Date.now()).toDateString()===new Date(r.slots[req.i]).toDateString();
  if(!sameDay){current=null;record=null;return null;}
  const fresh=window.qaGlute.packet(d,mins,Date.now(),{ids,doses,sameExisting:unchanged});
- if(!fresh?.valid||fresh.supplemental||!identical(viewSpec(fresh),viewSpec(s))){current=null;record=null;window.qaGluteNativeDifference={expected:viewSpec(s),fresh:viewSpec(fresh),reason:fresh?.reason};return null;}
+ if(!fresh?.valid||fresh.supplemental||!identical(viewSpec(fresh),viewSpec(s))){current=null;record=null;window.qaGluteNativeDifference={expectedPlan:s.plan,freshPlan:fresh?.plan,reason:fresh?.reason,expectedRemaining:s.remaining,freshRemaining:fresh?.remaining,changedDose:[...new Set([...s.plan,...(fresh?.plan||[])])].filter(k=>!identical(dose(s,k),dose(fresh,k))).map(k=>[k,dose(s,k),dose(fresh,k)]),changedGuide:s.plan.filter(k=>s.details[k]?.intensity!==fresh?.details?.[k]?.intensity)};return null;}
  r.next++;
  current=null;return fresh;
 }
