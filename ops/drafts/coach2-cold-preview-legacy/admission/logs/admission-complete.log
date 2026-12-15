@@ -1,0 +1,14 @@
+genuine SW takeover and offline cached HTML stride-demo-current-v1.0.185-r238-legacy-cold-admission-local-catalogue-5 a4a4cb2315a9e947c4f106317c2fbbd247efb7c04ea56e425c359f990b5d0d42
+legacy active resume and storage unchanged; no backfill
+genuine SW takeover and offline cached HTML stride-demo-current-v1.0.185-r238-catalogue-5 7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8
+exact stock rollback with legacy active and missing fields intact
+genuine SW takeover and offline cached HTML stride-demo-current-v1.0.185-r238-legacy-cold-admission-local-catalogue-5 a4a4cb2315a9e947c4f106317c2fbbd247efb7c04ea56e425c359f990b5d0d42
+real offline validation exactly once 13 logs; previous entry unaffected; candidate offline reload retained new valid entry
+{"mode": {"m": "sessions_object"}, "open": false, "unchanged": true, "warning": ["Séance non disponibleLe journal de ce programme est illisible. Tes données sont conservées et la séance n’a pas démarré.Vérifier mes objectifsVérifier ma salleFermer"], "errors": []}
+{"mode": {"m": "sessions_string"}, "open": false, "unchanged": true, "warning": [], "errors": ["sessions.slice(...).map is not a function"]}
+{"mode": {"m": "changes_string"}, "open": false, "unchanged": true, "warning": ["Séance non disponibleLe journal de ce programme est illisible. Tes données sont conservées et la séance n’a pas démarré.Vérifier mes objectifsVérifier ma salleFermer"], "errors": []}
+{"mode": {"m": "partial_object"}, "open": false, "unchanged": true, "warning": ["Séance non disponibleLe journal de ce programme est illisible. Tes données sont conservées et la séance n’a pas démarré.Vérifier mes objectifsVérifier ma salleFermer"], "errors": []}
+{"mode": {"m": "partial_string"}, "open": true, "unchanged": true, "warning": [], "errors": []}
+{"mode": {"phase": 1}, "open": true, "unchanged": true, "warning": [], "errors": []}
+{"mode": {"phase": 1, "m": "missing"}, "open": false, "unchanged": true, "warning": [], "errors": ["Cannot read properties of undefined (reading 'slice')"]}
+ADMISSION BLOCKED 2 cold corrupted cases
