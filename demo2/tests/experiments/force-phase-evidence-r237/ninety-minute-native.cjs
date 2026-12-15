@@ -54,6 +54,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const snapshot=()=>JSON.stringify([d.program,d.history,d.active]);
  const sideproof={};
  for(const f of fixtures){
+  for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
+  alerts.length=0;
   const p={id:'force-fictif-'+f.id,name:'Cycle Force fictif',focus:'strength',secondary:f.secondary,frequency:4,strideWeekdays:[...f.days],
    weeks:4,completed:0,total:16,created:t0-2*day,started:t0-2*day,sessions:[],changes:[]};
   d={name:'Profil fictif Force',history:[],programHistory:[],health:[],photos:[],settings:{},active:null,focus:p.focus,secondary:p.secondary,
