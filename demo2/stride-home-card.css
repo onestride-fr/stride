@@ -1,0 +1,47 @@
+/* STRIDE Lab V1.81: approved wide treatment, home card only. */
+/* Anchor the back-layer fade to the real 100% label. */
+.lab-meter-probe {
+  position:absolute!important;visibility:hidden!important;
+  pointer-events:none;white-space:nowrap;width:max-content;
+}
+.routehome .stridepower[data-wide-meter] .powerfill {
+  --from:var(--meter-fade-from,29%);
+  --to:var(--meter-fade-to,45%);
+  --length:calc(var(--to) - var(--from));
+  --under-art-feather:linear-gradient(90deg,
+    #000 0% var(--from),
+    rgb(0 0 0 / 90%) calc(var(--from) + .18 * var(--length)),
+    rgb(0 0 0 / 67%) calc(var(--from) + .36 * var(--length)),
+    rgb(0 0 0 / 35%) calc(var(--from) + .60 * var(--length)),
+    rgb(0 0 0 / 8%) calc(var(--from) + .84 * var(--length)),
+    transparent var(--to));
+  -webkit-mask-image:var(--under-art-feather);
+  mask-image:var(--under-art-feather);
+}
+
+.routehome .stridepower .lab-wide-art {display:none}
+.routehome .stridepower[data-wide-art="ready"] .powerart {visibility:hidden}
+/* This wide series already contains its dragon. Leave the legacy overlay
+   visible in all comparison modes and until the wide art has decoded. */
+.routehome .stridepower[data-wide-art="ready"][data-wide-baked-dragon] .stride-roster-overlay {visibility:hidden}
+
+.routehome .stridepower[data-wide-art="ready"] .lab-wide-art {
+  display:block;position:absolute;inset:auto 0 0 auto;
+  width:min(82cqw,150cqh);height:100%;
+  object-fit:contain;object-position:right bottom;z-index:-1;
+  transform:scale(var(--lab-camera-scale,1));
+  transform-origin:var(--lab-camera-x,50%) var(--lab-camera-y,0%);
+  --wide-edge:linear-gradient(90deg,transparent 1%,#0004 10%,#000d 20%,#000 29%);
+  -webkit-mask-image:var(--wide-edge);mask-image:var(--wide-edge);
+}
+.routehome .stridepower[data-wide-art="ready"] :is(.powertag,.powersub,.powerstage) {
+  text-shadow:0 1px 5px #06120b,0 1px 10px #06120b;
+}
+
+/* Sweep across the visible fill, not across the whole card. At 100% the
+   original glyph anchors still apply, with the illustration above the fill. */
+.routehome .stridepower[data-wide-meter] .powerfill {
+  --from:calc(var(--meter-fade-from,29%) * var(--lab-meter-progress,0));
+  --to:calc(var(--meter-fade-to,45%) * var(--lab-meter-progress,0));
+}
+.routehome .stridepower[data-wide-meter] .poweredge {display:none}

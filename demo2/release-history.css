@@ -1,0 +1,17 @@
+.stride-history-hero{margin:10px 0;padding:14px 12px;border-radius:14px;border:1px solid var(--stride-border,#49515d);background:var(--stride-card,#24352e);border-inline-start:4px solid var(--accent,#79bba4)}
+.stride-history-hero h3{margin:0 0 5px;font-size:1.28rem;line-height:1.2}
+.stride-history-hero p,.stride-history-count,.stride-history-note{margin:4px 0 8px;color:var(--stride-muted,#b5c6bf);font-size:.84rem;line-height:1.45}
+.stride-history-current{padding-inline:10px;border:1px solid var(--stride-border,#49515d);border-radius:11px;background:var(--stride-surface,#1b2320)}
+.stride-history-card summary b{margin-inline-end:8px}
+.stride-history-card time,.stride-history-source{font-size:.75rem;color:var(--stride-muted,#b5c6bf)}
+.stride-history-source{display:block;margin-bottom:8px}
+.stride-history-badge{display:inline-block;border:1px solid var(--accent,#79bba4);border-radius:20px;padding:2px 8px;font-size:.73rem;color:var(--stride-highlight,#a8d7c6);line-height:1.25}
+.stride-history-controls{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.stride-history-controls input,.stride-history-controls button{flex:1 1 124px;min-width:0;margin:0;min-height:44px}
+.stride-history-controls input{font-size:16px}
+.stride-history-controls button{font-size:.8rem;padding:6px}
+.stride-history-list{border-inline-start:2px solid var(--stride-border,#49515d);padding-inline-start:12px;margin:8px 0}
+.stride-history-list .stride-history-card summary{min-height:44px}
+.stride-history-chapter{margin:16px 0 4px;color:var(--stride-highlight,#a8d7c6);font-size:.9rem}
+.stride-history-more{width:100%;margin-bottom:8px}
+.stride-history-more[hidden]{display:none}

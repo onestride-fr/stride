@@ -1,0 +1,42 @@
+{
+  "purple_male": {
+    "x": 0,
+    "y": 1,
+    "w": 34,
+    "src": "male-dragon-purple.webp",
+    "opacity": 0.94,
+    "blend": "normal"
+  },
+  "blue_male": {
+    "x": 1,
+    "y": 5,
+    "w": 41,
+    "src": "male-dragon-blue.webp",
+    "opacity": 0.94,
+    "blend": "normal"
+  },
+  "pink_male": {
+    "x": 1,
+    "y": 4,
+    "w": 40,
+    "src": "male-dragon-pink.webp",
+    "opacity": 0.94,
+    "blend": "normal"
+  },
+  "yellow_male": {
+    "x": 0,
+    "y": 4,
+    "w": 41,
+    "src": "male-dragon-yellow.webp",
+    "opacity": 0.9,
+    "blend": "normal"
+  },
+  "orange_male": {
+    "x": 0,
+    "y": 4,
+    "w": 39,
+    "src": "male-dragon-orange.webp",
+    "opacity": 0.91,
+    "blend": "normal"
+  }
+}

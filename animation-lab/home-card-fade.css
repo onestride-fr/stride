@@ -1,0 +1,120 @@
+/* The original comparison: widen the transparent feather without changing the box. */
+.routehome .stridepower[data-fade="soft"] {
+  --stride-art-fade: linear-gradient(90deg,
+    transparent 0% 3%, rgb(0 0 0 / 3%) 7%, rgb(0 0 0 / 14%) 12%,
+    rgb(0 0 0 / 40%) 18%, rgb(0 0 0 / 69%) 24%,
+    rgb(0 0 0 / 91%) 30%, #000 36%);
+}
+.routehome .stridepower[data-fade="soft"] :is(.powerart, .stride-roster-overlay, .stride-power-aura) {
+  -webkit-mask-image: var(--stride-art-fade);
+  mask-image: var(--stride-art-fade);
+}
+
+/* Reconcile the two backdrops without drawing a second portrait or touching
+   the source image, its mask, the dragon overlays, or the progression fill. */
+.routehome .stridepower .lab-card-backdrop {
+  display:none;
+  position:absolute;inset:0 0 0 auto;
+  width:min(62cqw,100cqh);height:100%;
+  z-index:-1;pointer-events:none;
+}
+.routehome .stridepower[data-fade="backdrop"] .lab-card-backdrop {display:block}
+.routehome .stridepower .lab-card-backdrop::before {
+  content:"";
+  position:absolute;top:0;bottom:0;left:-32%;width:65%;
+  background:var(--lab-edge-colors,transparent);
+  --lab-backdrop-feather:linear-gradient(90deg,transparent 0%,#0004 19%,#000b 33%,#000 55%,#000c 73%,#0004 88%,transparent);
+  -webkit-mask-image:var(--lab-backdrop-feather);
+  mask-image:var(--lab-backdrop-feather);
+}
+
+/* Cross-fade at the actual left edge of the artwork, which changes on
+   compact phones. Keep the colour behind the picture, fading it out
+   while the picture fades in. No copy, filter or resizing of the art. */
+.routehome .stridepower:is([data-fade="cross"],[data-fade="cutout"]) {
+  --art-start: max(38%, calc(100% - 100cqh));
+  --meter-feather:linear-gradient(90deg,
+    #000 0% calc(var(--art-start) - 18cqh),
+    rgb(0 0 0 / 94%) calc(var(--art-start) - 9cqh),
+    rgb(0 0 0 / 79%) var(--art-start),
+    rgb(0 0 0 / 63%) calc(var(--art-start) + 5cqh),
+    rgb(0 0 0 / 43%) calc(var(--art-start) + 10cqh),
+    rgb(0 0 0 / 22%) calc(var(--art-start) + 15cqh),
+    rgb(0 0 0 / 6%) calc(var(--art-start) + 20cqh),
+    transparent calc(var(--art-start) + 25cqh));
+  --portrait-feather:linear-gradient(90deg,
+    transparent 0%,rgb(0 0 0 / 5%) 3cqh,
+    rgb(0 0 0 / 25%) 7cqh,rgb(0 0 0 / 55%) 11cqh,
+    rgb(0 0 0 / 81%) 15cqh,rgb(0 0 0 / 96%) 19cqh,#000 22cqh);
+}
+.routehome .stridepower:is([data-fade="cross"],[data-fade="cutout"]) .powerfill {
+  -webkit-mask-image:var(--meter-feather);
+  mask-image:var(--meter-feather);
+}
+.routehome .stridepower[data-fade="cross"] .powerart {
+  -webkit-mask-image:var(--portrait-feather);
+  mask-image:var(--portrait-feather);
+}
+
+/* The actual illustration remains in front of the progress colour.
+   The mask follows colour/contrast at its left edge, not a straight wipe. */
+.routehome .stridepower[data-fade="cutout"] .poweredge {z-index:-2}
+.routehome .stridepower[data-fade="cutout"] .powerart {
+  -webkit-mask:var(--art-cutout, var(--portrait-feather)) right bottom / contain no-repeat;
+  mask:var(--art-cutout, var(--portrait-feather)) right bottom / contain no-repeat;
+}
+
+/* Anchor the back-layer fade to the real 100% label. */
+.lab-meter-probe {
+  position:absolute!important;visibility:hidden!important;
+  pointer-events:none;white-space:nowrap;width:max-content;
+}
+.routehome .stridepower[data-fade="cutout"] .powerfill {
+  --from:var(--meter-fade-from,29%);
+  --to:var(--meter-fade-to,45%);
+  --length:calc(var(--to) - var(--from));
+  --under-art-feather:linear-gradient(90deg,
+    #000 0% var(--from),
+    rgb(0 0 0 / 90%) calc(var(--from) + .18 * var(--length)),
+    rgb(0 0 0 / 67%) calc(var(--from) + .36 * var(--length)),
+    rgb(0 0 0 / 35%) calc(var(--from) + .60 * var(--length)),
+    rgb(0 0 0 / 8%) calc(var(--from) + .84 * var(--length)),
+    transparent var(--to));
+  -webkit-mask-image:var(--under-art-feather);
+  mask-image:var(--under-art-feather);
+}
+
+.routehome .stridepower .lab-emerald-flashes {
+  position:absolute;inset:0 0 0 auto;
+  width:min(62cqw,100cqh);height:100%;
+  overflow:visible;pointer-events:none;z-index:-1;
+}
+
+/* Optional landscape image. Separate from the progression fill and only
+   used on the 100% Émeraude sample once it has decoded. */
+.routehome .stridepower .lab-wide-art {display:none}
+.routehome .stridepower[data-wide-art="ready"] .powerart {visibility:hidden}
+/* This wide series already contains its dragon. Leave the legacy overlay
+   visible in all comparison modes and until the wide art has decoded. */
+.routehome .stridepower[data-wide-art="ready"][data-wide-baked-dragon] .stride-roster-overlay {visibility:hidden}
+
+.routehome .stridepower[data-wide-art="ready"] .lab-wide-art {
+  display:block;position:absolute;inset:auto 0 0 auto;
+  width:min(82cqw,150cqh);height:100%;
+  object-fit:contain;object-position:right bottom;z-index:-1;
+  transform:scale(var(--lab-camera-scale,1));
+  transform-origin:var(--lab-camera-x,50%) var(--lab-camera-y,0%);
+  --wide-edge:linear-gradient(90deg,transparent 1%,#0004 10%,#000d 20%,#000 29%);
+  -webkit-mask-image:var(--wide-edge);mask-image:var(--wide-edge);
+}
+.routehome .stridepower[data-wide-art="ready"] :is(.powertag,.powersub,.powerstage) {
+  text-shadow:0 1px 5px #06120b,0 1px 10px #06120b;
+}
+
+/* Sweep across the visible fill, not across the whole card. At 100% the
+   original glyph anchors still apply, with the illustration above the fill. */
+.routehome .stridepower[data-fade="cutout"][data-wide-meter] .powerfill {
+  --from:calc(var(--meter-fade-from,29%) * var(--lab-meter-progress,0));
+  --to:calc(var(--meter-fade-to,45%) * var(--lab-meter-progress,0));
+}
+.routehome .stridepower[data-wide-meter] .poweredge {display:none}

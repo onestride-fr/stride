@@ -1,0 +1,190 @@
+{
+  "base": "53a581f38b57269c027d56f2021e5935585e775d",
+  "stagedSha256": "e5fb1f5028bc866604d7eeb2f8ac7fc204329a974fd76eab3ce1ca08c3dc8220",
+  "mandatoryTestGroups": 8,
+  "lower": {
+    "total": 432,
+    "changes": 30
+  },
+  "glutes": {
+    "situations": 168,
+    "slots": 420,
+    "actuals": 84,
+    "changed": [
+      {
+        "level": "beginner",
+        "target": 25,
+        "before": [
+          "bike",
+          "lat",
+          "press",
+          "hip"
+        ],
+        "after": [
+          "bike",
+          "lat",
+          "hip",
+          "leg"
+        ],
+        "minutes": 21,
+        "sets": [
+          1,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "regular",
+        "target": 30,
+        "before": [
+          "bike",
+          "lat",
+          "press",
+          "hip"
+        ],
+        "after": [
+          "bike",
+          "lat",
+          "hip",
+          "leg"
+        ],
+        "minutes": 30,
+        "sets": [
+          1,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "level": "regular",
+        "target": 35,
+        "before": [
+          "bike",
+          "lat",
+          "press",
+          "hip"
+        ],
+        "after": [
+          "bike",
+          "lat",
+          "hip",
+          "leg"
+        ],
+        "minutes": 30,
+        "sets": [
+          1,
+          3,
+          3,
+          3
+        ]
+      }
+    ],
+    "changedActual": [
+      {
+        "level": "beginner",
+        "target": 25,
+        "before": [
+          "bike",
+          "lat",
+          "press",
+          "hip"
+        ],
+        "after": [
+          "bike",
+          "lat",
+          "hip",
+          "leg"
+        ]
+      },
+      {
+        "level": "regular",
+        "target": 30,
+        "before": [
+          "bike",
+          "lat",
+          "press",
+          "hip"
+        ],
+        "after": [
+          "bike",
+          "lat",
+          "hip",
+          "leg"
+        ]
+      },
+      {
+        "level": "regular",
+        "target": 35,
+        "before": [
+          "bike",
+          "lat",
+          "press",
+          "hip"
+        ],
+        "after": [
+          "bike",
+          "lat",
+          "hip",
+          "leg"
+        ]
+      }
+    ]
+  },
+  "launches": [
+    {
+      "tag": "glutes-beginner",
+      "target": 25,
+      "kind": "fullB",
+      "plan": [
+        "bike",
+        "lat",
+        "hip",
+        "leg"
+      ],
+      "completed": 1,
+      "historyIntact": true
+    },
+    {
+      "tag": "glutes-regular",
+      "target": 30,
+      "kind": "fullB",
+      "plan": [
+        "bike",
+        "lat",
+        "hip",
+        "leg"
+      ],
+      "completed": 1,
+      "historyIntact": true
+    },
+    {
+      "tag": "muscle-regular",
+      "target": 30,
+      "kind": "lowerB",
+      "plan": [
+        "bike",
+        "leg",
+        "legext",
+        "calf"
+      ],
+      "completed": 7,
+      "historyIntact": true
+    },
+    {
+      "tag": "muscle-advanced",
+      "target": 45,
+      "kind": "lowerB",
+      "plan": [
+        "bike",
+        "leg",
+        "legext",
+        "calf",
+        "ham"
+      ],
+      "completed": 7,
+      "historyIntact": true
+    }
+  ]
+}

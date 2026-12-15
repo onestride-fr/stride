@@ -1,0 +1,141 @@
+name: Publier STRIDE
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: stride-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Lire la source STRIDE
+        uses: actions/checkout@v6
+        with:
+          path: source
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Vérifier la version du catalogue d’animations
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          cd source
+          if [[ -z "${BEFORE}" ]]; then BEFORE="$(git rev-parse HEAD^)"; fi
+          if [[ ! "${BEFORE}" =~ ^0+$ ]] && ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "${BEFORE}"
+          fi
+          python3 .github/check-lab-animation-version.py "${BEFORE}"
+      - name: Préparer GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Copier uniquement les fichiers du site en production
+        run: |
+          set -euo pipefail
+          ref="$(git -C source rev-parse HEAD)"
+          mkdir site
+          git -C source archive --format=tar HEAD index.html STRIDE_Transformations.html demo2 animation-lab | tar -xf - -C site
+          rm -rf site/demo2/tests
+          python3 source/ops/build-stride-demo-catalogue.py site/demo2
+          python3 source/ops/build-stride-lab-cards.py site/demo2 site/animation-lab
+          if [[ -f source/ops/stride-official-source.txt ]]; then
+            official="$(tr -d '[:space:]' < source/ops/stride-official-source.txt)"
+            [[ "${official}" =~ ^[0-9a-f]{40}$ ]]
+            if ! git -C source cat-file -e "${official}^{commit}" 2>/dev/null; then
+              git -C source fetch --no-tags --depth=1 origin "${official}"
+            fi
+            mkdir official-source
+            git -C source archive --format=tar "${official}" demo2 | tar -xf - -C official-source
+            python3 source/ops/build-stride-official.py official-source/demo2 site/app --icon source/ops/official-icons
+            printf '%s\n' "${official}" > site/app/BUILD.txt
+          fi
+          sed -i 's|coach-demo2-|stride-demo-current-|g' site/demo2/sw.js
+          sed -i 's|stride-lab-offline-|stride-lab-current-offline-|g' site/animation-lab/sw.js
+          printf '%s\n' "$ref" > site/BUILD.txt
+          touch site/.nojekyll
+          PYTHONPATH=source/ops python3 - <<'PY'
+          from pathlib import Path
+          from stride_catalogue_build import catalogue_script
+          demo=Path("site/demo2")
+          official=Path("site/app")
+          for path,edition,gyms,equipment,reviews in [
+              (demo,"demo","demo_gyms","demo_equipment","stride_demo_catalogue_reviews"),
+              (official,"official","stride_v1_gyms","stride_v1_equipment","stride_v1_catalogue_reviews"),
+          ]:
+              if not path.is_dir():
+                  continue
+              html=(path/"index.html").read_text()
+              assert (path/"stride-gym-reports.js").read_text()==catalogue_script(edition), edition
+              assert all(f"gymAPI('{route}" in html for route in [gyms+"?",equipment+"?","rpc/"+reviews]),edition
+              assert "strideReportAbsenceDialog(gym,equipment,a);" in html, edition
+              wrong="stride_v1_catalogue" if edition=="demo" else "stride_demo_catalogue"
+              assert wrong not in html, edition
+          if official.is_dir():
+              script_demo=(demo/"stride-gym-reports.js").read_text().replace("stride_demo_catalogue_change","stride_v1_catalogue_change").replace("stride-demo-catalogue-contribution-v1","stride-officiel-catalogue-contribution-v1")
+              assert script_demo==(official/"stride-gym-reports.js").read_text(),"Diverging catalogue implementations"
+          PY
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          lab=Path("site/animation-lab")
+          manifest=json.loads((lab/"assets/manifest.json").read_text())
+          assert manifest["schema"]=="stride-animation-lab-manifest-1"
+          ids=set()
+          for c in manifest["clips"]:
+              assert c["id"] not in ids
+              ids.add(c["id"])
+              p=lab/c["href"]
+              assert p.parent == lab/"assets"
+              v=json.loads(p.read_bytes())
+              assert (c["id"],c["revision"])==(v["id"],v["revision"])
+              assert hashlib.sha256(v["src"].encode()).hexdigest()==c["hash"]
+          for name in ("demo2","animation-lab","app"):
+              if name=="app" and not Path("site/app").is_dir():
+                  continue
+              p=Path("site")/name
+              w=json.loads((p/"manifest.webmanifest").read_text())
+              assert w["start_url"]==w["scope"]=="./"
+              for i in w["icons"]:
+                  assert (p/i["src"]).is_file()
+          d=Path("site/demo2")
+          assert 'content="'+(d/"VERSION").read_text().strip()+'"' in (d/"index.html").read_text()
+          print(len(ids), "candidats, intégrité du manifeste et fichiers installables vérifiés")
+          PY
+      - name: Tests rapides du Coach Démo
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${BEFORE}" && ! "${BEFORE}" =~ ^0+$ ]] && git -C source cat-file -e "${BEFORE}^{commit}" 2>/dev/null && git -C source diff --quiet "${BEFORE}" HEAD -- demo2/ .github/workflows/pages.yml; then
+            echo "Pas de changement Démo."
+            exit 0
+          fi
+          node source/demo2/tests/coach-safety.cjs site/demo2
+          node source/demo2/tests/coach-progression.cjs site/demo2
+          node source/demo2/tests/coach-force.cjs site/demo2
+          node source/demo2/tests/coach-force-rotation.cjs site/demo2
+          node source/demo2/tests/coach-complementary-phase.cjs site/demo2
+          node --test source/demo2/tests/coach-local-consolidation.cjs
+          node --test source/demo2/tests/coach-resistance-experience.cjs
+          node --test source/demo2/tests/coach-gym-intro.cjs
+      - name: Charger le site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+          retention-days: 1
+          name: stride-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Attendre la disponibilité du paquet
+        run: sleep 15
+      - name: Publier le site
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: stride-pages-${{ github.run_id }}-${{ github.run_attempt }}

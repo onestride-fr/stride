@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="white" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 0 10 0 -.19" result="cool"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 4 0 -1.32" result="light"/>
+    <feComposite in="cool" in2="light" operator="in" result="weight"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 1.15 0 0  0 0 1.15 0 0  0 0 1.15 0 0  0 0 0 1 0" result="white"/>
+    <feComposite in="white" in2="weight" operator="in" result="whiteLight"/>
+    <feComposite in="whiteLight" in2="SourceGraphic" operator="over"/>
+  </filter>
+</svg>

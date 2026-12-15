@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-15T09:35:00Z",
+  "rows": [
+    {
+      "id": 1,
+      "title": "Sauvegarde des données utilisateur",
+      "percent": null,
+      "built": "Couverture de l’export JSON local comparée à celle du module pilote de sauvegarde.",
+      "live": "Export et restauration locale vérifiés sur la Démo 1.0.166. Pilote cloud non activé sur la Démo.",
+      "tests": "420 séances fictives avec mesures, journal, programme et séance entamée conservés dans le fichier local. Limite de 220 000 octets UTF-8 vérifiée séparément pour le pilote, sans réseau.",
+      "next": "Vérifier la couverture des données dans un format compatible et tester le changement d’appareil. Les photos restent sur l’appareil, hors sauvegarde cloud.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 2,
+      "title": "Protection contre les pertes de données",
+      "percent": null,
+      "built": "La restauration conserve les données précédentes si l’enregistrement échoue. Une séance reprise peut se terminer même si une ancienne séance n’a pas de bilan. Les anciens bilans manquants ne bloquent plus le lancement après restauration.",
+      "live": "Démo 1.0.179 : une sauvegarde JSON avec un journal ou une séance incompatibles est refusée avant écriture. Correctif conservé en 1.0.180. Officielle inchangée.",
+      "tests": "Neuf cas d’import dans Chromium : six sauvegardes incompatibles refusées et trois valides chargées, sur données fictives.",
+      "next": "Tester les autres interruptions, puis la restauration lors d’un changement d’appareil.",
+      "blocker": "Aucun blocage confirmé pour ce correctif."
+    },
+    {
+      "id": 3,
+      "title": "Gestion des profils",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Démo 1.0.179 : un import multiple refuse le fichier incompatible sans modifier le profil préexistant.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Étendre la vérification à la synchronisation connectée et aux appareils physiques.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 4,
+      "title": "Synchronisation multiappareil",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Tester les conflits, les doublons, la reconnexion et la conservation des séances en cours.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 5,
+      "title": "Journal d’entraînement",
+      "percent": null,
+      "built": "Correction de la clôture d’une séance reprise avec un ancien historique.",
+      "live": "Vérifié en Démo 1.0.173 r226.",
+      "tests": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement. Clôture et rechargement rejoués sur la Démo 1.0.176, sans doublon ni perte de séries.",
+      "next": "Vérifier davantage de statuts, les séances ponctuelles et partagées ainsi que les filtres.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 6,
+      "title": "Statistiques et santé",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier les volumes, les charges et contrepoids d’assistance. Améliorer les périodes et comparaisons de mesures.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 7,
+      "title": "Ergonomie générale",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Revoir les écrans et parcours sans dégrader les éléments validés.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 8,
+      "title": "Compatibilité mobile",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier iPhone, Android, tablettes, portrait, paysage, navigateur et application web installée. Distinguer émulation et appareils réels.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 9,
+      "title": "Fonctionnement hors ligne",
+      "percent": null,
+      "built": "Parcours de restauration locale vérifié sans réseau après mise à jour.",
+      "live": "Restauration locale corrigée sur la Démo 1.0.165 r218.",
+      "tests": "Redémarrage hors ligne et retour à la version précédente vérifiés en navigateur isolé.",
+      "next": "Tester la séance complète, la resynchronisation et les appareils physiques.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 10,
+      "title": "Performances",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Mesurer le démarrage, la fluidité et la taille des ressources avec des historiques fictifs étoffés.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 11,
+      "title": "Sécurité et confidentialité",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier la protection des données et la séparation des accès uniquement dans des environnements de test autorisés.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 12,
+      "title": "Gestion des salles et des équipements",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Vérifier le catalogue partagé, les doublons, les inventaires et la disponibilité du matériel.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 13,
+      "title": "Architecture et maintenabilité",
+      "percent": null,
+      "built": "Pas de réalisation vérifiée dans ce suivi.",
+      "live": "Aucune livraison attribuée à ce chapitre.",
+      "tests": "Aucun résultat publié dans ce suivi.",
+      "next": "Séparer progressivement interface, stockage, synchronisation, journal et statistiques, sans réécriture complète.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 14,
+      "title": "Tests et non-régressions",
+      "percent": null,
+      "built": "Tests ciblés de restauration, reprise et clôture ajoutés au dépôt.",
+      "live": "La correction de reprise est vérifiée sur la Démo 1.0.173 ; les tests ne sont pas un mode visible dans l’application.",
+      "tests": "Correctifs de restauration et de reprise rejoués sur les fichiers publics avec profils fictifs. Aucun verdict sur la synchronisation multiappareil.",
+      "next": "Étendre ces vérifications aux autres interactions et aux appareils physiques.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    },
+    {
+      "id": 15,
+      "title": "Organisation et livraison",
+      "percent": null,
+      "built": "Tableau distinct de 15 chapitres et premier lot de fiabilité vérifié.",
+      "live": "Les correctifs récents de restauration sont publiés uniquement sur la Démo.",
+      "tests": "Build et ressources publiques comparés. Retour en arrière vérifié en environnement isolé.",
+      "next": "Maintenir ce suivi séparé du Coach et distinguer tests navigateur et appareils physiques.",
+      "blocker": "Aucun blocage confirmé dans ce suivi."
+    }
+  ]
+}

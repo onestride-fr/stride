@@ -1,0 +1,44 @@
+{
+  "green_female": {
+    "x": 0.1,
+    "y": 0.6,
+    "w": 30.0,
+    "opacity": 0.9,
+    "src": "female-head-emeraude.webp"
+  },
+  "blue_female": {
+    "x": 0.5,
+    "y": 0.9,
+    "w": 29.0,
+    "opacity": 0.89,
+    "src": "female-head-saphir.webp"
+  },
+  "pink_female": {
+    "x": 0.8,
+    "y": 1.6,
+    "w": 30.0,
+    "opacity": 0.88,
+    "src": "female-head-quartz.webp"
+  },
+  "yellow_female": {
+    "x": 0.4,
+    "y": 1.5,
+    "w": 31.0,
+    "opacity": 0.9,
+    "src": "female-head-or.webp"
+  },
+  "orange_female": {
+    "x": 0.3,
+    "y": 0.8,
+    "w": 27.5,
+    "opacity": 0.88,
+    "src": "female-head-ambre.webp"
+  },
+  "red_female": {
+    "x": 0.4,
+    "y": 1.3,
+    "w": 26.5,
+    "opacity": 0.89,
+    "src": "female-head-rubis.webp"
+  }
+}

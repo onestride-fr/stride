@@ -1,0 +1,156 @@
+/* Spectrolite app palette. Broad view rules precede the approved home/workout
+   art direction below so their original colors remain unchanged. */
+html[data-theme="spectrolite"] {
+ --accent:#9ac1ff;
+ --stride-surface:#191f34;
+ --spec-control:#1b223a;
+ --spec-detail:#242943;
+ --spec-active:#343253;
+ --spec-success:#9be5be;
+ --spec-warning:#ffd998;
+ --spec-danger:#ffadcb;
+ --stride-inventory-selected:#b2b9ff;
+ --stride-inventory-selected-text:#121735;
+ color-scheme:dark;
+ background:#0d101d!important;
+ accent-color:var(--accent);
+}
+html[data-theme="spectrolite"] body {color-scheme:dark;accent-color:var(--accent)}
+html[data-theme="spectrolite"] :is(small,p,.journaldate,.programnumbers em) {color:var(--stride-muted)!important}
+html[data-theme="spectrolite"] :is(textarea,summary,.healthmenu,.programsummary) {
+ background:var(--spec-control)!important;color:var(--stride-ink)!important;border-color:var(--stride-border)!important;
+}
+html[data-theme="spectrolite"] :is(.tag,.eyebrow,.coacheyebrow,.journalprogram,.journalgroup summary span,.welcomeeyebrow,.welcome h1 em,.finishmark,.routefinish>div) {
+ color:var(--stride-highlight)!important;
+}
+html[data-theme="spectrolite"] :is(.routejourney,.routeindex,.routeweight,.sessionhero,.routehealthgrid button,.coach-inline-note,.routepoint i,.journey-step i) {
+ background:var(--stride-card)!important;color:var(--stride-ink)!important;border-color:var(--stride-border)!important;
+}
+html[data-theme="spectrolite"] body dialog:not(#machineviewer):not(#strideLargeViewer) {
+ background:var(--spec-control)!important;color:var(--stride-ink)!important;border-color:var(--stride-border)!important;
+}
+html[data-theme="spectrolite"] :is(a,.stride-gallery-link,.stride-yt-link) {color:var(--stride-highlight)}
+html[data-theme="spectrolite"] :is(button,input,select,textarea,a,summary):focus-visible {
+ outline:2px solid var(--accent);outline-offset:3px;
+}
+html[data-theme="spectrolite"] :is(progress,input[type="checkbox"],input[type="radio"],input[type="range"]) {accent-color:var(--accent)!important}
+html[data-theme="spectrolite"] nav button {
+ background:transparent!important;color:var(--stride-muted)!important;border-color:transparent!important;
+}
+html[data-theme="spectrolite"] nav button.selected {
+ background:#323052!important;color:#d9c8ff!important;
+}
+html[data-theme="spectrolite"] nav button[data-route].selected small {color:#d9c8ff!important}
+html[data-theme="spectrolite"] :is(.stride-home-choice:has(input:checked),.stride-gallery-card.chosen,.journey-step.current,.journey-step.next) {
+ background:var(--spec-active)!important;border-color:var(--accent)!important;
+}
+html[data-theme="spectrolite"] .stride-gallery-grid {--stride-card:#1c2338}
+html[data-theme="spectrolite"] :is(.routepoint,.programnumbers,.routeprogram .programcta,.stride-gallery-footer) {border-color:var(--stride-border)!important}
+html[data-theme="spectrolite"] .routeorbit svg circle {stroke:var(--stride-border)}
+html[data-theme="spectrolite"] .routeorbit svg :is(circle:nth-child(2),path) {stroke:var(--accent)}
+html[data-theme="spectrolite"] :is(.setdots i.current,.setdots i.done,#techdialog .techtabs button[aria-pressed="true"],#techdialog .techtabs button.active) {
+ background:var(--accent)!important;color:#111631!important;border-color:var(--accent)!important;
+}
+html[data-theme="spectrolite"] .routejournal .sessiontile {
+ background:transparent!important;border-color:var(--stride-border)!important;color:var(--stride-ink)!important;
+}
+html[data-theme="spectrolite"] .routejournal .sessiontile * {color:inherit!important}
+html[data-theme="spectrolite"] :is(.journalstatus.complete,.compactjournal .journalstatus.complete,.exercisehistory.journal-complete .journal-exercise-status,.sethistory.journal-complete strong,.journey-step.complete i) {color:var(--spec-success)!important}
+html[data-theme="spectrolite"] :is(.journalstatus.partial,.compactjournal .journalstatus.partial,.exercisehistory.journal-partial .journal-exercise-status,.sethistory.journal-partial strong,.journey-step.partial i) {color:var(--spec-warning)!important}
+html[data-theme="spectrolite"] :is(.journalstatus.cancelled,.compactjournal .journalstatus.cancelled,.exercisehistory.journal-skipped .journal-exercise-status,.sethistory.journal-skipped strong,.journey-step.skipped i,.stride-new-home [role="alert"]) {color:var(--spec-danger)!important}
+html[data-theme="spectrolite"] :is(.routejournal .sessiontile .sessionicon.status-complete,.sessiontile .sessionicon.status-complete) {background:#173a32!important;color:var(--spec-success)!important}
+html[data-theme="spectrolite"] :is(.routejournal .sessiontile .sessionicon.status-partial,.sessiontile .sessionicon.status-partial) {background:#403025!important;color:var(--spec-warning)!important}
+html[data-theme="spectrolite"] :is(.routejournal .sessiontile .sessionicon.status-cancelled,.sessiontile .sessionicon.status-cancelled) {background:#41283f!important;color:var(--spec-danger)!important}
+html[data-theme="spectrolite"] :is(.exercisehistory.journal-unknown .journal-exercise-status,.sethistory.journal-unknown strong) {color:var(--stride-muted)!important}
+html[data-theme="spectrolite"] :is(#healthform .healthstep label,#healthcharts #healthchart,#statpage section,#techdialog .instructioncard,#techdialog .tip,#settingdialog .settingrow,#goaldialog .goalchecks label,.stride-new-home,.stride-new-home .stride-home-choice,.stride-gear-group) {
+ background:var(--stride-surface)!important;color:var(--stride-ink)!important;border-color:var(--stride-border)!important;
+}
+html[data-theme="spectrolite"] :is(#healthform .healthstep label small,#techdialog .instructioncard small,#techdialog .tip small) {color:var(--stride-muted)!important}
+html[data-theme="spectrolite"] :is(.historyline,.sessionmetrics>div,.programweeks div,.programcalendar .currentweek,.goalchip,.legacybox,.weektrack i,.finishmark) {
+ background:var(--spec-detail)!important;color:var(--stride-ink)!important;border-color:var(--stride-border)!important;
+}
+html[data-theme="spectrolite"] :is(.historyvalue>b,.sessionmetrics strong,.sessionhours,.sethistory strong,.programweeks b,.programcalendar span,.weektrack .next,.finishmark,.sessionchevron,.sessionback,.rewarm,.dashhero small,.dashtile span) {
+ color:var(--stride-highlight)!important;
+}
+html[data-theme="spectrolite"] :is(.dashhero,.welcome,.welcomehero,.welcomefeatures span,.restcard .big) {
+ background:var(--stride-surface)!important;color:var(--stride-ink)!important;border-color:var(--stride-border)!important;
+}
+html[data-theme="spectrolite"] :is(.stoplink,.historyline button.trash,#healthbackup>button:nth-of-type(3)) {color:var(--spec-danger)!important}
+html[data-theme="spectrolite"] #goaldialog .goalchecks label:has(input:checked) {
+ background:var(--spec-active)!important;border-color:var(--accent)!important;
+}
+html[data-theme="spectrolite"] #sessionpage section p {background:var(--stride-card);color:var(--stride-muted)!important}
+html[data-theme="spectrolite"] #healthphotos input::file-selector-button {background:var(--accent);color:#111631;border-color:var(--accent)}
+html[data-theme="spectrolite"] svg polyline[stroke="#b9f45b"] {stroke:var(--accent)}
+html[data-theme="spectrolite"] svg circle[fill="#b9f45b"] {fill:var(--accent)}
+html[data-theme="spectrolite"] :is(#machineviewer,#strideLargeViewer) button {
+ background:#242831!important;color:#f5f7fa!important;border-color:#677284!important;
+}
+html[data-theme="spectrolite"] :is(#machineviewer,#strideLargeViewer) {color-scheme:dark}
+html[data-theme="spectrolite"] button.primary :is(small,span,svg) {color:inherit!important}
+
+/* Approved Spectrolite preview: home and workout colors. */
+:root[data-theme="spectrolite"]{
+ color-scheme:dark;--stride-bg:#0d101d;--stride-card:#1c2338;--stride-border:#514677;
+ --stride-ink:#f4f4ff;--stride-muted:#bcc6e0;--stride-highlight:#a3eaf7;--power:#b2b9ff;
+ --powerfill:linear-gradient(150deg,#215d90 5%,#463b91 47%,#753e89 81%,#9f7457);
+ --spec-color:linear-gradient(110deg,#83edec,#9ac1ff 37%,#c9a6ff 67%,#f6b6d5 83%,#ffe39a);
+}
+html[data-theme="spectrolite"] body{
+ background:radial-gradient(ellipse at 98% 0%,#252047 0%,transparent 42%),radial-gradient(ellipse at 0% 82%,#101d37 0%,transparent 57%),#0d101d!important;
+ color:#f4f4ff!important;
+}
+html[data-theme="spectrolite"] :is(button,input,select,dialog,section,nav,.routeconsole,.routenext) {
+ background:#1b223a!important;color:#eef1ff!important;border-color:#514677!important;
+}
+html[data-theme="spectrolite"] button.primary{
+ background:var(--spec-color)!important;border-color:transparent!important;color:#121735!important;font-weight:850;
+}
+html[data-theme="spectrolite"] :is(.stride-home-motto,.routegreeting>small,.stride-home-version,.programnumbers small){color:#c7cdef!important}
+html[data-theme="spectrolite"] .routebrand b span{color:#e9a1f2!important}
+html[data-theme="spectrolite"] .stride-menu-button{background:#1b2944!important;color:#9ceaf5!important;border-color:#466486!important}
+html[data-theme="spectrolite"] .home-profile-avatar{background:#3a254a!important;color:#f0b5f0!important;border-color:#7a549e!important}
+html[data-theme="spectrolite"] .stride-home-refresh{background:#342a36!important;color:#ffe0a2!important;border-color:#876845!important}
+html[data-theme="spectrolite"] .routeprogram{
+ background:linear-gradient(120deg,#1d2e49,#302548 69%,#372744)!important;
+ border:1px solid #625994!important;
+}
+html[data-theme="spectrolite"] .routeprogram .programtop small{color:#99eefa!important}
+html[data-theme="spectrolite"] .routeprogram .programtop strong{color:#f4c3e7!important}
+html[data-theme="spectrolite"] .programnumbers{border-color:#5a517e!important}
+html[data-theme="spectrolite"] .programnumbers>span:first-child strong{color:#9fe9ff}
+html[data-theme="spectrolite"] .programnumbers>span:last-child strong{color:#dfbbff}
+html[data-theme="spectrolite"] .routequick button:first-child{background:#233452!important;color:#a6e6ff!important;border-color:#537aab!important}
+html[data-theme="spectrolite"] .routequick button:last-child{background:#352748!important;color:#efc4ff!important;border-color:#795c9c!important}
+html[data-theme="spectrolite"] .routelaunch select{background:#392e39!important;color:#ffe2ab!important;border-color:#8c7049!important}
+html[data-theme="spectrolite"] .stridepower{
+ background:linear-gradient(128deg,#222240,#15152b 72%)!important;
+ border:1px solid transparent!important;box-shadow:0 10px 24px #04091490;isolation:isolate;
+}
+html[data-theme="spectrolite"] .stridepower::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+ background:var(--spec-color);pointer-events:none;opacity:.76;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+}
+html[data-theme="spectrolite"] :is(.powerlabel,.powersub,.powerstage){color:#ebeaff!important}
+html[data-theme="spectrolite"] .powerpct{color:#f5f4ff!important}
+html[data-theme="spectrolite"] .poweredge{background:#85deff!important;box-shadow:0 0 12px #9ca6ff}
+html[data-theme="spectrolite"] .routeconsole{background:linear-gradient(135deg,#162b42,#28233f)!important}
+html[data-theme="spectrolite"] .routeworkhead button:last-child{background:#352748!important;color:#ebbbfc!important}
+html[data-theme="spectrolite"] :is(#cardiotime,#clock){color:#affeef!important;text-shadow:0 2px 12px #4ba9e754}
+html[data-theme="spectrolite"] .routeprogress i.on{background:var(--spec-color)!important}
+html[data-theme="spectrolite"] .routeprogress i:not(.on){background:#3f375a!important}
+html[data-theme="spectrolite"] .routeinstruction .routehelp button:first-child{background:#233452!important;color:#a7eaff!important;border-color:#47739a!important}
+html[data-theme="spectrolite"] .routeinstruction .routehelp button:last-child{background:#36264b!important;color:#edc7ff!important;border-color:#7b55a1!important}
+html[data-theme="spectrolite"] .stride-quick-actions button:nth-child(1){background:#373044!important;color:#ffe1ac!important;border-color:#7b5f42!important}
+html[data-theme="spectrolite"] .stride-quick-actions button:nth-child(2){background:#382942!important;color:#ffbfdc!important;border-color:#825678!important}
+html[data-theme="spectrolite"] .stride-quick-actions button:nth-child(3){background:#233a50!important;color:#9fe7fb!important;border-color:#477599!important}
+html[data-theme="spectrolite"] #feel{background:#2d284e!important;color:#e3ceff!important;border-color:#7c66a8!important}
+html[data-theme="spectrolite"] .routeconsole .stride-target-box{background:#1c3850!important;border-color:#547e98!important}
+html[data-theme="spectrolite"] .routeconsole .stride-target-box:nth-child(2){background:#382b55!important;border-color:#785fa1!important}
+html[data-theme="spectrolite"] .stride-target-box:nth-child(2) strong{color:#e5c4ff!important}
+html[data-theme="spectrolite"] .stride-target-box:nth-child(1) strong{color:#abf2ff!important}
+html[data-theme="spectrolite"] .stridepower .powerfill{
+ background:linear-gradient(148deg,#245a80 5%,#463b91 45%,#753f81 79%,#976a69)!important;
+}
+html[data-theme="spectrolite"] .stride-quick-actions button svg{color:inherit!important}

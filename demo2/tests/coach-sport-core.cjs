@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=process.argv[2]||path.resolve(__dirname,'..'),html=fs.readFileSync(path.resolve(root,'index.html'),'utf8');
+const range=html.match(/function strideSportCoreSlot\([\s\S]*?\n\}/)?.[0];
+assert(range);
+let younger=false,home=false,sport='running',kinds=['endurance','combined','combined'];
+const use=vm.runInNewContext(range+';strideSportCoreSlot',{strideJunior:()=>younger,strideAtHome:()=>home,sportType:()=>sport,weekKinds:()=>kinds});
+const p={focus:'sport',secondary:['core'],completed:1};
+assert(use(p,'combined',40));assert(use({...p,completed:4},'combined',40));
+assert(!use({...p,completed:2},'combined',60));assert(!use(p,'endurance',90));assert(!use(p,'combined',39));
+for(const flags of [{focus:'legs'},{onceKind:'combined'},{trial:true},{secondary:['endurance']}])assert(!use({...p,...flags},'combined',60));
+younger=true;assert(!use(p,'combined',60));younger=false;home=true;assert(!use(p,'combined',60));home=false;
+sport='general';assert(!use(p,'combined',60));sport='racket';assert(use(p,'combined',60));kinds=[];assert(!use(p,'combined',60));
+assert.match(html,/if\(strideSportCoreSlot\(p,kind,mins\)&&factor===1&&event.stage==='none'&&ready.factor===1[\s\S]*?!recent.has\('core'\)[\s\S]*?k=>safeAvailable\(k\)&&!isTimed\(k\)[\s\S]*?remaining>=cost/);
+console.log('Coach complément sportif : 14 cas et vérification des garde-fous du budget.');

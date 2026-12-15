@@ -1,0 +1,130 @@
+/* Obsidienne and Opale are complete app palettes, not just colored portraits.
+   Every override is scoped so the seven existing palettes remain unchanged. */
+html[data-theme="obsidienne"] {
+  color-scheme:dark;
+  --mono-app:#101114; --mono-ink:#f2f3f5; --mono-dialog:#181a1f;
+  --mono-control:#272a31; --mono-selected:#363b45; --mono-action-ink:#14171c;
+  --accent:#bfc7d4; --stride-highlight:#d5dbe6; --stride-border:#676d7a;
+  --stride-card:#272a31; --stride-surface:#1d2026; --stride-muted:#b5bcc7;
+  --mono-success:#83e3ab; --mono-warning:#ffd285; --mono-danger:#ffa1a8;
+  --mono-success-bg:#19382a; --mono-warning-bg:#45341f; --mono-danger-bg:#45262b;
+  --stride-inventory-selected:#bfc7d4; --stride-inventory-selected-text:#14171c;
+  --mono-power-bg:#15171c; --mono-power-fill:#3a414e; --mono-power-text:#eef2fa;
+}
+html[data-theme="opale"] {
+  color-scheme:light;
+  --mono-app:#f8f7f5; --mono-ink:#25232b; --mono-dialog:#fffdfb;
+  --mono-control:#f3f0f3; --mono-selected:#e6e1eb; --mono-action-ink:#fff;
+  --accent:#544866; --stride-highlight:#503e61; --stride-border:#827889;
+  --stride-card:#f2eff3; --stride-surface:#fffdfb; --stride-muted:#554e5b;
+  --mono-success:#11603c; --mono-warning:#7b4900; --mono-danger:#982e42;
+  --mono-success-bg:#e1f3e9; --mono-warning-bg:#fff0d6; --mono-danger-bg:#fbe5e8;
+  --stride-inventory-selected:#544866; --stride-inventory-selected-text:#fff;
+  /* Keep a dark stage behind the portrait, including in the light app theme. */
+  --mono-power-bg:#211e28; --mono-power-fill:#51495c; --mono-power-text:#fff8fc;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]),
+html:is([data-theme="obsidienne"],[data-theme="opale"]) body {
+  background:var(--mono-app)!important;color:var(--mono-ink)!important;
+  accent-color:var(--accent);
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(button,input,select,textarea) {
+  background:var(--mono-control)!important;color:var(--mono-ink)!important;border-color:var(--stride-border)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(section,.routeconsole,.programsummary,.healthmenu,nav) {
+  background:var(--stride-surface)!important;color:var(--mono-ink)!important;border-color:var(--stride-border)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) body dialog:not(#machineviewer):not(#strideLargeViewer) {
+  background:var(--mono-dialog)!important;color:var(--mono-ink)!important;border-color:var(--stride-border)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(button.primary,#techdialog .techtabs button[aria-pressed="true"],#techdialog .techtabs button.active) {
+  background:var(--accent)!important;color:var(--mono-action-ink)!important;border-color:var(--accent)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(button.primary,#techdialog .techtabs button[aria-pressed="true"],#techdialog .techtabs button.active) :is(small,span,svg) {
+  color:inherit!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(button,input,select,textarea,a,summary):focus-visible {
+  outline:2px solid var(--accent);outline-offset:3px;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(small,p,.journaldate,.programnumbers em) {
+  color:var(--stride-muted)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.tag,.eyebrow,.coacheyebrow,.journalprogram,.programtop small,.programtop strong,.journalgroup summary span,.routebrand b span,.routepause #clock,.routefinish>div,.finishmark,dialog h3) {
+  color:var(--stride-highlight)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(a,.stride-gallery-link) {color:var(--stride-highlight)}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.routejourney,.routenext,.routeindex,.routeweight,.sessionhero,.journalgroup summary,.routehealthgrid button,.coach-inline-note,.routepoint i,.journey-step i) {
+  background:var(--stride-card)!important;color:var(--mono-ink)!important;border-color:var(--stride-border)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) nav button {
+  background:transparent!important;color:var(--stride-muted)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) nav button.selected {
+  background:var(--mono-selected)!important;color:var(--stride-highlight)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.routepoint,.programnumbers,.routeprogram .programcta,.stride-gallery-footer) {
+  border-color:var(--stride-border)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) .routeprogress i {background:var(--stride-border)}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.routeprogress i.on,.setdots i.current,.setdots i.done) {
+  background:var(--accent)!important;border-color:var(--accent)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) .routeorbit svg circle {stroke:var(--stride-border)}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) .routeorbit svg :is(circle:nth-child(2),path) {stroke:var(--accent)}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(progress,input[type="checkbox"],input[type="radio"],input[type="range"]) {accent-color:var(--accent)!important}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.stride-home-choice:has(input:checked),.goalchecks label:has(input:checked),.stride-gallery-card.chosen) {
+  background:var(--mono-selected)!important;border-color:var(--accent)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) .stridepower {
+  background:var(--mono-power-bg);border-color:var(--stride-border);color:var(--mono-power-text);
+  --power:var(--mono-power-text);--powerfill:var(--mono-power-fill);
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) .stridepower :is(.powerlabel,.powerstage,.powerpct,.powersub,small,p) {
+  color:var(--mono-power-text)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) .routejournal .sessiontile {
+  background:transparent!important;border-color:var(--stride-border)!important;color:var(--mono-ink)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) .routejournal .sessiontile :is(strong,b,span) {color:inherit!important}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.journalstatus.complete,.compactjournal .journalstatus.complete,.exercisehistory.journal-complete .journal-exercise-status,.sethistory.journal-complete strong,.journey-step.complete i) {color:var(--mono-success)!important}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.journalstatus.partial,.compactjournal .journalstatus.partial,.exercisehistory.journal-partial .journal-exercise-status,.sethistory.journal-partial strong,.journey-step.partial i) {color:var(--mono-warning)!important}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.journalstatus.cancelled,.compactjournal .journalstatus.cancelled,.exercisehistory.journal-skipped .journal-exercise-status,.sethistory.journal-skipped strong,.journey-step.skipped i,.stride-new-home [role="alert"]) {color:var(--mono-danger)!important}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.routejournal .sessiontile .sessionicon.status-complete,.sessiontile .sessionicon.status-complete) {background:var(--mono-success-bg)!important;color:var(--mono-success)!important}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.routejournal .sessiontile .sessionicon.status-partial,.sessiontile .sessionicon.status-partial) {background:var(--mono-warning-bg)!important;color:var(--mono-warning)!important}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.routejournal .sessiontile .sessionicon.status-cancelled,.sessiontile .sessionicon.status-cancelled) {background:var(--mono-danger-bg)!important;color:var(--mono-danger)!important}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.exercisehistory.journal-unknown .journal-exercise-status,.sethistory.journal-unknown strong) {color:var(--stride-muted)!important}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(#healthform .healthstep label,#healthcharts #healthchart,#statpage section,#techdialog .instructioncard,#techdialog .tip,#settingdialog .settingrow,#goaldialog .goalchecks label,.stride-new-home,.stride-new-home .stride-home-choice,.stride-gear-group) {
+  background:var(--stride-surface)!important;color:var(--mono-ink)!important;border-color:var(--stride-border)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(#healthform .healthstep label small,#techdialog .instructioncard small,#techdialog .tip small) {color:var(--stride-muted)!important}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) svg polyline[stroke="#b9f45b"] {stroke:var(--accent)}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) svg circle[fill="#b9f45b"] {fill:var(--accent)}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(#machineviewer,#strideLargeViewer) button {
+  background:#242831!important;color:#f5f7fa!important;border-color:#677284!important;
+}
+/* The base CSS sets dark color-scheme on body; match the chosen native form UI. */
+html[data-theme="opale"] body {color-scheme:light}
+html[data-theme="obsidienne"] body {color-scheme:dark}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(#machineviewer,#strideLargeViewer) {color-scheme:dark}
+/* Cards with legacy green/blue styling in the detailed views. */
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.historyline,.sessionmetrics>div,.programweeks div,.programcalendar .currentweek,.goalchip,.legacybox,.weektrack i,.finishmark) {
+  background:var(--stride-card)!important;color:var(--mono-ink)!important;border-color:var(--stride-border)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.historyvalue>b,.sessionmetrics strong,.sessionhours,.sethistory strong,.programweeks b,.programcalendar span,.weektrack .next,.finishmark,.sessionchevron,.sessionback,.rewarm,.welcomeeyebrow,.welcome h1 em,.dashhero small,.dashtile span) {
+  color:var(--stride-highlight)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.dashhero,.welcome,.welcomehero,.welcomefeatures span,.restcard .big) {
+  background:var(--stride-surface)!important;color:var(--mono-ink)!important;border-color:var(--stride-border)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) :is(.stoplink,.historyline button.trash,#healthbackup>button:nth-of-type(3)) {
+  color:var(--mono-danger)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) #goaldialog .goalchecks label:has(input:checked) {
+  background:var(--mono-selected)!important;border-color:var(--accent)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) #sessionpage section p {
+  background:var(--stride-card);color:var(--stride-muted)!important;
+}
+html:is([data-theme="obsidienne"],[data-theme="opale"]) #healthphotos input::file-selector-button {
+  background:var(--accent);color:var(--mono-action-ink);border-color:var(--accent);
+}

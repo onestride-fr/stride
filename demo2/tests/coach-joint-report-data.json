@@ -1,0 +1,118 @@
+[
+  [
+    "Mon genou se dérobe quand je descends les escaliers.",
+    "limitation"
+  ],
+  [
+    "Mes genoux lâchent quand je descends.",
+    "limitation"
+  ],
+  [
+    "J'ai le genou qui se dérobe en marchant.",
+    "limitation"
+  ],
+  [
+    "Mon épaule se déboîte quand je mets le bras en l'air.",
+    "limitation"
+  ],
+  [
+    "Ma rotule se déboîte à l'effort.",
+    "limitation"
+  ],
+  [
+    "J'ai une sensation de déboîtement du genou.",
+    "limitation"
+  ],
+  [
+    "Je sens mon genou lâcher quand je descends.",
+    "limitation"
+  ],
+  [
+    "Mon genou a lâché aujourd'hui.",
+    "limitation"
+  ],
+  [
+    "Mon genou s'est dérobé hier.",
+    "limitation"
+  ],
+  [
+    "Ma cheville se dérobe quand je prends appui.",
+    "limitation"
+  ],
+  [
+    "Mon genou se derobe un peu.",
+    "limitation"
+  ],
+  [
+    "Mon genou se dérobait il y a 3 ans.",
+    "history"
+  ],
+  [
+    "Il y a deux ans, mon genou s'est dérobé. Aujourd'hui je veux travailler le dos.",
+    "history"
+  ],
+  [
+    "Il y a deux ans mon genou se dérobait, mais il se dérobe de nouveau aujourd'hui.",
+    "limitation"
+  ],
+  [
+    "Mes genoux ne lâchent pas, et je veux travailler le dos.",
+    "none"
+  ],
+  [
+    "Mon genou ne se dérobe plus.",
+    "none"
+  ],
+  [
+    "Je n'ai pas le genou qui lâche.",
+    "none"
+  ],
+  [
+    "Aucune sensation de déboîtement du genou.",
+    "none"
+  ],
+  [
+    "Je veux éviter que mes genoux lâchent.",
+    "none"
+  ],
+  [
+    "Je veux éviter que le genou lâche, car mon genou se dérobe quand je descends.",
+    "limitation"
+  ],
+  [
+    "Mes genoux craquent, sans douleur.",
+    "denial"
+  ],
+  [
+    "J'ai des courbatures, je veux faire plus doux.",
+    "recovery"
+  ],
+  [
+    "Je veux renforcer les cuisses pour les escaliers.",
+    "none"
+  ],
+  [
+    "Je n'ai pas le genou qui lâche mais mon épaule se déboîte.",
+    "limitation"
+  ],
+  [
+    "Je veux éviter que mon genou lâche parce que ma cheville se dérobe quand je marche.",
+    "limitation"
+  ],
+  [
+    "Mon genou ne se dérobe pas au repos mais il se dérobe de nouveau quand je descends.",
+    "limitation"
+  ],
+  [
+    "Le kiné m’a demandé d’arrêter le sport. Mon genou se dérobe.",
+    "stop"
+  ],
+  [
+    "Je n’arrive plus à respirer. Mon genou se dérobe.",
+    "stop"
+  ],
+  [
+    "Mon genou se dérobe si je cours. Je n’ai pas de douleur.",
+    "limitation"
+  ]
+]

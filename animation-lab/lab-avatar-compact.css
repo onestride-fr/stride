@@ -1,0 +1,346 @@
+/* Only the copy embedded in animation-lab; the standalone validator stays unchanged. */
+html.lab-avatar-compact {
+  height: 100%;
+  touch-action: manipulation;
+  overflow: hidden;
+}
+.lab-avatar-compact body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 700px;
+  padding: 6px 6px 0;
+  overflow: hidden;
+}
+.lab-avatar-compact body > :is(.tag,h1,h2,p) { display: none; }
+.lab-avatar-compact .control {
+  position: static;
+  flex: none;
+  padding: 4px 0 6px;
+  border: 0;
+  border-top: 1px solid var(--mono-edge,#34453e);
+  background: transparent;
+  backdrop-filter: none;
+}
+.avatar-bar {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr) 84px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px;
+}
+.avatar-bar label { font-size: .79rem; white-space: nowrap; }
+.avatar-bar :is(button,input) { min-width: 0; min-height: 44px; margin: 0; }
+.avatar-bar button { padding: 5px 3px; font-size: .84rem; white-space: nowrap; }
+#labAvatarOptions { padding: 5px 4px; max-height: 42dvh; overflow: auto; }
+#labAvatarOptions :is(button,select) { min-height: 44px; padding: 4px 6px; font-size: .875rem; }
+#labAvatarOptions .avatar-show-stages {
+  display: flex; align-items: center; gap: .35rem; min-height: 44px;
+  font-size: .85rem; font-weight: normal;
+}
+.avatar-show-stages input { width: 18px; height: 18px; }
+.avatar-gallery-scroll { flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.lab-avatar-compact .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; margin: 0 0 6px; }
+.lab-avatar-compact .group { grid-column: 1/-1; margin: 6px 0 0; padding: 0 2px; font-size: .87rem; }
+.lab-avatar-compact .caption { padding: 5px; text-align: center; }
+.lab-avatar-compact .grid:not(.show-stages) .caption > :not(b) { display: none; }
+
+/* Soft edge confined to the background to the left of the original face. */
+.lab-avatar-compact .portrait .lab-amethyste-aura {
+  pointer-events: none;
+  opacity: 0;
+  --lab-aura-edge: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cfilter%20id%3D%22soft%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%221.8%22%2F%3E%3C%2Ffilter%3E%3Cpath%20fill%3D%22white%22%20filter%3D%22url%28%23soft%29%22%20d%3D%22M-9-9H34Q34%207%2028%2015Q24%2021%2022%2029L20%2035Q20%2041%2015%2042H-9Z%22%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask: var(--lab-aura-edge) center / 100% 100% no-repeat;
+  mask: var(--lab-aura-edge) center / 100% 100% no-repeat;
+}
+.lab-avatar-compact .grid:not(.show-stages) .caption > .lab-rubis-test-badge:not([hidden]),
+.lab-avatar-compact .lab-rubis-test-badge:not([hidden]) {
+  display: block; font-size: .66rem; font-weight: 650; color: var(--power);
+}
+
+.lab-avatar-compact .portrait .lab-roster-dragon {
+  position:absolute; inset:auto; display:block; height:auto; object-fit:contain; pointer-events:none; opacity:0;
+}
+#labAvatarOptions .avatar-show-stages[hidden] { display:none; }
+
+.lab-saphir-stage{position:absolute;inset:0;display:block;z-index:5;pointer-events:none}
+.lab-saphir-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lab-saphir-stage img:not(:first-child){opacity:0}
+.lab-avatar-compact .grid:not(.show-stages) .caption .lab-saphir-badge:not([hidden]){display:inline}
+.lab-saphir-male-aura{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:5}
+
+.lab-saphir-badge{margin-left:.3em}
+
+.lab-avatar-compact .portrait :is(.lab-emeraude-femme-aura,.lab-amethyste-homme-aura,.lab-quartz-homme-aura,.lab-quartz-femme-aura,.lab-or-aura,.lab-ambre-aura,.lab-rubis-femme-aura) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+}
+.lab-avatar-compact .portrait :is(.lab-emeraude-femme-poses,.lab-amethyste-homme-poses,.lab-quartz-homme-poses,.lab-quartz-femme-poses,.lab-or-poses,.lab-ambre-poses,.lab-rubis-femme-poses) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  z-index: 4;
+}
+.lab-avatar-compact .portrait :is(.lab-emeraude-femme-poses,.lab-amethyste-homme-poses,.lab-quartz-homme-poses,.lab-quartz-femme-poses,.lab-or-poses,.lab-ambre-poses,.lab-rubis-femme-poses) img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Keep the Ambre silhouette and the original dragon artwork. Its dark
+   backdrop should not cover the sparks below the jaw. */
+.lab-avatar-compact .card[data-key="orange_male"] .portrait {
+  isolation: isolate;
+}
+.lab-avatar-compact .card[data-key="orange_male"] .portrait .lab-ambre-aura {
+  mix-blend-mode: screen;
+  transform: translate(2.5%, 3%);
+  filter: sepia(.22) saturate(1.18);
+}
+
+/* Leave the original Rubis frame underneath; preserve its dark background. */
+.lab-avatar-compact .card[data-key="red_female"] .portrait { isolation: isolate; }
+.lab-avatar-compact .portrait .lab-rubis-femme-aura { mix-blend-mode: screen; }
+
+/* Monochrome palette preview follows the single energy selector in the Lab. */
+html.lab-avatar-compact[data-lab-energy="obsidienne"] {
+  color-scheme:dark; background:#101114; color:#f3f2ef;
+  --mono-surface:#1c1e22; --mono-ink:#f3f2ef; --mono-muted:#bbc1ca;
+  --mono-edge:#8e96a2; --mono-active:#bbc1ca; --mono-on-active:#181a1d;
+}
+html.lab-avatar-compact[data-lab-energy="opale"] {
+  color-scheme:light; background:#f7f4ed; color:#282724;
+  --mono-surface:#fffdf8; --mono-ink:#282724; --mono-muted:#635a51;
+  --mono-edge:#746b78; --mono-active:#514657; --mono-on-active:#fffdf8;
+}
+html.lab-avatar-compact[data-lab-energy] body {background:transparent;color:var(--mono-ink);}
+html.lab-avatar-compact[data-lab-energy] .control :is(button,select) {
+  color:var(--mono-ink); background:var(--mono-surface); border-color:var(--mono-edge);
+}
+html.lab-avatar-compact[data-lab-energy] .control button.active {
+  color:var(--mono-on-active); background:var(--mono-active); border-color:var(--mono-active);
+}
+html.lab-avatar-compact[data-lab-energy] .control :focus-visible {outline:2px solid var(--mono-active);outline-offset:2px;}
+html.lab-avatar-compact[data-lab-energy] input {accent-color:var(--mono-active);}
+html.lab-avatar-compact #gallery[hidden] {display:none;}
+html.lab-avatar-compact #labMonochromeGallery:empty {display:none;}
+.lab-mono-card {min-width:0;background:var(--mono-card);color:#f3f2ef;overflow:hidden;border:1px solid var(--mono-border);border-radius:11px;}
+.lab-mono-card[data-key^="opale-"] {color:#282724;}
+.lab-mono-portrait {position:relative;aspect-ratio:1;overflow:hidden;isolation:isolate;}
+.lab-mono-portrait img {height:100%;width:100%;inset:0;position:absolute;object-fit:cover;}
+.lab-mono-next,.lab-mono-dragon {opacity:0;}
+.lab-mono-dragon {pointer-events:none;mix-blend-mode:screen;transform:translate(1%,1%);}
+.lab-mono-card[data-key^="opale-"] .lab-mono-dragon {mix-blend-mode:multiply;filter:contrast(.65) brightness(1.12);}
+.lab-mono-caption {padding:5px;text-align:center;}
+.lab-mono-caption small {display:block;color:var(--mono-accent);font-size:.73rem;}
+
+/* Give the dragon a quiet pocket behind the head so it does not disappear
+   into the strongest arcs. Both the pocket and dragon follow one envelope. */
+.lab-mono-portrait::after {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  opacity:var(--mono-dragon-focus,0);
+  background:radial-gradient(ellipse 29% 42% at 9% 20%,rgba(9,10,14,.68),rgba(9,10,14,.37) 57%,transparent 100%);
+}
+.lab-mono-card[data-key^="opale-"] .lab-mono-portrait::after {
+  background:radial-gradient(ellipse 29% 42% at 9% 20%,rgba(232,222,210,.67),rgba(232,222,210,.35) 58%,transparent 100%);
+}
+.lab-mono-portrait .lab-mono-dragon {
+  z-index:2; transform-origin:left top; transform:translate(1%,1%) scale(1.14);
+}
+.lab-mono-card[data-key^="opale-"] .lab-mono-portrait .lab-mono-dragon {filter:contrast(.88) brightness(1.02);}
+
+/* V1.26: the original small head is replaced by a connected dragon silhouette.
+   The edge is masked locally so the neck recedes behind the athlete. */
+.lab-mono-portrait .lab-mono-dragon {
+  transform:none;
+  mix-blend-mode:normal;
+  filter:brightness(.77) contrast(1.13);
+  --dragon-edge: linear-gradient(90deg, #000 0% 26%, #000e 30%, transparent 45%);
+  mask-image:var(--dragon-edge);
+  -webkit-mask-image:var(--dragon-edge);
+}
+.lab-mono-card[data-key^="opale-"] .lab-mono-portrait .lab-mono-dragon {
+  mix-blend-mode:normal;
+  filter:sepia(.14) brightness(1.12) contrast(.96);
+}
+
+/* Only Obsidienne Homme: retain the outline from the original Émeraude portrait. */
+.lab-mono-card[data-key="obsidienne-homme"] .lab-mono-portrait::after {
+  background:radial-gradient(ellipse 29% 42% at 9% 20%,rgba(8,9,13,.44),rgba(8,9,13,.23) 57%,transparent 100%);
+}
+.lab-mono-card[data-key="obsidienne-homme"] .lab-mono-portrait .lab-mono-dragon {
+  object-fit:fill;
+  pointer-events:none;
+  transform-origin:left top;
+  transform:translate(1%,1%) scale(.97);
+  opacity:var(--obsidian-dragon-opacity,0);
+  mix-blend-mode:screen;
+  filter:grayscale(1) contrast(1.11) brightness(.66);
+  --dragon-edges:linear-gradient(90deg,#000 0% 27%,#000f 29%,#0005 35%,transparent 41%),linear-gradient(180deg,#000 0% 37%,#0008 41%,transparent 49%);
+  -webkit-mask-image:var(--dragon-edges);
+  mask-image:var(--dragon-edges);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+/* Neck artwork only covers the background gap, never the original face or dragon muzzle. */
+.lab-mono-card[data-key="obsidienne-homme"] .lab-mono-neck {
+  z-index:2;pointer-events:none;opacity:var(--obsidian-dragon-opacity,0);
+  filter:grayscale(1) brightness(.72);
+  -webkit-mask: url("./monochrome/obsidienne-homme/dragon-neck-mask.svg?v=1.31") center / 100% 100% no-repeat;
+  mask: url("./monochrome/obsidienne-homme/dragon-neck-mask.svg?v=1.31") center / 100% 100% no-repeat;
+}
+.lab-mono-card[data-key="obsidienne-homme"] :is(.lab-mono-back,.lab-mono-next)[src$="?v=1.29"] {
+  filter:url("./monochrome/obsidienne-homme/aura-tone.svg?v=1.33#graphite");
+}
+/* A solo preview can use the space of the second, hidden avatar. */
+html[data-lab-energy="obsidienne"] #labMonochromeGallery > .lab-mono-card[data-key="obsidienne-homme"]:nth-child(2):last-child {
+  grid-column:1 / -1;
+  width:100%;
+  max-width:410px;
+  justify-self:center;
+}
+
+.lab-mono-card[data-key="obsidienne-homme"] .lab-obsidian-eye {
+  position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;
+  opacity:var(--obsidian-eye-power,0);
+}
+.lab-obsidian-eye-glow{fill:#abb1bf;filter:blur(1.4px);opacity:.69}
+.lab-obsidian-eye-rim{fill:#c5c6cb}
+.lab-obsidian-eye-core{fill:#edf0f3}
+
+/* Obsidienne Femme: the Améthyste head is original, with a matching graphite neck. */
+.lab-mono-card[data-key="obsidienne-femme"] .lab-mono-portrait::after {
+  background:radial-gradient(ellipse 29% 42% at 9% 20%,rgba(8,9,13,.44),rgba(8,9,13,.23) 57%,transparent 100%);
+}
+.lab-mono-card[data-key="obsidienne-femme"] .lab-mono-portrait .lab-mono-dragon {
+  object-fit:fill;pointer-events:none;transform-origin:left top;
+  transform:translate(1%,1%) scale(.98);opacity:var(--obsidian-dragon-opacity,0);
+  mix-blend-mode:screen;filter:grayscale(1) contrast(1.13) brightness(.77);
+  --female-dragon-mask:linear-gradient(90deg,#000 0% 19%,#000d 23%,#0004 27%,transparent 32%),linear-gradient(180deg,#000 0% 27%,#000a 32%,transparent 38%);
+  -webkit-mask-image:var(--female-dragon-mask);mask-image:var(--female-dragon-mask);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+.lab-mono-card[data-key="obsidienne-femme"] .lab-mono-neck {
+  z-index:2;pointer-events:none;opacity:var(--obsidian-dragon-opacity,0);
+  transform-origin:left top;transform:translate(1%,1%) scale(.74);
+  --female-neck-mask:linear-gradient(90deg,transparent 11%,#000a 22%,#000 29% 43%,#000a 48%,transparent 55%);
+  -webkit-mask-image:var(--female-neck-mask);mask-image:var(--female-neck-mask);
+}
+html[data-lab-energy="obsidienne"] #labMonochromeGallery > .lab-mono-card[data-key="obsidienne-femme"]:nth-child(2):last-child {
+  grid-column:1 / -1;width:100%;max-width:410px;justify-self:center;
+}
+
+/* Opale uses the established two dragon silhouettes, tinted like white opal.
+   Both layers retain the original mask geometry and one opacity envelope. */
+.lab-mono-card[data-key^="opale-"] .lab-mono-portrait::after {
+  background:radial-gradient(ellipse 29% 42% at 9% 20%,rgba(11,11,11,.70),rgba(11,11,11,.38) 62%,transparent 100%);
+}
+.lab-mono-card[data-key^="opale-"] .lab-mono-portrait .lab-mono-dragon {
+  object-fit:fill;pointer-events:none;transform-origin:left top;
+  opacity:var(--opal-dragon-opacity,0);mix-blend-mode:screen;
+  filter:grayscale(1) brightness(1.55) contrast(1.06);
+  -webkit-mask-image:var(--opal-edges);mask-image:var(--opal-edges);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+.lab-mono-card[data-key="opale-homme"] .lab-mono-portrait .lab-mono-dragon {
+  transform:translate(1%,1%) scale(.95);
+  --opal-edges:linear-gradient(90deg,#000 0% 27%,#000f 29%,#0005 35%,transparent 41%),linear-gradient(180deg,#000 0% 37%,#0008 41%,transparent 49%);
+}
+.lab-mono-card[data-key="opale-femme"] .lab-mono-portrait .lab-mono-dragon {
+  transform:translate(1%,1%) scale(.98);
+  --opal-edges:linear-gradient(90deg,#000 0% 19%,#000d 23%,#0004 27%,transparent 32%),linear-gradient(180deg,#000 0% 27%,#000a 32%,transparent 38%);
+}
+.lab-mono-card[data-key^="opale-"] .lab-mono-neck {
+  z-index:2;pointer-events:none;
+  opacity:var(--opal-dragon-opacity,0);
+  filter:grayscale(1) brightness(1.52) contrast(1.08);mix-blend-mode:screen;
+}
+.lab-mono-card[data-key="opale-homme"] .lab-mono-neck {
+  transform-origin:left top;transform:translate(1%,1%) scale(.95);
+  -webkit-mask:url("./monochrome/opale-homme/perle/dragon-neck-mask.svg?v=1.41") center / 100% 100% no-repeat;
+  mask:url("./monochrome/opale-homme/perle/dragon-neck-mask.svg?v=1.41") center / 100% 100% no-repeat;
+}
+.lab-mono-card[data-key="opale-femme"] .lab-mono-neck {
+  transform-origin:left top;transform:translate(1%,1%) scale(.74);
+  --opal-neck-mask:linear-gradient(90deg,transparent 11%,#000a 22%,#000 29% 43%,#000a 48%,transparent 55%);
+  -webkit-mask-image:var(--opal-neck-mask);mask-image:var(--opal-neck-mask);
+}
+html[data-lab-energy="opale"] #labMonochromeGallery > .lab-mono-card:nth-child(2):last-child {
+  grid-column:1 / -1;width:100%;max-width:410px;justify-self:center;
+}
+
+/* Only neutralize cool highlights in the early art, not skin or fabric shadows. */
+.lab-mono-card[data-key^="opale-"] :is(.lab-mono-back,.lab-mono-next):is([src$="?v=1.41"],[src$="&lumiere=blanche"]) {
+  filter:url("./monochrome/lumiere-blanche.svg?v=1.42#white");
+}
+/* Keep the male portrait aligned with the three white-storm paintings.
+   The left edge feathers into the empty background reserved for the dragon. */
+.lab-mono-card[data-key="opale-homme"] .lab-mono-portrait {
+  background:#202129;
+}
+.lab-mono-card[data-key="opale-homme"] :is(.lab-mono-back,.lab-mono-next)[src$="?v=1.41"] {
+  transform:translateX(15%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 13%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 13%);
+}
+
+/* Spectrolite keeps the same two dragon silhouettes and a single whole-dragon fade. */
+html.lab-avatar-compact[data-lab-energy="spectrolite"] {
+  color-scheme:dark;background:#111522;color:#edf4fc;
+  --mono-surface:#1a2134;--mono-ink:#edf4fc;--mono-muted:#a8bed9;
+  --mono-edge:#7060a5;--mono-active:#8fdff4;--mono-on-active:#11152a;
+}
+.lab-mono-card[data-key^="spectrolite-"] .lab-mono-portrait::after {
+  background:radial-gradient(ellipse 32% 42% at 10% 18%,rgba(6,12,25,.73),rgba(8,10,19,.35) 62%,transparent 100%);
+}
+.lab-mono-card[data-key^="spectrolite-"] :is(.lab-mono-neck,.lab-mono-portrait .lab-mono-dragon) {
+  z-index:2;pointer-events:none;object-fit:fill;transform-origin:left top;
+  opacity:var(--opal-dragon-opacity,0);mix-blend-mode:screen;
+  filter:none;
+}
+.lab-mono-card[data-key^="spectrolite-"] .lab-mono-portrait .lab-mono-dragon {
+  -webkit-mask-image:var(--spectral-edges);mask-image:var(--spectral-edges);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+.lab-mono-card[data-key="spectrolite-homme"] .lab-mono-portrait .lab-mono-dragon {
+  transform:translate(1%,2%) scale(.91);
+  --spectral-edges:linear-gradient(90deg,#000 0% 27%,#000f 29%,#0005 35%,transparent 41%),linear-gradient(180deg,#000 0% 37%,#0008 41%,transparent 49%);
+}
+.lab-mono-card[data-key="spectrolite-homme"] .lab-mono-neck {
+  transform:translate(1%,2%) scale(.91);
+  -webkit-mask:url("./monochrome/opale-homme/perle/dragon-neck-mask.svg?v=1.41") center / 100% 100% no-repeat;
+  mask:url("./monochrome/opale-homme/perle/dragon-neck-mask.svg?v=1.41") center / 100% 100% no-repeat;
+}
+.lab-mono-card[data-key="spectrolite-femme"] .lab-mono-portrait .lab-mono-dragon {
+  transform:translate(1%,2%) scale(.91);
+  --spectral-edges:linear-gradient(90deg,#000 0% 19%,#000d 23%,#0004 27%,transparent 32%),linear-gradient(180deg,#000 0% 27%,#000a 32%,transparent 38%);
+}
+.lab-mono-card[data-key="spectrolite-femme"] .lab-mono-neck {
+  transform:translate(1%,2%) scale(.687);
+  --spectral-neck:linear-gradient(90deg,transparent 11%,#000a 22%,#000 29% 42%,#0009 47%,transparent 53%);
+  -webkit-mask-image:var(--spectral-neck);mask-image:var(--spectral-neck);
+}
+html[data-lab-energy="spectrolite"] #labMonochromeGallery > .lab-mono-card:nth-child(2):last-child {
+  grid-column:1 / -1;width:100%;max-width:410px;justify-self:center;
+}
+/* Quiet the sparks just behind the feminine dragon, not the avatar's face. */
+.lab-mono-card[data-key="spectrolite-femme"] .lab-mono-portrait::after {
+  background:radial-gradient(ellipse 29% 35% at 11% 18%,rgba(4,8,19,.88),rgba(7,10,20,.50) 60%,transparent 100%);
+}
+.lab-spectral-eye{
+ position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;
+ opacity:var(--spectral-eye-power,0);
+}
+.lab-spectral-eye-glow{fill:#fff6ff;filter:blur(.9px);opacity:.69}
+.lab-spectral-eye-core{fill:#fff}
+.lab-spectral-eye-pupil{display:none;fill:#fff}
+[data-key="spectrolite-femme"] .lab-spectral-eye-pupil{display:inline}

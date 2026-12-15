@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="obsidian" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix"
+      values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .23 .60 .17 0 0" result="luma"/>
+    <feComponentTransfer in="luma" result="core">
+      <feFuncA type="table" tableValues="0 0 0 0 0 .025 .21 .76 .98 1 1"/>
+    </feComponentTransfer>
+    <feMorphology in="core" operator="dilate" radius="1.25" result="wide"/>
+    <feGaussianBlur in="wide" stdDeviation=".60" result="soft"/>
+    <feComposite in="soft" in2="core" operator="out" result="edge"/>
+    <feFlood flood-color="#8d939d" flood-opacity=".58" result="greys"/>
+    <feComposite in="greys" in2="edge" operator="in" result="rim"/>
+    <feFlood flood-color="#08090c" flood-opacity=".96" result="ink"/>
+    <feComposite in="ink" in2="core" operator="in" result="dark"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rim"/><feMergeNode in="dark"/></feMerge>
+  </filter>
+</svg>

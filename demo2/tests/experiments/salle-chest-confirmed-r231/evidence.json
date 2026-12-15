@@ -1,0 +1,37 @@
+{
+  "anchorBase": "883ef8ac015b8ea5d56116d8b87ee462c1a98f8f",
+  "inputSha256": "b4a6427a48ab41a40e5a48864461c7470f4da6431c06eeea42caaf3adb623236",
+  "candidateSha256": "ae357570d6975801cd9b9c1d15e4d379ab5282e2a0a400a67982395405fd9de7",
+  "matrix": {
+    "situations": 72,
+    "slots": 180,
+    "targetedChanges": 8,
+    "nonBeginnerChanges": 0,
+    "volumeIncreases": 0,
+    "estimatedDurationIncreases": 0,
+    "changedRetainedDose": 0
+  },
+  "launch": {
+    "scenarios": 10,
+    "matchedEligibleLaunches": 2,
+    "controlsRemainingOrdinary": [
+      "absence not confirmed",
+      "incline absent",
+      "started legacy without a marker",
+      "dumbbells really confirmed",
+      "same-gym previously used anchor",
+      "pain report",
+      "push restriction",
+      "active workout"
+    ],
+    "samePreviewLaunchAndLocalResume": true,
+    "unchangedPriorHistory": true,
+    "noPrescribedLoadCopiedFromAnotherStation": true
+  },
+  "limitations": [
+    "Fictional data, local Chromium only",
+    "No real phone, browser-process restart or remote storage test",
+    "Does not solve sessions without any confirmed suitable pectoral machine or all other unconfirmed movements",
+    "No deployment"
+  ]
+}

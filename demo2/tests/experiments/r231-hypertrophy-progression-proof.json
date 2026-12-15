@@ -1,0 +1,572 @@
+{
+  "sourceHash": "ecf1edec6db66cc0bc1adf24b6138649b4eaf667bf39e10b58b353e2cb7c2cbc",
+  "candidateHash": "b4a6427a48ab41a40e5a48864461c7470f4da6431c06eeea42caaf3adb623236",
+  "mobile": "Chromium emulation 390×844, HTTP loopback only",
+  "comparisons": 8,
+  "uiExamples": {
+    "baseline": [
+      {
+        "name": "current comparable",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "new programme",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "changed objective",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "gap with one return exposure",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "after two return exposures",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "unknown historical dose",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "different prescribed rest",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "unknown prescribed rest",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "name": "current comparable",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "new programme",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "changed objective",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "gap with one return exposure",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxAprès cette pause sur ce mouvement, retrouve la même technique avec une charge que tu maîtrises. On réévalue après deux passages rapprochés et comparables.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "after two return exposures",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "unknown historical dose",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "different prescribed rest",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxLe temps de repos prévu a changé sur ce mouvement. Retrouve tes repères avec ta charge habituelle si elle reste maîtrisée.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "unknown prescribed rest",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      }
+    ]
+  },
+  "longitudinalCheckpoints": [
+    {
+      "weeks": 4,
+      "checkpoint": "prior-cycle-mature",
+      "history": 2,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 4,
+      "checkpoint": "new-cycle-no-evidence",
+      "history": 2,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 4,
+      "checkpoint": "new-cycle-one",
+      "history": 3,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 4,
+      "checkpoint": "new-cycle-two",
+      "history": 4,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 4,
+      "checkpoint": "changed-goal-no-evidence",
+      "history": 4,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 4,
+      "checkpoint": "changed-goal-one",
+      "history": 5,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 4,
+      "checkpoint": "changed-goal-two",
+      "history": 6,
+      "before": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 4,
+      "checkpoint": "return-one",
+      "history": 7,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxAprès cette pause sur ce mouvement, retrouve la même technique avec une charge que tu maîtrises. On réévalue après deux passages rapprochés et comparables."
+    },
+    {
+      "weeks": 4,
+      "checkpoint": "return-two",
+      "history": 8,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 8,
+      "checkpoint": "prior-cycle-mature",
+      "history": 2,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 8,
+      "checkpoint": "new-cycle-no-evidence",
+      "history": 2,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 8,
+      "checkpoint": "new-cycle-one",
+      "history": 3,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 8,
+      "checkpoint": "new-cycle-two",
+      "history": 4,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 8,
+      "checkpoint": "changed-goal-no-evidence",
+      "history": 4,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 8,
+      "checkpoint": "changed-goal-one",
+      "history": 5,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 8,
+      "checkpoint": "changed-goal-two",
+      "history": 6,
+      "before": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 8,
+      "checkpoint": "return-one",
+      "history": 7,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxAprès cette pause sur ce mouvement, retrouve la même technique avec une charge que tu maîtrises. On réévalue après deux passages rapprochés et comparables."
+    },
+    {
+      "weeks": 8,
+      "checkpoint": "return-two",
+      "history": 8,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 12,
+      "checkpoint": "prior-cycle-mature",
+      "history": 2,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 12,
+      "checkpoint": "new-cycle-no-evidence",
+      "history": 2,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 12,
+      "checkpoint": "new-cycle-one",
+      "history": 3,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 12,
+      "checkpoint": "new-cycle-two",
+      "history": 4,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 12,
+      "checkpoint": "changed-goal-no-evidence",
+      "history": 4,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 12,
+      "checkpoint": "changed-goal-one",
+      "history": 5,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxPrends tes repères sur ce programme : les séries précédentes ne suffisent pas pour conseiller une hausse ici."
+    },
+    {
+      "weeks": 12,
+      "checkpoint": "changed-goal-two",
+      "history": 6,
+      "before": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    },
+    {
+      "weeks": 12,
+      "checkpoint": "return-one",
+      "history": 7,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxAprès cette pause sur ce mouvement, retrouve la même technique avec une charge que tu maîtrises. On réévalue après deux passages rapprochés et comparables."
+    },
+    {
+      "weeks": 12,
+      "checkpoint": "return-two",
+      "history": 8,
+      "before": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé.",
+      "after": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 9 répétitions avec la même charge. Rien n’est imposé."
+    }
+  ],
+  "failures": []
+}

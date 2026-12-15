@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 346">
+ <defs>
+  <filter id="feather" x="-4%" y="-8%" width="108%" height="116%"><feGaussianBlur stdDeviation="3.6"/></filter>
+ </defs>
+ <g fill="#fff" filter="url(#feather)">
+  <path d="M92 9 Q124 -3 178 7 L177 13 L167 23 L163 34 L157 45 L156 61 L157 74 L158 87 L162 101 L169 115 L176 128 L186 141 L190 150 L188 157 L176 162 L169 174 L147 189 L127 192 L100 182 L102 169 L119 154 L138 144 L143 128 L141 109 L138 99 L129 95 L117 103 L104 111 L104 93 L98 77 L94 52 Z"/>
+  <path d="M267 67 Q291 65 313 98 L326 124 L334 145 Q323 154 296 139 L280 127 L274 118 L267 105 L263 94 Z"/>
+ </g>
+</svg>
