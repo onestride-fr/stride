@@ -1,0 +1,50 @@
+[
+  {
+    "id": 90,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "none",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 0
+  },
+  {
+    "id": 91,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "none",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 20
+  },
+  {
+    "id": 92,
+    "days": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "mins": 90,
+    "level": "advanced",
+    "secondary": [],
+    "drift": "none",
+    "n": 4,
+    "i": 4,
+    "offsetMinutes": 21
+  }
+]
