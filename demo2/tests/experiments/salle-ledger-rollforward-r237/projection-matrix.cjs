@@ -124,7 +124,7 @@ function run(quick){
    if(!summary.allowed||!summary.unique)violations.push([f.id,n,'movementEligibility']);
    if(summary.minutes>mins+.001)violations.push([f.id,n,'budget']);
    if(perturb&&drift==='pain'&&summary.keys.some(k=>restrictions.noPress.includes(k)))violations.push([f.id,n,'restrictionIgnored']);
-   rows.push({historyKey:forceQaFingerprint(JSON.stringify([prior,d,gyms[venue]])),at:new Date(now).toISOString(),n,i,week,parity,parityDiff,perturb,summary,rollAhead,forecast,
+   rows.push({historyKey:forceQaFingerprint(JSON.stringify([prior,d,gyms[venue]])),at:new Date(now).toISOString(),n,i,week,parity,parityDiff,perturb,summary,allDoses:launch.details,rollAhead,forecast,
     held:!append(p,launch,now,drift)});
    if(perturb&&drift==='pain')d.painExcluded=[];
   }
