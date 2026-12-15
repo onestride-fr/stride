@@ -1,0 +1,18 @@
+# Admission expérimentale d'un modèle manuel — Démo r240
+
+Parent du lot expérimental de sauvegarde : 9b7c94322c0dfadffbd3427530e67e052a8548a0. Contrat du lecteur vérifié contre le fichier stock `demo2/index.html` de 078c83c813df43d396d6bcfd073520912c6c78e9. Aucun raccord global, déploiement, service externe, écriture de profil, Journal ou changement de programme.
+
+`previewManual` attend un registre versionné déjà décodé par le stockage atomique, un propriétaire et une révision, le lieu exact et sélectionnable, l'état de séance inactive explicite, et des capacités vérifiées côté lecteur à partir du catalogue et des gardes existants. `eligible(k,venue)` doit combiner sécurité et disponibilité de matériel connues, jamais une valeur présumée. Restauration ou recomposition d'un lieu, contournement de l'arrêt puis changement de matériel sont hors périmètre. Au premier lot, adultes et garde de sécurité favorable uniquement. Les validations refusent sans nettoyage, conversion ni changement de brouillon : la classe de refus reste stable pour présentation dans le futur éditeur.
+
+Le plan et les prescriptions émises sont des copies en lecture seule. La fonction de réadmission revalide les données actuelles avant possible raccord et refuse la différence de résultat. L'admission est un **aperçu prospectif**, distinct de l'exécution : `launchEnabled` vaut toujours false. Les doublons restent éditables mais non admissibles, car l'index natif est la clé exercice et non l'occurrence ; pas de troncature ou déduplication silencieuse. Les circuits, modes et versions inconnus, profils actifs et doses variables entre deux séries refusent aussi. Cardio natif limité à une occurrence monocomposée ; planche et répétitions homogènes sont encodées séparément.
+
+## Contrats à terminer avant le premier essai de vrai lancement
+
+- Intégrer un tag manuel explicite au lecteur unique. La voie ordinaire ne doit pas changer : `strideWorkSetRepDefault` rappelle aujourd'hui les répétitions d'historique, `stridePrefillWorkSet` peut rappeler une ancienne charge et `strideCoachRestAfterSet` transforme un repos nul en 90 s, avec ajustement selon l'effort. Le futur mode manuel doit présenter la dose planifiée sans écraser un changement volontaire du pratiquant et distinguer repos intra/inter-exercice. `manualRules` ne sont pas un champ natif et ne doivent pas être réputées appliquées.
+- Rendre l'entrée nommée « Séance personnalisée » hors programme et hors sélection de la séance ponctuelle préparée existante. Utiliser l'échappement HTML natif à l'affichage du titre. Revalider le profil, le lieu, les restrictions, la révision, les exercices et l'absence de séance active exactement avant création. Puis vraie intégration de l'écriture et du rollback (quota, rechargement, reprise, bilan/journal unique, aucune progression Coach, aucune mutation en aperçu).
+- Test fictif Chromium via la vraie UI et cache, profil A/B isolés, durée de 42 s/37 s sans arrondi et reprise d'un chrono déjà en cours. Aucun test de téléphone physique, service worker ou cloud pour ce prototype.
+
+## Rejouer
+
+`node preview-manual.test.cjs` : 26 refus, exemple positif, aperçu immuable, réadmission interdisant le lieu/équipement devenu invalide ou la modification de la prescription. Node v24.24.0 : PASS.
+`node native-dose-proof.cjs path/to/exact-r240/index.html` : la preuve extrait uniquement cinq comportements du code stock (quatre fonctions de chrono et précision des secondes) après contrôle du blob source ou SHA Pages. Les fonctions stock lues sur r240 ont été exécutées en Node avec la prescription simulée indépendante : planche 42 s et vélo 37 s. Le test ne lance pas un chrono navigateur et ne se substitue pas au test du lecteur.
