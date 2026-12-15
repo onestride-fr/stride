@@ -1,0 +1,3 @@
+beginner exact preview/launch ['bike', 'press', 'row', 'curl', 'leg', 'ham', 'pal'] series {'bike': 1, 'press': 2, 'row': 2, 'leg': 2, 'ham': 2, 'curl': 2, 'pal': 2}
+regular exact preview/launch ['bike', 'press', 'row', 'leg', 'ham'] series {'bike': 1, 'press': 3, 'row': 3, 'leg': 3, 'ham': 3}
+legacy preview ['bike', 'press', 'row', 'leg', 'ham'] launch blocked by ["Cannot read properties of undefined (reading 'slice')"]
