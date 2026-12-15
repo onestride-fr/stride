@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.190",
+  "currentVersion": "1.0.191",
   "entries": [
+    {
+      "version": "1.0.191",
+      "displayVersion": "1.0.191",
+      "summary": [
+        "Pendant le repos, Reprendre maintenant se place juste sous le chrono, avant la carte de la prochaine série ou du prochain exercice. Voir la séance et Terminer gardent leur place."
+      ]
+    },
     {
       "version": "1.0.190",
       "displayVersion": "1.0.190",
