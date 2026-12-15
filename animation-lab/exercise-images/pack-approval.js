@@ -1,7 +1,20 @@
 // Separate from synchronized review state. Enter only explicitly confirmed
 // pack seals after checking the exact exercise artwork and running the offline
 // verify-lab-final-packs release gate. Nothing here is an app release status.
-export const documentedFinalApprovals=Object.freeze({});
+export const documentedFinalApprovals=Object.freeze({
+  "emerald-f": {
+    "manifestSha256": "bc29d131f93207788798af75e3a5a72fb66cb8b4acad72087daf1cb82d63898a",
+    "assetsSha256": "33c67e62f888d478b7665cb886177830d427fcb30a6e6ef17dee44200d1d6779"
+  },
+  "amethyst-h": {
+    "manifestSha256": "310d5d5a8dbdf2ca9d363b54623b525fcf02ed91e6bd6840d635fe80549b9e53",
+    "assetsSha256": "d1e502e9926a1467e52a2c5bcbe7cda271321d0d5907ac96a4a7f8e5a744c3af"
+  },
+  "emerald-h": {
+    "manifestSha256": "3603f013ef6924981db275922a7aefc80d4f200371a062f2a6e9ce3df8b7d2dd",
+    "assetsSha256": "a69c5a8b2531009e1a6fcf04fc298d06af03cf710d20ada50a94bcc87b920e79"
+  }
+});
 const safeFile=/^[a-z0-9][a-z0-9._-]*\.webp$/i;
 const validDigest=/^[a-f0-9]{64}$/;
 export function getPackManifest(avatar,catalogue,variants){

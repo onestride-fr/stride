@@ -71,7 +71,7 @@
   let currentKey='',dashPaint=0;
   let imageModule,silhouetteModule;
   function loadExerciseImages(){
-    return imageModule??=import('./exercise-images/review.js?v=1.92.293').catch(err=>{imageModule=null;throw err});
+    return imageModule??=import('./exercise-images/review.js?v=1.92.294').catch(err=>{imageModule=null;throw err});
   }
   function loadSilhouettes(){
     return silhouetteModule??=import('./zone-avatars/workshop.js?v=1.92.63').catch(err=>{silhouetteModule=null;throw err});
@@ -206,8 +206,8 @@
       if(data.finalState){
         const approved=data.finalState==='approved';
         const badge=el('span',approved?'lab-pack-stamp':'lab-pack-wait',approved?'✓ Validé':'En attente de feu vert');
-        badge.setAttribute('aria-label',approved?'Pack validé dans le Lab, feu vert final reçu. Ne signifie pas publié sur l’Officielle.':'Toutes les fiches sont validées ; en attente du feu vert final pour ce pack.');
-        badge.title=approved?'Feu vert final du Lab, distinct d’une publication Officielle.':'Toutes les fiches sont vérifiées ; le feu vert final reste à confirmer.';
+        badge.setAttribute('aria-label',approved?'Feu vert pour publier sur la Démo et l’Officielle. Ne signifie pas publié sur l’Officielle.':'Toutes les fiches sont validées ; en attente du feu vert final pour ce pack.');
+        badge.title=approved?'Feu vert Démo et Officielle, distinct de la mise en ligne.':'Toutes les fiches sont vérifiées ; le feu vert final reste à confirmer.';
         badge.dataset.finalPack=data.finalState;
         title.append(document.createTextNode(' '),badge);
       }
