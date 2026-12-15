@@ -25,6 +25,8 @@ const row=(days,options={})=>({
 function cases(options={}){return base.map((n,i)=>row(n,options[i]||{}));}
 const list=[
  ['stable exact',cases(),'stable_reps',3],
+ ['same repetitions, two latest completed sessions easy',cases({2:{feel:'easy'},3:{feel:'easy'}}),'reps',3],
+ ['same repetitions, only latest session easy',cases({3:{feel:'easy'}}),'stable_reps',3],
  ['one session fewer',cases().slice(1),'reps',4],
  ['spacing short',[11,8,5,2].map(n=>row(n)),'reps',4],
  ['at limit 14 days',[17,12,8,3].map(n=>row(n)),'stable_reps',3],
@@ -54,4 +56,4 @@ for(const [name,history,state,sets] of list){
 }
 d.history=cases();fatigue=true;assert.equal(c.strideProgressionDecision(k,dose,t,gym,p).state,'recover');fatigue=false;
 safe=false;assert.equal(c.strideProgressionDecision(k,dose,t,gym,p).state,'unavailable');
-console.log('Coach repères stables : 23 historiques, garde-fous et séries conseillées.');
+console.log('Coach repères stables : 25 historiques, garde-fous et séries conseillées.');
