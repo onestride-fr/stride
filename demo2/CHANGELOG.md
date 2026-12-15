@@ -4,6 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.190
+- Les deux raccourcis du repos prennent la forme de grands carrés. La prochaine étape et Reprendre maintenant restent près du chrono, à distance de Terminer.
+- Voir la séance distingue les exercices terminés, passés, en cours et à venir. Les illustrations conservent leurs poses validées. Si une image ne se charge pas, un pictogramme entier s’affiche à la place.
+- Ajouter un exercice propose des compléments cohérents pour la séance en cours. Tu peux voir le mouvement avant de l’ajouter, sans modifier ton programme.
+
 ## V1.0.189
 - Pendant le repos, retrouve la progression, les raccourcis Ajouter une série et Ajouter un exercice du programme, et Voir la séance. Terminer reste séparé en bas.
 - Avant le bilan, ajoute si besoin une série au dernier exercice compatible sans clôturer ni créditer une série d'avance.
