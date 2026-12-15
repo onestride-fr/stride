@@ -1,0 +1,21 @@
+✔ catalogue et inventaire communs, minuteur Maison (3.175066ms)
+✔ deux occurrences valides mais jamais écrasées par le lecteur actuel (0.564904ms)
+✔ séries distinctes ou version non intégrée restent en édition (0.422073ms)
+✔ recherche accent-insensible, lieu, famille et matériel sans inventer la disponibilité (4.295571ms)
+✔ changer de lieu conserve un mouvement incompatible jusqu’à décision explicite (0.983041ms)
+✔ duplicata, dose et repos distincts, ordre et suppression non ambiguë (0.709797ms)
+✔ temps actif et repos distinct pour une série chronométrée (0.690649ms)
+✔ one versioned key and exact ordered duplicate occurrences/individual doses; no shared profile writes (13.225422ms)
+✔ quota / unavailability preserve older bytes including revision; no deleting pre-existing model (0.601397ms)
+✔ profile switch occurring after checks but before write has no side effects (0.29175ms)
+✔ stale optimistic revision does not overwrite and unreadable/future schema not reset (0.956892ms)
+✔ bounded template count without silent pruning (3.728664ms)
+✔ unsupported circuits or incompatible dose formats are rejected without conversion (0.295206ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.799131
