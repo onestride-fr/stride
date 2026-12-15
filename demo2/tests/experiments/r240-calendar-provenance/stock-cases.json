@@ -1,0 +1,29 @@
+[
+  {
+    "id": "prior Tuesday",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 60,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 9,
+    "activeControl": true,
+    "expectCold": false,
+    "dayMode": "moved-prior",
+    "missAt": 6,
+    "witnessAt": 8,
+    "movePriorAt": 7,
+    "oldMisread": false,
+    "stock": true,
+    "bisect": false
+  }
+]
