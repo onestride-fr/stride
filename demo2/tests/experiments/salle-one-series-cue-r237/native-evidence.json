@@ -231,7 +231,7 @@
     ]
   },
   "candidate": {
-    "hash": "aea885fbe847fdc9008d0c7634578900d0675953518c5fa6cf9917cb25f0c6e1",
+    "hash": "699e516c161230b54961fa42b6f2b9e3564d1637050e7b88abfe8d040f075d72",
     "rows": [
       {
         "scenario": "regular-2x-4w",
@@ -462,7 +462,7 @@
     ]
   },
   "veto": {
-    "hash": "ce735e0d05000e5c7e251fac03e3dbdf3cf38aef4a3523f0a0a4fafee4533c32",
+    "hash": "146dd15ad1757fc7cf3bc30c34bf10062b2c63b26ae596557fc8e5ec2bcec684",
     "rows": [
       {
         "scenario": "regular-2x-4w",
