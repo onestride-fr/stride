@@ -1,0 +1,38 @@
+name: Coach isolated glute-and-upper recall QA
+on:
+  push:
+    branches: [coach/qa-glute-recall-r242]
+permissions: {}
+jobs:
+  discipline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Build exact r242 and compare two-week allocations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir pack
+          curl -fsSL https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA} -o snapshot.tgz
+          tar -xzf snapshot.tgz --strip-components=1 -C pack
+          cd pack
+          F=demo2/tests/experiments
+          W="$F/coach-joint-r242-rebase"
+          QA=d54c5096c6a8d47daaaa0131a50dbc1f3358be21
+          for pair in "week:stage.cjs oracle.js week.cjs" "admission:admit.cjs" "ticket:handoff.cjs"; do
+            x=${pair%%:*}; target="coach-joint-$x-r241"; mkdir -p "$W/qa/$target"
+            for f in ${pair#*:}; do curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$QA/$F/$target/$f" -o "$W/qa/$target/$f"; done
+          done
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          node "$W/rebuild.cjs" demo2
+          node "$W/profile-solve.cjs" demo2/index.html reuse
+          cp demo2/index.html reuse.html
+          echo '3a6aa8cfc5faaaff786bde4e85c7d43813b089dd3db66a35d33fd704ea8fb374  reuse.html' | sha256sum -c
+          cp "$W/glute-matrix.js" "$W/qa/coach-joint-week-r241/glute-matrix.js"
+          for variant in stock trial; do
+            cp reuse.html demo2/index.html
+            node "$W/glute-recall.cjs" demo2/index.html "$variant"
+            TZ=Europe/Paris node "$W/qa/coach-joint-week-r241/week.cjs" demo2 glute-matrix.js > "$variant.json"
+          done
+          python3 "$W/glute-compare.py" stock.json trial.json
