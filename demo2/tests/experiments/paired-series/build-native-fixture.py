@@ -1,6 +1,6 @@
 from pathlib import Path
 from hashlib import sha256
-import sys
+import sys,re
 branch=Path(__file__).parent
 public=Path(sys.argv[1])
 stage=Path(sys.argv[2])
@@ -28,7 +28,7 @@ bundle+=""" };
 """
 save('stride-pair-native-fixture.js',bundle)
 html_source=(public/'index.html').read_bytes()
-assert sha256(html_source).hexdigest()=='f57c57fad117f54cbd6b2d935d08b5101206517976356bae446f90e33fc79650'
+assert sha256(html_source).hexdigest()=='8cae68913cbd1a9d2c993d901f1cc73395d3701aff8501fc875bcb589b3c7bfe'
 base=html_source.decode()
 assert base.count('</body>')==1
 style='''<style>
@@ -79,8 +79,13 @@ background:conic-gradient(currentColor calc(var(--pair-remaining,1)*1turn),trans
 </style>'''
 save('index.html',base.replace('</body>',style+'<script src="./stride-pair-native-fixture.js?v=1"></script></body>'))
 sw_source=(public/'sw.js').read_bytes()
-assert sha256(sw_source).hexdigest()=='45fed269c0acd657e27649b1692a5d1eb32c3dd7d93a91aabed884fa845fff1b'
+assert sha256(sw_source).hexdigest()=='f4f60182ee4184a05d86eace78b2c833c046097dac2e0af7344aa0279b5e0912'
 sw=sw_source.decode()
 a="const core=['./','./index.html',"
-assert sw.count(a)==1 and sw.count('stride-demo-current-v1.0.172-r225-catalogue-5')==1
-save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('stride-demo-current-v1.0.172-r225-catalogue-5','stride-demo-current-pair-route-native-test'))
+assert sw.count(a)==1 and sw.count('coach-demo2-v1.0.169-r222')==1
+for asset in ('stride-session-ui.js','stride-session-ui.css','stride-exercise-avatar-atlas.js','stride-gym-expansion.js'):
+ old=f'./{asset}?v=1.0.168-r221'
+ current=re.findall(r'\./'+re.escape(asset)+r'\?v=[0-9.]+-r229',base)
+ assert len(set(current))==1 and sw.count(old)==1,asset
+ sw=sw.replace(old,current[0])
+save('sw.js',sw.replace(a,a+"'./stride-pair-native-fixture.js?v=1',").replace('coach-demo2-v1.0.169-r222','coach-demo2-pair-runtime-r229-local-only'))

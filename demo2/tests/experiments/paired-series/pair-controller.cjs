@@ -3,6 +3,7 @@
 // equipment/safety guard. No browser storage or training render is changed.
 const machine=require('./pair-machine.cjs');
 const adapter=require('./session-adapter.cjs');
+const exitWithoutEquipment = new Set(['pain','unusual_symptom','equipment_unavailable','leave']);
 const monotonicMs=x=>Number.isSafeInteger(x)&&x>=0&&x<Number.MAX_SAFE_INTEGER-120000;
 function describe(active,now){
  if(!active||!monotonicMs(now))return null;
@@ -64,6 +65,7 @@ function create(store,{clock,eligible,resolveReplacement=()=>null}={}){
     const remaining=active.coachPairReview.remaining;
     if(event.type==='finish_separately'){
      if(!remaining.every(({key})=>machine.KEYS.includes(key)&&eligible(key,event.type,active)))return rejected('station_not_ready');
+     beforeCommit=live=>live.coachPairReview?.remaining?.every(({key})=>machine.KEYS.includes(key)&&eligible(key,event.type,live))===true;
      next={...active};delete next.coachPairReview;
      action='ordinary';
     }else if(event.type==='replace_unfinished'){
@@ -93,6 +95,10 @@ function create(store,{clock,eligible,resolveReplacement=()=>null}={}){
      earlyOptIn:event.type==='continue_early'&&event.confirmed===true,
      keepPairing:false},(key,action)=>eligible(key,action,active));
     if(!outcome.ok)return rejected(outcome.reason);
+    if(!exitWithoutEquipment.has(type))beforeCommit=live=>{
+     const current=live.coachPair?.state;
+     return machine.stateOK(current)&&machine.KEYS.every((key,i)=>current.done[i]>=current.rounds||eligible(key,type,live));
+    };
     next=outcome.active;action=outcome.action;
     if(outcome.needsReview)next.coachPairReview={id:screen.ticket+':review',remaining:structuredClone(outcome.remaining)};
     if(action==='stop')next.pairStopReason=event.type;
