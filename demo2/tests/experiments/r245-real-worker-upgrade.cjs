@@ -41,7 +41,11 @@ try{
  const after=await p.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
  assert.equal(after,before);assert(await p.locator('.stride-rest-action-tiles').isVisible());
  const info=await p.evaluate(async()=>{
-  const files=['index.html','stride-session-ui.css?v=rest-layout-4','sw.js','VERSION','BUILD_REVISION'];
+  const cssLink=[...document.querySelectorAll('link[rel="stylesheet"]')].map(e=>e.getAttribute('href')).find(h=>h&&new URL(h,location.href).pathname.endsWith('/stride-session-ui.css'));
+  if(!cssLink)throw Error('Missing built session CSS reference');
+  const css=new URL(cssLink,location.href);
+  const cssName=css.pathname.split('/').pop()+css.search;
+  const files=['index.html',cssName,'sw.js','VERSION','BUILD_REVISION'];
   const hash={};
   for(const name of files){
    const response=await fetch('./'+name);
@@ -50,9 +54,15 @@ try{
    hash[name]=Array.from(hex,b=>b.toString(16).padStart(2,'0')).join('');
   }
   const c=await caches.open('stride-demo-current-v1.0.192-r245');
-  return {controlled:!!navigator.serviceWorker.controller,keys:await caches.keys(),cacheHasNewCss:!!await c.match('./stride-session-ui.css?v=rest-layout-4'),servedCss:!!document.querySelector('link[href="./stride-session-ui.css?v=rest-layout-4"]'),hash};
+  return {controlled:!!navigator.serviceWorker.controller,keys:await caches.keys(),cacheHasNewCss:!!await c.match(css.href),servedCss:css.search==='?v=1.0.192-r245',cssName,hash};
  });
- assert(info.controlled&&info.cacheHasNewCss&&info.servedCss);assert(attempts.includes('r244')&&attempts.includes('r245'));
+ assert(info.controlled&&info.cacheHasNewCss&&info.servedCss,JSON.stringify(info));assert(attempts.includes('r244')&&attempts.includes('r245'));
+ await ctx.setOffline(true);
+ await p.reload({waitUntil:'domcontentloaded'});
+ assert.equal(await p.locator('meta[name=application-version]').getAttribute('content'),'1.0.192');
+ const offline=await p.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
+ assert.equal(offline,before);
+ assert(await p.locator('.stride-rest-action-tiles').isVisible());
  for(const [name,actual] of Object.entries(info.hash))assert.equal(actual,crypto.createHash('sha256').update(fs.readFileSync(path.join(release,name.split('?')[0]))).digest('hex'),name);
- console.log(JSON.stringify({upgrade:'1.0.191 r244 -> 1.0.192 r245',activeAndDeadlineUnchanged:true,...info}));
+ console.log(JSON.stringify({upgrade:'1.0.191 r244 -> 1.0.192 r245',activeAndDeadlineUnchanged:true,offlineReload:true,...info}));
 }finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
