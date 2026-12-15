@@ -70,7 +70,7 @@ compare(data,[...plan,'press'],positions,false,[...plan,'press']);
 assert.equal(JSON.stringify(data),before);
 assert.deepEqual(plan,['warm','press','pec','row','clock','lat','curl']);
 console.log('Repère Force : 14 assertions d’ordre, groupement, cadrage et non-mutation.');
-const recallCode=read('index.html').split('function strideForceRecallForSet(')[1]?.split('function stridePrefillWorkSet(')[0];
+const recallCode=read('index.html').match(/function strideForceRecallForSet\(([\s\S]*?\n\})/)?.[1];
 assert(recallCode);
 const recall=vm.runInNewContext('(function strideForceRecallForSet('+recallCode+')',{});
 const dose={strideForceRole:'force',reps:'5–7',sets:3};
