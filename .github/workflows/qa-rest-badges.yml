@@ -1,0 +1,47 @@
+name: QA Démo r244 - cartes du repos uniquement
+on:
+  push:
+    branches: ['qa/run-demo-r244-rest-badges-palette']
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Vérifier le paquet exact et les chemins autorisés
+        run: |
+          set -euo pipefail
+          git -C source diff --quiet a87299ce518775e66838ff28f3cc12650649a69f HEAD -- demo2 ops ':(exclude)demo2/tests/**'
+          mkdir -p site
+          git -C source archive --format=tar a87299ce518775e66838ff28f3cc12650649a69f demo2 | tar -xf - -C site
+          rm -rf site/demo2/tests
+          python3 source/ops/build-stride-demo-catalogue.py site/demo2
+          sed -i 's|coach-demo2-|stride-demo-current-|g' site/demo2/sw.js
+          test "$(cat site/demo2/BUILD_REVISION)" = 'r244'
+          sha256sum site/demo2/{index.html,stride-session-ui.css}
+      - name: Contrôles Coach et repos
+        run: |
+          set -euo pipefail
+          node source/demo2/tests/coach-safety.cjs site/demo2
+          node source/demo2/tests/coach-progression.cjs site/demo2
+          node source/demo2/tests/coach-force.cjs site/demo2
+          node source/demo2/tests/coach-force-rotation.cjs site/demo2
+          node source/demo2/tests/coach-complementary-phase.cjs site/demo2
+          node --test source/demo2/tests/coach-local-consolidation.cjs
+          node --test source/demo2/tests/coach-resistance-experience.cjs
+          node --test source/demo2/tests/coach-gym-intro.cjs
+          node source/demo2/tests/coach-recovery-session-actions.cjs site/demo2
+      - name: Cartes Focus et récupération dans Chrome
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome)"
+          node source/demo2/tests/coach-recovery-session-browser.cjs site/demo2

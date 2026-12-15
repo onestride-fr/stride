@@ -29,7 +29,7 @@ const document={querySelector:()=>null},strideCoachRevision='x',strideJunior=()=
  strideSeriesBudget=(p,pool)=>pool.filter(k=>k!=='noBudget').map(k=>({k,...dose})),
  weeklyCounts=()=>({}),recentMuscles=()=>new Set(),externalExposure=()=>({muscles:[],hard:false}),hardFatigue=()=>false,
  eventContext=()=>({factor:1}),muscleCredits=()=>({legs:1}),esc=x=>x,strideExerciseTitle=k=>k,
- stridePreviewExercise=k=>'@'+k+'@',strideRouteDose=()=>'',journalExercises=()=>[{k:'press',status:'complete'},{k:'abandoned',status:'partial'}];
+ stridePreviewExercise=(k,_dose,badge='')=>'<button data-test-key="'+k+'"><div>@'+k+'@'+badge+'</div></button>',strideRouteDose=()=>'',journalExercises=()=>[{k:'press',status:'complete'},{k:'abandoned',status:'partial'}];
 function init({i=0,n=1,plan=['press','row','leg'],logsKey='press',completed=n,ready=now+80000}={}){
  a={programId:'fictif',coachRevision:'x',start:now-60000,plannedMinutes:45,i,s:n,plan:[...plan],originalPlan:[...plan],rest:ready,skips:['abandoned'],
     logs:Array.from({length:completed},()=>({k:logsKey,status:'complete',reps:9})),
