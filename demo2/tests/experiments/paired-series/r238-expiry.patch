@@ -1,0 +1,62 @@
+--- a/pair-controller.cjs
++++ b/pair-controller.cjs
+@@ -41,7 +41,7 @@
+     !Number.isFinite(c.dose.minutes)||c.dose.minutes<=0||c.dose.minutes>source.minutes)return null;
+  return c;
+ }
+-function create(store,{clock,eligible,resolveReplacement=()=>null}={}){
++function create(store,{clock,eligible,resolveReplacement=()=>null,withinTarget=()=>true}={}){
+  if(!store||typeof store.read!=='function'||typeof store.compareAndSet!=='function'||
+     typeof clock!=='function'||typeof eligible!=='function')throw TypeError('isolated store, clock and eligibility required');
+  let changePending=false;
+@@ -91,13 +91,14 @@
+    }else{
+     const p=active.coachPair.state;
+     const type=event.type==='continue_early'?'continue':event.type;
++    if(type==='continue'&&!withinTarget(active,now))return rejected('pair_target_elapsed');
+     const outcome=adapter.apply(active,{...event,type,now,ticket:p.rev,workoutId:p.workoutId,
+      earlyOptIn:event.type==='continue_early'&&event.confirmed===true,
+      keepPairing:false},(key,action)=>eligible(key,action,active));
+     if(!outcome.ok)return rejected(outcome.reason);
+     if(!exitWithoutEquipment.has(type))beforeCommit=live=>{
+      const current=live.coachPair?.state;
+-     return machine.stateOK(current)&&machine.KEYS.every((key,i)=>current.done[i]>=current.rounds||eligible(key,type,live));
++     return (type!=='continue'||withinTarget(live,clock()))&&machine.stateOK(current)&&machine.KEYS.every((key,i)=>current.done[i]>=current.rounds||eligible(key,type,live));
+     };
+     next=outcome.active;action=outcome.action;
+     if(outcome.needsReview)next.coachPairReview={id:screen.ticket+':review',remaining:structuredClone(outcome.remaining)};
+--- a/native-fixture-runtime.cjs
++++ b/native-fixture-runtime.cjs
+@@ -93,7 +93,7 @@
+   const heading=document.createElement('h2');heading.textContent='Séries enchaînées';
+   const target=document.createElement('div');node.append(heading,target);runtime.root.replaceChildren(node);
+   view=mount(target,store,{
+-   clock:now,eligible:runtime.eligible,autoAdvance:true,media:runtime.media,resolveReplacement:runtime.resolveReplacement,
++   clock:now,eligible:runtime.eligible,withinTarget:runtime.withinTarget,autoAdvance:true,media:runtime.media,resolveReplacement:runtime.resolveReplacement,
+    onOrdinary:()=>queueMicrotask(()=>mountPage(stock)),
+    onBlocked:()=>mountPage(stock)
+   });
+--- a/pair-screen.cjs
++++ b/pair-screen.cjs
+@@ -4,6 +4,7 @@
+ const {create}=require('./pair-controller.cjs');
+ const labels={dbpress:'Développé haltères',dbrow:'Tirage haltère à un bras'};
+ const errors={
++ pair_target_elapsed:'Le temps prévu pour la séance est écoulé. Les séries validées restent enregistrées. Choisis Séries séparées pour la suite.',
+  timer_running:'Le temps prévu n’est pas terminé.',
+  review_required:'Vérifie le poste avant de continuer.',
+  ineligible:'Le prochain exercice est indisponible. Vérifie le poste ou passe en séries séparées.',
+--- a/native-fixture-entry.cjs
++++ b/native-fixture-entry.cjs
+@@ -102,6 +102,11 @@
+ };
+ const runtime={
+  root:app,active,page:()=>page,clock:Date.now,eligible,media:key=>art(key),
++ withinTarget(a,at){
++  const mins=a?.targetMinutes,start=a?.start,paused=a?.pausedMs??0;
++  return Number.isSafeInteger(mins)&&mins>=15&&mins<=120&&Number.isSafeInteger(start)&&
++   Number.isSafeInteger(at)&&at>=start&&Number.isFinite(paused)&&paused>=0&&paused<=at-start&&at-start-paused<60000*mins;
++ },
+  resolveReplacement(a){
+   if(!ownProfile()||runtime.active()?.start!==a.start||!strideEquivalentFormat('dbpress','press')||
+      strideRouteMuscle('dbpress')!==strideRouteMuscle('press')||
