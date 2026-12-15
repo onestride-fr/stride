@@ -67,6 +67,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    now=t0+(dates[n]+(n===16?(f.drift==='later'?1:f.drift==='compressed'?-1:0):0))*day;
    if(n===16&&f.drift==='compressed'&&d.history.at(-1)?.end>=now)now=d.history.at(-1).end+2*3600000;
    d.painExcluded=n===16&&f.drift==='pain'?upper:[];
+   d.coachScreen=n===16&&f.drift==='medical'?'review':'none';
    if(n===16&&f.drift==='fatigue'&&d.history.length)d.history.at(-1).feedback={difficulty:'normal',fatigue:'high'};
   }
   for(let n=0;n<f.n;n++){
