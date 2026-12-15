@@ -1,0 +1,73 @@
+{
+  "novice": [
+    {
+      "k": "press",
+      "sets": 3,
+      "rest": 120,
+      "reps": "8–12",
+      "minutes": 10,
+      "optional": false,
+      "techniqueGuidance": true
+    },
+    {
+      "k": "fly",
+      "sets": 2,
+      "rest": 60,
+      "reps": "10–15",
+      "minutes": 5,
+      "optional": false
+    },
+    {
+      "k": "curl",
+      "sets": 2,
+      "rest": 60,
+      "reps": "10–15",
+      "minutes": 5,
+      "optional": false
+    }
+  ],
+  "regular": [
+    {
+      "k": "press",
+      "sets": 3,
+      "rest": 120,
+      "reps": "8–12",
+      "minutes": 10,
+      "optional": false
+    },
+    {
+      "k": "fly",
+      "sets": 2,
+      "rest": 60,
+      "reps": "10–15",
+      "minutes": 5,
+      "optional": false
+    },
+    {
+      "k": "curl",
+      "sets": 2,
+      "rest": 60,
+      "reps": "10–15",
+      "minutes": 5,
+      "optional": false
+    }
+  ],
+  "short": [
+    {
+      "k": "press",
+      "sets": 2,
+      "rest": 120,
+      "reps": "8–12",
+      "minutes": 7,
+      "optional": false
+    },
+    {
+      "k": "fly",
+      "sets": 2,
+      "rest": 60,
+      "reps": "10–15",
+      "minutes": 5,
+      "optional": false
+    }
+  ]
+}
