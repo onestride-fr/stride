@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.181",
+  "currentVersion": "1.0.182",
   "entries": [
+    {
+      "version": "1.0.182",
+      "displayVersion": "1.0.182",
+      "summary": [
+        "Les 112 fiches illustrées de Viren (Émeraude Homme) et Vespera (Améthyste Femme) suivent le personnage sélectionné.",
+        "La montée sur step montre le départ et le retour au sol des deux côtés. Le vélo et l’elliptique restent en image fixe.",
+        "Les autres personnages et le Coach 0.3.126 restent inchangés."
+      ]
+    },
     {
       "version": "1.0.181",
       "displayVersion": "1.0.181",
@@ -75,16 +84,14 @@
       "version": "1.0.172",
       "displayVersion": "1.0.172",
       "summary": [
-        "Coach 0.3.121 : l’expérience en musculation peut être précisée dans Mon profil, indépendamment de ton niveau sportif.",
-        "Sur des exercices de force moins familiers, le Coach propose d’abord un travail technique, puis explique le retour à la plage habituelle. Pas de hausse automatique de charge ni de changement des séries."
+        "Coach 0.3.121 : renseigne, si tu le souhaites, ton expérience en musculation indépendamment de tes autres sports. En salle, les mouvements de force moins familiers commencent par un travail technique, sans changer le nombre de séries."
       ]
     },
     {
       "version": "1.0.171",
       "displayVersion": "1.0.171",
       "summary": [
-        "Coach 0.3.120 : allègement ponctuel d’un exercice secondaire lorsque deux séances comparables difficiles le justifient.",
-        "Le Coach explique la raison dans l’aperçu. Les autres exercices, la charge et les repos ne changent pas."
+        "Coach 0.3.120 : en salle, une série de moins sur un accessoire si deux séances comparables ont été fatigantes et plusieurs séries restent sous la cible. La fatigue seule ne change pas la séance."
       ]
     },
     {
@@ -112,14 +119,14 @@
       "version": "1.0.167",
       "displayVersion": "1.0.167",
       "summary": [
-        "Dans les nouvelles séances Force avec un repère comparable, le champ de charge retrouve la charge notée pour la même série. Si tu as baissé la charge en séance, le Coach ne propose pas de remonter automatiquement."
+        "Coach 0.3.116 : Dans les nouvelles séances Force avec un repère comparable, le champ de charge retrouve la charge notée pour la même série. Si tu as baissé la charge en séance, le Coach ne propose pas de remonter automatiquement."
       ]
     },
     {
       "version": "1.0.166",
       "displayVersion": "1.0.166",
       "summary": [
-        "Dans les séances Force concernées, l’exercice repère et son groupe passent au début du travail musculaire. Les séries, charges et temps de repos ne changent pas ; l’ordre choisi manuellement reste prioritaire."
+        "Coach 0.3.115 : Dans les séances Force concernées, l’exercice repère et son groupe passent au début du travail musculaire. Les séries, charges et temps de repos ne changent pas ; l’ordre choisi manuellement reste prioritaire."
       ]
     },
     {
@@ -133,7 +140,7 @@
       "version": "1.0.164",
       "displayVersion": "1.0.164",
       "summary": [
-        "Sur certains cycles Force en salle, le Coach alterne séries courtes et séries de technique sur un même appareil déjà maîtrisé. Il conserve les séries et le repos, ne monte pas la charge automatiquement et revient au plan habituel si les deux créneaux ne conviennent pas."
+        "Coach 0.3.114 : Sur certains cycles Force en salle, le Coach alterne séries courtes et séries de technique sur un même appareil déjà maîtrisé. Il conserve les séries et le repos, ne monte pas la charge automatiquement et revient au plan habituel si les deux créneaux ne conviennent pas."
       ]
     },
     {
@@ -1143,8 +1150,7 @@
       "displayVersion": "1.0.22",
       "summary": [
         "Une séance partagée acceptée utilise la carte habituelle sur l’accueil. Accepter ou vérifier les exercices ne lance pas l’entraînement.",
-        "Les nouvelles invitations conservent le temps choisi et distinguent la durée estimée. Le départ reste le bouton « C’est parti ».",
-        "Le Journal et le bilan identifient aussi les séances partagées annulées."
+        "Les nouvelles invitations conservent le temps choisi et distinguent la durée estimée. Le départ reste le bouton « C’est parti »."
       ]
     },
     {
@@ -1167,20 +1173,18 @@
         "Le menu des profils permet de retirer un profil de cet appareil sans supprimer son compte en ligne.",
         "Entre deux exercices, sélectionne ou annule la série supplémentaire sans interrompre le repos.",
         "Le menu « Ressenti » est identifié sur les exercices à séries et avec chrono.",
-        "Essai Google et e-mail/mot de passe dans la Démo, réservé aux comptes autorisés.",
-        "La sauvegarde peut conserver une séance en cours. Sur un autre appareil, elle reste en pause jusqu’à ce que tu choisisses de la reprendre.",
         "Catalogue Démo partagé sans code, distinct du catalogue officiel.",
-        "Machine absente : premier signalement « À vérifier » ; le second confirme l’absence, y compris par la même personne lors d’une autre séance."
-      ],
-      "date": "2026-12-12"
+        "Machine absente : premier signalement « À vérifier » ; le second confirme l’absence, y compris par la même personne lors d’une autre séance.",
+        "Essai Google et e-mail/mot de passe dans la Démo, réservé aux comptes autorisés.",
+        "La sauvegarde peut conserver une séance en cours. Sur un autre appareil, elle reste en pause jusqu’à ce que tu choisisses de la reprendre."
+      ]
     },
     {
       "version": "1.0.19",
       "displayVersion": "1.0.19",
       "summary": [
         "Le menu Aide / FAQ inclut un mode d’emploi complet et explique comment le coach prépare et adapte les séances, en plus des questions pratiques."
-      ],
-      "date": "2026-12-12"
+      ]
     },
     {
       "version": "1.0.18",
@@ -1188,16 +1192,14 @@
       "summary": [
         "La planche a un chrono d’effort par série. Valide la série pour lancer le repos, puis démarre le chrono suivant.",
         "Les chronos d’exercice affichent le temps total et le bonus « + » après l’objectif. Le journal conserve la durée totale réellement effectuée."
-      ],
-      "date": "2026-12-12"
+      ]
     },
     {
       "version": "1.0.17",
       "displayVersion": "1.0.17",
       "summary": [
         "Les séances vidéo YouTube ne montrent plus de silhouettes. Les fiches d’exercices gardent leurs zones travaillées."
-      ],
-      "date": "2026-12-11"
+      ]
     },
     {
       "version": "1.0.16",
@@ -1208,8 +1210,7 @@
         "Le même coach IA que dans Objectifs propose une priorité et des réglages pour la séance ponctuelle à partir d’une demande écrite. Vérifie la proposition avant de préparer la séance.",
         "Quatre intensités en séance ponctuelle : Douce, Habituelle, Soutenue ++ et Très soutenue +++. Le coach se base sur les séances validées et ajuste l’effort si les repères ou la récupération manquent.",
         "En paysage, les options de séance ponctuelle ne passent plus derrière les boutons. Les intensités sont classées de la plus douce à la plus soutenue."
-      ],
-      "date": "2026-12-11"
+      ]
     },
     {
       "version": "1.0.15",
@@ -1219,32 +1220,28 @@
         "En séance, les photos et silhouettes sont plus grandes et alignées. Le défilement Avant / Après reste dans le cadre central, les silhouettes restent fixes et le bilan de séance tient à l’écran sans défilement.",
         "Les écrans secondaires (profil, objectifs et salles) utilisent la largeur et gardent les actions visibles. Seuls les formulaires et listes longs défilent.",
         "Sur iPhone, les allers-retours entre portrait et paysage stabilisent les marges et la taille du texte, sans changer les saisies ni empêcher le zoom."
-      ],
-      "date": "2026-12-11"
+      ]
     },
     {
       "version": "1.0.14",
       "displayVersion": "1.0.14",
       "summary": [
         "Le cadre Répétitions cibles garde le nombre en grand et affiche « par côté » en petit dessous quand nécessaire. Les objectifs de séance ne changent pas."
-      ],
-      "date": "2026-12-11"
+      ]
     },
     {
       "version": "1.0.13",
       "displayVersion": "1.0.13",
       "summary": [
         "En plein écran, les silhouettes de face et de dos restent centrées au-dessus de leur légende et à la même hauteur, même si une légende prend deux lignes."
-      ],
-      "date": "2026-12-11"
+      ]
     },
     {
       "version": "1.0.12",
       "displayVersion": "1.0.12",
       "summary": [
-        "Les photos d’exercice alternent toutes les secondes en séance, dans le Guide et en plein écran. Garde le doigt sur la photo pour la figer ; relâche pour reprendre."
-      ],
-      "date": "2026-12-11"
+        "Les poses d’exercices défilent toutes les secondes dans la séance, le Guide et le zoom. Garde le doigt sur la photo pour la figer."
+      ]
     },
     {
       "version": "1.0.11",
