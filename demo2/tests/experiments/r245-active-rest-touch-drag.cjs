@@ -51,10 +51,30 @@ try{
   await send('touchEnd',null);
   const got=await p.evaluate(()=>({plan:d.active.plan,state:JSON.stringify([d.active.i,d.active.s,d.active.rest,d.active.logs,d.active.prescription,d.program,d.history]),persisted:JSON.parse(localStorage.getItem(profileKey)).items.fixture.data.active.plan}));
   assert.equal(got.plan[0],'hip');assert(got.plan.indexOf(baseline.plan[playingFrom+1])>playingFrom+1);assert.deepEqual([...got.plan].sort(),[...baseline.plan].sort());assert.deepEqual(got.plan,got.persisted);assert.equal(got.state,baseline.state);
+  // Drag a second time without closing the list: the grip is a new DOM
+  // node after list replacement. Drag towards the opposite scrolling edge.
+  const second=await dlg.evaluate(e=>{
+   const rect=e.getBoundingClientRect();
+   const edge=Math.max(0,rect.top)+16,bottom=Math.min(innerHeight,rect.bottom);
+   for(const h of [...e.querySelectorAll('[data-route-handle]')].reverse()){
+    const r=h.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    if(y>edge+47&&y<bottom-32&&document.elementFromPoint(x,y)?.closest('[data-route-handle]')===h)return {x,y,edge,beforeScroll:e.scrollTop,playingFrom:Number(h.dataset.routeHandle)};
+   }
+   throw new Error('Second grip is outside the viewport');
+  });
+  assert.equal(Math.round(second.x),Math.round(x));
+  await send('touchStart',second.y);
+  for(let i=1;i<=8;i++){await send('touchMove',second.y+(second.edge-second.y)*i/8);await sleep(22);}
+  await sleep(900);
+  const secondDuring=await dlg.evaluate(e=>({scroll:e.scrollTop,drag:!!e.querySelector('.stride-route-dragging')}));
+  assert(secondDuring.drag&&secondDuring.scroll<second.beforeScroll-15,JSON.stringify({width,height,second,secondDuring}));
+  await send('touchEnd',null);
+  const twice=await p.evaluate(()=>({plan:d.active.plan,state:JSON.stringify([d.active.i,d.active.s,d.active.rest,d.active.logs,d.active.prescription,d.program,d.history]),persisted:JSON.parse(localStorage.getItem(profileKey)).items.fixture.data.active.plan}));
+  assert.equal(twice.plan[0],'hip');assert(twice.plan.indexOf(got.plan[second.playingFrom+1])<second.playingFrom+1);assert.deepEqual(twice.plan,twice.persisted);assert.equal(twice.state,baseline.state);
   const last=dlg.locator(selector).last();await last.scrollIntoViewIfNeeded();await last.focus();await p.keyboard.press('ArrowUp');
   const reordered=await p.evaluate(()=>({plan:d.active.plan,state:JSON.stringify([d.active.i,d.active.s,d.active.rest,d.active.logs,d.active.prescription,d.program,d.history])}));
-  assert.notDeepEqual(reordered.plan,got.plan);assert.equal(reordered.state,baseline.state);assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({touchDrag:true,width,height,edgeScrollPixels:during.scroll-beforeScroll,newPosition:got.plan.indexOf(baseline.plan[playingFrom+1]),keyboard:true,lockedAndTimerUntouched:true}));
+  assert.notDeepEqual(reordered.plan,twice.plan);assert.equal(reordered.state,baseline.state);assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({touchDrag:true,repeatedTouchDrag:true,width,height,edgeScrollPixels:during.scroll-beforeScroll,newPosition:got.plan.indexOf(baseline.plan[playingFrom+1]),keyboard:true,lockedAndTimerUntouched:true}));
   await c.close();
  }
 }finally{await b?.close();srv.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
