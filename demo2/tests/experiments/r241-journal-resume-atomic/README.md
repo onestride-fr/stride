@@ -1,0 +1,6 @@
+# Journal r241 : reprise atomique (QA)
+Stock Pages exact 4d0027c, SHA HTML 53a2a860fd3a078ea0996c1ca1527c78611a59ac3b530ce30694dd6486fe3634. Copier le paquet dans un dossier candidat indépendant puis `python3 stage.py STOCK/index.html > CANDIDAT/index.html`. SHA candidat 614751b4c2728d430b8969ebf2f3bb289e8643b4e7798d0200c736cfa29da773.
+
+Avec Playwright et CHROME_BIN défini : `node native.cjs PAQUET SHA stock|fixed same|cross [real]`. Sans real, échec injecté uniquement sur clé canonique. Avec real, localStorage réellement rempli à 5 230 920–926 caractères, croissance d’un caractère refusée ; aucune injection. Quatre essais par type passés via Journal, même salle et autre salle, profils fictifs. Stock : ouvre l’entraînement malgré échec, archive retirée en RAM seulement, puis retrouvée après recharge. Candidat : archive et disque inchangés, reste au Journal, alerte explicite. Après recharge/réessai puis rappel répété : un actif durable, une série 27,5 kg×9, curseur 1, même programme, provenance salle d’origine, profil voisin intact. Repos zéro selon règle stock ; aucun nouveau traitement de chrono actif.
+
+Pas de service worker, Safari, multi-onglet, backend ou publication. Aucun regroupement avec la transaction série ordinaire. Avant admission future, rejouer les huit commandes GitHub exactes sur le paquet groupé et vérifier le cache.
