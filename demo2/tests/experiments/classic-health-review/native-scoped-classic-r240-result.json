@@ -1,0 +1,24 @@
+{
+  "chromium": "143.0.7499.0",
+  "stock": [
+    "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed",
+    "73a31963e5fc43f2dd2352c3ca089c118aeacb030617f38d81fc4ba77c9cfe6f"
+  ],
+  "candidate": [
+    "94179278b9faaef352b5a982cb85e546d4c8dfa2c16b9fff2867cfb716ce4802",
+    "65869f9293f94689ce5f8a7843ac4dae40af4b416f81dfb55ed20d44b987b885"
+  ],
+  "offlineHtml": "94179278b9faaef352b5a982cb85e546d4c8dfa2c16b9fff2867cfb716ce4802",
+  "fromServiceWorker": true,
+  "cdpVersion": "1",
+  "cache": "stride-demo-current-r240-scoped-classic-local-only",
+  "markedPartialInherited": true,
+  "archiveAgedBlocked": true,
+  "programCredit": 0,
+  "loggedSetCredit": 1,
+  "journalVisibleWithoutMarker": true,
+  "detachedRecommendationUnaffected": true,
+  "completedBilanRetour": true,
+  "fixtureOnly": true,
+  "bisetNeverLoaded": true
+}
