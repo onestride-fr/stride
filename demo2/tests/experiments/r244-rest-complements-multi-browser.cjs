@@ -35,6 +35,10 @@ for(const [width,height] of [[390,844],[844,390]]){
   await button.click();await dlg.waitFor();
   A.equal(await dlg.getByText('Ajoute ~',{exact:false}).count(),0);
   A(await confirm.isDisabled());
+  await dlg.getByRole('button',{name:/Voir le mouvement/}).first().click();
+  const preview=pg.locator('#strideExerciseInfo');await preview.waitFor();
+  await preview.getByRole('button',{name:'Retour à la liste'}).click();await preview.waitFor({state:'detached'});
+  A(await confirm.isDisabled());A.deepEqual(await pg.evaluate(()=>d.active.plan),original.plan);
   await dlg.getByRole('button',{name:'Fermer',exact:true}).click();await dlg.waitFor({state:'detached'});
   A(await button.evaluate(el=>document.activeElement===el),'close returns to the Add button');
   A.deepEqual(await pg.evaluate(()=>d.active.plan),original.plan);
