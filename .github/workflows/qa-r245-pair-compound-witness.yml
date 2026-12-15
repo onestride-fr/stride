@@ -14,7 +14,7 @@ jobs:
           persist-credentials: false
       - run: |
           set -euxo pipefail
-          for sha in af16be87f61580b8b76e198eac5611716db27264 96309b74faf998feab7f6a891594e17299d41747 f8124a5d8b1e647bff61d330d93af44ec5cc0aef ff24569d1011373afffe6501efa6ca3f25231ddd a5489924c0367a4fda4d47a6cfc5306cd5c66608 50851f941d8f1029202d3cd9d54a506dd54c88cc; do
+          for sha in ef178ecee06c88b242951fcfde8aa0b4fcc9f4a9 af16be87f61580b8b76e198eac5611716db27264 96309b74faf998feab7f6a891594e17299d41747 f8124a5d8b1e647bff61d330d93af44ec5cc0aef ff24569d1011373afffe6501efa6ca3f25231ddd a5489924c0367a4fda4d47a6cfc5306cd5c66608 50851f941d8f1029202d3cd9d54a506dd54c88cc; do
             git -c protocol.file.allow=never fetch --depth=1 --no-tags origin "$sha"
           done
           mkdir stage245
