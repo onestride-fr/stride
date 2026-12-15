@@ -1,0 +1,81 @@
+ // Native workout entrance + synthetic seed/timing. No live accounts.
+ const results=[];
+ const begin=async()=>{
+  const seedState=await ev('('+seed.toString()+')(true,"positive")');
+  assert(seedState.preview&&seedState.previewReadOnly&&seedState.requestState);
+  await press('[data-stride-pair-offer]');await head('Développé');
+  await log(10,22);await head('Transition');
+  const logs=JSON.parse(await record());
+  assert.deepEqual(logs.map(x=>[x.k,x.setNumber,x.kg,x.reps]),[['dbpress',1,22,10]]);
+  return {seedState,logs};
+ };
+ async function checkPartial(prior,reason){
+  await wait("d.active.partial===true && !d.active.coachPair && !d.active.coachPairReview");
+  assert.deepEqual(JSON.parse(await record()),prior.logs);
+  assert(await ev("d.active.plan[d.active.i]==='dbpress'&&d.active.s===1&&d.active.rest===0&&d.active.pairStopReason==="+JSON.stringify(reason)));
+  const persisted=await ev('localStorage.getItem(profileKey)');
+  await nav();await ev('show("train")');
+  assert.equal(await ev('localStorage.getItem(profileKey)'),persisted);
+  assert(await ev("!document.querySelector('[data-pair-view]') && d.active.partial"));
+ }
+ // A real click while A1→B1 counts down is attributed to the performed A,
+ // never to the next movement that has not yet been started.
+ for(const [button,reason] of [['pain','pain'],['symptom','unusual_symptom']]){
+  const prior=await begin();
+  await press('[data-pair-action='+button+']');
+  await checkPartial(prior,reason);
+  const x=await ev("({stop:d.active.skipEvents.at(-1),excluded:d.painExcluded||[],blocked:strideInterruptedForHealth(d.active)})");
+  assert.equal(x.stop.k,'dbpress');assert.equal(x.stop.completed,1);assert(x.blocked);
+  assert.equal(x.excluded.includes('dbpress'),reason==='pain');assert(!x.excluded.includes('dbrow'));
+  await press('button[onclick="finish()"]');
+  assert(await ev("!Array.from(document.querySelectorAll('#feedbackdialog button')).some(b=>b.getAttribute('onclick')==='resumeStopped()')"));
+  const archived=await ev("commitFeedback();({count:d.history.length,last:d.history.at(-1),resume:strideCanResume(d.history.at(-1)),done:d.program.completed})");
+  assert.equal(archived.count,prior.seedState.history.length+1);assert.equal(archived.done,prior.seedState.progress);assert.equal(archived.resume,false);
+  assert.deepEqual(archived.last.logs,prior.logs);
+  results.push({reason,loggedA:1,loggedB:0,programCredit:0,journalRecords:1});
+ }
+ // A warning becoming available from the active profile before timeout
+ // cannot advance B (nor make a false machine-unavailable substitution).
+ {
+  const prior=await begin();
+  await ev("d.readiness=[{day:localDay(),symptoms:'yes',sleep:null,sleepQuality:'unknown',stress:'unknown',energy:'unknown',soreness:'unknown'}];persistProfiles()");
+  await clk(31000);await head('Séance à interrompre');
+  assert(await ev("readinessState().level==='stop'&&!document.querySelector('[data-pair-action=continue],[data-pair-action=replace],[data-pair-action=validate]')"));
+  assert.deepEqual(JSON.parse(await record()),prior.logs);
+  await press('[data-pair-action=stop]');await checkPartial(prior,'health_hold');
+  assert(await ev('strideInterruptedForHealth(d.active)'));
+  results.push({signalDuringTransition:true,autoB:false,manualB:false,noReplacement:true,priorLogsKept:true});
+ }
+ // Clinch interruption safety across a full reload with the optional
+ // module still present: no recovered countdown can auto-enter B.
+ {
+  const prior=await begin();
+  await nav();await ev('show("train")');await head('Transition');
+  await clk(31000);
+  await wait("!!document.querySelector('[data-pair-action=continue]:not([hidden]):not(:disabled)')");
+  await new Promise(r=>setTimeout(r,400));await head('Transition');
+  assert.deepEqual(JSON.parse(await record()),prior.logs);
+  await press('[data-pair-action=leave]');
+  await wait("!!document.querySelector('[data-pair-action=separate]')");
+  await press('[data-pair-action=separate]');
+  await wait("!!document.querySelector('#strideWorkSetAction')");
+  assert(await ev("!d.active.coachPair && d.active.plan[d.active.i]==='dbpress' && d.active.s===1"));
+  assert.deepEqual(JSON.parse(await record()),prior.logs);
+  results.push({reloadMidTransition:true,autoB:false,ordinary:'A2'});
+ }
+ // Ordinary stop/resume without a health report goes through stock Reprendre,
+ // never through the previous timer or B1.
+ {
+  const prior=await begin();
+  await press('[data-pair-action=stop]');await checkPartial(prior,'stop');
+  await press('button[onclick="resumeStopped()"]');
+  const can=await ev("d.active.plan[d.active.i]==='dbpress'&&!d.active.partial&&!d.active.coachPair");
+  assert(can);await wait("!!document.querySelector('#strideWorkSetAction')");
+  assert.deepEqual(JSON.parse(await record()),prior.logs);
+  await ev("document.querySelector('#kg').value='14';document.querySelector('#reps').value='9';document.querySelector('#strideWorkSetAction').click()");
+  const ordinary=JSON.parse(await record());assert.deepEqual(ordinary.slice(0,1),prior.logs);
+  assert.deepEqual(ordinary.slice(1).map(z=>[z.k,z.setNumber,z.kg]),[['dbpress',2,14]]);
+  assert.equal(ordinary.filter(x=>x.k==='dbrow').length,0);
+  results.push({ordinaryStopResume:'A2',nextBSet:1,noDuplicate:true});
+ }
+ console.log(JSON.stringify(results));
