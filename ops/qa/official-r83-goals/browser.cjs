@@ -55,9 +55,19 @@ const srv=http.createServer((req,res)=>{
    assert.match(await dates.locator('option[value="start"]').textContent(),/Semaine 1 \/ 5/);
    assert.match(await dates.locator('option[value="middle"]').textContent(),/Semaine 3 \/ 5/);
    assert.match(await dates.locator('option[value="last"]').textContent(),/Semaine 5 \/ 5/);
+   const prescriptions=async()=>{
+    const exos=goals.locator('ul[aria-label="Exercices et prescriptions proposées"]');
+    assert.ok(await exos.count()>0);
+    const doses=goals.locator('[data-stride-official-week-dose]');
+    assert.ok(await doses.count()>0);
+    const texts=await doses.allTextContents();
+    for(const word of ['Séries :','Répétitions :','Repos :','Durée'])assert.ok(texts.some(x=>x.includes(word)),JSON.stringify(texts));
+   };
+   await prescriptions();
    for(const pos of ['middle','last']){
     await dates.selectOption(pos);
     assert.equal(await dates.inputValue(),pos);
+    await prescriptions();
     assert.equal(await goals.locator('#strideOfficialWeek ol li').count(),3);
     assert.ok((await goals.locator('#strideOfficialWeek ol li').allTextContents()).some(t=>t.includes('Voir les exercices proposés')));
    }
@@ -183,6 +193,6 @@ const srv=http.createServer((req,res)=>{
    assert.deepEqual(tested.errors,stock.errors);
    console.log('PASS '+w+'×'+h+': Objectifs → début/milieu/fin sans écriture → Séance ponctuelle stock → retour → partage à deux comptes fictifs et liens Accueil/Parcours, payload et sauvegarde stock identiques');
   }
-  await warm();
+  if(process.env.QA_SKIP_WARM!=='1')await warm();
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;}).finally(()=>srv.close());
