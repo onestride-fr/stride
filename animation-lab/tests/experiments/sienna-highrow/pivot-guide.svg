@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768" width="768" height="768">
+<rect width="768" height="768" fill="#102021"/>
+<g fill="none" stroke="#72b7c2" stroke-width="4"><path d="M187 665L306 665L489 663L703 718 M489 663L543 421L486 158L620 642 M703 718L590 338L486 158 M194 659L194 428Q197 373 246 373L311 373L311 470L194 470L194 659 M292 532H435 M323 532V659"/><circle cx="642" cy="394" r="52"/><circle cx="665" cy="542" r="58"/></g>
+<g fill="none" stroke="#89978d" stroke-width="4" stroke-dasharray="7 5"><path d="M176 130L486 158L647 66M176 130L180 196M486 158L652 218"/><circle cx="652" cy="218" r="68"/></g>
+<g fill="none" stroke="#ffb561" stroke-width="5"><path d="M193 264L486 158L593 7 M193 264L224 324 M486 158L662 142"/><circle cx="662" cy="142" r="68"/></g>
+<g fill="#ffda9d"><circle cx="486" cy="158" r="8"/><circle cx="224" cy="324" r="7"/><circle cx="662" cy="142" r="7"/></g>
+<g font-family="monospace" font-size="17"><text x="37" y="43" fill="#ffd292">B: rotation of A linkage only</text><text x="488" y="177" fill="#ffd292">LOCK AXLE</text><text x="42" y="735" fill="#96d9df">blue: fixed frame, seat, chest pad and stored plates</text></g></svg>
