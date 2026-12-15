@@ -1,0 +1,8 @@
+# Garde propriétaire / bouton obsolète
+Correction des références : Pages r241 exacte est HTML 070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969 / SW 0191a07b45de86ccde05645d4018c5cf5fddd9c3777136614d8d13f9bf6322d5, confirmée par téléchargement + reconstruction. Les précédentes notes citant 53a2a860… décrivent un HTML expérimental d’allocation, pas le stock Pages. Aucun de ces essais n’a été publié.
+
+Sur le stock Pages exact : appliquer draft.cjs du kit 3909c3f9 en réépinglant son entrée sur 070f4527…, puis stage.py de cbc3dee. SHA HTML groupé sans garde 2edc02f6a120fe923e494e7edf47d14bce5e0cfb21b6d9359a6318772e90d90a. Appliquer ensuite `python3 owner.py INDEX_GROUPE > INDEX_CANDIDAT` : SHA cd3156529b7f61769e71ef184b8b4ab8897da3728ba8e1a3f7911b46c829a81e. Ne modifie ni le flux Journal ni le chrono.
+
+`python3 test-overlay.py combined.cjs > owner-native.cjs`, puis Node / Chromium selon le banc précédent. Avec les deux profils fictifs, bascule via la fonction native dans un tour asynchrone, puis deux appels différés de l’ancien bouton DÉTACHÉ. Le groupé sans garde ajoute une série au profil voisin sur ce dispatch **synthétique**, pas un constat sur le stock ni une interaction humaine normale. Le candidat refuse ce dispatch et l’identité incohérente (essai distinct), sans écriture ni repos ; la reprise intersalle puis validation normale sous quotas reproduits donne exactement A1/A2. Le clic d’un profil de remplacement actif n’est bloqué que si sa provenance ou son propriétaire est incohérent.
+
+Ne pas publier. PWA pendant la reprise, multi-onglet et Safari restent distincts.
