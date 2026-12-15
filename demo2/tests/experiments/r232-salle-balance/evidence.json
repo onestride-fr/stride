@@ -1,0 +1,1623 @@
+{
+  "baseline": "1.0.178 r231 / Coach 0.3.125",
+  "candidate": "1.0.179 r232 / Coach 0.3.126",
+  "candidateSha": "38aed0e4e4fe4b19f1716d9ea68b4deed94808add0c7f276887f38ace9b54a46",
+  "salleFiveSix": {
+    "scenarios": 576,
+    "slots": 3168,
+    "changed": [
+      {
+        "level": "beginner",
+        "frequency": 5,
+        "target": 45,
+        "focus": "balanced",
+        "avail": "all",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 5,
+        "target": 45,
+        "focus": "balanced",
+        "avail": "missingHam",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 5,
+        "target": 45,
+        "focus": "muscle",
+        "avail": "all",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 5,
+        "target": 45,
+        "focus": "muscle",
+        "avail": "missingHam",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 5,
+        "target": 60,
+        "focus": "balanced",
+        "avail": "all",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 48,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 5,
+        "target": 60,
+        "focus": "balanced",
+        "avail": "missingHam",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 42,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 5,
+        "target": 60,
+        "focus": "muscle",
+        "avail": "all",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 48,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 5,
+        "target": 60,
+        "focus": "muscle",
+        "avail": "missingHam",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 42,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 6,
+        "target": 45,
+        "focus": "balanced",
+        "avail": "all",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 6,
+        "target": 45,
+        "focus": "balanced",
+        "avail": "missingHam",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 6,
+        "target": 45,
+        "focus": "muscle",
+        "avail": "all",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 6,
+        "target": 45,
+        "focus": "muscle",
+        "avail": "missingHam",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 6,
+        "target": 60,
+        "focus": "balanced",
+        "avail": "all",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 48,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 6,
+        "target": 60,
+        "focus": "balanced",
+        "avail": "missingHam",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 42,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 6,
+        "target": 60,
+        "focus": "muscle",
+        "avail": "all",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 48,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 6,
+        "target": 60,
+        "focus": "muscle",
+        "avail": "missingHam",
+        "sports": "none",
+        "before": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "calf",
+          "hip",
+          "pal"
+        ],
+        "minutes": 42,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "salleChestTwoThree": {
+    "scenarios": 72,
+    "slots": 180,
+    "changed": [
+      {
+        "level": "beginner",
+        "frequency": 2,
+        "target": 30,
+        "stock": "knownIncline",
+        "before": [
+          "bike",
+          "dbpress",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "after": [
+          "bike",
+          "incline",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "minutes": 27,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 2,
+        "target": 30,
+        "stock": "knownIncline",
+        "before": [
+          "bike",
+          "dbpress",
+          "lat",
+          "leg",
+          "hip"
+        ],
+        "after": [
+          "bike",
+          "incline",
+          "lat",
+          "leg",
+          "hip"
+        ],
+        "minutes": 27,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 2,
+        "target": 45,
+        "stock": "knownIncline",
+        "before": [
+          "bike",
+          "dbpress",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "incline",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 2,
+        "target": 45,
+        "stock": "knownIncline",
+        "before": [
+          "bike",
+          "dbpress",
+          "lat",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip"
+        ],
+        "after": [
+          "bike",
+          "incline",
+          "lat",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 2,
+        "target": 60,
+        "stock": "knownIncline",
+        "before": [
+          "bike",
+          "dbpress",
+          "lat",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "incline",
+          "lat",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip",
+          "pal"
+        ],
+        "minutes": 48,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 3,
+        "target": 30,
+        "stock": "knownIncline",
+        "before": [
+          "bike",
+          "dbpress",
+          "lat",
+          "row",
+          "rear"
+        ],
+        "after": [
+          "bike",
+          "incline",
+          "lat",
+          "row",
+          "rear"
+        ],
+        "minutes": 27,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 3,
+        "target": 45,
+        "stock": "knownIncline",
+        "before": [
+          "bike",
+          "dbpress",
+          "lat",
+          "row",
+          "rear",
+          "curl",
+          "tri"
+        ],
+        "after": [
+          "bike",
+          "incline",
+          "lat",
+          "row",
+          "rear",
+          "curl",
+          "tri"
+        ],
+        "minutes": 40,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": "beginner",
+        "frequency": 3,
+        "target": 60,
+        "stock": "knownIncline",
+        "before": [
+          "bike",
+          "dbpress",
+          "lat",
+          "row",
+          "rear",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "after": [
+          "bike",
+          "incline",
+          "lat",
+          "row",
+          "rear",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "minutes": 48,
+        "sets": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "native": [
+    [
+      {
+        "frequency": 5,
+        "scenario": "clean",
+        "future": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "current": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "intact": true,
+        "launch": {
+          "same": true,
+          "equal": true,
+          "stored": true
+        }
+      },
+      {
+        "frequency": 6,
+        "scenario": "clean",
+        "future": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "current": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "intact": true,
+        "launch": {
+          "same": true,
+          "equal": true,
+          "stored": true
+        }
+      },
+      {
+        "frequency": 5,
+        "scenario": "missed",
+        "future": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "current": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 5,
+        "scenario": "pain",
+        "future": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "current": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 5,
+        "scenario": "elapsed",
+        "future": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "current": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 5,
+        "scenario": "differentGym",
+        "future": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "current": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 5,
+        "scenario": "missingCalf",
+        "future": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "current": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 5,
+        "scenario": "noStatement",
+        "future": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "current": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 5,
+        "scenario": "legacy",
+        "future": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "current": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 5,
+        "scenario": "active",
+        "future": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "current": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      }
+    ],
+    [
+      {
+        "frequency": 2,
+        "scenario": "first",
+        "plan": [
+          "bike",
+          "incline",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true,
+        "launch": {
+          "marker": "chest-gym-confirmed-incline",
+          "same": true,
+          "equal": true,
+          "stored": true,
+          "later": false,
+          "noCopiedLoad": true
+        }
+      },
+      {
+        "frequency": 3,
+        "scenario": "later",
+        "marked": true,
+        "plan": [
+          "bike",
+          "incline",
+          "lat",
+          "row",
+          "rear",
+          "curl",
+          "tri"
+        ],
+        "intact": true,
+        "launch": {
+          "marker": "chest-gym-confirmed-incline",
+          "same": true,
+          "equal": true,
+          "stored": true,
+          "later": true,
+          "noCopiedLoad": true
+        }
+      },
+      {
+        "frequency": 2,
+        "scenario": "unconfirmedAbsence",
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 2,
+        "scenario": "noIncline",
+        "plan": [
+          "bike",
+          "dbpress",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 2,
+        "scenario": "existing",
+        "plan": [
+          "bike",
+          "dbpress",
+          "lat",
+          "shoulder",
+          "tri",
+          "leg",
+          "hip"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 2,
+        "scenario": "stationKnown",
+        "plan": [
+          "bike",
+          "dbpress",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 2,
+        "scenario": "anchorHistory",
+        "plan": [
+          "bike",
+          "dbpress",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 2,
+        "scenario": "pain",
+        "plan": [
+          "bike",
+          "dbpress",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 2,
+        "scenario": "pushRestriction",
+        "plan": [
+          "bike",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "hip",
+          "pal"
+        ],
+        "intact": true
+      },
+      {
+        "frequency": 2,
+        "scenario": "active",
+        "plan": [
+          "bike",
+          "dbpress",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "intact": true
+      }
+    ],
+    [
+      {
+        "tag": "glutes-beginner",
+        "target": 25,
+        "kind": "fullB",
+        "plan": [
+          "bike",
+          "lat",
+          "hip",
+          "leg"
+        ],
+        "completed": 1,
+        "historyIntact": true
+      },
+      {
+        "tag": "glutes-regular",
+        "target": 30,
+        "kind": "fullB",
+        "plan": [
+          "bike",
+          "lat",
+          "hip",
+          "leg"
+        ],
+        "completed": 1,
+        "historyIntact": true
+      },
+      {
+        "tag": "muscle-regular",
+        "target": 30,
+        "kind": "lowerB",
+        "plan": [
+          "bike",
+          "leg",
+          "legext",
+          "calf"
+        ],
+        "completed": 7,
+        "historyIntact": true
+      },
+      {
+        "tag": "muscle-advanced",
+        "target": 45,
+        "kind": "lowerB",
+        "plan": [
+          "bike",
+          "leg",
+          "legext",
+          "calf",
+          "ham"
+        ],
+        "completed": 7,
+        "historyIntact": true
+      }
+    ]
+  ],
+  "plateauNative": {
+    "sourceHash": "b4a6427a48ab41a40e5a48864461c7470f4da6431c06eeea42caaf3adb623236",
+    "candidateHash": "38aed0e4e4fe4b19f1716d9ea68b4deed94808add0c7f276887f38ace9b54a46",
+    "mobile": "Chromium emulation 390×844, HTTP loopback only",
+    "comparisons": 6,
+    "uiExamples": {
+      "baseline": [
+        {
+          "name": "four normal sets",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "two fresh easy workouts",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "only one easy workout",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "easy then hard",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxPas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "reps fell despite easy",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxGarde ta charge tant que les répétitions ou la technique ne sont pas stables.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "advanced two fresh easy",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "name": "four normal sets",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "two fresh easy workouts",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxTes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer 10 répétitions avec la même charge. Rien n’est imposé.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "only one easy workout",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "easy then hard",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxPas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "reps fell despite easy",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxGarde ta charge tant que les répétitions ou la technique ne sont pas stables.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        {
+          "name": "advanced two fresh easy",
+          "lead": "press",
+          "cue": "TON REPÈRE · Chest Press · pectorauxTes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer 10 répétitions avec la même charge. Rien n’est imposé.",
+          "shown": true,
+          "unchanged": true,
+          "plan": [
+            "bike",
+            "press",
+            "pec",
+            "row",
+            "lat",
+            "shoulder",
+            "curl"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        }
+      ]
+    },
+    "failures": []
+  },
+  "cacheOfflineAndRollback": {
+    "oldCache": "stride-demo-current-v1.0.178-r231-catalogue-5",
+    "newCache": "stride-demo-current-v1.0.179-r232-catalogue-5",
+    "failedImportPreserved": true,
+    "successfulImportPreserved": true,
+    "offlineReload": true,
+    "rollbackPreserved": true,
+    "isolated": true,
+    "cached": "38aed0e4e4fe4b19f1716d9ea68b4deed94808add0c7f276887f38ace9b54a46",
+    "rejected": 105
+  }
+}
