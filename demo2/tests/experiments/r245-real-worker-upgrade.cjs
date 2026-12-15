@@ -1,0 +1,58 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),
+ crypto=require('node:crypto'),{chromium}=require('playwright');
+const [previous,release]=process.argv.slice(2).map(p=>path.resolve(p));
+const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
+let serving=previous;const attempts=[];
+const server=http.createServer((req,res)=>{
+ let u=new URL(req.url,'http://127.0.0.1'),buf;
+ if(req.method!=='GET')return res.writeHead(405).end();
+ const file=path.resolve(serving,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
+ if(!file.startsWith(serving+path.sep))return res.writeHead(400).end();
+ try{buf=fs.readFileSync(file);}catch{return res.writeHead(404).end();}
+ if(u.pathname==='/sw.js')attempts.push(serving===release?'r245':'r244');
+ res.setHeader('content-type',types[path.extname(file)]||'application/octet-stream');res.setHeader('cache-control','no-store');res.end(buf);
+});
+(async()=>{let b;await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';
+try{
+ b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
+ const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'});
+ await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+ const p=await ctx.newPage();await p.goto(base,{waitUntil:'domcontentloaded'});
+ await p.evaluate(()=>navigator.serviceWorker.register('./sw.js'));
+ await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).includes('coach-demo2-v1.0.191-r244'));
+ assert.equal(await p.locator('meta[name=application-version]').getAttribute('content'),'1.0.191');
+ const before=await p.evaluate(()=>{
+  const gym='Salle fictive',start=Date.now()-400000;
+  const keys=['hip','press','ham'],dose={sets:2,reps:'8–12',rest:75,minutes:6},rx=Object.fromEntries(keys.map(k=>[k,{...dose}]));
+  d={name:'Profil fictif',history:[],health:[],photos:[],settings:{},lastDuration:15,goal:95,theme:'green',powerCharacter:'male',focus:'glutes',level:'regular',birthDate:'1990-01-01',gym,strideGymConfirmed:true,strideGoalsConfirmed:true,coachScreen:'none',
+   program:{id:'fixture',focus:'glutes',secondary:[],frequency:3,weeks:5,completed:0,total:15,started:start-86400000,sessions:[],changes:[],gym},
+   active:{programId:'fixture',plan:keys,originalPlan:[...keys],prescription:rx,originalPrescription:structuredClone(rx),i:0,s:1,rest:Date.now()+120000,start,mins:15,plannedMinutes:15,coachRevision:strideCoachRevision,gym,
+    logs:[{k:'hip',setNumber:1,reps:9,kg:15,feel:'normal',status:'complete',date:start+5000,gym}],deferred:[],skips:[]}};
+  profiles={current:'fixture',items:{fixture:{name:d.name,data:d}}};gyms={[gym]:{present:['hip','press','ham','abduct','kick'],absent:[]}};gymQueue=[];
+  localStorage.setItem(profileKey,JSON.stringify(profiles));localStorage.setItem(gymKey,JSON.stringify(gyms));show('train');
+  return JSON.stringify({active:d.active,program:d.program,history:d.history});
+ });
+ serving=release;
+ await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();});
+ await p.waitForFunction(async()=>{const keys=await caches.keys();return !!navigator.serviceWorker.controller&&keys.includes('coach-demo2-v1.0.192-r245')&&!keys.includes('coach-demo2-v1.0.191-r244');});
+ await p.reload({waitUntil:'domcontentloaded'});
+ await p.waitForFunction(()=>document.querySelector('meta[name=application-version]')?.content==='1.0.192');
+ const after=await p.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
+ assert.equal(after,before);assert(await p.locator('.stride-rest-action-tiles').isVisible());
+ const info=await p.evaluate(async()=>{
+  const files=['index.html','stride-session-ui.css?v=rest-layout-4','sw.js','VERSION','BUILD_REVISION'];
+  const hash={};
+  for(const name of files){
+   const response=await fetch('./'+name);
+   if(!response.ok)throw Error('Missing local runtime file '+name);
+   const hex=new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer()));
+   hash[name]=Array.from(hex,b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  const c=await caches.open('coach-demo2-v1.0.192-r245');
+  return {controlled:!!navigator.serviceWorker.controller,keys:await caches.keys(),cacheHasNewCss:!!await c.match('./stride-session-ui.css?v=rest-layout-4'),servedCss:!!document.querySelector('link[href="./stride-session-ui.css?v=rest-layout-4"]'),hash};
+ });
+ assert(info.controlled&&info.cacheHasNewCss&&info.servedCss);assert(attempts.includes('r244')&&attempts.includes('r245'));
+ for(const [name,actual] of Object.entries(info.hash))assert.equal(actual,crypto.createHash('sha256').update(fs.readFileSync(path.join(release,name.split('?')[0]))).digest('hex'),name);
+ console.log(JSON.stringify({upgrade:'1.0.191 r244 -> 1.0.192 r245',activeAndDeadlineUnchanged:true,...info}));
+}finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
