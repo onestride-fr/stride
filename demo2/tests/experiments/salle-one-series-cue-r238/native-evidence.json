@@ -1,0 +1,1346 @@
+{
+  "stock": {
+    "hash": "7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8",
+    "rows": [
+      {
+        "scenario": "regular-2x-4w",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "beginner-2x-8w",
+        "reps": "8–12",
+        "sets": 2,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "regular-3x-12w",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "missed-one-2x",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "early",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "partial",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "gap",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxCela fait plus de deux semaines que tu n’as pas noté ce mouvement sur ce poste. Retrouve un repère avec une charge que tu maîtrises, sans chercher à augmenter aujourd’hui.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "different-venue",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "ambiguous-series",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "protection": null
+      },
+      {
+        "scenario": "restarted-context",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "unrelated-hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "active-hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": {
+          "state": "reps",
+          "text": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé."
+        }
+      },
+      {
+        "scenario": "legacy-original-gym",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "legacy-original-plan",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "historical-replacement",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "advanced-4x-strength",
+        "reps": "6–8",
+        "sets": 3,
+        "rest": 120,
+        "plan": [
+          "bike",
+          "lat",
+          "row",
+          "press",
+          "rear"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Lat Pulldown · tirage verticalLe nombre de séries ou la cible de répétitions a changé. Reprends tes repères avec une charge que tu maîtrises ; aucune hausse conseillée sur l’ancienne cible.",
+        "guide": "Le nombre de séries ou la cible de répétitions a changé. Reprends tes repères avec une charge que tu maîtrises ; aucune hausse conseillée sur l’ancienne cible.",
+        "protection": null
+      },
+      {
+        "scenario": "declared-familiar",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "technique-pain-live",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": {
+          "text": "Douleur ou restriction : ne reprends pas sans avis adapté.",
+          "doseSame": true
+        }
+      }
+    ]
+  },
+  "A": {
+    "hash": "5ef11d4536be79a50f97f7b97cc1ed9e9dd3ab92e720313ad9c9c417bf9207f4",
+    "rows": [
+      {
+        "scenario": "regular-2x-4w",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": null
+      },
+      {
+        "scenario": "beginner-2x-8w",
+        "reps": "8–12",
+        "sets": 2,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 2e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 2e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": null
+      },
+      {
+        "scenario": "regular-3x-12w",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": null
+      },
+      {
+        "scenario": "missed-one-2x",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": null
+      },
+      {
+        "scenario": "early",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "partial",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "gap",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxCela fait plus de deux semaines que tu n’as pas noté ce mouvement sur ce poste. Retrouve un repère avec une charge que tu maîtrises, sans chercher à augmenter aujourd’hui.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "different-venue",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "ambiguous-series",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "protection": null
+      },
+      {
+        "scenario": "restarted-context",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "unrelated-hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": null
+      },
+      {
+        "scenario": "active-hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": {
+          "state": "reps",
+          "text": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé."
+        }
+      },
+      {
+        "scenario": "legacy-original-gym",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "legacy-original-plan",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "historical-replacement",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "advanced-4x-strength",
+        "reps": "6–8",
+        "sets": 3,
+        "rest": 120,
+        "plan": [
+          "bike",
+          "lat",
+          "row",
+          "press",
+          "rear"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Lat Pulldown · tirage verticalLe nombre de séries ou la cible de répétitions a changé. Reprends tes repères avec une charge que tu maîtrises ; aucune hausse conseillée sur l’ancienne cible.",
+        "guide": "Le nombre de séries ou la cible de répétitions a changé. Reprends tes repères avec une charge que tu maîtrises ; aucune hausse conseillée sur l’ancienne cible.",
+        "protection": null
+      },
+      {
+        "scenario": "declared-familiar",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "technique-pain-live",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": {
+          "text": "Douleur ou restriction : ne reprends pas sans avis adapté.",
+          "doseSame": true
+        }
+      }
+    ]
+  },
+  "B": {
+    "hash": "81d9084e7c0782c57f5d214267bfb7a4a0909281f85ff83150aac900a3075ea3",
+    "rows": [
+      {
+        "scenario": "regular-2x-4w",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "beginner-2x-8w",
+        "reps": "8–12",
+        "sets": 2,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "regular-3x-12w",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "missed-one-2x",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "early",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "partial",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "gap",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxCela fait plus de deux semaines que tu n’as pas noté ce mouvement sur ce poste. Retrouve un repère avec une charge que tu maîtrises, sans chercher à augmenter aujourd’hui.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "different-venue",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "ambiguous-series",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "protection": null
+      },
+      {
+        "scenario": "restarted-context",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "unrelated-hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "active-hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": {
+          "state": "reps",
+          "text": "Pas de hausse aujourd’hui : garde une marge confortable."
+        }
+      },
+      {
+        "scenario": "legacy-original-gym",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "legacy-original-plan",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "historical-replacement",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "advanced-4x-strength",
+        "reps": "6–8",
+        "sets": 3,
+        "rest": 120,
+        "plan": [
+          "bike",
+          "lat",
+          "row",
+          "press",
+          "rear"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Lat Pulldown · tirage verticalLe nombre de séries ou la cible de répétitions a changé. Reprends tes repères avec une charge que tu maîtrises ; aucune hausse conseillée sur l’ancienne cible.",
+        "guide": "Le nombre de séries ou la cible de répétitions a changé. Reprends tes repères avec une charge que tu maîtrises ; aucune hausse conseillée sur l’ancienne cible.",
+        "protection": null
+      },
+      {
+        "scenario": "declared-familiar",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "technique-pain-live",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": {
+          "text": "Douleur ou restriction : ne reprends pas sans avis adapté.",
+          "doseSame": true
+        }
+      }
+    ]
+  },
+  "AB": {
+    "hash": "a7da1bbf6a7832696b6d6291c9adb74e9d7e9b6863a75c8d77bc98644c22f740",
+    "rows": [
+      {
+        "scenario": "regular-2x-4w",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": null
+      },
+      {
+        "scenario": "beginner-2x-8w",
+        "reps": "8–12",
+        "sets": 2,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 2e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 2e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": null
+      },
+      {
+        "scenario": "regular-3x-12w",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": null
+      },
+      {
+        "scenario": "missed-one-2x",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": null
+      },
+      {
+        "scenario": "early",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "partial",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "gap",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxCela fait plus de deux semaines que tu n’as pas noté ce mouvement sur ce poste. Retrouve un repère avec une charge que tu maîtrises, sans chercher à augmenter aujourd’hui.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "different-venue",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "ambiguous-series",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Prends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "protection": null
+      },
+      {
+        "scenario": "restarted-context",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "unrelated-hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": null
+      },
+      {
+        "scenario": "active-hard",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxGarde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "guide": "Garde la même charge. Si le geste reste propre, essaie 10 répétitions sur la 3e série, celle qui te limite. Ne baisse pas les autres séries pour suivre ce repère.",
+        "protection": {
+          "state": "reps",
+          "text": "Pas de hausse aujourd’hui : garde une marge confortable."
+        }
+      },
+      {
+        "scenario": "legacy-original-gym",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "legacy-original-plan",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "historical-replacement",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": null
+      },
+      {
+        "scenario": "advanced-4x-strength",
+        "reps": "6–8",
+        "sets": 3,
+        "rest": 120,
+        "plan": [
+          "bike",
+          "lat",
+          "row",
+          "press",
+          "rear"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Lat Pulldown · tirage verticalLe nombre de séries ou la cible de répétitions a changé. Reprends tes repères avec une charge que tu maîtrises ; aucune hausse conseillée sur l’ancienne cible.",
+        "guide": "Le nombre de séries ou la cible de répétitions a changé. Reprends tes repères avec une charge que tu maîtrises ; aucune hausse conseillée sur l’ancienne cible.",
+        "protection": null
+      },
+      {
+        "scenario": "declared-familiar",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "30",
+        "planned": "TON REPÈRE · Chest Press · pectorauxSi le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "guide": "Si le mouvement reste propre, essaie 10 répétitions avec la même charge. Rien n’est imposé.",
+        "protection": null
+      },
+      {
+        "scenario": "technique-pain-live",
+        "reps": "8–12",
+        "sets": 3,
+        "rest": 90,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "prefilled": "0",
+        "planned": "TON REPÈRE · Chest Press · pectorauxPrends un repère avec une charge que tu maîtrises. Pas de hausse recommandée sans séances comparables.",
+        "guide": "Commence léger, garde 3–4 répétitions en réserve. Technique d’abord : choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.",
+        "protection": {
+          "text": "Douleur ou restriction : ne reprends pas sans avis adapté.",
+          "doseSame": true
+        }
+      }
+    ]
+  }
+}
