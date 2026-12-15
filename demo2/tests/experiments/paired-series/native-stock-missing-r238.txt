@@ -1,0 +1,22 @@
+
+ const seedState=await ev('('+seed.toString()+')(true,"positive")');
+ assert(seedState.preview&&seedState.previewReadOnly&&seedState.requestState);
+ await wait("!!document.querySelector('[data-stride-pair-offer]')");
+ await press('[data-stride-pair-offer]');await head('Développé');
+ await log(10,22);await head('Transition');await clk(31000);await head('Tirage');
+ const one=JSON.parse(await record());
+ assert.deepEqual(one.map(x=>[x.k,x.setNumber,x.kg]),[['dbpress',1,22]]);
+ // Persistence stays unchanged, with the same origin. Only the optional test
+ // bundle is absent on reload; bypass the fixture SW so its cache cannot mask that.
+ stockOnly=true;
+ await ask('Network.enable');
+ await ask('Network.setBypassServiceWorker',{bypass:true});
+ await ask('Page.navigate',{url:uri});
+ await wait("document.readyState==='complete' && typeof pairNativeFixture==='undefined' && !!d.active");
+ await ev('show("train")');
+ const current=await ev("({i:d.active.i,s:d.active.s,k:d.active.plan[d.active.i],rest:d.active.rest,logs:d.active.logs,stillContainsFixtureState:!!d.active.coachPair})");
+ assert.deepEqual(current.logs,one);
+ console.log(JSON.stringify({checkpoint:'A1-valid-B1-pending',nativeStockAfterMissingBundle:current,
+       required:['dbpress',1],pass:current.k==='dbpress'&&current.s===1}));
+ assert.equal(current.k,'dbpress','unavailable optional runtime should not silently jump over pending A sets');
+ assert.equal(current.s,1);
