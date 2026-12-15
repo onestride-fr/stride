@@ -11,6 +11,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - run: |
           set -eux
           mkdir -p /tmp/r82-qa/stock
@@ -41,4 +44,6 @@ jobs:
       - run: |
           CHROME="$(command -v google-chrome || command -v chromium)"
           "$CHROME" --version
-          NODE_PATH=/tmp/r82-qa/node_modules node ops/qa/official-r83-goals/browser.cjs /tmp/r82-qa/stock /tmp/r82-qa/candidate "$CHROME"
+          export CHROME_BIN="$CHROME"
+          QA_MANUAL_REGISTER=1 QA_OFFLINE=cdp node ops/qa/official-r83-goals/warm-cdp.cjs /tmp/r82-qa/candidate /tmp/r82-qa/stock
+          QA_OFFLINE=cdp node ops/qa/official-r83-goals/warm-cdp.cjs /tmp/r82-qa/candidate /tmp/r82-qa/stock
