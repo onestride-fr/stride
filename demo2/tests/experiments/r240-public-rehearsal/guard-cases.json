@@ -1,0 +1,87 @@
+[
+  {
+    "id": "old started",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 45,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 3,
+    "nativeSlots": null,
+    "activeControl": true,
+    "expectCold": false
+  },
+  {
+    "id": "has restriction",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 45,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 1,
+    "activeControl": true,
+    "expectCold": false,
+    "restriction": [
+      "ham"
+    ]
+  },
+  {
+    "id": "declared absence",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 45,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 1,
+    "activeControl": true,
+    "expectCold": false,
+    "lostStation": "ham"
+  },
+  {
+    "id": "explicit three-set preference",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 45,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 1,
+    "activeControl": true,
+    "expectCold": false,
+    "seriesPreference": "three"
+  }
+]
