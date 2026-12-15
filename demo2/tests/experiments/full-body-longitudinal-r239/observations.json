@@ -1,0 +1,1152 @@
+{
+  "trajectory": {
+    "version": [
+      "e6496ca95f319080d9165c75f24a84a7fb927736b39f1c98c2b04b669cd79082",
+      "08a6d652aa8da846bf2299822918631761de8b4a40a30c8212baa56e6e674adc"
+    ],
+    "trajectories": 168,
+    "slots": 4320,
+    "cohorts": {
+      "none": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 120,
+        "heldMarker": 0,
+        "reactivated": 0,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1530,
+          1590
+        ],
+        "twoRegions": [
+          90,
+          120
+        ],
+        "keyFamilies": [
+          390,
+          540
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      },
+      "missed": {
+        "cases": 4,
+        "slots": 108,
+        "misses": 12,
+        "admitted": 108,
+        "heldMarker": 0,
+        "reactivated": 0,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1446,
+          1432
+        ],
+        "twoRegions": [
+          86,
+          108
+        ],
+        "keyFamilies": [
+          369,
+          486
+        ],
+        "completed": [
+          108,
+          108
+        ]
+      },
+      "calendar": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 96,
+        "heldMarker": 24,
+        "reactivated": 4,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1551,
+          1592
+        ],
+        "twoRegions": [
+          92,
+          114
+        ],
+        "keyFamilies": [
+          396,
+          506
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      },
+      "fatigue": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 108,
+        "heldMarker": 12,
+        "reactivated": 12,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1530,
+          1605
+        ],
+        "twoRegions": [
+          90,
+          114
+        ],
+        "keyFamilies": [
+          390,
+          515
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      },
+      "restriction": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 96,
+        "heldMarker": 24,
+        "reactivated": 4,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1480,
+          1516
+        ],
+        "twoRegions": [
+          90,
+          112
+        ],
+        "keyFamilies": [
+          372,
+          480
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      },
+      "new-venue": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 96,
+        "heldMarker": 24,
+        "reactivated": 4,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1530,
+          1592
+        ],
+        "twoRegions": [
+          90,
+          114
+        ],
+        "keyFamilies": [
+          390,
+          506
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      },
+      "removed": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 96,
+        "heldMarker": 24,
+        "reactivated": 4,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1518,
+          1570
+        ],
+        "twoRegions": [
+          90,
+          114
+        ],
+        "keyFamilies": [
+          390,
+          502
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      }
+    },
+    "controls": {
+      "cases": 140,
+      "slots": 3480,
+      "changed": 0,
+      "admitted": 0,
+      "legacy": 4
+    },
+    "parity": {
+      "sameHistoryFallback": 108,
+      "mismatch": 0
+    },
+    "edges": [
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 8,
+        "current": 7,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 8,
+        "current": 15,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 12,
+        "current": 7,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 12,
+        "current": 15,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 12,
+        "current": 23,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 12,
+        "current": 31,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 15,
+        "mins": 60,
+        "weeks": 8,
+        "current": 7,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 18,
+        "mins": 60,
+        "weeks": 8,
+        "current": 15,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 15,
+        "mins": 60,
+        "weeks": 12,
+        "current": 7,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 18,
+        "mins": 60,
+        "weeks": 12,
+        "current": 15,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 18,
+        "mins": 60,
+        "weeks": 12,
+        "current": 23,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 18,
+        "mins": 60,
+        "weeks": 12,
+        "current": 31,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      }
+    ]
+  },
+  "goals": {
+    "scenarios": 8,
+    "examples": [
+      {
+        "profile": "regular45",
+        "stock": {
+          "keys": [
+            "bike",
+            "shoulder",
+            "tri",
+            "dead"
+          ],
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 4,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "shoulder": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "tri": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "10–15",
+              "minutes": 8,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "dead": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "6–8 par côté",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "minutes": 30,
+          "completed": 4,
+          "journalSeries": 10
+        },
+        "candidate": {
+          "keys": [
+            "bike",
+            "lat",
+            "press",
+            "shoulder",
+            "hip",
+            "leg"
+          ],
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 4,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "lat": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "press": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "hip": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "leg": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "shoulder": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "minutes": 40,
+          "completed": 4,
+          "journalSeries": 13
+        }
+      },
+      {
+        "profile": "regular60",
+        "stock": {
+          "keys": [
+            "bike",
+            "tri"
+          ],
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 6,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "tri": {
+              "sets": 3,
+              "rest": 75,
+              "reps": "10–15",
+              "minutes": 8,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "minutes": 14,
+          "completed": 4,
+          "journalSeries": 4
+        },
+        "candidate": {
+          "keys": [
+            "bike",
+            "lat",
+            "press",
+            "shoulder",
+            "hip",
+            "leg",
+            "dead"
+          ],
+          "doses": {
+            "bike": {
+              "sets": 1,
+              "rest": 0,
+              "reps": "",
+              "minutes": 6,
+              "intensity": "Allure facile, respiration confortable."
+            },
+            "lat": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "press": {
+              "sets": 3,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 9,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "hip": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "leg": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "shoulder": {
+              "sets": 2,
+              "rest": 90,
+              "reps": "8–12",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            },
+            "dead": {
+              "sets": 2,
+              "rest": 75,
+              "reps": "6–8 par côté",
+              "minutes": 6,
+              "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+            }
+          },
+          "minutes": 48,
+          "completed": 4,
+          "journalSeries": 15
+        }
+      }
+    ]
+  },
+  "native": {
+    "stock": 24,
+    "candidate": 24,
+    "otherObjectivesEqual": true,
+    "guardsEqual": true
+  },
+  "gap": {
+    "unit": {
+      "scenarios": 16,
+      "results": [
+        [
+          "confirmed missing Wednesday after DST",
+          true
+        ],
+        [
+          "no skipped day on regular Wednesday",
+          false
+        ],
+        [
+          "moved one day earlier, unconfirmed Thursday",
+          false
+        ],
+        [
+          "last workout moved to Thursday, no intervening scheduled day",
+          false
+        ],
+        [
+          "tab before midnight",
+          false
+        ],
+        [
+          "tab after midnight, exact new date",
+          true
+        ],
+        [
+          "previous start ambiguous across midnight",
+          false
+        ],
+        [
+          "previous end missing",
+          false
+        ],
+        [
+          "previous start missing",
+          false
+        ],
+        [
+          "schedule missing",
+          false
+        ],
+        [
+          "two matching Journal rows",
+          false
+        ],
+        [
+          "intervening partial workout, gap uncertain",
+          false
+        ],
+        [
+          "prior station differs",
+          false
+        ],
+        [
+          "legacy without origin",
+          false
+        ],
+        [
+          "only old record",
+          false
+        ],
+        [
+          "future diary entry, unsupported",
+          false
+        ]
+      ],
+      "timezone": "Europe/Paris"
+    },
+    "nativeClosures": 32,
+    "witnesses": [
+      {
+        "case": "known",
+        "keys": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "hip",
+          "leg",
+          "dead"
+        ],
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "hip": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "shoulder": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "dead": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "6–8 par côté",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "minutes": 48,
+        "completed": 8,
+        "journalSeries": 15
+      },
+      {
+        "case": "moved",
+        "keys": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg",
+          "dead"
+        ],
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "hip": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "shoulder": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "tri": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "dead": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "6–8 par côté",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "minutes": 54,
+        "completed": 8,
+        "journalSeries": 17
+      },
+      {
+        "case": "uncertain",
+        "keys": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg",
+          "dead"
+        ],
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "hip": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "shoulder": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "tri": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "dead": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "6–8 par côté",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "minutes": 54,
+        "completed": 8,
+        "journalSeries": 17
+      },
+      {
+        "case": "tab",
+        "keys": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "hip",
+          "leg",
+          "dead"
+        ],
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "hip": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "shoulder": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "dead": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "6–8 par côté",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "minutes": 48,
+        "completed": 8,
+        "journalSeries": 15
+      }
+    ]
+  },
+  "journalRecoveryWitnesses": [
+    {
+      "build": "stock",
+      "case": "genuinely empty lists absent",
+      "launched": true,
+      "marked": false,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ]
+    },
+    {
+      "build": "stock",
+      "case": "prior activity outside cycle",
+      "launched": true,
+      "marked": false,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ]
+    },
+    {
+      "build": "stock",
+      "case": "unrelated past course",
+      "launched": true,
+      "marked": false,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ]
+    },
+    {
+      "build": "stock",
+      "case": "attempt at zero without memory",
+      "launched": false,
+      "stateUnchanged": true
+    },
+    {
+      "build": "stock",
+      "case": "unreadable memory",
+      "launched": false,
+      "stateUnchanged": true
+    },
+    {
+      "build": "stock",
+      "case": "established date-only legacy",
+      "launched": true,
+      "marked": false,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ]
+    },
+    {
+      "build": "stock",
+      "case": "planned recovery pass",
+      "advanced": true,
+      "wroteWorkoutOrJournal": false
+    },
+    {
+      "build": "candidate",
+      "case": "genuinely empty lists absent",
+      "launched": true,
+      "marked": true,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "pal"
+      ]
+    },
+    {
+      "build": "candidate",
+      "case": "prior activity outside cycle",
+      "launched": true,
+      "marked": true,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "pal"
+      ]
+    },
+    {
+      "build": "candidate",
+      "case": "unrelated past course",
+      "launched": true,
+      "marked": true,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "pal"
+      ]
+    },
+    {
+      "build": "candidate",
+      "case": "attempt at zero without memory",
+      "launched": false,
+      "stateUnchanged": true
+    },
+    {
+      "build": "candidate",
+      "case": "unreadable memory",
+      "launched": false,
+      "stateUnchanged": true
+    },
+    {
+      "build": "candidate",
+      "case": "established date-only legacy",
+      "launched": true,
+      "marked": false,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ]
+    },
+    {
+      "build": "candidate",
+      "case": "planned recovery pass",
+      "advanced": true,
+      "wroteWorkoutOrJournal": false
+    }
+  ],
+  "pwa": [
+    {
+      "scenario": "already active in stock",
+      "build": "stock",
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "e6496ca95f319080d9165c75f24a84a7fb927736b39f1c98c2b04b669cd79082"
+    },
+    {
+      "startEntered": true,
+      "manualSet": true,
+      "currentRest": true,
+      "originMarker": false,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ],
+      "sets": 3
+    },
+    {
+      "build": "candidate",
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5-qa-cold-fullbody-local",
+      "html": "08a6d652aa8da846bf2299822918631761de8b4a40a30c8212baa56e6e674adc",
+      "active": true,
+      "offlineFromServiceWorker": true,
+      "exactSnapshot": true,
+      "originMarker": false,
+      "cacheKeys": [
+        "stride-demo-avatars-v1",
+        "stride-demo-illustrations-v7-1",
+        "stride-demo-current-v1.0.186-r239-catalogue-5-qa-cold-fullbody-local"
+      ]
+    },
+    {
+      "build": "rollback",
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "e6496ca95f319080d9165c75f24a84a7fb927736b39f1c98c2b04b669cd79082",
+      "active": true,
+      "offlineFromServiceWorker": true,
+      "exactSnapshot": true,
+      "originMarker": false,
+      "cacheKeys": [
+        "stride-demo-avatars-v1",
+        "stride-demo-illustrations-v7-1",
+        "stride-demo-current-v1.0.186-r239-catalogue-5"
+      ]
+    },
+    {
+      "scenario": "already active in stock",
+      "nativeResume": true,
+      "exactSnapshot": true
+    },
+    {
+      "scenario": "candidate enters cycle",
+      "build": "stock",
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "e6496ca95f319080d9165c75f24a84a7fb927736b39f1c98c2b04b669cd79082"
+    },
+    {
+      "build": "candidate",
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5-qa-cold-fullbody-local",
+      "html": "08a6d652aa8da846bf2299822918631761de8b4a40a30c8212baa56e6e674adc",
+      "active": false,
+      "offlineFromServiceWorker": true,
+      "exactSnapshot": true,
+      "originMarker": false,
+      "cacheKeys": [
+        "stride-demo-avatars-v1",
+        "stride-demo-current-v1.0.186-r239-catalogue-5-qa-cold-fullbody-local"
+      ]
+    },
+    {
+      "startEntered": true,
+      "manualSet": true,
+      "currentRest": true,
+      "originMarker": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "pal"
+      ],
+      "sets": 2
+    },
+    {
+      "build": "rollback",
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "e6496ca95f319080d9165c75f24a84a7fb927736b39f1c98c2b04b669cd79082",
+      "active": true,
+      "offlineFromServiceWorker": true,
+      "exactSnapshot": true,
+      "originMarker": true,
+      "cacheKeys": [
+        "stride-demo-avatars-v1",
+        "stride-demo-illustrations-v7-1",
+        "stride-demo-current-v1.0.186-r239-catalogue-5"
+      ]
+    },
+    {
+      "scenario": "candidate enters cycle",
+      "nativeResume": true,
+      "exactSnapshot": true
+    }
+  ]
+}
