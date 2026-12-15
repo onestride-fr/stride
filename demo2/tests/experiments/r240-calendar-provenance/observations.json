@@ -1,0 +1,1746 @@
+{
+  "version": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed",
+  "actualGoals": [
+    {
+      "mode": "regular45",
+      "plan": [
+        [
+          "bike",
+          "Vélo assis"
+        ],
+        [
+          "lat",
+          "Lat Pulldown · tirage vertical"
+        ],
+        [
+          "press",
+          "Chest Press"
+        ],
+        [
+          "shoulder",
+          "Shoulder Press"
+        ],
+        [
+          "hip",
+          "Hip Thrust · poussée de hanches"
+        ],
+        [
+          "leg",
+          "Leg Press · presse à cuisses"
+        ]
+      ],
+      "minutes": 40,
+      "workingSets": 12
+    },
+    {
+      "mode": "regular60",
+      "plan": [
+        [
+          "bike",
+          "Vélo assis"
+        ],
+        [
+          "lat",
+          "Lat Pulldown · tirage vertical"
+        ],
+        [
+          "press",
+          "Chest Press"
+        ],
+        [
+          "shoulder",
+          "Shoulder Press"
+        ],
+        [
+          "hip",
+          "Hip Thrust · poussée de hanches"
+        ],
+        [
+          "leg",
+          "Leg Press · presse à cuisses"
+        ],
+        [
+          "dead",
+          "Dead Bug"
+        ]
+      ],
+      "minutes": 48,
+      "workingSets": 14
+    }
+  ],
+  "native": {
+    "closures": 56,
+    "witnesses": [
+      {
+        "mode": "known",
+        "plan": [
+          [
+            "bike",
+            "Vélo assis"
+          ],
+          [
+            "lat",
+            "Lat Pulldown · tirage vertical"
+          ],
+          [
+            "press",
+            "Chest Press"
+          ],
+          [
+            "shoulder",
+            "Shoulder Press"
+          ],
+          [
+            "hip",
+            "Hip Thrust · poussée de hanches"
+          ],
+          [
+            "leg",
+            "Leg Press · presse à cuisses"
+          ],
+          [
+            "dead",
+            "Dead Bug"
+          ]
+        ],
+        "minutes": 48,
+        "workingSets": 14,
+        "closedWitness": {
+          "zone": "Europe/Paris",
+          "day": "2026-03-06",
+          "days": "1,3,5",
+          "finished": true
+        }
+      },
+      {
+        "mode": "moved",
+        "plan": [
+          [
+            "bike",
+            "Vélo assis"
+          ],
+          [
+            "lat",
+            "Lat Pulldown · tirage vertical"
+          ],
+          [
+            "press",
+            "Chest Press"
+          ],
+          [
+            "shoulder",
+            "Shoulder Press"
+          ],
+          [
+            "tri",
+            "Triceps Pushdown · extension triceps"
+          ],
+          [
+            "hip",
+            "Hip Thrust · poussée de hanches"
+          ],
+          [
+            "leg",
+            "Leg Press · presse à cuisses"
+          ],
+          [
+            "dead",
+            "Dead Bug"
+          ]
+        ],
+        "minutes": 54,
+        "workingSets": 16,
+        "closedWitness": null
+      },
+      {
+        "mode": "uncertain",
+        "plan": [
+          [
+            "bike",
+            "Vélo assis"
+          ],
+          [
+            "lat",
+            "Lat Pulldown · tirage vertical"
+          ],
+          [
+            "press",
+            "Chest Press"
+          ],
+          [
+            "shoulder",
+            "Shoulder Press"
+          ],
+          [
+            "tri",
+            "Triceps Pushdown · extension triceps"
+          ],
+          [
+            "hip",
+            "Hip Thrust · poussée de hanches"
+          ],
+          [
+            "leg",
+            "Leg Press · presse à cuisses"
+          ],
+          [
+            "dead",
+            "Dead Bug"
+          ]
+        ],
+        "minutes": 54,
+        "workingSets": 16,
+        "closedWitness": {
+          "zone": "Europe/Paris",
+          "day": "2026-03-06",
+          "days": "1,3,5",
+          "finished": true
+        }
+      },
+      {
+        "mode": "tab",
+        "plan": [
+          [
+            "bike",
+            "Vélo assis"
+          ],
+          [
+            "lat",
+            "Lat Pulldown · tirage vertical"
+          ],
+          [
+            "press",
+            "Chest Press"
+          ],
+          [
+            "shoulder",
+            "Shoulder Press"
+          ],
+          [
+            "hip",
+            "Hip Thrust · poussée de hanches"
+          ],
+          [
+            "leg",
+            "Leg Press · presse à cuisses"
+          ],
+          [
+            "dead",
+            "Dead Bug"
+          ]
+        ],
+        "minutes": 48,
+        "workingSets": 14,
+        "closedWitness": {
+          "zone": "Europe/Paris",
+          "day": "2026-03-06",
+          "days": "1,3,5",
+          "finished": true
+        }
+      },
+      {
+        "mode": "moved-prior",
+        "plan": [
+          [
+            "bike",
+            "Vélo assis"
+          ],
+          [
+            "lat",
+            "Lat Pulldown · tirage vertical"
+          ],
+          [
+            "press",
+            "Chest Press"
+          ],
+          [
+            "shoulder",
+            "Shoulder Press"
+          ],
+          [
+            "tri",
+            "Triceps Pushdown · extension triceps"
+          ],
+          [
+            "hip",
+            "Hip Thrust · poussée de hanches"
+          ],
+          [
+            "leg",
+            "Leg Press · presse à cuisses"
+          ],
+          [
+            "dead",
+            "Dead Bug"
+          ]
+        ],
+        "minutes": 54,
+        "workingSets": 16,
+        "closedWitness": {
+          "zone": "Europe/Paris",
+          "day": "2026-03-06",
+          "days": "1,3,5",
+          "finished": true
+        }
+      },
+      {
+        "mode": "zone-close",
+        "plan": [
+          [
+            "bike",
+            "Vélo assis"
+          ],
+          [
+            "lat",
+            "Lat Pulldown · tirage vertical"
+          ],
+          [
+            "press",
+            "Chest Press"
+          ],
+          [
+            "shoulder",
+            "Shoulder Press"
+          ],
+          [
+            "tri",
+            "Triceps Pushdown · extension triceps"
+          ],
+          [
+            "hip",
+            "Hip Thrust · poussée de hanches"
+          ],
+          [
+            "leg",
+            "Leg Press · presse à cuisses"
+          ],
+          [
+            "dead",
+            "Dead Bug"
+          ]
+        ],
+        "minutes": 54,
+        "workingSets": 16,
+        "closedWitness": {
+          "zone": "Europe/Paris",
+          "day": "2026-03-06",
+          "days": "1,3,5",
+          "finished": true
+        }
+      },
+      {
+        "mode": "missing-witness",
+        "plan": [
+          [
+            "bike",
+            "Vélo assis"
+          ],
+          [
+            "lat",
+            "Lat Pulldown · tirage vertical"
+          ],
+          [
+            "press",
+            "Chest Press"
+          ],
+          [
+            "shoulder",
+            "Shoulder Press"
+          ],
+          [
+            "tri",
+            "Triceps Pushdown · extension triceps"
+          ],
+          [
+            "hip",
+            "Hip Thrust · poussée de hanches"
+          ],
+          [
+            "leg",
+            "Leg Press · presse à cuisses"
+          ],
+          [
+            "dead",
+            "Dead Bug"
+          ]
+        ],
+        "minutes": 54,
+        "workingSets": 16,
+        "closedWitness": {
+          "zone": "Europe/Paris",
+          "day": "2026-03-06",
+          "days": "1,3,5",
+          "finished": true
+        }
+      }
+    ]
+  },
+  "loadEvidence": [
+    {
+      "edition": "moved-stock-loads",
+      "witnesses": [
+        {
+          "mode": "moved-prior",
+          "plan": [
+            [
+              "bike",
+              "Vélo assis"
+            ],
+            [
+              "lat",
+              "Lat Pulldown · tirage vertical"
+            ],
+            [
+              "press",
+              "Chest Press"
+            ],
+            [
+              "tri",
+              "Triceps Pushdown · extension triceps"
+            ],
+            [
+              "hip",
+              "Hip Thrust · poussée de hanches"
+            ],
+            [
+              "dead",
+              "Dead Bug"
+            ]
+          ],
+          "minutes": 50,
+          "workingSets": 15,
+          "closedWitness": null,
+          "loads": [
+            [
+              "lat",
+              1,
+              20,
+              8
+            ],
+            [
+              "lat",
+              2,
+              20,
+              8
+            ],
+            [
+              "lat",
+              3,
+              20,
+              8
+            ],
+            [
+              "press",
+              1,
+              30,
+              8
+            ],
+            [
+              "press",
+              2,
+              30,
+              8
+            ],
+            [
+              "press",
+              3,
+              30,
+              8
+            ],
+            [
+              "tri",
+              1,
+              20,
+              10
+            ],
+            [
+              "tri",
+              2,
+              20,
+              10
+            ],
+            [
+              "tri",
+              3,
+              20,
+              10
+            ],
+            [
+              "hip",
+              1,
+              20,
+              8
+            ],
+            [
+              "hip",
+              2,
+              20,
+              8
+            ],
+            [
+              "hip",
+              3,
+              20,
+              8
+            ],
+            [
+              "dead",
+              1,
+              20,
+              6
+            ],
+            [
+              "dead",
+              2,
+              20,
+              6
+            ],
+            [
+              "dead",
+              3,
+              20,
+              6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "edition": "moved-hold-loads",
+      "witnesses": [
+        {
+          "mode": "moved-prior",
+          "plan": [
+            [
+              "bike",
+              "Vélo assis"
+            ],
+            [
+              "lat",
+              "Lat Pulldown · tirage vertical"
+            ],
+            [
+              "press",
+              "Chest Press"
+            ],
+            [
+              "shoulder",
+              "Shoulder Press"
+            ],
+            [
+              "hip",
+              "Hip Thrust · poussée de hanches"
+            ],
+            [
+              "leg",
+              "Leg Press · presse à cuisses"
+            ],
+            [
+              "dead",
+              "Dead Bug"
+            ]
+          ],
+          "minutes": 48,
+          "workingSets": 14,
+          "closedWitness": null,
+          "loads": [
+            [
+              "lat",
+              1,
+              20,
+              8
+            ],
+            [
+              "lat",
+              2,
+              20,
+              8
+            ],
+            [
+              "lat",
+              3,
+              20,
+              8
+            ],
+            [
+              "press",
+              1,
+              30,
+              8
+            ],
+            [
+              "press",
+              2,
+              30,
+              8
+            ],
+            [
+              "press",
+              3,
+              30,
+              8
+            ],
+            [
+              "shoulder",
+              1,
+              20,
+              8
+            ],
+            [
+              "shoulder",
+              2,
+              20,
+              8
+            ],
+            [
+              "hip",
+              1,
+              20,
+              8
+            ],
+            [
+              "hip",
+              2,
+              20,
+              8
+            ],
+            [
+              "leg",
+              1,
+              20,
+              8
+            ],
+            [
+              "leg",
+              2,
+              20,
+              8
+            ],
+            [
+              "dead",
+              1,
+              20,
+              6
+            ],
+            [
+              "dead",
+              2,
+              20,
+              6
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "edition": "moved-fixed-loads",
+      "witnesses": [
+        {
+          "mode": "known",
+          "plan": [
+            [
+              "bike",
+              "Vélo assis"
+            ],
+            [
+              "lat",
+              "Lat Pulldown · tirage vertical"
+            ],
+            [
+              "press",
+              "Chest Press"
+            ],
+            [
+              "shoulder",
+              "Shoulder Press"
+            ],
+            [
+              "hip",
+              "Hip Thrust · poussée de hanches"
+            ],
+            [
+              "leg",
+              "Leg Press · presse à cuisses"
+            ],
+            [
+              "dead",
+              "Dead Bug"
+            ]
+          ],
+          "minutes": 48,
+          "workingSets": 14,
+          "closedWitness": {
+            "zone": "Europe/Paris",
+            "day": "2026-03-06",
+            "days": "1,3,5",
+            "finished": true
+          },
+          "loads": [
+            [
+              "lat",
+              1,
+              20,
+              8
+            ],
+            [
+              "lat",
+              2,
+              20,
+              8
+            ],
+            [
+              "lat",
+              3,
+              20,
+              8
+            ],
+            [
+              "press",
+              1,
+              30,
+              8
+            ],
+            [
+              "press",
+              2,
+              30,
+              8
+            ],
+            [
+              "press",
+              3,
+              30,
+              8
+            ],
+            [
+              "shoulder",
+              1,
+              20,
+              8
+            ],
+            [
+              "shoulder",
+              2,
+              20,
+              8
+            ],
+            [
+              "hip",
+              1,
+              20,
+              8
+            ],
+            [
+              "hip",
+              2,
+              20,
+              8
+            ],
+            [
+              "leg",
+              1,
+              20,
+              8
+            ],
+            [
+              "leg",
+              2,
+              20,
+              8
+            ],
+            [
+              "dead",
+              1,
+              20,
+              6
+            ],
+            [
+              "dead",
+              2,
+              20,
+              6
+            ]
+          ]
+        },
+        {
+          "mode": "moved-prior",
+          "plan": [
+            [
+              "bike",
+              "Vélo assis"
+            ],
+            [
+              "lat",
+              "Lat Pulldown · tirage vertical"
+            ],
+            [
+              "press",
+              "Chest Press"
+            ],
+            [
+              "shoulder",
+              "Shoulder Press"
+            ],
+            [
+              "tri",
+              "Triceps Pushdown · extension triceps"
+            ],
+            [
+              "hip",
+              "Hip Thrust · poussée de hanches"
+            ],
+            [
+              "leg",
+              "Leg Press · presse à cuisses"
+            ],
+            [
+              "dead",
+              "Dead Bug"
+            ]
+          ],
+          "minutes": 54,
+          "workingSets": 16,
+          "closedWitness": {
+            "zone": "Europe/Paris",
+            "day": "2026-03-06",
+            "days": "1,3,5",
+            "finished": true
+          },
+          "loads": [
+            [
+              "lat",
+              1,
+              20,
+              8
+            ],
+            [
+              "lat",
+              2,
+              20,
+              8
+            ],
+            [
+              "lat",
+              3,
+              20,
+              8
+            ],
+            [
+              "press",
+              1,
+              30,
+              8
+            ],
+            [
+              "press",
+              2,
+              30,
+              8
+            ],
+            [
+              "press",
+              3,
+              30,
+              8
+            ],
+            [
+              "shoulder",
+              1,
+              20,
+              8
+            ],
+            [
+              "shoulder",
+              2,
+              20,
+              8
+            ],
+            [
+              "tri",
+              1,
+              20,
+              10
+            ],
+            [
+              "tri",
+              2,
+              20,
+              10
+            ],
+            [
+              "hip",
+              1,
+              20,
+              8
+            ],
+            [
+              "hip",
+              2,
+              20,
+              8
+            ],
+            [
+              "leg",
+              1,
+              20,
+              8
+            ],
+            [
+              "leg",
+              2,
+              20,
+              8
+            ],
+            [
+              "dead",
+              1,
+              20,
+              6
+            ],
+            [
+              "dead",
+              2,
+              20,
+              6
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "dates": {
+    "rejected": {
+      "scenarios": 26,
+      "results": [
+        [
+          "confirmed missing Wednesday after DST",
+          true
+        ],
+        [
+          "no skipped day on regular Wednesday",
+          false
+        ],
+        [
+          "moved one day earlier, unconfirmed Thursday",
+          false
+        ],
+        [
+          "last workout moved to Thursday, no intervening scheduled day",
+          false
+        ],
+        [
+          "tab before midnight",
+          false
+        ],
+        [
+          "tab after midnight, exact new date",
+          true
+        ],
+        [
+          "previous start ambiguous across midnight",
+          false
+        ],
+        [
+          "previous end missing",
+          false
+        ],
+        [
+          "previous start missing",
+          false
+        ],
+        [
+          "schedule missing",
+          false
+        ],
+        [
+          "two matching Journal rows",
+          false
+        ],
+        [
+          "intervening partial workout, gap uncertain",
+          false
+        ],
+        [
+          "prior station differs",
+          false
+        ],
+        [
+          "legacy without origin",
+          false
+        ],
+        [
+          "Wednesday moved Tuesday, no certain skipped Wednesday",
+          true
+        ],
+        [
+          "Wednesday moved Thursday, keep ordinary",
+          false
+        ],
+        [
+          "last day Sunday in previous week was off the calendar",
+          true
+        ],
+        [
+          "Friday to Monday across summer-time switch, no scheduled day in between",
+          false
+        ],
+        [
+          "Friday to Wednesday across summer-time switch, Monday elapsed",
+          true
+        ],
+        [
+          "timezone recorded at opening differs from present zone",
+          true
+        ],
+        [
+          "timezone changed now even with same local day",
+          true
+        ],
+        [
+          "finished witness absent after r239 close or restoration",
+          true
+        ],
+        [
+          "start-only witness, finish zone not proven",
+          true
+        ],
+        [
+          "weekdays proof was different at closure",
+          true
+        ],
+        [
+          "only old record",
+          false
+        ],
+        [
+          "future diary entry, unsupported",
+          false
+        ]
+      ],
+      "timezone": "Europe/Paris"
+    },
+    "corrected": {
+      "scenarios": 26,
+      "results": [
+        [
+          "confirmed missing Wednesday after DST",
+          true
+        ],
+        [
+          "no skipped day on regular Wednesday",
+          false
+        ],
+        [
+          "moved one day earlier, unconfirmed Thursday",
+          false
+        ],
+        [
+          "last workout moved to Thursday, no intervening scheduled day",
+          false
+        ],
+        [
+          "tab before midnight",
+          false
+        ],
+        [
+          "tab after midnight, exact new date",
+          true
+        ],
+        [
+          "previous start ambiguous across midnight",
+          false
+        ],
+        [
+          "previous end missing",
+          false
+        ],
+        [
+          "previous start missing",
+          false
+        ],
+        [
+          "schedule missing",
+          false
+        ],
+        [
+          "two matching Journal rows",
+          false
+        ],
+        [
+          "intervening partial workout, gap uncertain",
+          false
+        ],
+        [
+          "prior station differs",
+          false
+        ],
+        [
+          "legacy without origin",
+          false
+        ],
+        [
+          "Wednesday moved Tuesday, no certain skipped Wednesday",
+          false
+        ],
+        [
+          "Wednesday moved Thursday, keep ordinary",
+          false
+        ],
+        [
+          "last day Sunday in previous week was off the calendar",
+          false
+        ],
+        [
+          "Friday to Monday across summer-time switch, no scheduled day in between",
+          false
+        ],
+        [
+          "Friday to Wednesday across summer-time switch, Monday elapsed",
+          true
+        ],
+        [
+          "timezone recorded at opening differs from present zone",
+          false
+        ],
+        [
+          "timezone changed now even with same local day",
+          false
+        ],
+        [
+          "finished witness absent after r239 close or restoration",
+          false
+        ],
+        [
+          "start-only witness, finish zone not proven",
+          false
+        ],
+        [
+          "weekdays proof was different at closure",
+          false
+        ],
+        [
+          "only old record",
+          false
+        ],
+        [
+          "future diary entry, unsupported",
+          false
+        ]
+      ],
+      "timezone": "Europe/Paris"
+    }
+  },
+  "longitudinal": {
+    "version": [
+      "e6496ca95f319080d9165c75f24a84a7fb927736b39f1c98c2b04b669cd79082",
+      "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed"
+    ],
+    "trajectories": 168,
+    "slots": 4320,
+    "cohorts": {
+      "none": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 120,
+        "heldMarker": 0,
+        "reactivated": 0,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1530,
+          1590
+        ],
+        "twoRegions": [
+          90,
+          120
+        ],
+        "keyFamilies": [
+          390,
+          540
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      },
+      "missed": {
+        "cases": 4,
+        "slots": 108,
+        "misses": 12,
+        "admitted": 108,
+        "heldMarker": 0,
+        "reactivated": 0,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1446,
+          1432
+        ],
+        "twoRegions": [
+          86,
+          108
+        ],
+        "keyFamilies": [
+          369,
+          486
+        ],
+        "completed": [
+          108,
+          108
+        ]
+      },
+      "calendar": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 96,
+        "heldMarker": 24,
+        "reactivated": 4,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1551,
+          1594
+        ],
+        "twoRegions": [
+          92,
+          114
+        ],
+        "keyFamilies": [
+          396,
+          505
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      },
+      "fatigue": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 108,
+        "heldMarker": 12,
+        "reactivated": 12,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1530,
+          1605
+        ],
+        "twoRegions": [
+          90,
+          114
+        ],
+        "keyFamilies": [
+          390,
+          515
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      },
+      "restriction": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 96,
+        "heldMarker": 24,
+        "reactivated": 4,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1480,
+          1516
+        ],
+        "twoRegions": [
+          90,
+          112
+        ],
+        "keyFamilies": [
+          372,
+          480
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      },
+      "new-venue": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 96,
+        "heldMarker": 24,
+        "reactivated": 4,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1530,
+          1592
+        ],
+        "twoRegions": [
+          90,
+          114
+        ],
+        "keyFamilies": [
+          390,
+          506
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      },
+      "removed": {
+        "cases": 4,
+        "slots": 120,
+        "misses": 0,
+        "admitted": 96,
+        "heldMarker": 24,
+        "reactivated": 4,
+        "capFailuresAdded": 0,
+        "nextDoseExcess": 0,
+        "strongSetTotals": [
+          1518,
+          1570
+        ],
+        "twoRegions": [
+          90,
+          114
+        ],
+        "keyFamilies": [
+          390,
+          502
+        ],
+        "completed": [
+          120,
+          120
+        ]
+      }
+    },
+    "controls": {
+      "cases": 140,
+      "slots": 3480,
+      "changed": 0,
+      "admitted": 0,
+      "legacy": 4
+    },
+    "parity": {
+      "sameHistoryFallback": 108,
+      "mismatch": 0
+    },
+    "edges": [
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 8,
+        "current": 7,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 8,
+        "current": 15,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 12,
+        "current": 7,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 12,
+        "current": 15,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 12,
+        "current": 23,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 12,
+        "mins": 45,
+        "weeks": 12,
+        "current": 31,
+        "baseVolume": 12,
+        "missedVolume": 12,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 15,
+        "mins": 60,
+        "weeks": 8,
+        "current": 7,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 18,
+        "mins": 60,
+        "weeks": 8,
+        "current": 15,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 15,
+        "mins": 60,
+        "weeks": 12,
+        "current": 7,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 18,
+        "mins": 60,
+        "weeks": 12,
+        "current": 15,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 18,
+        "mins": 60,
+        "weeks": 12,
+        "current": 23,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      },
+      {
+        "stockAfterAbsence": 18,
+        "mins": 60,
+        "weeks": 12,
+        "current": 31,
+        "baseVolume": 14,
+        "missedVolume": 14,
+        "high": [],
+        "role": "fullB"
+      }
+    ]
+  },
+  "pwa": [
+    {
+      "scenario": "already active in stock",
+      "build": "stock",
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "e6496ca95f319080d9165c75f24a84a7fb927736b39f1c98c2b04b669cd79082"
+    },
+    {
+      "startEntered": true,
+      "manualSet": true,
+      "currentRest": true,
+      "originMarker": false,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ],
+      "sets": 3
+    },
+    {
+      "build": "candidate",
+      "cache": "stride-demo-current-v1.0.187-r240-catalogue-5",
+      "html": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed",
+      "active": true,
+      "offlineFromServiceWorker": true,
+      "exactSnapshot": true,
+      "originMarker": false,
+      "cacheKeys": [
+        "stride-demo-avatars-v1",
+        "stride-demo-illustrations-v7-1",
+        "stride-demo-current-v1.0.187-r240-catalogue-5"
+      ]
+    },
+    {
+      "build": "rollback",
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "e6496ca95f319080d9165c75f24a84a7fb927736b39f1c98c2b04b669cd79082",
+      "active": true,
+      "offlineFromServiceWorker": true,
+      "exactSnapshot": true,
+      "originMarker": false,
+      "cacheKeys": [
+        "stride-demo-avatars-v1",
+        "stride-demo-illustrations-v7-1",
+        "stride-demo-current-v1.0.186-r239-catalogue-5"
+      ]
+    },
+    {
+      "scenario": "already active in stock",
+      "nativeResume": true,
+      "exactSnapshot": true,
+      "plannedRestSeconds": 90,
+      "clockVisible": true,
+      "elapsedRestStillRequiresContinue": true
+    },
+    {
+      "scenario": "candidate enters cycle",
+      "build": "stock",
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "e6496ca95f319080d9165c75f24a84a7fb927736b39f1c98c2b04b669cd79082"
+    },
+    {
+      "build": "candidate",
+      "cache": "stride-demo-current-v1.0.187-r240-catalogue-5",
+      "html": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed",
+      "active": false,
+      "offlineFromServiceWorker": true,
+      "exactSnapshot": true,
+      "originMarker": false,
+      "cacheKeys": [
+        "stride-demo-avatars-v1",
+        "stride-demo-current-v1.0.187-r240-catalogue-5"
+      ]
+    },
+    {
+      "startEntered": true,
+      "manualSet": true,
+      "currentRest": true,
+      "originMarker": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "pal"
+      ],
+      "sets": 2
+    },
+    {
+      "build": "rollback",
+      "cache": "stride-demo-current-v1.0.186-r239-catalogue-5",
+      "html": "e6496ca95f319080d9165c75f24a84a7fb927736b39f1c98c2b04b669cd79082",
+      "active": true,
+      "offlineFromServiceWorker": true,
+      "exactSnapshot": true,
+      "originMarker": true,
+      "cacheKeys": [
+        "stride-demo-avatars-v1",
+        "stride-demo-illustrations-v7-1",
+        "stride-demo-current-v1.0.186-r239-catalogue-5"
+      ]
+    },
+    {
+      "scenario": "candidate enters cycle",
+      "nativeResume": true,
+      "exactSnapshot": true,
+      "plannedRestSeconds": 90,
+      "clockVisible": true,
+      "elapsedRestStillRequiresContinue": true
+    },
+    {
+      "scenario": "candidate enters cycle",
+      "oldVersionContinuesCompletedWorkout": {
+        "after": 1,
+        "journal": 1,
+        "origin": true,
+        "reserveApplied": false,
+        "closureWitnessFinished": false,
+        "next": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ]
+      }
+    }
+  ],
+  "cycleEntry": [
+    {
+      "build": "stock",
+      "case": "genuinely empty lists absent",
+      "launched": true,
+      "marked": false,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ]
+    },
+    {
+      "build": "stock",
+      "case": "prior activity outside cycle",
+      "launched": true,
+      "marked": false,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ]
+    },
+    {
+      "build": "stock",
+      "case": "unrelated past course",
+      "launched": true,
+      "marked": false,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ]
+    },
+    {
+      "build": "stock",
+      "case": "attempt at zero without memory",
+      "launched": false,
+      "stateUnchanged": true
+    },
+    {
+      "build": "stock",
+      "case": "unreadable memory",
+      "launched": false,
+      "stateUnchanged": true
+    },
+    {
+      "build": "stock",
+      "case": "established date-only legacy",
+      "launched": true,
+      "marked": false,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ]
+    },
+    {
+      "build": "stock",
+      "case": "planned recovery pass",
+      "advanced": true,
+      "wroteWorkoutOrJournal": false
+    },
+    {
+      "build": "candidate",
+      "case": "genuinely empty lists absent",
+      "launched": true,
+      "marked": true,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "pal"
+      ]
+    },
+    {
+      "build": "candidate",
+      "case": "prior activity outside cycle",
+      "launched": true,
+      "marked": true,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "pal"
+      ]
+    },
+    {
+      "build": "candidate",
+      "case": "unrelated past course",
+      "launched": true,
+      "marked": true,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham",
+        "pal"
+      ]
+    },
+    {
+      "build": "candidate",
+      "case": "attempt at zero without memory",
+      "launched": false,
+      "stateUnchanged": true
+    },
+    {
+      "build": "candidate",
+      "case": "unreadable memory",
+      "launched": false,
+      "stateUnchanged": true
+    },
+    {
+      "build": "candidate",
+      "case": "established date-only legacy",
+      "launched": true,
+      "marked": false,
+      "sameCycleAndMemory": true,
+      "plan": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham"
+      ]
+    },
+    {
+      "build": "candidate",
+      "case": "planned recovery pass",
+      "advanced": true,
+      "wroteWorkoutOrJournal": false
+    }
+  ]
+}
