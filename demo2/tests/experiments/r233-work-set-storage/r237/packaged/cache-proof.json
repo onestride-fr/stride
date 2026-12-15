@@ -1,0 +1,21 @@
+{
+  "candidateCache": "88e22a9356daa727241a456ea4ecaeb8db4e487afe854491136d69d14ff9ed7b",
+  "rollbackCache": "87300d44d52853863ae602f89bb4760333965ff3535f05f5bf07029ab40a003d",
+  "stockWorker": "a8817fb672983fc5095c65267fc1618c4c424c583e7b63678d183765fe15e2ef",
+  "candidateWorker": "dd61c7d2ea80c86543745666be2ed48d239b0d15734f0ad0d78bff651d40cdbb",
+  "first": {
+    "alerts": 2,
+    "rest": 0,
+    "s": 0,
+    "work": true,
+    "kg": "27.5",
+    "reps": "9"
+  },
+  "retry": 1,
+  "final": {
+    "sets": 4,
+    "sessions": 1,
+    "prog": 1
+  },
+  "rollbackStateIdentical": true
+}
