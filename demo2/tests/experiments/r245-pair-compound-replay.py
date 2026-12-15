@@ -14,8 +14,8 @@ NEW_HTML='36ebf6fa5cd9714be868279f3d0a0907ab916538fc26ed1231562266d238ccfa'
 NEW_SW='b6057901552cc1acd85a0d3697ad515cf60d63e740678d3110698b7d95a7ce30'
 STOCK='stride-demo-current-v1.0.192-r245-catalogue-5'
 FALLBACK='stride-demo-current-r245-scoped-classic-local-only'
-FALLBACK_HASHES=('94179278b9faaef352b5a982cb85e546d4c8dfa2c16b9fff2867cfb716ce4802',
-                 '65869f9293f94689ce5f8a7843ac4dae40af4b416f81dfb55ed20d44b987b885')
+FALLBACK_HASHES=('3ac2fbef3c58e6f277957780432846145df7c7f6f01fdac695958eaf5841de03',
+                 '4dc72c3f5e89ca691d4314ab13f0c0505e5b0e419f0f529da98846001a5b5d45')
 def m(path,name):
     s=importlib.util.spec_from_file_location(name,path);obj=importlib.util.module_from_spec(s);s.loader.exec_module(obj);return obj
 def exact(s,a,b):
@@ -38,6 +38,7 @@ def main():
             if f.name not in {'index.html','sw.js'}:(fallback/f.name).symlink_to(f)
         (fallback/'index.html').write_text(m(reader,'scoped').compatible_source((pages/'index.html').read_text()))
         (fallback/'sw.js').write_text(exact((pages/'sw.js').read_text(),STOCK,FALLBACK))
+        assert digest(fallback)==FALLBACK_HASHES,'different bounded classic reader bytes'
         print('r245 local classic reader',digest(fallback),flush=True)
         m(work/'r240-classic-health-compat.py','writer').stage_writer(work/'r239-safety-transform.py')
         native=work/'native-fixture.test.cjs'
@@ -48,6 +49,14 @@ def main():
  await wait("!!document.querySelector('#strideWorkSetAction')");
  assert(await ev("!d.active.coachPair && d.active.logs.length===0 && !document.querySelector('[data-stride-pair-offer]')"));
 """)
+        text=exact(text," assert.equal(await ev('volume(d.history.at(-1))'),958);",""" const compoundOnly=replacementFull.logs.filter(z=>['dbpress','dbrow','press'].includes(z.k));
+ assert.equal(compoundOnly.reduce((sum,z)=>sum+z.kg*z.reps,0),958,'pair and replacement subtotal');
+ const projected=await ev('('+((plan,dose,index)=>plan.slice(index+2).filter(k=>!strideUsesEffortClock(k)).map(k=>[k,dose[k].sets])).toString()+')('+JSON.stringify(subSeed.plan)+','+JSON.stringify(subSeed.dose)+','+subSeed.i+')');
+ const ordinary=replacementFull.logs.filter(z=>z.reps>0&&!['dbpress','dbrow','press'].includes(z.k));
+ assert.deepEqual(Object.fromEntries(projected.map(([k,n])=>[k,n])),Object.fromEntries([...new Set(ordinary.map(z=>z.k))].map(k=>[k,ordinary.filter(z=>z.k===k).length])));
+ assert(ordinary.every(z=>z.kg===14&&z.reps===9&&z.loadKind!=='assistance'));
+ const expectedFull=958+projected.reduce((n,entry)=>n+entry[1],0)*14*9;
+ assert.equal(await ev('volume(d.history.at(-1))'),expectedFull,'full ordinary+compound volume in the native Journal');""")
         (work/'native-pwa-cycle-r238.txt').write_text(text)
         s=(work/'r239-replay.py').read_text()
         for old,new in ((OLD_HTML,NEW_HTML),(OLD_SW,NEW_SW),('1.0.186-r239','1.0.192-r245'),('runtime-r239-local','runtime-r245-local')):
@@ -56,10 +65,13 @@ def main():
         if not a.keep_node_tests: s=exact(s,"    subprocess.run(['node','--test',*tests],check=True)","    # Independently validated in ff24569; this run reuses that source.")
         stage="    subprocess.run(['python3',str(build),str(release),str(stage)],check=True)"
         s=exact(s,stage,stage+"""
-    print('Local r245 biset candidate SHA256',*[digest(stage/name) for name in ('index.html','sw.js','stride-pair-native-fixture.js')],flush=True)
+    actual=tuple(digest(stage/name) for name in ('index.html','sw.js','stride-pair-native-fixture.js'))
+    assert actual==('cec200528ea0d04dd706ed080f2d90cf74d1efa4a8341fb3ea2804a798ab9060','e3c3a65d121fb635345369a1933ed91aebd0cb732d528e9bd84d517d6c0b08f6','d82b2412559ee06fe8a929c449cf93a6e365eb3f1fd10eee8fe9b18555b70056')
+    print('Local r245 biset candidate SHA256',*actual,flush=True)
 """)
         run=work/'r240-compound-runner.py';run.write_text(s)
         env={**os.environ,'STRIDE_ROLLBACK_ROOT':str(fallback),'STRIDE_HEALTH_COMPAT':'1','STRIDE_PAIR_CDP_PORT':a.port}
         subprocess.run(['python3','-B',str(run),str(pages),str(browser),'--calculated','--stock-projection','--safety','--native-pwa-cycle'],cwd=work,env=env,check=True)
+        subprocess.run(['python3','-B',str(run),str(pages),str(browser),'--calculated','--stock-projection','--safety','--native-safety'],cwd=work,env={**env,'STRIDE_PAIR_CDP_PORT':str(int(a.port)+1)},check=True)
         assert digest(pages)==(NEW_HTML,NEW_SW),'read-only stock changed'
 if __name__=='__main__':main()
