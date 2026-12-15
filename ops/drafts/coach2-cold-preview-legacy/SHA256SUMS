@@ -1,0 +1,8 @@
+f9a613b8ff3b760bd7fdb8479d22e2b2fa7f8c4f21578cd73006a369fd15cb12  ./README.md
+2be32814df8b112e5bb002414c2c00841a7b01c426ed689eef1e57b3845ff109  ./coach-cold-preview-legacy.bundle
+1f27af5cd51b332d97a0ab165bacd20296b8ba2c79a0e8223dc3c4baf2ca9a96  ./coach-cold-preview-legacy.patch
+260a1d0d3587da4442d33d556fe928bfd98092b95bc515426dce062977ed4817  ./logs/html.sha256
+09e248f432aeaa1e6e3f8a9b9a27d9373cea1753bd861f13c77f2506fc551178  ./logs/native-control.log
+c761d69550a53eab19462f992c7345337ed488ab7876d1ed2d66a3a53eeca73f  ./logs/native-fixed.log
+fdce53bb90865033fb2ac22dbe78707e959bc229e3c5fadd8a06879bfd97b6a0  ./logs/suites.log
+de60ac27f17c7d906ef15af20f154ea1ace3b6672580691a7cf121fde1d520be  ./native.py
