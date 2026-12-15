@@ -22,7 +22,7 @@ function run(quick){
  // Test oracle, not the allocator: a row represents observed movement/target;
  // heavy primary exposure needs >=2 working sets, <=8 reps and a prescribed rest >=90 s.
  const groups={press:'chest',dbpress:'chest',incline:'chest',cablepress:'chest',bench:'chest',
-  row:'back',dbrow:'back',lowrow:'back',lat:'back',pulley:'back',pullup:'back',assistpull:'back',
+  row:'back',dbrow:'back',lowrow:'back',lat:'back',cablelatbar:'back',cablelatrope:'back',pulley:'back',pullup:'back',assistpull:'back',
   leg:'quads',hack:'quads',belt:'quads',squat:'quads',squatbar:'quads',dbsquat:'quads',kbgoblet:'quads',smithsquat:'quads',
   hip:'glutes',glutebridge:'glutes',dead:'posterior',rdl:'posterior',barbellrdl:'posterior',
   shoulder:'shoulders',dbshoulder:'shoulders'};
@@ -51,7 +51,7 @@ function run(quick){
   const explained=/rep[eè]re|priorit[eé]|alternat|cadence|programme|mat[eé]riel|r[eé]cup[eé]rat/i.test(coachNote);
   const targetGroups=region==='upper'?upper:region==='lower'?actualLeg:null;
   return {kind:spec.kind,valid:!!spec.valid,supplemental:!!spec.supplemental,reason:spec.reason||null,keys, map,anchorKeys,byGroup,
-   directTarget:targetGroups?targetGroups.reduce((v,k)=>v+byGroup[k],0):compounds.length,minutes:ordinary,allowed,unique,caps,note:coachNote,explained,
+   confirmed:keys.filter(k=>exercisePresent(k)),directTarget:targetGroups?targetGroups.reduce((v,k)=>v+byGroup[k],0):compounds.length,minutes:ordinary,allowed,unique,caps,note:coachNote,explained,
    suspectedAccessoryOnly:spec.valid&&!spec.supplemental&&!compounds.length};
  }
  const rested=Object.freeze({difficulty:'normal',fatigue:'normal'});
@@ -95,7 +95,8 @@ function run(quick){
    if(perturb&&drift==='compressed'&&d.history.at(-1)?.end>=now)now=d.history.at(-1).end+2*3600000;
    if(perturb&&drift==='pain')d.painExcluded=[...restrictions.noPress];
    if(perturb&&drift==='fatigue'&&d.history.length){d.history.at(-1).feedback={difficulty:'normal',fatigue:'high'};}
-   const prior=snap(), preview=strideRouteProgramAt(p,i,mins), again=strideRouteProgramAt(p,i,mins), launch=coachPrescription(mins,p,now);
+   const prior=snap(), preview=strideRouteProgramAt(p,i,mins), again=strideRouteProgramAt(p,i,mins), raw=coachPrescription(mins,p,now),
+    launch=strideRouteOrdered(raw,strideRouteProgramKey(p,mins),strideRouteFull(raw));
    const rollAhead=[15,16].includes(n)&&preview.valid?Array.from({length:3},(_,j)=>{
     const x=strideRouteProgramAt(p,i+j+1,mins);return summarize(x,mins,now,secondary[0]==='glutes'?'lower':secondary[0]??null);
    }):[];
@@ -104,12 +105,13 @@ function run(quick){
    if(prior!==snap())violations.push([f.id,n,'previewMutation']);
    if(identity(preview)!==identity(again))violations.push([f.id,n,'identicalContextNotRepeatable']);
    const parity=identity(preview)===identity(launch);
+   const parityDiff=parity?null:{kind:launch.kind,keys:launch.plan,valid:launch.valid,changedDoses:preview.plan.filter(k=>JSON.stringify(preview.details[k])!==JSON.stringify(launch.details?.[k]))};
    // Optional protected alternatives are followed only by an explicit separate choice in the app.
    // The closed-loop fixture keeps this slot unadvanced; it does not invent a successful workout.
    if(!summary.allowed||!summary.unique)violations.push([f.id,n,'movementEligibility']);
    if(summary.minutes>mins+.001)violations.push([f.id,n,'budget']);
    if(perturb&&drift==='pain'&&summary.keys.some(k=>restrictions.noPress.includes(k)))violations.push([f.id,n,'restrictionIgnored']);
-   rows.push({historyKey:forceQaFingerprint(JSON.stringify([prior,d,gyms[venue]])),at:new Date(now).toISOString(),n,i,week,parity,perturb,summary,rollAhead,
+   rows.push({historyKey:forceQaFingerprint(JSON.stringify([prior,d,gyms[venue]])),at:new Date(now).toISOString(),n,i,week,parity,parityDiff,perturb,summary,rollAhead,
     held:!append(p,launch,now,drift)});
    if(perturb&&drift==='pain')d.painExcluded=[];
   }
