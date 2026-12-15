@@ -11,7 +11,8 @@ const server=http.createServer((req,res)=>{
  if(simulatedOriginOffline){req.socket.destroy();return;}
  let file=path.resolve(servingRoot,'.'+new URL(req.url,'http://127.0.0.1').pathname);
  if(file===servingRoot)file=path.join(servingRoot,'index.html');
- if(file.endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;res.setHeader('Cache-Control','no-store');if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
+ if(file.endsWith('.webp')||file.endsWith('/index.html'))res.setHeader('Cache-Control','no-store');
+ if(file.endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
  if(!file.startsWith(servingRoot+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
  res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
 });
@@ -339,13 +340,13 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    const artPath='./exercise-art/viren-v1/emerald-leg-r2.webp';
    await ev("(async()=>{const c=await caches.open('stride-demo-illustrations-v7-1');await c.put("+JSON.stringify(artPath)+",new Response('not a WebP',{headers:{'Content-Type':'image/webp'}}));})()");
    await ask('Network.clearBrowserCache');
-   await ask('Network.setCacheDisabled',{cacheDisabled:true});
    const originBeforeRepair=artHits;
    servingRoot=root;
    await ev("(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()})()");
    const after=await cacheKeys('1.0.190-r243','1.0.189-r242');
-   await ask('Page.reload',{ignoreCache:true});
-   await ready('1.0.190');
+   await ask('Page.reload',{ignoreCache:false});
+   await ready('1.0.190');await cacheKeys('1.0.190-r243','1.0.189-r242');
+   assert(await ev('!!navigator.serviceWorker.controller'),'candidate reload bypassed service worker');
    const resumed=await ev('('+function(){
     show('train');
     const p=localStorage.getItem(profileKey),a=JSON.parse(p).items.fixture.data.active;
@@ -381,7 +382,8 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    const expectedArtHits=artHits;
    simulatedOriginOffline=true;
    try{
-    await ask('Page.reload',{ignoreCache:true});await ready('1.0.190');
+    await ask('Page.reload',{ignoreCache:false});await ready('1.0.190');
+    assert(await ev('!!navigator.serviceWorker.controller'),'offline reload lost its worker');
     const offline=await ev('('+async function(paths){
      return await Promise.all(paths.map(async path=>{
       const r=await fetch(path,{cache:'reload'});
