@@ -20,3 +20,11 @@ jobs:
         run: |
           git diff --quiet ef178ecee06c88b242951fcfde8aa0b4fcc9f4a9 HEAD -- demo2 ':(exclude)demo2/tests/**'
           node demo2/tests/experiments/coach-station-skill-r245/matrix.cjs demo2
+      - name: Accueil puis Guide réel avec deux profils fictifs et un témoin historique
+        run: |
+          set -euo pipefail
+          cp -a demo2 /tmp/station-prototype
+          node demo2/tests/experiments/coach-station-skill-r245/matrix.cjs demo2 --emit > /tmp/station-prototype/index.html
+          export CHROME_BIN="$(command -v google-chrome)"
+          node demo2/tests/experiments/coach-station-skill-r245/native.cjs demo2 stock
+          node demo2/tests/experiments/coach-station-skill-r245/native.cjs /tmp/station-prototype prototype
