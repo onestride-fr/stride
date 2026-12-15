@@ -1,0 +1,51 @@
+const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),A=require('node:assert/strict'),{chromium}=require('playwright');
+const root=path.resolve(process.argv[2]||'.'), media=path.resolve(process.argv[3]||root);
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml'};
+(async()=>{const srv=http.createServer((q,s)=>{let p=new URL(q.url,'http://127.0.0.1').pathname;if(p.endsWith('/'))p+='index.html';let file=[root,media].map(x=>path.join(x,p)).find(x=>fs.existsSync(x)&&fs.statSync(x).isFile());if(!file)return s.writeHead(404).end();s.setHeader('content-type',types[path.extname(p)]||'application/octet-stream');fs.createReadStream(file).pipe(s)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+srv.address().port+'/';let b;
+try{b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox']});
+for(const [width,height] of [[390,844],[844,390]]){
+ const ctx=await b.newContext({viewport:{width,height},isMobile:true,hasTouch:true,locale:'fr-FR',serviceWorkers:'block'});
+ await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+ const pg=await ctx.newPage(),errors=[];pg.on('pageerror',e=>errors.push(String(e)));await pg.goto(base,{waitUntil:'domcontentloaded'});
+ const seed=async(within=true,block=false)=>pg.evaluate(([within,block])=>{
+  const gym='Salle fictive',start=Date.now()-3*3600000;
+  const dose={sets:2,reps:'8–12',rest:75,minutes:6},plan=['hip','press','kick'],prescription=Object.fromEntries(plan.map(k=>[k,{...dose}]));
+  d={name:'Profil fictif',history:[],health:[],photos:[],settings:{},lastDuration:15,goal:95,theme:'green',powerCharacter:'male',focus:'glutes',level:'regular',birthDate:'1990-01-01',
+   gym,strideGymConfirmed:true,strideGoalsConfirmed:true,coachScreen:'none',program:{id:'fixture',focus:'glutes',secondary:[],frequency:3,weeks:5,completed:0,total:15,started:start-86400000,sessions:[],changes:[],gym},
+   active:{programId:'fixture',plan,originalPlan:[...plan],prescription,originalPrescription:structuredClone(prescription),i:within?0:1,s:within?1:0,rest:Date.now()+85000,start,mins:15,plannedMinutes:15,coachRevision:strideCoachRevision,gym,
+    logs:Array.from({length:within?1:2},(_,i)=>({k:'hip',setNumber:i+1,reps:10,kg:20,feel:'normal',status:'complete',date:start+300000+i,gym})),deferred:[],skips:[]}};
+  profiles={current:'fixture',items:{fixture:{name:d.name,data:d}}};gyms={[gym]:{present:block?['hip','press','kick']:['hip','press','kick','abduct','cablekick'],absent:[]}};gymQueue=[];
+  localStorage.setItem(profileKey,JSON.stringify(profiles));localStorage.setItem(gymKey,JSON.stringify(gyms));
+  show('train');
+  const get=()=>strideRestProgramCandidates(d.active).map(({k,sets,reps,rest})=>[k,sets,reps,rest]);
+  const ids=[15,45,120].map(n=>{d.active.mins=n;return get()});d.active.mins=15;
+  return {ids,rest:d.active.rest,program:JSON.stringify(d.program),plan:[...d.active.plan],state:[d.active.i,d.active.s,d.active.logs.length]};
+ },[within,block]);
+ const button=pg.getByRole('button',{name:/Ajouter un exercice/});
+ const dlg=pg.locator('#strideRestInsert');
+ for(const within of [true,false]){
+  const original=await seed(within);
+  A.equal(original.ids[0][0]?.[0],'abduct',JSON.stringify({original,errors}));A.deepEqual(original.ids[0],original.ids[1]);A.deepEqual(original.ids[1],original.ids[2]);
+  A(original.ids[0].every(([id,n])=>!['kick','cablekick'].includes(id)&&n===1));
+  await button.click();await dlg.waitFor();
+  A.equal(await dlg.getByText('Ajoute ~',{exact:false}).count(),0);
+  await dlg.getByRole('button',{name:'Fermer',exact:true}).click();
+  await dlg.waitFor({state:'detached'});
+  A(await button.evaluate(el=>document.activeElement===el),'close returns to the Add button');
+  A.deepEqual(await pg.evaluate(()=>d.active.plan),original.plan);
+  await button.click();
+  await dlg.locator('[data-rest-choice]').first().evaluate(button=>{button.click();button.click();});
+  await dlg.waitFor({state:'detached'});
+  const saved=await pg.evaluate(()=>({plan:d.active.plan,rest:d.active.rest,program:JSON.stringify(d.program),state:[d.active.i,d.active.s,d.active.logs.length],persisted:JSON.parse(localStorage.getItem(profileKey)).items.fixture.data.active.plan}));
+  A.deepEqual(saved.plan,['hip','abduct','press','kick']);A.deepEqual(saved.plan,saved.persisted);A.deepEqual({rest:saved.rest,program:saved.program,state:saved.state},{rest:original.rest,program:original.program,state:original.state});
+  await button.click();A.equal(await dlg.count(),0);await pg.locator('.stride-rest-no-complement').waitFor();
+ }
+ await seed(false,true);await button.click();A.equal(await dlg.count(),0);let note=pg.locator('.stride-rest-no-complement');await note.waitFor();A.match(await note.innerText(),/matériel confirmé|adaptée|indisponibles|prévus/);const box=await note.boundingBox();A(box&&box.height>0&&box.y+box.height<=height,'empty info remains visible on screen');
+ await button.click();A.equal(await note.count(),1);
+ A.deepEqual(errors,[]);
+ console.log(JSON.stringify({width,height,intra:true,inter:true,timeInvariant:true,wholeSessionExclusions:true,focusRestored:true,oneInsertionAfterDoubleClick:true,noModalOnEmpty:true,clockAndProgramUnchanged:true}));
+ await ctx.close();
+}
+}finally{await b?.close();srv.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
