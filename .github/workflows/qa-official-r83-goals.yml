@@ -1,0 +1,44 @@
+name: QA isolated Official stock Goals
+on:
+  push:
+    branches:
+      - qa/official-r83-goals-release
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eux
+          mkdir -p /tmp/r82-qa/stock
+          cd /tmp/r82-qa/stock
+          curl -fLS --retry 2 --max-time 40 https://onestride.fr/index.html -o index.html
+          echo 'b86cdc81066accb87ac7042b91594cbbe790818df73acad5ab8667af8116892f  index.html' | sha256sum -c
+          for f in sw.js VERSION BUILD_REVISION CHANGELOG.md release-history.json; do curl -fLS --retry 2 --max-time 40 https://onestride.fr/$f -o "$f"; done
+          python3 - <<'PY'
+          from urllib.parse import urlparse
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          import re, subprocess
+          source=Path('index.html').read_text()
+          files=re.findall(r'<(?:script|link)[^>]+(?:src|href)=["\x27]([^"\x27]+)',source)
+          sw=Path('sw.js').read_text()
+          files += re.findall(r"'(\./[a-zA-Z0-9._/?=-]+)'",sw.split("self.addEventListener('activate'")[0])
+          def fetch(v):
+            u=urlparse(v)
+            p=u.path.removeprefix('./')
+            if u.netloc or not re.fullmatch(r'(?:stride-zone-art-v1/)?[\w.-]+\.(?:css|js|mjs|png|webmanifest|json|webp)',p): return
+            Path(p).parent.mkdir(parents=True,exist_ok=True)
+            subprocess.run(['curl','-fLsS','--max-time','30','--retry','1','https://onestride.fr/'+v.removeprefix('./'),'-o',p],check=True)
+          with ThreadPoolExecutor(max_workers=5) as pool:
+            list(pool.map(fetch,set(files)))
+          PY
+      - run: node ops/qa/official-r83-goals/prepare.cjs /tmp/r82-qa/stock /tmp/r82-qa/candidate
+      - run: npm install --prefix /tmp/r82-qa --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+      - run: |
+          CHROME="$(command -v google-chrome || command -v chromium)"
+          "$CHROME" --version
+          NODE_PATH=/tmp/r82-qa/node_modules node ops/qa/official-r83-goals/browser.cjs /tmp/r82-qa/stock /tmp/r82-qa/candidate "$CHROME"
