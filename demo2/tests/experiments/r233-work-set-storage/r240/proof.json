@@ -1,0 +1,208 @@
+{
+  "publicCommit": "078c83c813df43d396d6bcfd073520912c6c78e9",
+  "archivedPatch": "3909c3f9b9ee0b4b988018efd042d3021516c547",
+  "classicParityScenarios": 7,
+  "candidateAuxiliaryFailures": 3,
+  "scope": "Ordinary work-set only, fictional profiles, local Chromium",
+  "stock-primary": {
+    "version": "base",
+    "hash": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed",
+    "failed": {
+      "memory": 1,
+      "stored": 0,
+      "set": 1,
+      "storedSet": 0,
+      "rest": true,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 0,
+      "peer": "unchanged",
+      "alerts": [
+        "Stockage indisponible ou plein : exporte ta sauvegarde."
+      ]
+    },
+    "afterReload": {
+      "memory": 0,
+      "stored": 0,
+      "set": 0,
+      "storedSet": 0,
+      "rest": false,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 0,
+      "peer": "unchanged",
+      "alerts": []
+    },
+    "switched": {
+      "onPeer": true,
+      "sourceSaved": true,
+      "back": true,
+      "sets": 0,
+      "peerPreserved": true,
+      "newPeerKeys": [
+        "strideGymConfirmed"
+      ]
+    }
+  },
+  "candidate-primary": {
+    "version": "candidate",
+    "hash": "86cd8b65e704dde3ee24c8fdb46dcf5aeec3d67f84f3a4094e769cbfcebcfa27",
+    "failed": {
+      "memory": 0,
+      "stored": 0,
+      "set": 0,
+      "storedSet": 0,
+      "rest": false,
+      "work": true,
+      "ex": "press",
+      "kg": "27.5",
+      "reps": "9",
+      "queue": 0,
+      "gym": 0,
+      "peer": "unchanged",
+      "alerts": [
+        "Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie."
+      ]
+    },
+    "retry": {
+      "memory": 1,
+      "stored": 1,
+      "set": 1,
+      "storedSet": 1,
+      "rest": true,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 1,
+      "peer": "unchanged",
+      "alerts": [
+        "Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie."
+      ]
+    },
+    "afterReload": {
+      "memory": 1,
+      "stored": 1,
+      "set": 1,
+      "storedSet": 1,
+      "rest": true,
+      "work": false,
+      "ex": "press",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 1,
+      "peer": "unchanged",
+      "alerts": []
+    },
+    "next": {
+      "memory": 2,
+      "stored": 2,
+      "set": 0,
+      "storedSet": 0,
+      "rest": true,
+      "work": false,
+      "ex": "row",
+      "kg": null,
+      "reps": null,
+      "queue": 1,
+      "gym": 1,
+      "peer": "unchanged",
+      "alerts": []
+    },
+    "switched": {
+      "onPeer": true,
+      "sourceSaved": true,
+      "back": true,
+      "sets": 2,
+      "peerPreserved": true,
+      "newPeerKeys": [
+        "strideGymConfirmed"
+      ]
+    }
+  },
+  "actual-quota-base": {
+    "mode": "base",
+    "quota": {
+      "chars": 5230309,
+      "exception": "QuotaExceededError",
+      "profileGrowth": "QuotaExceededError"
+    },
+    "extra": "hip",
+    "calendar": [
+      1,
+      3,
+      5
+    ],
+    "baseSeriesBefore": 1,
+    "onFailure": {
+      "memory": 2,
+      "persisted": 1,
+      "rest": false,
+      "work": true
+    },
+    "archiveCount": 1,
+    "errors": [
+      "QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'stride-demo-web-v1-gyms-local-inventory-v1' exceeded the quota."
+    ],
+    "failureNotice": false,
+    "priorStateBytesPreserved": true,
+    "calendarAndExtraPreserved": true,
+    "durableSeriesAfterReload": 1
+  },
+  "actual-quota-candidate": {
+    "mode": "candidate",
+    "quota": {
+      "chars": 5230309,
+      "exception": "QuotaExceededError",
+      "profileGrowth": "QuotaExceededError"
+    },
+    "extra": "hip",
+    "calendar": [
+      1,
+      3,
+      5
+    ],
+    "baseSeriesBefore": 1,
+    "onFailure": {
+      "memory": 1,
+      "persisted": 1,
+      "rest": false,
+      "work": true
+    },
+    "archiveCount": 1,
+    "errors": [],
+    "failureNotice": true,
+    "priorStateBytesPreserved": true,
+    "calendarAndExtraPreserved": true,
+    "durableSeriesAfterReload": 2
+  },
+  "cache-rehearsal": {
+    "candidateCache": "86cd8b65e704dde3ee24c8fdb46dcf5aeec3d67f84f3a4094e769cbfcebcfa27",
+    "rollbackCache": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed",
+    "stockWorker": "73a31963e5fc43f2dd2352c3ca089c118aeacb030617f38d81fc4ba77c9cfe6f",
+    "candidateWorker": "8dba03df63b0dfe0752f59d41855884caa6a19fc6428c36c02311b1e83783a6b",
+    "first": {
+      "alerts": 2,
+      "rest": 0,
+      "s": 0,
+      "work": true,
+      "kg": "27.5",
+      "reps": "9"
+    },
+    "retry": 1,
+    "final": {
+      "sets": 4,
+      "sessions": 1,
+      "prog": 1
+    },
+    "rollbackStateIdentical": true
+  }
+}
