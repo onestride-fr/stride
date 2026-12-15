@@ -1,0 +1,237 @@
+{
+  "profiles": 48,
+  "launches": 1536,
+  "violations": [],
+  "contexts": {
+    "absent": {
+      "launches": 768,
+      "tags": 0,
+      "for": 0,
+      "tech": 0,
+      "projections": 168,
+      "predictionPairs": {
+        "same movements": 524
+      },
+      "baseline": {},
+      "slotsByWeek": {
+        "30m": {
+          "upper": 96,
+          "anchors": 192,
+          "none": 0,
+          "stations": {
+            "press": 96,
+            "row": 48,
+            "lat": 48
+          }
+        },
+        "45m": {
+          "upper": 96,
+          "anchors": 260,
+          "none": 0,
+          "stations": {
+            "press": 96,
+            "row": 66,
+            "lat": 66,
+            "shoulder": 32
+          }
+        },
+        "60m": {
+          "upper": 96,
+          "anchors": 258,
+          "none": 0,
+          "stations": {
+            "press": 96,
+            "row": 66,
+            "lat": 66,
+            "shoulder": 30
+          }
+        },
+        "90m": {
+          "upper": 116,
+          "anchors": 320,
+          "none": 36,
+          "stations": {
+            "press": 80,
+            "row": 80,
+            "lat": 80,
+            "shoulder": 42,
+            "incline": 38
+          }
+        }
+      },
+      "reportedHours": []
+    },
+    "explicit-normal": {
+      "launches": 768,
+      "tags": 108,
+      "for": 54,
+      "tech": 54,
+      "projections": 168,
+      "predictionPairs": {
+        "same movements": 524
+      },
+      "baseline": {},
+      "slotsByWeek": {
+        "30m": {
+          "upper": 96,
+          "anchors": 174,
+          "none": 0,
+          "stations": {
+            "press": 78,
+            "row": 48,
+            "lat": 48
+          }
+        },
+        "45m": {
+          "upper": 96,
+          "anchors": 242,
+          "none": 6,
+          "stations": {
+            "press": 78,
+            "row": 66,
+            "lat": 66,
+            "shoulder": 32
+          }
+        },
+        "60m": {
+          "upper": 96,
+          "anchors": 240,
+          "none": 6,
+          "stations": {
+            "press": 78,
+            "row": 66,
+            "lat": 66,
+            "shoulder": 30
+          }
+        },
+        "90m": {
+          "upper": 116,
+          "anchors": 320,
+          "none": 36,
+          "stations": {
+            "press": 80,
+            "row": 80,
+            "lat": 80,
+            "shoulder": 42,
+            "incline": 38
+          }
+        }
+      },
+      "reportedHours": []
+    }
+  },
+  "examples": [
+    [
+      {
+        "id": 1,
+        "days": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "mins": 30,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "none",
+        "excluded": [],
+        "weeks": 4,
+        "evidence": "explicit-normal"
+      },
+      8,
+      [
+        [
+          "press",
+          "force",
+          3,
+          "5–7",
+          120
+        ]
+      ]
+    ],
+    [
+      {
+        "id": 1,
+        "days": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "mins": 30,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "none",
+        "excluded": [],
+        "weeks": 4,
+        "evidence": "explicit-normal"
+      },
+      10,
+      [
+        [
+          "press",
+          "technique",
+          3,
+          "8–10",
+          120
+        ]
+      ]
+    ],
+    [
+      {
+        "id": 3,
+        "days": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "mins": 30,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "none",
+        "excluded": [],
+        "weeks": 4,
+        "evidence": "explicit-normal"
+      },
+      8,
+      [
+        [
+          "press",
+          "force",
+          3,
+          "5–7",
+          120
+        ]
+      ]
+    ],
+    [
+      {
+        "id": 3,
+        "days": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "mins": 30,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "none",
+        "excluded": [],
+        "weeks": 4,
+        "evidence": "explicit-normal"
+      },
+      10,
+      [
+        [
+          "press",
+          "technique",
+          3,
+          "8–10",
+          120
+        ]
+      ]
+    ]
+  ]
+}
