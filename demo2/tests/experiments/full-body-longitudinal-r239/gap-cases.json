@@ -1,0 +1,94 @@
+[
+  {
+    "id": "known",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 60,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 9,
+    "activeControl": true,
+    "expectCold": true,
+    "dayMode": "known",
+    "missAt": 7,
+    "witnessAt": 8
+  },
+  {
+    "id": "moved",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 60,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 9,
+    "activeControl": true,
+    "expectCold": true,
+    "dayMode": "moved",
+    "missAt": 7,
+    "witnessAt": 8
+  },
+  {
+    "id": "uncertain",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 60,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 9,
+    "activeControl": true,
+    "expectCold": true,
+    "dayMode": "uncertain",
+    "missAt": 7,
+    "witnessAt": 8
+  },
+  {
+    "id": "tab",
+    "level": "regular",
+    "experience": "familiar",
+    "freq": 3,
+    "mins": 60,
+    "focus": "balanced",
+    "secondary": [],
+    "mat": "confirmed",
+    "drift": "none",
+    "days": [
+      1,
+      3,
+      5
+    ],
+    "n": 0,
+    "nativeSlots": 9,
+    "activeControl": true,
+    "expectCold": true,
+    "dayMode": "tab",
+    "missAt": 7,
+    "witnessAt": 8
+  }
+]
