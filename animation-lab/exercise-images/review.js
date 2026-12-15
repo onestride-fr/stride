@@ -1,4 +1,5 @@
 import {makeExerciseFrames} from './pose-frame.js?v=1.92.289';
+import {packFinalState} from './pack-approval.js?v=1';
 import {bindReviewGestures} from './review-gestures.js?v=1.86';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]
@@ -1565,14 +1566,15 @@ const publishedState=(reviews,id,v)=>{
  const status=reviews[id+':r'+v.rev]?.status;
  return Object.hasOwn(statuses,status)&&status!=='missing'?status:'ready';
 };
-export function getOverview(){
+export async function getOverview(){
  const catalogue=JSON.parse(document.getElementById('catalog').textContent);
  const reviews=readLocal(KEY,{});
- const avatars=roster.map(([id,label])=>{
-  const counts={ok:0,fix:0,bad:0,ready:0,missing:0};
+ const avatars=await Promise.all(roster.map(async([id,label])=>{
+  const counts={ok:0,fix:0,bad:0,ready:0,missing:0,total:catalogue.length};
   for(const entry of catalogue){const key=id+':'+entry.id;counts[publishedState(reviews,key,variants[key])]++}
-  return {id,label,...counts,total:catalogue.length,available:catalogue.length-counts.missing};
- });
+  const finalState=await packFinalState(id,counts,catalogue,variants);
+  return {id,label,...counts,available:catalogue.length-counts.missing,finalState};
+ }));
  return {avatars,last:readLocal(POSITION,null)};
 }
 export function mount(panel,{future=false}={}){

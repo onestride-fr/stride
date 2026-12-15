@@ -71,7 +71,7 @@
   let currentKey='',dashPaint=0;
   let imageModule,silhouetteModule;
   function loadExerciseImages(){
-    return imageModule??=import('./exercise-images/review.js?v=1.92.292').catch(err=>{imageModule=null;throw err});
+    return imageModule??=import('./exercise-images/review.js?v=1.92.293').catch(err=>{imageModule=null;throw err});
   }
   function loadSilhouettes(){
     return silhouetteModule??=import('./zone-avatars/workshop.js?v=1.92.63').catch(err=>{silhouetteModule=null;throw err});
@@ -202,7 +202,16 @@
     function row(data){
       const item=el('article','lab-dash-row');item.style.setProperty('--persona',shade[data.id.split('-')[0]]||'#8bd5b2');
       item.dataset.avatar=data.id;
-      const title=el('strong','',data.label),line=el('div','lab-dash-person-title');line.append(title,el('small','muted',data.available+' / '+data.total+' produites'));
+      const title=el('strong','',data.label),line=el('div','lab-dash-person-title');
+      if(data.finalState){
+        const approved=data.finalState==='approved';
+        const badge=el('span',approved?'lab-pack-stamp':'lab-pack-wait',approved?'✓ Validé':'En attente de feu vert');
+        badge.setAttribute('aria-label',approved?'Pack validé dans le Lab, feu vert final reçu. Ne signifie pas publié sur l’Officielle.':'Toutes les fiches sont validées ; en attente du feu vert final pour ce pack.');
+        badge.title=approved?'Feu vert final du Lab, distinct d’une publication Officielle.':'Toutes les fiches sont vérifiées ; le feu vert final reste à confirmer.';
+        badge.dataset.finalPack=data.finalState;
+        title.append(document.createTextNode(' '),badge);
+      }
+      line.append(title,el('small','muted',data.available+' / '+data.total+' produites'));
       const bar=el('progress','lab-dash-progress');bar.max=data.total;bar.value=data.available;bar.setAttribute('aria-label','Production : '+data.label);
       const actions=el('div','lab-dash-actions');
       if(!data.available)actions.append(el('small','muted','Pas encore d’images'));
@@ -213,9 +222,10 @@
       }
       item.append(line,bar,actions);return item;
     }
-    loadExerciseImages().then(file=>{
+    loadExerciseImages().then(async file=>{
       if(draw!==dashPaint)return;
-      const {avatars,last}=file.getOverview();
+      const {avatars,last}=await file.getOverview();
+      if(draw!==dashPaint)return;
       const rank=a=>a.ready?0:a.fix||a.bad?1:a.missing?2:3;
       const ordered=[...avatars].sort((a,b)=>rank(a)-rank(b)||b.available-a.available);
       const active=[...ordered.filter(a=>a.available>0)].sort((a,b)=>Number(b.missing>0)-Number(a.missing>0)||rank(a)-rank(b)||b.available-a.available);
