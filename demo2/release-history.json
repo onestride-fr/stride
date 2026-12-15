@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.182",
+  "currentVersion": "1.0.183",
   "entries": [
+    {
+      "version": "1.0.183",
+      "displayVersion": "1.0.183",
+      "summary": [
+        "Les 112 fiches illustrées d’Azura (Saphir Femme) suivent le personnage sélectionné.",
+        "La montée sur step démarre au sol et alterne les deux côtés. La fente arrière repasse debout entre les côtés.",
+        "Les autres personnages et le Coach restent inchangés."
+      ]
+    },
     {
       "version": "1.0.182",
       "displayVersion": "1.0.182",

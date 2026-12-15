@@ -1,5 +1,5 @@
 import {makeExerciseFrames} from './pose-frame.js?v=1.92.289';
-import {packFinalState} from './pack-approval.js?v=3';
+import {packFinalState} from './pack-approval.js?v=4';
 import {bindReviewGestures} from './review-gestures.js?v=1.86';
 import {syncImageReviews,mergeImageReviews} from './review-sync.js?v=1.84';
 const roster=[['emerald','Émeraude'],['amethyst','Améthyste'],['sapphire','Saphir'],['rose','Quartz rose'],['gold','Or'],['amber','Ambre'],['ruby','Rubis'],['obsidian','Obsidienne'],['opal','Opale'],['spectrolite','Spectrolite']]

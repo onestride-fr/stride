@@ -4,11 +4,11 @@ const strideAvatarImageRoot='./exercise-art/viren-v1/';
 const strideApprovedCharacterArtRoot='./exercise-art/lab-192287/';
 function strideApprovedCharacterArt(){
  if(typeof d==='undefined'||typeof strideTheme!=='function'||typeof stridePowerCharacter!=='function')return null;
- const theme=strideTheme(d?.theme),slug=theme==='green'?'emerald':theme==='purple'?'amethyst':'';
+ const theme=strideTheme(d?.theme),slug=theme==='green'?'emerald':theme==='purple'?'amethyst':theme==='blue'?'sapphire':'';
  if(!slug)return null;
  const sex=stridePowerCharacter(theme,d?.powerCharacter);
  const id=slug+'-'+(sex==='female'?'f':'h');
- return window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290?.[id]||window.STRIDE_DEMO_APPROVED_CHARACTER_ART?.[id]||null;
+ return window.STRIDE_DEMO_APPROVED_CHARACTER_ART_AZURA?.[id]||window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290?.[id]||window.STRIDE_DEMO_APPROVED_CHARACTER_ART?.[id]||null;
 }
 function strideApprovedCharacterImageURL(pack,file){
  return (pack.pathRelative?'./exercise-art/':strideApprovedCharacterArtRoot)+file;

@@ -17,6 +17,10 @@ export const documentedFinalApprovals=Object.freeze({
   "amethyst-f": {
     "manifestSha256": "8f102867685232dacf88e5f13358c6979fc8f6a5e134d6667e47c1d3762fa605",
     "assetsSha256": "909c11c14ee357fc4dfea8abf89efd73ecc80cd7ab2f45afdb67535e6988495e"
+  },
+  "sapphire-f": {
+    "manifestSha256": "a2f732de6eaac12691742964e05ccdf1cc97aab3a43511fdb9a538779f266371",
+    "assetsSha256": "81c5b0a8721806c8f5198bb579736ad3145105c3c78ea321b2be1f42626ad6dd"
   }
 });
 const safeFile=/^[a-z0-9][a-z0-9._-]*\.webp$/i;
