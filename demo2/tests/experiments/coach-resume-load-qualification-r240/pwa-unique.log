@@ -1,0 +1,8 @@
+{"tree": "pages-candidate", "cache": "stride-demo-current-v1.0.188-r241-catalogue-5", "expected": "070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969", "actual": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed", "fromServiceWorker": true, "cdpWitness": true, "controlledClients": [{"versionId": "0", "state": "activated"}], "cdpSource": ["cache-storage"], "domCandidate": false, "stateIntact": true}
+Traceback (most recent call last):
+  File "/tmp/r241pwa/native-r241-pwa.py", line 77, in <module>
+    take(root)
+  File "/tmp/r241pwa/native-r241-pwa.py", line 75, in take
+    assert all([observed==sha,stages['fromServiceWorker'],stages['cdpWitness'],stages['stateIntact']]),stages
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'tree': 'pages-candidate', 'cache': 'stride-demo-current-v1.0.188-r241-catalogue-5', 'expected': '070f45279f24dc6e174b43fada7764648f7e50f099eede8d9ed8be2ed9709969', 'actual': '908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed', 'fromServiceWorker': True, 'cdpWitness': True, 'controlledClients': [{'versionId': '0', 'state': 'activated'}], 'cdpSource': ['cache-storage'], 'domCandidate': False, 'stateIntact': True}
