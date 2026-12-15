@@ -1,0 +1,12 @@
+# Unpublished r233 experiment: ordinary strength-set storage failure
+
+Synthetic exact-handler replay with a small DOM/Storage adapter, not yet a browser proof, phone test, sync test, incident report, or production release. The connector-pinned input is Demo commit 3ae5585359b6832170de64234badbf4aae06990b. All fixtures and side effects are isolated. The test uses the real r233 log, save, persistProfiles and queueGym bodies. It intentionally mocks surrounding exercise capabilities and values. Native proof, rerender/route transitions and handling across different modes are required before considering publication.
+
+In the base, injecting a throw on the canonical profile key after validation left one log and a started rest timer in memory, called render, but kept zero logs on disk. A successful write to the separate equipment-queue key was already visible (one pending station item), while the gym inventory key retained its old state. A reload through canonical storage would recover the older profile. Invoking the handler again in the adapter after clearing the fault stored two logs; this is not an assertion that the stale button remains clickable after real DOM rerender.
+
+The draft changes only ordinary, non-timed, non-pain set validation. It stages the next active state separately and commits the canonical profile before rendering. If the canonical write fails, no timer starts and no stored or in-memory state, backup notification, inventory or queue changes; the user gets a retry explanation without clearing current fields. After fault removal the next validation records exactly one set. A duplicate handler call while in rest does nothing. If an ancillary gym/migration mirror write fails after the profile is durable, the accepted set must not be reported as unsaved because that would induce a replay. Existing timed, pain and explicit safety paths remain outside the scope of the draft; manual import is unrelated and this is not global transactional storage.
+
+    node draft.cjs /absolute/copied/built-r233/index.html
+    node draft.cjs /absolute/copied/built-r233/index.html --emit-index > /isolated/new/candidate/index.html
+
+Re-run against exact served HTML SHA 64ece3a462dbc27b19d5561b80fe63d16c7920780745e65ff4bd871aeed85023 before browser comparison. This branch is not a request/deploy workflow; keep the candidate in a disposable local copy. No changes were made to a published edition, shared backend or real profile.
