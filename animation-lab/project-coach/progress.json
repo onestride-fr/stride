@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-15T13:39:22Z",
-  "demo": "1.0.184 r237",
+  "date": "2026-12-15T15:49:38Z",
+  "demo": "1.0.185 r238",
   "coach": "0.3.127",
   "rows": [
     {
@@ -125,7 +125,7 @@
       "title": "Niveaux sportifs",
       "percent": 53,
       "built": "L’expérience en musculation est indépendante de la pratique d’autres sports. Préférence de séries facultative et travail technique sur les mouvements de force moins familiers.",
-      "live": "Démo 1.0.162 : préférence de séries. Démo 1.0.172 : « Mon expérience en musculation » dans le profil ; retour expliqué à la plage habituelle, sans hausse de charge ni changement de séries.",
+      "live": "Démo 1.0.162 : préférence de séries. Démo 1.0.172 : « Mon expérience en musculation » dans le profil ; retour expliqué à la plage habituelle, sans hausse de charge ni changement de séries. Démo 1.0.185 : préciser qu’on débute ou reprend la musculation reste facultatif et indépendant du niveau sportif. Le Guide peut proposer des repères techniques sur certaines presses et certains tirages, sans changer les doses.",
       "tests": "1 728 comparaisons fictives et 15 tests ciblés pour le lot 1.0.172. Aperçu et lancement concordants en Chromium ; séance ouverte intacte.",
       "next": "Adapter davantage la dose au mouvement, au budget hebdomadaire et aux performances. L’activité du quotidien n’est pas encore intégrée à ce réglage."
     },
@@ -170,7 +170,7 @@
       "title": "Récupération et adaptation",
       "percent": 62,
       "built": "Conseils après effort concurrent ; prototype distinct pour travail, marche, trajets vélo classiques ou assistés, sport et effort inhabituel",
-      "live": "Démo : cas ciblés de vélo, course ou marche ; habitudes liées au travail et déplacements encore hors application Démo 1.0.171 : en salle, une série en moins sur un exercice secondaire chez certains adultes expérimentés si plusieurs séries restent sous la cible et que la fatigue est forte lors de deux séances comparables. Pas de baisse pour fatigue seule.",
+      "live": "Démo : cas ciblés de vélo, course ou marche ; habitudes liées au travail et déplacements encore hors application Démo 1.0.171 : en salle, une série en moins sur un exercice secondaire chez certains adultes expérimentés si plusieurs séries restent sous la cible et que la fatigue est forte lors de deux séances comparables. Pas de baisse pour fatigue seule. Démo 1.0.185 : lorsque le volume récent conduit à écarter la séance prévue, le Coach explique pourquoi et propose de revérifier la situation, sans lancer de séance ni modifier le programme ou le journal.",
       "tests": "1 944 profils, 6 480 prescriptions, 81 séances du haut restaurées et 14 tests d’interface ; garde en prototype contre les réductions automatiques 21 tests de logique et mise en cache ; 1 320 comparaisons ciblées, dont 1 188 inchangées.",
       "next": "Relier la récupération à l’effort ressenti et à l’historique ; ne rien déduire du seul niveau d’assistance"
     },
@@ -279,7 +279,7 @@
       "percent": 79,
       "built": "Build et contrôles Coach avant Pages ; vérifications de l’alternance sur le module réellement chargé et de son cache",
       "live": "Démo : 65 assertions Force ajoutées à la porte existante",
-      "tests": "Sur la Démo 1.0.177 : huit groupes avant publication et treize ressources publiques exactes ; cache et restauration vérifiés en local.",
+      "tests": "Sur la Démo 1.0.177 : huit groupes avant publication et treize ressources publiques exactes ; cache et restauration vérifiés en local. Sur la Démo 1.0.185 : déploiement vérifié, 16 fichiers publics identiques aux fichiers attendus ; mise à jour du cache et reprise contrôlées dans Chromium.",
       "next": "Élargir les tests bloquants aux parcours complets"
     },
     {
@@ -323,8 +323,8 @@
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
-      "live": "Démo 1.0.184 r237, Coach 0.3.127 : priorité manquante expliquée sans blocage, variante de curl allongé confirmée et progression des exercices repères. L’Officielle est inchangée par ce lot Coach.",
-      "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium. Démo r237 : huit suites CI, contrôle des fichiers publics et reprise hors ligne après mise à jour du cache r236 → r237, avec clôture unique dans Chromium.",
+      "live": "Démo 1.0.185 r238, Coach 0.3.127 : repères techniques en salle et explication du repli lié au volume récent, avec revérification sans démarrage ni écriture. L’Officielle est inchangée par ce lot Coach.",
+      "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium. Démo r237 : huit suites CI, contrôle des fichiers publics et reprise hors ligne après mise à jour du cache r236 → r237, avec clôture unique dans Chromium. Démo r238 : 16 ressources publiques exactes, mise à jour du service worker et reprise de séance contrôlées dans Chromium.",
       "next": "Valider sur téléphone réel. Toute publication Officielle nécessite une autorisation séparée."
     },
     {
