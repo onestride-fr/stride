@@ -11,7 +11,8 @@ const server=http.createServer((req,res)=>{
  if(simulatedOriginOffline){req.socket.destroy();return;}
  let file=path.resolve(servingRoot,'.'+new URL(req.url,'http://127.0.0.1').pathname);
  if(file===servingRoot)file=path.join(servingRoot,'index.html');
- if(file.endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;res.setHeader('Cache-Control','no-store');if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
+ if(file.endsWith('.webp')||file.endsWith('/index.html'))res.setHeader('Cache-Control','no-store');
+ if(file.endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
  if(!file.startsWith(servingRoot+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
  res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
 });
@@ -203,23 +204,38 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const sizes=[];
   for(const [w,h] of [[320,568],[390,844],[844,390],[640,360]]){
    await ask('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:true});
-   const box=await ev('('+function(){
-    qa('Zone tactile',{});
-    const p=document.querySelector('.stride-rest-session-layout'),app=document.getElementById('app');
-    const resume=qaButton('.stride-rest-session-layout','Reprendre maintenant').getBoundingClientRect();
-    const stop=qaButton('.stride-rest-session-layout','Terminer').getBoundingClientRect();
-    const buttons=[...p.querySelectorAll('.stride-rest-action-tiles>button')].map(e=>e.getBoundingClientRect());
-    const view=qaButton('.stride-rest-session-layout','Voir la séance').getBoundingClientRect();
-    const timer=p.querySelector('.stride-pause-timer').getBoundingClientRect();
-    const card=p.querySelector('.stride-rest-next:not(.stride-rest-upcoming)').getBoundingClientRect();
-    return {visible:stop.bottom<=innerHeight+1&&stop.width>0,overflow:app.scrollHeight-app.clientHeight,
-      separated:stop.top-resume.bottom>=44,paired:buttons.length===2&&Math.abs(buttons[0].top-buttons[1].top)<2,
-      square:buttons.every(x=>Math.abs(x.width-x.height)<2&&x.width>=74),
-      grouped:innerWidth>innerHeight||(card.top-timer.bottom>=0&&card.top-timer.bottom<=12&&resume.top-card.bottom>=0&&resume.top-card.bottom<=12),
-      centered:Math.abs((view.top+view.bottom-resume.bottom-stop.top)/2)<=8};
-   }.toString()+')()');
-   assert(box.visible&&box.overflow<=1&&box.separated&&box.paired&&box.square&&box.grouped&&box.centered,JSON.stringify({w,h,box}));
-   sizes.push([w,h]);
+   for(const inter of [false,true]){
+    const box=await ev('('+function(inter){
+     qa('Zone tactile',inter?{i:1,s:0,completed:2}:{});
+     const p=document.querySelector('.stride-rest-session-layout'),app=document.getElementById('app');
+     const start=qaButton('.stride-rest-session-layout','Reprendre maintenant');
+     const end=qaButton('.stride-rest-session-layout','Terminer');
+     const see=qaButton('.stride-rest-session-layout','Voir la séance');
+     const timer=p.querySelector('.stride-pause-timer');
+     const card=p.querySelector('.stride-rest-core>.stride-rest-next'),photo=card.querySelector('button');
+     const rect=e=>e.getBoundingClientRect();
+     const a=rect(start),b=rect(end),v=rect(see),t=rect(timer),c=rect(card);
+     const tiles=[...p.querySelectorAll('.stride-rest-action-tiles>button')].map(rect);
+     const landscape=innerWidth>innerHeight;
+     start.focus();
+     return {visible:b.bottom<=innerHeight+1&&b.width>0,overflow:app.scrollHeight-app.clientHeight,
+       safe:b.top-a.bottom>=44,touch:[a,v,b].every(x=>x.width>=44&&x.height>=44),
+       square:tiles.length===2&&Math.abs(tiles[0].top-tiles[1].top)<2&&tiles.every(x=>Math.abs(x.width-x.height)<2&&x.width>=74),
+       t:[t.top,t.bottom],a:[a.top,a.bottom],c:[c.top,c.bottom],v:[v.top,v.bottom],b:[b.top,b.bottom],
+       grouped:a.top>=t.bottom-.5&&a.top-t.bottom<=12&&(landscape?
+         c.left>=a.right&&c.top>=a.top-.5&&c.top-a.top<=12:c.top>=a.bottom-.5&&c.top-a.bottom<=12),
+       centered:Math.abs((v.top+v.bottom-Math.max(a.bottom,c.bottom)-b.top)/2)<=8,
+       hasPhoto:!!photo,
+       dom:[timer,start,card,see,end].every((node,i,x)=>!i||Boolean(x[i-1].compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING))};
+    }.toString()+')('+inter+')');
+    assert(box.visible&&box.overflow<=1&&box.safe&&box.touch&&box.square&&box.grouped&&box.centered&&box.hasPhoto&&box.dom,JSON.stringify({w,h,inter,box}));
+    for(const selector of ['.stride-rest-core>.stride-rest-next button','.stride-rest-view button','.stride-rest-stop button']){
+      await ask('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      await ask('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      assert(await ev('document.activeElement.matches('+JSON.stringify(selector)+')'),JSON.stringify({w,h,inter,selector}));
+    }
+    sizes.push([w,h,inter?'inter-exercice':'inter-série']);
+   }
   }
   const phaseCases=[
    {theme:'green',sex:'male',k:'bike',n:1,width:720,height:720},
@@ -335,17 +351,20 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     }
     throw Error('worker '+rev+' not activated: '+JSON.stringify(keys));
    };
-   const before=await cacheKeys('1.0.189-r242');
+   const before=await cacheKeys('1.0.190-r243');
    const artPath='./exercise-art/viren-v1/emerald-leg-r2.webp';
    await ev("(async()=>{const c=await caches.open('stride-demo-illustrations-v7-1');await c.put("+JSON.stringify(artPath)+",new Response('not a WebP',{headers:{'Content-Type':'image/webp'}}));})()");
    await ask('Network.clearBrowserCache');
-   await ask('Network.setCacheDisabled',{cacheDisabled:true});
    const originBeforeRepair=artHits;
    servingRoot=root;
    await ev("(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()})()");
-   const after=await cacheKeys('1.0.190-r243','1.0.189-r242');
-   await ask('Page.reload',{ignoreCache:true});
-   await ready('1.0.190');
+   const after=await cacheKeys('1.0.191-r244','1.0.190-r243');
+   await ask('Page.reload',{ignoreCache:false});
+   await ready('1.0.191');await cacheKeys('1.0.191-r244','1.0.190-r243');
+   assert(await ev('!!navigator.serviceWorker.controller'),'candidate reload bypassed service worker');
+   await ask('Network.setBypassServiceWorker',{bypass:false});
+   const poison=await ev("(async()=>{const c=await caches.open('stride-demo-illustrations-v7-1');const r=await c.match(new URL("+JSON.stringify(artPath)+",location.href),{ignoreVary:true});return r?.text()})()");
+   assert.equal(poison,'not a WebP','missing pre-existing corrupt MEDIA key before opening exercise');
    const resumed=await ev('('+function(){
     show('train');
     const p=localStorage.getItem(profileKey),a=JSON.parse(p).items.fixture.data.active;
@@ -366,6 +385,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     if(!repaired)await sleep(50);
    }
    assert(repaired,'could not repair the cached but undecodable r242 image: '+JSON.stringify({lastRepair,originHits:artHits-originBeforeRepair}));
+   assert(lastRepair.some(([, , , src,retried])=>src?.startsWith('blob:')&&retried==='1'),'valid image was not produced by atlas repair');
    assert.equal(artHits-originBeforeRepair,1,'an invalid shared atlas needs exactly one origin repair');
    const healthyPath='./exercise-art/lab-192290/emerald-h-bike-fixed-r4.webp';
    const imageHash=path=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path)).digest('hex');
@@ -381,7 +401,8 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    const expectedArtHits=artHits;
    simulatedOriginOffline=true;
    try{
-    await ask('Page.reload',{ignoreCache:true});await ready('1.0.190');
+    await ask('Page.reload',{ignoreCache:false});await ready('1.0.190');
+    assert(await ev('!!navigator.serviceWorker.controller'),'offline reload lost its worker');
     const offline=await ev('('+async function(paths){
      return await Promise.all(paths.map(async path=>{
       const r=await fetch(path,{cache:'reload'});
