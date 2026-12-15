@@ -50,7 +50,7 @@ const srv=http.createServer((req,res)=>{
    const preview=goals.getByRole('button',{name:'Voir l’explication de la semaine type'});
    await preview.click();
    assert.match(await goals.locator('#strideOfficialWeek').innerText(),/Son rythme est conservé/);
-   assert.equal(await goals.locator('#strideOfficialWeek ol li').count(),2);
+   assert.equal(await goals.locator('#strideOfficialWeek ol > li').count(),2);
    const dates=goals.locator('#strideOfficialWeekPosition');
    assert.match(await dates.locator('option[value="start"]').textContent(),/Semaine 1 \/ 5/);
    assert.match(await dates.locator('option[value="middle"]').textContent(),/Semaine 3 \/ 5/);
@@ -68,11 +68,11 @@ const srv=http.createServer((req,res)=>{
     await dates.selectOption(pos);
     assert.equal(await dates.inputValue(),pos);
     await prescriptions();
-    assert.equal(await goals.locator('#strideOfficialWeek ol li').count(),3);
-    assert.ok((await goals.locator('#strideOfficialWeek ol li').allTextContents()).some(t=>t.includes('Voir les exercices proposés')));
+    assert.equal(await goals.locator('#strideOfficialWeek ol > li').count(),3);
+    assert.ok((await goals.locator('#strideOfficialWeek ol > li').allTextContents()).some(t=>t.includes('Voir les exercices proposés')));
    }
    await dates.selectOption('start');
-   assert.equal(await goals.locator('#strideOfficialWeek ol li').count(),2);
+   assert.equal(await goals.locator('#strideOfficialWeek ol > li').count(),2);
    assert.equal(await pg.evaluate(()=>document.querySelector('meta[name=application-version]').content),'1.2.23');
    // Planned projections remain read-only at other cycle lengths, including collapsed checkpoints.
    for(const weeks of [1,2,4,8,12]){
@@ -83,9 +83,9 @@ const srv=http.createServer((req,res)=>{
    }
    await pg.evaluate(()=>{d.program.weeks=5;d.program.total=15;d.program.completed=0;});
    await preview.click();
-   assert.equal(await goals.locator('#strideOfficialWeek ol li').count(),3);
+   assert.equal(await goals.locator('#strideOfficialWeek ol > li').count(),3);
    await dates.selectOption('last');
-   assert.equal(await goals.locator('#strideOfficialWeek ol li').count(),3);
+   assert.equal(await goals.locator('#strideOfficialWeek ol > li').count(),3);
    await pg.evaluate(()=>{window.qaProgramInProgress=d.program;d.program=null;delete document.getElementById('goaldialog').dataset.strideOfficialWeek;});
    await preview.click();
    assert.equal(await dates.locator('option').count(),3);
