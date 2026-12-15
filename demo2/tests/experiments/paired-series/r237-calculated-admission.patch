@@ -1,0 +1,177 @@
+--- a/session-adapter.cjs
++++ b/session-adapter.cjs
+@@ -40,6 +40,21 @@
+  const work=3*plan.q[0].high+6*plan.q[1].high+8;
+  const estimatedSeconds=90+paired.rounds*(work+paired.transitionSeconds)+(paired.rounds-1)*paired.restSeconds+handoffRest(active,plan.i,paired.restSeconds);
+  return estimatedSeconds<=Math.min(available,Math.floor(slots.reduce((a,b)=>a+b,0)*60))?estimatedSeconds:null;
++}
++// Compare the native allocated time and the paired upper estimate.
++// Individual recovery never falls below either prescription.
++function pairTiming(active,plan,available){
++ if(!plan||!Number.isSafeInteger(available)||available<1)return null;
++ const doses=pair.KEYS.map(k=>active.prescription?.[k]);
++ const rests=doses.map(x=>x?.rest);
++ if(!rests.every(x=>Number.isSafeInteger(x)&&x>=0&&x<=120))return null;
++ const rounds=plan.q[0].sets;
++ if(![2,3].includes(rounds)||!plan.q.every(x=>x.sets===rounds))return null;
++ const transitionSeconds=30, restSeconds=Math.max(90,...rests);
++ const classicSeconds=Math.floor(doses.reduce((a,x)=>a+Number(x?.minutes),0)*60);
++ const pairedSeconds=estimate(active,plan,{rounds,transitionSeconds,restSeconds},available);
++ if(pairedSeconds===null||!Number.isSafeInteger(classicSeconds)||classicSeconds-pairedSeconds<60)return null;
++ return Object.freeze({rounds,transitionSeconds,restSeconds,classicSeconds,pairedSeconds,savedSeconds:classicSeconds-pairedSeconds});
+ }
+ function attach(active,c){
+  const plan=entry(active);
+@@ -108,4 +123,4 @@
+  data.i=meta.index+next.next;data.s=next.done[next.next];
+  return {ok:true,active:data,action:step.action};
+ }
+-module.exports=Object.freeze({entry,estimate,attach,apply});
++module.exports=Object.freeze({pairTiming,entry,estimate,attach,apply});
+--- a/pair-plan.cjs
++++ b/pair-plan.cjs
+@@ -2,7 +2,7 @@
+ // Pilot planning only. A preview never establishes a confirmed free bench,
+ // alters the session, or admits execution. Runtime checks remain authoritative.
+ const {KEYS,eligibleProfile}=require('./pair-machine.cjs');
+-const {entry,estimate}=require('./session-adapter.cjs');
++const {entry,pairTiming}=require('./session-adapter.cjs');
+ const {counts,demonstrated}=require('./pair-admission.cjs');
+ const otherGoal=k=>['strength','sport','endurance','mobility'].includes(k);
+ const fingerprint=(view,layout)=>JSON.stringify([
+@@ -12,7 +12,7 @@
+ function proposePair(spec,ctx={}){
+  const {program,history,dayKey,healthEvidence,stationListed,now,gym,minutes}=ctx;
+  if(spec?.valid!==true||spec.supplemental||spec.once||spec.isSharedWorkout||!Array.isArray(spec.plan)||!spec.details||
+-    ctx.sessionOpen!==false||ctx.place!=='gym'||ctx.timeConstrained!==true||typeof gym!=='string'||!gym||
++    ctx.sessionOpen!==false||ctx.place!=='gym'||typeof gym!=='string'||!gym||
+     !Number.isSafeInteger(minutes)||minutes<=0||
+     ctx.liftingExperience==='new'||ctx.liftingExperience==='returning'||
+     !program?.id||!Number.isSafeInteger(program.completed)||program.completed<0||program.trial||program.onceKind||!Array.isArray(program.secondary)||program.secondary.some(otherGoal)||
+@@ -27,9 +27,10 @@
+  if(!ordinary.every(x=>typeof x==='number'&&Number.isFinite(x)&&x>0))return null;
+  const allocated=Math.ceil(ordinary.reduce((a,b)=>a+b,0)*60-1e-8);
+  if(allocated>minutes*60)return null;
+- const blockSeconds=estimate(view,layout,{rounds,transitionSeconds:30,restSeconds:90},minutes*60);
+- if(blockSeconds===null)return null;
+- return Object.freeze({version:1,index:layout.i,moves:KEYS,rounds,blockSeconds,
++ const othersSeconds=Math.ceil(spec.plan.reduce((sum,k)=>KEYS.includes(k)?sum:sum+spec.details[k].minutes,0)*60);
++ const timing=pairTiming(view,layout,minutes*60-othersSeconds);
++ if(!timing)return null;
++ return Object.freeze({version:1,index:layout.i,moves:KEYS,rounds,blockSeconds:timing.pairedSeconds,classicSeconds:timing.classicSeconds,savedSeconds:timing.savedSeconds,transitionSeconds:timing.transitionSeconds,restSeconds:timing.restSeconds,
+    condition:'same_station_confirmation_required',signature:fingerprint(view,layout)});
+ }
+ function matchesPlan(proposal,active){
+--- a/pair-plan.test.cjs
++++ b/pair-plan.test.cjs
+@@ -11,7 +11,7 @@
+ const completed=ago=>({programId:'cycle',gym,end:now-ago*day,feedback:{fatigue:'normal',difficulty:'normal'},originalPrescription:structuredClone(dose),logs:['dbpress','dbrow'].flatMap(k=>[1,2,3].map(setNumber=>({k,gym,setNumber,feel:'normal',kg:k==='dbpress'?20:16,reps:9,status:'complete'})))});
+ const ctx={now,program,history:[completed(5),completed(2)],dayKey:t=>new Date(t).toISOString().slice(0,10),healthEvidence:h=>!!h.pain,
+  stationListed:()=>true,available:()=>true,level:'advanced',age:40,safety:'clear',energy:'ready',noUpcomingEvent:true,workoutId:'cycle-work',
+- gym,minutes:40,place:'gym',timeConstrained:true,sessionOpen:false};
++ gym,minutes:40,place:'gym',sessionOpen:false};
+ const active={programId:'cycle',sessionNumber:5,gym,start:now-600000,plan,i:1,s:0,prescription:dose,targetMinutes:40,rest:0,logs:[{k:'bike',durationSeconds:240}]};
+ 
+ test('conditional preview matches the live estimate and does not change doses, history or order',()=>{
+@@ -19,14 +19,14 @@
+  const p=proposePair(spec,ctx);
+  assert.equal(p?.condition,'same_station_confirmation_required');
+  assert.equal(p.index,1);assert.equal(p.rounds,3);
+- assert.deepEqual(p.moves,['dbpress','dbrow']);assert.equal(p.blockSeconds,767);
++ assert.deepEqual(p.moves,['dbpress','dbrow']);assert.equal(p.blockSeconds,777);
+  assert.equal(JSON.stringify({spec,ctx}),before);assert(matchesPlan(p,active));
+  assert.equal(requestPair(active,ctx),null,'preview never establishes a confirmed station');
+  assert.equal(requestPair(active,{...ctx,optIn:true,station:{confirmed:true,gym,sessionStart:active.start,confirmedAt:now,sameBenchAndDumbbells:true}})?.coachPair?.estimatedSeconds,p.blockSeconds);
+ });
+ test('refuses unsupported sporting and operational contexts, including known experience and unknown stock',()=>{
+  for(const delta of [
+-  {age:16},{age:null},{level:'regular'},{place:'home'},{sessionOpen:true},{sessionOpen:undefined},{timeConstrained:false},
++  {age:16},{age:null},{level:'regular'},{place:'home'},{sessionOpen:true},{sessionOpen:undefined},
+   {liftingExperience:'new'},{liftingExperience:'returning'},{safety:'pain'},{energy:'tired'},{noUpcomingEvent:false},
+   {stationListed:()=>false},{stationListed:()=>null},{stationListed:k=>k==='dbpress'},{minutes:31},
+   {program:{...program,focus:'strength'}},{program:{...program,secondary:['strength']}},{program:{...program,trial:true}},
+--- a/pair-admission.cjs
++++ b/pair-admission.cjs
+@@ -3,7 +3,7 @@
+ // explicit confirmation of a shared station for this workout, not guessed
+ // from having gripped two dumbbells in other sessions.
+ const {KEYS}=require('./pair-machine.cjs');
+-const {attach}=require('./session-adapter.cjs');
++const {attach,entry,pairTiming}=require('./session-adapter.cjs');
+ const counts=(dose,basis)=>{
+  const match=/^(\d{1,2})\s*[-–]\s*(\d{1,2})(\s+par c[oô]t[eé])?$/.exec(String(dose?.reps||'').trim());
+  if(!match||!!match[3]!==basis||!Number.isInteger(dose.sets)||dose.sets<2||dose.sets>3||+match[1]<6||+match[2]>15||+match[2]<+match[1])return null;
+@@ -39,7 +39,7 @@
+ }
+ function requestPair(active,ctx={}){
+  const {now,program,history,dayKey,healthEvidence,station,available}=ctx;
+- if(!active||!Array.isArray(active.plan)||!Number.isSafeInteger(active.i)||!program?.id||active.programId!==program.id||!Array.isArray(history)||
++ if(ctx.liftingExperience==='new'||ctx.liftingExperience==='returning'||!active||!Array.isArray(active.plan)||!Number.isSafeInteger(active.i)||!program?.id||active.programId!==program.id||!Array.isArray(history)||
+    typeof dayKey!=='function'||typeof healthEvidence!=='function'||typeof available!=='function'||
+    !Number.isSafeInteger(now)||!Number.isSafeInteger(active.start)||now<active.start||
+    !Number.isFinite(program.started)||program.started>active.start||program.trial||program.onceKind||
+@@ -55,10 +55,12 @@
+  const tail=active.plan.slice(active.i+2).map(k=>Number(active.prescription?.[k]?.minutes));
+  if(!tail.every(x=>Number.isFinite(x)&&x>0))return null;
+  const availableSeconds=Math.floor(remaining-60*tail.reduce((a,b)=>a+b,0));
++ const timing=pairTiming(active,entry(active),availableSeconds);
++ if(!timing)return null;
+  return attach(active,{
+   optIn:ctx.optIn===true,level:ctx.level,age:ctx.age,goal:program.focus,safety:ctx.safety,
+   energy:ctx.energy,noUpcomingEvent:ctx.noUpcomingEvent,singleStationConfirmed:true,
+-  rounds:active.prescription?.[KEYS[0]]?.sets,familiar:[...KEYS],workoutId:ctx.workoutId,availableSeconds
++  rounds:timing.rounds,restSeconds:timing.restSeconds,transitionSeconds:timing.transitionSeconds,familiar:[...KEYS],workoutId:ctx.workoutId,availableSeconds
+  });
+ }
+ module.exports=Object.freeze({counts,demonstrated,requestPair});
+--- a/pair-admission.test.cjs
++++ b/pair-admission.test.cjs
+@@ -12,7 +12,7 @@
+ const before=JSON.stringify({active,ctx});
+ const accepted=requestPair(active,ctx);
+ assert.equal(accepted?.coachPair?.state?.rounds,3);
+-assert.equal(accepted.coachPair.estimatedSeconds,767);
++assert.equal(accepted.coachPair.estimatedSeconds,777);
+ assert(requestPair(active,{...ctx,history:[{...completed(25),programId:'previous'},...ctx.history]}));
+ assert.equal(JSON.stringify({active,ctx}),before);
+ let cases=0;
+--- a/native-fixture-entry.cjs
++++ b/native-fixture-entry.cjs
+@@ -40,7 +40,7 @@
+     !(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length?'clear':'review',
+    energy:readinessState().factor===1&&!hardFatigue(at)?'ready':'tired',
+    noUpcomingEvent:eventContext(p).stage==='none',place:strideAtHome()?'home':'gym',
+-   liftingExperience:d.strideResistanceExperience,timeConstrained:true,sessionOpen:false});
++   liftingExperience:d.strideResistanceExperience,sessionOpen:false});
+   return offer?{offer,at}:null;
+  };
+  const host=dialog.querySelector('header');
+@@ -68,7 +68,9 @@
+   status.textContent='Option prévue pour cette séance. Tu confirmeras au poste si le banc est libre.';
+  });
+  choice.append(note,button,status);host.after(choice);
+- if(!previewCandidate())choice.remove();
++ const current=previewCandidate();
++ if(!current){choice.remove();return;}
++ note.textContent+=' Gain estimé : environ '+Math.floor(current.offer.savedSeconds/60)+' min par rapport aux séries séparées, si le même banc reste disponible. Pause du bloc : '+current.offer.restSeconds+' s.';
+ };
+ 
+ // Fixture transaction witness: regular writes from an older tab must
+@@ -97,7 +99,7 @@
+     hardFatigue(Date.now())||!!strideRecentDistress()||!!strideRecentHealthSignal(Date.now())||
+     (d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length||
+     strideJunior()||strideAtHome()||gymName()!==a.gym||
+-    eventContext(d.program).stage!=='none'||!exercisePresent(k)||!safeAvailable(k))return false;
++    (a.temporaryUnavailable||[]).includes(k)||a.occupiedGroupStage?.[k]||eventContext(d.program).stage!=='none'||!exercisePresent(k)||!safeAvailable(k))return false;
+  return true;
+ };
+ const runtime={
+@@ -113,7 +115,7 @@
+   !active().pairLeftAt&&['dbpress','dbrow'].every(k=>eligible(k,'attach',active())),
+  context(a,station){
+   return {now:Date.now(),program:d.program,history:d.history,dayKey:localDay,healthEvidence:strideHistoryHealthSignal,
+-   station,available:k=>eligible(k,'attach',a),level:d.level,age:strideAge(),safety:'clear',energy:'ready',
++   station,liftingExperience:d.strideResistanceExperience,available:k=>eligible(k,'attach',a),level:d.level,age:strideAge(),safety:'clear',energy:'ready',
+    noUpcomingEvent:eventContext(d.program).stage==='none'};
+  },
+  makeId:a=>'pair-fixture-'+a.start+'-'+Date.now(),
