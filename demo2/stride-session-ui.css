@@ -715,68 +715,115 @@ body.training .routepause .stride-rest-upcoming b{
  }
 }
 
-/* Same progress strip as the exercise screen; keep the end action out of the action cluster. */
+
+/* Recovery: compact stack through Resume; optional actions sit away from End. */
 body.training .routepause.stride-gym-pause.stride-rest-session-layout{
+ --stride-rest-tile-size:clamp(74px,min(42vw,18dvh),154px);
  display:grid;flex:1;min-height:0;width:100%;box-sizing:border-box;
  grid-template-columns:minmax(0,1fr);
- grid-template-areas:"progress" "upcoming" "tiles" "timer" "next" "actions" "stop";
- grid-template-rows:auto auto auto minmax(min-content,1fr) auto auto auto;
+ grid-template-areas:"progress" "upcoming" "tiles" "core" "view" "stop";
+ grid-template-rows:auto auto auto auto minmax(44px,1fr) auto;
  justify-content:stretch;align-items:center;gap:6px;padding:4px 0 2px;
 }
 body.training .stride-rest-session-layout>.routeprogress{grid-area:progress;align-self:start;margin:0;}
-body.training .stride-rest-session-layout>.stride-rest-action-tiles{
- grid-area:tiles;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0;
-}
 body.training .stride-rest-session-layout>.stride-rest-upcoming{grid-area:upcoming;}
-body.training .stride-rest-session-layout>.stride-pause-timer{grid-area:timer;}
-body.training .stride-rest-session-layout>.stride-rest-next:not(.stride-rest-upcoming){grid-area:next;}
-body.training .stride-rest-session-layout>.stride-pause-actions{grid-area:actions;gap:5px;}
-body.training .stride-rest-session-layout>.stride-rest-stop{grid-area:stop;align-self:end;margin-top:8px;}
-body.training .stride-rest-session-layout .stride-rest-stop>button{
- min-height:44px;width:100%;font-size:.875rem;margin:0;box-shadow:none;
+body.training .stride-rest-session-layout>.stride-rest-action-tiles{
+ grid-area:tiles;display:grid;grid-template-columns:repeat(2,var(--stride-rest-tile-size));
+ justify-content:center;align-items:start;gap:clamp(8px,2.4vw,16px);min-width:0;
 }
 body.training .stride-rest-action-tiles>button{
- display:grid;place-content:center;justify-items:center;min-height:52px;min-width:0;
- margin:0;padding:4px 6px;border-radius:13px;font-size:clamp(12px,3.8vw,15px);line-height:1.12;box-sizing:border-box;
+ display:grid;place-content:center;justify-items:center;
+ width:var(--stride-rest-tile-size);height:var(--stride-rest-tile-size);
+ min-width:0;min-height:0;box-sizing:border-box;margin:0;padding:6px;border-radius:20%;
+ font-size:clamp(13px,3.8vw,16px);line-height:1.16;white-space:normal;
 }
+body.training .stride-rest-action-tiles>button>b{max-width:100%;text-wrap:balance;}
 body.training .stride-rest-action-tiles>button>small{
- font-size:clamp(10px,2.7vw,12px);max-width:100%;line-height:1.15;
+ font-size:clamp(10px,2.7vw,12px);max-width:100%;line-height:1.14;overflow-wrap:anywhere;opacity:.88;
 }
 body.training .stride-rest-action-tiles>button:first-of-type{grid-column:1;grid-row:1;}
 body.training .stride-rest-action-tiles>button:nth-of-type(2){grid-column:2;grid-row:1;}
 body.training .stride-rest-action-tiles>button:disabled{opacity:.55;}
-body.training .stride-rest-action-tiles>.stride-rest-set-status:not([hidden]){grid-column:1/-1;font-size:.8rem;}
-body.training .stride-rest-session-layout>.stride-pause-actions>button{margin:0;min-height:44px;}
-body.training .stride-rest-session-layout>.stride-pause-actions>.stride-busy-return{margin:0;}
-.stride-active-rest-dialog .stride-route-preview-row{
- position:relative;padding-bottom:1rem;
+body.training .stride-rest-action-tiles>.stride-rest-set-status:not([hidden]){grid-column:1/-1;grid-row:2;font-size:.8rem;}
+body.training .stride-rest-session-layout>.stride-rest-core{grid-area:core;display:grid;align-content:start;gap:6px;min-width:0;}
+body.training .stride-rest-core>.stride-pause-timer{grid-area:auto;min-width:0;}
+body.training .stride-rest-core>.stride-rest-next{grid-area:auto;min-width:0;margin:0;}
+body.training .stride-rest-core>.stride-pause-actions{grid-area:auto;gap:5px;}
+body.training .stride-rest-core>.stride-pause-actions>button{margin:0;min-height:44px;}
+body.training .stride-rest-core .stride-busy-return{margin:0;}
+body.training .stride-rest-session-layout>.stride-rest-view{grid-area:view;align-self:center;display:grid;justify-items:center;}
+body.training .stride-rest-session-layout>.stride-rest-stop{grid-area:stop;align-self:end;margin-top:3px;}
+body.training .stride-rest-session-layout :is(.stride-rest-view,.stride-rest-stop)>button{
+ min-height:44px;width:100%;font-size:.875rem;margin:0;box-shadow:none;
 }
+body.training .stride-rest-session-layout .stride-rest-view>button{width:min(100%,268px);}
+body.training .stride-rest-session-layout .stride-rest-stop>button{opacity:.88;}
+.stride-active-rest-dialog .stride-rest-row{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"exercise grip" "state grip";
+ gap:2px 6px;align-items:center;padding:3px 4px 5px;
+ border:1px solid transparent;border-radius:14px;
+}
+.stride-active-rest-dialog .stride-rest-row>.journey-step{grid-area:exercise;min-width:0;}
+.stride-active-rest-dialog .stride-rest-row>.stride-route-handle{grid-area:grip;justify-self:end;}
 .stride-active-rest-dialog .stride-rest-row-state{
- position:absolute;bottom:.16rem;inset-inline-end:.4rem;font-size:.75rem;
+ grid-area:state;justify-self:start;max-width:100%;margin-inline-start:.35rem;padding:.1rem .42rem;
+ border:1px solid currentColor;border-radius:999px;font-size:.73rem;line-height:1.2;
+}
+.stride-active-rest-dialog .stride-rest-row[data-rest-state="done"] .stride-rest-row-state{
+ color:var(--stride-highlight,#a6d9b8);
+}
+.stride-active-rest-dialog .stride-rest-row[data-rest-state="passed"] .stride-rest-row-state{
+ color:inherit;opacity:.82;
+}
+.stride-active-rest-dialog .stride-rest-row[data-rest-state="current"]{
+ border-color:var(--stride-highlight,#a6d9b8);
+ box-shadow:inset 3px 0 0 var(--stride-highlight,#a6d9b8);
+}
+.stride-active-rest-dialog .stride-rest-row[data-rest-state="next"] .stride-rest-row-state{
+ font-weight:750;color:var(--stride-highlight,#a6d9b8);
 }
 .stride-final-extra{display:grid;gap:2px;margin-block:.6rem;}
 .stride-final-extra>button{min-height:44px;margin:0;}
+/* The Leg Press strip uses native HTML loading and then contributes only one
+   frame. Loading and failed states show the complete un-cropped pictogram. */
+.stride-avatar-pose.stride-leg-strip{display:grid;place-items:center;container-type:size;}
+.stride-leg-strip-frame{
+ position:relative;display:block;overflow:hidden;
+ width:min(100%,calc(100cqh * var(--stride-pose-ratio,1)));aspect-ratio:var(--stride-pose-ratio,1);
+ border-radius:inherit;background:#182320;color:var(--stride-highlight,#a6d9b8);
+}
+.stride-leg-strip-fallback{
+ display:block;position:absolute;inset:30%;width:40%;height:40%;
+}
+.stride-leg-strip-frame .stride-leg-strip-image{
+ display:block;position:absolute;left:var(--stride-pose-left);top:0;
+ width:var(--stride-pose-width)!important;max-width:none!important;
+ height:100%!important;max-height:none!important;
+ object-fit:fill!important;opacity:0;border-radius:0!important;
+}
+.stride-leg-strip-frame[data-pose-state="ready"]>.stride-leg-strip-image{opacity:1;}
+.stride-leg-strip-frame[data-pose-state="ready"]>.stride-leg-strip-fallback{visibility:hidden;}
 @media (orientation:portrait) and (max-height:680px){
- body.training .routepause.stride-gym-pause.stride-rest-session-layout{
-  gap:4px;padding-top:2px;
- }
- body.training .stride-rest-session-layout>.stride-rest-stop{margin-top:4px;}
+ body.training .routepause.stride-gym-pause.stride-rest-session-layout{gap:4px;padding-top:2px;}
+ body.training .stride-rest-session-layout>.stride-rest-core{gap:4px;}
  body.training .stride-rest-session-layout .stride-pause-timer #clock{
-  width:clamp(84px,20dvh,126px);height:clamp(84px,20dvh,126px);margin-inline:auto;
+  width:clamp(84px,17dvh,118px);height:clamp(74px,16dvh,108px);margin-inline:auto;
   display:grid;place-items:center;font-size:clamp(35px,8dvh,54px);
  }
- body.training .stride-rest-session-layout>.stride-pause-timer{gap:4px;}
+ body.training .stride-rest-session-layout .stride-pause-timer{gap:4px;}
 }
 @media (orientation:landscape) and (min-width:550px){
  body.training .routepause.stride-gym-pause.stride-rest-session-layout{
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  grid-template-areas:"progress progress" "upcoming tiles" "timer next" "actions actions" "stop stop";
-  grid-template-rows:auto auto minmax(min-content,1fr) auto auto;gap:4px 10px;
+  --stride-rest-tile-size:clamp(75px,min(18vw,31dvh),135px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
+  grid-template-areas:"progress progress" "upcoming upcoming" "tiles core" "view view" "stop stop";
+  grid-template-rows:auto auto auto minmax(44px,1fr) auto;
+  gap:4px 10px;
  }
- body.training .stride-rest-session-layout:not(:has(>.stride-rest-upcoming))>.stride-rest-action-tiles{grid-column:1/-1;}
- body.training .stride-rest-session-layout>.stride-pause-actions{display:flex;justify-content:center;align-items:center;gap:8px;}
- body.training .stride-rest-session-layout>.stride-pause-actions>button{flex:1 1 0;max-width:320px;}
- body.training .stride-rest-session-layout>.stride-pause-actions>.stride-busy-return{max-width:220px;}
- body.training .stride-rest-session-layout>.stride-rest-stop{margin-top:4px;}
+ body.training .stride-rest-session-layout>.stride-rest-core{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:4px 6px;
+ }
+ body.training .stride-rest-core>.stride-pause-actions{grid-column:1/-1;}
+ body.training .stride-rest-core .stride-pause-timer #clock{font-size:clamp(35px,12dvh,68px);}
  body.training .stride-rest-session-layout .stride-rest-stop>button{width:min(100%,260px);}
 }

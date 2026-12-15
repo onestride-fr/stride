@@ -137,6 +137,60 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    check(!d.active&&d.history.length===1&&d.history[0].logs.length===3&&d.program.completed===1,'last exercise completion did not advance exactly once');
    return 'inter-série, inter-exercices, annulation, ordre, chrono, série finale, bilan';
   }.toString()+')()');
+  const assetFiles=[
+   {theme:'green',sex:'male',file:'viren-v1/emerald-leg-r2.webp',blob:'3a05de41e0a4856c82a13d86eafe86fb125758f0'},
+   {theme:'green',sex:'female',file:'lab-192287/emerald-f-leg-r1.webp',blob:'a9d726817103868e0ac0f04bedd5eb7c4a9e0cb6'},
+   {theme:'blue',sex:'female',file:'lab-192295-azura/sapphire-f-leg-r1.webp',blob:'08b24fc359d9868c5b637a62a1ca8e965fce55f6'}
+  ];
+  for(const sample of assetFiles){
+   const answer=await fetch('http://127.0.0.1:'+server.address().port+'/exercise-art/'+sample.file+'?asset=leg-strip-2');
+   assert.equal(answer.headers.get('content-type'),'image/webp');
+   const bytes=Buffer.from(await answer.arrayBuffer());
+   const blob=require('node:crypto').createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+   assert.equal(blob,sample.blob,'unexpected bytes for '+sample.file);
+   await ev('('+function(sample){
+    qa('Presse de contrôle',{keys:['press','leg','tri','row']});
+    d.theme=sample.theme;d.powerCharacter=sample.sex;render();
+    qaButton('.stride-rest-session-layout','Voir la séance').click();
+   }.toString()+')('+JSON.stringify(sample)+')');
+   let thumb,detail;
+   for(let j=0;j<20&&!thumb;j++){
+    thumb=await ev("document.querySelector('#strideActiveRestSession .stride-leg-strip-frame[data-pose-state=ready] img')?.src");
+    if(!thumb)await sleep(50);
+   }
+   assert(thumb?.includes('/'+sample.file+'?asset=leg-strip-2'),'incorrect Leg Press thumbnail: '+thumb);
+   await ev("document.querySelector('#strideActiveRestSession .stride-leg-strip-frame').closest('button').click()");
+   for(let j=0;j<20&&!detail;j++){
+    detail=await ev("document.querySelector('#strideExerciseInfo .stride-leg-strip-frame[data-pose-state=ready] img')?.src");
+    if(!detail)await sleep(50);
+   }
+   assert(detail?.includes('/'+sample.file+'?asset=leg-strip-2'),'incorrect Leg Press exercise details: '+detail);
+   assert(await ev("Array.from(document.querySelectorAll('#strideExerciseInfo .stride-leg-strip-image')).every(i=>i.naturalWidth===1536&&i.naturalHeight===768)"));
+   await ev("document.querySelector('#strideExerciseInfo').close();document.querySelector('#strideActiveRestSession').close()");
+   await sleep(60);
+  }
+  await ev('('+function(){
+   qa('Presse hors connexion',{keys:['press','leg','tri','row']});
+   d.theme='green';d.powerCharacter='male';render();
+   const entries=window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290['emerald-h'].entries;
+   window.qaOriginalLegStrip=entries.leg;
+   entries.leg=entries.leg.map(row=>['viren-v1/no-qa-fixture-leg-r99.webp',...row.slice(1)]);
+   qaButton('.stride-rest-session-layout','Voir la séance').click();
+  }.toString()+')()');
+  let fallback=false;
+  for(let j=0;j<20&&!fallback;j++){
+   fallback=await ev('('+function(){
+    const frame=document.querySelector('#strideActiveRestSession .stride-leg-strip-frame[data-pose-state="missing"]');
+    if(!frame)return false;
+    const icon=frame.querySelector('.stride-leg-strip-fallback'),box=icon.getBoundingClientRect(),outer=frame.getBoundingClientRect();
+    return getComputedStyle(frame.querySelector('img')).opacity==='0'&&getComputedStyle(icon).visibility==='visible'&&
+      box.width>0&&box.left>outer.left&&box.right<outer.right&&box.top>outer.top&&box.bottom<outer.bottom;
+   }.toString()+')()');
+   if(!fallback)await sleep(50);
+  }
+  assert(fallback,'the missing image exposes a visible, whole, neutral icon');
+  await ev("window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290['emerald-h'].entries.leg=window.qaOriginalLegStrip;document.querySelector('#strideActiveRestSession').close()");
+  await sleep(60);
   const sizes=[];
   for(const [w,h] of [[320,568],[390,844],[844,390],[640,360]]){
    await ask('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:true});
@@ -146,14 +200,20 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
     const resume=qaButton('.stride-rest-session-layout','Reprendre maintenant').getBoundingClientRect();
     const stop=qaButton('.stride-rest-session-layout','Terminer').getBoundingClientRect();
     const buttons=[...p.querySelectorAll('.stride-rest-action-tiles>button')].map(e=>e.getBoundingClientRect());
+    const view=qaButton('.stride-rest-session-layout','Voir la séance').getBoundingClientRect();
+    const timer=p.querySelector('.stride-pause-timer').getBoundingClientRect();
+    const card=p.querySelector('.stride-rest-next:not(.stride-rest-upcoming)').getBoundingClientRect();
     return {visible:stop.bottom<=innerHeight+1&&stop.width>0,overflow:app.scrollHeight-app.clientHeight,
-      separated:stop.top-resume.bottom>=7,paired:buttons.length===2&&Math.abs(buttons[0].top-buttons[1].top)<2};
+      separated:stop.top-resume.bottom>=44,paired:buttons.length===2&&Math.abs(buttons[0].top-buttons[1].top)<2,
+      square:buttons.every(x=>Math.abs(x.width-x.height)<2&&x.width>=74),
+      grouped:innerWidth>innerHeight||(card.top-timer.bottom>=0&&card.top-timer.bottom<=12&&resume.top-card.bottom>=0&&resume.top-card.bottom<=12),
+      centered:Math.abs((view.top+view.bottom-resume.bottom-stop.top)/2)<=8};
    }.toString()+')()');
-   assert(box.visible&&box.overflow<=1&&box.separated&&box.paired,JSON.stringify({w,h,box}));
+   assert(box.visible&&box.overflow<=1&&box.separated&&box.paired&&box.square&&box.grouped&&box.centered,JSON.stringify({w,h,box}));
    sizes.push([w,h]);
   }
   assert.deepEqual(failures,[]);
-  console.log(JSON.stringify({checks,sizes,network:'loopback only',device:'Chromium emulation; not physical iPhone'}));
+  console.log(JSON.stringify({checks,sizes,artwork:['Viren','Sylva','Azura','fallback entier'],network:'loopback only',device:'Chromium emulation; not physical iPhone'}));
  }finally{
   if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:-1,method:'Browser.close'}));
   if(chrome&&chrome.exitCode===null&&chrome.signalCode===null){
