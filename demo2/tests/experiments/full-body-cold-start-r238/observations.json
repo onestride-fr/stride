@@ -1,0 +1,1641 @@
+{
+  "records": {
+    "stock": "7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8",
+    "candidate": "707a2138906bf1dbd81ae5b544de4ec38e425b4241e4d7572588d71fa7812271"
+  },
+  "candidates": [
+    {
+      "file": "cold-steady-loopback.json",
+      "totals": {
+        "profiles": 360,
+        "slots": 3600,
+        "changed": 46,
+        "cold": 48,
+        "gainedRegions": 9,
+        "lostRegions": 0,
+        "gainedFamilies": 33,
+        "lostFamilies": 28,
+        "newCapBreaches": 0,
+        "newPerSlotMismatch": 0,
+        "lostValidity": 0,
+        "setsStock": 41418,
+        "setsCandidate": 41496,
+        "accessoryOnlyStock": 50,
+        "accessoryOnlyCandidate": 42
+      },
+      "profiles": [
+        {
+          "profile": {
+            "id": 200,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 3,
+          "lostRegions": 0,
+          "gainedFamilies": 12,
+          "lostFamilies": 15,
+          "setsStock": 135,
+          "setsCandidate": 162
+        },
+        {
+          "profile": {
+            "id": 201,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "compressed",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 1,
+          "lostRegions": 0,
+          "gainedFamilies": 5,
+          "lostFamilies": 13,
+          "setsStock": 141,
+          "setsCandidate": 158
+        },
+        {
+          "profile": {
+            "id": 220,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 60,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 3,
+          "lostRegions": 0,
+          "gainedFamilies": 9,
+          "lostFamilies": 0,
+          "setsStock": 171,
+          "setsCandidate": 192
+        },
+        {
+          "profile": {
+            "id": 221,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 60,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "compressed",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 2,
+          "lostRegions": 0,
+          "gainedFamilies": 7,
+          "lostFamilies": 0,
+          "setsStock": 186,
+          "setsCandidate": 199
+        }
+      ]
+    },
+    {
+      "file": "cold-small-loopback.json",
+      "totals": {
+        "profiles": 360,
+        "slots": 3600,
+        "changed": 48,
+        "cold": 48,
+        "gainedRegions": 10,
+        "lostRegions": 11,
+        "gainedFamilies": 32,
+        "lostFamilies": 29,
+        "newCapBreaches": 0,
+        "newPerSlotMismatch": 0,
+        "lostValidity": 0,
+        "setsStock": 41418,
+        "setsCandidate": 41476,
+        "accessoryOnlyStock": 50,
+        "accessoryOnlyCandidate": 42
+      },
+      "profiles": [
+        {
+          "profile": {
+            "id": 200,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 3,
+          "lostRegions": 6,
+          "gainedFamilies": 9,
+          "lostFamilies": 15,
+          "setsStock": 135,
+          "setsCandidate": 156
+        },
+        {
+          "profile": {
+            "id": 201,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "compressed",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 2,
+          "lostRegions": 5,
+          "gainedFamilies": 7,
+          "lostFamilies": 14,
+          "setsStock": 141,
+          "setsCandidate": 156
+        },
+        {
+          "profile": {
+            "id": 220,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 60,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 3,
+          "lostRegions": 0,
+          "gainedFamilies": 9,
+          "lostFamilies": 0,
+          "setsStock": 171,
+          "setsCandidate": 186
+        },
+        {
+          "profile": {
+            "id": 221,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 60,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "compressed",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 2,
+          "lostRegions": 0,
+          "gainedFamilies": 7,
+          "lostFamilies": 0,
+          "setsStock": 186,
+          "setsCandidate": 193
+        }
+      ]
+    },
+    {
+      "file": "cold-reserve-loopback.json",
+      "totals": {
+        "profiles": 360,
+        "slots": 3600,
+        "changed": 48,
+        "cold": 48,
+        "gainedRegions": 10,
+        "lostRegions": 0,
+        "gainedFamilies": 41,
+        "lostFamilies": 0,
+        "newCapBreaches": 0,
+        "newPerSlotMismatch": 0,
+        "lostValidity": 0,
+        "setsStock": 41418,
+        "setsCandidate": 41423,
+        "accessoryOnlyStock": 50,
+        "accessoryOnlyCandidate": 42
+      },
+      "profiles": [
+        {
+          "profile": {
+            "id": 200,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 3,
+          "lostRegions": 0,
+          "gainedFamilies": 12,
+          "lostFamilies": 0,
+          "setsStock": 135,
+          "setsCandidate": 144
+        },
+        {
+          "profile": {
+            "id": 201,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "compressed",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 2,
+          "lostRegions": 0,
+          "gainedFamilies": 9,
+          "lostFamilies": 0,
+          "setsStock": 141,
+          "setsCandidate": 144
+        },
+        {
+          "profile": {
+            "id": 220,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 60,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 3,
+          "lostRegions": 0,
+          "gainedFamilies": 12,
+          "lostFamilies": 0,
+          "setsStock": 171,
+          "setsCandidate": 174
+        },
+        {
+          "profile": {
+            "id": 221,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 60,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "compressed",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 2,
+          "lostRegions": 0,
+          "gainedFamilies": 8,
+          "lostFamilies": 0,
+          "setsStock": 186,
+          "setsCandidate": 176
+        }
+      ]
+    },
+    {
+      "file": "cold-seedx-steady.json",
+      "totals": {
+        "profiles": 360,
+        "slots": 3600,
+        "changed": 48,
+        "cold": 48,
+        "gainedRegions": 8,
+        "lostRegions": 0,
+        "gainedFamilies": 28,
+        "lostFamilies": 6,
+        "newCapBreaches": 0,
+        "newPerSlotMismatch": 0,
+        "lostValidity": 0,
+        "setsStock": 41418,
+        "setsCandidate": 41478,
+        "accessoryOnlyStock": 50,
+        "accessoryOnlyCandidate": 42
+      },
+      "profiles": [
+        {
+          "profile": {
+            "id": 200,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 3,
+          "lostRegions": 0,
+          "gainedFamilies": 9,
+          "lostFamilies": 3,
+          "setsStock": 135,
+          "setsCandidate": 153
+        },
+        {
+          "profile": {
+            "id": 201,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "compressed",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 1,
+          "lostRegions": 0,
+          "gainedFamilies": 4,
+          "lostFamilies": 3,
+          "setsStock": 141,
+          "setsCandidate": 153
+        },
+        {
+          "profile": {
+            "id": 220,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 60,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 3,
+          "lostRegions": 0,
+          "gainedFamilies": 9,
+          "lostFamilies": 0,
+          "setsStock": 171,
+          "setsCandidate": 192
+        },
+        {
+          "profile": {
+            "id": 221,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 60,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "compressed",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 1,
+          "lostRegions": 0,
+          "gainedFamilies": 6,
+          "lostFamilies": 0,
+          "setsStock": 186,
+          "setsCandidate": 195
+        }
+      ]
+    },
+    {
+      "file": "cold-seedx-reserve.json",
+      "totals": {
+        "profiles": 360,
+        "slots": 3600,
+        "changed": 48,
+        "cold": 48,
+        "gainedRegions": 10,
+        "lostRegions": 0,
+        "gainedFamilies": 41,
+        "lostFamilies": 0,
+        "newCapBreaches": 0,
+        "newPerSlotMismatch": 0,
+        "lostValidity": 0,
+        "setsStock": 41418,
+        "setsCandidate": 41435,
+        "accessoryOnlyStock": 50,
+        "accessoryOnlyCandidate": 42
+      },
+      "profiles": [
+        {
+          "profile": {
+            "id": 200,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 3,
+          "lostRegions": 0,
+          "gainedFamilies": 12,
+          "lostFamilies": 0,
+          "setsStock": 135,
+          "setsCandidate": 150
+        },
+        {
+          "profile": {
+            "id": 201,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 45,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "compressed",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 2,
+          "lostRegions": 0,
+          "gainedFamilies": 9,
+          "lostFamilies": 0,
+          "setsStock": 141,
+          "setsCandidate": 150
+        },
+        {
+          "profile": {
+            "id": 220,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 60,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "none",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 3,
+          "lostRegions": 0,
+          "gainedFamilies": 12,
+          "lostFamilies": 0,
+          "setsStock": 171,
+          "setsCandidate": 174
+        },
+        {
+          "profile": {
+            "id": 221,
+            "level": "regular",
+            "experience": "familiar",
+            "freq": 3,
+            "mins": 60,
+            "focus": "balanced",
+            "secondary": [],
+            "mat": "confirmed",
+            "drift": "compressed",
+            "days": [
+              1,
+              3,
+              5
+            ]
+          },
+          "gainedRegions": 2,
+          "lostRegions": 0,
+          "gainedFamilies": 8,
+          "lostFamilies": 0,
+          "setsStock": 186,
+          "setsCandidate": 176
+        }
+      ]
+    }
+  ],
+  "native": [
+    {
+      "profile": "regular45",
+      "slot": 0,
+      "from": {
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "minutes": 40,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "ham": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullA",
+          "closure": "finished",
+          "sets": 13,
+          "slot": 1
+        }
+      },
+      "to": {
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "minutes": 40,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "ham": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "curl": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pal": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullA",
+          "closure": "finished",
+          "sets": 13,
+          "slot": 1
+        }
+      }
+    },
+    {
+      "profile": "regular45",
+      "slot": 1,
+      "from": {
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "hip",
+          "leg"
+        ],
+        "minutes": 40,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullB",
+          "closure": "finished",
+          "sets": 13,
+          "slot": 2
+        }
+      },
+      "to": {
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "hip",
+          "leg"
+        ],
+        "minutes": 40,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "hip": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "shoulder": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullB",
+          "closure": "finished",
+          "sets": 13,
+          "slot": 2
+        }
+      }
+    },
+    {
+      "profile": "regular45",
+      "slot": 2,
+      "from": {
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham"
+        ],
+        "minutes": 40,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "ham": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullA",
+          "closure": "finished",
+          "sets": 13,
+          "slot": 3
+        }
+      },
+      "to": {
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "minutes": 40,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "ham": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "curl": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pal": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullA",
+          "closure": "finished",
+          "sets": 13,
+          "slot": 3
+        }
+      }
+    },
+    {
+      "profile": "regular45",
+      "slot": 3,
+      "from": {
+        "plan": [
+          "bike",
+          "shoulder",
+          "tri",
+          "dead"
+        ],
+        "minutes": 30,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "tri": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "dead": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "6–8 par côté",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "journal": {
+          "kind": "fullB",
+          "closure": "finished",
+          "sets": 10,
+          "slot": 4
+        }
+      },
+      "to": {
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "hip",
+          "leg"
+        ],
+        "minutes": 40,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 4,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "hip": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "shoulder": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "journal": {
+          "kind": "fullB",
+          "closure": "finished",
+          "sets": 13,
+          "slot": 4
+        }
+      }
+    },
+    {
+      "profile": "regular60",
+      "slot": 0,
+      "from": {
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "pal"
+        ],
+        "minutes": 59,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "ham": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "curl": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pal": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullA",
+          "closure": "finished",
+          "sets": 19,
+          "slot": 1
+        }
+      },
+      "to": {
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "minutes": 48,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "ham": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "curl": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pal": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "calf": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullA",
+          "closure": "finished",
+          "sets": 15,
+          "slot": 1
+        }
+      }
+    },
+    {
+      "profile": "regular60",
+      "slot": 1,
+      "from": {
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "hip",
+          "leg",
+          "dead"
+        ],
+        "minutes": 60,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "hip": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "shoulder": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "dead": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "6–8 par côté",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullB",
+          "closure": "finished",
+          "sets": 19,
+          "slot": 2
+        }
+      },
+      "to": {
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "tri",
+          "hip",
+          "leg",
+          "dead"
+        ],
+        "minutes": 54,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "hip": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "shoulder": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "tri": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "dead": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "6–8 par côté",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullB",
+          "closure": "finished",
+          "sets": 17,
+          "slot": 2
+        }
+      }
+    },
+    {
+      "profile": "regular60",
+      "slot": 2,
+      "from": {
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "minutes": 59,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "ham": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pal": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "calf": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullA",
+          "closure": "finished",
+          "sets": 19,
+          "slot": 3
+        }
+      },
+      "to": {
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "curl",
+          "leg",
+          "ham",
+          "calf",
+          "pal"
+        ],
+        "minutes": 48,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "press": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "row": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "ham": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "curl": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "pal": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "8 par côté",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          },
+          "calf": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 6,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve."
+          }
+        },
+        "journal": {
+          "kind": "fullA",
+          "closure": "finished",
+          "sets": 15,
+          "slot": 3
+        }
+      }
+    },
+    {
+      "profile": "regular60",
+      "slot": 3,
+      "from": {
+        "plan": [
+          "bike",
+          "tri"
+        ],
+        "minutes": 14,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "tri": {
+            "sets": 3,
+            "rest": 75,
+            "reps": "10–15",
+            "minutes": 8,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "journal": {
+          "kind": "fullB",
+          "closure": "finished",
+          "sets": 4,
+          "slot": 4
+        }
+      },
+      "to": {
+        "plan": [
+          "bike",
+          "lat",
+          "press",
+          "shoulder",
+          "hip",
+          "leg",
+          "dead"
+        ],
+        "minutes": 48,
+        "doses": {
+          "bike": {
+            "sets": 1,
+            "rest": 0,
+            "reps": "",
+            "minutes": 6,
+            "intensity": "Allure facile, respiration confortable."
+          },
+          "lat": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "press": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "hip": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "leg": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "shoulder": {
+            "sets": 2,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          },
+          "dead": {
+            "sets": 2,
+            "rest": 75,
+            "reps": "6–8 par côté",
+            "minutes": 6,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+          }
+        },
+        "journal": {
+          "kind": "fullB",
+          "closure": "finished",
+          "sets": 15,
+          "slot": 4
+        }
+      }
+    }
+  ],
+  "controls": {
+    "scenarios": [
+      "old started",
+      "has restriction",
+      "declared absence",
+      "explicit three-set preference"
+    ],
+    "allEqual": true
+  }
+}
