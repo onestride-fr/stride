@@ -1,0 +1,288 @@
+{
+  "sourceHash": "b4a6427a48ab41a40e5a48864461c7470f4da6431c06eeea42caaf3adb623236",
+  "mobile": "Chromium emulation 390×844, HTTP loopback only",
+  "comparisons": 6,
+  "uiExamples": {
+    "baseline": [
+      {
+        "name": "four normal sets",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "two fresh easy workouts",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "only one easy workout",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "easy then hard",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxPas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "reps fell despite easy",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxGarde ta charge tant que les répétitions ou la technique ne sont pas stables.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "advanced two fresh easy",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "name": "four normal sets",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "two fresh easy workouts",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxTes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer 10 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "only one easy workout",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxTes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "easy then hard",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxPas de hausse aujourd’hui : garde une marge confortable ou adapte ta charge si nécessaire.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "reps fell despite easy",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxGarde ta charge tant que les répétitions ou la technique ne sont pas stables.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      },
+      {
+        "name": "advanced two fresh easy",
+        "lead": "press",
+        "cue": "TON REPÈRE · Chest Press · pectorauxTes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer 10 répétitions avec la même charge. Rien n’est imposé.",
+        "shown": true,
+        "unchanged": true,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "dose": {
+          "sets": 3,
+          "rest": 90,
+          "reps": "8–12",
+          "minutes": 9,
+          "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique."
+        }
+      }
+    ]
+  },
+  "failures": []
+}
