@@ -1,0 +1,33 @@
+name: Demo r245 native plan to biset reader
+on:
+  push:
+    branches: ['qa/run-demo-r245-pair-plan-sync']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          for sha in ef178ecee06c88b242951fcfde8aa0b4fcc9f4a9 af16be87f61580b8b76e198eac5611716db27264 96309b74faf998feab7f6a891594e17299d41747 f8124a5d8b1e647bff61d330d93af44ec5cc0aef ff24569d1011373afffe6501efa6ca3f25231ddd a5489924c0367a4fda4d47a6cfc5306cd5c66608 50851f941d8f1029202d3cd9d54a506dd54c88cc; do
+            git -c protocol.file.allow=never fetch --depth=1 --no-tags origin "$sha"
+          done
+          mkdir stage245
+          git archive ef178ecee06c88b242951fcfde8aa0b4fcc9f4a9 demo2 animation-lab | tar -xf - -C stage245
+          python3 ops/build-stride-demo-catalogue.py stage245/demo2
+          python3 ops/build-stride-lab-cards.py stage245/demo2 stage245/animation-lab
+          sed -i 's|coach-demo2-|stride-demo-current-|g' stage245/demo2/sw.js
+          sha256sum stage245/demo2/{index.html,sw.js}
+          git show 50851f941d8f1029202d3cd9d54a506dd54c88cc:demo2/tests/experiments/classic-health-review/classic-health-review-scoped-r240.py > /tmp/stride-classic-reader.py
+          for path in assemble-compound-kit.py kit-r240-dependencies.json compound-controller.test.cjs compound-witness.txt; do
+            git show a5489924c0367a4fda4d47a6cfc5306cd5c66608:demo2/tests/experiments/pair-compound-r240/"$path" > /tmp/"$path"
+          done
+          python3 /tmp/assemble-compound-kit.py . /tmp/stride-compound-kit
+          cp /tmp/compound-controller.test.cjs /tmp/stride-compound-kit/
+          node /tmp/stride-compound-kit/compound-controller.test.cjs
+          python3 demo2/tests/experiments/r245-pair-plan-sync.py /tmp/stride-compound-kit stage245/demo2 "$(command -v google-chrome)" /tmp/stride-classic-reader.py /tmp/compound-witness.txt --plan-assembly demo2/tests/experiments/r245-pair-plan-assembly.py
