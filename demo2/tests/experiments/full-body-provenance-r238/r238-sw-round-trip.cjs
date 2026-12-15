@@ -55,7 +55,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    if(want?!active[0].includes(want):active[0].includes('qa-optional-curl-local'))return null;
    return active;
   },'Cache did not transition and drop previous generation');
-  await ask('Page.reload',{ignoreCache:true});
+  await ask('Page.reload'); // Do not bypass the controlling service worker.
   await waitFor(async()=>await ev("typeof strideRouteProgramAt==='function' && !!navigator.serviceWorker.controller"),'Page not controlled');
   const matches=await ev("(async()=>{const u='./index.html';const pages=await Promise.all([caches.match(u),fetch(u)]);return await Promise.all(pages.map(async r=>{const b=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}))})()");
   assert.deepEqual(matches,[hashFull(folder),hashFull(folder)],'Cache/network served a stale HTML');
