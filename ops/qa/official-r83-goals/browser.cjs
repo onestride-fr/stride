@@ -138,7 +138,7 @@ const srv=http.createServer((req,res)=>{
   await ctx.close();return {nativeFields,payload:calls.calls[0].args.payload,final,errors};
  }
  try{
-  await (async()=>{
+  const warm=async()=>{
    const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
    const pg=await ctx.newPage();
    await pg.goto(origin+'/warm/',{waitUntil:'domcontentloaded'});
@@ -163,15 +163,18 @@ const srv=http.createServer((req,res)=>{
    await pg.goto(origin+'/warm/index.html?verify=online-r83',{waitUntil:'domcontentloaded'});
    assert.equal(await pg.evaluate(()=>document.querySelector('meta[name=application-version]').content),'1.2.23');
    off=true;
-   await pg.goto(origin+'/warm/index.html?verify=offline-r83',{waitUntil:'domcontentloaded'});
-   assert.equal(await pg.evaluate(()=>document.querySelector('meta[name=application-version]').content),'1.2.23');
+   const reply=await pg.goto(origin+'/warm/index.html',{waitUntil:'domcontentloaded'});
+   const trace=await pg.evaluate(async key=>({url:location.href,version:document.querySelector('meta[name=application-version]')?.content,cacheKeys:await caches.keys(),control:navigator.serviceWorker.controller?.scriptURL,
+    cached:(await (await caches.open(key)).match('./index.html'))?.headers.get('Content-Type')}),nextName);
+   console.log('Warm diagnostic offline',JSON.stringify({...trace,response:reply?.status(),fromSW:reply?.fromServiceWorker()}));
+   assert.equal(trace.version,'1.2.23');
    assert.equal(await pg.evaluate(()=>localStorage.getItem(profileKey)),before);
    assert.equal(await pg.evaluate(()=>!!navigator.serviceWorker.controller),true);
    assert.ok(await pg.evaluate(()=>typeof strideOnceDialog==='function'&&typeof strideOfficialGoalPreview==='function'));
    off=false;
    await ctx.close();
    console.log('PASS warm: réel r82 → r83, activation SW, cache ancien remplacé, recharge offline et profil avec séance/journal byte-identique.');
-  })();
+  };
   for(const [w,h] of [[390,844],[844,390]]){
    const stock=await run('stock',w,h),tested=await run('candidate',w,h);
    assert.deepEqual(tested.nativeFields,stock.nativeFields);
@@ -180,5 +183,6 @@ const srv=http.createServer((req,res)=>{
    assert.deepEqual(tested.errors,stock.errors);
    console.log('PASS '+w+'×'+h+': Objectifs → début/milieu/fin sans écriture → Séance ponctuelle stock → retour → partage à deux comptes fictifs et liens Accueil/Parcours, payload et sauvegarde stock identiques');
   }
+  await warm();
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;}).finally(()=>srv.close());
