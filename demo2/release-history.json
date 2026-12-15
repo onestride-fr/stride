@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.189",
+  "currentVersion": "1.0.190",
   "entries": [
+    {
+      "version": "1.0.190",
+      "displayVersion": "1.0.190",
+      "summary": [
+        "Les deux raccourcis du repos prennent la forme de grands carrés. La prochaine étape et Reprendre maintenant restent près du chrono, à distance de Terminer.",
+        "Voir la séance distingue les exercices terminés, passés, en cours et à venir. L’illustration de la presse à cuisses utilise les visuels validés, avec un pictogramme entier si l’image ne charge pas.",
+        "Ajouter un exercice propose des compléments cohérents pour la séance en cours. Tu peux voir le mouvement avant de l’ajouter, sans modifier ton programme."
+      ]
+    },
     {
       "version": "1.0.189",
       "displayVersion": "1.0.189",
