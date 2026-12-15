@@ -1,0 +1,189 @@
+{
+  "statuses": {
+    "forecast": 84
+  },
+  "violations": [],
+  "strictPairs": {
+    "sameIDs/sameFullDose": 36
+  },
+  "bench": [
+    {
+      "predicted": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham",
+        "pal"
+      ],
+      "real": [
+        "bike",
+        "press",
+        "row",
+        "leg",
+        "ham",
+        "pal"
+      ],
+      "stockDryForecast": [
+        "bike",
+        "press",
+        "row",
+        "curl",
+        "leg",
+        "ham"
+      ]
+    }
+  ],
+  "exposures": {
+    "30": {
+      "1": {
+        "anchorExercises": 6,
+        "anchorSets": 18,
+        "nonPrimaryUntimedExercises": 0,
+        "nonPrimaryUntimedSets": 0
+      },
+      "2": {
+        "anchorExercises": 6,
+        "anchorSets": 18,
+        "nonPrimaryUntimedExercises": 0,
+        "nonPrimaryUntimedSets": 0
+      },
+      "3": {
+        "anchorExercises": 6,
+        "anchorSets": 18,
+        "nonPrimaryUntimedExercises": 0,
+        "nonPrimaryUntimedSets": 0
+      },
+      "4": {
+        "anchorExercises": 6,
+        "anchorSets": 18,
+        "nonPrimaryUntimedExercises": 0,
+        "nonPrimaryUntimedSets": 0
+      },
+      "5": {
+        "anchorExercises": 6,
+        "anchorSets": 18,
+        "nonPrimaryUntimedExercises": 0,
+        "nonPrimaryUntimedSets": 0
+      },
+      "6": {
+        "anchorExercises": 6,
+        "anchorSets": 18,
+        "nonPrimaryUntimedExercises": 0,
+        "nonPrimaryUntimedSets": 0
+      },
+      "7": {
+        "anchorExercises": 6,
+        "anchorSets": 18,
+        "nonPrimaryUntimedExercises": 0,
+        "nonPrimaryUntimedSets": 0
+      },
+      "8": {
+        "anchorExercises": 6,
+        "anchorSets": 18,
+        "nonPrimaryUntimedExercises": 0,
+        "nonPrimaryUntimedSets": 0
+      }
+    },
+    "45": {
+      "1": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 2,
+        "nonPrimaryUntimedSets": 6
+      },
+      "2": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 2,
+        "nonPrimaryUntimedSets": 6
+      },
+      "3": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 2,
+        "nonPrimaryUntimedSets": 6
+      },
+      "4": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 2,
+        "nonPrimaryUntimedSets": 6
+      },
+      "5": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 2,
+        "nonPrimaryUntimedSets": 6
+      },
+      "6": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 2,
+        "nonPrimaryUntimedSets": 6
+      },
+      "7": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 2,
+        "nonPrimaryUntimedSets": 6
+      },
+      "8": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 2,
+        "nonPrimaryUntimedSets": 6
+      }
+    },
+    "60": {
+      "1": {
+        "anchorExercises": 11,
+        "anchorSets": 33,
+        "nonPrimaryUntimedExercises": 4,
+        "nonPrimaryUntimedSets": 12
+      },
+      "2": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 5,
+        "nonPrimaryUntimedSets": 15
+      },
+      "3": {
+        "anchorExercises": 11,
+        "anchorSets": 33,
+        "nonPrimaryUntimedExercises": 4,
+        "nonPrimaryUntimedSets": 12
+      },
+      "4": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 5,
+        "nonPrimaryUntimedSets": 15
+      },
+      "5": {
+        "anchorExercises": 11,
+        "anchorSets": 33,
+        "nonPrimaryUntimedExercises": 4,
+        "nonPrimaryUntimedSets": 12
+      },
+      "6": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 5,
+        "nonPrimaryUntimedSets": 15
+      },
+      "7": {
+        "anchorExercises": 11,
+        "anchorSets": 33,
+        "nonPrimaryUntimedExercises": 4,
+        "nonPrimaryUntimedSets": 12
+      },
+      "8": {
+        "anchorExercises": 10,
+        "anchorSets": 30,
+        "nonPrimaryUntimedExercises": 5,
+        "nonPrimaryUntimedSets": 15
+      }
+    }
+  }
+}
