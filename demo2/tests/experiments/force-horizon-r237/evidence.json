@@ -1,0 +1,738 @@
+{
+  "schema": 1,
+  "nativeControlHash": "87300d44d52853863ae602f89bb4760333965ff3535f05f5bf07029ab40a003d",
+  "nativeCurrentCache": [
+    "stride-demo-current-v1.0.184-r237-catalogue-5"
+  ],
+  "goalUI": {
+    "level": [
+      [
+        "beginner",
+        "Débutant / reprise"
+      ],
+      [
+        "regular",
+        "Régulier"
+      ],
+      [
+        "advanced",
+        "Expérimenté"
+      ]
+    ],
+    "force": "Développer la force",
+    "freq": "3 fois par semaine"
+  },
+  "scenarios": [
+    {
+      "id": 901,
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "mins": 30,
+      "level": "advanced",
+      "secondary": [],
+      "drift": "none",
+      "n": 16
+    },
+    {
+      "id": 902,
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "mins": 45,
+      "level": "advanced",
+      "secondary": [],
+      "drift": "none",
+      "n": 16
+    },
+    {
+      "id": 903,
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "mins": 60,
+      "level": "advanced",
+      "secondary": [],
+      "drift": "none",
+      "n": 16
+    },
+    {
+      "id": 911,
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "mins": 30,
+      "level": "advanced",
+      "secondary": [],
+      "drift": "compressed",
+      "n": 16
+    },
+    {
+      "id": 912,
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "mins": 45,
+      "level": "advanced",
+      "secondary": [],
+      "drift": "pain",
+      "n": 16
+    },
+    {
+      "id": 913,
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "mins": 60,
+      "level": "advanced",
+      "secondary": [],
+      "drift": "missing",
+      "n": 16
+    },
+    {
+      "id": 914,
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "mins": 45,
+      "level": "advanced",
+      "secondary": [],
+      "drift": "medical",
+      "n": 16
+    }
+  ],
+  "routes": [
+    {
+      "scenario": {
+        "id": 901,
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "mins": 30,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "none",
+        "n": 16
+      },
+      "slot": 16,
+      "kind": "fullB",
+      "plan": [
+        "bike",
+        "lat",
+        "press"
+      ],
+      "doses": [
+        [
+          "bike",
+          1,
+          "",
+          0
+        ],
+        [
+          "lat",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "press",
+          3,
+          "6–8",
+          120
+        ]
+      ],
+      "rows": 3,
+      "journal": {
+        "kind": "fullB",
+        "closure": "finished",
+        "sets": 7,
+        "slot": 17
+      },
+      "safetyHold": false
+    },
+    {
+      "scenario": {
+        "id": 902,
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "mins": 45,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "none",
+        "n": 16
+      },
+      "slot": 16,
+      "kind": "fullB",
+      "plan": [
+        "bike",
+        "lat",
+        "press",
+        "leg",
+        "hip"
+      ],
+      "doses": [
+        [
+          "bike",
+          1,
+          "",
+          0
+        ],
+        [
+          "lat",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "press",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "leg",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "hip",
+          3,
+          "6–8",
+          120
+        ]
+      ],
+      "rows": 5,
+      "journal": {
+        "kind": "fullB",
+        "closure": "finished",
+        "sets": 13,
+        "slot": 17
+      },
+      "safetyHold": false
+    },
+    {
+      "scenario": {
+        "id": 903,
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "mins": 60,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "none",
+        "n": 16
+      },
+      "slot": 16,
+      "kind": "fullB",
+      "plan": [
+        "bike",
+        "lat",
+        "press",
+        "tri",
+        "leg",
+        "hip"
+      ],
+      "doses": [
+        [
+          "bike",
+          1,
+          "",
+          0
+        ],
+        [
+          "lat",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "press",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "tri",
+          3,
+          "10–15",
+          75
+        ],
+        [
+          "leg",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "hip",
+          3,
+          "6–8",
+          120
+        ]
+      ],
+      "rows": 6,
+      "journal": {
+        "kind": "fullB",
+        "closure": "finished",
+        "sets": 16,
+        "slot": 17
+      },
+      "safetyHold": false
+    },
+    {
+      "scenario": {
+        "id": 911,
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "mins": 30,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "compressed",
+        "n": 16
+      },
+      "slot": 16,
+      "kind": "fullB",
+      "plan": [
+        "bike",
+        "lat",
+        "press"
+      ],
+      "doses": [
+        [
+          "bike",
+          1,
+          "",
+          0
+        ],
+        [
+          "lat",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "press",
+          3,
+          "6–8",
+          120
+        ]
+      ],
+      "rows": 3,
+      "journal": {
+        "kind": "fullB",
+        "closure": "finished",
+        "sets": 7,
+        "slot": 17
+      },
+      "safetyHold": false
+    },
+    {
+      "scenario": {
+        "id": 912,
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "mins": 45,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "pain",
+        "n": 16
+      },
+      "slot": 16,
+      "kind": "fullB",
+      "plan": [
+        "bike",
+        "lat",
+        "tri",
+        "leg",
+        "hip"
+      ],
+      "doses": [
+        [
+          "bike",
+          1,
+          "",
+          0
+        ],
+        [
+          "lat",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "tri",
+          3,
+          "10–15",
+          75
+        ],
+        [
+          "leg",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "hip",
+          3,
+          "6–8",
+          120
+        ]
+      ],
+      "rows": 5,
+      "journal": {
+        "kind": "fullB",
+        "closure": "finished",
+        "sets": 13,
+        "slot": 17
+      },
+      "safetyHold": false
+    },
+    {
+      "scenario": {
+        "id": 913,
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "mins": 60,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "missing",
+        "n": 16
+      },
+      "slot": 16,
+      "kind": "fullB",
+      "plan": [
+        "bike",
+        "cablelatbar",
+        "press",
+        "tri",
+        "leg",
+        "hip"
+      ],
+      "doses": [
+        [
+          "bike",
+          1,
+          "",
+          0
+        ],
+        [
+          "cablelatbar",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "press",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "tri",
+          3,
+          "10–15",
+          75
+        ],
+        [
+          "leg",
+          3,
+          "6–8",
+          120
+        ],
+        [
+          "hip",
+          3,
+          "6–8",
+          120
+        ]
+      ],
+      "rows": 6,
+      "journal": {
+        "kind": "fullB",
+        "closure": "finished",
+        "sets": 16,
+        "slot": 17
+      },
+      "safetyHold": false
+    },
+    {
+      "scenario": {
+        "id": 914,
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "mins": 45,
+        "level": "advanced",
+        "secondary": [],
+        "drift": "medical",
+        "n": 16
+      },
+      "slot": 16,
+      "kind": "fullB",
+      "plan": [],
+      "doses": [],
+      "journal": null,
+      "safetyHold": true
+    }
+  ],
+  "calculation": {
+    "sha": "87300d44d52853863ae602f89bb4760333965ff3535f05f5bf07029ab40a003d",
+    "trajectories": 21,
+    "slots": 504,
+    "scopes": {
+      "30": {
+        "slots": 28,
+        "accessoryOnly": 0,
+        "noStrengthAnchor": 0,
+        "noHipB": 28,
+        "constrained": 24
+      },
+      "45": {
+        "slots": 28,
+        "accessoryOnly": 0,
+        "noStrengthAnchor": 0,
+        "noHipB": 0,
+        "constrained": 24
+      },
+      "60": {
+        "slots": 28,
+        "accessoryOnly": 0,
+        "noStrengthAnchor": 0,
+        "noHipB": 0,
+        "constrained": 24
+      }
+    },
+    "initiatedPrograms": 21,
+    "completedProgram": 18,
+    "currentParityMismatches": 0,
+    "violations": [],
+    "mismatchedFutureFamilyCount": 12,
+    "distinctFutureWarnings": [
+      {
+        "id": 4,
+        "at": 15,
+        "to": 16,
+        "from": {
+          "push": true,
+          "horizontal": false,
+          "vertical": true,
+          "knee": false,
+          "hip": false
+        },
+        "then": {
+          "push": false,
+          "horizontal": false,
+          "vertical": true,
+          "knee": true,
+          "hip": false
+        }
+      },
+      {
+        "id": 4,
+        "at": 16,
+        "to": 17,
+        "from": {
+          "push": false,
+          "horizontal": true,
+          "vertical": false,
+          "knee": true,
+          "hip": false
+        },
+        "then": {
+          "push": true,
+          "horizontal": true,
+          "vertical": false,
+          "knee": false,
+          "hip": false
+        }
+      },
+      {
+        "id": 4,
+        "at": 16,
+        "to": 18,
+        "from": {
+          "push": false,
+          "horizontal": true,
+          "vertical": false,
+          "knee": true,
+          "hip": false
+        },
+        "then": {
+          "push": true,
+          "horizontal": true,
+          "vertical": false,
+          "knee": false,
+          "hip": false
+        }
+      },
+      {
+        "id": 4,
+        "at": 16,
+        "to": 19,
+        "from": {
+          "push": false,
+          "horizontal": false,
+          "vertical": true,
+          "knee": true,
+          "hip": false
+        },
+        "then": {
+          "push": true,
+          "horizontal": false,
+          "vertical": true,
+          "knee": false,
+          "hip": false
+        }
+      },
+      {
+        "id": 11,
+        "at": 15,
+        "to": 16,
+        "from": {
+          "push": true,
+          "horizontal": false,
+          "vertical": true,
+          "knee": true,
+          "hip": true
+        },
+        "then": {
+          "push": false,
+          "horizontal": false,
+          "vertical": true,
+          "knee": true,
+          "hip": true
+        }
+      },
+      {
+        "id": 11,
+        "at": 16,
+        "to": 17,
+        "from": {
+          "push": false,
+          "horizontal": true,
+          "vertical": false,
+          "knee": true,
+          "hip": false
+        },
+        "then": {
+          "push": true,
+          "horizontal": true,
+          "vertical": false,
+          "knee": true,
+          "hip": false
+        }
+      },
+      {
+        "id": 11,
+        "at": 16,
+        "to": 18,
+        "from": {
+          "push": false,
+          "horizontal": true,
+          "vertical": false,
+          "knee": true,
+          "hip": false
+        },
+        "then": {
+          "push": true,
+          "horizontal": true,
+          "vertical": false,
+          "knee": true,
+          "hip": false
+        }
+      },
+      {
+        "id": 11,
+        "at": 16,
+        "to": 19,
+        "from": {
+          "push": false,
+          "horizontal": false,
+          "vertical": true,
+          "knee": true,
+          "hip": true
+        },
+        "then": {
+          "push": true,
+          "horizontal": false,
+          "vertical": true,
+          "knee": true,
+          "hip": true
+        }
+      }
+    ],
+    "vulnerable": []
+  },
+  "placebo": {
+    "placebo": 504,
+    "falsified": [
+      [
+        7,
+        13,
+        {
+          "at": "2026-03-18T18:00:00.000Z",
+          "history": "17c032d91d317bbd49842afb38908e49a2b830c97bbcb97c6aaeebd359b3aaf6"
+        },
+        "attempt-lost-all-compounds"
+      ],
+      [
+        7,
+        13,
+        {
+          "at": "2026-03-18T18:00:00.000Z",
+          "history": "17c032d91d317bbd49842afb38908e49a2b830c97bbcb97c6aaeebd359b3aaf6"
+        },
+        "attempt-lost-all-strength-anchors"
+      ]
+    ]
+  },
+  "horizon": {
+    "pledgedComparisons": 126,
+    "sameOrderedMembership": 96,
+    "changedMembershipStableFiveTrackedFamilies": 18,
+    "changedTrackedFamilies": 12
+  },
+  "method": {
+    "profile": "advanced / Force global",
+    "schedule": [
+      1,
+      3,
+      5
+    ],
+    "history": "synthetic native seeds and deterministic completed programmes",
+    "qualifiers": "Broad grid available; only quick subset fully scored at the time of this archive."
+  }
+}
