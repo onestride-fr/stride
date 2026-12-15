@@ -6614,6 +6614,20 @@ function strideRestComplementScores(a,p){
   return share>=.30?100+share*100:0;
  };
 }
+function strideRestKnownProgramKeys(p){
+ const ids=[];
+ for(const row of Array.isArray(p.sessions)?p.sessions:[]){
+  for(const plan of [row?.plan,row?.originalPlan])if(Array.isArray(plan))ids.push(...plan);
+ }
+ // A saved Parcours order materializes some movements; don't regenerate any virtual slot.
+ for(const [key,order] of Object.entries(d.strideSessionOrders||{})){
+  try{
+   const parts=JSON.parse(key);
+   if(Array.isArray(parts)&&parts[0]==='program'&&parts[1]===p.id&&Array.isArray(order))ids.push(...order);
+  }catch{}
+ }
+ return ids.filter(k=>typeof k==='string'&&Object.hasOwn(E,k));
+}
 function strideRestProgramCandidates(a,now=Date.now()){
  const p=strideRestProgramContext(a,now);
  if(!p)return [];
@@ -6635,7 +6649,7 @@ function strideRestProgramCandidates(a,now=Date.now()){
  if(!(budget>0))return [];
  const seen=new Set([...a.plan,...(a.originalPlan||[]),...a.logs.map(z=>z.k),...(a.skips||[]),
   ...(a.skipEvents||[]).flatMap(z=>[z.k,z.replacement]),...(a.deferred||[]),...Object.keys(a.pendingSets||{}),
-  ...(a.temporaryUnavailable||[]),...(a.busyAlternativeExclusions||[])].filter(Boolean).map(strideRestComplementFamily));
+  ...(a.temporaryUnavailable||[]),...(a.busyAlternativeExclusions||[]),...strideRestKnownProgramKeys(p)].filter(Boolean).map(strideRestComplementFamily));
  const score=strideRestComplementScores(a,p);
  const candidates=Object.keys(E).filter(k=>score(k)>0&&!seen.has(strideRestComplementFamily(k))&&
   !strideUsesEffortClock(k)&&safeAvailable(k)&&(home||exercisePresent(k)||!(equipmentDeps[k]||[]).length))
