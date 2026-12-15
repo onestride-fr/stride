@@ -45,5 +45,5 @@ jobs:
           CHROME="$(command -v google-chrome || command -v chromium)"
           "$CHROME" --version
           export CHROME_BIN="$CHROME"
-          QA_MANUAL_REGISTER=1 QA_OFFLINE=cdp node ops/qa/official-r83-goals/warm-cdp.cjs /tmp/r82-qa/candidate /tmp/r82-qa/stock
-          QA_OFFLINE=cdp node ops/qa/official-r83-goals/warm-cdp.cjs /tmp/r82-qa/candidate /tmp/r82-qa/stock
+          QA_MANUAL_REGISTER=1 QA_OFFLINE=socket node ops/qa/official-r83-goals/warm-cdp.cjs /tmp/r82-qa/candidate /tmp/r82-qa/stock
+          QA_OFFLINE=socket node ops/qa/official-r83-goals/warm-cdp.cjs /tmp/r82-qa/candidate /tmp/r82-qa/stock
