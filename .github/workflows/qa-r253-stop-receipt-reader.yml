@@ -1,0 +1,33 @@
+name: QA r253 reader-first stop receipt
+on:
+  push:
+    branches: ['coach/qa-r253-stop-receipt-reader']
+permissions:
+  contents: read
+jobs:
+  local-reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          mkdir -p pack/stock
+          git archive HEAD demo2 | tar -xf - -C pack/stock
+          test "$(git hash-object pack/stock/demo2/index.html)" = 6385dad4a49df86b965204da76610f79c33f8fd7
+          python3 ops/build-stride-demo-catalogue.py pack/stock/demo2
+          sed -i 's/coach-demo2-/stride-demo-current-/g' pack/stock/demo2/sw.js
+          printf '%s\n' 'b571e7b55de23237a45f5737044baf5b73c107cc34d01356ba45dc21bad3703a *pack/stock/demo2/index.html' 'd6e5eeee91242ea9d986694ab5bad3fd411855ebe1f3c65b41a8399bec9a31ae *pack/stock/demo2/sw.js' | sha256sum -c -
+          cp -a pack/stock pack/candidate
+          python3 ops/qa/r253-stop-receipt-reader/stage.py pack/candidate/demo2
+          sha256sum pack/candidate/demo2/{index.html,sw.js}
+          for x in safety progression force force-rotation complementary-phase; do node "demo2/tests/coach-$x.cjs" pack/candidate/demo2; done
+          for x in local-consolidation resistance-experience gym-intro; do node --test "demo2/tests/coach-$x.cjs"; done
+          npm install --no-save --package-lock=false playwright-core@1.56.1
+          export CHROME_BIN="$(command -v google-chrome)"
+          node ops/qa/r253-stop-receipt-reader/native.cjs pack
