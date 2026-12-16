@@ -102,7 +102,15 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
   const errors=[];pg.on('pageerror',e=>errors.push(String(e)));
   pg.on('dialog',async d=>d.message().startsWith('Terminer')?d.accept():d.dismiss());
   await pg.goto(base);await pg.waitForFunction(()=>typeof strideOpenRestInsert==='function');await seed(pg);
-  const orig=await newState(pg),series=pg.locator('.stride-rest-extra-set'),resume=pg.getByRole('button',{name:'Reprendre maintenant',exact:true});
+  const neighbor=await ctx.newPage();await neighbor.goto(base);await neighbor.waitForFunction(()=>!!d.active);
+  await neighbor.evaluate(()=>{
+   const disk=JSON.parse(localStorage.getItem(profileKey));
+   disk.items.peer.data.history.push({synthetic:true});disk.items.peer.name='Voisin actualisé';
+   localStorage.setItem(profileKey,JSON.stringify(disk));
+  });
+  await neighbor.close();await pg.bringToFront();
+  const orig=await newState(pg);assert.deepEqual(orig.other.history,[{synthetic:true}]);
+  const series=pg.locator('.stride-rest-extra-set'),resume=pg.getByRole('button',{name:'Reprendre maintenant',exact:true});
   const beginQuota=()=>pg.evaluate(()=>{
    const f=Storage.prototype.setItem;
    window.qaOriginalSet=f;window.qaFailedWrites=0;
@@ -127,6 +135,7 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
   await dlg.getByRole('button',{name:'Retour au chrono',exact:true}).tap();await dlg.waitFor({state:'detached'});assert(await view.isVisible());
   // An old on-disk record can lack the optional Coach revision; the global Coach revision is unchanged.
   await pg.evaluate(()=>{delete d.active.coachRevision;d.active.rest=Date.now()-50;persistProfiles();});
+  await pg.reload({waitUntil:'domcontentloaded'});await pg.waitForFunction(()=>!!d.active&&!Object.hasOwn(d.active,'coachRevision'));
   await beginQuota();
   const old=await newState(pg);await pg.evaluate(()=>show('train'));
   assert(await resume.isVisible());await pg.waitForTimeout(550);
@@ -137,7 +146,7 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
   const final=await newState(pg);assert.equal(final.a.rest,0);assert.deepEqual(final.a.logs,orig.a.logs);
   assert.deepEqual(final.program,orig.program);assert.deepEqual(final.history,orig.history);assert.deepEqual(final.other,orig.other);
   await pg.evaluate(()=>strideFinishExerciseRest(d.active));assert.equal((await newState(pg)).raw,final.raw);
-  assert.deepEqual(errors,[]);console.log(JSON.stringify({viewport:[w,h],quotaRetry:true,stopNeverOpenedFalseBilan:true,choiceDurableAndReversible:true,reorderedByKeyboard:true,legacyExpirationOneAttempt:true,replayNoWrite:true,oldHistoryAndNeighborPreserved:true}));
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({viewport:[w,h],quotaRetry:true,stopNeverOpenedFalseBilan:true,choiceDurableAndReversible:true,reorderedByKeyboard:true,legacyExpirationOneAttempt:true,replayNoWrite:true,oldRecordActuallyReloaded:true,oldHistoryAndUpdatedNeighborPreserved:true}));
   await ctx.close();
  }
  }finally{await browser.close();srv.close();}
