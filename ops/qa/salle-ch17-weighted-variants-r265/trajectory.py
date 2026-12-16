@@ -39,7 +39,7 @@ with sync_playwright() as p:
  if(key==='kbdead'){d.sports='Course à pied';d.sportPriority='running';d.sportFrequency=2;d.secondary=['strength','legs'];d.lastDuration=45}
  if(key==='kbgoblet'){
     const g=gyms[d.gym];g.present=g.present.filter(k=>k!=='leg');g.absent=['leg','hack','belt','smithsquat','dbsquat','strideSquat'];
-    d.lastDuration=45;
+    d.lastDuration=scenario==='compact'?35:scenario==='standard-long'?60:45;
  }
  if(scenario==='home'){d.gym=strideHome;d.strideHomeGear={items:['kettlebell','mat'],custom:[]};d.homeMode='classic';}
  show('home');save();programDialog();programSetup();
