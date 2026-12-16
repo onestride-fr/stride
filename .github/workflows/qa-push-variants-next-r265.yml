@@ -1,7 +1,6 @@
 name: QA r265 wall push anchors and independent TRX variants
 on:
-  push:
-    branches: [coach/salle-ch15-push-anchors-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
