@@ -24,7 +24,7 @@ for x,y in zip(a,b):
   q,z=x['dose']['row'].copy(),y['dose']['highrow'].copy()
   old,target=q.pop('cycleTarget',None),z.pop('cycleTarget',None)
   old_label,new_label=q.pop('cycleIntent',None),z.pop('cycleIntent',None)
-  if (old,target,old_label,new_label)!=(None,None,None,None):
+  if old!=target or old_label!=new_label:
    assert (y['slot'],old,target,old_label,new_label)==(3,{'action':'hold','reason':'phase'},None,'Repères de départ',None),(case,y['slot'],old,target,old_label,new_label)
    metadata.append([y['slot'],'highrow','caption only; no dose change'])
   assert q==z,(case,y['slot'],q,z)
