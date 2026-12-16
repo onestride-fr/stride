@@ -1,0 +1,32 @@
+name: Salle fundamental movement coverage r265
+on:
+  push:
+    branches: [coach/salle-ch15-fundamental-coverage-r265]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build exact stock and run existing safety rules
+        run: |
+          cp demo2/index.html /tmp/exact.html
+          cp demo2/sw.js /tmp/exact-sw.js
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          mv /tmp/exact.html demo2/index.html
+          mv /tmp/exact-sw.js demo2/sw.js
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
+      - name: Native catalogue/profiles and two training weeks
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          F=ops/qa/salle-ch15-fundamentals-r265/coverage.py
+          .venv/bin/python "$F" demo2 balanced 0 2 hinge-known 90 4 "" advanced
+          .venv/bin/python "$F" demo2 balanced 0 2 hinge-known 60 4 "" regular
+          .venv/bin/python "$F" demo2 chest 0 1 hinge-presumed 45 3 "" beginner
+          .venv/bin/python "$F" demo2 back 0 1 restricted 60 3 "" regular
