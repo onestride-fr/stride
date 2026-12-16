@@ -33,11 +33,15 @@ async function zoomProcess(dlg,game,swipe=false){
  const [pic,label,circle]=await Promise.all([zoomButton.boundingBox(),title.boundingBox(),check.boundingBox()]);
  assert(pic&&label&&circle&&pic.x+pic.width<=label.x&&label.x<label.x+label.width&&label.x+label.width<=circle.x);
  assert(pic.width>=44&&pic.height>=44&&circle.x+circle.width<=w+1);
+ assert(circle.width>=24&&Math.abs(circle.width-circle.height)<.25,JSON.stringify(circle));
  assert.equal(await check.evaluate(x=>getComputedStyle(x).borderTopLeftRadius),'50%');
  assert.equal(await check.evaluate(x=>getComputedStyle(x).appearance),'none');
  assert.deepEqual(await zoomButton.evaluate(b=>[...b.children].map(x=>x.className)),['stride-picker-motion']);
  const phaseNumber=await phase(card);assert.equal(phaseNumber,'0');
- await check.focus();await check.press('Space');assert.equal(await check.isChecked(),true);
+ // Traverse from the image using real Tab; programmatic focus after a tap retains pointer modality.
+ await zoomButton.focus();await pg.keyboard.press('Tab');
+ assert(await check.evaluate(x=>document.activeElement===x),'Tab from artwork must reach its checkbox');
+ await pg.keyboard.press('Space');assert.equal(await check.isChecked(),true);
  const themes=await check.evaluate(el=>{
   const html=document.documentElement,original=html.getAttribute('data-theme'),results={};
   const rgb=s=>((s.match(/[0-9.]+/g)||[]).slice(0,3)).map(Number);
