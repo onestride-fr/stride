@@ -60,3 +60,18 @@ jobs:
           PY
           python3 -m http.server 8765 & trap 'kill $!' EXIT
           node qa-lab.cjs
+      - name: Vérifier fichiers exacts et ateliers sur le Lab public
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 36); do
+            curl -fsSL "https://onestride-fr.github.io/stride/animation-lab/index.html?check=${GITHUB_RUN_ID}-$i" -o /tmp/lab-pub-index || true
+            if cmp -s /tmp/lab-pub-index animation-lab/index.html; then break; fi
+            sleep 5
+          done
+          cmp /tmp/lab-pub-index animation-lab/index.html
+          for file in project-coach/progress.json personalisation-partage/progress-v2.json; do
+            curl -fsSL "https://onestride-fr.github.io/stride/animation-lab/$file?check=${GITHUB_RUN_ID}" -o /tmp/lab-pub-json
+            cmp /tmp/lab-pub-json "animation-lab/$file"
+          done
+          sed -i "s|http://127.0.0.1:8765|https://onestride-fr.github.io/stride|" qa-lab.cjs
+          LAB_CHROME="$(command -v google-chrome)" node qa-lab.cjs
