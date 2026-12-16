@@ -40,3 +40,5 @@ jobs:
             node demo2/tests/experiments/r250-native-reopen.cjs candidate/demo2 stock/demo2
           fi
           sha256sum candidate/demo2/{index.html,sw.js,VERSION,BUILD_REVISION}
+
+# QA only.
