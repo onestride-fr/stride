@@ -73,7 +73,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Guide',exact=False).click()
     guide=page.locator('#techdialog[open]')
     assert 'Consolide tes répétitions et ta charge' in guide.inner_text()
-    guide.get_by_role('button',name='Fermer',exact=True).click()
+    guide.get_by_role('button',name='Retour à la série',exact=True).click()
     visible.append(session)
    if goal and goal['action']=='reps' and goal['slot']==page.evaluate('d.active.s+1'):
     assert int(page.locator('#reps').input_value())==goal['target'],(goal,st)
