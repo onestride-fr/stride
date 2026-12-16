@@ -6,6 +6,7 @@ const strideManualCreationMessages={
   venue:'Sélectionne le lieu d’origine dans ton profil.',
   safety:'Les conditions actuelles ne permettent pas de lancer cette séance.',
   profile:'Ce modèle ne correspond pas à ce profil.',
+  context_changed:'Ton profil ou le matériel du lieu a changé. Rouvre l’aperçu avant de lancer.',
   snapshot_changed:'Cette création a changé. Rouvre son aperçu avant de la lancer.',
 };
 function strideManualCreationData(){
@@ -46,6 +47,7 @@ function strideManualCreationMount(dlg){
   const before=previewManual(strideManualCreationArgs(id));
   if(!before.admissible){status.textContent=explain(before);return;}
   const ownerBefore=profiles.current;
+  const profileBefore=localStorage.getItem(profileKey), gymBefore=localStorage.getItem(gymKey);
   const renderedRegistry=localStorage.getItem(strideManualCreationKey());
   const title=document.createElement('h4');title.textContent=before.title;
   const venue=document.createElement('p');venue.textContent='Lieu : '+before.venueRef;
@@ -63,6 +65,9 @@ function strideManualCreationMount(dlg){
    }
    const after=recheckManual(before,strideManualCreationArgs(id));
    if(!after.admissible){status.textContent=explain(after);launch.disabled=true;return;}
+   if(profileBefore!==localStorage.getItem(profileKey)||gymBefore!==localStorage.getItem(gymKey)){
+    status.textContent=explain({reason:'context_changed'});launch.disabled=true;return;
+   }
    spent=true;launch.disabled=true;
    if(!strideManualQaLaunch(()=>recheckManual(before,strideManualCreationArgs(id)))){
     spent=false;launch.disabled=false;status.textContent='Impossible de lancer la séance. Rien n’a été enregistré.';return;
