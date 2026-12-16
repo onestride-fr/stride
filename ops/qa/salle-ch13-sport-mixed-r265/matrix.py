@@ -58,10 +58,8 @@ with sync_playwright() as p:
  }
  show('home');save();goalEditor(true);
  }""",{'focus':focus,'secondary':secondary,'lt':lt,'days':days,'freq':freq,'level':level,'variant':variant})
+ page.get_by_text('Autres sports ou épreuve (facultatif)',exact=True).click()
  sport_type='team' if variant.startswith('team') else 'running'
- page.locator('#sports').fill('Handball' if sport_type=='team' else 'Course à pied')
- page.locator('#sportpriority').select_option(sport_type)
- page.locator('#sportfreq').select_option('0' if variant.endswith('-zero') else '2')
  day_names={1:'lundi',2:'mardi',3:'mercredi',4:'jeudi',5:'vendredi',6:'samedi',0:'dimanche'}
  intent='Je veux développer mes pectoraux et renforcer mes jambes.'
  day_list=', '.join(day_names[d] for d in days[:-1])+' et '+day_names[days[-1]]
@@ -75,6 +73,9 @@ with sync_playwright() as p:
  remove=page.get_by_role('button',name='Retirer cet objectif')
  while remove.count():remove.first.click()
  for goal in secondary:page.locator('#secondaryPicker').select_option(goal)
+ page.locator('#sports').fill('Handball' if sport_type=='team' else 'Course à pied')
+ page.locator('#sportpriority').select_option(sport_type)
+ page.locator('#sportfreq').select_option('0' if variant.endswith('-zero') else '2')
  def choose_layout(value):
   sec=page.locator('[data-stride-layout]')
   if not sec.evaluate("(x)=>x.open"):sec.locator('summary').click()
@@ -90,6 +91,7 @@ with sync_playwright() as p:
  page.wait_for_function('!!d.program')
  assert page.evaluate("d.program.frequency")==freq and page.evaluate("d.program.completed===0 && !d.history.length")
  assert page.evaluate("d.program.strideWeekdays")==days
+ assert page.evaluate("d.program.sportPriority")==sport_type
  assert page.evaluate("d.program.focus")==focus and page.evaluate("d.program.secondary")==secondary
  def now_shift(ms):
   page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
