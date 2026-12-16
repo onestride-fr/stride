@@ -53,7 +53,7 @@ with sync_playwright() as p:
  if not page.locator('#programdialog[open]').is_visible():
   page.get_by_role('button',name='Définir mes objectifs',exact=False).click()
  if not page.get_by_role('button',name='Réglages manuels',exact=True).is_visible():
-  page.locator('#programdialog').get_by_role('button',name='Créer mon programme',exact=False).click()
+  page.locator('#programdialog').get_by_role('button',name='Ajuster ou réévaluer mon programme',exact=True).click()
  page.get_by_role('button',name='Réglages manuels',exact=True).click()
  page.locator('#pweeks').select_option('4')
  page.locator('#pfreq').select_option('3')
@@ -140,7 +140,7 @@ with sync_playwright() as p:
   complete()
   assert page.evaluate("profiles.items.other.data.meta.sentinel==='intact' && profiles.items.other.data.history.length===0")
   # Journal is rendered by the native UI, not constructed from the expected plan.
-  page.locator('nav [data-route="journal"]').click()
+  page.locator('nav [data-route="history"]').click()
   assert page.get_by_text('Journal',exact=False).count()>0
   assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
   prior=page.evaluate("d.history.at(-1)")
