@@ -72,4 +72,10 @@ inject(" // Add complementary patterns only after the core work is budgeted.", "
   if(chosen?.n===2&&fits(chosen,1))assign(chosen,1);
  }
  // Add complementary patterns only after the core work is budgeted.""")
+inject("  if(row.n>row.learning.desired)assign(row,row.learning.desired-row.n);", """  // A supported station can keep its explicitly requested, budgeted third
+  // series while the technique reps and rest still apply. The preference
+  // reader never admits an unfamiliar free weight or unilateral movement.
+  const learningLimit=doseContext&&row===preferenceAnchor&&row.seriesPreference==='try-three'
+   ?Math.max(3,row.learning.desired):row.learning.desired;
+  if(row.n>learningLimit)assign(row,learningLimit-row.n);""")
 file.write_text(source)

@@ -38,6 +38,7 @@ try:
   for ident,case in enumerate(cases):
    page.goto(origin,wait_until='domcontentloaded');page.clock.set_fixed_time(t0)
    page.evaluate("""(f)=>{
+    localStorage.clear();
     const venue='Salle fictive';
     d={gym:venue,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus:'legs',secondary:['upper'],preferredFrequency:f.freq,stridePreferredWeekdays:f.days,lastDuration:f.duration,level:f.level,sports:f.sports,sportFrequency:f.sportCount,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
     if(f.experience)d.strideResistanceExperience=f.experience;
@@ -60,6 +61,13 @@ try:
    page.evaluate("show('home')")
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
    page.wait_for_function('!!d.active')
+   if ident==0:
+    assert page.evaluate("!!d.active && !d.active.logs.length")
+    page.evaluate("show('home')")
+    page.get_by_role('button',name='Annuler le démarrage de la séance',exact=True).click()
+    page.wait_for_function("!d.active && !d.history.length && d.program.completed===0")
+    page.get_by_role('button',name='C’est parti',exact=False).first.click()
+    page.wait_for_function('!!d.active')
    launched=page.evaluate("({plan:d.active.plan,details:d.active.prescription})")
    assert launched['plan']==planned['plan'],(ident,launched['plan'],planned['plan'])
    for k in launched['plan']:
@@ -85,6 +93,12 @@ try:
      assert before==page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.history,d.program.id])")
      page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
      resumed=True
+     if ident==8:
+      page.evaluate("show('home')")
+      page.get_by_role('button',name='Recommencer la séance',exact=True).click()
+      page.wait_for_function("d.active && !d.active.logs.length && d.active.i===0 && d.program.completed===0 && !d.history.length")
+      assert page.evaluate("d.active.plan")==launched['plan']
+      page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
    assert ident not in (3,8) or resumed
    assert page.evaluate('d.active.i===d.active.plan.length')
    page.locator('button[onclick="finish()"]').click()
