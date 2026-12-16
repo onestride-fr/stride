@@ -10,6 +10,8 @@ data={
  'glutes-short':('glutes',['chest'],2,[1,4],20),
  'chest-short':('chest',['legs'],2,[1,4],20),
  'back-short':('back',['legs'],3,[1,2,6],20),
+ 'ppl-short':('balanced',['upper'],3,[1,2,6],20),
+ 'old-program':('glutes',['chest'],2,[1,4],20),
 }
 focus,secondary,freq,days,lt=data[scenario]
 offsets=sorted((d+6)%7 for d in days)
@@ -74,7 +76,7 @@ with sync_playwright() as p:
  page.evaluate("goalEditor()")
  editor=page.locator('#goaldialog[open]');editor.wait_for()
  option=editor.locator('#strideLayoutOption option[value="ppl"]')
- if version=='ppl':
+ if scenario=='ppl-short':
   assert option.count()==1
   chooser=editor.locator('[data-stride-layout]')
   chooser.locator('summary').click()
@@ -87,6 +89,10 @@ with sync_playwright() as p:
  mark=page.evaluate("""()=>({roles:weekKinds(d.program),snapshot:d.program.stridePriorityCalendarV1||null,
    method:methodFor(d.program),days:d.program.strideWeekdays})""")
  print(json.dumps({'draft':mark,'scenario':scenario,'version':version},ensure_ascii=False),flush=True)
+ if scenario=='old-program':
+  # Restore an existing pre-upgrade record: no newly created marker in this schema.
+  page.evaluate("delete d.program.strideCompactOppositeV1;save()")
+ if scenario=='ppl-short':assert mark['method']=='ppl' and mark['roles']==['push','pull','lowerSplit']
  d_id=page.evaluate('d.program.id')
  skipped=0;closed=0;resumed=0
  for i in range(freq*2):

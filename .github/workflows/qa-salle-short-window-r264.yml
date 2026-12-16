@@ -46,16 +46,24 @@ jobs:
           node demo2/tests/coach-safety.cjs
           node demo2/tests/coach-extra-series.cjs
           node demo2/tests/coach-series-target.cjs
-      - name: Measure native short weekly coverage
+      - name: Compare exact 20-minute programs against reserved complements
         shell: bash
         run: |
           set -euo pipefail
           Z=ops/qa/salle-strategy-short-r264
           python3 ops/qa/salle-strategy-4to6-r264/apply-review.py demo2/index.html
           test "$(git hash-object demo2/index.html)" = 93c101c498bf62a19e2231552707a9d65dbcb867
+          cp demo2/index.html /tmp/short-old.html
+          python3 "$Z/apply-review.py" demo2/index.html
+          git hash-object demo2/index.html
+          cp demo2/index.html /tmp/short-new.html
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for case in glutes-short chest-short back-short; do
-            .venv/bin/python "$Z/browser.py" demo2 "$case" old
+          for case in glutes-short chest-short back-short old-program ppl-short; do
+            for version in old new; do
+             cp "/tmp/short-$version.html" demo2/index.html
+             .venv/bin/python "$Z/browser.py" demo2 "$case" "$version" >"/tmp/$case-$version.log" 2>&1 || { cat "/tmp/$case-$version.log"; exit 1; }
+            done
+            .venv/bin/python "$Z/compare.py" "$case" "/tmp/$case-old.log" "/tmp/$case-new.log" || { cat "/tmp/$case-old.log" "/tmp/$case-new.log"; exit 1; }
           done
