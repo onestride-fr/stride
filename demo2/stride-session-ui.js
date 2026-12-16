@@ -13,6 +13,11 @@ function strideApprovedCharacterArt(){
 function strideApprovedCharacterImageURL(pack,file){
  return (pack.pathRelative?'./exercise-art/':strideApprovedCharacterArtRoot)+file;
 }
+const strideFixedExerciseArt=new Set(['bike','ergellip','cardio-1','cardio-2']);
+function strideFixedIllustrationEntry(k,entry){
+ // The older mannequin fallback still carries two poses for these fixed exercises.
+ return strideFixedExerciseArt.has(k)&&entry?.images.length>1?{...entry,images:entry.images.slice(0,1)}:entry;
+}
 function strideAvatarAtlasEntry(k){
  const a=window.STRIDE_DEMO_EXERCISE_ATLAS;
  const selected=strideApprovedCharacterArt();
@@ -26,11 +31,11 @@ function strideAvatarAtlasEntry(k){
   strideCorePlay:['Pont fessier','Bird Dog','Appui mains et genoux']
  };
  const make=(key,title='')=>{
-  if(selected&&Object.hasOwn(selected.entries,key))return selected.entries[key].map(([file,x,w,total,h,phase])=>({url:strideApprovedCharacterImageURL(selected,file),label:[title,phase].filter(Boolean).join(' · ')||'Illustration',pose:[x,w,total,h]}));
+  if(selected&&Object.hasOwn(selected.entries,key))return (strideFixedExerciseArt.has(key)?selected.entries[key].slice(0,1):selected.entries[key]).map(([file,x,w,total,h,phase])=>({url:strideApprovedCharacterImageURL(selected,file),label:[title,phase].filter(Boolean).join(' · ')||'Illustration',pose:[x,w,total,h]}));
   if(!a||!Object.hasOwn(a,key))return [];
   const [file,width,height,count]=a[key],span=width/count;
-  return Array.from({length:count},(_,i)=>{
-   const phase=count===1?'':i===0?'Avant':i===count-1?'Après':'Milieu';
+  return Array.from({length:strideFixedExerciseArt.has(key)?Math.min(count,1):count},(_,i)=>{
+   const phase=count===1||strideFixedExerciseArt.has(key)?'':i===0?'Avant':i===count-1?'Après':'Milieu';
    const label=[title,phase].filter(Boolean).join(' · ')||'Illustration';
    return {url:strideAvatarImageRoot+file,label,pose:[i*span,span,width,height]};
   });
@@ -419,7 +424,7 @@ function strideInstallExerciseGallery(){
  strideInstallSecondaryDialogs();
  if(window.STRIDE_DEMO_EXERCISE_ATLAS||window.STRIDE_DEMO_APPROVED_CHARACTER_ART||window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290||window.STRIDE_DEMO_APPROVED_CHARACTER_ART_AZURA){
   const legacyEntry=strideMannequinEntry,legacyCard=strideMediaCard,legacyThumb=strideMediaThumb;
-  strideMannequinEntry=k=>strideAvatarAtlasEntry(k)||legacyEntry(k);
+  strideMannequinEntry=k=>strideAvatarAtlasEntry(k)||strideFixedIllustrationEntry(k,legacyEntry(k));
   strideMediaCard=k=>{const a=strideAvatarAtlasEntry(k);return a?strideAvatarCard(k,a):legacyCard(k)};
   strideMediaThumb=k=>{const a=strideAvatarAtlasEntry(k)?.images[0];return a?'<span class="stride-exercise-thumb">'+strideAtlasPose(a.url,a.pose,'aria-hidden="true"')+'</span>':legacyThumb(k)};
  }
