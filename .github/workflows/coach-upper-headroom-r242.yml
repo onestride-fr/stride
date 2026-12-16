@@ -1,0 +1,86 @@
+name: Raw spare capacity before start QA only
+on:
+  push:
+    branches: [coach/qa-upper-headroom-r242]
+permissions: {}
+jobs:
+  local-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Prepare exact app and use chrome loopback
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA} -o snapshot.tgz
+          tar -xzf snapshot.tgz --strip-components=1 -C code
+          cd code
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          F=demo2/tests/experiments
+          W="$F/coach-joint-r242-rebase"
+          QA=d54c5096c6a8d47daaaa0131a50dbc1f3358be21
+          for pair in "week:stage.cjs oracle.js native.py" "admission:admit.cjs" "ticket:handoff.cjs"; do
+            x=${pair%%:*}; target="coach-joint-$x-r241"; mkdir -p "$W/qa/$target"
+            for f in ${pair#*:}; do curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$QA/$F/$target/$f" -o "$W/qa/$target/$f"; done
+          done
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          node "$W/rebuild.cjs" demo2
+          node "$W/profile-solve.cjs" demo2/index.html reuse
+          node "$W/glute-recall.cjs" demo2/index.html stock
+          node "$W/glute-paired.cjs" demo2/index.html
+          cp "$W/glute-protected-local.js" "$W/glute-launch-local.js"
+          node "$W/rotation-five.cjs" "$W/glute-launch-local.js"
+          node "$W/glute-launch.cjs" demo2/index.html
+          node "$W/upper-week-edge.cjs" demo2/index.html
+          sha256sum demo2/index.html
+          cp "$W/qa/coach-joint-week-r241/native.py" native.py
+          python3 "$W/glute-native-prep.py"
+          python3 "$W/glute-protected-prep.py"
+          python3 "$W/native-fifteen-prep.py"
+          python3 "$W/edge-fifteen-prep.py"
+          python3 "$W/edge-stress-prep.py"
+          python3 "$W/edge-event-prep.py"
+          cat > add-headroom.py <<'PY'
+          from pathlib import Path
+          s=Path('edge-events.py').read_text()
+          key="   print(json.dumps({'edgeCase':gear,'session':i+1,'countEvidence':e},ensure_ascii=False),flush=True)"
+          assert s.count(key)==1
+          s=s.replace(key,key+"""
+             if gear=='stock':
+              q=page.evaluate('''n=>{
+               const before=JSON.stringify([d.program,d.history,d.active]), t=Date.now(), lower=t-604800000, p=d.program;
+               const prior={};let bad=false;
+               for(const h of recordedSessions())for(const z of (h.logs||[])){
+                if(!strideSeriesLogged(z)||z.feel==='pain')continue;
+                const date=z.date||h.end;if(!Number.isFinite(date)){bad=true;continue}
+                if(date<lower||date>t)continue;
+                for(const [m,v] of Object.entries(muscleCredits(z.k))) prior[m]=(prior[m]||0)+v;
+               }
+               const original=window.qaUpperWeekEdge;let base,add;
+               try{window.qaUpperWeekEdge=false;base=coachPrescription(n,p,t);window.qaUpperWeekEdge=true;add=coachPrescription(n,p,t);}finally{window.qaUpperWeekEdge=original;}
+               const count=z=>Object.fromEntries(z.plan.filter(k=>z.details[k]?.sets&&Object.keys(muscleCredits(k)).length).map(k=>[k,z.details[k].sets]));
+               const basePlan=count(base),alt=count(add), total={...prior};
+               for(const [k,q] of Object.entries(basePlan))for(const [m,v] of Object.entries(muscleCredits(k)))total[m]=(total[m]||0)+v*q;
+               const direct=['chest','back'];const trial=Object.entries(alt).filter(([k])=>!(k in basePlan)&&direct.includes(muscleFor(k))).map(([k,qty])=>{
+                  const credits=Object.fromEntries(Object.entries(muscleCredits(k)).map(([m,v])=>[m,[goalCap(p,m),total[m]||0,v*qty]]));
+                  return {k,qty,credits,feasible:!bad&&exercisePresent(k)&&safeAvailable(k)&&Object.values(credits).every(([cap,spent,extra])=>Number.isFinite(cap)&&spent+extra<=cap)};
+               });
+               const summary=Object.fromEntries(direct.map(m=>[m,[goalCap(p,m),prior[m]||0,total[m]||0]]));
+               return {summary, basePlan, alt, trial, readonly:before===JSON.stringify([d.program,d.history,d.active])};
+              }''',lt)
+              assert q['readonly']
+              print(json.dumps({'headroom':q,'n':i+1}),flush=True)
+          """)
+          compile(s,'capacity-events.py','exec')
+          Path('capacity-events.py').write_text(s)
+          PY
+          python3 add-headroom.py
+          for g in stock; do
+            focus=glutes; if [ "$g" = chest-stock ]; then focus=chest; fi
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python capacity-events.py demo2 "$focus" "$g" >"$g.log" 2>&1 || { tail -24 "$g.log"; exit 1; }
+            grep -E 'naturalClosures|scopeControls|headroom' "$g.log"|cut -c1-1500 || true
+          done
+          python3 "$W/edge-event-report.py" stock.log
