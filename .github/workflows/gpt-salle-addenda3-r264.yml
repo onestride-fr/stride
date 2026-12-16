@@ -1,0 +1,146 @@
+name: GPT — Salle r264 — tirages guidés et compatibilité Niveaux
+on:
+  push:
+    branches: [qa/gpt-salle-review-r264-addenda-3]
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [lowrow, highrow, return, unilateral, offline, regression]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Rebuild exact accepted composition and apply only guided rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          A=ops/qa/coach-salle-cross-r264
+          test "$(git hash-object demo2/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
+          test "$(git hash-object demo2/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
+          mkdir /tmp/gpt-stock
+          cp -a demo2/. /tmp/gpt-stock/
+          base64 -d "$A/composition.patch.gz.b64" | gzip -dc > /tmp/coach.patch
+          git apply --check /tmp/coach.patch
+          git apply /tmp/coach.patch
+          git hash-object demo2/index.html demo2/sw.js
+          test "$(git hash-object demo2/index.html)" = 73a19b671c10c96f36548e01aab30aae6b22f84f
+          test "$(git hash-object demo2/sw.js)" = a72562ddce773ec2f40efa1bafba61906f6bdf16
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/de8bdf055da6dce2f996e7ad7f1406dfef298cf1/demo2/stride-coach-resistance-experience.js" -o demo2/stride-coach-resistance-experience.js
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/f382ec426ad79aa8c50fcc0415ce90c76c415952/demo2/coach-salle-exercise-variation.js" -o demo2/coach-salle-exercise-variation.js
+          test "$(git hash-object demo2/stride-coach-resistance-experience.js)" = a378df044aa5fe3ff0c65f9df792db2c2be822e4
+          test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 99d8415ae6b20d1de39124f8b13709d6ac448247
+          cp demo2/index.html /tmp/composed-before-fix.html
+          python3 ops/qa/gpt-salle-review-r264/apply-cbe88f4.py demo2/index.html
+          git hash-object demo2/index.html demo2/sw.js demo2/stride-coach-resistance-experience.js demo2/coach-salle-exercise-variation.js
+          test "$(git hash-object demo2/index.html)" = 8ffb6b42525dbdc2fa9f5d243bd134d76f5cd6d1
+          cp -a demo2 /tmp/gpt-initial
+          test "$(git hash-object ops/qa/gpt-salle-addenda-r264/apply-review.py)" = 7c68fbffd5d965aec471e9795d627343dd74ffb8
+          python3 ops/qa/gpt-salle-addenda-r264/apply-review.py demo2/index.html
+          test "$(git hash-object demo2/index.html)" = 93c101c498bf62a19e2231552707a9d65dbcb867
+          echo "00a2f125d534c838ca44c06635a5165d14f88cd956b39d3181bb7f6fae68157f  demo2/index.html" | sha256sum -c
+          diff -u /tmp/gpt-initial/index.html demo2/index.html || test "$?" = 1
+          cmp /tmp/gpt-initial/sw.js demo2/sw.js
+          cp -a demo2 /tmp/gpt-before-levels
+          test "$(git hash-object demo2/stride-coach-resistance-experience.js)" = a378df044aa5fe3ff0c65f9df792db2c2be822e4
+          git apply --check ops/qa/gpt-salle-addenda-r264/levels.patch
+          git apply ops/qa/gpt-salle-addenda-r264/levels.patch
+          test "$(git hash-object demo2/stride-coach-resistance-experience.js)" = f82b2f6b6a827cf3c9dc1a78db30575b91650c96
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('demo2/sw.js')
+          s=p.read_text()
+          old='stride-coach-resistance-experience.js?v=2'
+          assert s.count(old)==1 and 'coach-salle-exercise-variation.js?v=1' in s
+          p.write_text(s.replace(old,old[:-1]+'3',1))
+          PY
+          diff -u /tmp/gpt-before-levels/index.html demo2/index.html || test "$?" = 1
+          diff -u /tmp/gpt-before-levels/sw.js demo2/sw.js || test "$?" = 1
+          git hash-object demo2/index.html demo2/sw.js demo2/stride-coach-resistance-experience.js demo2/coach-salle-exercise-variation.js
+          test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 99d8415ae6b20d1de39124f8b13709d6ac448247
+          test "$(git hash-object demo2/index.html)" = 3204639d14cfd339b6895fca5a884841f34bc07e
+          test "$(git hash-object demo2/sw.js)" = 7d72b003f92c790ef62a51f9d40a5071bffbaa11
+          cp -a demo2 /tmp/gpt-previous
+          test "$(git hash-object ops/qa/gpt-salle-addenda2-r264/apply-short.py)" = 5d3b12ae4019cc100aef7371abb1d32963d7333e
+          python3 ops/qa/gpt-salle-addenda2-r264/apply-short.py demo2/index.html
+          diff -u /tmp/gpt-previous/index.html demo2/index.html || test "$?" = 1
+          cp -a demo2 /tmp/gpt-before-return
+          python3 ops/qa/gpt-salle-addenda2-r264/apply-return.py demo2/index.html
+          diff -u /tmp/gpt-before-return/index.html demo2/index.html || test "$?" = 1
+          cp -a demo2 /tmp/gpt-before-phase
+          git apply --check ops/qa/gpt-salle-addenda2-r264/phase.patch
+          git apply ops/qa/gpt-salle-addenda2-r264/phase.patch
+          diff -u /tmp/gpt-before-phase/index.html demo2/index.html || test "$?" = 1
+          cmp /tmp/gpt-previous/sw.js demo2/sw.js
+          cmp /tmp/gpt-previous/stride-coach-resistance-experience.js demo2/stride-coach-resistance-experience.js
+          cmp /tmp/gpt-previous/coach-salle-exercise-variation.js demo2/coach-salle-exercise-variation.js
+          git hash-object demo2/index.html demo2/sw.js demo2/stride-coach-resistance-experience.js demo2/coach-salle-exercise-variation.js
+          test "$(git hash-object demo2/index.html)" = db9d13dc59f7de376c5d4fc33dbcf9b9c7d4744e
+          test "$(git hash-object demo2/sw.js)" = 7d72b003f92c790ef62a51f9d40a5071bffbaa11
+          cp -a demo2 /tmp/gpt-guided-before
+          python3 ops/qa/gpt-salle-addenda3-r264/apply-guided.py demo2/index.html
+          diff -u /tmp/gpt-guided-before/index.html demo2/index.html || test "$?" = 1
+          cmp /tmp/gpt-guided-before/sw.js demo2/sw.js
+          cmp /tmp/gpt-guided-before/stride-coach-resistance-experience.js demo2/stride-coach-resistance-experience.js
+          cmp /tmp/gpt-guided-before/coach-salle-exercise-variation.js demo2/coach-salle-exercise-variation.js
+          git hash-object demo2/index.html demo2/sw.js demo2/stride-coach-resistance-experience.js demo2/coach-salle-exercise-variation.js
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+      - name: Native review and offline acceptance
+        env:
+          CASE: ${{ matrix.case }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          A=ops/qa/gpt-salle-addenda3-r264
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export CHROME_BIN="$STRIDE_CHROMIUM"
+          PY=.venv/bin/python
+          case "$CASE" in
+            lowrow|highrow)
+              "$PY" "$A/native.py" /tmp/gpt-guided-before back new 2 confirmed 90 "$CASE" under-target three | tee /tmp/stock
+              "$PY" "$A/native.py" demo2 back new 2 confirmed 90 "$CASE" under-target three | tee /tmp/candidate
+              "$PY" "$A/native.py" demo2 back new 2 confirmed 90 "$CASE" good three | tee /tmp/qualified
+              "$PY" "$A/native.py" demo2 back new 1 presumed 90 "$CASE" under-target two | tee /tmp/presumed
+              "$PY" "$A/native.py" demo2 back familiar 1 confirmed 90 "$CASE" under-target three | tee /tmp/familiar
+              "$PY" "$A/compare.py" /tmp/stock /tmp/candidate /tmp/qualified /tmp/presumed /tmp/familiar "$CASE"
+              "$PY" "$A/native.py" demo2 back returning 3 confirmed 90 "$CASE" under-target three | tee /tmp/returning
+              "$PY" "$A/check-third-week.py" /tmp/returning "$CASE"
+              ;;
+            return|unilateral)
+              npm install --prefix "$RUNNER_TEMP/level-qa" --no-audit --no-fund --no-save playwright@1.53.0
+              export NODE_PATH="$RUNNER_TEMP/level-qa/node_modules"
+              if [ "$CASE" = return ]; then
+                cp ops/qa/gpt-salle-addenda2-r264/return-unit.cjs demo2/tests/gpt-return-unit.cjs
+                cp ops/qa/gpt-salle-addenda2-r264/return-browser.cjs demo2/tests/gpt-return-browser.cjs
+                node --test demo2/tests/gpt-return-unit.cjs
+                node demo2/tests/gpt-return-browser.cjs
+              else
+                cp ops/qa/gpt-salle-addenda-r264/levels-browser.cjs demo2/tests/gpt-salle-unilateral-browser.cjs
+                cp ops/qa/gpt-salle-addenda-r264/levels-unit.cjs demo2/tests/gpt-salle-unilateral.cjs
+                node --test demo2/tests/gpt-salle-unilateral.cjs
+                node demo2/tests/gpt-salle-unilateral-browser.cjs
+              fi
+              ;;
+            offline)
+              for folder in /tmp/gpt-stock /tmp/gpt-initial /tmp/gpt-guided-before demo2; do
+                python3 ops/build-stride-demo-catalogue.py "$folder"
+                sed -i 's|coach-demo2-|stride-demo-current-|g' "$folder/sw.js"
+                sha256sum "$folder/index.html" "$folder/sw.js"
+              done
+              T=ops/qa/gpt-salle-addenda2-r264/offline-composed.py
+              "$PY" "$T" /tmp/gpt-guided-before demo2
+              "$PY" "$T" /tmp/gpt-initial demo2 --legacy-four
+              "$PY" "$T" /tmp/gpt-stock demo2
+              ;;
+            regression)
+              for test in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-safety coach-extra-series coach-series-target; do node "demo2/tests/$test.cjs"; done
+              node ops/qa/gpt-salle-addenda2-r264/phase-gates.cjs
+              node demo2/tests/experiments/salle-progression-cycles/live-targets.cjs
+              ;;
+          esac
