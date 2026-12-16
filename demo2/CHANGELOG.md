@@ -4,6 +4,12 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.201
+
+- Coach Salle : les objectifs de répétitions tiennent compte de la phase et de deux passages comparables ; aucune nouvelle charge n’est calculée automatiquement.
+- Construction : un repère de progression ; progression : un deuxième seulement si les résultats le justifient. Les séries et la programmation de référence sont conservées.
+- Cache Démo : empreinte du document préparé ajoutée à la clé du service worker. Toutes les corrections r253 sont conservées.
+
 ## V1.0.200
 
 - Une séance marquée explicitement comme arrêtée pour sécurité reste consultable au Journal, avec ses séries, mais ne peut pas être reprise sans réévaluation.

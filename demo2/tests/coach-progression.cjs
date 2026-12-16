@@ -137,3 +137,7 @@ require('./coach-full-paired.cjs');
 require('./coach-dose-preference.cjs');
 
 require('./coach-gym-return.cjs');
+
+require('./experiments/salle-progression-cycles/decisions.cjs');
+require('./experiments/salle-progression-cycles/live-targets.cjs');
+require('./experiments/salle-progression-cycles/session-strategy.cjs');

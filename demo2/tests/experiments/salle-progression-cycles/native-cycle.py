@@ -1,0 +1,108 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from datetime import datetime,timezone,timedelta
+import threading,sys,json,os
+root=Path(sys.argv[1]).resolve()
+focus=sys.argv[2]
+candidate=sys.argv[3]=='1'
+weeks=int(sys.argv[4])
+follow_targets='--follow' in sys.argv[5:]
+dialogs=[]
+class Handler(SimpleHTTPRequestHandler):
+ def __init__(self,*a,**kw):super().__init__(*a,directory=str(root),**kw)
+ def log_message(self,*a):pass
+srv=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+threading.Thread(target=srv.serve_forever,daemon=True).start()
+origin=f'http://127.0.0.1:{srv.server_port}/'
+cases=[]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage'])
+ ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
+ ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
+ page=ctx.new_page()
+ page.on('dialog',lambda d:(dialogs.append(d.message),d.accept()))
+ page.goto(origin,wait_until='domcontentloaded')
+ t0=datetime(2026,1,5,18,tzinfo=timezone.utc)
+ page.clock.set_fixed_time(t0)
+ page.evaluate("""focus=>{
+ const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary:[],preferredFrequency:3,lastDuration:60,level:focus==='glutes'?'beginner':'regular',strideResistanceExperience:focus==='glutes'?'new':'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+ profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
+ gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','seatedcalf','overheadtri','abduct','kick'],absent:[]}};
+ show('home');save();programDialog();programSetup();
+ }""",focus)
+ page.evaluate('manualProgram()')
+ page.locator('#pweeks').select_option(str(weeks))
+ page.locator('#pfreq').select_option('3')
+ page.get_by_role('button',name='Valider',exact=True).click()
+ assert page.evaluate("d.program.frequency===3 && d.program.completed===0 && !d.history.length")
+ def now_shift(ms):
+  page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
+ def complete():
+  for n in range(110):
+   st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timer:d.active.cardioTimer?.end,kind:d.active.sessionKind,timed:!!document.querySelector('#strideCardioAction')})""")
+   if st['i']>=st['n']:break
+   if st['rest']:
+    now_shift(max(st['rest'],st['now'])+1000)
+    page.locator('button[onclick="strideFinishExerciseRest(d.active)"]').click()
+    continue
+   if st['timed']:
+    page.locator('#strideCardioAction').click()
+    end=page.evaluate('d.active.cardioTimer.end')
+    now_shift(end+1000)
+    page.evaluate("strideUpdateCardioAction()")
+    page.locator('#strideCardioAction').click()
+    continue
+   kg=page.locator('#kg')
+   kg.fill('20')
+   goal=page.evaluate("()=>{const a=d.active;return a.prescription[a.plan[a.i]].cycleTarget||null}")
+   if goal and goal['action']=='reps' and goal['slot']==page.evaluate('d.active.s+1'):
+    assert int(page.locator('#reps').input_value())==goal['target'],(goal,st)
+   page.locator('#feel').select_option('easy')
+   if follow_targets:
+    reps=page.locator('#reps')
+    reps.fill(str(max(10,int(reps.input_value() or 0))))
+   else:
+    page.locator('#reps').fill('10')
+   page.locator('#strideWorkSetAction').click()
+  assert page.evaluate('d.active.i>=d.active.plan.length')
+  page.locator('button[onclick="finish()"]').click()
+  page.get_by_role('button',name='Enregistrer mon bilan').click()
+  page.wait_for_function('!d.active')
+ for i in range(weeks*3):
+  day=i//3*7+[0,2,4][i%3]
+  page.clock.set_fixed_time(t0+timedelta(days=day))
+  before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+  page.evaluate("show('journey')")
+  page.locator('button[onclick="strideUpcomingSession()"]').click()
+  dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for()
+  assert before==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+  desired=page.evaluate('strideRouteProgramAt(d.program,d.program.completed,60)')
+  intents={v['cycleIntent'] for v in desired['details'].values() if v.get('cycleIntent')}
+  if intents:
+   assert len(intents)==1 and next(iter(intents)) in dlg.inner_text(),(i+1,intents,dlg.inner_text())
+  dlg.evaluate('(x)=>x.close()')
+  page.evaluate("show('home')")
+  page.get_by_role('button',name='C’est parti',exact=False).first.click()
+  page.wait_for_function('!!d.active')
+  seen=page.evaluate("()=>({plan:d.active.plan,details:d.active.prescription})")
+  assert desired['plan']==seen['plan'] and desired['details']==seen['details'],(i+1,desired['plan'],seen['plan'])
+  complete()
+  assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
+  prior=page.evaluate("d.history.at(-1)")
+  targets={k:v['cycleTarget'] for k,v in seen['details'].items() if 'cycleTarget' in v}
+  progressions=sum(t['action'] in ('load','reps') for t in targets.values())
+  if intents:
+   assert progressions<=2
+   if 'Construction sur un repère' in intents: assert progressions<=1
+   if intents.intersection({'Repères de départ','Consolidation du cycle'}): assert progressions==0
+  cases.append(targets)
+  page.evaluate("show('history');sessionDetail(d.history.length-1)")
+  assert page.locator('.journal-target').count()>0
+  print(json.dumps({'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'targets':targets,'sets':len(prior['logs'])}),flush=True)
+ assert any(t['action']=='reps' for row in cases for t in row.values())==candidate
+ if candidate and focus=='upper' and weeks==8 and any('cycleIntent' in v for v in seen['details'].values()):
+  two=any(sum(t['action'] in ('reps','load') for t in x.values())==2 for x in cases)
+  assert two==follow_targets, (two,follow_targets)
+ b.close()
+srv.shutdown()

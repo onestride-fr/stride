@@ -1,13 +1,73 @@
 {
-  "currentVersion": "1.0.200",
+  "currentVersion": "1.0.201",
   "entries": [
-    {"version":"1.0.200","displayVersion":"1.0.200","summary":["Une séance marquée explicitement comme arrêtée pour sécurité reste consultable au Journal, avec ses séries, mais ne peut pas être reprise sans réévaluation.","Les anciennes sauvegardes et les reprises ordinaires restent compatibles. Aucune technique avancée n’est activée.","Afficher les réglages d’une machine ne les modifie plus. Après le vélo, tu peux recommencer une séance sans faux refus ; tes réglages restent enregistrés par salle."]},
-    {"version":"1.0.199","displayVersion":"1.0.199","summary":["Si le stockage refuse une série ordinaire, la séance reste sur la série et conserve la charge et les répétitions saisies pour réessayer.","Si le stockage refuse une reprise depuis le Journal, la séance partielle et ses séries restent dans le Journal. La reprise n’est ouverte qu’une fois enregistrée."]},
-    {"version":"1.0.198","displayVersion":"1.0.198","summary":["Accueil et Parcours annoncent la durée réellement estimée et les choix disponibles avant le départ.","En Salle, une recommandation de récupération ou de volume récent ne bloque pas la séance du programme quand elle reste compatible avec le matériel et les restrictions. La récupération indépendante ne fait pas avancer le programme.","Si le contexte change ou que l’enregistrement échoue, la séance ne démarre pas et le programme comme le journal restent intacts."]},
-    {"version":"1.0.197","displayVersion":"1.0.197","summary":["Dans les trois points d’un exercice, « Annuler le démarrage de la séance » revient à l’accueil sans rien inscrire au Journal si aucun travail n’a commencé.","« Recommencer la séance » repart de zéro avec une nouvelle heure de début après confirmation. Le plan et les séances précédentes ne changent pas."]},
-    {"version":"1.0.196","displayVersion":"1.0.196","summary":["En récupération, jusqu’à cinq exercices compatibles peuvent être cochés ensemble, sans doublons.","En fin de séance, un message explique pourquoi aucune option n’apparaît ; le bouton de confirmation ne s’affiche pas à vide."]},
-    {"version":"1.0.195","displayVersion":"1.0.195","summary":["Corrige le cadrage des exercices : une seule pose s’affiche à la fois sur la séance et dans le Guide.","Le défilement peut être mis en pause. Le vélo et l’elliptique gardent une illustration fixe."]},
-    {"version":"1.0.194","displayVersion":"1.0.194","summary":["Pendant le repos, le bandeau du prochain exercice garde sa place, même quand il est masqué. Ajouter ou retirer une série ne décale plus les commandes.","Dans les trois listes d’exercices, l’image à gauche s’agrandit sans cocher l’exercice ; la case à droite reste visible et indépendante."]},
+    {
+      "version": "1.0.201",
+      "displayVersion": "1.0.201",
+      "summary": [
+        "Coach Salle : les objectifs de répétitions tiennent compte de la phase et de deux passages comparables ; aucune nouvelle charge n’est calculée automatiquement.",
+        "Construction : un repère de progression ; progression : un deuxième seulement si les résultats le justifient. Les séries et la programmation de référence sont conservées.",
+        "Cache Démo : empreinte du document préparé ajoutée à la clé du service worker. Toutes les corrections r253 sont conservées."
+      ]
+    },
+    {
+      "version": "1.0.200",
+      "displayVersion": "1.0.200",
+      "summary": [
+        "Une séance marquée explicitement comme arrêtée pour sécurité reste consultable au Journal, avec ses séries, mais ne peut pas être reprise sans réévaluation.",
+        "Les anciennes sauvegardes et les reprises ordinaires restent compatibles. Aucune technique avancée n’est activée.",
+        "Afficher les réglages d’une machine ne les modifie plus. Après le vélo, tu peux recommencer une séance sans faux refus ; tes réglages restent enregistrés par salle."
+      ]
+    },
+    {
+      "version": "1.0.199",
+      "displayVersion": "1.0.199",
+      "summary": [
+        "Si le stockage refuse une série ordinaire, la séance reste sur la série et conserve la charge et les répétitions saisies pour réessayer.",
+        "Si le stockage refuse une reprise depuis le Journal, la séance partielle et ses séries restent dans le Journal. La reprise n’est ouverte qu’une fois enregistrée."
+      ]
+    },
+    {
+      "version": "1.0.198",
+      "displayVersion": "1.0.198",
+      "summary": [
+        "Accueil et Parcours annoncent la durée réellement estimée et les choix disponibles avant le départ.",
+        "En Salle, une recommandation de récupération ou de volume récent ne bloque pas la séance du programme quand elle reste compatible avec le matériel et les restrictions. La récupération indépendante ne fait pas avancer le programme.",
+        "Si le contexte change ou que l’enregistrement échoue, la séance ne démarre pas et le programme comme le journal restent intacts."
+      ]
+    },
+    {
+      "version": "1.0.197",
+      "displayVersion": "1.0.197",
+      "summary": [
+        "Dans les trois points d’un exercice, « Annuler le démarrage de la séance » revient à l’accueil sans rien inscrire au Journal si aucun travail n’a commencé.",
+        "« Recommencer la séance » repart de zéro avec une nouvelle heure de début après confirmation. Le plan et les séances précédentes ne changent pas."
+      ]
+    },
+    {
+      "version": "1.0.196",
+      "displayVersion": "1.0.196",
+      "summary": [
+        "En récupération, jusqu’à cinq exercices compatibles peuvent être cochés ensemble, sans doublons.",
+        "En fin de séance, un message explique pourquoi aucune option n’apparaît ; le bouton de confirmation ne s’affiche pas à vide."
+      ]
+    },
+    {
+      "version": "1.0.195",
+      "displayVersion": "1.0.195",
+      "summary": [
+        "Corrige le cadrage des exercices : une seule pose s’affiche à la fois sur la séance et dans le Guide.",
+        "Le défilement peut être mis en pause. Le vélo et l’elliptique gardent une illustration fixe."
+      ]
+    },
+    {
+      "version": "1.0.194",
+      "displayVersion": "1.0.194",
+      "summary": [
+        "Pendant le repos, le bandeau du prochain exercice garde sa place, même quand il est masqué. Ajouter ou retirer une série ne décale plus les commandes.",
+        "Dans les trois listes d’exercices, l’image à gauche s’agrandit sans cocher l’exercice ; la case à droite reste visible et indépendante."
+      ]
+    },
     {
       "version": "1.0.193",
       "displayVersion": "1.0.193",

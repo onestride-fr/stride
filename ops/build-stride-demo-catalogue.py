@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stage the same catalogue UI as official; never copy official rows or keys."""
-import argparse, json, re
+import argparse, hashlib, json, re
 from pathlib import Path
 from stride_catalogue_build import catalogue_index, catalogue_script, demo_sql
 
@@ -56,7 +56,8 @@ def demo_cache(s):
     if revision:
         s=re.sub(r"const C='coach-demo2-[^']+'",f"const C='coach-demo2-v{asset_version}'",s,count=1)
         s=re.sub(r"(stride-(?:session-ui\.(?:js|css)|exercise-avatar-atlas\.js|gym-expansion\.js)\?v=)[^']+",lambda m:m[1]+asset_version,s)
-    return re.sub(r"(const C='[^']+)(')",r"\1-catalogue-5\2",s,count=1)
+    shell_hash=hashlib.sha256((a.stage/'index.html').read_bytes()).hexdigest()[:16]
+    return re.sub(r"(const C='[^']+)(')",lambda m:m[1]+'-catalogue-5-'+shell_hash+m[2],s,count=1)
 edit('sw.js',demo_cache)
 def history(s):
     h=json.loads(s)

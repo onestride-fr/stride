@@ -1,0 +1,80 @@
+{
+  "base": "078c83c813df43d396d6bcfd073520912c6c78e9",
+  "code": "6a1bb342b0aa84ffbc032480cd770a4080e3c364",
+  "allocation": {
+    "cohorts": 1152,
+    "positions": 17280,
+    "stock": "908b65cbb98e1f0e25ae6f5455ee28c57cd3d4b4dcbd549191204d68f21edbed",
+    "candidate": "375d33559cf52fd5cdf458e8a4cb0a80cb07b4eaea738e324e5e48f7644bcf26"
+  },
+  "native": [
+    {
+      "weeks": 4,
+      "focus": "upper",
+      "perEdition": 12,
+      "journalRowsPerEdition": 208,
+      "candidateDecisions": {
+        "hold": 32,
+        "reps": 6
+      }
+    },
+    {
+      "weeks": 8,
+      "focus": "upper",
+      "perEdition": 24,
+      "journalRowsPerEdition": 420,
+      "candidateDecisions": {
+        "hold": 56,
+        "reps": 20
+      }
+    },
+    {
+      "weeks": 12,
+      "focus": "upper",
+      "perEdition": 36,
+      "journalRowsPerEdition": 632,
+      "candidateDecisions": {
+        "hold": 80,
+        "reps": 34
+      }
+    }
+  ],
+  "forceCandidate": {
+    "weeks": 4,
+    "workouts": 12,
+    "journalRows": 171,
+    "decisions": {
+      "hold": 36,
+      "reps": 4
+    }
+  },
+  "resume": {
+    "fresh": [
+      [
+        "press",
+        2
+      ],
+      [
+        "press",
+        3
+      ],
+      [
+        "row",
+        2
+      ]
+    ],
+    "totals": [
+      "3 / 3 séries validées",
+      "2 / 2 séries validées"
+    ],
+    "priorHistory": 420,
+    "sets": 5,
+    "guard": true,
+    "pausedMs": 630000,
+    "workoutCompleted": true,
+    "isolatedWitness": true,
+    "coachRemoteActivated": false,
+    "nativeJSON": true,
+    "reloadVerified": true
+  }
+}
