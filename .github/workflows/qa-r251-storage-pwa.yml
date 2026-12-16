@@ -1,0 +1,52 @@
+name: QA r251 atomicité PWA hors ligne
+on:
+  push:
+    branches: ['quality/qa-r251-storage-pwa']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false playwright-core@1.56.1
+          P=demo2/tests/experiments/r251-storage
+          mkdir site
+          git archive HEAD demo2 | tar -xf - -C site
+          test "$(git hash-object site/demo2/index.html)" = e0136cd11c42208aaaeedd5354138faa34d0f947
+          cp -a site candidate
+          export EXPECTED_SOURCE_SHA256="$(sha256sum site/demo2/index.html | cut -d' ' -f1)"
+          node "$P/series.cjs" candidate/demo2/index.html --emit-index > /tmp/stride-series.html
+          python3 "$P/resume.py" /tmp/stride-series.html > /tmp/stride-resume.html
+          python3 "$P/owner.py" /tmp/stride-resume.html > candidate/demo2/index.html
+          for d in site candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$d/demo2"
+            sed -i 's/coach-demo2-/stride-demo-current-/g' "$d/demo2/sw.js"
+          done
+          sed -i 's/r251-catalogue-5/atomic-r251-local-only/' candidate/demo2/sw.js
+          sha256sum site/demo2/index.html site/demo2/sw.js candidate/demo2/index.html candidate/demo2/sw.js
+          mkdir pack
+          mv site/demo2 pack/pack-stock
+          mv candidate/demo2 pack/pack-candidate
+          export CHROME_BIN="$(command -v google-chrome)"
+          node "$P/pwa-active.cjs" pack
+      - name: Check currently served public Demo
+        run: |
+          set -euo pipefail
+          p=https://onestride-fr.github.io/stride/demo2
+          for f in BUILD_REVISION VERSION index.html sw.js; do
+            curl -fsS --retry 1 --max-time 12 -o "/tmp/qa-r251-public-${f}" "$p/${f}?quality_qa=${GITHUB_RUN_ID}"
+          done
+          cat /tmp/qa-r251-public-BUILD_REVISION /tmp/qa-r251-public-VERSION
+          sha256sum /tmp/qa-r251-public-index.html /tmp/qa-r251-public-sw.js
+          [[ "$(tr -d '\n\r' </tmp/qa-r251-public-BUILD_REVISION)" == r251 ]]
+          [[ "$(tr -d '\n\r' </tmp/qa-r251-public-VERSION)" == 1.0.198 ]]
+          printf '%s\n' '6b9a899f9b7ed7594158261112af73e97d9675c98a39fa70ccb7088594ead0bc */tmp/qa-r251-public-index.html' '33667fed4e7efa081d0db50680b13dfacaa926b409b8939a652427d64cfcb61e */tmp/qa-r251-public-sw.js' | sha256sum -c -
