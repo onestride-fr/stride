@@ -1,0 +1,40 @@
+name: QA r251 atomicité série et Journal
+on:
+  push:
+    branches: ['quality/qa-r251-storage-rebase']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false playwright-core@1.56.1
+          P=demo2/tests/experiments/r251-storage
+          mkdir site
+          git archive HEAD demo2 | tar -xf - -C site
+          test "$(git hash-object site/demo2/index.html)" = e0136cd11c42208aaaeedd5354138faa34d0f947
+          cp -a site candidate
+          export EXPECTED_SOURCE_SHA256="$(sha256sum site/demo2/index.html | cut -d' ' -f1)"
+          node "$P/series.cjs" candidate/demo2/index.html --emit-index > /tmp/stride-series.html
+          python3 "$P/resume.py" /tmp/stride-series.html > /tmp/stride-resume.html
+          python3 "$P/owner.py" /tmp/stride-resume.html > candidate/demo2/index.html
+          for d in site candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$d/demo2"
+            sed -i 's/coach-demo2-/stride-demo-current-/g' "$d/demo2/sw.js"
+          done
+          sed -i 's/r251-catalogue-5/atomic-r251-local-only/' candidate/demo2/sw.js
+          sha256sum site/demo2/index.html site/demo2/sw.js candidate/demo2/index.html candidate/demo2/sw.js
+          for x in safety progression force force-rotation complementary-phase; do node "demo2/tests/coach-$x.cjs" candidate/demo2; done
+          for x in local-consolidation resistance-experience gym-intro; do node --test "demo2/tests/coach-$x.cjs"; done
+          export CHROME_BIN="$(command -v google-chrome)"
+          node "$P/combined.cjs" site/demo2 "$(sha256sum site/demo2/index.html | cut -d' ' -f1)" stock cross real
+          node "$P/combined.cjs" candidate/demo2 "$(sha256sum candidate/demo2/index.html | cut -d' ' -f1)" fixed cross real
