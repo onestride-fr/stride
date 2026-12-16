@@ -70,7 +70,16 @@ if(!expected){
   await track.locator('.stride-avatar-frame-button').nth(await position()).tap();const full=pg.locator('#strideLargeViewer');await full.waitFor();
   await full.locator('.slv-stage').tap();const stopped=await full.locator('footer span').textContent();
   await pg.waitForTimeout(1250);assert.equal(await full.locator('footer span').textContent(),stopped);
-  await full.getByRole('button',{name:'Image suivante'}).click();assert.notEqual(await full.locator('footer span').textContent(),stopped);
+  const right=full.getByRole('button',{name:'Image suivante'});const arrow=await right.isEnabled()?right:full.getByRole('button',{name:'Image précédente'});
+  await arrow.click({timeout:2500});assert.notEqual(await full.locator('footer span').textContent(),stopped);
+  const beforeSwipe=await full.locator('footer span').textContent(),dir=await right.isEnabled()?-1:1;
+  await full.locator('.slv-stage').evaluate((el,sign)=>{
+   const b=el.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;
+   const t=(dx)=>new Touch({target:el,identifier:2,clientX:x+dx,clientY:y});
+   el.dispatchEvent(new TouchEvent('touchstart',{touches:[t(0)],bubbles:true,cancelable:true}));
+   el.dispatchEvent(new TouchEvent('touchend',{changedTouches:[t(sign*90)],bubbles:true,cancelable:true}));
+  },dir);
+  assert.notEqual(await full.locator('footer span').textContent(),beforeSwipe);
   await full.getByRole('button',{name:'Fermer',exact:true}).click();
  }
  await pg.getByRole('button',{name:/Guide/}).first().click();
