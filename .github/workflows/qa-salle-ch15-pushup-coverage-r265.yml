@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [gym, home]
+        group: [positive, gym, home]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
@@ -17,6 +17,11 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          git fetch --no-tags --depth=1 origin "$BASE"
+          mkdir -p /tmp/ch15-push-stock
+          git archive "$BASE" demo2 | tar -xf - -C /tmp/ch15-push-stock
+          (cd /tmp/ch15-push-stock/demo2 && printf 'stock\n')
           cp demo2/index.html /tmp/exact.html
           cp demo2/sw.js /tmp/exact-sw.js
           python3 ops/build-stride-demo-catalogue.py demo2
@@ -30,6 +35,12 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for fixture in $(if test "$GROUP" = gym; then echo gym-confirmed-press gym-trx-only gym-press-presumed gym-trx-presumed gym-push-restricted; else echo home-wall home-trx; fi); do
-            .venv/bin/python ops/qa/salle-ch15-pushup-coverage-r265/matrix.py demo2 "$fixture" 1
+          COUNT=1
+          if test "$GROUP" = positive; then F="gym-press-presumed"; COUNT=0
+          elif test "$GROUP" = gym; then F="gym-confirmed-press gym-trx-only gym-trx-presumed gym-push-restricted"
+          else F="home-wall home-trx"; fi
+          for fixture in $F; do
+            .venv/bin/python ops/qa/salle-ch15-pushup-coverage-r265/matrix.py /tmp/ch15-push-stock/demo2 "$fixture" "$COUNT" | tee "/tmp/$fixture-before.jsonl"
+            .venv/bin/python ops/qa/salle-ch15-pushup-coverage-r265/matrix.py demo2 "$fixture" "$COUNT" | tee "/tmp/$fixture-after.jsonl"
           done
+          python3 ops/qa/salle-ch15-pushup-coverage-r265/compare.py $F
