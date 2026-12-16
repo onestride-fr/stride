@@ -441,7 +441,7 @@ body.training:has(#app> :is(.routework:not(.stride-video-work),.routepause.strid
 body.training #app:has(> :is(.routework:not(.stride-video-work),.routepause.stride-gym-pause)){
  overscroll-behavior:none!important;
 }
-</style><script src="./stride-coach-safety.js?v=12"></script><script src="./stride-coach-weekdays.js?v=1"></script><script src="./stride-coach-aerobic.js?v=2"></script></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
+</style><script src="./stride-coach-safety.js?v=12"></script><script src="./stride-coach-weekdays.js?v=1"></script><script src="./stride-coach-aerobic.js?v=2"></script><script src="./coach-salle-exercise-variation.js?v=1"></script></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
  const root=document.documentElement,portrait=matchMedia('(orientation:portrait)');
  const short=Math.min(screen.width,screen.height),long=Math.max(screen.width,screen.height);
@@ -4346,7 +4346,27 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
     strideLowerRows.some(r=>r.k==='press'&&r.sets>=2)&&
     strideLowerRows.some(r=>r.k==='tri')&&strideQaColdFullBodyGap(p,now))
   strideLowerRows=strideLowerRows.filter(r=>r.k!=='tri');
-for(const row of strideBeginnerComplement||strideChestConfirmed||strideGlutesAlternative||strideLowerRows){
+ const prescribedRows=strideBeginnerComplement||strideChestConfirmed||strideGlutesAlternative||strideLowerRows;
+ const variationApi=window.OneStrideSalleExerciseVariation;
+ let rankedAccessory=null;
+ if(variationApi&&!strideAutoLyingCurl&&!intro&&p?.id&&p.id===d.program?.id&&!p.trial&&!p.onceKind&&
+    p.completed===d.program.completed&&!p.closed&&!d.active&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&
+    d.strideGymConfirmed&&!gyms[gymName()]?.archived&&(!p.gym||p.gym===gymName())&&
+    ['regular','advanced'].includes(d.level)&&d.strideResistanceExperience==='familiar'&&
+    !opts.futurePreview&&!opts.forceCheck&&!opts.curlShadow&&!opts.chooseTraining&&!tired&&!protectRecent&&
+    factor===1&&ready.factor===1&&event.stage==='none'&&!ext.hard&&!ext.muscles.size&&
+    !(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length&&
+    !strideRecentHealthSignal(now)&&!hardFatigue(now)){
+  const station=k=>({allowed:!!E[k]&&safeAvailable(k),confirmed:exercisePresent(k),media:!!strideMannequinEntry(k)?.images?.length,
+   pattern:movementPatterns[k],credits:muscleCredits(k),compound:strideCompound(k),timed:strideUsesEffortClock(k),
+   perSide:strideKnownUnilateral(k)||/par c[oô]t[eé]/i.test(String(E[k]?.[2]||''))});
+  rankedAccessory=variationApi.select({rows:prescribedRows,pool,allocate:allocateStrideLower,info:station,history:d.history,
+   programId:p.id,venue:gymName(),frequency:p.frequency,index:p.completed,kind,now,
+   since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal});
+  if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
+   ' varie le travail accessoire de la semaine. Tes repères, la dose et le repos restent identiques. Utilise une charge adaptée à ce mouvement.');
+ }
+for(const row of rankedAccessory?.rows||prescribedRows){
  const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?'Bloc force : séries plus courtes sur ce mouvement déjà maîtrisé. Garde une marge de 2–3 répétitions ; la charge n’est pas changée.':tired||factor<1?'Très facile, garde 4–5 répétitions en réserve.':row.techniqueHandoff?'Tu retrouves la plage de force sur cet exercice. Garde une charge maîtrisée ; aucune hausse n’est imposée.':row.techniqueGuidance?strideNormalTechniqueCue(row.k):row.techniqueIntro?'Technique d’abord : choisis une résistance maîtrisée et garde une marge. Les séries restent celles du programme.':phase.phase==='base'?'Apprends le mouvement : garde 3–4 répétitions en réserve.':'Garde 2–3 répétitions en réserve, sans dégrader la technique.';
  if(add(row.k,row.sets,row.rest,row.reps,row.minutes,intensity)){
   if(!d.active&&!opts.futurePreview&&!opts.chooseTraining&&!opts.forceCheck&&!opts.curlShadow&&!tired&&factor===1&&ready.factor===1&&event.stage==='none'){

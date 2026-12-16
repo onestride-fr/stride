@@ -1,0 +1,75 @@
+/* Salle : complementary loading of non-anchor work. No writes or dose rules. */
+(function(factory){
+ const api=Object.freeze(factory());
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ else window.OneStrideSalleExerciseVariation=api;
+})(function(){
+ const pairs=Object.freeze({
+  pec:['cableflylow','cablefly'],
+  lateral:['dblateral'],
+  rear:['facepull'],
+  curl:['hammercurl','cablecurl'],
+  tri:['cablebartri'],
+  cablecrunch:['crunch']
+ });
+ const related=Object.freeze({
+  fullA:['fullB'],fullB:['fullA'],upperA:['upperB'],upperB:['upperA'],
+  push:['push'],pull:['pull'],lowerA:['lowerB'],lowerB:['lowerA']
+ });
+ const sorted=o=>Object.entries(o||{}).sort(([a],[b])=>a.localeCompare(b));
+ const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const doseWithoutKey=({k,...dose})=>dose;
+ const station=f=>f.fromGym===f.toGym;
+ function completed(h,key,venue){
+  const n=h.originalPrescription?.[key]?.sets;
+  if(!Number.isInteger(n)||n<2||n>6||!h.originalPlan?.includes(key))return false;
+  const logs=(h.logs||[]).filter(z=>z?.k===key);
+  return new Set(logs.filter(z=>z.status==='complete'&&z.gym===venue&&['normal','easy'].includes(z.feel)&&
+   !z.durationSeconds&&Number.isInteger(z.reps)&&z.reps>0&&Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=n)
+   .map(z=>z.setNumber)).size===n;
+ }
+ function select({rows,pool,allocate,info,history,programId,venue,frequency,index,kind,now,since,health}){
+  if(!related[kind]||!programId||!venue||!Number.isInteger(frequency)||frequency<2||frequency>7||
+    !Number.isInteger(index)||index<1||index%frequency===0||!Number.isFinite(since)||!Number.isFinite(now)||
+    !Array.isArray(rows)||rows.length<3||!Array.isArray(pool)||!Array.isArray(history))return null;
+  const week=Math.floor(index/frequency)*frequency;
+  const records=history.filter(h=>h?.programId===programId&&!h.once&&!h.supplemental&&!h.isSharedWorkout);
+  const local=(h,n)=>h&&h.sessionNumber===n&&h.closureKind==='finished'&&!h.partial&&!h.shortened&&
+   h.gym===venue&&(!h.originalGym||h.originalGym===venue)&&
+   (h.resumeEvents||[]).every(f=>station(f)&&f.toGym===venue)&&!h.feedback?.stopReason&&
+   h.feedback?.fatigue!=='high'&&['normal','easy'].includes(h.feedback?.difficulty)&&health(h)===false&&
+   Number.isFinite(h.end)&&h.end<=now&&h.end>=since&&h.end>=now-21*86400000;
+  const stockKeys=rows.map(r=>r.k);
+  // Current-slot duplicates or a previously established accessory forbid a change.
+  if(records.some(h=>h.sessionNumber===index+1))return null;
+  const oldSlot=records.filter(h=>Number.isInteger(h.sessionNumber)&&h.sessionNumber>0&&h.sessionNumber<=week&&
+   (h.sessionNumber-1)%frequency===index%frequency);
+  const earlier=records.filter(h=>Number.isInteger(h.sessionNumber)&&h.sessionNumber>week&&h.sessionNumber<=index&&
+   h.end>=now-7*86400000&&related[kind].includes(h.sessionKind)&&local(h,h.sessionNumber)&&
+   records.filter(q=>q.sessionNumber===h.sessionNumber).length===1);
+  for(const old of rows.slice(1)){
+   if(!pairs[old.k]||old.sets<2||old.strideForceRole||old.strengthPhase||old.techniqueIntro||
+      old.techniqueGuidance||old.techniqueHandoff||!pool.includes(old.k))continue;
+   const source=info(old.k);
+   if(!source?.allowed||source.compound||source.timed||source.perSide)continue;
+   // Either prove that the identical loading was performed in another slot
+   // of the current week, or keep the same already established variant.
+   for(const k of pairs[old.k]){
+    const target=info(k);
+    if(stockKeys.includes(k)||!target?.allowed||target.compound||target.timed||target.perSide||
+      !target.media||!target.confirmed||source.pattern!==target.pattern||!equal(sorted(source.credits),sorted(target.credits)))continue;
+    const retained=oldSlot.length>0&&oldSlot.every(h=>h.originalPlan?.includes(k)&&!h.originalPlan.includes(old.k));
+    const last=oldSlot.find(h=>h.sessionNumber===index+1-frequency);
+    if(oldSlot.length&&(!retained||!local(last,index+1-frequency)||!completed(last,k,venue)))continue;
+    if(!retained&&!earlier.some(h=>completed(h,old.k,venue)&&!h.originalPlan.includes(k)))continue;
+    const alternate=allocate(pool.filter(x=>x!==k).map(x=>x===old.k?k:x));
+    const expected=stockKeys.map(x=>x===old.k?k:x);
+    if(!Array.isArray(alternate)||!equal(alternate.map(x=>x.k),expected)||
+       alternate.some((x,i)=>!equal(doseWithoutKey(x),doseWithoutKey(rows[i]))))continue;
+    return {rows:alternate,key:k,replaces:old.k};
+   }
+  }
+  return null;
+ }
+ return {select};
+});

@@ -1,0 +1,57 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {select}=require('../coach-salle-exercise-variation.js');
+const now=1700000000000;
+const row=k=>({k,sets:2,reps:'10–15',rest:90,minutes:4});
+function fixture(){
+ const info=k=>({allowed:true,confirmed:true,media:true,pattern:'curl',credits:{biceps:1}});
+ const rows=['lat','curl','tri'].map(row);
+ const witness={programId:'p',gym:'g',sessionNumber:1,sessionKind:'upperA',
+  originalPlan:['row','curl'],originalPrescription:{curl:{sets:2}},
+  end:now-86400000,closureKind:'finished',feedback:{difficulty:'normal'},
+  logs:[1,2].map(setNumber=>({k:'curl',gym:'g',status:'complete',feel:'normal',reps:12,setNumber}))};
+ return {rows,pool:rows.map(r=>r.k),allocate:ks=>ks.map(row),info,history:[witness],
+  programId:'p',venue:'g',frequency:3,index:2,kind:'upperB',now,since:now-7*86400000,health:()=>false};
+}
+const cases=[
+ ['confirmed complement changes one slot, not the dose',()=>{},'hammercurl'],
+ ['presumed not confirmed',x=>{x.info=k=>({allowed:true,confirmed:false,media:true,pattern:'curl',credits:{biceps:1}})},null],
+ ['old anchor unchanged',x=>x.rows.unshift(x.rows.splice(1,1)[0]),null],
+ ['candidate unavailable',x=>{x.info=k=>({allowed:k==='curl',confirmed:true,media:true,pattern:'curl',credits:{biceps:1}})},null],
+ ['no visuals',x=>{x.info=k=>({allowed:true,confirmed:true,media:false,pattern:'curl',credits:{biceps:1}})},null],
+ ['new target credit leak',x=>{x.info=k=>({allowed:true,confirmed:true,media:true,pattern:'curl',credits:{biceps:1,shoulders:k==='curl'?0:1}})},null],
+ ['time changed by allocator',x=>{x.allocate=ks=>ks.map(k=>({...row(k),minutes:5}))},null],
+ ['candidate introduced a different order',x=>{x.allocate=ks=>ks.map(row).reverse()},null],
+ ['no past exposure',x=>{x.history=[]},null],
+ ['invalid proof with duplicate series',x=>{x.history[0].logs[1].setNumber=1},null],
+ ['unregistered exercise in original plan',x=>{x.history[0].originalPlan=['row']},null],
+ ['two alternate versions of same archived session',x=>{x.history.push(structuredClone(x.history[0]))},null],
+ ['different venue',x=>{x.history[0].gym='other'},null],
+ ['resumed at another venue',x=>{x.history[0].resumeEvents=[{fromGym:'other',toGym:'g'}]},null],
+ ['health stop',x=>{x.health=()=>true},null],
+ ['partial session',x=>{x.history[0].partial=true},null],
+ ['earlier full day not the paired role',x=>{x.history[0].sessionKind='lowerA'},null],
+ ['goal changed since session',x=>{x.since=x.now},null],
+ ['already recorded same position',x=>{x.history.push({...x.history[0],sessionNumber:3})},null],
+ ['skip established slot after week change',x=>{
+   x.index=5;
+   x.history.push({...x.history[0],sessionNumber:4,end:x.now-86400000});
+   x.history.push({...x.history[0],sessionNumber:3,sessionKind:'upperB',end:x.now-7*86400000});
+ },null],
+ ['retain the same successful complementary exercise next week',x=>{
+   x.index=5;
+   const h=x.history[0],k='hammercurl';
+   x.history.push({...h,sessionNumber:3,sessionKind:'upperB',originalPlan:['lat',k],
+    originalPrescription:{[k]:{sets:2}},logs:h.logs.map(z=>({...z,k}))});
+ },'hammercurl'],
+ ['first slot no change',x=>{x.index=0},null],
+ ['force row not changed',x=>{x.rows[1].strideForceRole='technique'},null],
+ ['duplicate candidate in baseline excluded',x=>{x.rows.push(row('hammercurl'),row('cablecurl'))},null]
+];
+for(const [name,mutate,wanted] of cases){
+ const x=fixture();mutate(x);const before=JSON.stringify(x);const decision=select(x);
+ assert.equal(decision?.key??null,wanted,name);
+ if(decision){assert.notEqual(decision.rows,x.rows);assert.deepEqual(decision.rows.map(r=>({...r,k:r.k===wanted?'curl':r.k})),x.rows);}
+ assert.equal(JSON.stringify(x),before,'immutable '+name);
+}
+console.log('PASS '+cases.length+' conservative exercise variety contracts');
