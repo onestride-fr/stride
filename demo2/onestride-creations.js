@@ -247,16 +247,16 @@ function nextSlot(plan){
  }
  return null;
 }
-function plansMarkup(){
+function plansMarkup(actions){
  return (d.manualPlans||[]).map((plan,i)=>{
   const pending=nextSlot(plan),count=plan.weeks.flat().length;
-  return '<section><small>Programme manuel · '+plan.weeks.length+' semaine(s)</small><h3>'+esc(plan.name)+'</h3>'+
+  return '<section data-creation="'+plan.id+'"><small>Programme manuel · '+plan.weeks.length+' semaine(s)</small><h3>'+esc(plan.name)+'</h3>'+
    '<progress max="'+count+'" value="'+(pending?.slot??count)+'"></progress>'+
    (pending?'<p>Semaine '+(pending.week+1)+' · '+esc(pending.model.draft.title)+' · '+esc(pending.model.venueRef)+'</p>'+
     '<button data-op="continue" data-i="'+i+'">Lancer l’étape '+(pending.slot+1)+' / '+count+'</button>':'<p>Programme terminé</p>')+
    '<details><summary>Voir les semaines</summary>'+plan.weeks.map((week,n)=>'<p>S'+(n+1)+' · '+week.map(k=>{
     const m=plan.registry.models.find(x=>x.id===k);return esc(m.draft.title)+' ('+esc(m.venueRef)+')';
-   }).join(' → ')+'</p>').join('')+'</details></section>';
+   }).join(' → ')+'</p>').join('')+'</details>'+actions(plan,i,'program')+'</section>';
  }).join('');
 }
 function open(){guard(()=>{
@@ -296,12 +296,38 @@ function open(){guard(()=>{
   launch(owner,model,context);
   box.close();document.getElementById('goaldialog')?.remove();show('train');
  }
+ function actions(item,i,type){
+  const favorite=d.manualFavorites?.includes(item.id);
+  return '<button data-op="favorite" data-type="'+type+'" data-i="'+i+'" aria-pressed="'+!!favorite+'">'+
+   (favorite?'★ Retirer des favoris':'☆ Favori')+'</button>'+
+   '<button data-op="duplicate" data-type="'+type+'" data-i="'+i+'">Dupliquer</button>';
+ }
+ function filterList(){
+  const query=norm(box.querySelector('#libraryQuery').value);
+  const only=box.querySelector('#onlyFavorites').checked;
+  let visible=0;
+  for(const card of box.querySelectorAll('[data-creation]')){
+   card.hidden=!norm(card.innerText||card.textContent).includes(query)||
+    (only&&!d.manualFavorites?.includes(card.dataset.creation));
+   if(!card.hidden)visible++;
+  }
+  box.querySelector('#emptyLibrary').hidden=visible>0;
+ }
+ function duplicatePlan(plan){
+  const copy=structuredClone(plan);
+  copy.id=crypto.randomUUID();copy.name=('Copie · '+plan.name).slice(0,80);
+  const plans=[...structuredClone(d.manualPlans||[]),copy];
+  validatePlans(plans,owner);persist({...d,manualPlans:plans});db=library(owner,d);list();
+ }
  function list(){
   draft=null;
   box.innerHTML='<h2>Mes créations</h2><p>'+esc(d.gym)+' · Sur cet appareil</p><button class="primary" data-op="new">Créer une séance</button>'+
-   (registry.models.length?'<button data-op="plan">Créer un programme</button>':'')+plansMarkup()+
-   registry.models.map((m,i)=>'<section><h3>'+esc(m.draft.title)+'</h3><p>'+esc(m.venueRef)+' · '+m.draft.exercises.length+' exercice(s)</p>'+
-   '<button data-op="edit" data-i="'+i+'">Modifier</button><button data-op="start" data-i="'+i+'">Lancer</button></section>').join('')+
+   (registry.models.length?'<button data-op="plan">Créer un programme</button>':'')+
+   '<input type="search" id="libraryQuery" placeholder="Rechercher dans mes créations">'+
+   '<label><input type="checkbox" id="onlyFavorites" style="width:auto"> Mes favoris</label>'+
+   '<p id="emptyLibrary" hidden>Aucune création trouvée.</p>'+plansMarkup(actions)+
+   registry.models.map((m,i)=>'<section data-creation="'+m.id+'"><h3>'+esc(m.draft.title)+'</h3><p>'+esc(m.venueRef)+' · '+m.draft.exercises.length+' exercice(s)</p>'+
+   '<button data-op="edit" data-i="'+i+'">Modifier</button><button data-op="start" data-i="'+i+'">Lancer</button>'+actions(m,i,'session')+'</section>').join('')+
    '<button data-op="close">Retour aux objectifs</button>';
  }
  function options(){
@@ -324,6 +350,7 @@ function open(){guard(()=>{
  }
  box.oninput=e=>{
   const t=e.target;
+  if(t.id==='libraryQuery'||t.id==='onlyFavorites')return filterList();
   if(t.id==='lookup')return options();
   if(t.id==='rounds')draft.rounds=t.valueAsNumber;
   if(t.id==='manualName')draft.title=t.value;
@@ -353,6 +380,24 @@ function open(){guard(()=>{
   if(op==='close')return box.close();
   if(op==='back')return list();
   check(owner);
+  if(op==='favorite'||op==='duplicate'){
+   const program=t.dataset.type==='program',item=program?d.manualPlans[i]:m;
+   if(op==='favorite'){
+    const favorites=new Set(d.manualFavorites||[]);
+    if(!favorites.delete(item.id))favorites.add(item.id);
+    persist({...d,manualFavorites:[...favorites]});db=library(owner,d);
+    const query=box.querySelector('#libraryQuery').value,only=box.querySelector('#onlyFavorites').checked;
+    list();box.querySelector('#libraryQuery').value=query;box.querySelector('#onlyFavorites').checked=only;
+    return filterList();
+   }
+   if(program)return duplicatePlan(item);
+   venue=d.gym;
+   if(item.venueRef!==venue&&!confirm('Créer une copie pour '+venue+' ? Vérifie les mouvements et les charges.'))return;
+   id=crypto.randomUUID();draft=structuredClone(item.draft);
+   draft.title=('Copie · '+draft.title).slice(0,80);
+   for(const x of draft.exercises)x.occurrence=crypto.randomUUID();
+   return edit();
+  }
   if(op==='plan')return planEditor();
   if(op==='week')return addWeek();
   if(op==='slot'){
@@ -552,6 +597,7 @@ function snapshot(owner,data){
  return registry.models.length?{...data,manualLibrary:registry}:data;
 }
 function rebind(data,owner){
+ if(data.manualFavorites&&(!Array.isArray(data.manualFavorites)||!data.manualFavorites.every(id)))fail('invalid');
  if(data.manualPlans)validatePlans(data.manualPlans,owner);
  if(data.manualLibrary){
   data.manualLibrary=library(owner,data).decode(JSON.stringify({...data.manualLibrary,owner}));

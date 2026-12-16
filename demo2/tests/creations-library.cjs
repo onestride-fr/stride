@@ -27,7 +27,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await p.fill('[data-key=kg]',k==='press'?'18':'0');
   await p.locator('#creations [type=submit]').click();
  };
- const home=async()=>{await op('close');await ev("document.querySelector('#goaldialog')?.remove();show('home')")};
+ const home=async()=>{await op('close');await p.waitForFunction('!history.state?.creations');await ev("document.querySelector('#goaldialog')?.remove();show('home')")};
  const program=await ev('JSON.stringify(d.program)');
  await create('Salle A','press');await home();
  await venue('Maison');await create('Maison B','bird');
@@ -49,6 +49,29 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await open();await p.getByText('Programme terminé',{exact:true}).waitFor();
  assert.deepEqual(await ev('d.history.map(x=>[x.gym,x.manualWeek])'),[['QA',1],['Maison',2]]);
  console.log('2 semaines, lieu incompatible refusé, Salle puis Maison, Journal et Coach OK');
+ const libraryAction=(op,i=0)=>p.locator('[data-type=session][data-op="'+op+'"][data-i="'+i+'"]').click();
+ await libraryAction('favorite',1);
+ await p.check('#onlyFavorites');
+ assert.equal(await p.locator('[data-creation]:visible').count(),1);
+ await libraryAction('duplicate',1);
+ await p.fill('#manualName','Copie maison');await p.fill('[data-key=reps]','15');
+ await p.locator('#creations [type=submit]').click();
+ await p.fill('#libraryQuery','copie maison');
+ assert.equal(await p.locator('[data-creation]:visible').count(),1);
+ await p.fill('#libraryQuery','');
+ await p.locator('[data-op=duplicate][data-type=program]').click();
+ assert.equal(await ev('d.manualPlans.length'),2);
+ assert.equal(await ev('d.manualPlans[0].id!==d.manualPlans[1].id'),true);
+ assert.equal(await p.locator('[data-op=continue]').count(),1);
+ await home();await p.reload();await ev("show('home')");await open();
+ await p.check('#onlyFavorites');
+ assert.equal(await p.locator('[data-creation]:visible h3').innerText(),'Maison B');
+ await p.uncheck('#onlyFavorites');
+ const models=await ev("JSON.parse(localStorage.getItem('onestride.manual.templates.v1:qa')).models");
+ assert.equal(models[1].draft.exercises[0].series[0].reps,10);
+ assert.equal(models[2].draft.exercises[0].series[0].reps,15);
+ assert.notEqual(models[1].draft.exercises[0].occurrence,models[2].draft.exercises[0].occurrence);
+ console.log('favoris après recharge, recherche, copies de séance et programme indépendantes OK');
  assert.deepEqual(errors,[]);
  }catch(e){await dump();throw e}
  }finally{await browser.close()}
