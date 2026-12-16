@@ -2109,7 +2109,9 @@ function strideShortWeekPair(p,kind,mins,now,pool,stock,allocate){
  // Give the complementary region the allowance of a single non-priority slot,
  // rather than accepting a bonus series or dropping it because of that bonus.
  for(const k of possible)for(const replaced of stock.filter(r=>r.k!==anchor.k&&!direct(r.k,protectedGoal)&&r.sets>=2)){
-  const keep=stock.filter(r=>r.k!==replaced.k);
+  const keep=stock.filter(r=>r.k!==replaced.k),displaced=muscleFor(replaced.k);
+  // A global goal must not lose its only direct exposure to another region.
+  if(displaced&&!keep.some(r=>muscleFor(r.k)===displaced)&&logs.filter(z=>muscleFor(z.k)===displaced).length<2)continue;
   const order=[anchor.k,k,...pool.filter(x=>x!==anchor.k&&x!==k&&x!==replaced.k)];
   const next=allocate(order,{[k]:replaced.sets});
   const added=next.find(r=>r.k===k);

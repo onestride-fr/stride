@@ -30,5 +30,9 @@
   [
     "+strideSessionIntent(p,spec)+(shortSummary?",
     "+strideSessionIntent(p,spec)+(spec.strideShortWeekMessage?'<p data-stride-short-week-message>'+esc(spec.strideShortWeekMessage)+'</p>':'')+(shortSummary?"
+  ],
+  [
+    "  const keep=stock.filter(r=>r.k!==replaced.k);\n  const order=[anchor.k,k,...pool.filter(x=>x!==anchor.k&&x!==k&&x!==replaced.k)];",
+    "  const keep=stock.filter(r=>r.k!==replaced.k),displaced=muscleFor(replaced.k);\n  // A global goal must not lose its only direct exposure to another region.\n  if(displaced&&!keep.some(r=>muscleFor(r.k)===displaced)&&logs.filter(z=>muscleFor(z.k)===displaced).length<2)continue;\n  const order=[anchor.k,k,...pool.filter(x=>x!==anchor.k&&x!==k&&x!==replaced.k)];"
   ]
 ]
