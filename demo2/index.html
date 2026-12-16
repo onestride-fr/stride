@@ -4365,8 +4365,12 @@ function strideCycleSample(attempt,key,dose,gym,program,recovering,extra){
 // These additional supports are fixed bilateral machines. A generic equipment
 // match is not evidence that the athlete trained on the same station.
 const strideCycleAdditionalFixedStations=new Set(['incline','highrow','lowrow','pec','legext','lyingham','seatedcalf','abduct']);
+// These accessory keys identify fixed machines only when the gym confirms
+// the exact key. Do not equate a generic support or related movement.
+const strideCycleFixedAccessoryStations=new Set(['curl','lateral','rear']);
 function strideCycleTargetForRow(p,row,now){
- const k=row.k,gym=gymName(),expanded=strideCycleAdditionalFixedStations.has(k);
+ const k=row.k,gym=gymName(),accessory=strideCycleFixedAccessoryStations.has(k),
+  expanded=accessory||strideCycleAdditionalFixedStations.has(k);
  if(!p.id||p.onceKind||p.trial||!['strength','muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus)||
     (!['press','row','leg','lat','ham','shoulder','hip'].includes(k)&&!expanded)||!d.strideGymConfirmed||!exercisePresent(k)||
     strideJunior()||strideAtHome()||!(strideAge()>=18)||row.strideForceRole||row.strengthPhase||
@@ -4390,7 +4394,11 @@ function strideCycleTargetForRow(p,row,now){
  }
  const restricted=(d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length;
  if(restricted||p.gym&&p.gym!==gym||strideRecentHealthSignal(now))return {action:'hold',reason:'reference'};
- return strideCycleWorkTarget({attempts,extras,key:k,dose:row,gym,program:p,now,phase:cyclePhase(p).phase,decision});
+ const target=strideCycleWorkTarget({attempts,extras,key:k,dose:row,gym,program:p,now,phase:cyclePhase(p).phase,decision});
+ // The ordinary Guide still explains plateaus, re-entry and recovery for
+ // accessories. Only actionable, strictly comparable progress joins the
+ // weekly suggestion budget; no programmed dose or old cycle is modified.
+ return accessory&&!['load','reps'].includes(target.action)?null:target;
 }
 function strideCycleLiveTarget(a,p,k,dose,now){
  const target=dose.cycleTarget;

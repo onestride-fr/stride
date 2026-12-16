@@ -1,0 +1,53 @@
+name: CH17 Salle - machines accessoires sur deux cycles
+on:
+  push:
+    branches: [coach/qa-r265-ch17-fixed-accessories]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {focus: arms, key: curl, variant: switch}
+          - {focus: shoulders, key: lateral, variant: same}
+          - {focus: shoulders, key: rear, variant: switch}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - run: python3 -m pip install playwright==1.51.0
+      - name: A/B natif - aperçu, lancement, changement de cycle, reprise, Journal
+        env:
+          FOCUS: ${{ matrix.focus }}
+          KEY: ${{ matrix.key }}
+          VARIANT: ${{ matrix.variant }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=d0f4d997580efefc77729410f699080b1b9c9299
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          git diff --exit-code "$BASE" -- animation-lab ops/stride-official-source.txt ops/stride-official-version.txt demo2/sw.js demo2/stride-session-ui.js
+          DIR=ops/qa/coach-ch17-fixed-accessories-r265
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          mkdir -p /tmp/ch17control
+          git archive "$BASE" demo2 | tar -xf - -C /tmp/ch17control
+          python3 -u "$DIR/native.py" /tmp/ch17control/demo2 "$FOCUS" 0 4 "$KEY" "$VARIANT" | tee /tmp/ch17control.jsonl
+          python3 -u "$DIR/native.py" demo2 "$FOCUS" 1 4 "$KEY" "$VARIANT" | tee /tmp/ch17candidate.jsonl
+          python3 - "$KEY" /tmp/ch17control.jsonl /tmp/ch17candidate.jsonl <<'PY'
+          import json,sys
+          def data(f):
+              return [obj for line in open(f) if (obj:=json.loads(line)).get('session')]
+          a,b=map(data,sys.argv[2:])
+          assert len(a)==len(b)==24
+          props=('scenario','cycle','session','kind','plan','dose','sets')
+          for x,y in zip(a,b):
+              assert all(x[k]==y[k] for k in props),[x['session'],[k for k in props if x[k]!=y[k]]]
+              others=lambda z:{k:v for k,v in z['targets'].items() if k!=sys.argv[1]}
+              assert others(x)==others(y),[x['session'],others(x),others(y)]
+          print('48 clôtures fictives A/B, 24 paires identiques en prescription et cibles des autres exercices')
+          PY
