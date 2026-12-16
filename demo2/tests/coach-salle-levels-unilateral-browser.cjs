@@ -56,6 +56,16 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
     await page.goto(origin+'/'+side+'/',{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>typeof strideUpcomingSession==='function'&&Boolean(window.OneStrideCoachResistanceExperience));
     await page.evaluate(seed,config);
+    if(config.activeSnapshot){
+     const prior=await page.evaluate(()=>({active:JSON.stringify(d.active),history:JSON.stringify(d.history),other:JSON.stringify(profiles.items.other)}));
+     await page.locator('.routelaunch').getByRole('button',{name:'Reprendre →',exact:true}).click();
+     await page.waitForFunction(()=>d.active!==null&&page==='train');
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.waitForFunction(()=>d.active!==null);
+     const after=await page.evaluate(()=>({active:JSON.stringify(d.active),history:JSON.stringify(d.history),other:JSON.stringify(profiles.items.other)}));
+     assert.deepEqual(after,prior,'a stored older session must be preserved byte for byte');
+     return {oldActive:true};
+    }
     const before=await page.evaluate(()=>({history:JSON.stringify(d.history),other:JSON.stringify(profiles.items.other),program:JSON.stringify(d.program)}));
     await page.getByRole('button',{name:'Parcours',exact:false}).first().click();
     await page.getByRole('button',{name:'Voir et organiser les exercices'}).click();
@@ -91,23 +101,50 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
     await page.waitForFunction(()=>d.active!==null);
     const restored=await page.evaluate(()=>({plan:d.active.plan,details:d.active.originalPrescription,history:JSON.stringify(d.history),other:JSON.stringify(profiles.items.other)}));
     assert.deepEqual(restored,{plan:active.plan,details:active.details,history:before.history,other:before.other});
-    return chosen;
+    return {...chosen,savedActive:await page.evaluate(()=>structuredClone(d.active))};
    } finally {await context.close();}
   }
   for(const key of ['dbrow','cableone','stepup']){
-   const base={exp:'new',sports:3,duration:90,key};
-   const [novice,familiar,returning]=await Promise.all([
-    visit('stock',base),visit('stock',{...base,exp:'familiar'},undefined,false),visit('stock',{...base,exp:'returning'},undefined,false)
+   const base={exp:'new',sports:3,duration:90,key},landscape={width:844,height:390};
+   const [before,novice,familiar,returning,three,two,short,shortStock,absent,restricted,known,wrongUnit,otherGym,ambiguous]=await Promise.all([
+    visit('stock',base),visit('candidate',base),visit('candidate',{...base,exp:'familiar'},undefined,false),
+    visit('candidate',{...base,exp:'returning'},undefined,false),
+    visit('candidate',{...base,preferences:'three'},undefined,false),
+    visit('candidate',{...base,preferences:'two',level:'beginner'},undefined,false),
+    visit('candidate',{...base,duration:30},landscape),visit('stock',{...base,duration:30},landscape),
+    visit('candidate',{...base,material:true},undefined,false),
+    visit('candidate',{...base,restricted:true},undefined,false),
+    visit('candidate',{...base,historyMode:'known'},undefined,false),
+    visit('candidate',{...base,historyMode:'wrong-unit'},undefined,false),
+    visit('candidate',{...base,historyMode:'different-gym'},undefined,false),
+    visit('candidate',{...base,ambiguous:true},undefined,false)
    ]);
-   assert(novice.details[key],JSON.stringify(novice.plan));
-   assert(familiar.details[key],JSON.stringify(familiar.plan));
-   assert(returning.details[key],JSON.stringify(returning.plan));
-   console.log(JSON.stringify({key,novice:novice.details[key],familiar:familiar.details[key],returning:returning.details[key],selected:novice.plan,estimate:novice.est}));
-   assert.equal(novice.details[key].reps,'8–10 par côté');
-   assert.deepEqual(novice.details[key],familiar.details[key]);
-   assert.deepEqual(novice.details[key],returning.details[key]);
-   assert(!novice.details[key].techniqueGuidance);
+   assert.deepEqual(before.plan,novice.plan,'learning never redistributes the program');
+   const b=before.details[key],v=novice.details[key],r=returning.details[key];
+   console.log(JSON.stringify({key,stock:b,novice:v,returning:r,familiar:familiar.details[key],preferredThree:three.details[key],
+     preferredTwoBeginner:two.details[key],oldSameGym:known.details[key],oldWrongUnit:wrongUnit.details[key],oldOther:otherGym.details[key],
+     oldUnknown:ambiguous.details[key],short:{stock:shortStock.est,candidate:short.est},plan:novice.plan}));
+   assert(b&&v&&r,'native plan must choose this movement');
+   for(const k of [v,r]){
+    assert.equal(k.reps,'8–10 par côté');
+    assert.equal(k.sets,Math.min(2,b.sets));
+    assert.equal(k.rest,120);
+    assert.equal(k.techniqueGuidance,true);
+    assert.match(k.intensity,/Technique d’abord/);
+   }
+   assert.deepEqual(familiar.details[key],b);
+   assert.equal(three.details[key].sets,b.sets,'explicit three preference preserves, does not create, series');
+   assert(two.details[key].sets<=2,'beginner preference two respected');
+   assert.equal(known.details[key].techniqueGuidance,undefined,'same-station side-coded observations count');
+   assert.equal(wrongUnit.details[key].techniqueGuidance,true,'a bilateral dose is not right/left mastery');
+   assert.equal(otherGym.details[key].techniqueGuidance,true,'a different gym is not evidence');
+   assert.equal(ambiguous.details[key].techniqueGuidance,undefined,'partial old prescriptions not inferred');
+   assert.deepEqual(short.plan,shortStock.plan);
+   assert(short.est<=30&&shortStock.est<=30);
+   assert(!absent.plan.includes(key));
+   if(key!=='stepup')assert(!restricted.plan.includes(key));
+   assert((await visit('candidate',{...base,activeSnapshot:before.savedActive})).oldActive);
   }
-  console.log('Three safe unilateral movement fixtures use the same r264 chapter 14 dose despite an explicit declaration.');
+  console.log('PASS three movement-specific comparisons and three stock sessions resumed unchanged under candidate.');
  }finally{await browser?.close();server.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

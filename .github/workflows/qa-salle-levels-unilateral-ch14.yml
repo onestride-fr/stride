@@ -23,4 +23,7 @@ jobs:
           test -x "$CHROME_BIN"
           "$CHROME_BIN" --version
           test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
+          node --test demo2/tests/coach-resistance-experience.cjs demo2/tests/coach-salle-levels-ch14.cjs demo2/tests/coach-salle-levels-unilateral.cjs
+          node demo2/tests/coach-end-bonus-advisory.cjs
+          node demo2/tests/coach-series-target.cjs
           node demo2/tests/coach-salle-levels-unilateral-browser.cjs
