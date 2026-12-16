@@ -62,11 +62,43 @@ def validate(page,value):
  page.locator('#strideWorkSetAction').click()
 def visible(page,state):
  page.wait_for_function('state=>document.visibilityState===state',arg=state,polling=100,timeout=5000)
+def switch_tab_x11():
+ # Real browser chrome shortcut, not a document event or visibility mock.
+ import ctypes as c
+ x=c.CDLL('libX11.so.6'); xt=c.CDLL('libXtst.so.6')
+ win=c.c_ulong; ptr=c.c_void_p
+ x.XOpenDisplay.argtypes=[c.c_char_p];x.XOpenDisplay.restype=ptr
+ x.XDefaultRootWindow.argtypes=[ptr];x.XDefaultRootWindow.restype=win
+ x.XQueryTree.argtypes=[ptr,win,c.POINTER(win),c.POINTER(win),c.POINTER(c.POINTER(win)),c.POINTER(c.c_uint)]
+ x.XFetchName.argtypes=[ptr,win,c.POINTER(c.c_char_p)]
+ x.XSetInputFocus.argtypes=[ptr,win,c.c_int,c.c_ulong]
+ x.XRaiseWindow.argtypes=[ptr,win]
+ x.XKeysymToKeycode.argtypes=[ptr,c.c_ulong];x.XKeysymToKeycode.restype=c.c_uint
+ xt.XTestFakeKeyEvent.argtypes=[ptr,c.c_uint,c.c_int,c.c_ulong]
+ x.XSync.argtypes=[ptr,c.c_int];x.XFree.argtypes=[ptr];x.XCloseDisplay.argtypes=[ptr]
+ display=x.XOpenDisplay(None);assert display
+ root=x.XDefaultRootWindow(display);returned=win();parent=win();children=c.POINTER(win)();count=c.c_uint()
+ assert x.XQueryTree(display,root,c.byref(returned),c.byref(parent),c.byref(children),c.byref(count))
+ candidates=[]
+ for i in range(count.value):
+  name=c.c_char_p()
+  if x.XFetchName(display,children[i],c.byref(name)) and name.value:
+   n=name.value.decode(errors='replace'); x.XFree(name)
+   if 'Chrome' in n or 'Chromium' in n:candidates.append((children[i],n))
+ x.XFree(children)
+ print('X11 window candidates',candidates,flush=True)
+ assert len(candidates)==1,candidates
+ window=candidates[0][0]
+ x.XRaiseWindow(display,window);x.XSetInputFocus(display,window,2,0);x.XSync(display,0)
+ control=x.XKeysymToKeycode(display,0xffe3);tab=x.XKeysymToKeycode(display,0xff09)
+ for code,down in [(control,1),(tab,1),(tab,0),(control,0)]:
+  assert xt.XTestFakeKeyEvent(display,code,down,0)
+ x.XSync(display,0);x.XCloseDisplay(display)
 def native_clock_check(page):
  assert page.evaluate("""async()=>{const a=Date.now(),b=performance.now();await new Promise(r=>setTimeout(r,80));const w=Date.now()-a,m=performance.now()-b;return w>=65&&m>=65&&Math.abs(w-m)<20;}""")
 try:
  with sync_playwright() as p:
-  b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],headless=False,ignore_default_args=['--disable-backgrounding-occluded-windows','--disable-background-timer-throttling','--disable-renderer-backgrounding'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage'])
+  b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],headless=False,ignore_default_args=['--disable-backgrounding-occluded-windows','--disable-background-timer-throttling','--disable-renderer-backgrounding'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--ozone-platform=x11'])
   print('Chromium',b.version,flush=True)
   for mode in ('visible','reload','hidden'):
    ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
@@ -92,9 +124,14 @@ try:
     wid1=cdp1.send('Browser.getWindowForTarget')['windowId'];wid2=cdp2.send('Browser.getWindowForTarget')['windowId']
     print('browser windows',wid1,wid2, 'visibility',page.evaluate('document.visibilityState'),other.evaluate('document.visibilityState'),flush=True)
     assert wid1==wid2,(wid1,wid2)
+    # Browser automation may leave both documents visible; use the actual tab strip.
+    if page.evaluate('document.visibilityState')=='visible':
+     switch_tab_x11();time.sleep(.4)
+    if page.evaluate('document.visibilityState')=='visible':
+     switch_tab_x11();time.sleep(.4)
     visible(other,'visible');visible(page,'hidden')
     time.sleep(2.2)
-    page.bring_to_front();visible(page,'visible')
+    switch_tab_x11();visible(page,'visible')
     states=page.evaluate('qaVisibility')
     assert states[-2:]==['hidden','visible'],states
    elif mode=='reload':
