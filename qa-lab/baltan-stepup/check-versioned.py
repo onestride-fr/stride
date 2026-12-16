@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright,expect
 here=Path(__file__).resolve().parent
 repo=here.parents[1]
 target='amber-h-stepup-floor-r2.webp'
-expected_sha='15bdf7100f30f529d973dbc0de6f261788fe0b7c87614dedb91ecd2bba7cf724'
+expected_sha='15bdf7100f30f529d973dbc0de6f261788fe0b7c87614dedb91ecd2bba7cf720'
 base='6b9c4105335dcebd029133f4505055f3fd91504f'
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 source=repo/'animation-lab'; src=source/'exercise-images'
