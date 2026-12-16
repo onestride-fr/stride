@@ -1,0 +1,18 @@
+# Contrat d’admission : lecteur avant producteur biset
+
+**HOLD : aucun producteur activable.** Seul le stop canonique effectivement sauvegardé est rétrocompatible avec le lecteur stock. Si l’écriture canonique échoue mais que le reçu v1 reste durable, le lecteur stock ne le connaît pas. Son `profileKey` est lu au lancement, le marqueur d’interruption canonique doit faire partie du `skipEvents` de l’actif partiel; la migration legacy n’écrase pas la clé cible existante. Ne pas retirer, renommer ou vider cette clé, ne pas détourner un ancien état douleur, et ne pas bloquer la récupération ordinaire.
+
+| Paquet | Reçu seul, ouverture réelle hors ligne | Suite attendue |
+|---|---|---|
+| Stock public r253 `83cf5fa25f8ee17d2749db8a1d8ac7fcc85d311f`, HTML `b571e7b55de23237a45f5737044baf5b73c107cc34d01356ba45dc21bad3703a`, SW `d6e5eeee91242ea9d986694ab5bad3fd411855ebe1f3c65b41a8399bec9a31ae` | Contre-exemple natif [49725822496 / 153179968332](https://github.com/onestride-fr/stride/actions/runs/49725822496/job/153179968332) : Reprendre ouvre A2 alors que le reçu subsiste. | Jamais destination de repli après activation. |
+| Lecteur autonome `10955f99689493e06b9f4a0c70b8889a963534eb`, HTML `662feb40bffb979bb4062f29fe7fc890e249db744c3770a1d554c07b4ab348ca`, SW `71ac8a85b265bd99d64ed23b77b104ad23953157360e03e43a5115dbf102a9b7` | [49729565778](https://github.com/onestride-fr/stride/actions/runs/49729565778) : attestation paquet, isolation de profil/tentative, reçu invalide ou absent sans faux blocage, série classique normale. | Avec reçu valide : avertissement spécifique, Accueil et Journal, aucune poursuite ni mutation de l’actif. |
+| Producteur local + lecteur précédent | [49734359750](https://github.com/onestride-fr/stride/actions/runs/49734359750) + [49734575601](https://github.com/onestride-fr/stride/actions/runs/49734575601) : vrais clics douleur/malaise, reprise hors ligne des deux paquets puis réessai sans travail ajouté. | Une archive partielle, zéro crédit de programme, preuve du mouvement perdue en fermant le document traitée sans déduire une douleur machine. |
+| Idem avec clavier lecteur | [49738033222](https://github.com/onestride-fr/stride/actions/runs/49738033222) sur `ba47d4cd7c82f0319aa4a9ca430f1fdade3a83f8` | Ordre Tab voulu : Retour à l’accueil, Ouvrir le Journal. Le test exige la même valeur canonique de part et d’autre. |
+
+## Déploiement ordonné à retenir (non réalisé)
+
+1. Remplacer d’abord le lecteur classique seul : garde de reçu étroite, sans producteur ni changement de programmation. Vérifier publication HTTPS, rechargement avec cache chaud/contrôleur réellement actif, navigation froide et hors ligne, vieux partiels, vrai signal douleur et lecture sans reçu. Constituer une liste de replis dont la compatibilité est prouvée par les octets, pas une plage de numéros.
+2. Conditionner toute activation producteur à cette chaîne d’admission, dont le repli testé de la version courante. Lors d’un rollback, refaire un build de la version du lecteur compatible et interdire les anciens binaires/SW non compatibles; ne jamais réactiver le travail tant qu’un reçu valide n’est pas clôturé.
+3. Avant activation, prouver ce qu’il se passe avec un onglet stock ancien conservé (ou plusieurs onglets). Un lecteur nouvellement servi ne reprogramme pas du JS déjà en mémoire. Tant que ces clients non compatibles ne peuvent pas être exclus de façon fiable, garder HOLD. Pas de promesse si le navigateur refuse les deux écritures, si le stockage est effacé, ou sur Safari/iPhone réels ou entre appareils.
+
+Les tests sont locaux au navigateur Chromium fictif; les lectures HTTPS de la Démo publique attestent seulement les octets stock. Aucun produit, profil réel, serveur d’écriture, release ou déploiement modifié.
