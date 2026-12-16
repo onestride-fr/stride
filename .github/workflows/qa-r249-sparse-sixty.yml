@@ -28,9 +28,9 @@ jobs:
            const gym=gymName(),p=d.program,at=Date.now()-3*86400000;
            if(gear==='thin')gyms[gym]={present:['bike','press'],absent:Object.keys(E).filter(k=>!['bike','press'].includes(k))};
            if(gear==='restriction')d.painExcluded=Object.keys(E).filter(k=>!['bike','press'].includes(k));
-           if(['saturated','recovery-choice'].includes(gear)){
+           if(['saturated','recovery-choice','recovery-follow'].includes(gear)){
             const logs=[];
-            for(const k of ['lat','row','shoulder','curl','tri','leg','hip','ham','pal','calf',...(gear==='recovery-choice'?['pec']:[])]){
+            for(const k of ['lat','row','shoulder','curl','tri','leg','hip','ham','pal','calf',...(gear.startsWith('recovery-')?['pec']:[])]){
              const m=muscleFor(k),n=Math.max(0,goalCap(p,m));
              for(let i=0;i<n;i++)logs.push({k,status:'complete',reps:10,setNumber:i+1,kg:20,gym,date:at+1000});
             }
@@ -44,6 +44,7 @@ jobs:
           s=s.replace("  proof=page.evaluate(\"\"\"()=>({mark:", "  proof=page.evaluate(\"\"\"()=>({mark:")
           s=s.replace("  cancelled=complete()","""  assert desired['plan']==seen['plan']
             print(json.dumps({'sparse':gear,'kind':desired['kind'],'plan':seen['plan'],'details':seen['details'],'minutes':lt-desired['remaining'],'warnings':desired.get('warnings'),'remaining':desired['remaining'],'dialogs':dialogs,'active':page.evaluate('({mins:d.active.mins, planned:d.active.plannedMinutes})')},ensure_ascii=False),flush=True)
+            print(json.dumps({'activeWarning':gear,'note':page.locator('.coach-inline-note').all_text_contents()},ensure_ascii=False),flush=True)
             cancelled=complete()""")
           s=s.replace("d.program.completed===d.history.length && d.history.at(-1).closureKind", "d.program.completed>=1 && d.history.at(-1).closureKind")
           s=s.replace("  page.wait_for_function('!!d.active')","""  try:page.wait_for_function('!!d.active',timeout=4000)
@@ -59,9 +60,21 @@ jobs:
             launch=page.locator('#launchadvice[open]')
             intro=launch.inner_text(timeout=3000) if (not page.evaluate('!!d.active') and launch.count()) else None
             print(json.dumps({'entry':gear,'n':i+1,'home':home,'parcours':preview_text[:430],'launchAdvice':intro,'readiness':page.evaluate('readinessState()')},ensure_ascii=False),flush=True)
-            if intro and 'Continuer ma séance' in intro:
+            if gear=='recovery-follow' and intro:
+             frozen=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+             launch.get_by_role('button',name='Fermer',exact=True).click()
+             assert frozen==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+             page.get_by_role('button',name='C’est parti',exact=False).first.click()
+             launch.get_by_role('button',name='Suivre le conseil · 10 min',exact=True).click()
+             page.wait_for_function('!!d.active')
+             assert page.evaluate('d.active.supplemental===true && d.active.plannedMinutes===10')
+             print(json.dumps({'beforeFollow':frozen[:40],'afterFollow':page.evaluate('({notes:d.active.coachNotes,kind:d.active.sessionKind,plan:d.active.plan})')},ensure_ascii=False),flush=True)
+             complete()
+             assert page.evaluate('d.program.completed===0 && d.history.at(-1).supplemental===true')
+             continue
+            if intro and ('Continuer ma séance' in intro or 'Démarrer le renforcement adapté' in intro):
              predicted=page.evaluate('''n=>{const p=d.program,x=coachPrescription(n,p);return strideTrainingChoice(x,n,p)}''',lt)
-             launch.get_by_role('button',name='Je me sens bien · Continuer ma séance').click()
+             launch.get_by_role('button',name=__import__('re').compile('Continuer ma séance|Démarrer le renforcement adapté')).click()
              page.wait_for_function('!!d.active')
              print(json.dumps({'afterContinue':gear,'actual':page.evaluate('''()=>({plan:d.active.plan,supplemental:d.active.supplemental,notes:d.active.coachNotes,minutes:d.active.plannedMinutes})'''),'predicted':predicted},ensure_ascii=False),flush=True)
              continue
@@ -71,7 +84,12 @@ jobs:
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
           sha256sum demo2/index.html demo2/sw.js
-          for gear in low early on48 recovery-choice; do
-           STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py demo2 chest "$gear" >"$gear.log" 2>&1 || { tail -20 "$gear.log"; continue; }
-           grep -E 'entry|sparse|naturalClosures|afterContinue' "$gear.log"
+          cp -a demo2 candidate
+          python3 demo2/tests/experiments/r249-sparse-sixty/stage.py candidate/index.html
+          sha256sum candidate/index.html
+          for build in demo2 candidate; do
+          for gear in thin saturated low recovery-choice recovery-follow; do
+           STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py "$build" chest "$gear" >"$gear.log" 2>&1 || { tail -20 "$gear.log"; exit 1; }
+           grep -E 'entry|sparse|naturalClosures|afterContinue|activeWarning|afterFollow' "$gear.log"
+          done
           done
