@@ -1,0 +1,66 @@
+name: Revue isolée Coach Salle r253
+on:
+  push:
+    branches: [review/coach-salle-cycles-r253-ci]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Préparer les éditions témoin et candidate, hors déploiement
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stride-stock" "$RUNNER_TEMP/stride-new"
+          git archive 10b5a6f1e180edb734178bf269ef718559159f9e demo2 ops | tar -xf - -C "$RUNNER_TEMP/stride-stock"
+          git archive f72766b82cbc1db9238914404ecf514b4de1193c demo2 ops | tar -xf - -C "$RUNNER_TEMP/stride-new"
+          for root in "$RUNNER_TEMP/stride-stock" "$RUNNER_TEMP/stride-new"; do
+            python3 "$root/ops/build-stride-demo-catalogue.py" "$root/demo2"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$root/demo2/sw.js"
+          done
+      - name: Tests Coach et régressions r253
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="$RUNNER_TEMP/stride-new/demo2"
+          for test in coach-safety coach-progression coach-force coach-force-rotation coach-complementary-phase coach-recovery-session-actions coach-rest-complements; do
+            node "demo2/tests/$test.cjs" "$target"
+          done
+          node --test demo2/tests/coach-local-consolidation.cjs demo2/tests/coach-resistance-experience.cjs demo2/tests/coach-gym-intro.cjs
+      - name: Préparer Chromium et Playwright pour les profils fictifs
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "CHROME_BIN=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
+          echo "STRIDE_CHROMIUM=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
+          python3 -m pip install --user playwright
+          npm install --prefix "$RUNNER_TEMP/stride-playwright" playwright
+          echo "NODE_PATH=$RUNNER_TEMP/stride-playwright/node_modules" >> "$GITHUB_ENV"
+      - name: Régressions UI r253 sur Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="$RUNNER_TEMP/stride-new/demo2"
+          for test in coach-cancel-unstarted-workout-browser coach-rest-complements-browser coach-atlas-training-browser; do
+            node "demo2/tests/$test.cjs" "$target"
+          done
+          hash=$(sha256sum "$target/index.html" | cut -d' ' -f1)
+          node demo2/tests/coach-storage-transactions-browser.cjs "$target" "$hash" fixed cross
+      - name: Cycles réels et transition du service worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          stock="$RUNNER_TEMP/stride-stock/demo2"
+          target="$RUNNER_TEMP/stride-new/demo2"
+          bench=demo2/tests/experiments/salle-progression-cycles
+          python3 "$bench/worker-roundtrip.py" "$stock" "$target"
+          for weeks in 4 8 12; do
+            python3 "$bench/native-cycle.py" "$target" upper 1 "$weeks"
+          done
+          python3 "$bench/native-cycle.py" "$target" upper 1 8 --follow
