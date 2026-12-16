@@ -77,4 +77,12 @@ for(const [from,to] of [
  assert.equal(html.split(from).length,2,'Ambiguous native anchor: '+from.slice(0,70));
  html=html.replace(from,()=>to);
 }
+
+if(process.argv[3]){
+ const module=fs.readFileSync(process.argv[3],'utf8'),ui=fs.readFileSync(require('node:path').join(__dirname,'creations-qa.js'),'utf8');
+ const anchor="function strideIsAssistanceEntry(a,k){",hook="strideSyncLayoutEditor(dlg,true);dlg.addEventListener('change',()=>strideSyncLayoutEditor(dlg));dlg.showModal()}";
+ assert.equal(html.split(anchor).length,2);assert.equal(html.split(hook).length,2);
+ html=html.replace(anchor,()=> "const strideManualCreationModule=(()=>{const module={exports:{}};\n"+module+"\nreturn module.exports;})();\n"+ui+"\n"+anchor);
+ html=html.replace(hook,()=>hook.replace("dlg.showModal()","strideManualCreationMount(dlg);dlg.showModal()"));
+}
 process.stdout.write(html);
