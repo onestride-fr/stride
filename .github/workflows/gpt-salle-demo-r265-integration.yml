@@ -165,6 +165,7 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin 8cc8b7373a71b45780a07f6ceec4d4beb4c1a1a4
+          git fetch --no-tags --depth=1 origin e7a028bd64ecf780eacd93f4a150575e12e45114
           mkdir /tmp/replay
           git archive e7a028bd64ecf780eacd93f4a150575e12e45114 demo2 | tar -xf - -C /tmp/replay
           git archive 8cc8b7373a71b45780a07f6ceec4d4beb4c1a1a4 ops/qa/coach-salle-cross-r264 ops/qa/gpt-salle-review-r264 ops/qa/gpt-salle-addenda-r264 ops/qa/gpt-salle-addenda2-r264 ops/qa/gpt-salle-addenda3-r264 | tar -xf - -C /tmp/replay
