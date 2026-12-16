@@ -31,8 +31,9 @@ const server=http.createServer((req,res)=>{
   });
   const p=await ctx.newPage();p.setDefaultTimeout(9000);
   await p.goto(base+'/animation-lab/',{waitUntil:'domcontentloaded'});
-  const button=p.getByText('Personnalisation et partage',{exact:true}).filter({visible:true}).first();
-  await button.click();
+  const atelier=p.locator('details[data-workshop="personnalisation-partage"]');
+  await atelier.locator('summary').click();
+  await atelier.getByRole('button',{name:'Ouvrir l’atelier : Personnalisation et partage',exact:true}).click();
   const panel=p.locator('#labPersonalisationPartage');
   if(fail){
     await panel.getByText(/Le suivi n’a pas pu se charger/).waitFor();
