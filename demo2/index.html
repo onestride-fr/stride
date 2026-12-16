@@ -3152,7 +3152,9 @@ function strideDoubleProgressionHold({p,k,desired,rest,reps,opts,now}){
 // manually added work on the existing paths.
 function strideDoseContext(p,now,opts,factor){
  const experience=d.strideResistanceExperience;
- if(!['new','returning','familiar'].includes(experience)||![2,3,4].includes(p.frequency)||
+ if(!['new','returning','familiar'].includes(experience)||![2,3,4,5,6].includes(p.frequency)||
+    p.frequency>=5&&(p.strideWeekStrategy||p.stridePendingLayout||strideIntroWeek(p)||experience==='familiar'||
+     p.focus!=='glutes'||!p.secondary?.includes('upper')||!['lowerA','lowerB'].includes(weekKinds(p)[p.completed%p.frequency]))||
     !p?.id||!Number.isInteger(p.completed)||p.completed<0||p.closed||p.onceKind||p.trial||d.active||
     opts.home||opts.strength||opts.chooseTraining||opts.restManualComplement||opts.protectRecent||
     opts.forceCheck||opts.qaColdCeil||factor!==1||
