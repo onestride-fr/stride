@@ -864,7 +864,8 @@ body.training .stride-rest-action-tiles>.stride-rest-no-complement{
  min-width:0;min-height:44px;text-wrap:pretty;padding:.25rem .2rem .25rem 0;cursor:pointer;
 }
 :is(#strideRestInsert,#strideEndBonusDialog) .stride-exercise-picker-label>input[type="checkbox"]{
- -webkit-appearance:none;appearance:none;display:block;width:26px;height:26px;margin:0;justify-self:center;
+ -webkit-appearance:none;appearance:none;display:block;box-sizing:border-box!important;width:26px!important;height:26px!important;
+ min-width:26px!important;min-height:26px!important;max-width:26px!important;max-height:26px!important;padding:0!important;margin:0!important;justify-self:center;
  border:2px solid #a5c3b3!important;border-radius:50%!important;background:#172420!important;cursor:pointer;
 }
 :is(#strideRestInsert,#strideEndBonusDialog) .stride-exercise-picker-label>input[type="checkbox"]:checked{
