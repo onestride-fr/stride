@@ -1,0 +1,16 @@
+name: Lab Rosélia Step QA only
+on:
+  push:
+    branches: [qa/lab-roselia-stepup-20261216]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check playwright==1.53.0
+      - run: python3 qa-lab/roselia-stepup/check-runner.py
