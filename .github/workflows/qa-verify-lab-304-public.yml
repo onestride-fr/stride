@@ -1,0 +1,35 @@
+name: Vérifier le Lab 1.92.304 public
+on:
+  push:
+    branches: [qa/verify-lab-1-92-304]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: af37d79c160cb97a0bd626166f7a7f2f2a968258
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          root=https://onestride-fr.github.io/stride
+          q=lab304-${GITHUB_RUN_ID}
+          for n in {1..18}; do
+            v=$(curl -fsS --max-time 8 "$root/BUILD.txt?$q-$n" || true)
+            if [[ "$v" == "af37d79c160cb97a0bd626166f7a7f2f2a968258" ]]; then break; fi
+            sleep 7
+          done
+          test "$v" = "af37d79c160cb97a0bd626166f7a7f2f2a968258"
+          for f in lab-shell.js exercise-images/review.js exercise-images/sapphire-h-stepup-floor-r3.webp; do
+            curl -fsS --max-time 12 "$root/animation-lab/$f?v=1.92.304" -o /tmp/lab-resource
+            cmp "animation-lab/$f" /tmp/lab-resource
+          done
+          curl -fsS --max-time 12 "$root/animation-lab/?atelier=images&v=1.92.304" -o /tmp/lab-current
+          grep -q 'content="1.92.304"' /tmp/lab-current
+          grep -Fq 'lab-shell.js?v=1.92.304' /tmp/lab-current
+          grep -Fq "review.js?v=1.92.304" animation-lab/lab-shell.js
+          curl -fsS --max-time 12 "$root/demo2/?$q" -o /tmp/demo-current
+          grep -q '1.0.197' /tmp/demo-current
