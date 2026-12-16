@@ -1,0 +1,30 @@
+name: QA r265 push-up variants trajectory
+on:
+  push:
+    branches: [qa/salle-ch15-push-variants-next-r265]
+permissions:
+  contents: read
+jobs:
+  stock:
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [home-wall, home-trx, gym-trx-only, home-transition, home-transition-beginner, gym-push-restricted]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Native trajectory on exact r265
+        env:
+          FIXTURE: ${{ matrix.fixture }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          COUNT=0
+          if test "$FIXTURE" = gym-push-restricted; then COUNT=1; fi
+          .venv/bin/python ops/qa/push-variants-next-r265/matrix.py demo2 "$FIXTURE" "$COUNT"
