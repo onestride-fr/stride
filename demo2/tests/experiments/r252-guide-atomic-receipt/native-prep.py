@@ -38,7 +38,7 @@ s=s.replace(a,"""   if st['k']=='press' and not attested:
     if gear=='work-quota':tripQuota()
     if gear=='venue':page.evaluate("d.gym='Autre salle fictive';gyms[d.gym]={present:['press','row','bike','leg','lat','pec','shoulder','curl'],absent:[]}")
     if gear=='pain':page.locator('#feel').select_option('pain')
-   if gear=='restart' and attested and st['k']=='press' and not perturbed:
+   if gear=='restart' and attested and st['k']=='press' and not perturbed and page.evaluate('d.active.s>0'):
     perturbed=True
     old=page.evaluate('d.active.start')
     now_shift(page.evaluate('Date.now()')+2000)
