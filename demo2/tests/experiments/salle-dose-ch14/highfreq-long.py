@@ -105,7 +105,7 @@ try:
  with sync_playwright() as p:
   b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
   all_rows=[]
-  for freq,level,exp,sport in [(5,'beginner','new',0),(5,'regular','new',3),(5,'advanced','familiar',0),(6,'beginner','new',0),(6,'regular','new',3),(6,'advanced','familiar',3)]:
+  for freq,level,exp,sport in [(5,'beginner','new',0),(5,'regular','new',3),(5,'regular','new',0),(5,'advanced','new',3),(5,'advanced','familiar',0),(6,'beginner','new',0),(6,'regular','new',3),(6,'advanced','familiar',3)]:
    lt=45 if freq==5 else 60
    ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
    ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
