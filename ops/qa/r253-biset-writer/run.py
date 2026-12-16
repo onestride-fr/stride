@@ -26,6 +26,12 @@ assert "function strideHasDurableReview" in read(html) and "stride-pair-native-f
 stock_cache='stride-demo-current-v1.0.200-r253-catalogue-5'
 pair_cache='stride-demo-current-pair-runtime-r253-local-only'
 assert stock_cache in read(sw) and 'stride-pair-native-fixture' not in read(sw)
+q=kit/'pair-browser.test.cjs'
+j=read(q)
+j=one(j," const port=19999,dir="," let port;const dir=")
+j=one(j,"'--remote-debugging-port='+port","'--remote-debugging-port=0'")
+j=one(j,"  for(let i=0;i<80;i++){try{tab=","  for(let i=0;i<220;i++){try{port=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\\n')[0]);tab=")
+q.write_text(j)
 mod=module('r240-classic-health-compat')
 trans=kit/'r239-safety-transform.py'
 mod.stage_writer(trans)
