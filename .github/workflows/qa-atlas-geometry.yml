@@ -1,7 +1,7 @@
 name: QA Démo atlas crop r247
 on:
   push:
-    branches: ['qa/demo-r247-atlas-exact']
+    branches: ['qa/demo-r247-atlas-cardio']
 permissions:
   contents: read
 jobs:
@@ -21,7 +21,7 @@ jobs:
           git archive HEAD demo2 | tar -xf - -C stock
           python3 ops/build-stride-demo-catalogue.py stock/demo2
           mkdir candidate
-          git archive 79a76f56474ef915c3654522e68b04be589e86a1 demo2 | tar -xf - -C candidate
+          git archive eb90b9580c32acacb348f6c9cfe39460f1832e89 demo2 | tar -xf - -C candidate
           python3 ops/build-stride-demo-catalogue.py candidate/demo2
           npm install --prefix "$RUNNER_TEMP/stride-qa" --no-audit --no-fund --ignore-scripts playwright@1.58.2
           export NODE_PATH="$RUNNER_TEMP/stride-qa/node_modules" CHROME_BIN="$(command -v google-chrome)"

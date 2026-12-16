@@ -81,6 +81,20 @@ if(!expected){
  assert(await stage.locator('.stride-atlas-image').evaluate(im=>im.getBoundingClientRect().width>im.parentElement.getBoundingClientRect().width*1.9));
  await stage.getByRole('button',{name:'Fermer',exact:true}).click();await guide.evaluate(d=>d.close());
  await showKey('bike');await inspect(work,'bike',false);
+ if(w===390){
+  const roster=await pg.evaluate(()=>{
+   const themes=['green','purple','blue','pink','yellow','orange','red','obsidienne','opale','spectrolite'];
+   const pair=[];for(const theme of themes)for(const sex of ['male','female']){
+    d.theme=theme;d.powerCharacter=sex;
+    pair.push({theme,sex,bike:strideMannequinEntry('bike')?.images.length,ergellip:strideMannequinEntry('ergellip')?.images.length,crunch:strideMannequinEntry('crunch')?.images.length});
+   }
+   d.theme='green';d.powerCharacter='male';return pair;
+  });
+  assert.equal(roster.length,20);assert(roster.every(x=>x.bike===1&&x.ergellip===1),JSON.stringify(roster));
+  await showKey('ergellip');await inspect(work,'ergellip',false);
+  await showKey('ham');await inspect(work,'Seated Leg Curl');
+  console.log(JSON.stringify({fixture:'roster cardinality in actual resolver',roster}));
+ }
 }
 console.log(JSON.stringify({w,h,expected,additions,ratios:rows.map(x=>x.map(y=>y.ratio)),fixture:'real final selectors and Continue; force cursor for slots and original keys'}));
 await ctx.close();}
