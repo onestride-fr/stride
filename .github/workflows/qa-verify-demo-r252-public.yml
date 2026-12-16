@@ -1,0 +1,37 @@
+name: Vérifier Démo r252 publique
+on:
+  push:
+    branches: [qa/verify-demo-r252-public]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 3311156ca9186355b8f022eb81afb2017e0cc7cc
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          root=https://onestride-fr.github.io/stride
+          q=demo252-${GITHUB_RUN_ID}
+          for n in {1..18}; do
+            v=$(curl -fsS --max-time 8 "$root/BUILD.txt?$q-$n" || true)
+            if [[ "$v" == "3311156ca9186355b8f022eb81afb2017e0cc7cc" ]]; then break; fi
+            sleep 7
+          done
+          test "$v" = "3311156ca9186355b8f022eb81afb2017e0cc7cc"
+          mkdir -p /tmp/demobuild
+          cp -a demo2 /tmp/demobuild/demo2
+          python3 ops/build-stride-demo-catalogue.py /tmp/demobuild/demo2
+          sed -i 's|coach-demo2-|stride-demo-current-|g' /tmp/demobuild/demo2/sw.js
+          for f in index.html sw.js VERSION BUILD_REVISION stride-session-ui.css stride-session-ui.js release-history.json; do
+            curl -fsS --max-time 12 "$root/demo2/$f?$q" -o /tmp/demo-resource
+            cmp "/tmp/demobuild/demo2/$f" /tmp/demo-resource
+          done
+          grep -Fq 'stride-demo-current-v1.0.199-r252' /tmp/demobuild/demo2/sw.js
+          grep -Fq 'Choisis ta séance' /tmp/demobuild/demo2/index.html
+          grep -Fq 'Annuler le démarrage' /tmp/demobuild/demo2/index.html
+          printf '%s  %s\n' cb7e22f0d018bc199a5ed17cac2728f8711460f34b121210f4a26e86a76ce5d7 /tmp/demobuild/demo2/index.html 6c77e5527215650725570474e84c010f86891a35c473c64248138dfa87715b0f /tmp/demobuild/demo2/sw.js | sha256sum -c
