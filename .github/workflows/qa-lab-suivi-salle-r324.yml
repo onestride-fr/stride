@@ -18,7 +18,7 @@ jobs:
           import json,subprocess
           from pathlib import Path
           base='47c8a02241f4bc5afefadccaf087c7c849e6a9c5'
-          release='b06c88a6c0fd6f0666ff476e10e18ca4da5831b9'
+          release='dc6501410c482b9e0abe081cabe35a8282edd807'
           paths=subprocess.check_output(['git','diff','--name-only',base,release],text=True).splitlines()
           assert paths==['animation-lab/index.html','animation-lab/personalisation-partage/progress-v2.json','animation-lab/project-coach/progress.json']
           for path in paths[2:]:
