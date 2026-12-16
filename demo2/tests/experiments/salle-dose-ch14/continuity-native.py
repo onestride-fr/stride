@@ -61,17 +61,18 @@ try:
   ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
   ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
   page=ctx.new_page();page.set_default_timeout(10000);page.on('dialog',lambda x:x.accept())
-  for story in ('new','valid','bonus','other-venue','under-target','two-preference'):
+  controls={}
+  for story in ('new','new-no-sport','valid','valid-no-sport','bonus','other-venue','under-target','two-preference'):
    page.goto(origin,wait_until='domcontentloaded');date(page,20)
    page.evaluate(r"""story=>{
     localStorage.clear();
     const gym='Salle A fictive',now=Date.now(),day=86400000,k='press';
-    const program={id:'dose-ch14',name:'Fictif',focus:'upper',secondary:[],frequency:3,weeks:8,completed:story==='new'?0:3,total:24,started:now-15*day,sessions:[],changes:[]};
-    d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings:{},active:null,focus:program.focus,secondary:[],level:'regular',preferredFrequency:3,birthDate:'1990-01-01',gym,coachScreen:'none',lastDuration:60,readiness:[],externalSports:[],sportFrequency:3,sports:'Padel et vélo',strideGymConfirmed:true,strideGoalsConfirmed:true,strideResistanceExperience:'familiar',program};
+    const program={id:'dose-ch14',name:'Fictif',focus:'upper',secondary:[],frequency:3,weeks:8,completed:story.startsWith('new')?0:3,total:24,started:now-15*day,sessions:[],changes:[]};
+    d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings:{},active:null,focus:program.focus,secondary:[],level:'regular',preferredFrequency:3,birthDate:'1990-01-01',gym,coachScreen:'none',lastDuration:60,readiness:[],externalSports:[],sportFrequency:story.endsWith('no-sport')?0:3,sports:story.endsWith('no-sport')?'':'Padel et vélo',strideGymConfirmed:true,strideGoalsConfirmed:true,strideResistanceExperience:'familiar',program};
     if(story==='two-preference')d.strideSeriesPreference='two';
     gyms={[gym]:{present:['bike','press','row','lat','shoulder','ham','leg','hip','calf','curl','tri','pec','eq_handle','eq_latbar','eq_dumbbells','eq_bench','eq_mat'],absent:[]}};
     profiles={items:{fixture:{name:d.name,data:d},neighbor:{name:'Voisin',data:{marker:'unchanged',history:[]}}},current:'fixture'};
-    if(story!=='new'){
+    if(!story.startsWith('new')){
      const venue=story==='other-venue'?'Salle étrangère':gym;
      d.history=[{start:now-8*day-30e5,end:now-8*day,gym:venue,programId:program.id,sessionNumber:1,sessionKind:'upperA',closureKind:'finished',
       originalPlan:story==='bonus'?['row']:[k],originalPrescription:{[k]:{sets:3,reps:'8–12',rest:90}},feedback:{fatigue:'medium',difficulty:'normal'},
@@ -92,7 +93,10 @@ try:
    assert data['dose'] and history(page)==prior and identity(page)==ident
    assert any(f"{data['dose']['sets']} série" in row and data['dose']['reps'] in row and 'Chest Press' in row for row in rows),(story,rows,data)
    assert page.evaluate("profiles.items.neighbor.data.marker==='unchanged'")
-   if mode!='stock':assert data['dose']['sets']==(3 if story=='valid' and mode=='candidate' else 2),(story,mode,data['dose'])
+   if mode!='stock':assert data['dose']['sets']==(3 if story.startswith('valid') and mode=='candidate' else 2),(story,mode,data['dose'])
+   if story.endswith('no-sport'):
+    assert controls[story.removesuffix('-no-sport')]==data['dose'],(mode,story,data['dose'])
+   elif story in ('new','valid'):controls[story]=data['dose']
    if story=='valid':
     before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.program,d.history])")
     page.reload(wait_until='domcontentloaded');date(page,20)

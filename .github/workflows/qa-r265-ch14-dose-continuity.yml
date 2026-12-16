@@ -31,3 +31,16 @@ jobs:
             python3 ops/build-stride-demo-catalogue.py "$tmp/$build"
             STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/continuity-native.py" "$tmp/$build" "$build"
           done
+          for build in previous candidate; do
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/native.py" "$tmp/$build" "$build" portrait > "$tmp/$build.regression"
+            sed -n '/^CASE /p' "$tmp/$build.regression"
+          done
+          python3 - "$tmp/previous.regression" "$tmp/candidate.regression" <<'PY'
+          import json,sys
+          def read(path):
+              return json.loads(next(x[len("EVIDENCE "):] for x in open(path) if x.startswith("EVIDENCE ")))
+          a,b=map(read,sys.argv[1:3])
+          def result(c):return c['preview'],c['weekly'],c['launch'],c['journal']['sets']
+          assert len(a)==len(b)==14 and list(map(result,a))==list(map(result,b))
+          print("14 first-launch scenarios unchanged versus the dose candidate")
+          PY

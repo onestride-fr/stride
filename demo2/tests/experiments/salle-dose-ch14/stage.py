@@ -40,7 +40,7 @@ function strideDoseContinuity(attempt,{p,k,now,gym,reps,rest}){
  if(!Number.isInteger(p.completed)||p.completed<1||!Number.isFinite(p.started)||!Number.isFinite(at)||
     at<Math.max(p.started,Number(p.strideVolumeGoalChangedAt)||0,now-14*86400000)||at>=now||
     !h||h.programId!==p.id||h.gym!==gym||h.closureKind!=='finished'||attempt.interrupted||attempt.hard||
-    h.once||h.supplemental||h.isSharedWorkout||!h.originalPlan?.includes(k)||strideTechniqueWasSubstituted(h,k)||
+    h.once||h.supplemental||h.isSharedWorkout||!Array.isArray(h.originalPlan)||!h.originalPlan.includes(k)||strideTechniqueWasSubstituted(h,k)||
     !['normal','easy'].includes(h.feedback?.difficulty)||goal?.sets!==3||goal.reps!==reps||goal.rest!==rest)return false;
  const range=/^([0-9]+)[–-]([0-9]+)$/.exec(reps);
  if(!range||!Array.isArray(attempt.logs)||attempt.logs.length!==3)return false;
@@ -64,9 +64,8 @@ inject(" const preferThree=stridePrefersThreeSets()&&factor===1;", """ const dos
 needle="goalCap(p,m)+2)-(counts[m]||0)):goalCap(p,m)-(counts[m]||0),Math.ceil(strideWeeklyTarget(p,m)/Math.max(1,exposures[m]||1))+2"
 inject(needle,"limitFor(m)+2)-(counts[m]||0)):limitFor(m)-(counts[m]||0),Math.ceil(targetFor(m)/Math.max(1,exposures[m]||1))+2")
 inject("  const seriesPreference=basePool.has(k)&&!perSide?strideGymSeriesPreference(p,k,now,opts):'';", """  const seriesPreference=basePool.has(k)&&!perSide?strideGymSeriesPreference(p,k,now,opts):'';
+  const anchorHistory=doseContext&&basePool.has(k)&&exercisePresent(k)?strideRecentAttemptDays(k,now,1)[0]:null;
   if(doseContext){
-   const station=basePool.has(k)&&exercisePresent(k);
-   const anchorHistory=station?strideRecentAttemptDays(k,now,1)[0]:null;
    const own=anchorHistory&&anchorHistory.h.programId===p.id&&anchorHistory.h.gym===gymName()&&
     !anchorHistory.hard&&!anchorHistory.interrupted&&!strideTechniqueWasSubstituted(anchorHistory.h,k);
    // Evidence reader sees programmed original series only; personal extras,
@@ -93,9 +92,9 @@ inject("  if(row.n>row.learning.desired)assign(row,row.learning.desired-row.n);"
   const learningLimit=doseContext&&row===preferenceAnchor&&row.seriesPreference==='try-three'
    ?Math.max(3,row.learning.desired):row.learning.desired;
   if(row.n>learningLimit)assign(row,learningLimit-row.n);""")
-inject("  rows.push({k,n:0,desired,credits,rest,optional,seriesPreference,", """  if(doseContext&&!optional&&!perSide&&compound&&!techniqueIntro&&!techniqueGuidance&&
+inject("  rows.push({k,n:0,desired,credits,rest,optional,seriesPreference,", """  if(doseContext&&!opts.futurePreview&&!optional&&!perSide&&compound&&!techniqueIntro&&!techniqueGuidance&&
      seriesPreference!=='cap-two'&&desired===2&&exercisePresent(k)&&
      ['press','leg','row','hip'].includes(k)&&
-     strideDoseContinuity(strideRecentAttemptDays(k,now,1)[0],{p,k,now,gym:gymName(),reps,rest}))desired=3;
+     strideDoseContinuity(anchorHistory,{p,k,now,gym:gymName(),reps,rest}))desired=3;
   rows.push({k,n:0,desired,credits,rest,optional,seriesPreference,""")
 file.write_text(source)
