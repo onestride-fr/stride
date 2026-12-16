@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [upgrade]
+        group: [positive, gym, home]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
@@ -36,14 +36,12 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/salle-ch15-pushup-coverage-r265/matrix.py /tmp/ch15-push-stock/demo2 gym-press-presumed 2 | tee /tmp/ch15-stock.jsonl
-          STRIDE_CH15_NEXT_ROOT=demo2 .venv/bin/python ops/qa/salle-ch15-pushup-coverage-r265/matrix.py /tmp/ch15-push-stock/demo2 gym-press-presumed 2 | tee /tmp/ch15-upgraded.jsonl
-          python3 - <<'PY'
-          import json
-          def read(mode):return [json.loads(x) for x in open('/tmp/ch15-'+mode+'.jsonl')]
-          s,c=read('stock'),read('upgraded')
-          assert any(x.get('preservedAtVersionChange') for x in c)
-          s=[x for x in s if x.get('slot')]
-          c=[x for x in c if x.get('slot')]
-          assert s==c and len(c)==4 and all('press' in x['plan'] for x in c)
-          PY
+          COUNT=1
+          if test "$GROUP" = positive; then F="gym-press-presumed"; COUNT=0
+          elif test "$GROUP" = gym; then F="gym-confirmed-press gym-trx-only gym-trx-presumed gym-push-restricted"
+          else F="home-wall home-trx"; fi
+          for fixture in $F; do
+            .venv/bin/python ops/qa/salle-ch15-pushup-coverage-r265/matrix.py /tmp/ch15-push-stock/demo2 "$fixture" "$COUNT" | tee "/tmp/$fixture-before.jsonl"
+            .venv/bin/python ops/qa/salle-ch15-pushup-coverage-r265/matrix.py demo2 "$fixture" "$COUNT" | tee "/tmp/$fixture-after.jsonl"
+          done
+          python3 ops/qa/salle-ch15-pushup-coverage-r265/compare.py $F

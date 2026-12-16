@@ -4052,8 +4052,10 @@ function strideConfirmedTrxChestFallback(p,kind,mins,now,opts,factor,tired,ext,r
     source.techniqueHandoff||!pool.includes('press')||baseline.some(r=>r.k==='trxpress')||
     (d.history||[]).some(h=>(h?.gym||'Pessac')===venue&&h.logs?.some(z=>z?.k==='press'&&
     (z.gym||h.gym||'Pessac')===venue&&z.status==='complete'&&Number.isInteger(z.reps)&&z.reps>0)))return null;
- const proposed=allocate(pool.filter(k=>k!=='trxpress').map(k=>k==='press'?'trxpress':k));
- const sameStationBudget=(r,i)=>baseline[i].k==='press'?r.k==='trxpress'&&r.sets===source.sets&&r.minutes<=source.minutes:
+ const order=pool.filter(k=>k!=='trxpress').map(k=>k==='press'?'trxpress':k);
+ const ceilings=Object.fromEntries(baseline.map(r=>[r.k==='press'?'trxpress':r.k,r.sets]));
+ const proposed=allocate(order,ceilings);
+ const sameStationBudget=(r,i)=>baseline[i].k==='press'?r.k==='trxpress'&&r.sets>=2&&r.sets<=source.sets&&r.minutes<=source.minutes:
     JSON.stringify(r)===JSON.stringify(baseline[i]);
  return proposed.length===baseline.length&&proposed.every(sameStationBudget)?proposed:null;
 }
