@@ -44,3 +44,5 @@ jobs:
 # Do not publish from this ref.
 
 # QA-only ref, no deployment.
+
+# QA-only opaque network failure fixtures.
