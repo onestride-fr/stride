@@ -16,6 +16,9 @@ keys={
  'home-trx':('regular','chest',['balanced'],2,[1,4],35,''),
  'home-transition':('regular','chest',['balanced'],2,[1,4],35,''),
  'home-transition-beginner':('beginner','chest',['balanced'],2,[1,4],35,''),
+ 'home-transition-three':('regular','chest',['balanced'],3,[1,3,5],45,''),
+ 'home-transition-known':('regular','chest',['balanced'],3,[1,3,5],45,''),
+ 'home-transition-partial':('regular','chest',['balanced'],3,[1,3,5],45,''),
 }
 level,focus,secondary,freq,days,lt,layout=keys[variant]
 offsets=sorted((d+6)%7 for d in days)
@@ -134,6 +137,19 @@ with sync_playwright() as p:
    page.evaluate("d.strideHomeGear.items.push('trx');save()")
    page.reload(wait_until='domcontentloaded');page.wait_for_function('!!d.program')
    assert held==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   if variant in ('home-transition-known','home-transition-partial'):
+    # Fixture supplies two explicitly independent past trials, not hand-generated successful programme sessions.
+    page.evaluate("""partial=>{
+     const gym=d.gym,k='trxpress',now=Date.now();
+     for (let day of [3,2]){
+      const end=now-day*86400000;
+      d.history.push({once:true,gym,originalGym:gym,start:end-1800000,end,partial,closureKind:'finished',
+       originalPlan:[k],originalPrescription:{[k]:{sets:2,reps:'8–12',rest:60}},
+       feedback:{difficulty:'normal',fatigue:'normal'},
+       logs:[1,2].map(setNumber=>({k,gym,date:end-setNumber*5000,setNumber,kg:0,reps:8,feel:'normal',status:'complete'}))});
+     }
+     save();
+    }""",variant.endswith('partial'))
   next_path=os.environ.get('STRIDE_CH15_NEXT_ROOT')
   if next_path and i==freq:
    prior=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
@@ -205,7 +221,7 @@ with sync_playwright() as p:
   cues=page.evaluate("()=>Object.fromEntries(d.active.plan.filter(k=>['strideWallPush','trxpress','press'].includes(k)).map(k=>[k,strideProgressionCue(d.program,k,d.active.prescription[k])]))")
   complete()
   closed+=1
-  assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed
+  assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed+(2 if i>=2*freq and variant in ('home-transition-known','home-transition-partial') else 0)
   assert page.evaluate("d.program.id")==d_id and page.evaluate("d.program.completed")==i+1
   if i==0:
    held=page.evaluate("JSON.stringify([d.program,d.history,d.active])")

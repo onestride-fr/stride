@@ -1,30 +1,34 @@
-name: QA r265 push-up variants trajectory
+name: QA r265 wall push anchors and independent TRX variants
 on:
   push:
-    branches: [qa/salle-ch15-push-variants-next-r265]
+    branches: [coach/salle-ch15-push-variants-next-r265]
 permissions:
   contents: read
 jobs:
-  stock:
+  native:
     strategy:
       fail-fast: false
       matrix:
-        fixture: [home-wall, home-trx, gym-trx-only, home-transition, home-transition-beginner, gym-push-restricted]
+        fixture: [home-transition, home-transition-beginner, home-transition-three, home-transition-known, home-transition-partial, home-wall, home-trx, gym-trx-only, gym-push-restricted]
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Native trajectory on exact r265
-        env:
+      - env:
           FIXTURE: ${{ matrix.fixture }}
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          git fetch --no-tags --depth=1 origin aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          mkdir -p /tmp/stock
+          git archive aa755d1f867e1552e5397082cbdd9b6f91a4ae11 demo2 | tar -xf - -C /tmp/stock
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           COUNT=0
-          if test "$FIXTURE" = gym-push-restricted; then COUNT=1; fi
-          .venv/bin/python ops/qa/push-variants-next-r265/matrix.py demo2 "$FIXTURE" "$COUNT"
+          case "$FIXTURE" in home-wall|home-trx|gym-trx-only|gym-push-restricted) COUNT=2 ;; esac
+          .venv/bin/python ops/qa/push-variants-next-r265/matrix.py /tmp/stock/demo2 "$FIXTURE" "$COUNT" | tee /tmp/stock.jsonl
+          .venv/bin/python ops/qa/push-variants-next-r265/matrix.py demo2 "$FIXTURE" "$COUNT" | tee /tmp/candidate.jsonl
+          python3 ops/qa/push-variants-next-r265/compare.py "$FIXTURE"
