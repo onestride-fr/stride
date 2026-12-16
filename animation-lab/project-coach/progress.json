@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-15T19:47:54Z",
-  "demo": "1.0.188 r241",
+  "date": "2026-12-16T09:09:14Z",
+  "demo": "1.0.201 r254",
   "coach": "0.3.127",
   "rows": [
     {
@@ -150,11 +150,11 @@
     {
       "id": 17,
       "title": "Progression et périodisation",
-      "percent": 66,
-      "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée. Un prototype distinct prévoit le deuxième passage Force à la date estimée et contrôle à nouveau le budget de séries.",
-      "live": "Démo 1.0.180 : après deux passages comparables faciles, conseil facultatif d’essayer une répétition de plus à charge identique. Démo 1.0.184 : en phase de construction des programmes Salle à quatre jours, le conseil facultatif de progression du repère à charge égale est cohérent entre aperçu, Guide et séance. Ni série ni hausse de charge automatique. Sur ce cycle, les exercices repères conservent l’équilibre haut/bas. Le Coach ne réécrit ni l’historique ni les programmes déjà commencés.",
-      "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés. Sur r237 : 1 776 configurations fictives et 13 parcours Chromium par version ; désaccords aperçu/séance de 159 à 0. Prototype Salle : premiers cycles fictifs de 4, 8 et 12 semaines testés en branche non intégrée. Périodisation générale, cache et vérifications restent à poursuivre.",
-      "next": "Tester la progression sur téléphone et les variantes sans modifier arbitrairement les exercices repères ni transférer de charge."
+      "percent": 72,
+      "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée. Un prototype distinct prévoit le deuxième passage Force à la date estimée et contrôle à nouveau le budget de séries. Lot Codex : cibles par série sur sept mouvements Salle admissibles ; deux passages comparables, une hausse de repère en construction et deux au maximum en progression si une cible précédente a été atteinte ; consolidation en dernière semaine. Charge non calculée automatiquement.",
+      "live": "Démo 1.0.180 : après deux passages comparables faciles, conseil facultatif d’essayer une répétition de plus à charge identique. Démo 1.0.184 : en phase de construction des programmes Salle à quatre jours, le conseil facultatif de progression du repère à charge égale est cohérent entre aperçu, Guide et séance. Ni série ni hausse de charge automatique. Sur ce cycle, les exercices repères conservent l’équilibre haut/bas. Le Coach ne réécrit ni l’historique ni les programmes déjà commencés. Démo 1.0.201 r254 : portage du lot Codex sur r253, sans réécriture des séances actives ni des historiques.",
+      "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés. Sur r237 : 1 776 configurations fictives et 13 parcours Chromium par version ; désaccords aperçu/séance de 159 à 0. Prototype Salle : premiers cycles fictifs de 4, 8 et 12 semaines testés en branche non intégrée. Périodisation générale, cache et vérifications restent à poursuivre. Revue r254 : 96 clôtures Chromium (cycles 4/8/12 semaines + trajectoire 8 semaines suivant les cibles), tests Coach verts ; 17 280 positions par édition r253/r254, allocations identiques dans le banc déterministe. Aller-retour cache réel r253/r254/r253 : programme, actif et Journal inchangés. Deux anciens bancs récupération échouent à l’identique sur r253 et r254 (fonction non chargée par le banc) ; parcours Chromium de récupération, illustrations, redémarrage et stockage réussis. CI 49759870272.",
+      "next": "Tester la progression sur téléphone et les variantes sans modifier arbitrairement les exercices repères ni transférer de charge. Étendre à d’autres objectifs, niveaux et mouvements, notamment débutants et force ; valider sur iPhone et en salle. Périodisation générale et décharge globale non achevées."
     },
     {
       "id": 18,
@@ -249,10 +249,10 @@
     {
       "id": 28,
       "title": "Tests longitudinaux",
-      "percent": 80,
+      "percent": 82,
       "built": "Bancs Salle et Maison : performance fictive, fatigue ponctuelle, changement de matériel et d’horaires. Force testée sur les cinq durées proposées : 4, 5, 6, 8 et 12 semaines",
       "live": "Banc de validation, pas une mesure de progrès chez des personnes ; périmètre Force publié en Démo",
-      "tests": "405 cycles et 10 080 créneaux avec et sans Force, autres prescriptions inchangées. Saisie d’une série, clôture, reprise et Journal vérifiés dans deux parcours fictifs. Banc Force calendrier : sur 20 trajectoires stables, 12 semaines comportaient les deux passages dans la Démo actuelle, contre 41 dans le prototype. À 90 min, 10 semaines du prototype ne les regroupent pas. Démo r240 : 168 cycles fictifs, 4 320 positions examinées et 3 480 positions témoins inchangées.",
+      "tests": "405 cycles et 10 080 créneaux avec et sans Force, autres prescriptions inchangées. Saisie d’une série, clôture, reprise et Journal vérifiés dans deux parcours fictifs. Banc Force calendrier : sur 20 trajectoires stables, 12 semaines comportaient les deux passages dans la Démo actuelle, contre 41 dans le prototype. À 90 min, 10 semaines du prototype ne les regroupent pas. Démo r240 : 168 cycles fictifs, 4 320 positions examinées et 3 480 positions témoins inchangées. Lot Codex portage r254 : 96 séances fictives clôturées dans Chromium, concordance de l’aperçu, du lancement, de la saisie et du Journal ; 17 280 positions par édition comparées sur r253/r254 sans écart d’allocation.",
       "next": "Multiplier les trajectoires d’interruptions et vérifier le comportement sur téléphone. La projection du calendrier reste en branche, sans publication."
     },
     {
@@ -354,8 +354,8 @@
         },
         {
           "label": "Progression Salle sur plusieurs semaines",
-          "status": "prototype",
-          "evidence": "Premiers cycles fictifs de 4, 8 et 12 semaines testés en branche non intégrée ; périodisation générale, cache et vérifications à poursuivre."
+          "status": "demo",
+          "evidence": "r254 : progression par série pour sept mouvements Salle admissibles, phases 4/8/12 semaines ; 96 clôtures Chromium et retour arrière hors ligne validés sur candidat fusionné r253. CI 49759870272. Pas de transfert Officielle."
         },
         {
           "label": "Reprise d’une séance après changement de salle",
@@ -370,8 +370,8 @@
       "milestones": [
         {
           "label": "Périodisation générale sur plusieurs cycles",
-          "status": "planned",
-          "evidence": "Au-delà du cas déjà publié d’alternance Force/Technique."
+          "status": "demo",
+          "evidence": "r254 : premier lot de phases et cibles par série sur périmètre Salle limité ; 96 clôtures fictives. Périodisation générale et intensité/volume multiobjectifs à compléter. Aucune famille terminée."
         },
         {
           "label": "Rotation raisonnée des compléments Salle",
