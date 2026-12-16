@@ -25,9 +25,8 @@ const server=http.createServer((req,res)=>{
 server.on('connection',socket=>{sockets.add(socket);socket.once('close',()=>sockets.delete(socket));});
 (async()=>{let b;await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';
 try{
- b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
+ b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox','--disable-background-networking','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
  const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'});
- await ctx.route(url=>!url.href.startsWith(base),r=>r.abort());
  const p=await ctx.newPage();const cdp=await ctx.newCDPSession(p);await cdp.send('Network.enable');await cdp.send('Network.clearBrowserCache');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});await p.goto(base,{waitUntil:'domcontentloaded'});
  await p.evaluate(()=>navigator.serviceWorker.register('./sw.js'));
  await p.waitForFunction(async expected=>!!navigator.serviceWorker.controller&&(await caches.keys()).includes(expected),oldCache);
@@ -74,10 +73,18 @@ try{
  await new Promise(resolve=>{server.close(resolve);for(const s of sockets)s.destroy();});
  const failure=await new Promise((resolve,reject)=>{const check=http.get(base,res=>{res.resume();reject(Error('Origin is still reachable'));});check.on('error',e=>resolve(e.code));});
  assert.equal(failure,'ECONNREFUSED','Loopback listener must be truly offline');
- const trace=[];cdp.on('Network.loadingFailed',e=>trace.push(e.errorText));
- let nav;try{nav=await p.reload({waitUntil:'commit',timeout:20000});}catch(e){throw Error('No offline navigation commit: '+JSON.stringify({trace,info}),{cause:e});}
- assert(nav?.fromServiceWorker(),'Offline reload must come from registered worker');
- assert.equal(crypto.createHash('sha256').update(await nav.body()).digest('hex'),expectedHtml,'offline navigation HTML');
+ const trace=[];let navigation;
+ cdp.on('Network.requestWillBeSent',e=>{if(e.type==='Document')trace.push(['request',e.request.url]);});
+ cdp.on('Network.loadingFailed',e=>trace.push(['failed',e.errorText]));
+ cdp.on('Network.responseReceived',e=>{if(e.type==='Document'&&e.response.url===base){navigation=e;trace.push(['response',e.response.status,e.response.fromServiceWorker]);}});
+ await cdp.send('Page.enable');
+ // Issue a real Chromium reload, without Playwright navigation watchers or request routing.
+ await cdp.send('Page.reload',{ignoreCache:false});
+ for(let i=0;i<100&&!navigation;i++)await new Promise(r=>setTimeout(r,100));
+ if(!navigation)throw Error('No offline Chromium reload response: '+JSON.stringify({trace,info}));
+ assert(navigation.response.fromServiceWorker,'Offline reload must come from registered worker');
+ const bytes=await cdp.send('Network.getResponseBody',{requestId:navigation.requestId});
+ assert.equal(crypto.createHash('sha256').update(Buffer.from(bytes.body,bytes.base64Encoded?'base64':'utf8')).digest('hex'),expectedHtml,'offline navigation HTML');
  await p.waitForFunction(()=>document.querySelector('meta[name=application-version]')?.content==='1.0.195'&&typeof show==='function'&&typeof d==='object'&&!!d.active,undefined,{timeout:20000});
  const offline=await p.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
  assert.equal(offline,before);
