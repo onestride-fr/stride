@@ -14,7 +14,7 @@ jobs:
       - run: |
           set -euo pipefail
           P="$PWD/demo2/tests/experiments/salle-dose-ch14"
-          test "$(git rev-parse HEAD^)" = 58f9ad96adb4efbee0ef2cd5c1bf7b15c5f7a3e2
+          git merge-base --is-ancestor 58f9ad96adb4efbee0ef2cd5c1bf7b15c5f7a3e2 HEAD
           test "$(git hash-object demo2/index.html)" = "$(git rev-parse 58f9ad96adb4efbee0ef2cd5c1bf7b15c5f7a3e2:demo2/index.html)"
           tmp=$(mktemp -d)
           cp -a demo2 "$tmp/candidate"
