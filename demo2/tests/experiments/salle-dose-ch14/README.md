@@ -1,0 +1,9 @@
+# CH14 Salle : dose indépendante du sport et du niveau déclaré
+
+Candidat isolé à comparer à 1.0.212 r265. Stock : le niveau déclaré augmente encore les cibles de séries et active l'allocation de trois avant les autres mouvements ; la fréquence de sport externe plafonne directement certains muscles. L’expérience muscu déclarée alimente déjà le parcours technique des stations confirmées : ce parcours reste en place et n’est pas remplacé.
+
+Le candidat borne par objectif et par créneau en utilisant une dose initiale commune. Seules des séries comparables dans le même programme, sur le même poste confirmé, peuvent faire préférer trois séries compatibles avec les plafonds. Les modalités de répétitions d’apprentissage (et le parcours guidé/bilatéral/unilatéral déjà livré) restent distinctes. Un repos accru en travail à trois séries sur mouvement composé n’est pas automatiquement attribué à tout un niveau. La préférence explicite de séries garde la protection existante. Pas d’inférence à partir de l’activité habituelle ; une contrainte de sécurité ou de récupération réelle reprend le circuit stock. Pas d’activation Coach Expert, d’ajout catalogue, de changement du lecteur, de migration des données, ni de modification du candidat profil d’activité.
+
+Source de direction, sans en déduire des seuils individuels : [ACSM 2026, adultes en bonne santé](https://pubmed.ncbi.nlm.nih.gov/41843416/). Les plafonds sont des règles produit, pas des recommandations médicales.
+
+`stage.py` prépare une copie candidate ; aucun changement produit sur cette branche. `native.py` reprend le parcours navigateur du banc CH14 (profils fictifs, serveur local, accès externe bloqué). Le premier passage prépare douze cas 2/3/4 jours, 35/45/60 min. Prédictions hebdomadaires vs véritables lancements/fermetures distincts. Résultats à qualifier par le run ; ni preuve physiologique, ni téléphone réel.
