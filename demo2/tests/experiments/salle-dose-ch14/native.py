@@ -34,6 +34,7 @@ try:
    for freq,mins in [(2,35),(3,45),(4,60)]
    for level,exp,sports,sport in [('beginner','new','',0),('regular','new','Padel et course',3),('advanced','familiar','',0)]]
   cases += [dict(cases[3], preference='three', duration=60),dict(cases[5], preference='two'),dict(cases[4],experience=None)]
+  cases += [dict(cases[0], kit='free'),dict(cases[1], kit='free')]
   out=[]
   for ident,case in enumerate(cases):
    page.goto(origin,wait_until='domcontentloaded');page.clock.set_fixed_time(t0)
@@ -45,6 +46,11 @@ try:
     if(f.preference)d.strideSeriesPreference=f.preference;
     profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d},other:{name:'Autre profil fictif',data:{history:[],marker:'intact'}}}};
     gyms={[venue]:{present:['bike','leg','ham','hip','abduct','press','row','lowrow','lat','shoulder','calf','dbrow','dbpress','kbdead','kbgoblet','dbsplit','eq_handle','eq_latbar','eq_singlepulley','eq_highpulley','eq_dumbbells','eq_bench','eq_kettlebell'],absent:[]}};
+    if(f.kit==='free'){
+     const fixed=['leg','ham','hip','press','row','lowrow','lat','shoulder'];
+     gyms[venue].present=gyms[venue].present.filter(k=>!fixed.includes(k));
+     gyms[venue].absent=fixed;
+    }
     document.querySelector('nav').style.visibility='';show('home');save();programDialog();programSetup();
    }""",case)
    page.locator('#pfreq').select_option(str(case['freq']))
@@ -54,6 +60,14 @@ try:
    target=page.evaluate('strideRouteTarget()')
    planned=page.evaluate("""n=>{const p=d.program;const raw=strideRouteProgramAt(p,p.completed,n);const ordinary=strideQaOrdinaryChoice(raw,n,p);return ordinary?strideRouteOrdered(ordinary,strideRouteProgramKey(p,n),strideRouteFull(ordinary)):raw}""",target)
    assert planned['valid'],planned
+   assert len(base_rows)==len(planned['plan']),(ident,base_rows,planned)
+   for k,row in zip(planned['plan'],base_rows):
+    dose=planned['details'][k]
+    if dose.get('reps'):
+     assert f"{dose['sets']} série" in row and dose['reps'] in row.replace(' rép.',''),(ident,k,row,dose)
+   if case.get('kit')=='free':
+    assert {'dbrow','dbpress','kbgoblet','kbdead'}.intersection(planned['plan']),planned
+    assert not {'leg','ham','hip','press','row','lowrow','lat','shoulder'}.intersection(planned['plan']),planned
    weekly=page.evaluate("""n=>{const p=d.program;return Array.from({length:p.frequency},(_,i)=>{
     const z=strideRouteProgramAt(p,i,n);
     return {kind:z.kind,valid:z.valid,remaining:z.remaining,details:z.details,plan:z.plan}

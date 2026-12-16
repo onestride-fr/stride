@@ -10,7 +10,7 @@ A='Salle A fictive';B='Salle B fictive'
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*a,**kw):super().__init__(*a,directory=str(root),**kw)
  def log_message(self,*a):pass
-srv=ThreadingHTTPServer(('87.0.0.1',0),Handler)
+srv=ThreadingHTTPServer(('127.0.0.1',0),Handler)
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 origin=f'http://127.0.0.1:{srv.server_port}/'
 t0=datetime(2026,1,5,18,tzinfo=timezone.utc)

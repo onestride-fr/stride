@@ -3,7 +3,7 @@ def read(path):
  return json.loads(next(x[9:] for x in open(path) if x.startswith('EVIDENCE ')))
 def clean(r): return [r['weekly'],r['launch'],r['journal']['sets']]
 stock,candidate=map(read,sys.argv[1:3])
-assert len(stock)==len(candidate)==12
+assert len(stock)==len(candidate)==14
 changed=0
 for i,(a,b) in enumerate(zip(stock,candidate)):
  assert a['case']==b['case']
@@ -20,4 +20,4 @@ for i in (1,2,4,5,7,8):
 assert max(v.get('sets',0) for v in candidate[9]['launch']['details'].values())==3,candidate[9]['launch']
 assert candidate[4]['launch']['details']['leg']['reps']=='8–10'
 assert candidate[5]['launch']['details']['leg']['reps']=='8–12'
-print(f'Comparaison: {changed}/12 scénarios modifiés, 12 contrôles aperçu/prescription/lancement/Journal par édition.')
+print(f'Comparaison: {changed}/14 scénarios modifiés, 14 contrôles aperçu/prescription/lancement/Journal par édition.')
