@@ -1,0 +1,41 @@
+# This workflow is pinned to the isolated QA branch; it does not deploy.
+name: QA Démo r247 séance, repo et redémarrage
+on:
+  push:
+    branches: [qa/run-demo-r247-private-all]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          mkdir stage-old stage-new
+          git archive --format=tar b308d39a96cb7eeb4a41368b08109bf6358f731e demo2 animation-lab | tar -xf - -C stage-old
+          git archive --format=tar HEAD demo2 animation-lab | tar -xf - -C stage-new
+          for stage in stage-old stage-new; do
+            python3 ops/build-stride-demo-catalogue.py "$stage/demo2"
+            python3 ops/build-stride-lab-cards.py "$stage/demo2" "$stage/animation-lab"
+          done
+          npm install --prefix /tmp/stride-qa --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          export NODE_PATH=/tmp/stride-qa/node_modules CHROME_BIN="$(command -v google-chrome)"
+          node demo2/tests/coach-safety.cjs stage-new/demo2
+          node demo2/tests/coach-progression.cjs stage-new/demo2
+          node demo2/tests/coach-force.cjs stage-new/demo2
+          node demo2/tests/coach-force-rotation.cjs stage-new/demo2
+          node demo2/tests/coach-complementary-phase.cjs stage-new/demo2
+          node --test demo2/tests/coach-local-consolidation.cjs
+          node --test demo2/tests/coach-resistance-experience.cjs
+          node --test demo2/tests/coach-gym-intro.cjs
+          node demo2/tests/coach-recovery-session-browser.cjs stage-new/demo2
+          node demo2/tests/coach-rest-complements-browser.cjs stage-new/demo2
+          node demo2/tests/experiments/r245-active-rest-touch-drag.cjs stage-new/demo2
+          node demo2/tests/experiments/r247-real-worker-upgrade.cjs stage-old/demo2 stage-new/demo2
+          node demo2/tests/coach-cancel-unstarted-workout-browser.cjs stage-new/demo2
+          sha256sum stage-new/demo2/{index.html,sw.js,VERSION,BUILD_REVISION,stride-session-ui.css,stride-session-ui.js}
