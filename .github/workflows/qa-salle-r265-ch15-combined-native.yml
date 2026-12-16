@@ -1,0 +1,23 @@
+name: QA Coach CH15 composition, r265
+on:
+  push:
+    branches: [qa/salle-r265-ch15-combined-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [push-cycle, pull-cycle, knee-cycle, hinge-cycle, positive-overlap, controls, old-plans]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      -  run: bash ops/qa/salle-r265-ch15-combined-native/prepare.sh
+      -  env:
+           GROUP: ${{ matrix.group }}
+         run: bash ops/qa/salle-r265-ch15-combined-native/native.sh
