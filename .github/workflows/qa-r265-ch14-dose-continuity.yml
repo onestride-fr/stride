@@ -44,3 +44,20 @@ jobs:
           assert len(a)==len(b)==14 and list(map(result,a))==list(map(result,b))
           print("14 first-launch scenarios unchanged versus the dose candidate")
           PY
+  pwa-bonus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/salle-dose-ch14"
+          tmp=$(mktemp -d)
+          cp -a demo2 "$tmp/candidate"
+          cp -a demo2 "$tmp/stock"
+          python3 "$P/stage.py" "$tmp/candidate"
+          for build in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$build"; done
+          python3 "$P/compat-cache.py" "$tmp/candidate"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/compat-pwa.py" "$tmp/stock" "$tmp/candidate"
