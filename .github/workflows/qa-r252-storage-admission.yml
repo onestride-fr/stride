@@ -1,0 +1,53 @@
+name: QA admission versionnée Démo r252 Qualité
+on:
+  push:
+    branches: ['quality/qa-r252-storage-admission']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          prod=3311156ca9186355b8f022eb81afb2017e0cc7cc
+          stock=0a4d7227cb670e0af60b2986e3c69a53816a5207
+          test "$(git rev-parse HEAD^)" == "$prod"
+          test "$(git rev-parse "$prod^")" == "$stock"
+          mkdir stockSrc candidateSrc
+          git archive "$stock" demo2 | tar -xf - -C stockSrc
+          git archive "$prod" demo2 | tar -xf - -C candidateSrc
+          test "$(git hash-object stockSrc/demo2/index.html)" = e0136cd11c42208aaaeedd5354138faa34d0f947
+          export EXPECTED_SOURCE_SHA256="$(sha256sum stockSrc/demo2/index.html | cut -d' ' -f1)"
+          d=qa-r252-quality
+          node "$d/series.cjs" stockSrc/demo2/index.html --emit-index > /tmp/stride-s-r252.html
+          python3 "$d/resume.py" /tmp/stride-s-r252.html >/tmp/stride-j-r252.html
+          python3 "$d/owner.py" /tmp/stride-j-r252.html | sed 's/content="1.0.198"/content="1.0.199"/' >/tmp/stride-exact-r252.html
+          cmp /tmp/stride-exact-r252.html candidateSrc/demo2/index.html
+          sed 's/coach-demo2-v1.0.198-r251/coach-demo2-v1.0.199-r252/' stockSrc/demo2/sw.js | cmp - candidateSrc/demo2/sw.js
+          mkdir pack
+          for p in stockSrc candidateSrc; do
+            python3 ops/build-stride-demo-catalogue.py "$p/demo2"
+            sed -i 's/coach-demo2-/stride-demo-current-/g' "$p/demo2/sw.js"
+            rm -rf "$p/demo2/tests"
+          done
+          mv stockSrc/demo2 pack/pack-stock
+          mv candidateSrc/demo2 pack/pack-candidate
+          sha256sum pack/pack-{stock,candidate}/{index.html,sw.js}
+          cat pack/pack-candidate/{VERSION,BUILD_REVISION}
+          for x in safety progression force force-rotation complementary-phase; do node "demo2/tests/coach-$x.cjs" pack/pack-candidate; done
+          for x in local-consolidation resistance-experience gym-intro; do node --test "demo2/tests/coach-$x.cjs"; done
+          npm install --no-save --package-lock=false playwright-core@1.56.1
+          export CHROME_BIN="$(command -v google-chrome)"
+          candidate_html="$(sha256sum pack/pack-candidate/index.html | cut -d' ' -f1)"
+          candidate_sw="$(sha256sum pack/pack-candidate/sw.js | cut -d' ' -f1)"
+          node demo2/tests/coach-storage-transactions-browser.cjs pack/pack-candidate "$candidate_html" fixed cross real
+          node "$d/pwa-active.cjs" pack "$candidate_html" "$candidate_sw"
