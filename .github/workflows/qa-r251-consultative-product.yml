@@ -156,8 +156,8 @@ jobs:
              assert nodes.count()==2
              dims=nodes.evaluate_all('''xs=>xs.map(x=>{const r=x.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})''')
              assert all(q['w']>=44 and q['h']>=36 and q['x']>=0 and q['x']+q['w']<=int(os.environ['QA_WIDTH'])+1 for q in dims),dims
-             a,b=dims
-             assert a['x']>=b['x']+b['w']-1 or b['x']>=a['x']+a['w']-1 or a['y']>=b['y']+b['h']-1 or b['y']>=a['y']+a['h']-1,dims
+             first,second=dims
+             assert first['x']>=second['x']+second['w']-1 or second['x']>=first['x']+first['w']-1 or first['y']>=second['y']+second['h']-1 or second['y']>=first['y']+first['h']-1,dims
              print(json.dumps({'compatibleMobileChoice':dims,'width':os.environ['QA_WIDTH'],'height':os.environ['QA_HEIGHT']}),flush=True)
              selector='[data-stride-ordinary-short]' if gear=='keep-short' else '[data-stride-ordinary-launch]'""")
           compile(s,'sparse.py','exec');Path('sparse.py').write_text(s)
