@@ -1,0 +1,24 @@
+name: QA Annuler un départ sans travail
+on:
+  push:
+    branches: [qa/demo-r246-cancel-unstarted]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          mkdir stage
+          git archive --format=tar HEAD demo2 animation-lab | tar -xf - -C stage
+          python3 ops/build-stride-demo-catalogue.py stage/demo2
+          python3 ops/build-stride-lab-cards.py stage/demo2 stage/animation-lab
+          npm install --prefix /tmp/stride-qa --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          export NODE_PATH=/tmp/stride-qa/node_modules CHROME_BIN="$(command -v google-chrome)"
+          node demo2/tests/experiments/cancel-unstarted-workout.cjs stage/demo2
+          node demo2/tests/coach-safety.cjs stage/demo2
