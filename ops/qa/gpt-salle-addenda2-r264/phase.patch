@@ -1,0 +1,15 @@
+diff --git a/demo2/index.html b/demo2/index.html
+--- a/demo2/index.html
++++ b/demo2/index.html
+@@ -4160,6 +4160,11 @@
+  const since=Math.max(program.started||0,program.strideVolumeGoalChangedAt||0);
+  const {h,logs,interrupted,hard}=attempt;
+   const prior=h.originalPrescription?.[key];
++ // A rest/bonus edit can add a dose to originalPrescription without
++ // making the exercise part of the original programme. Legacy logs with
++ // no baseline plan remain in the Journal, not in the two positive samples.
++ if(!extra&&(!Array.isArray(h.originalPlan)||h.originalPlan.filter(k=>k===key).length!==1||
++    h.strideRestInserted!=null&&(!Array.isArray(h.strideRestInserted)||h.strideRestInserted.includes(key))))return null;
+  if(interrupted||hard&&!recovering||h.closureKind!=='finished'||h.partial||h.shortened||(h.programId!==program.id&&(!extra||h.programId))||
+      !Number.isFinite(h.start)||!Number.isFinite(h.end)||!(h.start>=since&&h.start>0&&h.start<h.end)||h.gym!==gym||h.originalGym&&h.originalGym!==gym||h.skips?.length||h.skipEvents?.length||
+      h.resumeEvents?.some(e=>e.fromGym!==gym||e.toGym!==gym)||!prior||
