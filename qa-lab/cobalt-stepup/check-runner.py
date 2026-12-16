@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as tmp:
      pg.locator('[data-pick=move]').select_option('stepup')
      pg.get_by_role('button',name='Voir l’exercice',exact=True).click()
 
-     expect(pg.locator('[data-part=detail] h3')).to_contain_text(re.compile('step',re.I))
+     expect(pg.locator('[data-part=detail] h3')).to_have_text('Montée sur box basse')
      expect(pg.locator('[data-pick=avatar]')).to_have_value('sapphire-h')
      expect(pg.locator('[data-part=detail] small[data-action]')).to_have_text(status)
     host=pg.locator('[data-part=detail]')
