@@ -17,6 +17,11 @@ def sha(p):return sha256(p.read_bytes()).hexdigest()
 def module(name):
  sp=importlib.util.spec_from_file_location(name,kit/(name+'.py'));m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
 html,sw=(stock/f for f in ('index.html','sw.js'))
+assert sha(html)=='b571e7b55de23237a45f5737044baf5b73c107cc34d01356ba45dc21bad3703a'
+assert sha(sw)=='d6e5eeee91242ea9d986694ab5bad3fd411855ebe1f3c65b41a8399bec9a31ae'
+for name in ('pair-browser.test.cjs','native-fixture.test.cjs'):
+ q=kit/name
+ q.write_text(one(read(q),"'--no-sandbox','--disable-dev-shm-usage'","'--headless','--no-sandbox','--disable-dev-shm-usage','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1'"))
 assert "function strideHasDurableReview" in read(html) and "stride-pair-native-fixture" not in read(html)
 stock_cache='stride-demo-current-v1.0.200-r253-catalogue-5'
 pair_cache='stride-demo-current-pair-runtime-r253-local-only'
