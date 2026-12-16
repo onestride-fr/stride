@@ -32,11 +32,11 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   ws=new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((ok,no)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',no,{once:true});});
   let id=0;
-  const pending=new Map(),failures=[],documents=[];
+  const pending=new Map(),failures=[],documents=[],finished=new Set();
   ws.addEventListener('message',e=>{
    const m=JSON.parse(e.data);
    if(m.id&&pending.has(m.id)){const [ok,no]=pending.get(m.id);pending.delete(m.id);m.error?no(Error(JSON.stringify(m.error))):ok(m.result);}
-   if(m.method==='Network.responseReceived'&&m.params.type==='Document')documents.push(m.params.response);if(m.method==='Runtime.exceptionThrown')failures.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);
+   if(m.method==='Network.responseReceived'&&m.params.type==='Document')documents.push({...m.params.response,requestId:m.params.requestId});if(m.method==='Network.loadingFinished')finished.add(m.params.requestId);if(m.method==='Runtime.exceptionThrown')failures.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);
   });
   const ask=(method,params={})=>new Promise((ok,no)=>{const ticket=++id;pending.set(ticket,[ok,no]);ws.send(JSON.stringify({id:ticket,method,params}));});
   const ev=async expression=>{const out=await ask('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(out.exceptionDetails)throw Error(out.exceptionDetails.exception?.description||out.exceptionDetails.text);return out.result.value;};
@@ -53,9 +53,9 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   async function openOnline(version,rev,dir){
    servingRoot=dir;simulatedOriginOffline=false;
    await ask('Page.navigate',{url:origin+'?online='+rev});await loaded(version);
-   const before=await ev("navigator.serviceWorker.controller?.scriptURL||null");
+   const before=await ev("(window.qaOldController=navigator.serviceWorker.controller,qaOldController?.scriptURL||null)");
    await ev("(async()=>{const r=await qaNativeRegister('./sw.js');await r.update()})()");
-   await wait("(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).some(x=>x.includes("+JSON.stringify(rev+"-catalogue-5")+")))()");
+   await wait("(async()=>!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller!==qaOldController&&navigator.serviceWorker.controller.state==='activated'&&(await caches.keys()).some(x=>x.includes("+JSON.stringify(rev+"-catalogue-5")+")))()");
    await ask('Page.reload',{ignoreCache:false});await loaded(version);
    return before;
   }
@@ -72,17 +72,23 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    const url=origin+'?offline='+rev;
    // CDP navigate may wait for the network: don't let that block observation and repair.
    const navigate=ask('Page.navigate',{url}).catch(e=>({errorText:e.message}));
+   let actual,received;
    try{
+    const expected=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(dir,'index.html'))).digest('hex');
+    for(let i=0;i<100&&!actual;i++){
+     actual=documents.slice(prior).find(o=>o.url===url&&o.fromServiceWorker===true&&finished.has(o.requestId));
+     if(!actual)await sleep(100);
+    }
+    assert(actual,'offline navigation source is not a completed real worker response');
+    const body=await ask('Network.getResponseBody',{requestId:actual.requestId});
+    received=require('node:crypto').createHash('sha256').update(Buffer.from(body.body,body.base64Encoded?'base64':'utf8')).digest('hex');
+    assert.equal(received,expected,'offline document bytes (not an indirect cache match)');
     await loaded(version);
     await wait("location.href==="+JSON.stringify(url));
     assert.equal(await ev(snapshot),before,'offline session/profiles changed');
-    const actual=documents.slice(prior).find(o=>o.url===url&&o.fromServiceWorker===true);
-    assert(actual,'offline navigation source is not the real worker');
-    const received=await ev("(async()=>{const r=await caches.match('./index.html');return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')})()");
-    const expected=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(dir,'index.html'))).digest('hex');
-    assert.equal(received,expected,'offline installed shell bytes');
     return {reopened:true,worker:true,cutRequests:cutRequests-attempts,sha:received};
-   }catch(error){return {reopened:false,error:String(error),cutRequests:cutRequests-attempts,document:documents.slice(prior).map(o=>({url:o.url,status:o.status,worker:o.fromServiceWorker}))};}
+   }catch(error){let state;try{state=await ev("({meta:document.querySelector('meta[name=application-version]')?.content,show:typeof show,profiles:typeof profiles,version:location.href})");}catch{}return {reopened:false,error:String(error),received,state,exceptions:failures.slice(-4),cutRequests:cutRequests-attempts,document:documents.slice(prior).map(o=>({url:o.url,status:o.status,worker:o.fromServiceWorker}))};}
+
    finally{simulatedOriginOffline=false;await ask('Page.stopLoading');await navigate;}
   }
   const old=await offline('1.0.196','r249',stock);
