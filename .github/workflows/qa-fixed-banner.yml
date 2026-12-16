@@ -1,0 +1,19 @@
+name: QA bandeau fixe
+on:
+  push:
+    branches: ['qa/run-demo-r246-fixed-banner']
+permissions:
+  contents: read
+jobs:
+  rest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          mkdir site
+          git archive HEAD demo2 | tar -xf - -C site
+          python3 ops/build-stride-demo-catalogue.py site/demo2
+          CHROME_BIN="$(command -v google-chrome)" node demo2/tests/experiments/r246-fixed-banner.cjs site/demo2
