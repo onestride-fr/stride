@@ -64,7 +64,7 @@
       "built": "Récupération facultative, explications d’indisponibilité, sortie vidéo en panne sans crédit",
       "live": "Démo : parcours de secours",
       "tests": "Tests absence de réseau, créneaux sautés et refus expliqués",
-      "next": "Recenser impasses rares de navigation et de synchronisation"
+      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Recenser impasses rares de navigation et de synchronisation"
     },
     {
       "id": 8,
@@ -118,7 +118,7 @@
       "built": "Planification Salle : récupération facultative pour certains nouveaux programmes, complémentarité de séances courtes fessiers ou haut/bas.",
       "live": "Démo 1.0.180 : la troisième séance peut intégrer les mollets si la première a déjà couvert le mouvement remplacé, sans ajouter de séries. Démo 1.0.184 : après certains changements de jours, l’aperçu et le Guide signalent qu’une priorité manque sans bloquer une séance sûre. Démo 1.0.187 : nouveau cycle Corps entier pour certains profils Réguliers déjà familiers de la musculation, à trois créneaux espacés de 45 ou 60 minutes, en salle équipée et avec le renforcement global comme seule priorité.",
       "tests": "168 situations fessiers, 3 améliorations ; 432 scénarios haut/bas, 30 améliorations ; quatre vrais lancements depuis les fichiers publics, en Chromium. Sur r237, reprise de l’aperçu avec priorité absente et démarrage possible ; les restrictions de sécurité restent bloquantes. Répartition des accessoires sur la semaine : travaux en cours, non validés.",
-      "next": "Étendre la couverture et vérifier sur téléphone réel."
+      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Étendre la couverture et vérifier sur téléphone réel."
     },
     {
       "id": 14,
@@ -172,7 +172,7 @@
       "built": "Conseils après effort concurrent ; prototype distinct pour travail, marche, trajets vélo classiques ou assistés, sport et effort inhabituel",
       "live": "Démo : cas ciblés de vélo, course ou marche ; habitudes liées au travail et déplacements encore hors application Démo 1.0.171 : en salle, une série en moins sur un exercice secondaire chez certains adultes expérimentés si plusieurs séries restent sous la cible et que la fatigue est forte lors de deux séances comparables. Pas de baisse pour fatigue seule. Démo 1.0.185 : lorsque le volume récent conduit à écarter la séance prévue, le Coach explique pourquoi et propose de revérifier la situation, sans lancer de séance ni modifier le programme ou le journal. Pour ce cycle, alléger un accessoire après une interruption exige une trace vérifiée de l’interruption réelle ; ni la séance déjà commencée ni les autres doses ne sont réécrites.",
       "tests": "1 944 profils, 6 480 prescriptions, 81 séances du haut restaurées et 14 tests d’interface ; garde en prototype contre les réductions automatiques 21 tests de logique et mise en cache ; 1 320 comparaisons ciblées, dont 1 188 inchangées.",
-      "next": "Relier la récupération à l’effort ressenti et à l’historique ; ne rien déduire du seul niveau d’assistance"
+      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Relier la récupération à l’effort ressenti et à l’historique ; ne rien déduire du seul niveau d’assistance"
     },
     {
       "id": 20,

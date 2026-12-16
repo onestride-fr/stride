@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.203",
+  "currentVersion": "1.0.204",
   "entries": [
+    {
+      "version": "1.0.204",
+      "displayVersion": "1.0.204",
+      "summary": [
+        "Conseil de récupération facultatif : accès à la séance habituelle dès qu’une réduction de séries ou de durée est détectée dans le programme adulte compatible, Salle et Maison.",
+        "Message clair, maintien de la séance en premier, choix allégé et récupération si disponibles ; aperçu normal en priorité.",
+        "Confirmations de redémarrage et d’annulation simplifiées. Aucune séance active ou historique réécrit."
+      ]
+    },
     {
       "version": "1.0.203",
       "displayVersion": "1.0.203",

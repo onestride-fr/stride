@@ -118,6 +118,8 @@ jobs:
             echo "Pas de changement Démo."
             exit 0
           fi
+          node source/demo2/tests/coach-recovery-advisory.cjs site/demo2
+          node source/demo2/tests/coach-reset-options.cjs site/demo2
           node source/demo2/tests/coach-safety.cjs site/demo2
           node source/demo2/tests/coach-progression.cjs site/demo2
           node source/demo2/tests/coach-force.cjs site/demo2
