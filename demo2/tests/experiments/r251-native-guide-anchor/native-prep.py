@@ -42,6 +42,9 @@ s=s.replace(a,"""   if st['k']=='press' and not attested:
     if gear in ('ok','finish-quota'):
      assert confirm.count()==1, page.evaluate('window.qaGuideTrace')
      dlg.get_by_role('checkbox').check();confirm.click()
+    elif gear=='station':
+     assert confirm.count()==1, page.evaluate('window.qaGuideTrace')
+     dlg.get_by_role('button',name='Poste ou type de charge changé').click()
     else:
      assert not confirm.count(), (gear,page.evaluate('window.qaGuideTrace'))
      dlg.get_by_role('button',name='Retour à la série').click()
@@ -74,6 +77,7 @@ s=s.replace(a,"""  now_shift(page.evaluate('Date.now()')+2000)
    assert receipt and receipt['station']=='Presse A-01',trace
    assert [x['event'] for x in trace if x['event']!='discard']==['guide-station','native-set','native-rest','native-set','native-rest','native-set','guide-technique','native-journal'],trace
   else:assert not receipt,trace
+  if gear=='station':assert any(x['reason']=='station-or-load-changed' for x in trace),trace
   if gear=='finish-quota':assert any(x['reason']=='journal-not-saved' for x in trace),trace
   print(json.dumps({'mode':gear,'trace':trace,'receipt':receipt,'proofNeverPersisted':not persisted},ensure_ascii=False),flush=True)
 """)
