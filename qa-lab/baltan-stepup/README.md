@@ -1,0 +1,1 @@
+Candidate only. A lateral grounded start at left of step facing right, exactly as left-panel original movement sequence requires. Existing three poses untouched; compare normalized step edges and identity before promotion. Original references amber-h-stepup-r1.webp and amber-h-stepup-opposite-r1.webp at parent. No reviews or application changes.
