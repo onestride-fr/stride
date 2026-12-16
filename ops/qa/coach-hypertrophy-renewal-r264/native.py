@@ -74,6 +74,11 @@ with sync_playwright() as p:
      guide.get_by_role('button',name='Retour à la série',exact=True).click()
      trajectory.append({'cycle':cycle_no,'exposure':exposures,'index':i+1,'key':key,'dose':row,'tip':tip})
      print(json.dumps(trajectory[-1]),flush=True)
+     if cycle_no==1 and i==17:
+      assert ('consolide tes repères' in tip) is candidate,tip
+      assert ('essaie 12' in tip) is (not candidate),tip
+     if focus=='arms' and cycle_no==1 and i==9:
+      assert 'essaie 12' in tip,tip
      if cycle_no==2 and exposures==1:
       assert not any(w in tip.lower() for w in ['essaie','vise','incrément']),tip
     low=int(row['reps'].split()[0].split('–')[0].split('-')[0])
@@ -171,6 +176,7 @@ with sync_playwright() as p:
   assert page.locator('.journal-target').count()>0
   clean={k:{field:v for field,v in row.items() if field not in ('cycleTarget','cycleIntent')} for k,row in seen['details'].items()}
   print(json.dumps({'scenario':scenario,'anchor':mode,'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
+ assert any(z['cycle']==1 and z['index']==18 for z in trajectory),trajectory
  assert len(cases)==weeks*3+6
  assert len([z for z in trajectory if z['cycle']==1])>=5,trajectory
  assert any(z['cycle']==2 for z in trajectory),trajectory

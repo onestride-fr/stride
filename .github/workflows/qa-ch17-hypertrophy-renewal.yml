@@ -28,4 +28,6 @@ jobs:
           set -o pipefail
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           bench=ops/qa/coach-hypertrophy-renewal-r264/native.py
-          python3 "$bench" /tmp/coach17-renewal-stock/demo2 "$FOCUS" 0 6 recent
+          python3 "$bench" /tmp/coach17-renewal-stock/demo2 "$FOCUS" 0 6 recent | tee /tmp/h-stock.ndjson
+          python3 "$bench" demo2 "$FOCUS" 1 6 recent | tee /tmp/h-candidate.ndjson
+          python3 ops/qa/coach-hypertrophy-renewal-r264/compare.py /tmp/h-stock.ndjson /tmp/h-candidate.ndjson

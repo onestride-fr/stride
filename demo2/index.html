@@ -5507,6 +5507,14 @@ function strideProgressionCue(p,k,dose){
  }
  if(step.state==='stable_reps')return 'Tes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.';
  if(typeof strideCurrentGuideDifficultyHold==='function'&&strideCurrentGuideDifficultyHold(p,k,dose,step))return 'Pas de hausse aujourd’hui : garde une marge confortable.';
+ // These movements use the generic Guide, not a stored cycleTarget.
+ // On a standard Salle hypertrophy plan they still follow its phase boundary.
+ if(step.state==='reps'&&p.id&&['muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus)&&
+    !p.secondary?.includes('strength')&&strideAge()>=18&&d.strideGymConfirmed){
+  const phase=cyclePhase(p).phase;
+  if(phase==='base')return 'Prends tes repères en début de cycle. Garde des répétitions propres avec une charge que tu maîtrises.';
+  if(phase==='review')return 'Cette semaine consolide tes repères : garde la même charge et des répétitions maîtrisées, sans chercher à en ajouter.';
+ }
  if(step.state==='reps'&&step.afterPlateau)return 'Tes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer '+strideRepsForDisplay(step.target,dose)+' avec la même charge. Rien n’est imposé.';
  if(step.state==='reps')return 'Si le mouvement reste propre, essaie '+strideRepsForDisplay(step.target,dose)+' avec la même charge. Rien n’est imposé.';
  if(step.state==='load'&&['progress','build'].includes(cyclePhase(p).phase)&&eventContext(p).factor===1)
