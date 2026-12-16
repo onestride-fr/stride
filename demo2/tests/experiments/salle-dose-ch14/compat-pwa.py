@@ -168,7 +168,8 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'])
   ctx=browser.new_context(viewport={'width':390,'height':844},timezone_id='Europe/Paris')
-  ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
+  # Host-resolver blocks all external hosts. Avoid Playwright intercepting
+  # loopback navigation while native service worker fallback is being measured.
   page=ctx.new_page();page.set_default_timeout(12000);prep(page);worker(page,NEW if BONUS_ONLY else OLD);check_cache(page,NEW if BONUS_ONLY else OLD,version)
   page.evaluate("""()=>{d.strideSeriesPreference='two';profiles.items.neighbor={name:'Voisin fictif',data:{history:[],marker:'intact'}};save()}""")
   before=disk(page)
