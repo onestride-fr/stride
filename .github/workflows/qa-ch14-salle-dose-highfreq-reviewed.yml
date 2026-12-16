@@ -1,0 +1,36 @@
+name: QA CH14 Salle high frequency three-week trajectories
+on:
+  push:
+    branches: [coach/qa-ch14-salle-dose-high-frequency-reviewed]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [stock,candidate]
+        cohort: [main,guard]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 5
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/salle-dose-ch14"
+          git merge-base --is-ancestor 961e7d83fd9e164287d065cae6cba607cdd54267 HEAD
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse 961e7d83fd9e164287d065cae6cba607cdd54267:demo2/index.html)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          tmp=$(mktemp -d)
+          cp -a demo2 "$tmp"
+          mkdir "$tmp/expected"
+          git show 58f9ad96adb4efbee0ef2cd5c1bf7b15c5f7a3e2:demo2/index.html > "$tmp/reference.html"
+          cp "$tmp/reference.html" "$tmp/expected/index.html"
+          node "$P/guard-order.cjs" "$tmp/demo2/index.html"
+          sha256sum "$tmp/demo2/index.html"
+          if test "${{ matrix.mode }}" = stock; then cp "$tmp/reference.html" "$tmp/demo2/index.html"; fi
+          python3 ops/build-stride-demo-catalogue.py "$tmp/demo2"
+          CH14_COHORT="${{ matrix.cohort }}" STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/highfreq-long.py" "$tmp/demo2" "${{ matrix.mode }}"
