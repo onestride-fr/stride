@@ -1,0 +1,22 @@
+name: Coach 17 · séries stables et cibles répétées
+on:
+  push:
+    branches: [coach/qa-r264-stagnation-same-dose]
+permissions:
+  contents: read
+jobs:
+  repeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - run: |
+          command -v google-chrome
+          python3 -m pip install --disable-pip-version-check playwright==1.53.0
+      - run: |
+          set -o pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 ops/qa/coach-stagnation-r264/native.py demo2 upper 0 8 stalled
