@@ -49,4 +49,5 @@ if(ordinary&&(!allowRecovery||['ordinary','ordinary-short'].includes(allowRecove
 """)
 # The stock advice condition must not open the same modal again after acceptance.
 change("}else if(choice){showLaunchAdvice({...prescription,trainingChoice:choice},decision);return}","}else if(choice&&allowRecovery!=='ordinary-accepted'){showLaunchAdvice({...prescription,trainingChoice:choice},decision);return}")
+change("(choice||rec?'Ton coach conseille une récupération':'Séance non disponible')","(ordinary?'Choisis ta séance':choice||rec?'Ton coach conseille une récupération':'Séance non disponible')")
 p.write_text(h)
