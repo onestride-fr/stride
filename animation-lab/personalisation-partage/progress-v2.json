@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15T08:43:00Z",
+  "date": "2026-12-16T05:05:00Z",
   "rows": [
     {
       "id": 1,
@@ -25,30 +25,30 @@
       "id": 3,
       "title": "Les quatre modes dans Objectifs",
       "percent": null,
-      "built": "Parcours définis",
+      "built": "Accès « Mes créations » via Objectifs testé dans le prototype.",
       "live": "Aucun changement publié.",
-      "tests": "Aucun essai interface.",
-      "next": "Séparer les modes Coach et Autonomie et accéder à Mes créations.",
+      "tests": "Navigation, aperçu, annulation et confirmation en Chromium.",
+      "next": "Raccorder l’éditeur sans publier de faux accès aux programmes personnalisés.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
       "id": 4,
       "title": "Catalogue et inventaire par lieu",
       "percent": null,
-      "built": "Règles de compatibilité en prototype",
+      "built": "Catalogue et inventaire vérifiés au moment du lancement.",
       "live": "Non raccordé à l’éditeur dans la Démo.",
-      "tests": "Filtres et statuts de matériel testés sur catalogue fictif.",
-      "next": "Raccorder l’inventaire existant et conserver les visuels.",
+      "tests": "Salle : refus si la machine n’est plus confirmée ; Maison : refus si le tapis n’est plus présent.",
+      "next": "Rejouer les changements de lieu et d’inventaire sur la Démo actuelle.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
       "id": 5,
       "title": "Séance personnalisée",
       "percent": null,
-      "built": "Socle d’édition en prototype",
+      "built": "Modèle préchargé lancé via le lecteur commun, en Maison et en Salle.",
       "live": "Pas de séance personnalisée disponible dans la Démo.",
-      "tests": "6 tests sur le catalogue, les doses, le calcul du temps, les circuits et les doublons.",
-      "next": "Créer une séance simple et la lancer avec le moteur commun.",
+      "tests": "Quatre parcours Chromium avec annulation, double clic, sauvegarde refusée et reprise du Journal.",
+      "next": "Créer, enregistrer puis lancer le modèle dans le même parcours ; circuits et doublons hors lancement.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
@@ -75,10 +75,10 @@
       "id": 8,
       "title": "Mes créations",
       "percent": null,
-      "built": "Périmètre défini",
+      "built": "Liste locale, aperçu et choix de lancer testés.",
       "live": "Non publié.",
-      "tests": "À tester.",
-      "next": "Bibliothèque personnelle : modifier, dupliquer, retrouver et gérer les favoris.",
+      "tests": "Un modèle devenu obsolète est refusé sans écritures.",
+      "next": "Relier la sauvegarde de l’éditeur ; modifier, dupliquer, supprimer et gérer les favoris.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
@@ -115,20 +115,20 @@
       "id": 12,
       "title": "Expérience commune",
       "percent": null,
-      "built": "Écran de séance actuel retenu",
+      "built": "Chrono, repos, Guide et reprise testés dans le lecteur commun.",
       "live": "Pas de nouveau parcours publié.",
-      "tests": "Référence : visuels, chronos, réactions aux indisponibilités et reprise.",
-      "next": "Faire tourner une séance personnalisée sur le même moteur.",
+      "tests": "Portrait et paysage sur Chromium ; aucun test sur téléphone physique.",
+      "next": "Vérifier la reprise d’un chrono commencé et les remplacements.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
       "id": 13,
       "title": "Journal, statistiques et Coach",
       "percent": null,
-      "built": "Règles de séparation définies",
+      "built": "Origine « Séances personnalisées » dans le Journal du prototype.",
       "live": "Non publié pour les créations.",
-      "tests": "À tester.",
-      "next": "Tracer l’origine, conserver l’historique et ne pas avancer le programme Coach.",
+      "tests": "Ancien Journal intact ; aucune avance du programme Coach ; pas de doublon après relance de l’enregistrement.",
+      "next": "Tester les statistiques et l’utilisation des performances comparables par le Coach.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
@@ -145,10 +145,10 @@
       "id": 15,
       "title": "Tests et validation",
       "percent": null,
-      "built": "Premiers essais isolés",
+      "built": "Prototype validé en tests isolés, non déployé.",
       "live": "Aucun programme personnalisé en ligne.",
-      "tests": "Tests fictifs uniquement.",
-      "next": "Couvrir les programmes mixtes, le hors-ligne, les petits écrans et les conflits.",
+      "tests": "Quatre parcours Chromium Maison/Salle ; vérification des refus et des données conservées.",
+      "next": "Rejouer depuis la création du modèle sur la Démo actuelle, hors ligne et sur téléphone physique.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
     {
