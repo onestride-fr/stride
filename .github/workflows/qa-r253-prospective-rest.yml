@@ -1,7 +1,7 @@
-name: QA native r264 recovery observer
+name: QA r264 native recovery observer lifecycle
 on:
   push:
-    branches: [coach/qa-rest-observer-r264]
+    branches: [coach/qa-rest-observer-lifecycle-r264]
 permissions:
   contents: read
 jobs:
@@ -24,7 +24,5 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           python3 "$F/instrument-observer.py" demo2/index.html
-          for mode in normal quick; do
-            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$F/capture-observer.py" demo2 chest "$mode" > "$mode.log" 2>&1 || { tail -15 "$mode.log"; exit 1; }
-          done
-          grep observations normal.log quick.log
+          command -v xvfb-run
+          STRIDE_CHROMIUM="$(command -v google-chrome)" xvfb-run -a .venv/bin/python "$F/capture-lifecycle.py" demo2

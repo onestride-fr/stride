@@ -19,4 +19,4 @@ code=patch_function(code,'strideFinishExerciseRest(',[
  ('save();if(repaint)render();','save();try{window.strideQaRecoveryObserver?.reopened(a,qaRestDeadline)}catch(e){}if(repaint)render();')])
 app.write_text(replace_once(code,'</head>','<script src="./qa-recovery-observer.js"></script>\n</head>'))
 observer=Path(__file__).with_name('recovery-observer.js').read_text()
-app.with_name('qa-recovery-observer.js').write_text(replace_once(observer,'mono:()=>performance.now()', 'mono:()=>window.qaFixtureTime'))
+app.with_name('qa-recovery-observer.js').write_text(observer)
