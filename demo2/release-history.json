@@ -1,6 +1,7 @@
 {
-  "currentVersion": "1.0.193",
+  "currentVersion": "1.0.194",
   "entries": [
+    {"version":"1.0.194","displayVersion":"1.0.194","summary":["Pendant le repos, le bandeau du prochain exercice garde sa place, même quand il est masqué. Ajouter ou retirer une série ne décale plus les commandes."]},
     {
       "version": "1.0.193",
       "displayVersion": "1.0.193",
