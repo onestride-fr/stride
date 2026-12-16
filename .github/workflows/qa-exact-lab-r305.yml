@@ -1,0 +1,24 @@
+name: QA exact Lab 1.92.305
+on:
+  push:
+    branches: [qa/lab-r305-exact]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check playwright==1.53.0
+      - run: python3 qa-lab/roselia-stepup/check-runner.py
+      - run: |
+          test "$(git rev-parse HEAD^)" = "42c32b19471301f8c1eae0dba62b503f687a38a8"
+          test "$(git rev-parse HEAD^^)" = "3311156ca9186355b8f022eb81afb2017e0cc7cc"
+          git diff --name-only HEAD^^ HEAD^ | tee /tmp/lab-paths
+          test "$(wc -l < /tmp/lab-paths)" = 5
+          if grep -v '^animation-lab/' /tmp/lab-paths; then exit 1; fi
+          sha256sum animation-lab/index.html animation-lab/lab-shell.js animation-lab/exercise-images/review.js animation-lab/exercise-images/rose-f-stepup-floor-r2.webp animation-lab/quality-reliability/progress.json
