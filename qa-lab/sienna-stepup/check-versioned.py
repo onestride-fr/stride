@@ -16,11 +16,11 @@ assert sha(src/target)==expected_sha
 baseline=previous('animation-lab/exercise-images/review.js').decode()
 changed=(src/'review.js').read_text()
 def rows(contents):
- return {m.group(1):json.loads(m.group(2)) for m in re.finditer(r"^ '([^']+)':(\{.*\}),$",contents,re.M)}
+ return {m.group(1):m.group(2) for m in re.finditer(r"^ '([^']+)':(\{.*\}),$",contents,re.M)}
 old,new=rows(baseline),rows(changed)
 assert old.keys()==new.keys()
 assert [name for name in old if old[name]!=new[name]]==['amber-f:stepup']
-prior,updated=old['amber-f:stepup'],new['amber-f:stepup']
+prior,updated=(json.loads(entries['amber-f:stepup']) for entries in (old,new))
 assert prior['rev']==2 and updated['rev']==3
 assert updated['stepUpTopSource']==0
 assert updated['playSequence']==[3,1,0,1,3,2,0,2]
