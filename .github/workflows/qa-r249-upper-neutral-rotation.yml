@@ -31,20 +31,39 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           s=Path('run-fifteen.py').read_text()
-          s=s.replace("if i==0 and gear in ('apply','durable'):page.evaluate('window.qaGluteNativeOptIn=true')","if i==0 and gear=='neutral':page.evaluate('window.qaNeutralEnabled=true')")
+          s=s.replace("if i==0 and gear in ('apply','durable'):page.evaluate('window.qaGluteNativeOptIn=true')","if i==0 and gear in ('neutral','missing'):page.evaluate('window.qaNeutralEnabled=true')")
           s=s.replace("'dbpress','dbrow','barbench'","'dbpress','dbrow','barbench','cablefly','highpulley','lowpulley'")
           s=s.replace("  offered=page.evaluate('window.qaGluteProtectedProof||null')", "  offered=page.evaluate('window.qaNeutralDecision||null')")
           s=s.replace("'why':offered.get('why') if offered else None","'decision':offered")
           s=s.replace("  if focus=='glutes' and i==2:assert 'hip' in actual['plan'] and 'dbpress' not in actual['plan']","  if focus=='glutes' and i==2:assert 'hip' in actual['plan']")
+          key="  if not page.evaluate('!!d.active'):"
+          assert s.count(key)==1
+          s=s.replace(key,"""  if gear=='missing' and i==7:
+           assert 'cablefly' in desired['plan'],desired
+           page.evaluate("()=>{const g=gyms[d.gym];g.present=g.present.filter(k=>k!=='cablefly');g.absent.push('cablefly')}")
+           desired=page.evaluate('n=>strideRouteProgramAt(d.program,d.program.completed,n)',lt)
+           assert 'pec' in desired['plan'] and 'cablefly' not in desired['plan']
+          """+key)
+          key="  closed_before=page.evaluate('d.history.length')"
+          assert s.count(key)==1
+          s=s.replace(key,"""  if gear=='neutral' and i==7:
+           assert 'cablefly' in actual['plan']
+           committed=page.evaluate('JSON.stringify([d.active,d.history,d.program])')
+           page.reload(wait_until='domcontentloaded')
+           page.wait_for_function('!!d.active')
+           assert committed==page.evaluate('JSON.stringify([d.active,d.history,d.program])')
+           page.evaluate("show('train');window.qaNeutralEnabled=true")
+           print(json.dumps({'restoredActive':True,'nativePlan':actual['plan']}),flush=True)
+          """+key)
           compile(s,'neutral.py','exec');Path('neutral.py').write_text(s)
           PY
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
           node "$Z/stage.cjs" demo2/index.html
           sha256sum demo2/index.html demo2/sw.js
-          for mode in stock neutral; do
+          for mode in stock neutral missing; do
             STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python neutral.py demo2 glutes "$mode" >"$mode.log" 2>&1 || { tail -32 "$mode.log"; exit 1; }
-            grep -E 'naturalClosures|decision|setRepsRest' "$mode.log"
+            grep -E 'naturalClosures|decision|setRepsRest|restoredActive' "$mode.log"
           done
           python3 - <<'PY'
           import json
@@ -52,5 +71,12 @@ jobs:
            return {x['n']:x for r in open(f) if r.startswith('{"n"') for x in [json.loads(r)]}
           a,b=map(trajectory,['stock.log','neutral.log'])
           assert len(a)==len(b)==15
-          print(json.dumps({'changed':[i for i in a if a[i]['plan']!=b[i]['plan'] or a[i]['setRepsRest']!=b[i]['setRepsRest']], 'compared':15}))
+          changed=[i for i in a if a[i]['plan']!=b[i]['plan'] or a[i]['setRepsRest']!=b[i]['setRepsRest']]
+          assert changed==[8],changed
+          x,y=a[8],b[8]
+          assert ['cablefly' if k=='pec' else k for k in x['plan']]==y['plan']
+          assert dict(('cablefly' if k=='pec' else k,v) for k,v in x['setRepsRest'].items())==y['setRepsRest']
+          c=trajectory('missing.log')
+          assert all(a[i]['plan']==c[i]['plan'] and a[i]['setRepsRest']==c[i]['setRepsRest'] for i in range(1,9))
+          print(json.dumps({'changed':changed, 'compared':15,'equipmentLossMatchedStockThroughJ8':True}))
           PY
