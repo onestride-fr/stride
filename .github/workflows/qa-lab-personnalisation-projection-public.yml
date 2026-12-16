@@ -1,0 +1,33 @@
+name: Lab Personnalisation published verification
+on:
+  push:
+    branches: [qa/lab-personnalisation-projection-public]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Verify the served build and dashboard snapshot
+        env:
+          URL: https://onestride-fr.github.io/stride
+          EXPECTED: 9cf84390df2a42a1e9ab80ab80556c3ffa96fee3
+        run: |
+          set -euo pipefail
+          for i in {1..28}; do
+            curl -fsSL --max-time 10 "$URL/BUILD.txt?qa=personnalisation-$i" -o build.txt || true
+            if grep -Fq "$EXPECTED" build.txt 2>/dev/null; then break; fi
+            sleep 7
+          done
+          grep -F "$EXPECTED" build.txt
+          canonical="$URL/animation-lab/personnalisation-partage/progress-v2.json"
+          curl -fsSL --max-time 15 "$canonical" -o canonical.json
+          curl -fsSL --max-time 15 "$canonical?qa=$EXPECTED" -o exact.json
+          for n in canonical exact; do
+            test "$(git hash-object "$n.json")" = fc61ca3a449699a63cfa6b8e4190662385d067c2
+            jq -e '(.rows|length==19) and ([.rows[].percent]|all(.==null)) and (.rows[4].live|contains("Pas de séance personnalisée disponible")) and (.rows[12].live=="Non publié pour les créations.")' "$n.json"
+          done
+          curl -fsSL --max-time 15 "$URL/demo2/?qa=$EXPECTED" -o demo.html
+          grep -Fq '1.0.200' demo.html
+          printf 'Canonical and uncached Lab JSON match reviewed bytes.\n'
