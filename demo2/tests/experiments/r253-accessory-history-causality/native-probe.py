@@ -71,6 +71,7 @@ with sync_playwright() as p:
   page.get_by_role('button',name='Enregistrer mon bilan').click()
   page.wait_for_function('!d.active')
   return empty_value
+ matched=0
  for i in range(limit):
   page.evaluate('opt=>{window.qaPhaseVariant=opt;window.qaPhaseProof=null}',gear in ('variant','missing'))
   day=i//3*7+[0,2,4][i%3]-(1 if i==4 and gear=='advance' else 0)
@@ -87,11 +88,15 @@ with sync_playwright() as p:
  const replayHistory=structuredClone(original);
  const idx=replayHistory.findLastIndex(h=>h.sessionNumber===8&&h.logs.some(z=>z.k==='pec'&&z.reps>0));
  if(idx===-1)return null;
+ const stored=()=>JSON.stringify(Object.entries(localStorage).sort(([a],[b])=>a.localeCompare(b)));
+ const storageBefore=stored();
  const n=replayHistory[idx].logs.filter(z=>z.k==='pec'&&z.reps>0).length;
  const clean=(k)=>{const hh=structuredClone(replayHistory);
   for(const z of hh[idx].logs)if(z.k==='pec'&&z.reps>0){z.k=k;z.kg=0;}
   return hh;
  };
+ const noTransfer=structuredClone(replayHistory);
+ for(const z of noTransfer[idx].logs)if(z.k==='pec'&&z.reps>0){z.k='cablefly';delete z.kg;}
  // Do not simulate a load transfer: both variants clear the accessory load
  // from the targeted native session; every other log stays byte-identical.
  const left=clean('pec'),right=clean('cablefly');
@@ -102,19 +107,28 @@ with sync_playwright() as p:
   const route=strideRouteProgramAt(d.program,d.program.completed,target);
   const keys=['press','incline','pec','cablefly'];
   return {plan:route.plan,details:route.details,minutes:target-route.remaining,valid:route.valid,
-   counts:weeklyCounts(now),recent:[...recentMuscles(now)].sort(),hard:hardFatigue(now),
+   counts:weeklyCounts(now),effectiveCounts:strideGymTargetWeeklyCounts(d.program,now),recent:[...recentMuscles(now)].sort(),hard:hardFatigue(now),
    readiness:readinessState(now),factors:eventContext(d.program,now),
    desired:Object.fromEntries(keys.map(k=>[k,plannedSets(d.program,k,now,false)])),
    evidence:Object.fromEntries(keys.map(k=>[k,strideVolumeEvidence(k,now,gymName(),false,d.program)]))};
  };
- const untouched=snap(); let baseline, alternate, restored;
- try {d.history=left;baseline=snap();d.history=right;alternate=snap();}
+ const untouched=snap(); let baseline, alternate, safeAlternate, restored;
+ try {d.history=left;baseline=snap();d.history=right;alternate=snap();d.history=noTransfer;safeAlternate=snap();}
  finally {d.history=original;}
  restored=snap();
- if(JSON.stringify(untouched)!==JSON.stringify(restored)||originalActive!==d.active||originalProgram!==JSON.stringify(d.program))throw Error('Replay mutated the live in-memory fixture');
- return {n,baseline,alternate,untouched,creditFrom:muscleCredits('pec'),creditTo:muscleCredits('cablefly')};
+ if(storageBefore!==stored()||JSON.stringify(untouched)!==JSON.stringify(restored)||originalActive!==d.active||originalProgram!==JSON.stringify(d.program))throw Error('Replay mutated the live in-memory fixture');
+ return {n,baseline,alternate,safeAlternate,untouched,creditFrom:muscleCredits('pec'),creditTo:muscleCredits('cablefly')};
 }""")
   if cf:
+   assert cf['creditFrom']==cf['creditTo']=={'chest':1}
+   assert cf['baseline']==cf['alternate']
+   assert cf['untouched']['effectiveCounts']==cf['safeAlternate']['effectiveCounts']
+   if i+1==14:
+    u=cf['untouched'];v=cf['safeAlternate']
+    assert [u['details']['pec']['sets'],v['details']['pec']['sets']]==[3,2]
+    assert [u['evidence']['pec'],v['evidence']['pec']]==[2,0]
+    assert u['plan']==v['plan'] and u['hard']==v['hard']
+    matched+=1
    assert before==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    print(json.dumps({'counterfactualSession':i+1,**cf},ensure_ascii=False),flush=True)
   desired=page.evaluate('n=>strideRouteProgramAt(d.program,d.program.completed,n)',lt)
@@ -142,6 +156,7 @@ with sync_playwright() as p:
   prior=page.evaluate("d.history.at(-1)")
   cases.append({'n':i+1,'kind':desired['kind'],'anchor':desired.get('qaAnchored'),'minutes':lt-desired['remaining'],'plan':seen['plan'],'details':seen['details'],'proof':proof,'phase':phase,'journal':{'sessionNumber':prior['sessionNumber'],'sessionKind':prior['sessionKind'],'closureKind':prior['closureKind']}})
   print(json.dumps(cases[-1],ensure_ascii=False),flush=True)
+ assert matched==1
  print(json.dumps({'focus':focus,'gear':gear,'virtualDevice':'Chromium (GitHub runner)','weeks':weeks,'naturalClosures':len(cases),'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()},ensure_ascii=False),flush=True)
 
  b.close()
