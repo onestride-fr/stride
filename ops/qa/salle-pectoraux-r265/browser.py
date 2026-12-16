@@ -8,9 +8,12 @@ scenario=sys.argv[2]
 version=sys.argv[3]
 level=sys.argv[2]
 variant=sys.argv[3]
-data={'long':60,'mixed':60,'minimum':60,'full-new':60,'upper-new':60,'full-boundary':60,'stock-upper':60}
+data={'long':60,'mixed':60,'minimum':60,'full-new':60,'upper-new':60,'full-boundary':60,'stock-upper':60,'full2':45,'ppl6':45,'split5':50,'split6':50,'conflict':45}
 focus,secondary,freq,days,lt='chest',['legs'],3,[1,3,5],data[variant]
 if variant in ('upper-new','stock-upper'):freq,days=4,[1,2,4,6]
+if variant=='full2':freq,days=2,[1,4]
+if variant in ('ppl6','conflict'):focus,secondary,freq,days='muscle',['legs'],6,[1,2,3,4,5,6]
+if variant in ('split5','split6'):focus,secondary,freq,days='glutes',['upper'],(5 if variant=='split5' else 6),([1,2,3,5,6] if variant=='split5' else [1,2,3,4,5,6])
 offsets=sorted((d+6)%7 for d in days)
 dialogs=[]
 class Handler(SimpleHTTPRequestHandler):
@@ -33,7 +36,7 @@ with sync_playwright() as p:
  localStorage.setItem('onestride-goal-pilot:synthetic','on');
  const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,preferredFrequency:0,lastDuration:lt,level,strideResistanceExperience:level==='advanced'?'familiar':'new',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
- gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','pushup','pushupknee'],absent:[]}};
+ gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','pushup','pushupknee','legext','lateral','rear','abduct','pullover','kick'],absent:[]}};
 
  show('home');save();goalEditor(true);
  }""",{'focus':focus,'secondary':secondary,'lt':lt,'days':days,'freq':freq,'level':level})
@@ -58,8 +61,8 @@ with sync_playwright() as p:
   if not panel.evaluate("(x)=>x.open"):panel.locator('summary').click()
   panel.locator('[data-stride-deep-show]').click()
   return panel.locator('[data-stride-deep-result]')
- if variant in ('full-new','upper-new'):
-  choice='fullbody' if variant=='full-new' else 'upperlower'
+ if variant in ('full-new','upper-new','full2','ppl6','split5','split6','conflict'):
+  choice={'full-new':'fullbody','full2':'fullbody','upper-new':'upperlower','ppl6':'ppl6','conflict':'ppl6','split5':'prioritysplit','split6':'prioritysplit'}[variant]
   pr=choose_layout(choice)
   assert 'Semaine 1' in pr.inner_text() and pr.locator(':scope > details').count()==freq
   print(json.dumps({'variant':variant,'creationPreview':pr.locator(':scope > details > summary').all_text_contents()},ensure_ascii=False),flush=True)
@@ -105,11 +108,16 @@ with sync_playwright() as p:
   # Restore an existing pre-upgrade record: no newly created marker in this schema.
   page.evaluate("delete d.program.strideCompactOppositeV1;save()")
  if False:assert mark['method']=='ppl' and mark['roles']==['push','pull','lowerSplit']
+ if variant=='full2':assert mark['roles']==['fullA','fullB']
+ if variant in ('ppl6','conflict'):assert mark['roles']==['push','pull','lowerSplit']*2
+ if variant in ('split5','split6'):
+  assert sum(x.startswith('lower') for x in mark['roles'])==3 and sum(x.startswith('upper') for x in mark['roles'])==2
  if variant=='full-new':assert mark['roles']==['fullA','fullB','fullA']
  if variant=='upper-new':assert mark['roles']==['upperA','lowerA','upperB','lowerB']
  if variant=='stock-upper':assert mark['roles'].count('recovery')==1
  d_id=page.evaluate('d.program.id')
  skipped=0;closed=0;resumed=0
+ lifted=[]
  for i in range(freq*2):
   day=i//freq*7+offsets[i%freq]
   page.clock.set_fixed_time(t0+timedelta(days=day))
@@ -143,7 +151,7 @@ with sync_playwright() as p:
 
   dlg.evaluate('(x)=>x.close()')
   page.evaluate("show('home')")
-  target=15 if variant=='minimum' and i%freq==1 else 60
+  target=15 if variant=='minimum' and i%freq==1 else lt
   menu=page.locator('#duration')
   menu.select_option(str(target))
   expected=page.evaluate("""target=>{
@@ -178,10 +186,37 @@ with sync_playwright() as p:
    page.get_by_role('button',name='Reprendre →',exact=True).click()
    resumed+=1
   coverage=page.evaluate('()=>Object.fromEntries(d.active.plan.map(k=>[k,muscleFor(k)]))')
+  lifted.append((i,kind,seen['plan'],coverage))
+  if variant=='full2':
+   assert any(m=='chest' for m in coverage.values()) and any(m in ('quads','hamstrings','glutes','calves') for m in coverage.values()),seen
   complete()
   closed+=1
   assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed
   assert page.evaluate("d.program.id")==d_id and page.evaluate("d.program.completed")==i+1
+  if variant=='conflict' and i==0:
+   preserve=page.evaluate('JSON.stringify([d.program,d.history])')
+   page.evaluate("goalEditor(false)")
+   page.locator('#preferredfreq').select_option('4')
+   page.locator('#focus').select_option('chest')
+   fmt=page.locator('#strideLayoutOption')
+   assert fmt.input_value()=='__stride_ineligible__'
+   assert 'Aucun changement automatique' in page.locator('[data-stride-layout-preview]').inner_text()
+   page.get_by_role('button',name='Commencer un nouveau programme',exact=True).click()
+   assert preserve==page.evaluate('JSON.stringify([d.program,d.history])')
+   pr=choose_layout('upperlower')
+   # Existing four-day advice is not applied to a six-slot saved program.
+   page.get_by_role('button',name='Mettre à jour mon programme actuel',exact=True).click()
+   assert preserve==page.evaluate('JSON.stringify([d.program,d.history])')
+   when=page.locator('[data-stride-preview-program]')
+   when.select_option('new')
+   pr.locator('..').locator('[data-stride-deep-show]').click()
+   assert pr.locator(':scope > details').count()==4
+   history=page.evaluate('JSON.stringify(d.history)')
+   page.get_by_role('button',name='Commencer un nouveau programme',exact=True).click()
+   assert page.evaluate("d.program.frequency===4 && d.program.focus==='chest' && d.program.coachSplit==='upperlower'")
+   assert page.evaluate("d.programHistory.at(-1).id")==d_id and history==page.evaluate("JSON.stringify(d.history)")
+   print(json.dumps({'variant':variant,'cancelStayedExact':True,'alternativeNewFour':True},ensure_ascii=False),flush=True)
+   break
   if variant=='full-boundary' and i==0:
    preserve=page.evaluate('JSON.stringify(d.history)')
    page.evaluate("goalEditor(false)")
@@ -192,7 +227,13 @@ with sync_playwright() as p:
    assert preserve==page.evaluate('JSON.stringify(d.history)')
    assert page.evaluate('d.program.id')==d_id
   print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'dose':seen['details'],'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface},ensure_ascii=False),flush=True)
- assert resumed==1 and (closed+skipped==freq*2 or (variant=='minimum' and not expected['valid']))
+ if variant=='ppl6':
+  for w in range(2):
+   for i in range(3):
+    a,b=lifted[w*6+i],lifted[w*6+i+3]
+    assert a[1]==b[1] and set(a[2])!=set(b[2]),(w,i,a,b)
+    assert any(k in b[2] and m is not None for k,m in a[3].items()),(w,i,a,b)
+ assert resumed==1 and (variant=='conflict' or closed+skipped==freq*2 or (variant=='minimum' and not expected['valid']))
  print(json.dumps({'level':level,'variant':variant,'naturalClosures':closed,'optionalSkipped':skipped,'reloadedActive':resumed,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()}),flush=True)
 
  b.close()

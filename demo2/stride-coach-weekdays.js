@@ -1,12 +1,22 @@
 (function(){
 'use strict';
-// Experimental pure parser/forecast; not loaded by OneStride yet.
+// Explicit training days and local calendar estimates.
 const names=Object.freeze(['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi']);
 const labels=Object.freeze([1,2,3,4,5,6,0]);
 const day='(?:'+names.join('|')+')(?:s)?';
 const anchor=String.raw`(?:je\s+(?:peux\s+m'entrainer|m'entraine|veux\s+m'entrainer|m'entraine(?:rai)?|suis\s+disponible)|mes\s+(?:jours|creneaux)\s+(?:pour\s+m'entrainer|d'entrainement)\s*(?::|sont))`;
 const prefix=new RegExp(String.raw`^\s*${anchor}\s+(?:(?:en salle|a la maison|a domicile)\s+)?(?:uniquement\s+|seulement\s+|plutot\s+)?`);
 const exact=new RegExp(String.raw`^(?:(?:les?|tous\s+les)\s+)?${day}(?:(?:\s*[,]\s*(?:et\s+)?|\s+et\s+|\s*\/\s*)(?:(?:les?)\s+)?${day})*(?:\s+(?:en salle|a la maison|a domicile))?\s*$`);
+const range=/^du\s+(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\s+au\s+(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)(?:\s+(?:en salle|a la maison|a domicile))?\s*$/;
+const unsure=/^\s*(?:je\s+(?:(?:ne\s+|n')?[\w']+\s+pas\b|peux\b)|pas\s+(?:le|les|disponible)\b|ni\b)|\b(?:sauf|indisponible|je\s+(?:ne\s+|n')[\w']+\s+pas|pas\s+(?:le|les)|ni\s+(?:le|les))\b/;
+const unavailable=new RegExp(String.raw`\b(?:${day}\s+(?:n'est\s+)?(?:pas\s+possible|impossible)|(?:pas\s+possible|impossible)\s+(?:les?\s+)?${day})\b`);
+function forwardRange(text){
+ const m=range.exec(text);
+ if(!m)return null;
+ const first=labels.indexOf(names.indexOf(m[1])),last=labels.indexOf(names.indexOf(m[2]));
+ // Equal endpoints and ranges wrapping to a new week require confirmation, not inference.
+ return first>=0&&last>first?labels.slice(first,last+1):[];
+}
 const normalize=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’‘]/g,"'").trim();
 function parseWorkoutDays(input){
  const text=normalize(input);
@@ -15,9 +25,19 @@ function parseWorkoutDays(input){
  const decisions=[];
  for(const raw of sections){
   const m=prefix.exec(raw);
-  if(!m)continue;
+  if(!m){
+   const days=forwardRange(raw);
+   if(days)return sections.length===1&&days.length?{status:'explicit',days}:{status:'clarify',days:[]};
+   if(new RegExp(day).test(raw)&&(unsure.test(raw)||unavailable.test(raw)))return {status:'clarify',days:[]};
+   continue;
+  }
   const tail=raw.slice(m[0].length);
   if(!new RegExp(day).test(tail))continue;
+  const days=forwardRange(tail);
+  if(days){
+   if(!days.length)return {status:'clarify',days:[]};
+   decisions.push(days);continue;
+  }
   if(!exact.test(tail))return {status:'clarify',days:[]};
   const picks=[...new Set([...tail.matchAll(new RegExp('\\b('+names.join('|')+')s?\\b','g'))].map(m=>names.indexOf(m[1])))];
   if(!picks.length)return {status:'clarify',days:[]};
