@@ -72,6 +72,30 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert.equal(models[2].draft.exercises[0].series[0].reps,15);
  assert.notEqual(models[1].draft.exercises[0].occurrence,models[2].draft.exercises[0].occurrence);
  console.log('favoris après recharge, recherche, copies de séance et programme indépendantes OK');
+ const download=async type=>{
+  const promise=p.waitForEvent('download');
+  await p.locator('[data-op=copy][data-type='+type+']').first().click();
+  const raw=fs.readFileSync(await (await promise).path(),'utf8');
+  assert.doesNotMatch(raw,/kg|history|health|QA|Salle A|Ada|Mixte|Maison B|occurrence|owner|manualModelId|birthDate|18/);
+  return JSON.parse(raw);
+ };
+ const session=await download('session'),plan=await download('program');
+ assert.deepEqual(plan.weeks,[[0],[1]]);
+ assert.deepEqual(session.sessions[0].exercises[0].series,[{rest:120,reps:10}]);
+ const source=await ev("JSON.stringify([profiles.items.qa,localStorage.getItem('onestride.manual.templates.v1:qa')])");
+ await home();await ev("switchProfile('qb')");await venue('QA');await open();
+ const upload=payload=>p.setInputFiles('#copyFile',{name:'copie.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(payload))});
+ const dirty=structuredClone(session);dirty.sessions[0].exercises[0].series[0].kg=90;
+ const refused=p.waitForEvent('dialog');await upload(dirty);assert.match((await refused).message(),/incompatible/);
+ assert.equal(await ev("localStorage.getItem('onestride.manual.templates.v1:qb')"),null);
+ await upload(session);assert.equal(await p.inputValue('[data-key=kg]'),'0');
+ await p.fill('[data-key=kg]','9');await p.locator('#creations [type=submit]').click();
+ await upload(plan);await p.fill('#load-0-0','7.5');await op('accept-copy');
+ await op('continue');assert.equal(await p.inputValue('#kg'),'7.5');
+ assert.equal(await ev("JSON.stringify([profiles.items.qa,localStorage.getItem('onestride.manual.templates.v1:qa')])"),source);
+ assert.equal(await ev("JSON.parse(localStorage.getItem('onestride.manual.templates.v1:qb')).models[0].draft.exercises[0].series[0].kg"),9);
+ assert.equal(await ev("d.history.length"),0);
+ console.log('export/import JSON local sans données privées, champ kg refusé, deux profils et charges indépendantes OK');
  assert.deepEqual(errors,[]);
  }catch(e){await dump();throw e}
  }finally{await browser.close()}
