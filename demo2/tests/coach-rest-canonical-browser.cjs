@@ -132,7 +132,7 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
   const dlg=pg.locator('#strideActiveRestSession[open]'),handle=dlg.locator('[data-route-handle]').first();
   assert(await handle.isVisible());await handle.focus();await handle.press('ArrowDown');
   const moved=await newState(pg);assert.deepEqual(moved.a.plan,['hip','ham','leg']);assert.equal(moved.a.rest,orig.a.rest);
-  await dlg.getByRole('button',{name:'Retour au chrono',exact:true}).tap();await dlg.waitFor({state:'detached'});assert(await view.isVisible());
+  await pg.keyboard.press('Escape');await dlg.waitFor({state:'detached'});assert(await view.isVisible());
   // An old on-disk record can lack the optional Coach revision; the global Coach revision is unchanged.
   await pg.evaluate(()=>{delete d.active.coachRevision;d.active.rest=Date.now()-50;persistProfiles();});
   await pg.reload({waitUntil:'domcontentloaded'});await pg.waitForFunction(()=>!!d.active&&!Object.hasOwn(d.active,'coachRevision'));
