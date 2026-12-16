@@ -1,0 +1,47 @@
+name: Salle r264 — chap14 novice profile across four-lot composition
+on:
+  push:
+    branches: [qa/coach-salle-cross-ch14-r264]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/level-qa" --no-audit --no-fund --no-save playwright@1.53.0
+      - name: Compare stock and composition for novice resistance dose through real UI
+        shell: bash
+        run: |
+          set -euo pipefail
+          A=ops/qa/coach-salle-cross-r264/
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
+          test "$(git hash-object demo2/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
+          test "$(git hash-object demo2/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
+          cp demo2/sw.js /tmp/sw-before-catalogue.js
+          cp demo2/index.html /tmp/index-before-catalogue.html
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          mv /tmp/sw-before-catalogue.js demo2/sw.js
+          mv /tmp/index-before-catalogue.html demo2/index.html
+          git hash-object demo2/index.html demo2/sw.js
+          test "$(git hash-object demo2/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
+          test "$(git hash-object demo2/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
+          base64 -d "$A/composition.patch.gz.b64" | gzip -dc > /tmp/coach.patch
+          git apply --check /tmp/coach.patch
+          git apply /tmp/coach.patch
+          git hash-object demo2/index.html demo2/sw.js
+          test "$(git hash-object demo2/index.html)" = 73a19b671c10c96f36548e01aab30aae6b22f84f
+          test "$(git hash-object demo2/sw.js)" = a72562ddce773ec2f40efa1bafba61906f6bdf16
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/de8bdf055da6dce2f996e7ad7f1406dfef298cf1/demo2/stride-coach-resistance-experience.js" -o demo2/stride-coach-resistance-experience.js
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/f382ec426ad79aa8c50fcc0415ce90c76c415952/demo2/coach-salle-exercise-variation.js" -o demo2/coach-salle-exercise-variation.js
+          test "$(git hash-object demo2/stride-coach-resistance-experience.js)" = a378df044aa5fe3ff0c65f9df792db2c2be822e4
+          test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 99d8415ae6b20d1de39124f8b13709d6ac448247
+          export CHROME_BIN="$(command -v google-chrome)"
+          export NODE_PATH="$RUNNER_TEMP/level-qa/node_modules"
+          test -x "$CHROME_BIN"
+          "$CHROME_BIN" --version
+          node demo2/tests/coach-salle-levels-ch14-composed-qa.cjs
