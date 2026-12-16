@@ -1,3 +1,4 @@
+# This workflow is pinned to the isolated QA branch; it does not deploy.
 name: QA Démo r247 séance, repo et redémarrage
 on:
   push:
