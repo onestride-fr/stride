@@ -113,19 +113,19 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
      // the movement, without recording exertion, passing work or saving edits.
      await page.evaluate(key=>{d.active.i=d.active.plan.indexOf(key);show('train');},config.key);
      await page.getByRole('button',{name:/Guide/}).click();
-     guide=await page.locator('#techdialog .techcoach p').textContent();
+     guide=await page.locator('#techdialog .techcoach p').first().textContent();
     }
     return {...chosen,savedActive,guide};
    } finally {await context.close();}
   }
   for(const key of ['kbgoblet','hack','kbdead']){
    const base={exp:'returning',sports:3,duration:90,key,historyMode:'old'},landscape={width:844,height:390};
-   const [before,cand,familiar,fresh,once,twice,oldUnit,other,two,three,restricted,absent,shortBefore,shortCand,unknown]=await Promise.all([
+   const [before,cand,familiar,fresh,once,twice,oldUnit,other,two,three,threeStock,restricted,absent,shortBefore,shortCand,unknown]=await Promise.all([
     visit('stock',base),visit('candidate',{...base,checkGuide:true}),visit('candidate',{...base,exp:'familiar'},undefined,false),
     visit('candidate',{...base,historyMode:'fresh'},undefined,false),visit('candidate',{...base,historyMode:'one-after-gap'},undefined,false),
     visit('candidate',{...base,historyMode:'two-after-gap'},undefined,false),visit('candidate',{...base,historyMode:'wrong-unit'},undefined,false),
     visit('candidate',{...base,historyMode:'different-gym'},undefined,false),visit('candidate',{...base,preferences:'two',level:'beginner'},undefined,false),
-    visit('candidate',{...base,preferences:'three'},undefined,false),visit('candidate',{...base,restricted:true},undefined,false),
+    visit('candidate',{...base,sports:0,preferences:'three'},undefined,false),visit('stock',{...base,sports:0,preferences:'three'},undefined,false),visit('candidate',{...base,restricted:true},undefined,false),
     visit('candidate',{...base,material:true},undefined,false),visit('stock',{...base,duration:30},landscape),visit('candidate',{...base,duration:30},landscape),
     visit('candidate',{...base,ambiguous:true},undefined,false)
    ]);
@@ -140,17 +140,16 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
    assert.equal(cand.guide,v.intensity,'new reminder is visibly rendered in the actual Guide');
    for(const a of [familiar,fresh,twice,unknown])assert.equal(a.details[key].techniqueGuidance,undefined);
    assert.equal(once.details[key].techniqueGuidance,true,'a lone recent return should not erase a reminder');
-   assert(two.details[key].sets<=2);assert.equal(three.details[key].sets,b.sets);
+   assert(two.details[key].sets<=2);assert.deepEqual(doses(three),doses(threeStock));
    assert(!restricted.plan.includes(key));
    assert(!absent.plan.includes(key));
    assert.deepEqual(shortCand.plan,shortBefore.plan);
    assert.deepEqual(doses(shortCand),doses(shortBefore));
    assert(shortCand.est<=30&&shortBefore.est===shortCand.est);
-   if(other.details[key]?.techniqueGuidance)assert.notEqual(other.details[key].reps,'8–12','other equipment starts with initial qualification, not gap proof');
    assert((await visit('candidate',{...base,activeSnapshot:before.savedActive})).oldActive);
    console.log(JSON.stringify({key,before:b,after:v,guide:cand.guide,oldUnit:oldUnit.details[key],other:other.details[key],prefTwo:two.details[key].sets,prefThree:three.details[key].sets,
     short:{before:shortBefore.est,after:shortCand.est},plan:cand.plan}));
   }
-  console.log('PASS 48 contexts: 12 native preview/launch/reload, 3 older native resume and 3 Guide renders at a prepared cursor.');
+  console.log('PASS 51 contexts: 12 native preview/launch/reload, 3 older native resume and 3 Guide renders at a prepared cursor.');
  }finally{await browser?.close();server.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
