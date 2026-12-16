@@ -7,7 +7,9 @@ stock,reader,producer=map(lambda x:Path(x).resolve(),sys.argv[1:4])
 root=stock
 down=False
 level='advanced'
-variant=sys.argv[4]
+mode=sys.argv[4]
+pending_mode=mode=='ppl6-pending'
+variant='ppl6' if pending_mode else mode
 data={'long':60,'mixed':60,'minimum':60,'full-new':60,'upper-new':60,'full-boundary':60,'stock-upper':60,'full2':45,'ppl6':45,'split5':50,'split6':50,'conflict':45}
 focus,secondary,freq,days,lt='chest',['legs'],3,[1,3,5],data[variant]
 if variant in ('upper-new','stock-upper'):freq,days=4,[1,2,4,6]
@@ -118,7 +120,6 @@ with sync_playwright() as p:
  prior_worker=None
  def activate(directory,cut=False,reload=True):
   global root,down
-  nonlocal_dummy=None
   root=directory
   down=False
   ctx.set_offline(False)
@@ -161,6 +162,14 @@ with sync_playwright() as p:
  assert forbidden.isdisjoint(opts),opts
  page.get_by_role('button',name='Annuler',exact=True).click()
  assert digest_state()==stock_state
+ if pending_mode:
+  page.evaluate("show('home')")
+  page.get_by_role('button',name='C’est parti',exact=False).first.click()
+  if page.locator('[data-stride-ordinary-launch]').count():page.locator('[data-stride-ordinary-launch]').click()
+  page.wait_for_function('!!d.active')
+  complete()
+  assert page.evaluate('d.program.completed===1 && d.history.length===1')
+  stock_state=digest_state()
  prior_worker=activate(producer)
  assert digest_state()==stock_state and not page.evaluate("typeof strideBridgeOwnsFormat==='function'")
  page.clock.set_fixed_time(t0+timedelta(seconds=1))
@@ -169,10 +178,18 @@ with sync_playwright() as p:
  sec.locator('summary').click()
  choice='ppl6' if variant=='ppl6' else 'prioritysplit'
  sec.locator('#strideLayoutOption').select_option(choice)
- page.get_by_role('button',name='Commencer un nouveau programme',exact=True).click()
- assert page.evaluate("x=>d.program.coachSplit===x",choice)
+ if pending_mode:
+  page.get_by_role('button',name='Mettre à jour mon programme actuel',exact=True).click()
+  assert page.evaluate("d.program.stridePendingLayout.value==='ppl6' && d.program.stridePendingLayout.at===6 && d.history.length===1")
+ else:
+  page.get_by_role('button',name='Commencer un nouveau programme',exact=True).click()
+  assert page.evaluate("x=>d.program.coachSplit===x",choice)
+  assert page.evaluate("d.programHistory.length===1 && d.history.length===0")
  original=week()
- assert page.evaluate("d.programHistory.length===1 && d.history.length===0")
+ if pending_mode:
+  assert [x['k'] for x in original[:6]]==[x['k'] for x in stock_week[:6]]
+  assert [x['k'] for x in original[6:]]==['push','pull','lowerSplit']*2
+  page.clock.set_fixed_time(t0+timedelta(days=2))
  savedid=page.evaluate("d.program.id")
  page.evaluate("show('home')")
  page.get_by_role('button',name='C’est parti',exact=False).first.click()
@@ -184,8 +201,23 @@ with sync_playwright() as p:
  assert digest_state()==live and week()==original
  page.get_by_role('button',name='Reprendre →',exact=True).click()
  complete()
- assert page.evaluate("d.history.length===1 && d.history[0].closureKind==='finished' && d.program.completed===1 && !d.active")
+ assert page.evaluate("n=>d.history.length===n && d.history.at(-1).closureKind==='finished' && d.program.completed===n && !d.active",2 if pending_mode else 1)
  stable=digest_state()
+ if pending_mode:
+  page.evaluate("show('journey');strideUpcomingSession(6)")
+  next_week=page.locator('#strideUpcomingSession[open] .stride-route-preview-row .journey-step b').all_text_contents()
+  assert next_week and any('Press' in x for x in next_week),next_week
+  page.locator('#strideUpcomingSession[open]').evaluate('(x)=>x.close()')
+  assert stable==digest_state()
+ def next_signature():
+  return page.evaluate("""()=>{
+   const p=d.program,target=strideRouteTarget();
+   const advice=strideRouteProgramAt(p,p.completed,target);
+   const usual=strideQaOrdinaryChoice(advice,target,p);
+   const s=usual?strideRouteOrdered(usual,strideRouteProgramKey(p,target),strideRouteFull(usual)):advice;
+   return [s.kind,s.plan,s.details];
+  }""")
+ accepted_next=next_signature()
  page.evaluate("show('journey')")
  page.locator('button[onclick="strideUpcomingSession()"]').click()
  nextdlg=page.locator('#strideUpcomingSession[open]')
@@ -203,9 +235,9 @@ with sync_playwright() as p:
  page.evaluate("show('journey')")
  page.locator('button[onclick="strideUpcomingSession()"]').click()
  wanted=page.locator('#strideUpcomingSession[open] .stride-route-preview-row .journey-step b').all_text_contents()
- assert actual==wanted,(actual,wanted)
+ assert actual==wanted and next_signature()==accepted_next,(actual,wanted)
  assert digest_state()==stable
- print(json.dumps({'variant':variant,'stockPrescriptionsExact':len(stock_week),'newPrescriptionsExact':len(original),
+ print(json.dumps({'variant':mode,'nextDoseExact':True,'pendingBoundaryKept':pending_mode,'stockPrescriptionsExact':len(stock_week),'newPrescriptionsExact':len(original),
    'activeExactOnRollback':True,'closedOfflineExactlyOnce':1,'nextPreviewExact':actual,'creationDisabled':True,
    'editorNoWrite':True,'historyStable':True},ensure_ascii=False),flush=True)
  b.close()

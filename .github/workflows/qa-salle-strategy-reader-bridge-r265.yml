@@ -43,6 +43,6 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for case in ppl6 split6; do
+          for case in ppl6 split6 ppl6-pending; do
             .venv/bin/python ops/qa/salle-strategy-reader-bridge-r265/pwa.py /tmp/ch13-stock/demo2 demo2 /tmp/ch13-producer/demo2 "$case"
           done
