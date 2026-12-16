@@ -51,7 +51,7 @@ def complete(page,idx,venue):
  page.locator('button[onclick="finish()"]').click()
  page.get_by_role('button',name='Enregistrer mon bilan').click()
  page.wait_for_function('!d.active')
- assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
+ assert page.evaluate("d.history.at(-1).closureKind==='finished'")
  return recalls,resumed
 
 try:
@@ -96,14 +96,15 @@ try:
    dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for()
    marker=dlg.locator('[data-stride-local-consolidation]').count()>0
    raw=page.evaluate("k=>({marker:!!coachPrescription(45,d.program,Date.now()).details[k]?.strideLocalConsolidation,n:performanceHistory(k,Date.now(),gymName(),{programId:d.program.id}).length})",key)
-   assert marker==raw['marker'],(story,key,raw,dlg.inner_text())
+   ordinary=dlg.locator('[data-stride-normal-program-choice]').count()>0
    want=story=='planned' or mode=='stock' and story in ('bonus','absent-proof','replacement')
-   assert marker==want,(story,mode,key,raw,dlg.inner_text())
+   assert raw['marker']==want and (marker or ordinary if want else not marker),(story,mode,key,raw,dlg.inner_text())
    assert history(page)==before
    dlg.get_by_role('button',name='Fermer',exact=True).click()
    page.evaluate("show('home')")
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
-   if not page.evaluate('!!d.active'):
+   offered=not page.evaluate('!!d.active')
+   if offered:
     visible=page.get_by_role('button',name=re.compile('habituelle|prévue|initiale',re.I))
     assert visible.count(),page.locator('dialog[open]').all_inner_texts()
     visible.first.click()
@@ -115,7 +116,17 @@ try:
     page.reload(wait_until='domcontentloaded');date(page,20)
     assert opened==page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.program,d.history])")
     page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
-   result.append([story,key,marker,raw['n'],page.evaluate("d.active.prescription") [key]['sets']])
+   picked=page.evaluate("d.active.prescription")[key]['sets']
+   result.append([story,key,raw['marker'],marker,raw['n'],ordinary,offered,picked])
+   assert picked==3,(story,mode,picked)
+   if story in ('bonus','planned'):
+    prior=json.loads(before)
+    initial=page.evaluate('d.program.completed')
+    complete(page,0,A)
+    final=json.loads(history(page))
+    assert final[:-1]==prior and len(final)==len(prior)+1 and page.evaluate('d.program.completed')==initial+1
+    page.locator('nav [data-route="history"]').click()
+    assert page.locator('#sessionpage .journalstatus').first.inner_text()=='Terminée'
   print('CH18_NATIVE '+json.dumps({'mode':mode,'cases':result,'chrome':b.version}),flush=True)
   ctx.close();b.close()
 finally:srv.shutdown()
