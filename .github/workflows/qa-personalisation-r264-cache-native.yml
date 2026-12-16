@@ -1,7 +1,7 @@
-name: QA Personalisation r264 offline rollback
+name: QA Personnalisation r264 – cycle de vie du cache
 on:
   push:
-    branches: [qa/personalisation-r264-cache-native]
+    branches: [qa/personalisation-r264-cache-lifecycle]
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Install browser driver
         run: python3 -m pip install playwright==1.51.0
-      - name: Check two offline rollbacks using real Chrome and exact service workers
+      - name: Trace offline rollback and old-worker fallback with two Chrome tabs
         shell: bash
         run: |
           set -euo pipefail
@@ -24,27 +24,51 @@ jobs:
           curl -fsSL 'https://raw.githubusercontent.com/onestride-fr/stride/f2beffaeba611729aacae76fcdf5a8acbc2a9d12/demo2/onestride-creations.js' -o candidate/onestride-creations.js
           test "$(git hash-object stock/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
           test "$(git hash-object stock/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
-          git hash-object candidate/sw.js candidate/index.html candidate/onestride-creations.js
+          test "$(git hash-object candidate/sw.js)" = d23d9bb2ae464ea18477f27a0ad2fd416551d196
+          test "$(git hash-object candidate/index.html)" = 7c725339d19e39870c4f9bae5ee6058c9f15a595
+          test "$(git hash-object candidate/onestride-creations.js)" = 674f933762a2b5252c2c886405d1860eafdc2c77
           python3 -u - <<'PY'
           from hashlib import sha256
+          from time import monotonic
           from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
           from pathlib import Path
-          from threading import Thread
+          from socket import SHUT_RDWR
+          from threading import Thread, Event, Timer
+          import json
           from urllib.parse import urlsplit
           from shutil import which
           from playwright.sync_api import sync_playwright
           mode = 'stock'
           isolated = False
+          disconnected = False
+          trace_worker = False
+          arrived = Event()
+          release = Event()
+          stamps = []
           original = b'coach-demo2-v1.0.211-r264'
           separate = original + b'-personalisation-qa'
           stages = {tag:{p.name:p.read_bytes() for p in Path(tag).iterdir()} for tag in ('stock','candidate')}
           assert stages['stock']['sw.js'] != stages['candidate']['sw.js']
           for tag in stages:
               assert b"const C='" + original + b"'" in stages[tag]['sw.js']
-          intro = b'<meta charset=utf-8><title>Local cache probe</title><script>window.changes=0;navigator.serviceWorker.addEventListener("controllerchange",()=>++window.changes);</script>'
+          intro = b'<meta charset=utf-8><title>Local cache probe</title><script>window.changes=0;window.trace=[];window.cacheTrace=new BroadcastChannel("qa-cache-lifecycle");window.cacheTrace.onmessage=e=>window.trace.push(e.data);navigator.serviceWorker.addEventListener("controllerchange",()=>++window.changes);</script>'
+          trace_js = b"""\nconst qaBus = new BroadcastChannel('qa-cache-lifecycle');\nconst qaEmit = (op, key) => qaBus.postMessage({worker:C, op, key, time:Date.now()});\nfor (const op of ['open', 'delete']) { const fn = caches[op].bind(caches); caches[op] = async key => { qaEmit(op + ':start', key); const result = await fn(key); qaEmit(op + ':end', key); return result; }; }\nself.addEventListener('activate',()=>qaEmit('activate:dispatch',C));\n"""
           class Local(BaseHTTPRequestHandler):
               def log_message(self, *args): pass
               def do_GET(self):
+                  file = urlsplit(self.path).path.removeprefix('/demo2/')
+                  if file == 'held-fallback':
+                      stamps.append(('old fetch accepted', monotonic()))
+                      arrived.set()
+                      release.wait(10)
+                      stamps.append(('old fetch socket closed', monotonic()))
+                      self.close_connection = True
+                      self.connection.shutdown(SHUT_RDWR)
+                      return
+                  if disconnected:
+                      self.close_connection = True
+                      self.connection.shutdown(SHUT_RDWR)
+                      return
                   file = urlsplit(self.path).path.removeprefix('/demo2/')
                   if file == 'probe':
                       content, kind, status = intro, 'text/html', 200
@@ -53,8 +77,11 @@ jobs:
                   elif file in ('sw.js','index.html','onestride-creations.js'):
                       content = stages[mode][file]
                       kind, status = ('text/html' if file.endswith('.html') else 'application/javascript'), 200
-                      if file == 'sw.js' and mode == 'candidate' and isolated:
-                          content = content.replace(original,separate,1)
+                      if file == 'sw.js':
+                          if mode == 'candidate' and isolated:
+                              content = content.replace(original,separate,1)
+                          if trace_worker:
+                              content += trace_js
                   else:
                       # Deterministic fixtures only for unrelated install dependencies.
                       content, kind, status = b'fixture', 'text/plain', 200
@@ -70,37 +97,96 @@ jobs:
               return sha256(stages[tag][file]).hexdigest()
           with sync_playwright() as pw:
               browser = pw.chromium.launch(executable_path=which('google-chrome'), args=['--no-sandbox'])
-              for isolated in (False,True):
+              print('Chrome', browser.version, flush=True)
+              for case, isolated, delayed, trace_worker in [
+                  ('same-key control A',False,False,False),
+                  ('isolated quiet A',True,False,False),
+                  ('isolated quiet B',True,False,False),
+                  ('isolated delayed',True,True,False),
+                  ('isolated delayed traced',True,True,True)]:
+                  print('BEGIN',case,flush=True)
+                  arrived.clear()
+                  release.clear()
+                  stamps.clear()
                   mode = 'stock'
+                  disconnected = False
                   ctx = browser.new_context()
                   page = ctx.new_page()
                   page.goto(f'http://127.0.0.1:{http.server_port}/demo2/probe')
                   page.evaluate("async ()=>{window.reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
                   page.wait_for_function("navigator.serviceWorker.controller && window.changes === 1")
+                  sibling=ctx.new_page()
+                  sibling.goto(f'http://127.0.0.1:{http.server_port}/demo2/probe')
+                  sibling.wait_for_function("navigator.serviceWorker.controller")
+                  profile_a='{"active":{"series":2},"journal":[{"id":"fictive-a"}]}'
+                  profile_b='{"active":null,"journal":[{"id":"fictive-b"}]}'
+                  page.evaluate("(values)=>{localStorage.setItem('qa-profile-a',values[0]);localStorage.setItem('qa-profile-b',values[1]);}", [profile_a, profile_b])
+                  def snap(label, tab=page):
+                      data=tab.evaluate("""async ()=>{const entries=[];for(const key of await caches.keys()) {
+                        const module=await caches.match(new URL('onestride-creations.js',location.href),{cacheName:key});
+                        const html=await caches.match(new URL('index.html',location.href),{cacheName:key});
+                        entries.push([key,!!module,!!html]);
+                        }const reg=await navigator.serviceWorker.getRegistration();
+                        return {controller:navigator.serviceWorker.controller?.state,active:reg?.active?.state,installing:reg?.installing?.state,waiting:reg?.waiting?.state,changes:window.changes,entries,trace:window.trace??[]};}""")
+                      print(label, json.dumps(data),flush=True)
+                      return data
                   def update(to, count):
                       global mode
                       mode = to
                       page.evaluate("async ()=>{window.previous=navigator.serviceWorker.controller;await window.reg.update()}")
+                      snap('update-return '+to)
                       page.wait_for_function("([n])=>window.changes===n&&navigator.serviceWorker.controller!==window.previous&&window.previous.state==='redundant'",arg=[count],timeout=15000)
-                  def fetch_hash(resource):
-                      return page.evaluate("""async r=>{try {const x=await fetch(r);if (!x.ok) return 'HTTP '+x.status;return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await x.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');} catch(e){return 'offline-miss'}}""",resource)
+                      snap('controllerchange '+to)
+                      page.wait_for_function("navigator.serviceWorker.controller?.state==='activated' && navigator.serviceWorker.controller===window.reg.active")
+                      snap('activated '+to)
+                  def fetch_hash(resource, tab=page):
+                      return tab.evaluate("""async r=>{try {const x=await fetch(r);if (!x.ok) return 'HTTP '+x.status;return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await x.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');} catch(e){return 'offline-miss'}}""",resource)
+                  disconnected = True
                   ctx.set_offline(True)
                   assert fetch_hash('index.html')==digest('stock','index.html')
-                  assert fetch_hash('onestride-creations.js')=='offline-miss'
+                  assert (initial:=fetch_hash('onestride-creations.js'))=='offline-miss', initial
+                  disconnected = False
                   ctx.set_offline(False)
                   update('candidate', 2)
+                  disconnected = True
                   ctx.set_offline(True)
                   assert fetch_hash('index.html')==digest('candidate','index.html')
                   assert fetch_hash('onestride-creations.js')==digest('candidate','onestride-creations.js')
+                  disconnected = False
                   ctx.set_offline(False)
+                  timer=None
+                  if delayed:
+                      sibling.evaluate("""()=>{window.held=fetch('held-fallback').then(r=>'HTTP '+r.status,e=>'offline-miss')}""")
+                      assert arrived.wait(3), 'held request not observed on loopback'
+                      timer=Timer(3, release.set)
+                      timer.start()
                   update('stock',3)
+                  if delayed:
+                      snap('activated before explicit old request release')
+                      release.set()
+                      timer.cancel()
+                      got_held=sibling.evaluate("()=>window.held")
+                      assert got_held=='offline-miss',got_held
+                      print('held request lifecycle',stamps,flush=True)
+                      snap('old request settled')
                   assert fetch_hash('onestride-creations.js')=='HTTP 404'
+                  disconnected = True
                   ctx.set_offline(True)
                   assert fetch_hash('index.html')==digest('stock','index.html')
                   got = fetch_hash('onestride-creations.js')
                   assert got==('offline-miss' if isolated else digest('candidate','onestride-creations.js')),got
-                  assert page.evaluate('async ()=>await caches.keys()') == [original.decode()]
-                  print(f'PASS stock -> candidate -> stock, isolated QA variant={isolated}: stock HTML offline exact; residual candidate module={got != "offline-miss"}')
+                  assert fetch_hash('onestride-creations.js',sibling)==got
+                  snap('offline two tabs after fetch')
+                  page.close()
+                  snap('offline surviving tab',sibling)
+                  response=sibling.goto(f'http://127.0.0.1:{http.server_port}/demo2/index.html',wait_until='domcontentloaded')
+                  assert response.status==200 and sha256(response.body()).hexdigest()==digest('stock','index.html')
+                  result=sibling.evaluate("""async ()=>({keys:await caches.keys(),a:localStorage.getItem('qa-profile-a'),b:localStorage.getItem('qa-profile-b')})""")
+                  print('offline reopen snapshot',result,flush=True)
+                  assert result['a']==profile_a and result['b']==profile_b, result
+                  assert original.decode() in result['keys'], result
+                  assert fetch_hash('onestride-creations.js',sibling)==got
+                  print(f'PASS {case}: previous HTML digest, offline module outcome, intact unrelated storage and two-tab reload',flush=True)
                   ctx.close()
               browser.close()
           PY
