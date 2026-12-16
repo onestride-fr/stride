@@ -1,0 +1,12 @@
+name: QA r248 classifier répétition
+on:
+  push:
+    branches: ['coach/qa-r248-repeat-classification']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: node demo2/tests/experiments/r248-repeat/classify.cjs
