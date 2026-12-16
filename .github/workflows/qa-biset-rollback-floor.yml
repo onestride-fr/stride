@@ -1,0 +1,34 @@
+name: QA biset rollback floor reader rehearsal
+on:
+  push:
+    branches: ['coach/qa-biset-rollback-floor']
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          stock=3311156ca9186355b8f022eb81afb2017e0cc7cc
+          floor=f00cca0470ac000e7bc013a6d8bd7fa20c2201d4
+          git fetch --no-tags --depth=1 origin "$stock" "$floor"
+          mkdir -p pack/{stock,floor,forward}
+          git archive "$stock" demo2 | tar -xf - -C pack/stock
+          git archive "$floor" demo2 | tar -xf - -C pack/floor
+          for d in stock floor; do
+            rm -rf "pack/$d/demo2/tests"
+            python3 ops/build-stride-demo-catalogue.py "pack/$d/demo2"
+            sed -i 's/coach-demo2-/stride-demo-current-/g' "pack/$d/demo2/sw.js"
+          done
+          cp -a pack/floor/demo2 pack/forward/demo2
+          python3 ops/qa/biset-rollback-floor/gate.py pack
+          export CHROME_BIN="$(command -v google-chrome)"
+          node ops/qa/biset-rollback-floor/native.cjs pack/floor/demo2 pack/stock/demo2 pack/forward/demo2
