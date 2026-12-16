@@ -28,7 +28,7 @@ jobs:
            const gym=gymName(),p=d.program,at=Date.now()-3*86400000;
            if(gear==='thin')gyms[gym]={present:['bike','press'],absent:Object.keys(E).filter(k=>!['bike','press'].includes(k))};
            if(gear==='restriction')d.painExcluded=Object.keys(E).filter(k=>!['bike','press'].includes(k));
-           if(['saturated','recovery-choice','recovery-follow'].includes(gear)){
+           if(['saturated','keep-short','recovery-choice','recovery-follow'].includes(gear)){
             const logs=[];
             for(const k of ['lat','row','shoulder','curl','tri','leg','hip','ham','pal','calf',...(gear.startsWith('recovery-')?['pec']:[])]){
              const m=muscleFor(k),n=Math.max(0,goalCap(p,m));
@@ -73,10 +73,11 @@ jobs:
              launch.get_by_role('button',name='Fermer',exact=True).click()
              assert frozen==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
              page.get_by_role('button',name='C’est parti',exact=False).first.click()
-             launch.locator('[data-stride-ordinary-launch]').click()
+             launch.locator('[data-stride-ordinary-short]' if gear=='keep-short' else '[data-stride-ordinary-launch]').click()
              page.wait_for_function('!!d.active')
              value=page.evaluate('''()=>({plan:d.active.plan,details:d.active.prescription,minutes:d.active.plannedMinutes,supplemental:d.active.supplemental,kind:d.active.sessionKind,n:d.active.sessionNumber})''')
              assert not value['supplemental']
+             if gear=='keep-short':assert value['minutes']==14 and len(value['plan'])==2,value
              complete()
              print(json.dumps({'chosenProgram':gear,'value':value},ensure_ascii=False),flush=True)
              continue
@@ -99,6 +100,7 @@ jobs:
              print(json.dumps({'afterContinue':gear,'actual':page.evaluate('''()=>({plan:d.active.plan,supplemental:d.active.supplemental,notes:d.active.coachNotes,minutes:d.active.plannedMinutes})'''),'predicted':predicted},ensure_ascii=False),flush=True)
              continue
           """)
+          s=s.replace("  page.clock.set_fixed_time(t0+timedelta(days=day))","  page.clock.set_fixed_time(t0+timedelta(days=day,hours=4 if gear=='same-day' and i==1 else 0))")
           compile(s,'sparse.py','exec');Path('sparse.py').write_text(s)
           PY
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
@@ -109,7 +111,7 @@ jobs:
           python3 demo2/tests/experiments/r249-sparse-sixty/ordinary.py candidate/index.html
           sha256sum candidate/index.html
           for build in candidate; do
-          for gear in normal low same-day early prior-hard cycling thin saturated recovery-choice padel stop recovery-follow; do
+          for gear in normal low same-day early prior-hard cycling thin saturated keep-short recovery-choice padel stop recovery-follow; do
            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py "$build" chest "$gear" >"$gear.log" 2>&1 || { tail -20 "$gear.log"; exit 1; }
            grep -E 'entry|sparse|naturalClosures|afterContinue|activeWarning|afterFollow|chosenProgram' "$gear.log"
           done
