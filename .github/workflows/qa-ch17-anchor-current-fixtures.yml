@@ -1,0 +1,23 @@
+name: Coach 17 · banc historique de décision
+on:
+  push:
+    branches: [coach/qa-r264-phase-anchor-provenance]
+    paths:
+      - 'demo2/tests/experiments/salle-progression-cycles/decisions.cjs'
+      - demo2/index.html
+      - .github/workflows/qa-ch17-anchor-current-fixtures.yml
+permissions:
+  contents: read
+jobs:
+  decisions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          test "$(git hash-object demo2/index.html)" = add9a8a3e29a784b61ad162e6769246e90ce705d
+          node demo2/tests/experiments/salle-progression-cycles/decisions.cjs
+          node ops/qa/coach-phase-anchor-r264/gates.cjs
+          node demo2/tests/experiments/salle-progression-cycles/live-targets.cjs

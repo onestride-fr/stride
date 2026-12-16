@@ -2,6 +2,9 @@ name: Coach 17 · phases Force/Hypertrophie · QA
 on:
   push:
     branches: [coach/qa-r264-phase-anchor-provenance]
+    paths:
+      - demo2/index.html
+      - 'ops/qa/coach-phase-anchor-r264/**'
 permissions:
   contents: read
 jobs:
