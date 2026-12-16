@@ -2008,15 +2008,288 @@ function strideEditMachineSetting(edit){
  save();
 }
 function settingFields(k){let v=settingsFor(k);return '<p>Renseigne uniquement les réglages présents sur ta machine.</p>'+ (settingLabels[k]||[]).map((label,i)=>'<div class="settingrow"><span>'+label+'</span><button onclick="stepSetting('+i+',-1)">−</button><input id="setval'+i+'" type="number" min="0" step="1" inputmode="numeric" placeholder="—" value="'+esc(v.values[i])+'" oninput="storeSetting('+i+',this.value)"><button onclick="stepSetting('+i+',1)">+</button></div>').join('')+'<label class="settingnote">Note facultative<textarea rows="2" placeholder="Autre réglage…" oninput="storeNote(this.value)">'+esc(v.note)+'</textarea></label>'}function storeSetting(i,value){strideEditMachineSetting(next=>{next.values[i]=value})}function stepSetting(i,delta){let el=document.getElementById('setval'+i);el.value=el.value===''?(delta>0?1:''):Math.max(0,Number(el.value)+delta);storeSetting(i,el.value)}function storeNote(value){strideEditMachineSetting(next=>{next.note=value})}
+// Chapter 16. Derive options from the current prescription and recent
+// evidence. Recompute on confirmation. No persisted parallel workout.
+const strideMethods={tempo:'Tempo contrôlé',pyramid:'Pyramide',drop:'Drop set',pause:'Rest-pause',biset:'Biset',super:'Superset'};
+function strideMethodDose(a,k){
+ const dose=a.prescription?.[k],range=/^(\d+)(?:\s*[-–]\s*(\d+))?(?: par c[oô]t[eé])?$/.exec(String(dose?.reps||'').trim());
+ if(!range||!Number.isInteger(dose.sets)||dose.sets<1||!Number.isFinite(dose.rest)||dose.rest<0||
+    !movementPatterns[k]||!safeAvailable(k)||strideUsesEffortClock(k)||strideIsAssistanceEntry(a,k))return null;
+ const low=+range[1],high=+(range[2]||range[1]);
+ return low>0&&high>=low?{...dose,low,high,side:strideDosePerSide(dose)}:null;
+}
+function strideMethodKnown(a,k,dose,now){
+ if(!dose||dose.techniqueGuidance||!Array.isArray(d.history))return false;
+ if(strideAtHome()?!strideHomeDeps[k]?.every(strideGear):!exercisePresent(k))return false;
+ const seen=new Set();
+ const recent=d.history.filter(x=>x?.logs?.some?.(z=>z.k===k)||x?.skips?.includes(k)||x?.skipEvents?.some(z=>z.k===k))
+  .sort((x,y)=>y.end-x.end).slice(0,2);
+ // Two comparable successful exposures, using the resistance coach's
+ // familiarity convention. General fitness is not evidence of lifting skill.
+ return recent.length===2&&recent.every(x=>{
+  const prior=x.originalPrescription?.[k],rows=(x.logs||[]).filter(z=>z.k===k),day=localDay(x.end);
+  if(!Number.isFinite(x.end)||x.end>now||now-x.end>28*86400000||seen.has(day)||x.gym!==a.gym||
+     x.partial||x.shortened||x.cancelled||x.feedback?.stopReason||strideHistoryHealthSignal(x)||
+     x.skipEvents?.some(z=>z.k===k)||x.skips?.includes(k)||x.feedback?.fatigue!=='normal'||
+     !['normal','easy'].includes(x.feedback?.difficulty)||!prior||strideDosePerSide(prior)!==dose.side||
+     rows.length!==prior.sets)return false;
+  seen.add(day);
+  return rows.every((z,i)=>z.setNumber===i+1&&z.status==='complete'&&z.gym===x.gym&&
+    ['easy','normal'].includes(z.feel)&&Number.isFinite(z.kg)&&z.kg>=0&&Number.isInteger(z.reps)&&z.reps>0);
+ });
+}
+function strideMethodOptions(a,now=Date.now()){
+ const options={},k=a?.plan?.[a.i],p=d.program;
+ if(!k||a.partial||a.rest||a.isSharedWorkout||a.shared||a.sharedPeer||a.once?.shared||(a.supplemental&&!a.once)||a.shortened||
+    !(strideAge()>=18)||strideJunior()||!coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||
+    strideRecentHealthSignal(now)||strideHistoryHealthSignal(a)||strideBisetSecond(a))return options;
+ const x=strideMethodDose(a,k);
+ if(!x||a.s>=x.sets)return options;
+ const ready=readinessRecords(now).findLast(r=>r.day===localDay(now));
+ const goal=a.once?.focus||p?.focus||d.focus;
+ const last=a.logs.findLast(z=>z.k===k);
+ const tail=a.plan.slice(a.i+1).reduce((sum,key)=>sum+Number(a.prescription?.[key]?.minutes)*60,0);
+ const left=(a.targetMinutes||a.mins)*60-(now-a.start-(a.pausedMs||0))/1000;
+ const spare=left-tail-(x.sets-a.s)*(x.high*(x.side?6:3)+x.rest);
+ if(spare>=0&&!x.strideForceRole)options.tempo='Descente en 2 s, remontée en 1 s, sans élan. Garde une amplitude confortable.';
+ if(!ready||ready.symptoms!=='no'||!['normal','good'].includes(ready.energy)||readinessState().level!=='normal'||
+    a.skipEvents?.some(z=>z.k===k)||a.logs.some(z=>z.feel==='hard')||!strideMethodKnown(a,k,x,now)||
+    d.strideResistanceExperience==='new'||p?.trial||a.resumeEvents?.length||x.strideForceRole||
+    !['upper','muscle','balanced','strength','arms','legs','glutes','chest','back','shoulders'].includes(goal))return options;
+ const weighted=d.history.some(t=>t.gym===a.gym&&t.logs?.some(z=>z.k===k&&z.kg>0));
+ if(weighted&&x.sets>1&&x.high>x.low&&spare>=0&&(!a.s||last?.technique==='pyramid')){
+  const reps=Math.round(x.high-(x.high-x.low)*a.s/(x.sets-1));
+  options.pyramid='Vise '+reps+' répétitions'+(x.side?' par côté':'')+(last?' avec un petit palier au-dessus de '+last.kg+' kg si le geste reste propre.':' avec une charge facile. Augmente progressivement entre les séries.');
+ }
+ if(goal==='strength'||p?.eventDate||d.eventDate||p?.secondary?.includes('strength'))return options;
+ if(weighted&&!strideCompound(k)&&!x.side&&a.s+1===x.sets&&spare>=x.high*3+20&&x.rest>20){
+  if(!strideAtHome()||strideHomeLoadOptions(k).length>1)options.drop='Prépare une charge plus légère. Après validation, poursuis sans pause si le geste reste propre.';
+  options.pause='Après validation, récupère 20 s puis fais quelques répétitions à charge identique, sans aller à l’échec.';
+ }
+ const b=a.plan[a.i+1],y=b&&strideMethodDose(a,b);
+ if(!y||y.sets<=a.s||y.strideForceRole||a.once===true||a.once?.easy||a.deferred?.length||a.skipEvents?.length||
+    (a.pendingSets?.[b]||0)!==a.s||!strideMethodKnown(a,b,y,now)||
+    ![k,b].every(key=>a.plan.indexOf(key)===a.plan.lastIndexOf(key)))return options;
+ const prior=a.logs.filter(z=>z.k===k||z.k===b);
+ if(prior.length!==2*a.s||prior.some((z,i)=>z.k!==(i%2?b:k)||z.biset!==(i%2?'B':'A')))return options;
+ const rest=Math.max(x.rest,y.rest),transition=Math.min(30,rest);
+ const rounds=Math.min(x.sets,y.sets)-a.s;
+ const longer=x.sets>y.sets?x:y;
+ const cost=rounds*(x.high*(x.side?6:3)+y.high*(y.side?6:3)+transition+8)+(rounds-1)*rest+Math.abs(x.sets-y.sets)*(longer.high*(longer.side?6:3)+longer.rest);
+ if(!(cost<=left-tail+y.minutes*60)||rest<=transition)return options;
+ const same=muscleFor(k)===muscleFor(b);
+ if(same&&(strideCompound(b)||goal==='balanced'))return options;
+ // Avoid treating an assisting muscle as an independent recovery slot.
+ const involved=key=>{
+  const pattern=movementPatterns[key];
+  return [muscleFor(key),...(/^(pushH|pushV|incline)$/.test(pattern)?['triceps','shoulders']:
+    /^(pullH|pullV)$/.test(pattern)?['biceps']:pattern==='squat'?['glutes']:[])];
+ };
+ if(!same&&involved(k).some(m=>involved(b).includes(m)))return options;
+ const method=same?'biset':'super';
+ options[method]=(x.sets===y.sets?'':rounds+' tour(s) en duo puis '+Math.abs(x.sets-y.sets)+' série(s) seule(s). ')+'Puis '+E[b][0]+' dans '+transition+' s. Confirme que les deux postes sont disponibles. '+(same?'Même groupe musculaire, fatigue accrue.':'Alternance de groupes pour gagner du temps.');
+ return options;
+}
+function strideBisetOffer(a){
+ const o=strideMethodOptions(a),method=o.super?'super':o.biset?'biset':null;
+ return method?{method}:null;
+}
+function strideBisetSecond(a){
+ const z=a.logs?.at(-1),b=a.plan[a.i];
+ if(!b||z?.biset!=='A'||z.setNumber!==a.s+1)return false;
+ const next=z.partner|| (z.k==='dbpress'?'dbrow':null);
+ if(next!==b||!(a.prescription?.[b]?.sets>=z.setNumber)||!(a.prescription?.[z.k]?.sets>=z.setNumber))return false;
+ return z.setNumber===a.prescription[z.k].sets?a.plan[a.i-1]===z.k:
+  a.plan[a.i+1]===z.k&&a.pendingSets?.[z.k]===z.setNumber;
+}
+
+function strideMethodPairs(a){
+ const pairs=[],i=a.i,plan=a.plan;
+ if(!movementPatterns[plan[i]]||a.s||a.pendingSets&&Object.keys(a.pendingSets).length||strideBisetSecond(a)||a.once===true)return pairs;
+ for(let j=i+1;j<plan.length;j++){
+  const k=plan[j],dose=a.prescription?.[k];
+  if(strideRouteFixed(k)||dose?.strideForceRole||dose?.cycleIntent||a.logs.some(z=>z.k===k))break;
+  // A fixed phase or a programmed compound priority cannot be displaced.
+  if(j>i+1&&strideCompound(k))break;
+  const order=[...plan];order.splice(i+1,0,...order.splice(j,1));
+  const options=strideMethodOptions({...a,plan:order});
+  const kind=options.super?'super':options.biset?'biset':'';
+  if(kind)pairs.push({k,kind,order,hint:options[kind]});
+  if(strideCompound(k))break;
+ }
+ return pairs;
+}
+function strideMethodTempo(){
+ const panel=document.getElementById('strideMethodHint'),start=Date.now();
+ if(!panel)return;
+ panel.dataset.started=String(start);
+ const beat=()=>{
+  if(panel.dataset.started!==String(start)||!panel.isConnected||document.getElementById('strideMethodPanel')?.dataset.method!=='tempo')return;
+  const s=Math.floor((Date.now()-start)/1000);
+  panel.textContent=['Descente · 1/2','Descente · 2/2','Remontée'][s%3]+' · repère '+(1+Math.floor(s/3));
+  setTimeout(beat,1000-(Date.now()-start)%1000);
+ };
+ beat();
+}
+function strideMethodPick(id,partner){
+ const panel=document.getElementById('strideMethodPanel');
+ if(!panel)return;
+ panel.dataset.at=Date.now();
+ panel.dataset.method=id;panel.dataset.partner=partner||'';
+ if(id==='tempo')strideMethodTempo();
+ document.getElementById('strideMethodLabel').textContent=id?strideMethods[id]+' · modifier':'Techniques facultatives';
+ const hint=document.getElementById('strideMethodHint');
+ if(id!=='tempo')hint.textContent=partner?strideMethodPairs(d.active).find(x=>x.k===partner)?.hint||'':strideMethodOptions(d.active)[id]||'';
+ panel.close();
+}
+function strideBisetMarkup(a){
+ if(strideBisetSecond(a))return '<small>'+ (a.logs.at(-1).technique==='super'?'Superset B':'Biset B')+' · '+esc(E[a.plan[a.i]][0])+' puis repos</small>';
+ const o=strideMethodOptions(a),keys=Object.keys(o);
+ const extra=strideMethodPairs(a).filter(x=>x.k!==a.plan[a.i+1]);
+ if(!keys.length&&!extra.length)return '';
+ const best=!keys.length?extra[0].kind:o.super?'super':o.biset?'biset':o.pyramid?'pyramid':o.drop?'drop':o.pause?'pause':'tempo';
+
+ return '<button type="button" id="strideMethodLabel" onclick="document.getElementById(&quot;strideMethodPanel&quot;).showModal()">Option · '+strideMethods[best]+'</button>'+
+  '<small id="strideMethodHint" aria-live="polite"></small><dialog id="strideMethodPanel"><h2>Cette série</h2>'+
+  '<p>La série classique reste disponible. Choisis uniquement un geste que tu maîtrises.</p>'+
+  extra.map(x=>'<button data-choice="'+x.kind+'" data-partner="'+esc(x.k)+'" onclick="strideMethodPick(this.dataset.choice,this.dataset.partner)">'+strideMethods[x.kind]+' · '+esc(E[x.k][0])+'</button><p>'+esc(x.hint)+' Ce mouvement passe avant les autres accessoires.</p>').join('')+
+  [best,...keys.filter(t=>t!==best)].filter(t=>o[t]).map(t=>'<button type="button" '+(['super','biset'].includes(t)?'id="strideBiset" ':'')+'data-choice="'+t+'" onclick="strideMethodPick(this.dataset.choice)">'+(t===best?'Conseil · ':'')+strideMethods[t]+'</button><p>'+esc(o[t])+'</p>').join('')+
+  '<button onclick="strideMethodPick(&quot;&quot;)">Série classique</button></dialog>';
+}
+function strideBisetAdvance(a,row){
+ const prior=a.logs.at(-1),second=strideBisetSecond(a),k=row.k,x=a.prescription[k];
+ const choice=document.getElementById('strideMethodPanel'),elapsed=Date.now()-Number(choice?.dataset.at);
+ const selected=choice?.dataset.method;
+ if(!second&&!selected)return false;
+ const alternate=!second&&choice?.dataset.partner;
+ const pair=alternate&&strideMethodPairs(a).find(x=>x.k===alternate&&x.kind===selected);
+ if(alternate&&!pair)return false;
+ const o=second?{}:strideMethodOptions(pair?{...a,plan:pair.order}:a);
+ if(!second&&(!Object.hasOwn(o,selected)||!['normal','easy'].includes(row.feel)))return false;
+ if(!second&&!['super','biset'].includes(selected)){
+  if(selected==='tempo')row.technique=selected;
+  if(selected==='pyramid'){
+   const prev=a.logs.findLast(z=>z.k===k);
+   if(row.kg>0&&(!prev||row.kg>prev.kg&&row.reps<=prev.reps))row.technique=selected;
+  }
+  if(['drop','pause'].includes(selected)&&row.kg>0){
+   a.methodFollow={kind:selected,k,date:row.date,until:row.date+(selected==='pause'?20000:0)};
+  }
+  return false;
+ }
+ if(!second){
+  const dose=strideMethodDose(a,k);
+  if(!(elapsed>=0&&elapsed<=120000)||row.reps<dose.low||row.reps>dose.high||
+     strideCoachRestAfterSet(a,k,x,row)>x.rest)return false;
+ }
+ if(pair){
+  row.movedFrom=a.plan.indexOf(pair.k);row.afterIndex=a.i;
+  a.plan=pair.order;
+ }
+ const partner=second?prior.k:a.plan[a.i+1],y=a.prescription[partner];
+ row.biset=second?'B':'A';row.technique=second?(prior.technique||'biset'):selected;row.partner=partner;
+ a.logs.push(row);
+ const i=a.i;
+ a.s++;
+ // Only alternate while both prescriptions have work remaining.
+ if(second&&a.s>=y.sets&&a.s<x.sets){
+  a.rest=Date.now()+1000*Math.max(y.rest,strideCoachRestAfterSet(a,k,x,row));
+  return true;
+ }
+ if(a.s>=x.sets)a.i++;
+ else{
+  a.pendingSets??={};a.pendingSets[k]=a.s;
+  [a.plan[i],a.plan[i+1]]=[a.plan[i+1],a.plan[i]];
+ }
+ resumeDeferred(a);
+ a.rest=Date.now()+1000*(second?Math.max(y.rest,strideCoachRestAfterSet(a,k,x,row)):Math.min(30,Math.max(x.rest,y.rest)));
+ return true;
+}
+function strideSegmentVolume(z){
+ const s=z.segment;
+ if(!Number.isFinite(s?.kg)||s.kg<=0||!Number.isInteger(s.reps)||s.reps<1||s.reps>50)return 0;
+ return (z.technique==='drop'&&s.kg<z.kg||z.technique==='pause'&&s.kg===z.kg)?s.kg*s.reps:0;
+}
+function strideTechniqueJournal(z){
+ const label=Object.hasOwn(strideMethods,z.technique)?strideMethods[z.technique]:'';
+ return label+(z.biset?' '+z.biset:'')+(strideSegmentVolume(z)?' · + '+z.segment.reps+' × '+z.segment.kg+' kg':'');
+}
+function strideMethodContinuation(a){
+ const f=a.methodFollow,z=a.logs?.at(-1);
+ return f&&['drop','pause'].includes(f.kind)&&z?.k===f.k&&z.date===f.date&&!z.segment&&
+  a.plan[a.i-1]===f.k&&a.rest>0&&Number.isFinite(f.until)&&!a.partial&&z.status==='complete'?f:null;
+}
+function strideFollowAllowed(a,f){
+ return !!f&&safeAvailable(f.k)&&coachScreenAllows(d.coachScreen)&&readinessState().level==='normal'&&
+  !strideRecentHealthSignal()&&!strideHistoryHealthSignal(a)&&Date.now()<a.rest;
+}
+function strideMethodScreen(a,f){
+ const z=a.logs.at(-1),pause=f.kind==='pause';
+ app.innerHTML='<section class="routefinish"><h2>'+strideMethods[f.kind]+' · '+esc(E[f.k][0])+'</h2>'+
+  '<p id="methodClock" role="timer"></p><p>'+(pause?'Même charge · '+z.kg+' kg':'Réduis la charge sous '+z.kg+' kg')+' · arrête avant de perdre le contrôle.</p>'+
+  (pause?'':'<label>Charge réduite (kg)<input id="methodKg" type="number" min="0" step="any"></label>')+
+  '<label>Répétitions réalisées<input id="methodReps" type="number" min="1" max="50"></label>'+
+  '<button class="primary" id="methodSave" onclick="strideMethodFinish(this,true)">Enregistrer la suite</button>'+
+  '<button onclick="strideMethodFinish(this,false)">Passer et récupérer</button>'+
+  '<button onclick="strideMethodPain(this)">Douleur · arrêter</button>'+strideRestartOptionsMarkup(a)+'</section>';
+ const el=document.getElementById('methodClock'),button=document.getElementById('methodSave');
+ const update=()=>{
+  if(d.active!==a||!el.isConnected){clearInterval(tick);return}
+  const left=Math.max(0,Math.ceil((f.until-Date.now())/1000));
+  const ok=strideFollowAllowed(a,f);
+  el.textContent=!ok?'Prolongation indisponible · passe au repos':left?'Pause · '+left+' s':'À toi si tu te sens prêt';
+  button.disabled=!!left||!ok;
+ };
+ update();tick=setInterval(update,500);
+}
+function strideMethodPain(button){
+ const a=d.active,f=a&&strideMethodContinuation(a);
+ if(!button.isConnected||!f)return;
+ d.painExcluded??=[];if(!d.painExcluded.includes(f.k))d.painExcluded.push(f.k);
+ a.skipEvents??=[];a.skipEvents.push({k:f.k,reason:'pain',date:Date.now(),completed:a.logs.at(-1).setNumber});
+ a.partial=true;a.stoppedAt=Date.now();a.rest=0;delete a.methodFollow;save();render();
+}
+function strideMethodCurrent(a){
+ try{
+  const disk=JSON.parse(localStorage.getItem(profileKey)),saved=disk?.items?.[profiles.current]?.data;
+  if(disk?.current===profiles.current&&saved&&['active','readiness','painExcluded','coachScreen','coachRestrictions','movementRestrictions'].every(k=>
+     JSON.stringify(saved[k])===JSON.stringify(d[k])))return d.active===a;
+ }catch{}
+ alert('Profil modifié ou indisponible. Recharge la séance avant de valider la technique.');
+ return false;
+}
+function strideMethodFinish(button,record){
+ const a=d.active,f=a&&strideMethodContinuation(a);
+ if(!button.isConnected||!f||!strideMethodCurrent(a))return;
+ const z=a.logs.at(-1),kg=f.kind==='pause'?z.kg:Number(document.getElementById('methodKg').value);
+ const reps=Number(document.getElementById('methodReps').value);
+ if(record){
+  if(!strideFollowAllowed(a,f)||Date.now()<f.until)return;
+  if(!(kg>0&&kg<=z.kg)||f.kind==='drop'&&kg===z.kg||!Number.isInteger(reps)||reps<1||reps>50)return alert('Vérifie la charge et les répétitions.');
+ }
+ if(!strideCommitRecoveryEdit(a,draft=>{
+  delete draft.methodFollow;
+  if(record){
+   const log=draft.logs.at(-1);
+   log.technique=f.kind;log.segment={kg,reps,date:Date.now()};
+   draft.rest=Date.now()+strideCoachRestAfterSet(draft,f.k,draft.prescription[f.k],log)*1000;
+  }
+ }))return alert('Enregistrement impossible. La série initiale est conservée.');
+ render();
+}
 function strideCommitLoggedWorkSet(previous,k,row){
  const id=profiles.current,item=profiles.items[id];
  if(d.active!==previous||!item||item.data!==d||previous.partial||previous.rest>0)return false;
  const a=structuredClone(previous),dose=exerciseDose(k);
+ const method=document.getElementById('strideMethodPanel')?.dataset.method;
+ if((method||strideBisetSecond(previous))&&!strideMethodCurrent(previous))return false;
+ if(!strideBisetAdvance(a,row)){
  a.logs.push(row);
  delete a.cardioTimer;
  a.s++;
  if(a.s>=dose.sets){a.i++;resumeDeferred(a)}
  a.rest=Date.now()+strideCoachRestAfterSet(a,k,dose,a.logs.at(-1))*1000;
+ }
  const next={...d,active:a},nextProfiles={...profiles,items:{...profiles.items,[id]:{...item,data:next}}};
  try{localStorage.setItem(profileKey,JSON.stringify(nextProfiles))}
  catch(e){alert('Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie.');return false}
@@ -4418,7 +4691,7 @@ return strideNoticeWithoutDirectTarget(p,{plan,details,kind,remaining,warnings,v
 function recoveryAlternative(mins,p,now=Date.now(),eventNow=now){if(!coachScreenAllows(d.coachScreen)||readinessState(now).level==='stop'||eventContext(p,eventNow).stage==='event')return null;let k=coachCardio([],p,false);if(!k)return null;let duration=Math.min(10,Math.max(5,Math.floor(mins*.25)));return {plan:[k],details:{[k]:{sets:1,rest:0,reps:'',minutes:duration,intensity:'Récupération très douce, respiration confortable. Arrête si douleur, malaise ou fatigue inhabituelle.'}},kind:'recovery',remaining:mins-duration,warnings:['Récupération complémentaire : cette activité ne valide pas la séance de renforcement prévue.'],valid:true,supplemental:true}}
 function programPlan(mins,p){return coachPrescription(mins,p).plan}
 function exerciseDose(k){return d.active?.prescription?.[k]||{sets:d.active?.sets||2,rest:90,reps:null,minutes:timedMinutes[k]||0}}
-function muscleGroup(k){let g=E[k]?.[1]||'';return g==='Dos et biceps'?'Dos':g==='Arrière des cuisses'?'Cuisses':g}function categoryIndices(){let groups={};for(let k of Object.keys(E)){let g=muscleGroup(k);if(g)groups[g]=[]}for(let h of d.history){let per={};for(let z of h.logs||[]){let g=muscleGroup(z.k);if(!g||z.feel==='pain'||(isTimed(z.k)?!(z.durationSeconds>0):!(z.reps>0)))continue;(per[g]??=[]).push(z)}for(let [g,logs] of Object.entries(per))(groups[g]??=[]).push(logs)}return Object.entries(groups).map(([g,sessions])=>{let score=d.level==='advanced'?5:d.level==='regular'?3:1.5;for(let logs of sessions){let easy=logs.filter(z=>z.feel==='easy').length,hard=logs.filter(z=>z.feel==='hard').length;score+=hard>logs.length/2?0:easy>logs.length/2?.12:.07}return {g,n:sessions.length,score:Math.min(10,score)}})}function indicesDialog(){let dlg=document.createElement('dialog');dlg.innerHTML='<h2>Mes indices détaillés</h2><p>Ton indice personnel s’affiche après trois séances terminées, y compris les séances ponctuelles et partagées. Chaque indice détaillé se débloque après trois séances ayant travaillé la catégorie. Ce sont des repères basés sur tes séances et ton ressenti, pas des mesures de force ou de condition physique.</p>'+categoryIndices().map(x=>'<div class="indexrow"><div><b>'+esc(x.g)+'</b><small>'+x.n+' séance(s) enregistrée(s)</small></div><strong>'+(x.n<3?'En évaluation':x.score.toFixed(1)+' / 10')+'</strong></div>'+(x.n>=3?'<progress max="10" value="'+x.score+'"></progress>':'')).join('')+btn('Retour',"this.closest('dialog').remove()",true);document.body.append(dlg);dlg.showModal()}function muscleStats(){let out={};for(let h of d.history)for(let z of h.logs||[]){let g=muscleGroup(z.k);if(!g)continue;let v=out[g]??={sets:0,volume:0,minutes:0,easy:0,hard:0,pain:0};v.sets+=z.reps>0?1:0;v.volume+=(z.kg||0)*(z.reps||0);v.minutes+=(z.durationSeconds||0)/60;v.easy+=z.feel==='easy'?1:0;v.hard+=z.feel==='hard'?1:0;v.pain+=z.feel==='pain'?1:0}return out}function repTarget(k){if(strideTimedSeries(k))return strideEffortSeconds(k)+' s par série';let dose=d.active?.prescription?.[k];if(dose)return isTimed(k)?dose.minutes+' min':dose.reps||E[k][2];if(isTimed(k))return E[k][2];if(['bike','cardio','dead','pal'].includes(k))return E[k][2];let p=d.program;if(p?.focus==='strength'&&coachLevel()>=4)return '6–8';if(['abduct','calf','rear'].includes(k))return '12–15';return '10–12'}
+function muscleGroup(k){let g=E[k]?.[1]||'';return g==='Dos et biceps'?'Dos':g==='Arrière des cuisses'?'Cuisses':g}function categoryIndices(){let groups={};for(let k of Object.keys(E)){let g=muscleGroup(k);if(g)groups[g]=[]}for(let h of d.history){let per={};for(let z of h.logs||[]){let g=muscleGroup(z.k);if(!g||z.feel==='pain'||(isTimed(z.k)?!(z.durationSeconds>0):!(z.reps>0)))continue;(per[g]??=[]).push(z)}for(let [g,logs] of Object.entries(per))(groups[g]??=[]).push(logs)}return Object.entries(groups).map(([g,sessions])=>{let score=d.level==='advanced'?5:d.level==='regular'?3:1.5;for(let logs of sessions){let easy=logs.filter(z=>z.feel==='easy').length,hard=logs.filter(z=>z.feel==='hard').length;score+=hard>logs.length/2?0:easy>logs.length/2?.12:.07}return {g,n:sessions.length,score:Math.min(10,score)}})}function indicesDialog(){let dlg=document.createElement('dialog');dlg.innerHTML='<h2>Mes indices détaillés</h2><p>Ton indice personnel s’affiche après trois séances terminées, y compris les séances ponctuelles et partagées. Chaque indice détaillé se débloque après trois séances ayant travaillé la catégorie. Ce sont des repères basés sur tes séances et ton ressenti, pas des mesures de force ou de condition physique.</p>'+categoryIndices().map(x=>'<div class="indexrow"><div><b>'+esc(x.g)+'</b><small>'+x.n+' séance(s) enregistrée(s)</small></div><strong>'+(x.n<3?'En évaluation':x.score.toFixed(1)+' / 10')+'</strong></div>'+(x.n>=3?'<progress max="10" value="'+x.score+'"></progress>':'')).join('')+btn('Retour',"this.closest('dialog').remove()",true);document.body.append(dlg);dlg.showModal()}function muscleStats(){let out={};for(let h of d.history)for(let z of h.logs||[]){let g=muscleGroup(z.k);if(!g)continue;let v=out[g]??={sets:0,volume:0,minutes:0,easy:0,hard:0,pain:0};v.sets+=z.reps>0?1:0;v.volume+=(z.kg||0)*(z.reps||0)+strideSegmentVolume(z);v.minutes+=(z.durationSeconds||0)/60;v.easy+=z.feel==='easy'?1:0;v.hard+=z.feel==='hard'?1:0;v.pain+=z.feel==='pain'?1:0}return out}function repTarget(k){if(strideTimedSeries(k))return strideEffortSeconds(k)+' s par série';let dose=d.active?.prescription?.[k];if(dose)return isTimed(k)?dose.minutes+' min':dose.reps||E[k][2];if(isTimed(k))return E[k][2];if(['bike','cardio','dead','pal'].includes(k))return E[k][2];let p=d.program;if(p?.focus==='strength'&&coachLevel()>=4)return '6–8';if(['abduct','calf','rear'].includes(k))return '12–15';return '10–12'}
 const goalNames={upper:'Haut du corps',balanced:'Renforcement global',glutes:'Fessiers',sport:'Préparation sportive',fat:'Perte de masse grasse',muscle:'Développement musculaire',strength:'Force',endurance:'Endurance',chest:'Pectoraux',back:'Dos',arms:'Bras',shoulders:'Épaules',core:'Gainage',legs:'Jambes',mobility:'Mobilité',maintenance:'Maintien'};
 function goalFamily(k){return ['sport','endurance','mobility'].includes(k)?k:'resistance'}
 function reviewGoals(layout){let p=d.program;if(d.active){d.pendingGoalReview=true;save();return}if(!p){let rec=recommendProgram();p=createProgram(rec.weeks,rec.frequency,layout);p.name=rec.name;p.reason=rec.reason;save();render();programDialog();return}if(p.completed>=p.total){programDialog();programSetup();return}if(goalFamily(p.focus)!==goalFamily(d.focus)||(['glutes','legs'].includes(p.focus)!==['glutes','legs'].includes(d.focus))){d.pendingGoalReview=true;save();programDialog();programSetup();return}const previousVolumeGoal=strideVolumeGoalKey(p);p.focus=d.focus;p.secondary=[...(d.secondary||[])];p.sports=d.sports||'';p.sportPriority=d.sportPriority||'auto';p.sportFrequency=d.sportFrequency||0;p.eventName=d.eventName||'';p.eventDate=d.eventDate||'';strideMarkVolumeGoalChange(p,previousVolumeGoal);p.method=methodFor(p);p.name=recommendProgram().name;p.changes.push('Objectifs actualisés : programme conservé et prochaines séances adaptées.');p.reason=recommendProgram().reason;d.pendingGoalReview=false;save();render()}
@@ -4487,7 +4760,7 @@ function stridePersonalIndex(history=d.history,base=coachLevel()){
  return {count:completed.length,needed:3,score:completed.length<3?null:Math.max(0,Math.min(10,base+extra))};
 }
 
-function resumeStopped(){let a=d.active;if(!a?.partial)return;if(strideHasDurableReview(a))return alert('Cette séance a été arrêtée pour sécurité. Ne la reprends pas sans réévaluation.');if(strideSessionDistress(a)||strideRecentDistress())return alert(strideDistressNotice());if(!coachScreenAllows(d.coachScreen)||readinessState().level==='stop')return alert('Avis médical requis avant reprise.');if(a.plan.slice(a.i).some(k=>!safeAvailable(k)))return alert('Restrictions ou matériel modifiés : termine cette séance partielle et génère une séance adaptée.');if(strideFeedbackRequiresReview(a.feedback)||strideFeedbackDraftRequiresReview()||a.logs.some(z=>z.feel==='pain'||z.reason==='pain')||strideInterruptedForHealth(a)||d.painExcluded?.includes(a.plan[a.i])){alert('Ne reprends pas un mouvement douloureux.');return}document.getElementById('feedbackdialog')?.remove();delete a.partial;delete a.stoppedAt;save();show('train')}function reopenSession(i){if(!coachScreenAllows(d.coachScreen)||readinessState().level==='stop')return alert('Avis médical requis avant reprise.');let h=d.history[i];if(!h||sessionStatus(h)==='complete'||d.active)return alert('Termine d’abord la séance en cours.');if(h.supplemental)return alert('Cette activité de récupération reste dans le journal.');if(h.programId!==d.program?.id)return alert('Cette séance appartient à un autre programme.');if(journalSessionNumber(h)!==d.program.completed+1)return alert('Cette ancienne séance appartient à une étape déjà dépassée. Son historique reste conservé.');if(strideFeedbackRequiresReview(h.feedback)||h.logs.some(z=>z.feel==='pain')||strideInterruptedForHealth(h))return alert('Séance interrompue pour douleur : ne reprends pas sans réévaluation.');if(h.plan?.slice(h.i).some(k=>!safeAvailable(k)))return alert('Restrictions ou matériel modifiés : conserve la séance partielle et génère une séance adaptée.');if(!confirm('Reprendre cette séance ? Les séries validées seront conservées.'))return;let a=structuredClone(h),oldEnd=a.end;let jp=journalProgram(h);a.programName=jp.name;a.programNumber=jp.num;a.programTotal=jp.total;a.sessionNumber=journalSessionNumber(h);a.pausedMs=(a.pausedMs||0)+Math.max(0,Date.now()-oldEnd);delete a.end;delete a.partial;delete a.stoppedAt;delete a.feedback;if(!a.logs.length){a.i=0;a.s=0;a.skips=[];a.deferred=[]}else if(a.i>=a.plan.length){alert('Les exercices restants ne peuvent pas être repris automatiquement.');return}a.rest=0;d.history.splice(i,1);if(d.program?.partialSessions)d.program.partialSessions=d.program.partialSessions.filter(x=>!(x.start===a.start&&x.end===oldEnd));d.active=a;save();show('train')}function stopSession(){let a=d.active;if(!a)return;if(!confirm('Terminer maintenant ? Les exercices réalisés, partiels et non réalisés seront enregistrés.'))return;clearInterval(tick);a.partial=true;a.stoppedAt=Date.now();a.rest=0;captureInterruptedTimer(a,'session_stopped',a.stoppedAt);save();render();finish()}function strideMayAdvancePartial(a,p=d.program,feedback=null,requireWork=true){
+function resumeStopped(){let a=d.active;if(!a?.partial)return;if(strideHasDurableReview(a))return alert('Cette séance a été arrêtée pour sécurité. Ne la reprends pas sans réévaluation.');if(strideSessionDistress(a)||strideRecentDistress())return alert(strideDistressNotice());if(!coachScreenAllows(d.coachScreen)||readinessState().level==='stop')return alert('Avis médical requis avant reprise.');if(a.plan.slice(a.i).some(k=>!safeAvailable(k)))return alert('Restrictions ou matériel modifiés : termine cette séance partielle et génère une séance adaptée.');if(strideFeedbackRequiresReview(a.feedback)||strideFeedbackDraftRequiresReview()||a.logs.some(z=>z.feel==='pain'||z.reason==='pain')||strideInterruptedForHealth(a)||d.painExcluded?.includes(a.plan[a.i])){alert('Ne reprends pas un mouvement douloureux.');return}document.getElementById('feedbackdialog')?.remove();delete a.partial;delete a.stoppedAt;save();show('train')}function reopenSession(i){if(!coachScreenAllows(d.coachScreen)||readinessState().level==='stop')return alert('Avis médical requis avant reprise.');let h=d.history[i];if(!h||sessionStatus(h)==='complete'||d.active)return alert('Termine d’abord la séance en cours.');if(h.supplemental)return alert('Cette activité de récupération reste dans le journal.');if(h.programId!==d.program?.id)return alert('Cette séance appartient à un autre programme.');if(journalSessionNumber(h)!==d.program.completed+1)return alert('Cette ancienne séance appartient à une étape déjà dépassée. Son historique reste conservé.');if(strideFeedbackRequiresReview(h.feedback)||h.logs.some(z=>z.feel==='pain')||strideInterruptedForHealth(h))return alert('Séance interrompue pour douleur : ne reprends pas sans réévaluation.');if(h.plan?.slice(h.i).some(k=>!safeAvailable(k)))return alert('Restrictions ou matériel modifiés : conserve la séance partielle et génère une séance adaptée.');if(!confirm('Reprendre cette séance ? Les séries validées seront conservées.'))return;let a=structuredClone(h),oldEnd=a.end;let jp=journalProgram(h);a.programName=jp.name;a.programNumber=jp.num;a.programTotal=jp.total;a.sessionNumber=journalSessionNumber(h);a.resumedFrom=true;a.pausedMs=(a.pausedMs||0)+Math.max(0,Date.now()-oldEnd);delete a.end;delete a.partial;delete a.stoppedAt;delete a.feedback;if(!a.logs.length){a.i=0;a.s=0;a.skips=[];a.deferred=[]}else if(a.i>=a.plan.length){alert('Les exercices restants ne peuvent pas être repris automatiquement.');return}a.rest=0;d.history.splice(i,1);if(d.program?.partialSessions)d.program.partialSessions=d.program.partialSessions.filter(x=>!(x.start===a.start&&x.end===oldEnd));d.active=a;save();show('train')}function stopSession(){let a=d.active;if(!a)return;if(!confirm('Terminer maintenant ? Les exercices réalisés, partiels et non réalisés seront enregistrés.'))return;clearInterval(tick);a.partial=true;a.stoppedAt=Date.now();a.rest=0;captureInterruptedTimer(a,'session_stopped',a.stoppedAt);save();render();finish()}function strideMayAdvancePartial(a,p=d.program,feedback=null,requireWork=true){
  if(!a||!p||a.supplemental||a.programId!==p.id||p.completed>=p.total||
   a.sessionNumber!==p.completed+1||!coachScreenAllows(d.coachScreen)||readinessState().level==='stop')return false;
  if(strideFeedbackRequiresReview(feedback)||
@@ -4786,7 +5059,7 @@ if(coldOpened){
  else delete archived.strideColdScheduleWitnessV1;
 }
 d.history.push(archived);d.active=null;if(a.once?.incomingId){strideSharedFinishToHome(a,complete);return;}if(a.once){const q=d.strideOnce||a.once;d.strideOnce={...q,notes:'',done:true,percent:complete?100:onceProgress,status:sessionStatusLabel(d.history.at(-1)),start:a.start};save();document.getElementById('feedbackdialog').remove();show('home');if(complete&&!matchMedia('(prefers-reduced-motion: reduce)').matches){drawPower(0);animatePower(0,100);}return;}save();document.getElementById('feedbackdialog').remove();if(advanced&&!d.pendingGoalReview){show('home');animatePower(oldPower,Math.round(p.completed/p.total*100))}else show('history');if(d.pendingGoalReview)reviewGoals()}
-function chart(values){if(!values.length)return '<p>Aucune donnée enregistrée.</p>';let lo=Math.min(...values),hi=Math.max(...values);return '<svg viewBox="0 0 320 120"><polyline fill="none" stroke="#b9f45b" stroke-width="3" points="'+values.map((v,i)=>(15+i*290/Math.max(1,values.length-1))+','+(100-(v-lo)*80/Math.max(1,hi-lo))).join(' ')+'"/>'+values.map((v,i)=>'<circle fill="#b9f45b" r="4" cx="'+(15+i*290/Math.max(1,values.length-1))+'" cy="'+(100-(v-lo)*80/Math.max(1,hi-lo))+'"/>').join('')+'</svg><small>'+values.join(' → ')+'</small>'}function volume(h){return h.logs.reduce((s,x)=>s+(x.loadKind==='assistance'?0:x.kg*x.reps),0)}function avatarMarkup(p){return p.avatar&&/^data:image\/(jpeg|png|webp);base64,/.test(p.avatar)?'<img alt="" src="'+esc(p.avatar)+'">':'<span>'+esc(p.name.slice(0,2).toUpperCase())+'</span>'}
+function chart(values){if(!values.length)return '<p>Aucune donnée enregistrée.</p>';let lo=Math.min(...values),hi=Math.max(...values);return '<svg viewBox="0 0 320 120"><polyline fill="none" stroke="#b9f45b" stroke-width="3" points="'+values.map((v,i)=>(15+i*290/Math.max(1,values.length-1))+','+(100-(v-lo)*80/Math.max(1,hi-lo))).join(' ')+'"/>'+values.map((v,i)=>'<circle fill="#b9f45b" r="4" cx="'+(15+i*290/Math.max(1,values.length-1))+'" cy="'+(100-(v-lo)*80/Math.max(1,hi-lo))+'"/>').join('')+'</svg><small>'+values.join(' → ')+'</small>'}function volume(h){return h.logs.reduce((s,x)=>s+(x.loadKind==='assistance'?0:x.kg*x.reps+strideSegmentVolume(x)),0)}function avatarMarkup(p){return p.avatar&&/^data:image\/(jpeg|png|webp);base64,/.test(p.avatar)?'<img alt="" src="'+esc(p.avatar)+'">':'<span>'+esc(p.name.slice(0,2).toUpperCase())+'</span>'}
 /* Keep WebKit's horizontal rubber band out of the profile dialog; vertical and multi-touch stay native. */
 function strideLockProfilePan(dialog){
  let gesture=null;
@@ -5681,7 +5954,7 @@ function journeyMarkup(p,a,h){let html=routeHeader('Mon parcours',a?'Ta séance 
 html+=strideDemoReadyCards();if(!a&&d.strideOnce&&!d.strideOnce.done){const q=d.strideOnce;html+='<section class="journey-summary"><small>HORS PROGRAMME</small><h2>'+esc(strideDemoShareTitle(q)||'Séance ponctuelle prête')+'</h2><p>'+esc((strideOnceGoals[q.focus]||'Séance ponctuelle')+' · '+strideOnceEffortLabel(q))+' · '+strideRouteTarget()+' min</p>'+btn('Voir les exercices','stridePreviewPreparedOnce()')+'</section>';}
 if(!a&&p&&p.completed<p.total&&(!d.strideOnce||d.strideOnce.done)){html+='<section class="journey-summary"><small>À VENIR</small><h2>Prochaine séance · '+strideRouteTarget()+' min</h2>'+btn('Voir et organiser les exercices','strideUpcomingSession()')+'</section>';}
 if(a&&p)return html+'<section class="journey-summary"><small>PROGRAMME</small><h3>'+esc(p.name)+'</h3><p>'+esc(strideCompletionSummary(p,'étapes validées'))+'</p>'+btn('Consulter le programme complet','programDialog()')+'</section>';if(!p)return html+'<section><p>Aucun programme en cours.</p>'+btn('Mes objectifs','goalEditor()',true)+'</section>';let percent=Math.round(100*p.completed/Math.max(1,p.total));let history=h.map((x,i)=>({x,i})).filter(({x})=>x.programId===p.id&&!x.supplemental);html+='<section class="journey-summary"><small>PROGRAMME</small><h2>'+esc(p.name)+'</h2><p><strong>'+percent+' %</strong> · '+esc(strideCompletionSummary(p,'étapes validées'))+'</p><progress max="'+Math.max(1,p.total)+'" value="'+p.completed+'"></progress>'+btn(p.completed>=p.total?'Bilan et prochain programme →':'Consulter le programme','programDialog()',p.completed>=p.total)+'</section>';for(let w=0;w<p.weeks;w++){html+='<h3 class="journey-week">Semaine '+(w+1)+'</h3>';for(let j=0;j<p.frequency;j++){let i=w*p.frequency+j;if(i>=p.total)break;let attempts=history.filter(({x})=>journalSessionNumber(x)===i+1),last=attempts.at(-1),complete=attempts.filter(({x})=>sessionStatus(x)==='complete').at(-1),active=!!a&&!a.supplemental&&a.programId===p.id&&a.sessionNumber===i+1,state=active?'current':strideRecoveryPasses(p).includes(i)?'passed':complete||i<p.completed?'complete':last?(sessionStatus(last.x)==='cancelled'?'skipped':'partial'):i===p.completed?'next':'future',label={current:'En cours',complete:'Terminée',partial:'Tentative partielle',skipped:'Tentative annulée',passed:'Récupération passée · non réalisée',next:'Prochaine séance · voir les exercices',future:'À venir · voir les exercices'}[state]+(last&&!complete&&i===p.completed&&!active?' · prochaine à réaliser':''),row='<i>'+({current:'▶',complete:'✓',partial:'◐',skipped:'×',passed:'–',next:'→',future:'○'}[state])+'</i><div><b>Séance '+(i+1)+' · '+esc(state==='passed'?'Récupération active':(complete||last)?.x?.sessionName||sessionName(p,i))+'</b><small>'+esc(label)+(last?' · '+attempts.length+' tentative'+(attempts.length>1?'s':''):'')+'</small></div>';let record=complete||last;let resumable=record&&!complete&&strideCanResume(record.x);html+=active?'<button class="journey-step '+state+'" onclick="show(\'train\')">'+row+'<span>›</span></button>':record?'<button class="journey-step '+state+'" onclick="show(\'history\');sessionDetail('+record.i+')">'+row+'<span>›</span></button>':['next','future'].includes(state)?'<button type="button" class="journey-step '+state+'" onclick="strideUpcomingSession('+i+')">'+row+'<span>›</span></button>':'<div class="journey-step '+state+'">'+row+'</div>';if(resumable)html+=btn('Reprendre cette séance →','reopenSession('+record.i+')',true)}}return html}
-function render(){setTimeout(strideDemoInvitePrompt,0);queueMicrotask(strideSyncWake);setTimeout(()=>window.StrideBackupPilot?window.StrideBackupPilot.prompt():window.StrideBackupPreview?.check(),0);app.classList.remove('stride-work-fits');applyProfileTheme();document.body.dataset.page=page;document.body.classList.toggle('training',page==='train'&&!!d.active);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('selected',b.dataset.route===(page==='train'?'journey':page)));clearInterval(tick);clearInterval(strideDurationTicker);let a=d.active,h=d.history,p=d.program;if(page==='home'){const refreshMessage=strideHomeRefreshMessage();const celebration=strideSharedCelebrationEntry();const selectedShare=!celebration&&!a&&!d.strideBackupRecovery?strideSharedChoice(strideDemoShares().filter(x=>x.status==='accepted').sort((x,y)=>(y.answered||0)-(x.answered||0))):null;const once=d.strideOnce,onceFocus=once?strideOnceGoals[once.focus]:'';let n=p?Math.min(p.completed+1,p.total):1,percent=celebration?100:once?strideOncePercent(a,once):p?Math.round(p.completed/p.total*100):0;app.innerHTML=`<div class="routehome"><header class="routebrand"><button class="stride-menu-button" onclick="routeMenu()" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20M4 12H20M4 19H20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="stride-home-brand"><b class="onestride-demo-wordmark">OneStride Démo</b><small class="stride-home-motto">Un pas de plus, à chaque séance.</small><div class="stride-home-build"><small id="strideHomeRefreshStatus" class="stride-home-refresh-status" role="status" ${refreshMessage?'':'hidden'}>${esc(refreshMessage)}</small><small class="stride-home-version" id="strideHomeVersion">V${esc(strideBuildVersion())}</small></div></div><div class="stride-home-account"><button class="home-profile-avatar" onclick="profilePicker()" aria-label="Profil">${avatarMarkup(profiles.items[profiles.current])}</button><button type="button" class="stride-home-refresh" aria-label="Actualiser la démo" title="Actualiser la démo" onclick="strideRefreshDemo(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5"/><path d="M20 10a8 8 0 1 0 .2 4.1"/></svg></button></div></header><div class="routegreeting"><small>${esc(strideGymLabel(gymName()))}${strideAtHome()?' · '+esc(strideHomeModeLabels[strideMode()]||strideHomeModeLabels.classic):''}</small><h2>On bouge,<br> ${esc(profiles.items[profiles.current].name)} ?</h2></div>${powerMarkup(selectedShare?0:percent,celebration?1:selectedShare?0:once?(once.percent===100?1:0):p?.completed||0,celebration||selectedShare||once?1:p?.total||0)}${celebration?strideSharedCelebrationMarkup(celebration):selectedShare?strideSharedCompactCard(selectedShare.id,selectedShare.plan.focus,selectedShare.senderName,selectedShare.plan.target,Math.round(selectedShare.plan.duration),'strideDemoPreviewShare') : once?'<button class="routejourney routeprogram stride-once-program" onclick="'+(a?'show(&quot;journey&quot;)':once.done?'show(&quot;history&quot;)':'stridePreviewPreparedOnce()')+'"><span><span class="programtop"><small>SÉANCE PONCTUELLE</small><strong>↗</strong></span><b>'+esc(onceFocus+' · '+strideOnceEffortLabel(once))+'</b><small>'+esc((strideDemoShareTitle(once)?strideDemoShareTitle(once)+' · ':'')+(once.done?once.status:a?'Hors programme':'Hors programme · Voir les exercices'))+'</small></span></button>':`<button class="routejourney routeprogram" onclick="programDialog()"><span><span class="programtop"><small>MON PROGRAMME</small><strong>↗</strong></span><b>${esc(p?.name||'Ton programme')}</b><span class="programnumbers"><span><small>SEMAINE</small><strong>${p?String(Math.min(p.weeks,Math.floor(p.completed/p.frequency)+1)).padStart(2,'0'):'—'} <em>/ ${p?.weeks||'—'}</em></strong></span><span><small>${p?.trial?'SÉANCES VALIDÉES':p&&p.completed>=p.total?'TERMINÉ':'PROCHAINE SÉANCE'}</small><strong>${p?(p.trial?String(p.completed):String(Math.min(n,p.total)).padStart(2,'0')):'—'} <em>/ ${p?.total||'—'}</em></strong></span></span></span></button>`}<div class="routequick"><button onclick="goalEditor()">◎ Objectifs</button><button onclick="dashboardSettings()">⌖ Lieu</button></div><div class="routelaunch">${!a&&d.strideBackupRecovery&&window.StrideGooglePilot?btn('Reprendre la séance sauvegardée','StrideGooglePilot.resumeWorkout()',true):a?btn('Reprendre →',"show('train')",true)+(strideUnstartedProgramSession(a)?btn('Annuler le démarrage de la séance','strideCancelUnstartedSession()'): (strideRestartableSession(a)?btn('Recommencer la séance','strideRestartSessionNow()'):'')+btn('Terminer','stopSession()')):celebration?btn(d.program?'Revenir à mon programme':'Retour à l’accueil','strideSharedEndCelebration()',true):selectedShare?strideSharedLaunchHome(selectedShare.id,selectedShare.plan.target,Math.round(selectedShare.plan.duration),'strideDemoStartShare',!!p||!!(once&&!once.done)):once?(once.done?btn(d.program?'Revenir à mon programme':'Retour à l’accueil','strideReturnFromOnce()',true):(once.sharedPlan?'<p>≈ '+Math.round(once.sharedPlan.duration)+' min · Plan partagé</p>':routeDuration())+btn('C’est parti →','start()',true)+btn(d.program?'Revenir à mon programme':'Annuler la séance ponctuelle','strideReturnFromOnce()')):(p&&p.completed<p.total?routeDuration():'')+btn(p&&p.completed<p.total?'C’est parti →':p?(p.trial?'Bilan de l’essai →':'Bilan et prochain programme →'):'Définir mes objectifs →',p&&p.completed<p.total?'start()':p?'programDialog()':'goalEditor(true)',true)}</div>${!a&&!once&&!selectedShare&&!celebration&&p&&p.completed<p.total?strideCoachOptionMarkup(p):''}${selectedShare?strideSharedHomeEstimate(selectedShare.plan.target,Math.round(selectedShare.plan.duration)):""}${!a&&!selectedShare&&!celebration&&(once?!once.done:p&&p.completed<p.total)?'<p id="strideDurationPreview" class="stride-duration-preview" aria-live="polite"></p>':''}${p?.trial&&!a?btn(d.strideTrialReturn?.program?'Revenir à mon programme':'Quitter l’essai','strideEndTrial()'):''}</div>`;window.strideHomeCardWide?.update(app.querySelector('#stridepower'),strideTheme(d?.theme),stridePowerCharacter(),percent);strideBindDurationPreview();return}if(page==='journey'){app.innerHTML=journeyMarkup(p,a,h);return}if(page==='train'){if(!a){show('journey');return}if((!coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||a.plan.slice(a.i).some(k=>!safeAvailable(k)))&&!a.partial){a.partial=true;a.stoppedAt=Date.now();a.rest=0;captureInterruptedTimer(a,'restriction',a.stoppedAt);a.skipEvents??=[];a.skipEvents.push({k:a.plan[a.i],reason:'restriction',date:a.stoppedAt,completed:a.s});save()}if(a.partial||a.i>=a.plan.length){app.innerHTML=a.partial?'<div class="routefinish"><div>✓</div><h2>Pause dans ton parcours</h2><p>'+a.logs.length+' étapes validées</p>'+btn('Mon bilan','finish()',true)+(coachScreenAllows(d.coachScreen)&&!strideHasDurableReview(a)?btn('Reprendre','resumeStopped()'):'')+'</div>':'<div class="routefinish stride-final-layout"><header class="stride-final-heading"><div aria-hidden="true">✓</div><h2>'+(a.skips?.length?'Séance terminée · exercices non réalisés':'Objectif atteint !')+'</h2><p>'+a.logs.length+' étapes validées</p></header>'+strideBonusActions(a)+'<footer class="stride-final-stop" style="display:flex;gap:6px;justify-content:center;align-items:center">'+strideRestartOptionsMarkup(a)+btn('Terminer la séance','finish()',true)+'</footer></div>';return}const waitAfterRest=strideRestCanWait(a);if(a.rest>0&&a.rest<=Date.now()&&!waitAfterRest)strideFinishExerciseRest(a,false);if(a.rest>0&&(waitAfterRest||a.rest>Date.now())){const extra=strideSelectedRestExtra(a,strideRestExtraSetContext(a,Date.now(),waitAfterRest));const extraView=extra?.i===a.i?{...a,prescription:{...a.prescription,[extra.k]:{...exerciseDose(extra.k),sets:Number(exerciseDose(extra.k).sets)+1}}}:extra?{...a,i:extra.i}:a;app.innerHTML='<div class="routepause stride-gym-pause stride-rest-session-layout">'+strideWorkoutProgress(a)+('<div class="stride-rest-upcoming-slot">'+strideRestUpcomingMarkup(a,extra)+'</div>')+'<div class="stride-rest-action-tiles">'+strideRestExtraSetMarkup(a)+strideRestInsertMarkup(a)+'</div><div class="stride-rest-core"><div class="stride-pause-timer"><small>RÉCUPÉRATION</small><div id="clock" role="timer" aria-label="Temps de récupération restant"></div></div>'+strideRestNextMarkup(extraView,extra&&extra.i!==a.i?extra.completed+1:0)+'<div class="stride-pause-actions">'+btn('Reprendre maintenant','strideFinishExerciseRest(d.active)',true)+(!extra?strideBusyReturnMarkup(a,true):'')+'</div>'+'</div><div class="stride-rest-view">'+btn('Voir la séance','strideOpenActiveRestSession(this)')+'</div><div class="stride-rest-stop" style="display:flex;gap:6px;justify-content:center;align-items:center">'+strideRestartOptionsMarkup(a)+btn('Terminer','stopSession()')+'</div></div>';const clock=document.getElementById('clock');let update=()=>{let n=Math.ceil((a.rest-Date.now())/1000);if(n<=0){if(!waitAfterRest){strideFinishExerciseRest(a);return}clearInterval(tick);clock.textContent='00:00';clock.previousElementSibling.textContent='REPOS CONSEILLÉ TERMINÉ';}else clock.textContent=strideClockText(n)};tick=setInterval(update,200);update();return}let k=a.plan[a.i],e=E[k],timed=strideUsesEffortClock(k),prev=timed?null:stridePrefillWorkSet(a,k),repDefault=timed?null:strideWorkSetRepDefault(a,k,prev,parseInt(repTarget(k))||10);app.innerHTML='<div class="routework"><header class="routeworkhead"><button onclick="show(\'home\')">‹</button><button class="routejourneybutton" onclick="show(\'journey\')">ÉTAPE '+(a.i+1)+' / '+a.plan.length+' · Parcours ›</button><button class="stride-session-menu" aria-label="Options de la séance" onclick="document.getElementById(\'optionsdialog\').showModal()"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button></header>'+strideWorkoutProgress(a)+strideRemainingMarkup(a)+(strideGuidedTextStep(k)?'<p class="coach-inline-note">'+esc(e[3])+'</p>':'<div class="routevisual">'+art(k)+'</div>')+'<div class="routeinstruction">'+strideMuscleBadge(k)+(strideGuidedChallenge(k)?'<small>Défi guidé · sans vidéo</small>':'')+'<h2>'+esc(e[0])+'</h2><div class="routehelp"><button onclick="strideOpenMovementGuide()">ⓘ Guide</button><button onclick="document.getElementById(\'settingdialog\').showModal()">⚙ Réglages</button></div></div><div class="routeconsole">'+(a.i===0&&a.s===0&&a.coachNotes?.length?'<div class="coach-inline-note">'+esc(strideActiveProgrammeNote(a))+' <button class="routejourneybutton" onclick="show(\'journey\')">Détails</button></div>':'')+(timed?strideEffortClockMarkup(a,k):strideLargeTargets(a,k)+'<div class="routevalues"><label>'+(strideIsAssistanceEntry(a,k)?'Assistance (kg)':'Charge kg')+'<input id="kg" type="number" min="0" step=".5" value="'+(prev?.kg??(strideIsAssistanceEntry(a,k)||prev?.staleLoad?'':0))+'"></label><label>'+ (strideDosePerSide(exerciseDose(k))?'Rép. par côté':'Répétitions') +'<input id="reps" type="number" min="1" max="50" value="'+repDefault.reps+'"></label></div>'+strideStaleLoadMarkup(prev,k)+(prev?.staleLoad?'<small class="stride-coach-recall" id="stride-load-message" role="status"></small>':'')+strideHomeLoadMarkup(k))+'<label class="stride-effort-feel" for="feel"><span>Ton ressenti</span>'+strideCoachRecallMarkup(prev)+(timed?'':strideOtherStationRecallMarkup(a,k,prev))+(repDefault?.previous?'<small class="stride-coach-recall" data-stride-reps-memory>Dernière fois : '+repDefault.previous+' · cible actuelle : '+esc(repDefault.goal)+'</small>':'')+'<select id="feel" onchange="strideUpdateCardioAction()"><option value="normal">Bien dosé</option><option value="easy">Facile</option><option value="hard">Difficile</option><option value="pain">Douleur — arrêter</option></select></label>'+(timed?'<button id="strideCardioAction" class="primary" onclick="strideCardioPrimary()">Lancer le chrono</button>':'<button id="strideWorkSetAction" class="primary" onclick="log(this)">'+strideWorkSetLabel(exerciseDose(k),false)+'</button>')+''+strideQuickActions(k)+strideBusyReturnMarkup(a)+'</div>'+ '<dialog id="techdialog"><h2>'+e[0]+' · Technique</h2>'+(strideGuidedTextStep(k)?'':'<div class="techvisual">'+art(k)+'</div>')+'<div id="techtabs" class="techtabs"><button class="active" aria-pressed="true" onclick="techniqueTab(0)">Installation</button><button aria-pressed="false" onclick="techniqueTab(1)">Mouvement</button><button aria-pressed="false" onclick="techniqueTab(2)">À éviter</button></div><div class="instructioncard techread"><p id="techtext">'+esc((techniqueGuides[k]||[E[k][3]])[0])+'</p><div class="techcoach"><small>CONSEIL COACH</small><p>'+esc(advice(k))+'</p><p>Arrête si tu ressens une douleur inhabituelle.</p></div></div><button onclick="this.closest(\'dialog\').close()">Retour à la série</button></dialog><dialog id="settingdialog"><h2>Réglages · '+e[0]+'</h2>'+settingFields(k)+(strideTimedSeries(k)?strideSeriesControls():'')+'<button class="primary" onclick="this.closest(\'dialog\').close()">Retour à la série</button></dialog><dialog id="optionsdialog"><h2>Options de la séance</h2>'+btn('Modifier la durée','changeDuration()')+(strideUnstartedProgramSession(a)?btn('Annuler le démarrage de la séance','strideCancelUnstartedSession()'):'')+strideRestartActions(a)+btn('Terminer la séance maintenant','document.getElementById("optionsdialog").close();stopSession()')+'<button onclick="this.closest(\'dialog\').close()">Retour à la série</button></dialog>' + '</div>';queueMicrotask(()=>{studioStepper('kg',.5);studioStepper('reps',1);updateCardio();strideScheduleWorkoutFit()});return}if(page==='history'){app.innerHTML=routeHeader('Journal',h.length+' entraînement'+(h.length===1?'':'s'))+'<div id="sessionpage" class="routejournal"></div>';sessionPage();return}if(page==='stats'){const idx=stridePersonalIndex(h);app.innerHTML=routeHeader('Progression','Tes résultats')+'<button class="routeindex indexlink" onclick="indicesDialog()"><small>INDICE PERSONNEL</small><strong>'+(idx.score===null?'—':idx.score.toFixed(1))+'</strong>'+(idx.score===null?'<span>'+idx.count+' / '+idx.needed+' séances terminées</span>':'<span>/ 10</span>')+'<div class="indexcta">Voir mes indices détaillés <b>›</b></div></button><select id="statmetric" onchange="statPage()"><option value="muscles">Groupes musculaires</option><option value="sessions">Durée des séances</option><option value="cardiototal">Minutes de cardio</option><option value="volume">Volume par séance</option><option value="machine">Charges par machine</option><option value="weight">Poids</option><option value="waist">Tour de ventre</option></select><div id="statpage"></div>';statPage();return}app.innerHTML=routeHeader('Mon corps','Suivi personnel')+'<div class="routebody"><div class="routeweight"><small>DERNIER POIDS</small><strong>'+(d.health.filter(x=>x.weight>0).at(-1)?.weight||'—')+' <span>kg</span></strong><label>Objectif kg<input type="number" value="'+d.goal+'" onchange="d.goal=+this.value;save()"></label></div>'+btn('+ Nouvelle mesure','openHealth(-1)',true)+'<div class="routehealthgrid">'+[['Mes relevés','healthhistory'],['Mes graphiques','healthcharts'],['Mes photos','healthphotos']].map(([t,id])=>btn(t,'document.getElementById("'+id+'").showModal()')).join('')+'</div>'+btn('Sommeil et récupération (facultatif)','readinessDialog()')+'</div><dialog id="healthform"></dialog><dialog id="healthhistory"><h2>Historique des mesures</h2><select id="historymetric" onchange="healthRecord(0)">'+healthFields.map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select><div id="healthrecord"></div>'+closeHealth+'</dialog><dialog id="healthcharts"><h2>Évolution santé</h2><select id="healthmetric" onchange="healthChart()">'+healthFields.map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select><div id="healthchart"></div>'+closeHealth+'</dialog><dialog id="healthphotos"><h2>Photos de progression</h2><input type="file" accept="image/*" onchange="photo(this)"><div id="photopage"></div>'+closeHealth+'</dialog>';healthChart();healthRecord(0);photoPage(0)}function healthTile(icon,title,sub,action,color){return btn('<span class="tileicon '+color+'">'+icon+'</span><span class="tiletext"><b>'+title+'</b><small>'+sub+'</small></span><span class="tilearrow">›</span>',action)}function pager(fn,i,n){return '<div class="pager">'+btn('‹ Précédent',fn+'('+Math.max(0,i-1)+')')+'<small>'+(i+1)+' / '+n+'</small>'+btn('Suivant ›',fn+'('+Math.min(n-1,i+1)+')')+'</div>'}function sessionDate(t){return Number.isFinite(t)&&t>0?new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Date inconnue'}function sessionTime(t){return Number.isFinite(t)&&t>0?new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—'}function sessionHours(x){return sessionTime(x.start)+' – '+sessionTime(x.end)+(x.end&&new Date(x.start).toDateString()!==new Date(x.end).toDateString()?' (+'+Math.max(1,Math.round((new Date(x.end).setHours(0,0,0,0)-new Date(x.start).setHours(0,0,0,0))/86400000))+' j)':'')}function sessionStatus(x){return !x.logs.length?'cancelled':x.partial||(x.skips||[]).length||x.logs.some(z=>z.feel==='pain')?'partial':'complete'}function sessionStatusLabel(x){
+function render(){setTimeout(strideDemoInvitePrompt,0);queueMicrotask(strideSyncWake);setTimeout(()=>window.StrideBackupPilot?window.StrideBackupPilot.prompt():window.StrideBackupPreview?.check(),0);app.classList.remove('stride-work-fits');applyProfileTheme();document.body.dataset.page=page;document.body.classList.toggle('training',page==='train'&&!!d.active);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('selected',b.dataset.route===(page==='train'?'journey':page)));clearInterval(tick);clearInterval(strideDurationTicker);let a=d.active,h=d.history,p=d.program;if(page==='home'){const refreshMessage=strideHomeRefreshMessage();const celebration=strideSharedCelebrationEntry();const selectedShare=!celebration&&!a&&!d.strideBackupRecovery?strideSharedChoice(strideDemoShares().filter(x=>x.status==='accepted').sort((x,y)=>(y.answered||0)-(x.answered||0))):null;const once=d.strideOnce,onceFocus=once?strideOnceGoals[once.focus]:'';let n=p?Math.min(p.completed+1,p.total):1,percent=celebration?100:once?strideOncePercent(a,once):p?Math.round(p.completed/p.total*100):0;app.innerHTML=`<div class="routehome"><header class="routebrand"><button class="stride-menu-button" onclick="routeMenu()" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20M4 12H20M4 19H20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button><div class="stride-home-brand"><b class="onestride-demo-wordmark">OneStride Démo</b><small class="stride-home-motto">Un pas de plus, à chaque séance.</small><div class="stride-home-build"><small id="strideHomeRefreshStatus" class="stride-home-refresh-status" role="status" ${refreshMessage?'':'hidden'}>${esc(refreshMessage)}</small><small class="stride-home-version" id="strideHomeVersion">V${esc(strideBuildVersion())}</small></div></div><div class="stride-home-account"><button class="home-profile-avatar" onclick="profilePicker()" aria-label="Profil">${avatarMarkup(profiles.items[profiles.current])}</button><button type="button" class="stride-home-refresh" aria-label="Actualiser la démo" title="Actualiser la démo" onclick="strideRefreshDemo(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5"/><path d="M20 10a8 8 0 1 0 .2 4.1"/></svg></button></div></header><div class="routegreeting"><small>${esc(strideGymLabel(gymName()))}${strideAtHome()?' · '+esc(strideHomeModeLabels[strideMode()]||strideHomeModeLabels.classic):''}</small><h2>On bouge,<br> ${esc(profiles.items[profiles.current].name)} ?</h2></div>${powerMarkup(selectedShare?0:percent,celebration?1:selectedShare?0:once?(once.percent===100?1:0):p?.completed||0,celebration||selectedShare||once?1:p?.total||0)}${celebration?strideSharedCelebrationMarkup(celebration):selectedShare?strideSharedCompactCard(selectedShare.id,selectedShare.plan.focus,selectedShare.senderName,selectedShare.plan.target,Math.round(selectedShare.plan.duration),'strideDemoPreviewShare') : once?'<button class="routejourney routeprogram stride-once-program" onclick="'+(a?'show(&quot;journey&quot;)':once.done?'show(&quot;history&quot;)':'stridePreviewPreparedOnce()')+'"><span><span class="programtop"><small>SÉANCE PONCTUELLE</small><strong>↗</strong></span><b>'+esc(onceFocus+' · '+strideOnceEffortLabel(once))+'</b><small>'+esc((strideDemoShareTitle(once)?strideDemoShareTitle(once)+' · ':'')+(once.done?once.status:a?'Hors programme':'Hors programme · Voir les exercices'))+'</small></span></button>':`<button class="routejourney routeprogram" onclick="programDialog()"><span><span class="programtop"><small>MON PROGRAMME</small><strong>↗</strong></span><b>${esc(p?.name||'Ton programme')}</b><span class="programnumbers"><span><small>SEMAINE</small><strong>${p?String(Math.min(p.weeks,Math.floor(p.completed/p.frequency)+1)).padStart(2,'0'):'—'} <em>/ ${p?.weeks||'—'}</em></strong></span><span><small>${p?.trial?'SÉANCES VALIDÉES':p&&p.completed>=p.total?'TERMINÉ':'PROCHAINE SÉANCE'}</small><strong>${p?(p.trial?String(p.completed):String(Math.min(n,p.total)).padStart(2,'0')):'—'} <em>/ ${p?.total||'—'}</em></strong></span></span></span></button>`}<div class="routequick"><button onclick="goalEditor()">◎ Objectifs</button><button onclick="dashboardSettings()">⌖ Lieu</button></div><div class="routelaunch">${!a&&d.strideBackupRecovery&&window.StrideGooglePilot?btn('Reprendre la séance sauvegardée','StrideGooglePilot.resumeWorkout()',true):a?btn('Reprendre →',"show('train')",true)+(strideUnstartedProgramSession(a)?btn('Annuler le démarrage de la séance','strideCancelUnstartedSession()'): (strideRestartableSession(a,d.program,true)?btn('Recommencer la séance','strideRestartSessionNow()'):'')+btn('Terminer','stopSession()')):celebration?btn(d.program?'Revenir à mon programme':'Retour à l’accueil','strideSharedEndCelebration()',true):selectedShare?strideSharedLaunchHome(selectedShare.id,selectedShare.plan.target,Math.round(selectedShare.plan.duration),'strideDemoStartShare',!!p||!!(once&&!once.done)):once?(once.done?btn(d.program?'Revenir à mon programme':'Retour à l’accueil','strideReturnFromOnce()',true):(once.sharedPlan?'<p>≈ '+Math.round(once.sharedPlan.duration)+' min · Plan partagé</p>':routeDuration())+btn('C’est parti →','start()',true)+btn(d.program?'Revenir à mon programme':'Annuler la séance ponctuelle','strideReturnFromOnce()')):(p&&p.completed<p.total?routeDuration():'')+btn(p&&p.completed<p.total?'C’est parti →':p?(p.trial?'Bilan de l’essai →':'Bilan et prochain programme →'):'Définir mes objectifs →',p&&p.completed<p.total?'start()':p?'programDialog()':'goalEditor(true)',true)}</div>${!a&&!once&&!selectedShare&&!celebration&&p&&p.completed<p.total?strideCoachOptionMarkup(p):''}${selectedShare?strideSharedHomeEstimate(selectedShare.plan.target,Math.round(selectedShare.plan.duration)):""}${!a&&!selectedShare&&!celebration&&(once?!once.done:p&&p.completed<p.total)?'<p id="strideDurationPreview" class="stride-duration-preview" aria-live="polite"></p>':''}${p?.trial&&!a?btn(d.strideTrialReturn?.program?'Revenir à mon programme':'Quitter l’essai','strideEndTrial()'):''}</div>`;window.strideHomeCardWide?.update(app.querySelector('#stridepower'),strideTheme(d?.theme),stridePowerCharacter(),percent);strideBindDurationPreview();return}if(page==='journey'){app.innerHTML=journeyMarkup(p,a,h);return}if(page==='train'){if(!a){show('journey');return}if((!coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||a.plan.slice(a.i).some(k=>!safeAvailable(k)))&&!a.partial){a.partial=true;a.stoppedAt=Date.now();a.rest=0;captureInterruptedTimer(a,'restriction',a.stoppedAt);a.skipEvents??=[];a.skipEvents.push({k:a.plan[a.i],reason:'restriction',date:a.stoppedAt,completed:a.s});save()}if(a.partial||a.i>=a.plan.length&&!strideMethodContinuation(a)){app.innerHTML=a.partial?'<div class="routefinish"><div>✓</div><h2>Pause dans ton parcours</h2><p>'+a.logs.length+' étapes validées</p>'+btn('Mon bilan','finish()',true)+(coachScreenAllows(d.coachScreen)&&!strideHasDurableReview(a)?btn('Reprendre','resumeStopped()'):'')+'</div>':'<div class="routefinish stride-final-layout"><header class="stride-final-heading"><div aria-hidden="true">✓</div><h2>'+(a.skips?.length?'Séance terminée · exercices non réalisés':'Objectif atteint !')+'</h2><p>'+a.logs.length+' étapes validées</p></header>'+strideBonusActions(a)+'<footer class="stride-final-stop" style="display:flex;gap:6px;justify-content:center;align-items:center">'+strideRestartOptionsMarkup(a)+btn('Terminer la séance','finish()',true)+'</footer></div>';return}const follow=strideMethodContinuation(a);if(follow){strideMethodScreen(a,follow);return}const waitAfterRest=strideRestCanWait(a);if(a.rest>0&&a.rest<=Date.now()&&!waitAfterRest)strideFinishExerciseRest(a,false);if(a.rest>0&&(waitAfterRest||a.rest>Date.now())){const extra=strideSelectedRestExtra(a,strideRestExtraSetContext(a,Date.now(),waitAfterRest));const extraView=extra&&extra.i>a.i?a:extra?.i===a.i?{...a,prescription:{...a.prescription,[extra.k]:{...exerciseDose(extra.k),sets:Number(exerciseDose(extra.k).sets)+1}}}:extra?{...a,i:extra.i}:a;app.innerHTML='<div class="routepause stride-gym-pause stride-rest-session-layout">'+strideWorkoutProgress(a)+('<div class="stride-rest-upcoming-slot">'+strideRestUpcomingMarkup(a,extra)+'</div>')+'<div class="stride-rest-action-tiles">'+strideRestExtraSetMarkup(a)+strideRestInsertMarkup(a)+'</div><div class="stride-rest-core"><div class="stride-pause-timer"><small>'+(strideBisetSecond(a)?'TRANSITION · '+esc(E[a.plan[a.i]][0]):'RÉCUPÉRATION')+'</small><div id="clock" role="timer" aria-label="Temps de récupération restant"></div></div>'+strideRestNextMarkup(extraView,extra&&extra.i<a.i?extra.completed+1:0)+'<div class="stride-pause-actions">'+btn('Reprendre maintenant','strideFinishExerciseRest(d.active)',true)+(!extra?strideBusyReturnMarkup(a,true):'')+'</div>'+'</div><div class="stride-rest-view">'+btn('Voir la séance','strideOpenActiveRestSession(this)')+'</div><div class="stride-rest-stop" style="display:flex;gap:6px;justify-content:center;align-items:center">'+strideRestartOptionsMarkup(a)+btn('Terminer','stopSession()')+'</div></div>';const clock=document.getElementById('clock');let update=()=>{let n=Math.ceil((a.rest-Date.now())/1000);if(n<=0){if(!waitAfterRest){strideFinishExerciseRest(a);return}clearInterval(tick);clock.textContent='00:00';clock.previousElementSibling.textContent='REPOS CONSEILLÉ TERMINÉ';}else clock.textContent=strideClockText(n)};tick=setInterval(update,200);update();return}let k=a.plan[a.i],e=E[k],timed=strideUsesEffortClock(k),prev=timed?null:stridePrefillWorkSet(a,k),repDefault=timed?null:strideWorkSetRepDefault(a,k,prev,parseInt(repTarget(k))||10);app.innerHTML='<div class="routework"><header class="routeworkhead"><button onclick="show(\'home\')">‹</button><button class="routejourneybutton" onclick="show(\'journey\')">ÉTAPE '+(a.i+1)+' / '+a.plan.length+' · Parcours ›</button><button class="stride-session-menu" aria-label="Options de la séance" onclick="document.getElementById(\'optionsdialog\').showModal()"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg></button></header>'+strideWorkoutProgress(a)+strideRemainingMarkup(a)+(strideGuidedTextStep(k)?'<p class="coach-inline-note">'+esc(e[3])+'</p>':'<div class="routevisual">'+art(k)+'</div>')+'<div class="routeinstruction">'+strideMuscleBadge(k)+(strideGuidedChallenge(k)?'<small>Défi guidé · sans vidéo</small>':'')+'<h2>'+esc(e[0])+'</h2><div class="routehelp"><button onclick="strideOpenMovementGuide()">ⓘ Guide</button><button onclick="document.getElementById(\'settingdialog\').showModal()">⚙ Réglages</button></div></div><div class="routeconsole">'+(a.i===0&&a.s===0&&a.coachNotes?.length?'<div class="coach-inline-note">'+esc(strideActiveProgrammeNote(a))+' <button class="routejourneybutton" onclick="show(\'journey\')">Détails</button></div>':'')+(timed?strideEffortClockMarkup(a,k):strideLargeTargets(a,k)+'<div class="routevalues"><label>'+(strideIsAssistanceEntry(a,k)?'Assistance (kg)':'Charge kg')+'<input id="kg" type="number" min="0" step=".5" value="'+(prev?.kg??(strideIsAssistanceEntry(a,k)||prev?.staleLoad?'':0))+'"></label><label>'+ (strideDosePerSide(exerciseDose(k))?'Rép. par côté':'Répétitions') +'<input id="reps" type="number" min="1" max="50" value="'+repDefault.reps+'"></label></div>'+strideStaleLoadMarkup(prev,k)+(prev?.staleLoad?'<small class="stride-coach-recall" id="stride-load-message" role="status"></small>':'')+strideHomeLoadMarkup(k))+'<label class="stride-effort-feel" for="feel"><span>Ton ressenti</span>'+strideCoachRecallMarkup(prev)+(timed?'':strideOtherStationRecallMarkup(a,k,prev))+(repDefault?.previous?'<small class="stride-coach-recall" data-stride-reps-memory>Dernière fois : '+repDefault.previous+' · cible actuelle : '+esc(repDefault.goal)+'</small>':'')+'<select id="feel" onchange="strideUpdateCardioAction()"><option value="normal">Bien dosé</option><option value="easy">Facile</option><option value="hard">Difficile</option><option value="pain">Douleur — arrêter</option></select></label>'+(timed?'<button id="strideCardioAction" class="primary" onclick="strideCardioPrimary()">Lancer le chrono</button>':strideBisetMarkup(a)+'<button id="strideWorkSetAction" class="primary" onclick="log(this)">'+strideWorkSetLabel(exerciseDose(k),false)+'</button>')+''+strideQuickActions(k)+strideBusyReturnMarkup(a)+'</div>'+ '<dialog id="techdialog"><h2>'+e[0]+' · Technique</h2>'+(strideGuidedTextStep(k)?'':'<div class="techvisual">'+art(k)+'</div>')+'<div id="techtabs" class="techtabs"><button class="active" aria-pressed="true" onclick="techniqueTab(0)">Installation</button><button aria-pressed="false" onclick="techniqueTab(1)">Mouvement</button><button aria-pressed="false" onclick="techniqueTab(2)">À éviter</button></div><div class="instructioncard techread"><p id="techtext">'+esc((techniqueGuides[k]||[E[k][3]])[0])+'</p><div class="techcoach"><small>CONSEIL COACH</small><p>'+esc(advice(k))+'</p><p>Arrête si tu ressens une douleur inhabituelle.</p></div></div><button onclick="this.closest(\'dialog\').close()">Retour à la série</button></dialog><dialog id="settingdialog"><h2>Réglages · '+e[0]+'</h2>'+settingFields(k)+(strideTimedSeries(k)?strideSeriesControls():'')+'<button class="primary" onclick="this.closest(\'dialog\').close()">Retour à la série</button></dialog><dialog id="optionsdialog"><h2>Options de la séance</h2>'+btn('Modifier la durée','changeDuration()')+(strideUnstartedProgramSession(a)?btn('Annuler le démarrage de la séance','strideCancelUnstartedSession()'):'')+strideRestartActions(a)+btn('Terminer la séance maintenant','document.getElementById("optionsdialog").close();stopSession()')+'<button onclick="this.closest(\'dialog\').close()">Retour à la série</button></dialog>' + '</div>';queueMicrotask(()=>{studioStepper('kg',.5);studioStepper('reps',1);updateCardio();strideScheduleWorkoutFit()});return}if(page==='history'){app.innerHTML=routeHeader('Journal',h.length+' entraînement'+(h.length===1?'':'s'))+'<div id="sessionpage" class="routejournal"></div>';sessionPage();return}if(page==='stats'){const idx=stridePersonalIndex(h);app.innerHTML=routeHeader('Progression','Tes résultats')+'<button class="routeindex indexlink" onclick="indicesDialog()"><small>INDICE PERSONNEL</small><strong>'+(idx.score===null?'—':idx.score.toFixed(1))+'</strong>'+(idx.score===null?'<span>'+idx.count+' / '+idx.needed+' séances terminées</span>':'<span>/ 10</span>')+'<div class="indexcta">Voir mes indices détaillés <b>›</b></div></button><select id="statmetric" onchange="statPage()"><option value="muscles">Groupes musculaires</option><option value="sessions">Durée des séances</option><option value="cardiototal">Minutes de cardio</option><option value="volume">Volume par séance</option><option value="machine">Charges par machine</option><option value="weight">Poids</option><option value="waist">Tour de ventre</option></select><div id="statpage"></div>';statPage();return}app.innerHTML=routeHeader('Mon corps','Suivi personnel')+'<div class="routebody"><div class="routeweight"><small>DERNIER POIDS</small><strong>'+(d.health.filter(x=>x.weight>0).at(-1)?.weight||'—')+' <span>kg</span></strong><label>Objectif kg<input type="number" value="'+d.goal+'" onchange="d.goal=+this.value;save()"></label></div>'+btn('+ Nouvelle mesure','openHealth(-1)',true)+'<div class="routehealthgrid">'+[['Mes relevés','healthhistory'],['Mes graphiques','healthcharts'],['Mes photos','healthphotos']].map(([t,id])=>btn(t,'document.getElementById("'+id+'").showModal()')).join('')+'</div>'+btn('Sommeil et récupération (facultatif)','readinessDialog()')+'</div><dialog id="healthform"></dialog><dialog id="healthhistory"><h2>Historique des mesures</h2><select id="historymetric" onchange="healthRecord(0)">'+healthFields.map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select><div id="healthrecord"></div>'+closeHealth+'</dialog><dialog id="healthcharts"><h2>Évolution santé</h2><select id="healthmetric" onchange="healthChart()">'+healthFields.map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select><div id="healthchart"></div>'+closeHealth+'</dialog><dialog id="healthphotos"><h2>Photos de progression</h2><input type="file" accept="image/*" onchange="photo(this)"><div id="photopage"></div>'+closeHealth+'</dialog>';healthChart();healthRecord(0);photoPage(0)}function healthTile(icon,title,sub,action,color){return btn('<span class="tileicon '+color+'">'+icon+'</span><span class="tiletext"><b>'+title+'</b><small>'+sub+'</small></span><span class="tilearrow">›</span>',action)}function pager(fn,i,n){return '<div class="pager">'+btn('‹ Précédent',fn+'('+Math.max(0,i-1)+')')+'<small>'+(i+1)+' / '+n+'</small>'+btn('Suivant ›',fn+'('+Math.min(n-1,i+1)+')')+'</div>'}function sessionDate(t){return Number.isFinite(t)&&t>0?new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Date inconnue'}function sessionTime(t){return Number.isFinite(t)&&t>0?new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—'}function sessionHours(x){return sessionTime(x.start)+' – '+sessionTime(x.end)+(x.end&&new Date(x.start).toDateString()!==new Date(x.end).toDateString()?' (+'+Math.max(1,Math.round((new Date(x.end).setHours(0,0,0,0)-new Date(x.start).setHours(0,0,0,0))/86400000))+' j)':'')}function sessionStatus(x){return !x.logs.length?'cancelled':x.partial||(x.skips||[]).length||x.logs.some(z=>z.feel==='pain')?'partial':'complete'}function sessionStatusLabel(x){
  const status=sessionStatus(x);if(status==='complete')return 'Terminée';if(status==='cancelled')return 'Annulée';
  const label=strideReachedWorkoutEnd(x)?'Terminée partiellement':'Interrompue';
  return label+(x.progressionAdvanced===true?' · étape validée':'');
@@ -5738,7 +6011,7 @@ function strideDeleteOnceFromJournal(index,start,end){
  window.StrideBackupPilot?.queue();window.StrideGooglePilot?.queue();window.OneStrideAccount?.queue();
  sessionPage();
 }
-function sessionDetail(i){let x=d.history[i],el=document.getElementById('sessionpage'),items=journalExercises(x),feel={normal:'Bien dosé',easy:'Facile',hard:'Difficile',pain:'Douleur'};el.innerHTML='<button class="sessionback" onclick="sessionPage()">‹ Toutes les séances</button><div class="sessiondetail"><section class="sessionhero"><small class="journalprogram">'+esc(journalProgramLabel(x))+'</small><small>'+sessionDate(x.start)+'</small><h2>'+esc(journalSessionLabel(x))+'</h2>'+(x.once?'<p>'+esc(x.sessionName||'')+'</p>':'')+(strideJournalVenues(x)?'<p>'+esc(strideJournalVenues(x))+'</p>':'')+'<p class="sessionhours">Début : '+sessionTime(x.start)+' · Fin : '+sessionTime(x.end)+'</p>'+(x.end&&new Date(x.start).toDateString()!==new Date(x.end).toDateString()?'<small>Fin : '+sessionDate(x.end)+'</small>':'')+'<div class="sessionmetrics"><div><strong>'+Math.round(volume(x))+'</strong><small>Volume (kg)</small></div><div><strong>'+Math.max(0,Math.round((x.end-x.start-(x.pausedMs||0))/60000))+'</strong><small>Durée (min)</small></div></div></section>'+(sessionStatus(x)!=='complete'&&!x.supplemental&&!d.active&&x.programId===d.program?.id&&!strideFeedbackRequiresReview(x.feedback)&&!x.logs.some(z=>z.feel==='pain')&&strideResumeItems(x).length?btn(x.logs.length?'Reprendre cette séance':'Rattraper cette séance','reopenSession('+i+')',true):'')+items.map(item=>{let {k,rows,timed,target,actual,status,reasons}=item,labels={complete:'✓ Terminé',partial:'◐ Partiellement réalisé',skipped:'× Non réalisé / annulé',unknown:'? Réalisation non vérifiable'},targetLabel=timed?(rows.some(z=>Number.isFinite(z.durationSeconds))?journalDuration(actual):'Durée réelle inconnue')+(target!==null?' / '+journalDuration(target)+' prévues':' · durée prévue inconnue'):actual+(target!==null?' / '+target:'')+' séries validées';return '<section class="exercisehistory journal-'+status+'"><h3>'+esc(strideRouteExerciseName(k))+'</h3>'+strideMuscleBadge(k)+'<span class="journal-exercise-status">'+labels[status]+'</span><small class="journal-target">'+esc(targetLabel)+'</small>'+reasons.map(r=>'<small class="journal-reason">'+esc(r)+'</small>').join('')+rows.map((z,j)=>{let rowStatus=z.feel==='pain'||z.status==='partial'||timed&&target!==null&&Number.isFinite(z.durationSeconds)&&z.durationSeconds<target-1?'partial':timed&&!Number.isFinite(z.durationSeconds)?'unknown':'complete';return '<div class="sethistory journal-'+rowStatus+'"><span>'+(timed?(k.startsWith('strideVid_')?'Vidéo guidée':isTimed(k)&&k.startsWith('mobility')?'Mobilité':'Cardio'):'Série '+(j+1))+'</span><strong>'+esc(timed?(Number.isFinite(z.durationSeconds)?journalDuration(z.durationSeconds):'Durée inconnue'):(strideTimedSeries(k)&&Number.isFinite(z.durationSeconds)?journalDuration(z.durationSeconds):(z.kg+(z.loadKind==='assistance'?' kg d’assistance':' kg')+' × '+z.reps+(strideDosePerSide(x.originalPrescription?.[k])?' par côté':''))))+'</strong><small>'+esc([feel[z.feel]||'',journalReason(z.reason),(Object.hasOwn(z,'gym')?z.gym:x.gym)?strideGymLabel(Object.hasOwn(z,'gym')?z.gym:x.gym):'Lieu non enregistré'].filter(Boolean).join(' · '))+'</small></div>'}).join('')+'</section>'}).join('')+(x.once&&!x.progressionAdvanced&&!d.active?btn('Supprimer cette séance ponctuelle','strideDeleteOnceFromJournal('+[i,Number(x.start),Number(x.end)].join(',')+')'):'')+'</div>'}function statPage(){let k=document.getElementById('statmetric').value,el=document.getElementById('statpage');if(k==='muscles'){el.innerHTML=Object.entries(muscleStats()).map(([g,v])=>'<section><h3>'+esc(g)+'</h3><p>'+v.sets+' séries · '+Math.round(v.volume)+' kg cumulés · '+Math.round(v.minutes)+' min cardio</p><small>'+v.easy+' faciles · '+v.hard+' difficiles · '+v.pain+' douleurs signalées</small></section>').join('')||'<p>Aucune donnée.</p>';return}if(k==='sessions'||k==='cardiototal'){el.innerHTML='<section>'+chart(d.history.filter(h=>h.logs.length).map(h=>k==='sessions'?Math.round((h.end-h.start-(h.pausedMs||0))/60000):Math.round(h.logs.reduce((n,z)=>n+(z.durationSeconds||0),0)/60)))+'</section>';return}el.innerHTML=k==='machine'?'<section><select id="exercise" onchange="drawExercise()">'+Object.keys(E).filter(k=>!['bike','cardio','dead','pal'].includes(k)&&!k.startsWith('stride')).map(k=>'<option value="'+k+'">'+E[k][0]+'</option>').join('')+'</select><div id="exchart"></div></section>':'<section>'+chart(k==='volume'?d.history.filter(h=>h.logs.length).map(volume):d.health.filter(x=>x[k]>0).map(x=>x[k]))+'</section>';if(k==='machine')drawExercise()}function healthRecord(){let k=document.getElementById('historymetric').value,h=d.health.map((x,i)=>({x,i})).filter(({x})=>x[k]>0).sort((a,b)=>b.x.date-a.x.date),el=document.getElementById('healthrecord');el.innerHTML=h.length?h.map(({x,i})=>'<div class="historyline"><div class="historyvalue"><small>'+new Date(x.date).toLocaleDateString('fr-FR')+'</small><b>'+x[k]+' <small>'+(['weight','muscle'].includes(k)?'kg':k==='fat'?'%':k==='pulse'?'bpm':'cm')+'</small></b></div><button aria-label="Modifier" onclick="openHealth('+i+')">✎</button><button class="trash" aria-label="Supprimer cette valeur" onclick="deleteHealthValue('+i+',\''+k+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg></button></div>').join(''):'<p>Aucune mesure pour cet indicateur.</p>'}function deleteHealthValue(i,k){if(!confirm('Supprimer uniquement cette valeur ?'))return;delete d.health[i][k];if(Object.keys(d.health[i]).length===1)d.health.splice(i,1);save();healthRecord();healthChart()}function photoPage(i){let el=document.getElementById('photopage'),h=d.photos.slice().reverse();el.innerHTML=h.length?'<p>'+esc(h[i].date)+'</p><img class="progressphoto" src="'+h[i].data+'">'+pager('photoPage',i,h.length):'<p>Aucune photo.</p>'}function drawExercise(){let k=document.getElementById('exercise').value;document.getElementById('exchart').innerHTML=chart(d.history.map(h=>Math.max(0,...h.logs.filter(x=>x.k===k).map(x=>x.kg))).filter(x=>x>0))}function strideTimedSeries(k){return k==='plank'}
+function sessionDetail(i){let x=d.history[i],el=document.getElementById('sessionpage'),items=journalExercises(x),feel={normal:'Bien dosé',easy:'Facile',hard:'Difficile',pain:'Douleur'};el.innerHTML='<button class="sessionback" onclick="sessionPage()">‹ Toutes les séances</button><div class="sessiondetail"><section class="sessionhero"><small class="journalprogram">'+esc(journalProgramLabel(x))+'</small><small>'+sessionDate(x.start)+'</small><h2>'+esc(journalSessionLabel(x))+'</h2>'+(x.once?'<p>'+esc(x.sessionName||'')+'</p>':'')+(strideJournalVenues(x)?'<p>'+esc(strideJournalVenues(x))+'</p>':'')+'<p class="sessionhours">Début : '+sessionTime(x.start)+' · Fin : '+sessionTime(x.end)+'</p>'+(x.end&&new Date(x.start).toDateString()!==new Date(x.end).toDateString()?'<small>Fin : '+sessionDate(x.end)+'</small>':'')+'<div class="sessionmetrics"><div><strong>'+Math.round(volume(x))+'</strong><small>Volume (kg)</small></div><div><strong>'+Math.max(0,Math.round((x.end-x.start-(x.pausedMs||0))/60000))+'</strong><small>Durée (min)</small></div></div></section>'+(sessionStatus(x)!=='complete'&&!x.supplemental&&!d.active&&x.programId===d.program?.id&&!strideFeedbackRequiresReview(x.feedback)&&!x.logs.some(z=>z.feel==='pain')&&strideResumeItems(x).length?btn(x.logs.length?'Reprendre cette séance':'Rattraper cette séance','reopenSession('+i+')',true):'')+items.map(item=>{let {k,rows,timed,target,actual,status,reasons}=item,labels={complete:'✓ Terminé',partial:'◐ Partiellement réalisé',skipped:'× Non réalisé / annulé',unknown:'? Réalisation non vérifiable'},targetLabel=timed?(rows.some(z=>Number.isFinite(z.durationSeconds))?journalDuration(actual):'Durée réelle inconnue')+(target!==null?' / '+journalDuration(target)+' prévues':' · durée prévue inconnue'):actual+(target!==null?' / '+target:'')+' séries validées';return '<section class="exercisehistory journal-'+status+'"><h3>'+esc(strideRouteExerciseName(k))+'</h3>'+strideMuscleBadge(k)+'<span class="journal-exercise-status">'+labels[status]+'</span><small class="journal-target">'+esc(targetLabel)+'</small>'+reasons.map(r=>'<small class="journal-reason">'+esc(r)+'</small>').join('')+rows.map((z,j)=>{let rowStatus=z.feel==='pain'||z.status==='partial'||timed&&target!==null&&Number.isFinite(z.durationSeconds)&&z.durationSeconds<target-1?'partial':timed&&!Number.isFinite(z.durationSeconds)?'unknown':'complete';return '<div class="sethistory journal-'+rowStatus+'"><span>'+(timed?(k.startsWith('strideVid_')?'Vidéo guidée':isTimed(k)&&k.startsWith('mobility')?'Mobilité':'Cardio'):'Série '+(j+1))+'</span><strong>'+esc(timed?(Number.isFinite(z.durationSeconds)?journalDuration(z.durationSeconds):'Durée inconnue'):(strideTimedSeries(k)&&Number.isFinite(z.durationSeconds)?journalDuration(z.durationSeconds):(z.kg+(z.loadKind==='assistance'?' kg d’assistance':' kg')+' × '+z.reps+(strideDosePerSide(x.originalPrescription?.[k])?' par côté':''))))+'</strong><small>'+esc([feel[z.feel]||'',strideTechniqueJournal(z),journalReason(z.reason),(Object.hasOwn(z,'gym')?z.gym:x.gym)?strideGymLabel(Object.hasOwn(z,'gym')?z.gym:x.gym):'Lieu non enregistré'].filter(Boolean).join(' · '))+'</small></div>'}).join('')+'</section>'}).join('')+(x.once&&!x.progressionAdvanced&&!d.active?btn('Supprimer cette séance ponctuelle','strideDeleteOnceFromJournal('+[i,Number(x.start),Number(x.end)].join(',')+')'):'')+'</div>'}function statPage(){let k=document.getElementById('statmetric').value,el=document.getElementById('statpage');if(k==='muscles'){el.innerHTML=Object.entries(muscleStats()).map(([g,v])=>'<section><h3>'+esc(g)+'</h3><p>'+v.sets+' séries · '+Math.round(v.volume)+' kg cumulés · '+Math.round(v.minutes)+' min cardio</p><small>'+v.easy+' faciles · '+v.hard+' difficiles · '+v.pain+' douleurs signalées</small></section>').join('')||'<p>Aucune donnée.</p>';return}if(k==='sessions'||k==='cardiototal'){el.innerHTML='<section>'+chart(d.history.filter(h=>h.logs.length).map(h=>k==='sessions'?Math.round((h.end-h.start-(h.pausedMs||0))/60000):Math.round(h.logs.reduce((n,z)=>n+(z.durationSeconds||0),0)/60)))+'</section>';return}el.innerHTML=k==='machine'?'<section><select id="exercise" onchange="drawExercise()">'+Object.keys(E).filter(k=>!['bike','cardio','dead','pal'].includes(k)&&!k.startsWith('stride')).map(k=>'<option value="'+k+'">'+E[k][0]+'</option>').join('')+'</select><div id="exchart"></div></section>':'<section>'+chart(k==='volume'?d.history.filter(h=>h.logs.length).map(volume):d.health.filter(x=>x[k]>0).map(x=>x[k]))+'</section>';if(k==='machine')drawExercise()}function healthRecord(){let k=document.getElementById('historymetric').value,h=d.health.map((x,i)=>({x,i})).filter(({x})=>x[k]>0).sort((a,b)=>b.x.date-a.x.date),el=document.getElementById('healthrecord');el.innerHTML=h.length?h.map(({x,i})=>'<div class="historyline"><div class="historyvalue"><small>'+new Date(x.date).toLocaleDateString('fr-FR')+'</small><b>'+x[k]+' <small>'+(['weight','muscle'].includes(k)?'kg':k==='fat'?'%':k==='pulse'?'bpm':'cm')+'</small></b></div><button aria-label="Modifier" onclick="openHealth('+i+')">✎</button><button class="trash" aria-label="Supprimer cette valeur" onclick="deleteHealthValue('+i+',\''+k+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7M14 10v7"/></svg></button></div>').join(''):'<p>Aucune mesure pour cet indicateur.</p>'}function deleteHealthValue(i,k){if(!confirm('Supprimer uniquement cette valeur ?'))return;delete d.health[i][k];if(Object.keys(d.health[i]).length===1)d.health.splice(i,1);save();healthRecord();healthChart()}function photoPage(i){let el=document.getElementById('photopage'),h=d.photos.slice().reverse();el.innerHTML=h.length?'<p>'+esc(h[i].date)+'</p><img class="progressphoto" src="'+h[i].data+'">'+pager('photoPage',i,h.length):'<p>Aucune photo.</p>'}function drawExercise(){let k=document.getElementById('exercise').value;document.getElementById('exchart').innerHTML=chart(d.history.map(h=>Math.max(0,...h.logs.filter(x=>x.k===k).map(x=>x.kg))).filter(x=>x>0))}function strideTimedSeries(k){return k==='plank'}
 function strideUsesEffortClock(k){return strideTimedSeries(k)||isTimed(k)}
 function strideSeriesLogged(z){return z?.reps>0||strideTimedSeries(z?.k)&&z?.status==='complete'&&z.durationSeconds>0}
 function strideHoldSeconds(dose){
@@ -6647,7 +6920,7 @@ reopenSession=function(i){
  if(strideHasDurableReview(h))return alert('Cette séance a été arrêtée pour sécurité. Ne la reprends pas sans réévaluation.');
  if(profiles.current!==owner||d!==source||d.active||d.history[i]!==h||gymName()!==venue||!coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||adapted.some(x=>x.key&&(!safeAvailable(x.key)||x.confirmedAtResume&&!exercisePresent(x.key))))return alert('La situation a changé. Vérifie ton lieu et réessaie.');
  let a=structuredClone(h),oldEnd=a.end,jp=journalProgram(h);a.programName=jp.name;a.programNumber=jp.num;a.programTotal=jp.total;a.sessionNumber=journalSessionNumber(h);
- a.pausedMs=(a.pausedMs||0)+Math.max(0,Date.now()-oldEnd);
+ a.resumedFrom=true;a.pausedMs=(a.pausedMs||0)+Math.max(0,Date.now()-oldEnd);
  a.originalGym??=oldVenue;
  a.logs=(a.logs||[]).map(z=>({...z,gym:Object.hasOwn(z,'gym')?z.gym:oldVenue}));
  a.originalPlan??=[...new Set([...a.plan,...remaining.map(x=>x.k)])];
@@ -7000,11 +7273,13 @@ function strideRecordSetAdjustment(a,k,dose,n,now,warnings){
 }
 function strideRestExtraSetContext(a,now=Date.now(),allowElapsed=false){
  if(!a||a!==d.active||a.partial||!(a.rest>(allowElapsed?0:now))||strideJunior())return null;
- const within=strideRestWithinExercise(a),i=within?a.i:a.i-1,k=a.plan?.[i],next=a.plan?.[a.i],last=a.logs?.at(-1);
+ const within=strideRestWithinExercise(a),last=a.logs?.at(-1),next=a.plan?.[a.i];
+ const pending=!!(!within&&last?.biset&&a.pendingSets?.[last.k]===last.setNumber&&a.plan.indexOf(last.k)>a.i);
+ const i=within?a.i:pending?a.plan.indexOf(last.k):a.i-1,k=a.plan?.[i];
  if(!next||!k||last?.k!==k||last.status!=='complete'||!strideSeriesLogged(last)||(isTimed(k)&&!strideTimedSeries(k)))return null;
- const dose=exerciseDose(k),total=Number(dose.sets),completed=within?Number(a.s):total;
+ const dose=exerciseDose(k),total=Number(dose.sets),completed=within?Number(a.s):pending?last.setNumber:total;
  if(!Number.isSafeInteger(total)||!Number.isSafeInteger(completed)||completed<1||(within&&completed>=total)||a.logs.filter(z=>z.k===k&&z.status==='complete'&&strideSeriesLogged(z)).length!==completed)return null;
- return {a,i,k,next,dose,completed,target:total+1,within,until:a.rest};
+ return {a,i,k,next,dose,completed,target:total+1,within,pending,until:a.rest};
 }
 function strideUnstartedProgramSession(a,p=d.program){
  const occupied=v=>Array.isArray(v)?v.length>0:!!v&&typeof v==='object'?Object.keys(v).length>0:!!v;
@@ -7079,7 +7354,47 @@ function strideCancelUnstartedSession(){
  try{window.StrideGooglePilot?.queue();}catch{}
  show('home');
 }
+function strideChosenOrder(a){
+ if(!Array.isArray(a?.originalPlan))return null;
+ const plan=[...a.originalPlan];
+ if(!Array.isArray(a.logs))return null;
+ for(const row of a.logs){
+  if(row.biset!=='A'||!Number.isInteger(row.movedFrom))continue;
+  const i=row.afterIndex,j=row.movedFrom;
+  if(!Number.isInteger(i)||i<0||j<=i+1||j>=plan.length||plan[i]!==row.k||plan[j]!==row.partner)return null;
+  plan.splice(i+1,0,...plan.splice(j,1));
+ }
+ return plan;
+}
+// Only accept a permutation backed by a matching native pending count.
+function stridePairRestart(a){
+ const z=Array.isArray(a?.logs)?a.logs.at(-1):null,i=a?.i;
+ if(!Array.isArray(a?.plan)||!['A','B'].includes(z?.biset)||!z.partner||!a.originalPlan||a.plan[i]!==z.partner||a.plan[i+1]!==z.k||
+    Object.keys(a.pendingSets||{}).length!==1||a.pendingSets[z.k]!==z.setNumber||
+    z.setNumber>=a.prescription?.[z.k]?.sets||a.s!==(z.biset==='A'?z.setNumber-1:z.setNumber))return null;
+ const plan=[...a.plan];
+ if(z.biset==='A')[plan[i],plan[i+1]]=[plan[i+1],plan[i]];
+ if(JSON.stringify(plan)!==JSON.stringify(strideChosenOrder(a)))return null;
+ for(const k of [z.k,z.partner]){
+  const logs=a.logs.filter(t=>t.k===k);
+  if(logs.length!==(k===z.k?z.setNumber:a.s)||logs.some((t,j)=>t.setNumber!==j+1||!t.biset))return null;
+ }
+ return {plan,z};
+}
 function strideRestartableSession(a,p=d.program,allowClock=false){
+ // UI eligibility follows RESET-001. Imported archives below still need
+ // strict structural checks before an old attempt may be discarded.
+ if(a&&a===d.active){
+  if(strideActiveResetProblem(a,p)||a.cardioTimer&&!allowClock)return false;
+  const last=a.logs.at(-1);
+  if(last?.biset&&a.plan.indexOf(last.k)>a.i&&a.pendingSets?.[last.k]!==last.setNumber)return false;
+  return true;
+ }
+ if(a?.logs?.at?.(-1)?.biset){
+  const pair=stridePairRestart(a);
+  if(pair)a={...a,plan:pair.plan,pendingSets:{}};
+  if(a.logs.some(z=>z?.biset==='A'&&Number.isInteger(z.movedFrom)))a={...a,originalPlan:strideChosenOrder(a)||a.originalPlan};
+ }
  const has=v=>Array.isArray(v)?v.length>0:!!v&&typeof v==='object'?Object.keys(v).length>0:!!v;
  return !!(a&&p?.id&&a.programId===p.id&&a.sessionNumber===p.completed+1&&strideUnstartedSessionId(a)&&
   Array.isArray(a.plan)&&a.plan.length>0&&a.plan.length<=80&&a.plan.every(k=>Object.hasOwn(E,k))&&
@@ -7119,6 +7434,10 @@ async function strideRestartedExportMatches(marks,a,p){
  return marks.some(m=>m.id===strideUnstartedSessionId(a)&&digests.length<=m.digests.length&&digests.every((h,i)=>h===m.digests[i]));
 }
 function strideRestartExerciseIndex(a){
+ // A transition points at the partner. Restart the last logged movement.
+ const last=a?.logs?.at?.(-1);
+ if(a?.rest>0&&last?.biset&&a.plan.indexOf(last.k)>a.i&&a.pendingSets?.[last.k]===last.setNumber&&
+    a.plan.indexOf(last.k)===a.plan.lastIndexOf(last.k))return a.plan.indexOf(last.k);
  if(!a)return -1;
  const i=a.i>=a.plan.length?a.plan.length-1:a.rest>0&&a.logs?.at(-1)?.k!==a.plan[a.i]?a.i-1:a.i;
  const k=a.plan[i];
@@ -7136,11 +7455,12 @@ function strideRestartOptionsMarkup(a){
 }
 function strideActiveResetProblem(a,p,exerciseOnly=false){
  if(!a)return 'Aucune séance en cours.';
- if(a.partial||a.stoppedAt||a.resumedFrom)return 'Cette séance provient du Journal. Refaire le créneau depuis le programme pour ne pas effacer une séance déjà enregistrée.';
+ if(a.partial||a.stoppedAt||a.resumedFrom||a.resumeEvents?.length)return 'Cette séance provient du Journal. Refaire le créneau depuis le programme pour ne pas effacer une séance déjà enregistrée.';
  if(a.once||a.supplemental||a.shared||a.isSharedWorkout||a.sharedInviteId||a.sharedPeer)return 'Ce redémarrage est réservé aux séances du programme non partagées.';
  if(!p?.id||a.programId!==p.id||a.sessionNumber!==p.completed+1||!strideUnstartedSessionId(a))return 'La séance en cours ne correspond plus au créneau actuel du programme.';
  if(!Array.isArray(a.plan)||!a.plan.length||!Array.isArray(a.logs)||!Number.isInteger(a.i)||a.i<0||a.i>a.plan.length||!Number.isInteger(a.s)||a.s<0)return 'Les données de la séance ne sont pas lisibles. Exporte ta sauvegarde avant de réessayer.';
  if(a.logs.some(z=>z?.feel==='pain'||z?.reason==='pain')||strideInterruptedForHealth(a)||strideSessionDistress(a)||document.getElementById('feel')?.value==='pain'||!coachScreenAllows(d.coachScreen)||readinessState().level==='stop')return 'Une douleur ou un signal de sécurité a été enregistré. La séance est conservée ; vérifie ton état de santé avant de reprendre.';
+ if(a.cardioTimer&&!strideActiveEffort(a,a.plan[a.i]))return 'Ce chronomètre ne correspond pas à l’exercice en cours. Vérifie la séance avant de recommencer.';
  if(exerciseOnly&&strideRestartExerciseIndex(a)<0)return 'Aucun exercice unique à recommencer sur cet écran.';
  if(d.strideBackupRecovery&&(strideUnstartedSessionId(d.strideBackupRecovery.state)!==strideUnstartedSessionId(a)||!Array.isArray(d.strideBackupRecovery.state?.logs)||d.strideBackupRecovery.state.logs.length>a.logs.length||!d.strideBackupRecovery.state.logs.every((z,i)=>JSON.stringify(z)===JSON.stringify(a.logs[i]))))return 'Une autre séance sauvegardée est en attente de reprise. Elle doit être traitée avant ce redémarrage.';
  return '';
@@ -7156,18 +7476,26 @@ function strideActiveResetDraft(a,exerciseOnly,ix,now){
   if(reset.pendingSets)delete reset.pendingSets[k];
   if(reset.videoOpened)delete reset.videoOpened[k];
   if(a.i!==ix&&a.i<a.plan.length&&a.s>0){reset.pendingSets??={};reset.pendingSets[a.plan[a.i]]=a.s;}
+  if(ix>a.i&&a.logs.at(-1)?.biset){
+   reset.plan.splice(a.i,0,...reset.plan.splice(ix,1));
+   reset.i=a.i;
+  }
   delete reset.busyUndo;
  }else{
   const original=Array.isArray(a.originalPlan)&&a.originalPlan.length?a.originalPlan:a.plan;
   reset.plan=[...original];reset.originalPlan=[...original];
   reset.prescription=structuredClone(a.originalPrescription||a.prescription||{});
+  // Insertions carry a journal dose but do not belong to the initial plan.
+  if(a.originalPlan?.length&&(a.strideRestInserted?.length||a.strideBonusAddedCount)){
+   for(const key of Object.keys(reset.prescription))if(!original.includes(key))delete reset.prescription[key];
+  }
   reset.originalPrescription=structuredClone(reset.prescription);
   reset.i=0;reset.s=0;reset.logs=[];reset.start=now;reset.skips=[];reset.deferred=[];
   for(const key of ['strideAttemptEpoch','skipEvents','pendingSets','setAdjustments','setOverrideEvents','videoOpened','feedback','busyUndo','resumeEvents','shortened','pausedMs','temporaryUnavailable','busyAlternativeExclusions','strideBonusBase','strideBonusAddedCount','strideBonusBaseComplete','strideRestInserted','stoppedAt'])delete reset[key];
   const planned=reset.plan.reduce((n,k)=>n+(Number(reset.prescription[k]?.minutes)||0),0);
   if(planned>0)reset.plannedMinutes=planned;
  }
- reset.rest=0;delete reset.restSetChoice;delete reset.cardioTimer;
+ delete reset.methodFollow;reset.rest=0;delete reset.restSetChoice;delete reset.cardioTimer;
  return reset;
 }
 async function strideRestartSessionNow(exerciseOnly=false){
@@ -7177,7 +7505,8 @@ async function strideRestartSessionNow(exerciseOnly=false){
   !strideActiveResetProblem(a,d.program,exerciseOnly)&&(!exerciseOnly||strideRestartExerciseIndex(a)===ix);
  if(!allowed())return alert(strideActiveResetProblem(a,d.program,exerciseOnly)||'Le profil ou la séance a changé. Ferme les options et réessaie.');
  const title=exerciseOnly?'Recommencer '+(E[k]?.[0]||'cet exercice')+' ?':'Recommencer la séance ?';
- if(!confirm(title+'\n\n'+(exerciseOnly?'Les séries de cet exercice seront effacées. Les autres exercices restent enregistrés.':'Tu reviendras au premier exercice. Toutes les séries de cette séance en cours seront effacées.')+(strideUnstartedSessionHasInput()?' Ta saisie en cours sera effacée.':'')+(a.cardioTimer?' Le chronomètre sera remis à zéro.':'')+' Ton Journal et tes séances précédentes ne changent pas.'))return;
+ const lost=a.logs.filter(z=>(!exerciseOnly||z.k===k)&&z.reps>0).length;
+ if(!confirm(title+'\n\n'+(lost?lost+' série'+(lost>1?'s':'')+' enregistrée'+(lost>1?'s':'')+'. ':'')+(exerciseOnly?'Les séries de cet exercice seront effacées. Les autres exercices restent enregistrés.':'Tu reviendras au premier exercice. Toutes les séries de cette séance en cours seront effacées.')+(strideUnstartedSessionHasInput()?' Ta saisie en cours sera effacée.':'')+(a.cardioTimer?' Le chronomètre sera remis à zéro.':'')+' Ton Journal et tes séances précédentes ne changent pas.'))return;
  if(!allowed())return;
  const verified=JSON.stringify(d);
  let digests;
@@ -7234,7 +7563,7 @@ function strideRestComplementFamily(k){
   cablecurl:'cablecurl',cablebarcurl:'cablecurl',cableezcurl:'cablecurl'})[k]||k;
 }
 function strideRestComplementScores(a,p){
- const current=a.plan[strideRestWithinExercise(a)?a.i:a.i-1],anchor=muscleFor(current);
+ const current=a.logs?.at(-1)?.k||a.plan[strideRestWithinExercise(a)?a.i:a.i-1],anchor=muscleFor(current);
  if(!anchor)return ()=>0;
  const weights=new Map();let total=0;
  for(const k of new Set(a.originalPlan||a.plan)){
@@ -7360,7 +7689,10 @@ function strideApplyRestInsert(a,candidates,now=Date.now()){
   draft.prescription={...draft.prescription,...additions};
   draft.originalPrescription={...draft.originalPrescription,...additions};
   draft.strideRestInserted=[...(draft.strideRestInserted||[]),...keys];
-  if(!within&&draft.restSetChoice)draft.restSetChoice.next=keys[0];
+  if(!within&&draft.restSetChoice){
+   draft.restSetChoice.next=keys[0];
+   draft.restSetChoice.i=draft.plan.indexOf(draft.restSetChoice.k);
+  }
   delete draft.busyUndo;
  });
 }
@@ -7498,8 +7830,8 @@ function strideFinishExerciseRest(a,repaint=true){
  delete a.restSetChoice;
  a.rest=0;
  if(choice&&!strideRestExtraAdvice(c,now).blocked){
-  if(!c.within&&a.s>0){a.pendingSets??={};a.pendingSets[c.next]=a.s;}
-  a.i=c.i;a.s=c.completed;
+  if(!c.pending&&!c.within&&a.s>0){a.pendingSets??={};a.pendingSets[c.next]=a.s;}
+  if(!c.pending){a.i=c.i;a.s=c.completed;}
   strideRecordSetAdjustment(a,c.k,c.dose,c.target,now,Array.isArray(choice.warnings)?choice.warnings:[]);
  }
  save();if(repaint)render();

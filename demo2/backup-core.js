@@ -18,10 +18,34 @@ const exerciseKey=/^[A-Za-z0-9_-]{1,80}$/;
 const onlyMap=(obj,allowed)=>Object.fromEntries(Object.entries(plain(obj)?obj:{}).filter(([k,v])=>exerciseKey.test(k)&&plain(v)).map(([k,v])=>[k,keys(v,allowed)]));
 const asList=x=>Array.isArray(x)?x:[];
 const recoverable=a=>plain(a)&&Array.isArray(a.plan)&&a.plan.length>0&&a.plan.length<=80&&a.plan.every(k=>typeof k==='string'&&exerciseKey.test(k))&&Number.isInteger(a.i)&&a.i>=0&&a.i<=a.plan.length&&Number.isInteger(a.s)&&a.s>=0&&Number.isFinite(a.start);
+// Keep only typed workout data. Never copy a nested object wholesale.
+function methodLog(row,fields){
+ const out=keys(row,fields);
+ if(Number.isSafeInteger(row.setNumber)&&row.setNumber>0)out.setNumber=row.setNumber;
+ if(['drop','pause','super','biset','tempo','pyramid'].includes(row.technique))out.technique=row.technique;
+ if(['A','B'].includes(row.biset)){
+  out.biset=row.biset;
+  if(typeof row.partner==='string'&&exerciseKey.test(row.partner))out.partner=row.partner;
+ }
+ const s=row.segment;
+ if(plain(s)&&Number.isFinite(s.kg)&&s.kg>0&&Number.isInteger(s.reps)&&s.reps>0&&s.reps<=50&&
+    ((row.technique==='drop'&&s.kg<row.kg)||(row.technique==='pause'&&s.kg===row.kg)))
+  out.segment=keys(s,['kg','reps',...(Number.isFinite(s.date)?['date']:[])]);
+ return out;
+}
 function packWorkout(a,t){
  if(!recoverable(a))return null;
  const state=keys(a,workoutKeys);
- state.logs=asList(a.logs).filter(plain).map(x=>keys(x,logKeys));
+ if(a.resumedFrom||a.resumeEvents?.length)state.resumedFrom=true;
+ state.logs=asList(a.logs).filter(plain).map(x=>methodLog(x,logKeys));
+ const pending=Object.entries(plain(a.pendingSets)?a.pendingSets:{}).filter(([k,n])=>
+  a.plan.slice(a.i+1).includes(k)&&Number.isSafeInteger(n)&&n>0&&n<a.prescription?.[k]?.sets&&
+  state.logs.filter(z=>z.k===k&&z.status==='complete').length===n);
+ if(pending.length)state.pendingSets=Object.fromEntries(pending);
+ const f=a.methodFollow,last=state.logs.at(-1);
+ if(plain(f)&&['drop','pause'].includes(f.kind)&&last&&last.k===f.k&&last.date===f.date&&
+    Number.isFinite(f.until)&&Number.isFinite(f.date)&&!last.segment&&a.rest>t)
+  state.methodFollow={kind:f.kind,k:last.k,date:last.date,until:f.until};
  state.skips=asList(a.skips).filter(k=>typeof k==='string'&&exerciseKey.test(k));
  state.skipEvents=asList(a.skipEvents).filter(plain).map(x=>keys(x,['k','reason','replacement','date','completed']));
  state.deferred=asList(a.deferred).filter(x=>typeof x==='string'||plain(x)).map(x=>typeof x==='string'?x:keys(x,['k','i','s','attempt','reason','prior']));
@@ -37,6 +61,7 @@ function packWorkout(a,t){
 function unpackWorkout(draft,now=Date.now()){
  if(!plain(draft)||!recoverable(draft.state)||!Number.isFinite(draft.capturedAt))return null;
  const a=compact(draft.state),t=draft.clock;
+ if(a.methodFollow)a.methodFollow.until=now+Math.min(20000,Math.max(0,a.methodFollow.until-draft.capturedAt));
  a.pausedMs=(a.pausedMs||0)+Math.max(0,now-draft.capturedAt);
  a.rest=Number.isFinite(draft.restMs)&&draft.restMs>0?now+Math.min(draft.restMs,3600000):0;
  if(t&&Number.isFinite(t.ms)&&Number.isFinite(t.targetMs)&&t.targetMs>0&&t.index===a.i&&t.k===a.plan[a.i]){
@@ -49,6 +74,7 @@ function snapshot(p,now=Date.now()){
  const d=p.data;
  if(d.birthDate && new Date(d.birthDate+'T00:00:00')>new Date(new Date().setFullYear(new Date().getFullYear()-18)))throw Error('Cet essai de sauvegarde est réservé aux profils adultes.');
  const data=keys(d,['theme','powerCharacter','level','focus','secondary','gym','strideGymConfirmed','strideGoalsConfirmed','lastDuration','coachScreen','coachRestrictions','movementRestrictions','painExcluded','homeMode','videoLang','videoPace']);
+ if(['new','returning','familiar'].includes(d.strideResistanceExperience))data.strideResistanceExperience=d.strideResistanceExperience;
  if(plain(d.program)){
   data.program=keys(d.program,['id','name','focus','secondary','weeks','frequency','completed','total','started','gym','method','pool','sports','sportPriority','sportFrequency','eventName','eventDate','phase','focusLevel']);
   const series=values=>(Array.isArray(values)?values:[]).filter(plain).map(row=>{
@@ -62,7 +88,7 @@ function snapshot(p,now=Date.now()){
  }
  data.history=(Array.isArray(d.history)?d.history:[]).filter(plain).map(h=>{
   const z=keys(h,['start','end','programId','programSession','sessionNumber','sessionName','gym','status','partial','shortened','cancelled','plan','originalPlan','duration','supplemental','oneOff','once','sessionKind','progressionAdvanced','stoppedAt','pausedMs','skips','logs']);
-  z.logs=(Array.isArray(z.logs)?z.logs:[]).filter(plain).map(row=>keys(row,['k','gym','at','set','sets','reps','kg','durationSeconds','status','feel']));
+  z.logs=(Array.isArray(z.logs)?z.logs:[]).filter(plain).map(row=>methodLog(row,['k','gym','at','set','sets','reps','kg','durationSeconds','status','feel']));
   return z;
  });
  if(plain(d.strideOnce))data.strideOnce=keys(d.strideOnce,onceKeys);

@@ -1002,3 +1002,9 @@ html body.training #strideEndBonusDialog.stride-end-bonus-compact[open]{
  #strideEndBonusDialog .stride-end-bonus-list .stride-exercise-picker-label b{font-size:14px;}
  #strideEndBonusDialog.stride-end-bonus-compact h2{font-size:19px!important;}
 }
+
+/* Keep all five voluntary choices and the confirmation visible on short landscapes. */
+@media (orientation:landscape) and (max-height:390px){
+ #strideEndBonusDialog .stride-end-bonus-list>.stride-exercise-picker-row{padding-block:0}
+ html body.training #strideEndBonusDialog.stride-end-bonus-compact[open]{gap:2px}
+}
