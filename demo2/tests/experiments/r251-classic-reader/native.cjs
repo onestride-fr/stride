@@ -107,6 +107,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   // Exercise real menu backup handlers while intercepting only the browser Blob delivery.
   const old=await seed({kind:'classic',ago:2});
   const snapshots=await ev(`(async()=>{
+   function shot(){return {data:d,history:d.history,active:d.active}}
    let blob,click=HTMLAnchorElement.prototype.click,make=URL.createObjectURL;
    try{
     URL.createObjectURL=(b)=>{blob=b;return make.call(URL,b)};
@@ -146,6 +147,31 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await seed({tag:'health_review_required_v1',ago:2});
   const stale=await ev("(()=>{const before=JSON.stringify(profiles);reopenSession(0);return {same:before===JSON.stringify(profiles),notice:window.qaAlert,active:!!d.active}})()");
   assert(stale.same&&!stale.active&&/sécurité/.test(stale.notice),JSON.stringify(stale));
+  // Start from the genuinely resumed classic path, signal pain through Passer,
+  // and archive it with the real Bilan action.
+  await seed({kind:'classic',ago:2});
+  assert((await journal()).button);
+  await ev("document.querySelector('[onclick=\"reopenSession(0)\"]').click()");
+  await ev("document.querySelector('[onclick=\"strideOpenExerciseOptions()\"]').click()");
+  await ev("[...document.querySelectorAll('dialog[open] button')].find(b=>b.textContent.includes('Douleur ou inconfort')).click()");
+  assert(await ev("d.active.partial&&d.active.skipEvents.some(z=>z.reason==='pain'&&z.k)"));
+  await ev("document.querySelector('[onclick=\"finish()\"]').click();document.querySelector('#feedbackdialog [onclick=\"commitFeedback()\"]').click()");
+  assert(!(await journal()).button);
+  assert(await ev("d.program.completed===0&&d.history.length===1&&!d.active&&d.history[0].logs.some(z=>z.k==='dbpress'&&z.kg===15&&z.setNumber===1)"));
+
+  // Stopped-but-not-archived marker: the app must still allow filing one Bilan,
+  // never opening another exercise or pretending the step was completed.
+  await seed({tag:'health_review_required_v1',ago:2});
+  await ev("d.active=d.history.pop();delete d.active.end;save();show('train')");
+  assert.equal(await ev("!!document.querySelector('[onclick=\"resumeStopped()\"]')"),false);
+  const activeGuard=await ev("(()=>{window.qaAlert='';const saved=localStorage.getItem(profileKey);resumeStopped();return {frozen:saved===localStorage.getItem(profileKey),message:window.qaAlert}})()");
+  assert(activeGuard.frozen&&/sécurité/.test(activeGuard.message));
+  await ev("document.querySelector('[onclick=\"finish()\"]').click()");
+  assert(await ev("!document.querySelector('#feedbackdialog [onclick=\"resumeStopped()\"]')&&!document.querySelector('#feedbackdialog [onclick=\"commitFeedback(true)\"]')"));
+  await ev("document.querySelector('#feedbackdialog [onclick=\"commitFeedback()\"]').click()");
+  assert(!(await journal()).button);
+  assert(await ev("d.program.completed===0&&d.history.length===1&&!d.active&&strideHasDurableReview(d.history[0])"));
+  await seed({tag:'health_review_required_v1',ago:2});
   await swap(runStock,'r251-catalogue-5');
   assert((await journal()).button,'unsafe exact-stock rollback must be explicitly identified');
   await swap(root,'compat-r251-local-only');assert(!(await journal()).button);
