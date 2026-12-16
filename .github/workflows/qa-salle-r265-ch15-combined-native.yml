@@ -1,7 +1,6 @@
 name: QA Coach CH15 composition, r265
 on:
-  push:
-    branches: [qa/salle-r265-ch15-combined-native]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

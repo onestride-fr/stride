@@ -1,0 +1,237 @@
+diff --git a/demo2/index.html b/demo2/index.html
+--- a/demo2/index.html
++++ b/demo2/index.html
+@@ -2545,6 +2545,44 @@
+  if(!confirmed(role.back))return null;
+  return ['lat','press','row','facepull','lateral','curl','tri','pal'];
+ }
++// A loaded hip hinge is complementary to knee flexion, not a substitute for it.
++function strideSalleHingeComplement(p,kind,now,opts,conditions,plan,details,remaining,counts){
++ const k='kbdead',sets=2,rest=strideCoachRestFor(k),reps=String(E[k]?.[2]||''),minutes=strideSeriesMinutes(sets,rest,reps);
++ const venue=gymName(),firstOfPair=p.completed-1;
++ if(kind!=='lowerB'||p.completed%4!==3||p.frequency!==4||methodFor(p)!=='upperlower'||
++    !['balanced','muscle'].includes(p.focus)||(p.secondary||[]).some(g=>!['balanced','muscle','maintenance'].includes(g))||
++    !p.id||p.id!==d.program?.id||p.completed!==d.program.completed||p.closed||p.trial||p.onceKind||
++    p.stridePendingLayout||(p.gym&&p.gym!==venue)||d.active||strideAtHome()||strideJunior()||strideAge()<18||
++    !['regular','advanced'].includes(d.level)||d.strideResistanceExperience!=='familiar'||
++    d.strideGymConfirmed!==true||gyms[venue]?.archived||!coachScreenAllows(d.coachScreen)||
++    String(p.sports||'').trim()||p.sportFrequency>0||p.eventName||p.eventDate||
++    (d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length||
++    opts.futurePreview||opts.forceCheck||opts.curlShadow||opts.chooseTraining||
++    conditions.tired||conditions.chooseTraining||conditions.protectRecent||conditions.factor!==1||conditions.ready!==1||
++    conditions.event!=='none'||conditions.hardExternal||conditions.recoveryAltered||
++    strideRecentHealthSignal(now)||hardFatigue(now)||!reps||!Number.isFinite(minutes)||minutes<=0||remaining<minutes||
++    !exercisePresent(k)||!safeAvailable(k)||!strideMannequinEntry(k)?.images?.length||
++    plan.some(x=>movementPatterns[x]==='hinge')||!plan.some(x=>movementPatterns[x]==='kneeFlex')||
++    !plan.some(x=>movementPatterns[x]==='squat')||!plan.some(x=>movementPatterns[x]==='hipExt'))return null;
++ const history=d.history||[];
++ const clean=h=>h?.closureKind==='finished'&&!h.partial&&!h.shortened&&!h.feedback?.stopReason&&!h.supplemental&&!h.isSharedWorkout&&h.gym===venue&&
++    Number.isFinite(h.end)&&h.end<now&&!strideHistoryHealthSignal(h)&&
++    !h.logs?.some(z=>['pain','hard'].includes(z?.feel));
++ const valid=(z,key)=>z?.k===key&&(z.gym===venue||!z.gym)&&z.status==='complete'&&strideSeriesLogged(z);
++ // Count only an actual first lower session, not a plan or a skipped slot.
++ const first=history.filter(h=>h.programId===p.id&&!h.once&&h.sessionNumber===firstOfPair&&h.sessionKind==='lowerA');
++ if(first.length!==1||!clean(first[0])||first[0].end<now-7*86400000||
++    !first[0].logs?.some(z=>movementPatterns[z?.k]==='kneeFlex'&&valid(z,z.k))||
++    first[0].logs?.some(z=>movementPatterns[z?.k]==='hinge'&&strideSeriesLogged(z)))return null;
++ const practice=new Set(history.filter(h=>clean(h)&&h.end>=now-36*86400000&&
++   h.logs?.filter(z=>valid(z,k)&&Number(z.kg)>0).length>=2).map(h=>new Date(h.end).setHours(0,0,0,0)));
++ if(practice.size<2)return null;
++ // Reserve both direct and indirect credits. Keep every prescribed station,
++ // set, pause and cardio block, and never change a stored active session.
++ const used=m=>plan.reduce((sum,key)=>sum+(details[key]?.sets||0)*(muscleCredits(key)[m]||0),0);
++ if(Object.entries(muscleCredits(k)).some(([m,credit])=>(counts[m]||0)+used(m)+sets*credit>goalCap(p,m)))return null;
++ return {k,sets,rest,reps,minutes};
++}
+ function strideLowerDayTemplate(p,kind,level,age){
+  if(!['lowerA','lowerB'].includes(kind)||p.trial||p.onceKind||strideAtHome()||!(age>=18)||
+     !['regular','advanced'].includes(level)||!['balanced','muscle'].includes(p.focus)||
+@@ -2623,6 +2661,44 @@
+ function externalSportFrequency(p){return Math.max(0,Math.min(7,Number(p?.sportFrequency??d.sportFrequency)||0))}
+ function sportRelevant(p){return [p.focus,...(p.secondary||[])].includes('sport')}
+ function cyclePhase(p,i=p.completed){let weeks=Math.max(1,Number(p.weeks)||5),week=Math.min(weeks,Math.max(1,Math.floor(Math.max(0,i||0)/Math.max(1,p.frequency||1))+1));let phase=week===1?'base':week===weeks&&weeks>=4?'review':week<=Math.ceil(weeks*.45)?'build':'progress';return {week,phase,label:{base:'Adaptation et technique',build:'Consolidation du volume',progress:'Progression selon les résultats',review:'Consolidation et bilan'}[phase]}}
++function strideBackShoulderExtension({rows,replace,station,p,now,mins}){
++ if(p.focus!=='back'||p.frequency!==3||p.completed%3!==2||methodFor(p)!=='upperpriority'||
++    !p.secondary?.includes('legs')||p.secondary.some(k=>!['legs','balanced'].includes(k))||
++    mins<55||strideProgramLayout(p)||p.stridePendingLayout)return null;
++ const source=rows.find(r=>r.k==='row'),venue=gymName(),index=p.completed;
++ if(!source||source.sets<2||source.strideForceRole||source.strengthPhase||source.techniqueIntro||
++    source.techniqueGuidance||source.techniqueHandoff||!rows.some(r=>r.k==='lat'&&r.sets>=2)||
++    rows.some(r=>movementPatterns[r.k]==='pullover'))return null;
++ const since=Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0,now-7*86400000);
++ const records=(d.history||[]).filter(h=>h?.programId===p.id&&!h.once&&!h.supplemental&&!h.isSharedWorkout);
++ if(records.some(h=>h.sessionNumber===index+1))return null;
++ const weekA=records.filter(h=>h.sessionNumber===index-1);
++ function real(h,key){
++  const n=h?.originalPrescription?.[key]?.sets;
++  if(!Number.isInteger(n)||n<2||!h.originalPlan?.includes(key)||!strideComparableProgramSample(h)||
++     h.closureKind!=='finished'||h.gym!==venue||h.originalGym&&h.originalGym!==venue||
++     h.resumeEvents!=null&&(!Array.isArray(h.resumeEvents)||h.resumeEvents.some(x=>x?.fromGym!==venue||x?.toGym!==venue))||
++     !Number.isFinite(h.end)||h.end>now||h.end<since||
++     !['normal','easy'].includes(h.feedback?.difficulty)||h.feedback?.fatigue==='high')return false;
++  const sets=(h.logs||[]).filter(z=>z?.k===key);
++  return sets.length===n&&sets.every(z=>z.status==='complete'&&z.gym===venue&&
++    ['normal','easy'].includes(z.feel)&&Number.isInteger(z.reps)&&z.reps>0&&
++    Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=n)&&
++    new Set(sets.map(z=>z.setNumber)).size===n;
++ }
++ if(weekA.length!==1||weekA[0].sessionKind!=='upperA'||!real(weekA[0],'row'))return null;
++ const previous=records.filter(h=>Number.isInteger(h.sessionNumber)&&h.sessionNumber>0&&
++   h.sessionNumber<index+1&&(h.sessionNumber-1)%3===2);
++ const choices=['pullover','straightpull'];
++ const k=choices.find(k=>{const s=station(k);return s.allowed&&s.confirmed&&s.media&&s.pattern==='pullover'&&
++    !s.timed&&!s.perSide&&(!previous.length||previous.every(h=>h.originalPlan?.includes(k)&&!h.originalPlan.includes('row')));});
++ if(!k)return null;
++ const other=replace('row',k),expected=rows.map(r=>r.k==='row'?k:r.k);
++ if(!Array.isArray(other)||other.length!==rows.length||other.some((r,i)=>r.k!==expected[i]||
++   (rows[i].k==='row'?(r.sets!==source.sets||r.minutes>source.minutes):JSON.stringify(r)!==JSON.stringify(rows[i]))))return null;
++ return {key:k,rows:other};
++}
++
+ function strideHikingPlan(p){
+  return !!p&&!p.onceKind&&!p.trial&&p.focus==='sport'&&sportType(p)==='hiking'&&!strideJunior()&&!strideAtHome();
+ }
+@@ -3331,6 +3407,30 @@
+ // Complementary movements are only chosen from the focus of the current
+ // session and from the actual inventory; the series allocator still enforces
+ // weekly and session limits using the existing muscle credits.
++function strideStepUpForPresumedLeg(p,kind,mins,now,opts,factor,tired,ext,ready,event,plan,details,remaining,allocate){
++ const gym=gymName(),inventory=gyms[gym],k='stepup',old=details.leg;
++ if(!p?.id||!['lowerA','lowerB'].includes(kind)||p.focus!=='glutes'||p.frequency!==3||!p.secondary?.includes('upper')||
++    p.secondary.some(x=>!['upper','balanced','maintenance'].includes(x))||mins<75||
++    strideAtHome()||strideJunior()||!(strideAge()>=18)||d.level!=='advanced'||d.strideResistanceExperience!=='familiar'||
++    d.active||d.strideGymConfirmed!==true||!inventory||inventory.archived||p.gym&&p.gym!==gym||
++    p.onceKind||p.trial||p.stridePendingLayout||strideProgramLayout(p)||
++    opts.forceCheck||opts.chooseTraining||opts.curlShadow||factor!==1||tired||ext.hard||ext.muscles.size||
++    ready.factor!==1||event.stage!=='none'||hardFatigue(now)||strideRecentHealthSignal(now)||
++    !coachScreenAllows(d.coachScreen)||d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||
++    !old||old.sets<2||old.strideForceRole||old.strengthPhase||old.techniqueIntro||old.techniqueHandoff||
++    plan.includes(k)||!plan.includes('hip')||exercisePresent('leg')||!inventory.present?.includes('eq_box')||
++    !exercisePresent(k)||!safeAvailable(k)||!strideMannequinEntry(k)?.images?.length||
++    ['hack','belt','kbgoblet','smithsquat'].some(x=>exercisePresent(x)&&safeAvailable(x))||
++    (d.history||[]).some(h=>h?.gym===gym&&Array.isArray(h.logs)&&h.logs.some(z=>z?.k==='leg'&&
++      (z.gym||h.gym)===gym&&z.status==='complete'&&z.reps>0)))return null;
++ // Reuse the ordinary unilateral work/rest, with at most the source series.
++ // Same muscle credits and no increase in series, so no freed time is re-spent.
++ const row=allocate([k],{[k]:old.sets}).find(x=>x.k===k);
++ if(!row||row.sets!==old.sets||!/par c[oô]t[eé]$/i.test(row.reps)||row.minutes>old.minutes+remaining||
++    JSON.stringify(muscleCredits(k))!==JSON.stringify(muscleCredits('leg')))return null;
++ return row;
++}
++
+ function strideDurationComplements(kind){
+  const upper=['incline','pullover','lateral','rear','pec','curl','tri','pal','dead'];
+  const lower=['legext','lyingham','calf','abduct','adduct','kick','dead','pal'];
+@@ -4035,6 +4135,31 @@
+ 
+ // Only changes the sole direct pectoral movement in this prescription.
+ const STRIDE_CHEST_GYM_FALLBACK='chest-gym-confirmed-incline';
++function strideConfirmedTrxChestFallback(p,kind,mins,now,opts,factor,tired,ext,ready,event,baseline,pool,allocate){
++ const venue=gymName(),inventory=gyms[venue];
++ if(!inventory||inventory.archived||strideAtHome()||strideJunior()||!(strideAge()>=18)||
++    !p||p.focus!=='chest'||p.frequency!==2||(p.secondary||[]).some(k=>!['balanced','muscle','maintenance'].includes(k))||
++    !['fullA','fullB'].includes(kind)||mins<30||mins>60||p.onceKind||p.trial||p.stridePendingLayout||strideProgramLayout(p)||
++    p.gym&&p.gym!==venue||d.active||d.level!=='regular'||d.strideResistanceExperience!=='familiar'||d.strideGymConfirmed!==true||
++    opts.forceCheck||opts.curlShadow||opts.chooseTraining||factor!==1||tired||ext.hard||ext.muscles.size||
++    ready.factor!==1||event.stage!=='none'||hardFatigue(now)||strideRecentHealthSignal(now)||
++    !coachScreenAllows(d.coachScreen)||d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||
++    exercisePresent('press')||!inventory.present?.includes('eq_trx')||!exercisePresent('trxpress')||!safeAvailable('trxpress')||
++    !strideMannequinEntry('trxpress')?.images?.length||
++    ['incline','dbpress','barbench','cablepress','decline','smithbench'].some(k=>exercisePresent(k)&&safeAvailable(k)))return null;
++ const source=baseline.find(r=>r.k==='press');
++ if(!source||source.sets<2||source.strideForceRole||source.strengthPhase||source.techniqueIntro||source.techniqueGuidance||
++    source.techniqueHandoff||!pool.includes('press')||baseline.some(r=>r.k==='trxpress')||
++    (d.history||[]).some(h=>(h?.gym||'Pessac')===venue&&h.logs?.some(z=>z?.k==='press'&&
++    (z.gym||h.gym||'Pessac')===venue&&z.status==='complete'&&Number.isInteger(z.reps)&&z.reps>0)))return null;
++ const order=pool.filter(k=>k!=='trxpress').map(k=>k==='press'?'trxpress':k);
++ const ceilings=Object.fromEntries(baseline.map(r=>[r.k==='press'?'trxpress':r.k,r.sets]));
++ const proposed=allocate(order,ceilings);
++ const sameStationBudget=(r,i)=>baseline[i].k==='press'?r.k==='trxpress'&&r.sets>=2&&r.sets<=source.sets&&r.minutes<=source.minutes:
++    JSON.stringify(r)===JSON.stringify(baseline[i]);
++ return proposed.length===baseline.length&&proposed.every(sameStationBudget)?proposed:null;
++}
++
+ function strideConfirmedChestGymContext(p,now){
+  const g=gyms[gymName()];
+  return !!p&&[2,3].includes(p.frequency)&&p.focus==='chest'&&
+@@ -4570,6 +4695,8 @@
+ const strideBeginnerComplement=strideThirdAComplement(p,kind,mins,now,opts,factor,tired,ext,ready,event,strideLowerRows,pool,allocateStrideLower);
+ if(strideBeginnerComplement)warnings.push(opts.futurePreview?"Le travail des mollets est prévu si tes deux premières séances sont terminées et que le curl de la première a bien été fait. Le Coach vérifiera avant le lancement.":"Cette séance ajoute un mouvement pour les mollets à la place du curl déjà prévu sur la première, sans changer tes exercices repères ni ajouter de séries.");
+ const strideChestConfirmed=strideConfirmedInclineFallback(p,kind,mins,now,opts,factor,tired,ext,ready,event,strideLowerRows,pool,allocateStrideLower);
++const strideTrxChestConfirmed=strideConfirmedTrxChestFallback(p,kind,mins,now,opts,factor,tired,ext,ready,event,strideLowerRows,pool,allocateStrideLower);
++if(strideTrxChestConfirmed)warnings.push('La presse horizontale n’est pas confirmée dans cette salle. Les pompes sur sangles confirmées gardent le travail des pectoraux sans ajouter de séries. Vérifie l’ancrage et choisis une inclinaison maîtrisée ; aucune charge machine n’est transférée.');
+ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée absente ici. Pour garder le travail des pectoraux, le Coach prévoit le développé incliné guidé confirmé dans cette salle, sans ajout de séries ni reprise de charge d’un autre poste.");
+  // A logged gap opens rolling credit but does not add a catch-up
+  // accessory to the next comparable Full Body B. Leave core doses,
+@@ -4578,9 +4705,9 @@
+     strideLowerRows.some(r=>r.k==='press'&&r.sets>=2)&&
+     strideLowerRows.some(r=>r.k==='tri')&&strideQaColdFullBodyGap(p,now))
+   strideLowerRows=strideLowerRows.filter(r=>r.k!=='tri');
+- const prescribedRows=strideBeginnerComplement||strideChestConfirmed||strideGlutesAlternative||strideLowerRows;
++ const prescribedRows=strideBeginnerComplement||strideChestConfirmed||strideTrxChestConfirmed||strideGlutesAlternative||strideLowerRows;
+  const variationApi=window.OneStrideSalleExerciseVariation;
+- let rankedAccessory=null;
++ let rankedAccessory=null,shoulderExtension=null;
+  if(variationApi&&!strideAutoLyingCurl&&!intro&&p?.id&&p.id===d.program?.id&&!p.trial&&!p.onceKind&&
+     p.completed===d.program.completed&&!p.closed&&!d.active&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&
+     d.strideGymConfirmed&&!gyms[gymName()]?.archived&&(!p.gym||p.gym===gymName())&&
+@@ -4601,8 +4728,23 @@
+    since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal});
+   if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
+    ' varie le travail accessoire de la semaine. Tes repères, la dose et le repos restent identiques. Utilise une charge adaptée à ce mouvement.');
+- }
+-for(const row of rankedAccessory?.rows||prescribedRows){
++  if(kind==='upperB'){
++   const first=rankedAccessory;
++   const rankedPool=first?mapSlot(pool,first.replaces,first.key):pool;
++   const rankedExtra=first?mapSlot(extraPool,first.replaces,first.key):extraPool;
++   const currentRows=first?.rows||prescribedRows;
++   shoulderExtension=strideBackShoulderExtension({rows:currentRows,station,p,now,mins,
++     replace:(from,to)=>{
++       // The simple complement may take less time. Do not spend the margin on another series.
++       const ceilings=Object.fromEntries(currentRows.map(r=>[r.k===from?to:r.k,r.sets]));
++       return strideSeriesBudget(p,mapSlot(rankedPool,from,to),now,
++         {...strideLowerOptions,qaColdCeil:{...(strideLowerOptions.qaColdCeil||{}),...ceilings},
++          extraPool:mapSlot(rankedExtra,from,to)});
++     }});
++   if(shoulderExtension)warnings.push('Ton rowing a été fait dans la première séance haut de cette semaine. Aujourd’hui, tu gardes ton tirage vertical et complètes le dos par une extension d’épaule. Choisis la charge sur ce poste, sans reprendre celle du rowing.');
++  }
++ }
++for(const row of shoulderExtension?.rows||rankedAccessory?.rows||prescribedRows){
+  const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?'Bloc force : séries plus courtes sur ce mouvement déjà maîtrisé. Garde une marge de 2–3 répétitions ; la charge n’est pas changée.':tired||factor<1?'Très facile, garde 4–5 répétitions en réserve.':row.techniqueHandoff?'Tu retrouves la plage de force sur cet exercice. Garde une charge maîtrisée ; aucune hausse n’est imposée.':row.techniqueGuidance?strideNormalTechniqueCue(row.k):row.techniqueIntro?'Technique d’abord : choisis une résistance facile à contrôler et garde une marge. Arrête la série si le geste se dégrade.':phase.phase==='base'?'Apprends le mouvement : garde 3–4 répétitions en réserve.':'Garde 2–3 répétitions en réserve, sans dégrader la technique.';
+  if(add(row.k,row.sets,row.rest,row.reps,row.minutes,intensity)){
+   if(!d.active&&!opts.futurePreview&&!opts.chooseTraining&&!opts.forceCheck&&!opts.curlShadow&&!tired&&factor===1&&ready.factor===1&&event.stage==='none'){
+@@ -4653,6 +4795,15 @@
+   if(finalCardio>0){plan.pop();plan.splice(finalCardio,0,key);}
+  }
+ }
++const boxComplement=strideStepUpForPresumedLeg(p,kind,mins,now,opts,factor,tired,ext,ready,event,plan,details,remaining,allocateStrideLower);
++if(boxComplement){
++ const old=details.leg,{k,sets,reps,rest,minutes}=boxComplement;
++ plan[plan.indexOf('leg')]=k;
++ delete details.leg;
++ details[k]={sets,reps,rest,minutes,intensity:'Commence sans charge, avec une box basse et stable.'};
++ remaining+=old.minutes-minutes;
++ warnings.push('La presse à cuisses n’est pas confirmée dans cette salle. La box basse confirmée permet de travailler une jambe à la fois ; le hip thrust et les autres exercices sont conservés.');
++}
+ if(remaining>=8)warnings.push('La séance prévue est plus courte que le temps choisi.');
+ if(protectRecent&&plan.some(k=>Object.keys(muscleCredits(k)).some(g=>recent.has(g))))warnings.push('Cette séance tient compte de l’activité extérieure ou de l’épreuve enregistrée.');if(chooseTraining)warnings.push('Tu as choisi le renforcement malgré le conseil de récupération. Volume supplémentaire limité ; garde une marge confortable et arrête si douleur, malaise ou fatigue inhabituelle.');
+ const recoveryProbe=ordinaryVolume?null:strideGymLocalConsolidation(p,opts,now,plan,details,kind);
+@@ -4669,6 +4820,17 @@
+   details[heldAnchor]={...row,sets:prior,minutes:shorter,doubleProgressionPriority:true};
+  }
+ }
++const hinge=strideSalleHingeComplement(p,kind,now,opts,{tired,chooseTraining,protectRecent,factor,
++ ready:ready.factor,event:event.stage,hardExternal:ext.hard||ext.muscles.size,recoveryAltered:!!recoveryProbe||!!heldAnchor},plan,details,remaining,counts);
++if(hinge&&add(hinge.k,hinge.sets,hinge.rest,hinge.reps,hinge.minutes,'Charnière complémentaire : garde une charge maîtrisée et de la marge.')){
++ const final=plan.findLastIndex((x,i)=>i>0&&isTimed(x));
++ if(final>0){plan.pop();plan.splice(final,0,hinge.k);}
++ if(remaining<8){
++  const short=warnings.indexOf('La séance prévue est plus courte que le temps choisi.');
++  if(short>=0)warnings.splice(short,1);
++ }
++ warnings.push('La flexion de genou reste prévue. Le soulevé de terre kettlebell ajoute une charnière complémentaire déjà pratiquée dans cette salle, sans modifier tes repères.');
++}
+ strideApplyCycleStrategy(plan,details,p,phase.phase,now);
+ return strideNoticeWithoutDirectTarget(p,{plan,details,kind,remaining,warnings,valid:true,...(qaColdVolume?{qaColdVolume}:{})},mins,now,opts,factor,ready,event,tired,ext)}
+ function recoveryAlternative(mins,p,now=Date.now(),eventNow=now){if(!coachScreenAllows(d.coachScreen)||readinessState(now).level==='stop'||eventContext(p,eventNow).stage==='event')return null;let k=coachCardio([],p,false);if(!k)return null;let duration=Math.min(10,Math.max(5,Math.floor(mins*.25)));return {plan:[k],details:{[k]:{sets:1,rest:0,reps:'',minutes:duration,intensity:'Récupération très douce, respiration confortable. Arrête si douleur, malaise ou fatigue inhabituelle.'}},kind:'recovery',remaining:mins-duration,warnings:['Récupération complémentaire : cette activité ne valide pas la séance de renforcement prévue.'],valid:true,supplemental:true}}
