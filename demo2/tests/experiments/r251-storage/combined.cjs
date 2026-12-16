@@ -74,6 +74,7 @@ s.setHeader('content-type',p.endsWith('.html')?'text/html':p.endsWith('.js')?'ap
  await pg.evaluate(()=>show('train'));
  const protectedAttempt=await pg.evaluate(async()=>{const b=localStorage.getItem(profileKey);await strideRestartSessionNow();return b===localStorage.getItem(profileKey)&&d.active.logs.length===3});
  assert(protectedAttempt);
+ console.log('Witness: real quota Journal + 2 refused validations + retry and rest add; exactly A1/A2/A3; resumed restart protected');
  // Follow the genuine fresh-start action on a separate disposable fixture.
  const fresh=()=>pg.evaluate(()=>{
   const start=Date.now();
@@ -86,7 +87,7 @@ s.setHeader('content-type',p.endsWith('.html')?'text/html':p.endsWith('.js')?'ap
  await pg.getByRole('button',{name:'Options de la séance',exact:true}).click();
  const cancel=pg.getByRole('button',{name:'Annuler le démarrage de la séance',exact:true});
  const beforeCancel=await pg.evaluate(()=>localStorage.getItem(profileKey));
- await pg.evaluate(()=>window.qaFault=true);await cancel.click();
+ await pg.evaluate(()=>{window.qaFault=true;const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(window.qaFault&&k===profileKey)throw new DOMException('QA quota','QuotaExceededError');return original.call(this,k,v);};});await cancel.click();
  assert.equal(await pg.evaluate(()=>localStorage.getItem(profileKey)),beforeCancel);
  assert(await pg.evaluate(()=>!!d.active&&d.active.logs.length===0));
  await pg.evaluate(()=>{window.qaFault=false;if(!document.getElementById('optionsdialog').open)document.getElementById('optionsdialog').showModal()});
