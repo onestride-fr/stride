@@ -60,6 +60,7 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           for case in four-45 four-60; do
             for version in baseline moved; do
-              .venv/bin/python "$Z/browser.py" demo2 "$case" "$version"
+              .venv/bin/python "$Z/browser.py" demo2 "$case" "$version" | tee "/tmp/$case-$version.log"
             done
+            .venv/bin/python "$Z/compare.py" "/tmp/$case-baseline.log" "/tmp/$case-moved.log"
           done

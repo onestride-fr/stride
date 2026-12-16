@@ -99,7 +99,7 @@ with sync_playwright() as p:
   dlg=page.locator('#programdialog[open]')
   dlg.locator('.programcalendar').get_by_role('button',name=f'S{week+1}',exact=False).click()
   contents=dlg.locator('section > h3').all_text_contents()
-  dlg.get_by_role('button',name='Retour au programme',exact=True).click()
+  dlg.locator('button[aria-label="Retour au programme"]').click()
   dlg.get_by_role('button',name='Retour',exact=True).click()
   return contents
  def cancel_empty_launch():
