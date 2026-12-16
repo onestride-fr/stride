@@ -23,10 +23,11 @@ fn=fn[:i]+fn[j:]
 i=fn.index(' const rows=[];')
 fn=fn[:i]+'''
  function shortlist(ranking){
-  const liveCounts={...counts},families=new Set(seen);
+  const families=new Set(seen);
 '''+filters.replace('!seen.has','!families.has')+fn[i:]
-fn=fn.replace('if(seen.has(family))continue;', 'if(families.has(family))continue;').replace('counts:{...counts},factor','counts:{...liveCounts},factor').replace('seen.add(family);rows.push(row);','''families.add(family);rows.push(row);
-  for(const [m,v] of Object.entries(muscleCredits(k)))liveCounts[m]=(liveCounts[m]||0)+v*row.sets;''')
+fn=fn.replace('if(seen.has(family))continue;', 'if(families.has(family))continue;').replace('seen.add(family);rows.push(row);','''families.add(family);rows.push(row);
+''')
+fn=fn.replace('if(rows.length>=strideBonusSlots(a))','if(rows.length>=5)')
 fn=fn.replace(" if(!rows.length)outcome.reason=", " const reason=").replace(' return rows;\n}', ''' return {rows,reason};
  }
  const preferred=shortlist(score);
@@ -49,15 +50,26 @@ old=""" const validated=[];
   validated.push(row);
  }
 """
-new=""" // Recalculate the same cumulatively affordable list; every subset remains
- // within its envelope. Changed context rejects the quote without a partial write.
+new=""" // Preserve canonical choices, then check the whole selection cumulatively.
  const fresh=new Map(strideRestProgramCandidates(a,now).map(row=>[row.k,row])),validated=[],selected=new Set();
  for(const expected of candidates){
-  const k=expected?.k,row=fresh.get(k);
-  if(selected.has(k)||!row||['sets','reps','rest','minutes'].some(field=>row[field]!==expected[field]))return false;
+  const k=expected?.k,[row]=strideRestProgramCandidates(a,now,{},k,validated);
+  if(selected.has(k)||!fresh.has(k)||!row||['sets','reps','rest','minutes'].some(field=>row[field]!==expected[field]))return false;
   selected.add(k);validated.push(row);
  }
 """
 assert fn.count(old)==1
 s=s[:a]+fn.replace(old,new)+s[b:]
+anchor='  for(const b of boxes())b.disabled=!b.checked&&marked.length>=cap();'
+assert s.count(anchor)==1
+s=s.replace(anchor,'''
+  const picked=marked.map(b=>rows[Number(b.dataset.restPick)]),now=Date.now();
+  for(const b of boxes()){
+   if(b.checked){b.disabled=false;continue;}
+   const row=rows[Number(b.dataset.restPick)];
+   const allowed=marked.length<cap()&&strideRestProgramCandidates(a,now,{},row.k,picked).length>0;
+   b.disabled=!allowed;
+   b.title=allowed?'':'Cette sélection atteint la dose ou le nombre de compléments disponibles.';
+  }
+'''.rstrip())
 p.write_text(s)
