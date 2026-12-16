@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.195
+- Corrige le cadrage des exercices : une seule pose s’affiche à la fois sur la séance et dans le Guide.
+- Le défilement peut être mis en pause. Le vélo et l’elliptique gardent une illustration fixe.
+
 ## V1.0.194
 - Pendant le repos, le bandeau du prochain exercice garde sa place, même quand il est masqué. Ajouter ou retirer une série ne décale plus les commandes.
 - Dans les trois listes d’exercices, l’image à gauche s’agrandit sans cocher l’exercice ; la case à droite reste visible et indépendante.
