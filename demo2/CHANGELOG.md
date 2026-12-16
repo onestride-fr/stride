@@ -4,6 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.197
+
+- Dans les trois points d’un exercice, « Annuler le démarrage de la séance » revient à l’accueil sans rien inscrire au Journal si aucun travail n’a commencé.
+- « Recommencer la séance » repart de zéro avec une nouvelle heure de début après confirmation. Le plan et les séances précédentes ne changent pas.
+
 ## V1.0.196
 - En récupération, jusqu’à cinq exercices compatibles peuvent être cochés ensemble, sans doublons.
 - En fin de séance, un message explique pourquoi aucune option n’apparaît ; le bouton de confirmation ne s’affiche pas à vide.
