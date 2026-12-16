@@ -1,0 +1,35 @@
+name: Lab 1.92.309 public verification
+on:
+  push:
+    branches: [qa/lab-192309-public]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Verify the served build, workshop and pictures
+        env:
+          URL: https://onestride-fr.github.io/stride
+          EXPECTED: 7e51fd7ab2c9b6860df8a7f555a7b1b94f240599
+        run: |
+          set -euo pipefail
+          for i in {1..28}; do
+            curl -fsSL --max-time 10 "$URL/BUILD.txt?qa=192309-$i" -o build.txt || true
+            if grep -Fq "$EXPECTED" build.txt 2>/dev/null; then break; fi
+            sleep 7
+          done
+          grep -F "$EXPECTED" build.txt
+          curl -fsSL "$URL/animation-lab/?qa=192309" -o index.html
+          curl -fsSL "$URL/animation-lab/lab-shell.js?v=1.92.309" -o shell.js
+          curl -fsSL "$URL/animation-lab/exercise-images/review.js?v=1.92.309" -o review.js
+          grep -Fo 'Lab V1.92.309' index.html
+          grep -Fo 'exercise-images/review.js?v=1.92.309' shell.js
+          grep -Fo 'amber-h-stepup-floor-r2.webp' review.js
+          grep -Fo '"playSequence":[3,0,1,0,3,2,1,2]' review.js
+          for file in amber-h-stepup-{r1,opposite-r1,floor-r2}.webp; do
+            curl -fsSL "$URL/animation-lab/exercise-images/$file" -o "$file"
+            file "$file" | grep -F 'Web/P'
+          done
+          echo '15bdf7100f30f529d973dbc0de6f261788fe0b7c87614dedb91ecd2bba7cf720  amber-h-stepup-floor-r2.webp' | sha256sum --check
