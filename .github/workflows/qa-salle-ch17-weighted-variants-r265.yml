@@ -1,0 +1,34 @@
+name: Coach CH17 free-weight variant baseline
+on:
+  push:
+    branches: [coach/salle-ch17-weighted-variants-r265]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [kbdead, kbgoblet]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 19
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          cp demo2/index.html /tmp/exact.html
+          cp demo2/sw.js /tmp/exact-sw.js
+          python3 ops/build-stride-demo-catalogue.py demo2
+          mv /tmp/exact.html demo2/index.html
+          mv /tmp/exact-sw.js demo2/sw.js
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
+      - env:
+          KEY: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          FOCUS=legs; if test "$KEY" = kbdead; then FOCUS=sport; fi
+          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" demo2 "$FOCUS" 0 4 recent "$KEY"
