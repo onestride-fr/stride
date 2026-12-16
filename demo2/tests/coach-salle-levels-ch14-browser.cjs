@@ -99,7 +99,8 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
   console.log('actual preview/launch (novice muscu, regular cardio):',JSON.stringify({before,after,oldPlan:stockNew.plan,newPlan:newSport.plan}));
   assert.equal(after.sets,2);assert.equal(after.reps,'8–10');assert.equal(after.rest,120);
   assert(before.sets>after.sets&&before.rest<after.rest,'must improve reps/rest/default dose in actual selected movement');
-  assert(stockNew.plan.every(k=>newSport.plan.includes(k)),'learning option silently removes an existing movement');
+  assert.deepEqual(newSport.plan,stockNew.plan,'learning changes exercise selection');
+  assert.equal(newSport.details.row.sets,3,'supported station still has three series');
   assert(newSport.est<=90);
   const [fit,sedentary,legacy,legacyStock,blocked,blockedStock,absent,absentStock,short,shortStock]=await Promise.all([
    visit('candidate',{...base,exp:'familiar',sports:0},undefined,true),visit('candidate',{...base,sports:0},undefined,false),
@@ -112,7 +113,9 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
   assert.deepEqual(compare(newSport,sedentary,'dbpress').map(({sets,reps,rest})=>[sets,reps,rest]),[[2,'8–10',120],[2,'8–10',120]]);
   assert.deepEqual(legacy,legacyStock);
   assert.deepEqual(blocked,blockedStock);assert(!blocked.plan.includes('dbpress'));
-  assert.deepEqual(absent,absentStock);assert(!absent.plan.includes('dbpress'));assert(short.est<=30&&shortStock.est<=30);
+  assert.deepEqual(absent.plan,absentStock.plan);assert(!absent.plan.includes('dbpress'));
+  assert.equal(absent.details.row.reps,'8–10','missing dumbbells should not disable learning on other confirmed stations');
+  assert.equal(absentStock.details.row.reps,'8–12');assert(short.est<=30&&shortStock.est<=30);
   const [known,other,ambiguous]=await Promise.all([
    visit('candidate',{...base,historyMode:'known'},undefined,false),
    visit('candidate',{...base,historyMode:'different-gym'},undefined,false),
