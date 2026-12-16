@@ -1,0 +1,3464 @@
+{
+  "stock": {
+    "list": [
+      {
+        "n": 1,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "leg",
+          "legext",
+          "adduct",
+          "calf"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "calf": "calves"
+        }
+      },
+      {
+        "n": 2,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "lat": [
+            2,
+            "8–12",
+            90
+          ],
+          "pec": [
+            2,
+            "10–15",
+            75
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ],
+          "incline": [
+            2,
+            "8–12",
+            90
+          ],
+          "pullover": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "incline": "chest",
+          "row": "back",
+          "lat": "back",
+          "pullover": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 3,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 4,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "calf",
+          "adduct",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "adduct": "adductors",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 5,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "shoulder",
+          "curl",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "row": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 6,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 7,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "leg",
+          "legext",
+          "adduct",
+          "calf"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "calf": "calves"
+        }
+      },
+      {
+        "n": 8,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            3,
+            "8–12",
+            90
+          ],
+          "row": [
+            3,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "lat": [
+            2,
+            "8–12",
+            90
+          ],
+          "pec": [
+            2,
+            "10–15",
+            75
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "row": "back",
+          "lat": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 9,
+        "plan": [
+          "bike",
+          "hip",
+          "ham",
+          "calf",
+          "adduct",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "adduct": "adductors",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 10,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "leg",
+          "legext",
+          "adduct",
+          "calf"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "calf": "calves"
+        }
+      },
+      {
+        "n": 11,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "shoulder",
+          "curl",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "row": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 12,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 13,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "calf",
+          "adduct",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "adduct": "adductors",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 14,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "lat": [
+            2,
+            "8–12",
+            90
+          ],
+          "pec": [
+            2,
+            "10–15",
+            75
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ],
+          "incline": [
+            2,
+            "8–12",
+            90
+          ],
+          "pullover": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "incline": "chest",
+          "row": "back",
+          "lat": "back",
+          "pullover": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 15,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "edgeCase": "stock",
+        "session": 2,
+        "countEvidence": {
+          "raw": {
+            "glutes": 5,
+            "hamstrings": 2,
+            "quads": 4,
+            "adductors": 2,
+            "calves": 2
+          },
+          "candidate": null,
+          "apply": false
+        }
+      },
+      {
+        "edgeCase": "stock",
+        "session": 5,
+        "countEvidence": {
+          "raw": {
+            "chest": 6,
+            "triceps": 5,
+            "shoulders": 4.5,
+            "back": 6,
+            "biceps": 4,
+            "core": 6,
+            "glutes": 7,
+            "quads": 4,
+            "adductors": 4,
+            "hamstrings": 4,
+            "calves": 4
+          },
+          "candidate": {
+            "session": 2,
+            "debit": {
+              "chest": 6,
+              "back": 6,
+              "shoulders": 2,
+              "biceps": 2,
+              "triceps": 2
+            }
+          },
+          "apply": false
+        }
+      },
+      {
+        "edgeCase": "stock",
+        "session": 8,
+        "countEvidence": {
+          "raw": {
+            "chest": 2,
+            "triceps": 2,
+            "shoulders": 3.5,
+            "back": 2,
+            "biceps": 3,
+            "core": 4,
+            "glutes": 8,
+            "quads": 8,
+            "adductors": 4,
+            "hamstrings": 4,
+            "calves": 4
+          },
+          "candidate": {
+            "session": 5,
+            "debit": {
+              "chest": 2,
+              "back": 2,
+              "shoulders": 2,
+              "biceps": 2
+            }
+          },
+          "apply": false
+        }
+      },
+      {
+        "edgeCase": "stock",
+        "session": 11,
+        "countEvidence": {
+          "raw": {
+            "chest": 5,
+            "triceps": 4.5,
+            "shoulders": 4.25,
+            "back": 5,
+            "biceps": 4.5,
+            "core": 6,
+            "glutes": 7,
+            "hamstrings": 4,
+            "calves": 4,
+            "adductors": 4,
+            "quads": 4
+          },
+          "candidate": {
+            "session": 8,
+            "debit": {
+              "chest": 5,
+              "back": 5,
+              "shoulders": 2,
+              "biceps": 2,
+              "triceps": 2
+            }
+          },
+          "apply": false
+        }
+      },
+      {
+        "edgeCase": "stock",
+        "session": 14,
+        "countEvidence": {
+          "raw": {
+            "chest": 2,
+            "triceps": 2,
+            "shoulders": 3.5,
+            "back": 2,
+            "biceps": 3,
+            "core": 6,
+            "glutes": 7,
+            "quads": 4,
+            "adductors": 4,
+            "hamstrings": 4,
+            "calves": 4
+          },
+          "candidate": {
+            "session": 11,
+            "debit": {
+              "chest": 2,
+              "back": 2,
+              "shoulders": 2,
+              "biceps": 2
+            }
+          },
+          "apply": false
+        }
+      }
+    ],
+    "sha": "91753d4a88431a06f3063deb26a0b0379163c833463a7c0dca23b6dd2ed0e5d8"
+  },
+  "edge": {
+    "list": [
+      {
+        "n": 1,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "leg",
+          "legext",
+          "adduct",
+          "calf"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "calf": "calves"
+        }
+      },
+      {
+        "n": 2,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "lat": [
+            2,
+            "8–12",
+            90
+          ],
+          "pec": [
+            2,
+            "10–15",
+            75
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ],
+          "incline": [
+            2,
+            "8–12",
+            90
+          ],
+          "pullover": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "incline": "chest",
+          "row": "back",
+          "lat": "back",
+          "pullover": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 3,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 4,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "calf",
+          "adduct",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "adduct": "adductors",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 5,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "lat": [
+            2,
+            "8–12",
+            90
+          ],
+          "pec": [
+            2,
+            "10–15",
+            75
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ],
+          "incline": [
+            2,
+            "8–12",
+            90
+          ],
+          "pullover": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "incline": "chest",
+          "row": "back",
+          "lat": "back",
+          "pullover": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 6,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 7,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "leg",
+          "legext",
+          "adduct",
+          "calf"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "calf": "calves"
+        }
+      },
+      {
+        "n": 8,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            3,
+            "8–12",
+            90
+          ],
+          "row": [
+            3,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            3,
+            "8–12",
+            90
+          ],
+          "lat": [
+            3,
+            "8–12",
+            90
+          ],
+          "pec": [
+            3,
+            "10–15",
+            75
+          ],
+          "curl": [
+            3,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "row": "back",
+          "lat": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 9,
+        "plan": [
+          "bike",
+          "hip",
+          "ham",
+          "calf",
+          "adduct",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "adduct": "adductors",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 10,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "leg",
+          "legext",
+          "adduct",
+          "calf"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "calf": "calves"
+        }
+      },
+      {
+        "n": 11,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "lateral",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "lat": [
+            2,
+            "8–12",
+            90
+          ],
+          "pec": [
+            2,
+            "10–15",
+            75
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "tri": [
+            3,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ],
+          "pullover": [
+            2,
+            "10–15",
+            75
+          ],
+          "lateral": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "row": "back",
+          "lat": "back",
+          "pullover": "back",
+          "shoulder": "shoulders",
+          "lateral": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 12,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 13,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "calf",
+          "adduct",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "adduct": "adductors",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 14,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "lat": [
+            2,
+            "8–12",
+            90
+          ],
+          "pec": [
+            2,
+            "10–15",
+            75
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ],
+          "incline": [
+            2,
+            "8–12",
+            90
+          ],
+          "pullover": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "incline": "chest",
+          "row": "back",
+          "lat": "back",
+          "pullover": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 15,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "edgeCase": "edge",
+        "session": 2,
+        "countEvidence": {
+          "raw": {
+            "glutes": 5,
+            "hamstrings": 2,
+            "quads": 4,
+            "adductors": 2,
+            "calves": 2
+          },
+          "candidate": null,
+          "apply": true
+        }
+      },
+      {
+        "edgeCase": "edge",
+        "session": 5,
+        "countEvidence": {
+          "raw": {
+            "chest": 6,
+            "triceps": 5,
+            "shoulders": 4.5,
+            "back": 6,
+            "biceps": 4,
+            "core": 6,
+            "glutes": 7,
+            "quads": 4,
+            "adductors": 4,
+            "hamstrings": 4,
+            "calves": 4
+          },
+          "candidate": {
+            "session": 2,
+            "debit": {
+              "chest": 6,
+              "back": 6,
+              "shoulders": 2,
+              "biceps": 2,
+              "triceps": 2
+            }
+          },
+          "apply": true
+        }
+      },
+      {
+        "edgeCase": "edge",
+        "session": 8,
+        "countEvidence": {
+          "raw": {
+            "chest": 6,
+            "triceps": 5,
+            "shoulders": 4.5,
+            "back": 6,
+            "biceps": 4,
+            "core": 4,
+            "glutes": 8,
+            "quads": 8,
+            "adductors": 4,
+            "hamstrings": 4,
+            "calves": 4
+          },
+          "candidate": {
+            "session": 5,
+            "debit": {
+              "chest": 6,
+              "back": 6,
+              "shoulders": 2,
+              "biceps": 2,
+              "triceps": 2
+            }
+          },
+          "apply": true
+        }
+      },
+      {
+        "edgeCase": "edge",
+        "session": 11,
+        "countEvidence": {
+          "raw": {
+            "chest": 6,
+            "triceps": 5,
+            "shoulders": 5.25,
+            "back": 6,
+            "biceps": 6,
+            "core": 4,
+            "glutes": 7,
+            "hamstrings": 4,
+            "calves": 4,
+            "adductors": 4,
+            "quads": 4
+          },
+          "candidate": {
+            "session": 8,
+            "debit": {
+              "chest": 6,
+              "back": 6,
+              "shoulders": 3,
+              "biceps": 3,
+              "triceps": 2
+            }
+          },
+          "apply": true
+        }
+      },
+      {
+        "edgeCase": "edge",
+        "session": 14,
+        "countEvidence": {
+          "raw": {
+            "chest": 4,
+            "triceps": 5,
+            "shoulders": 5.5,
+            "back": 6,
+            "biceps": 4,
+            "core": 6,
+            "glutes": 7,
+            "quads": 4,
+            "adductors": 4,
+            "hamstrings": 4,
+            "calves": 4
+          },
+          "candidate": {
+            "session": 11,
+            "debit": {
+              "chest": 4,
+              "back": 6,
+              "shoulders": 4,
+              "biceps": 2,
+              "triceps": 3
+            }
+          },
+          "apply": true
+        }
+      }
+    ],
+    "sha": "91753d4a88431a06f3063deb26a0b0379163c833463a7c0dca23b6dd2ed0e5d8"
+  },
+  "edge-move": {
+    "list": [
+      {
+        "n": 1,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "leg",
+          "legext",
+          "adduct",
+          "calf"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "calf": "calves"
+        }
+      },
+      {
+        "n": 2,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "lat": [
+            2,
+            "8–12",
+            90
+          ],
+          "pec": [
+            2,
+            "10–15",
+            75
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ],
+          "incline": [
+            2,
+            "8–12",
+            90
+          ],
+          "pullover": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "incline": "chest",
+          "row": "back",
+          "lat": "back",
+          "pullover": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 3,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 4,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "calf",
+          "adduct",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "adduct": "adductors",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 5,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "shoulder",
+          "curl",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "row": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 6,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 7,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "leg",
+          "legext",
+          "adduct",
+          "calf"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "calf": "calves"
+        }
+      },
+      {
+        "n": 8,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            3,
+            "8–12",
+            90
+          ],
+          "row": [
+            3,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            3,
+            "8–12",
+            90
+          ],
+          "lat": [
+            2,
+            "8–12",
+            90
+          ],
+          "pec": [
+            2,
+            "10–15",
+            75
+          ],
+          "curl": [
+            3,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ],
+          "incline": [
+            2,
+            "8–12",
+            90
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "incline": "chest",
+          "row": "back",
+          "lat": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core"
+        }
+      },
+      {
+        "n": 9,
+        "plan": [
+          "bike",
+          "hip",
+          "ham",
+          "calf",
+          "adduct",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "adduct": "adductors",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 10,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "leg",
+          "legext",
+          "adduct",
+          "calf"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "calf": "calves"
+        }
+      },
+      {
+        "n": 11,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "lat": [
+            3,
+            "8–12",
+            90
+          ],
+          "pec": [
+            3,
+            "10–15",
+            75
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "pal": [
+            2,
+            "8 par côté",
+            75
+          ],
+          "pullover": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "row": "back",
+          "lat": "back",
+          "pullover": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps",
+          "pal": "core",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 12,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 13,
+        "plan": [
+          "bike",
+          "hip",
+          "kick",
+          "ham",
+          "calf",
+          "adduct",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "kick": [
+            2,
+            "10–15 par côté",
+            75
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "kick": "glutes",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "adduct": "adductors",
+          "dead": "core"
+        }
+      },
+      {
+        "n": 14,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "press": [
+            2,
+            "8–12",
+            90
+          ],
+          "row": [
+            2,
+            "8–12",
+            90
+          ],
+          "shoulder": [
+            2,
+            "8–12",
+            90
+          ],
+          "lat": [
+            2,
+            "8–12",
+            90
+          ],
+          "pec": [
+            2,
+            "10–15",
+            75
+          ],
+          "curl": [
+            2,
+            "10–15",
+            75
+          ],
+          "tri": [
+            2,
+            "10–15",
+            75
+          ],
+          "incline": [
+            2,
+            "8–12",
+            90
+          ],
+          "pullover": [
+            2,
+            "10–15",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "press": "chest",
+          "pec": "chest",
+          "incline": "chest",
+          "row": "back",
+          "lat": "back",
+          "pullover": "back",
+          "shoulder": "shoulders",
+          "curl": "biceps",
+          "tri": "triceps"
+        }
+      },
+      {
+        "n": 15,
+        "plan": [
+          "bike",
+          "hip",
+          "leg",
+          "legext",
+          "adduct",
+          "ham",
+          "calf",
+          "dead"
+        ],
+        "setRepsRest": {
+          "bike": [
+            1,
+            "",
+            0
+          ],
+          "hip": [
+            2,
+            "8–12",
+            90
+          ],
+          "leg": [
+            2,
+            "8–12",
+            90
+          ],
+          "ham": [
+            2,
+            "10–15",
+            90
+          ],
+          "legext": [
+            2,
+            "10–15",
+            75
+          ],
+          "calf": [
+            2,
+            "10–15",
+            75
+          ],
+          "adduct": [
+            2,
+            "10–15",
+            75
+          ],
+          "dead": [
+            2,
+            "6–8 par côté",
+            75
+          ]
+        },
+        "samePrescription": true,
+        "muscles": {
+          "bike": null,
+          "hip": "glutes",
+          "leg": "quads",
+          "legext": "quads",
+          "adduct": "adductors",
+          "ham": "hamstrings",
+          "calf": "calves",
+          "dead": "core"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "edgeCase": "edge-move",
+        "session": 2,
+        "countEvidence": {
+          "raw": {
+            "glutes": 5,
+            "hamstrings": 2,
+            "quads": 4,
+            "adductors": 2,
+            "calves": 2
+          },
+          "candidate": null,
+          "apply": true
+        }
+      },
+      {
+        "edgeCase": "edge-move",
+        "session": 5,
+        "countEvidence": {
+          "raw": {
+            "chest": 6,
+            "triceps": 5,
+            "shoulders": 4.5,
+            "back": 6,
+            "biceps": 4,
+            "core": 6,
+            "glutes": 7,
+            "quads": 4,
+            "adductors": 4,
+            "hamstrings": 4,
+            "calves": 4
+          },
+          "candidate": null,
+          "apply": true
+        }
+      },
+      {
+        "edgeCase": "edge-move",
+        "session": 8,
+        "countEvidence": {
+          "raw": {
+            "glutes": 8,
+            "quads": 8,
+            "adductors": 4,
+            "hamstrings": 4,
+            "calves": 4,
+            "core": 2
+          },
+          "candidate": null,
+          "apply": true
+        }
+      },
+      {
+        "edgeCase": "edge-move",
+        "session": 11,
+        "countEvidence": {
+          "raw": {
+            "chest": 7,
+            "triceps": 6,
+            "shoulders": 6.25,
+            "back": 5,
+            "biceps": 5.5,
+            "core": 4,
+            "glutes": 7,
+            "hamstrings": 4,
+            "calves": 4,
+            "adductors": 4,
+            "quads": 4
+          },
+          "candidate": {
+            "session": 8,
+            "debit": {
+              "chest": 7,
+              "back": 5,
+              "shoulders": 3,
+              "biceps": 3,
+              "triceps": 2
+            }
+          },
+          "apply": true
+        }
+      },
+      {
+        "edgeCase": "edge-move",
+        "session": 14,
+        "countEvidence": {
+          "raw": {
+            "chest": 5,
+            "triceps": 4,
+            "shoulders": 3.5,
+            "back": 7,
+            "biceps": 4.5,
+            "core": 8,
+            "glutes": 7,
+            "quads": 4,
+            "adductors": 4,
+            "hamstrings": 4,
+            "calves": 4
+          },
+          "candidate": {
+            "session": 11,
+            "debit": {
+              "chest": 5,
+              "back": 7,
+              "shoulders": 2,
+              "biceps": 2,
+              "triceps": 2
+            }
+          },
+          "apply": true
+        }
+      }
+    ],
+    "sha": "91753d4a88431a06f3063deb26a0b0379163c833463a7c0dca23b6dd2ed0e5d8"
+  }
+}
