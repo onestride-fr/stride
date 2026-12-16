@@ -21,7 +21,7 @@ jobs:
             sleep 7
           done
           grep -F "$EXPECTED" build.txt
-          canonical="$URL/animation-lab/personnalisation-partage/progress-v2.json"
+          canonical="$URL/animation-lab/personalisation-partage/progress-v2.json"
           curl -fsSL --max-time 15 "$canonical" -o canonical.json
           curl -fsSL --max-time 15 "$canonical?qa=$EXPECTED" -o exact.json
           for n in canonical exact; do
