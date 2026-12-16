@@ -441,7 +441,7 @@ body.training:has(#app> :is(.routework:not(.stride-video-work),.routepause.strid
 body.training #app:has(> :is(.routework:not(.stride-video-work),.routepause.stride-gym-pause)){
  overscroll-behavior:none!important;
 }
-</style><script src="./stride-coach-safety.js?v=12"></script><script src="./stride-coach-weekdays.js?v=1"></script><script src="./stride-coach-aerobic.js?v=2"></script><script src="./coach-salle-exercise-variation.js?v=1"></script></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
+</style><script src="./stride-coach-safety.js?v=12"></script><script src="./stride-coach-weekdays.js?v=1"></script><script src="./stride-coach-aerobic.js?v=2"></script><script src="./coach-salle-exercise-variation.js?v=2"></script></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
  const root=document.documentElement,portrait=matchMedia('(orientation:portrait)');
  const short=Math.min(screen.width,screen.height),long=Math.max(screen.width,screen.height);
@@ -4581,11 +4581,12 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
  const prescribedRows=strideBeginnerComplement||strideChestConfirmed||strideGlutesAlternative||strideLowerRows;
  const variationApi=window.OneStrideSalleExerciseVariation;
  let rankedAccessory=null;
+ const referenceForecast=opts.futurePreview===true&&!!p?.id&&p.id===d.program?.id&&p.completed>d.program.completed;
  if(variationApi&&!strideAutoLyingCurl&&!intro&&p?.id&&p.id===d.program?.id&&!p.trial&&!p.onceKind&&
-    p.completed===d.program.completed&&!p.closed&&!d.active&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&
+    (p.completed===d.program.completed||referenceForecast)&&!p.closed&&!d.active&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&
     d.strideGymConfirmed&&!gyms[gymName()]?.archived&&(!p.gym||p.gym===gymName())&&
     ['regular','advanced'].includes(d.level)&&d.strideResistanceExperience==='familiar'&&
-    !opts.futurePreview&&!opts.forceCheck&&!opts.curlShadow&&!opts.chooseTraining&&!tired&&!protectRecent&&
+    (!opts.futurePreview||referenceForecast)&&!opts.forceCheck&&!opts.curlShadow&&!opts.chooseTraining&&!tired&&!protectRecent&&
     factor===1&&ready.factor===1&&event.stage==='none'&&!ext.hard&&!ext.muscles.size&&
     !(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length&&
     !strideRecentHealthSignal(now)&&!hardFatigue(now)){
@@ -4595,12 +4596,23 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
   const mapSlot=(keys,from,to)=>keys.filter(k=>k!==to).map(k=>k===from?to:k);
   const replaceAccessory=(from,to)=>strideSeriesBudget(p,mapSlot(pool,from,to),now,
    {...strideLowerOptions,extraPool:mapSlot(extraPool,from,to)});
-  rankedAccessory=variationApi.select({rows:prescribedRows,pool:[...new Set([...pool,...extraPool])],
-   allocate:replaceAccessory,info:station,history:d.history,
-   programId:p.id,venue:gymName(),frequency:p.frequency,index:p.completed,kind,now,
-   since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal});
-  if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
+  const referenceChoice=typeof variationApi.selectConfirmedPress==='function'?
+   variationApi.selectConfirmedPress({rows:prescribedRows,pool,allocate:replaceAccessory,info:station,history:d.history,
+    programId:p.id,venue:gymName(),index:referenceForecast?d.program.completed:p.completed,kind,focus:p.focus,now,dayKey:localDay,health:strideHistoryHealthSignal}):null;
+  const workoutPool=referenceChoice?mapSlot(pool,'press','dbpress'):pool;
+  const workoutExtras=referenceChoice?mapSlot(extraPool,'press','dbpress'):extraPool;
+  const afterReference=referenceChoice?.rows||prescribedRows;
+  const varyAccessory=(from,to)=>strideSeriesBudget(p,mapSlot(workoutPool,from,to),now,
+   {...strideLowerOptions,extraPool:mapSlot(workoutExtras,from,to)});
+  rankedAccessory=!referenceForecast?variationApi.select({rows:afterReference,pool:[...new Set([...workoutPool,...workoutExtras])],
+   allocate:varyAccessory,info:station,history:d.history,
+   programId:p.id,venue:gymName(),frequency:p.frequency,index:p.completed,kind,now,dayKey:localDay,
+   since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal}):null;
+  if(referenceChoice)warnings.push('Développé haltères : le banc et les haltères sont confirmés et tu as déjà pratiqué ce mouvement ici. Utilise seulement une charge adaptée aux haltères.');
+  if(rankedAccessory?.key==='overheadtri')warnings.push('Après les extensions vers le sol, tu retrouves l’extension au-dessus de la tête déjà pratiquée ici. Garde une position confortable, sans cambrer, et utilise la charge propre à ce mouvement.');
+  else if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
    ' varie le travail accessoire de la semaine. Tes repères, la dose et le repos restent identiques. Utilise une charge adaptée à ce mouvement.');
+  rankedAccessory=rankedAccessory||referenceChoice;
  }
 for(const row of rankedAccessory?.rows||prescribedRows){
  const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?'Bloc force : séries plus courtes sur ce mouvement déjà maîtrisé. Garde une marge de 2–3 répétitions ; la charge n’est pas changée.':tired||factor<1?'Très facile, garde 4–5 répétitions en réserve.':row.techniqueHandoff?'Tu retrouves la plage de force sur cet exercice. Garde une charge maîtrisée ; aucune hausse n’est imposée.':row.techniqueGuidance?strideNormalTechniqueCue(row.k):row.techniqueIntro?'Technique d’abord : choisis une résistance facile à contrôler et garde une marge. Arrête la série si le geste se dégrade.':phase.phase==='base'?'Apprends le mouvement : garde 3–4 répétitions en réserve.':'Garde 2–3 répétitions en réserve, sans dégrader la technique.';
@@ -5741,6 +5753,45 @@ function strideCurrentGuideDifficultyHold(p,k,dose,step){
    ['hard','pain'].includes(z.feel));
 }
 
+// Stable advice uses a consecutive history suffix: a common twice-weekly
+// schedule cannot otherwise fit 14 days in the four most recent exposures.
+// This result is informational; the allocator never reads it.
+function strideHypertrophyCadenceConsolidates(p,k,dose,now,gym){
+ if(!p?.id||!d.strideGymConfirmed||!(strideAge()>=18)||
+    !['muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus)||
+    p.secondary?.includes('strength')||!['build','progress'].includes(cyclePhase(p).phase)||
+    dose?.techniqueGuidance||dose?.techniqueIntro||dose?.techniqueHandoff||
+    !Number.isInteger(dose?.sets)||dose.sets<2||dose.sets>4||
+    (d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length||
+    !exercisePresent(k)||strideRecentHealthSignal(now))return false;
+ const day=86400000,attempts=strideRecentAttemptDays(k,now,Infinity).slice(-8).reverse();
+ let latest=null,previous=null,signature='',normal=0,count=0;
+ const numbers=new Set();
+ for(const attempt of attempts){
+  const {h}=attempt;
+  if(!Number.isInteger(h.sessionNumber)||h.sessionNumber<1||h.sessionNumber>p.completed||
+     numbers.has(h.sessionNumber)||!Array.isArray(h.originalPlan)||h.originalPlan.filter(z=>z===k).length!==1||
+     (h.strideRestInserted!=null&&(!Array.isArray(h.strideRestInserted)||h.strideRestInserted.includes(k)))||
+     (h.resumeEvents!=null&&!Array.isArray(h.resumeEvents))||
+     previous&&(h.end>=previous.start||previous.end-h.end>14*day))break;
+  const rows=strideCycleSample(attempt,k,dose,gym,p,false,false);
+  if(!rows)break;
+  const key=rows.map(r=>r.kg+':'+r.reps).join('/');
+  if(!count){latest=h.end;if(now-latest>14*day)break;signature=key;}
+  if(signature!==key)break;
+  numbers.add(h.sessionNumber);
+  previous=h;
+  const normalAttempt=rows.some(z=>z.feel==='normal');
+  if(normalAttempt)normal++;
+  count++;
+  // Recent lower effort is progress even while repetitions are identical.
+  if(count===2&&normal===0)return false;
+  if(count>=4&&normal>=2&&dayNumber(localDay(latest))-dayNumber(localDay(h.end))>=14)return true;
+ }
+ return false;
+}
+
+
 function strideProgressionCue(p,k,dose){
  if(!p||p.onceKind||p.trial||strideJunior())return '';
  if(strideAtHome())return strideHomeProgressionCue(p,k,dose);
@@ -5763,6 +5814,16 @@ function strideProgressionCue(p,k,dose){
  }
  if(step.state==='stable_reps')return 'Tes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.';
  if(typeof strideCurrentGuideDifficultyHold==='function'&&strideCurrentGuideDifficultyHold(p,k,dose,step))return 'Pas de hausse aujourd’hui : garde une marge confortable.';
+ // These movements use the generic Guide, not a stored cycleTarget.
+ // On a standard Salle hypertrophy plan they still follow its phase boundary.
+ if(step.state==='reps'&&p.id&&['muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus)&&
+    !p.secondary?.includes('strength')&&strideAge()>=18&&d.strideGymConfirmed){
+  const phase=cyclePhase(p).phase;
+  if(phase==='base')return 'Prends tes repères en début de cycle. Garde des répétitions propres avec une charge que tu maîtrises.';
+  if(phase==='review')return 'Cette semaine consolide tes repères : garde la même charge et des répétitions maîtrisées, sans chercher à en ajouter.';
+ }
+ if(step.state==='reps'&&strideHypertrophyCadenceConsolidates(p,k,dose,now,gymName()))
+  return 'Tes passages comparables sont stables depuis au moins deux semaines. Garde des répétitions propres à la même charge ; aucune hausse n’est imposée.';
  if(step.state==='reps'&&step.afterPlateau)return 'Tes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer '+strideRepsForDisplay(step.target,dose)+' avec la même charge. Rien n’est imposé.';
  if(step.state==='reps')return 'Si le mouvement reste propre, essaie '+strideRepsForDisplay(step.target,dose)+' avec la même charge. Rien n’est imposé.';
  if(step.state==='load'&&['progress','build'].includes(cyclePhase(p).phase)&&eventContext(p).factor===1)

@@ -1,0 +1,3 @@
+# Revue indépendante GPT — r265
+Candidat: uniquement les deltas c2afec55, f0e5b56e et f382ec42…3832a0bc. Portage strict des conseils phase/cadence, préservation de la logique antérieure et changement URL variété v1→v2 dans HTML et SW. Témoins isolés par sous-fonction pour déceler les conflits. Recette réelle Chromium, données fictives, aucune publication.
+Ch13 7689f267 exclu: le contrat source de 71 assertions est vert, mais « Je peux m’entraîner du lundi au vendredi. Mercredi pas possible. », « Mercredi impossible. » et « Pas possible mercredi. » rendent explicit [1,2,3,4,5] au lieu de clarify []. Transmis pour correction. Aucun changement de calendrier dans le candidat.

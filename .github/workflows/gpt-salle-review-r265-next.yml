@@ -1,0 +1,106 @@
+name: GPT — Salle r265 — progression et variété composées
+on:
+  push:
+    branches: [qa/gpt-salle-review-r265-next-1]
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [renewal-arms, renewal-legs, cadence-plateau, cadence-progression, cadence-return, press-confirmed, press-press-confirmed, press-legacy-anchor, upper-confirmed, upper-presumed, lower-confirmed, lower-presumed, offline, regression]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Fetch fixed sources, validate reviewed scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          git fetch --no-tags --depth=1 origin "$BASE" c2afec557fc94d63afad9743cda5c92c32bd7d6c f0e5b56efb1fda99719b10be3c700d56ad90ad8d 3832a0bc546e40354cf478196093e9367c2b3e88 8cc8b7373a71b45780a07f6ceec4d4beb4c1a1a4
+          mkdir /tmp/r265-stock
+          git archive "$BASE" demo2 | tar -xf - -C /tmp/r265-stock
+          git archive c2afec557fc94d63afad9743cda5c92c32bd7d6c ops/qa/coach-hypertrophy-renewal-r264 | tar -xf -
+          git archive f0e5b56efb1fda99719b10be3c700d56ad90ad8d ops/qa/coach-hypertrophy-cadence-r264 | tar -xf -
+          git archive 3832a0bc546e40354cf478196093e9367c2b3e88 demo2/tests/experiments/salle-variation-ch15 demo2/tests/coach-salle-exercise-variation.cjs | tar -xf -
+          git archive 8cc8b7373a71b45780a07f6ceec4d4beb4c1a1a4 ops/qa/gpt-salle-addenda2-r264/offline-composed.py | tar -xf -
+          test "$(git hash-object demo2/index.html)" = 1d4ac46cedb9380abdd557c6fd2ac46c7b086900
+          test "$(git hash-object demo2/sw.js)" = 31b473f99b972630106fe17ba60e441f1f041047
+          test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 81c080b893d45f59c0559feb9769d03e8d36cd29
+          cmp /tmp/r265-stock/demo2/stride-coach-resistance-experience.js demo2/stride-coach-resistance-experience.js
+          cmp /tmp/r265-stock/demo2/stride-coach-weekdays.js demo2/stride-coach-weekdays.js
+          git diff --exit-code "$BASE" HEAD -- ops/stride-official-source.txt ops/stride-official-version.txt animation-lab
+          cp -a demo2 /tmp/control
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+      - name: Revue native et maintien du programme
+        env:
+          CASE: ${{ matrix.case }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export CHROME_BIN="$STRIDE_CHROMIUM"
+          PY=.venv/bin/python
+          A=ops/qa/gpt-salle-review-r265-next
+          F=demo2/tests/experiments/salle-variation-ch15
+          stage() {
+            python3 ops/build-stride-demo-catalogue.py "$1"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$1/sw.js"
+          }
+          case "$CASE" in
+            renewal-*)
+              focus="${CASE#renewal-}"
+              "$PY" "$A/control.py" /tmp/control phase
+              Z=ops/qa/coach-hypertrophy-renewal-r264
+              "$PY" "$Z/native.py" /tmp/control "$focus" 0 6 recent | tee /tmp/stock
+              "$PY" "$Z/native.py" demo2 "$focus" 1 6 recent | tee /tmp/candidate
+              "$PY" "$Z/compare.py" /tmp/stock /tmp/candidate
+              ;;
+            cadence-*)
+              scenario="${CASE#cadence-}"
+              "$PY" "$A/control.py" /tmp/control cadence
+              Z=ops/qa/coach-hypertrophy-cadence-r264
+              "$PY" "$Z/native.py" /tmp/control arms 0 6 "$scenario" | tee /tmp/stock
+              "$PY" "$A/cadence-native.py" demo2 arms 1 6 "$scenario" | tee /tmp/candidate
+              "$PY" "$Z/compare.py" /tmp/stock /tmp/candidate "$scenario"
+              ;;
+            press-*)
+              equip="${CASE#press-}"
+              "$PY" "$A/control.py" /tmp/control preview
+              stage /tmp/control; stage demo2
+              "$PY" "$F/confirm-press-preview.py" /tmp/control chest 0 2 "$equip" 90 3 before | tee /tmp/stock
+              "$PY" "$F/confirm-press-preview.py" demo2 chest 1 2 "$equip" 90 3 after | tee /tmp/candidate
+              "$PY" "$F/confirm-press-preview-compare.py" /tmp/stock /tmp/candidate "$equip"
+              ;;
+            upper-*|lower-*)
+              cp /tmp/r265-stock/demo2/coach-salle-exercise-variation.js /tmp/control/coach-salle-exercise-variation.js
+              mode="${CASE%%-*}"; equip="${CASE#*-}"
+              focus=arms; freq=3
+              if [ "$mode" = upper ] && [ "$equip" = presumed ]; then equip=above-presumed; fi
+              if [ "$mode" = lower ]; then focus=glutes; freq=4; if [ "$equip" = presumed ]; then equip=calf-presumed; fi; fi
+              stage /tmp/control; stage demo2
+              "$PY" "$F/$mode-native.py" /tmp/control "$focus" 0 2 "$equip" 90 "$freq" | tee /tmp/stock
+              "$PY" "$F/$mode-native.py" demo2 "$focus" 1 2 "$equip" 90 "$freq" | tee /tmp/candidate
+              "$PY" "$F/$mode-compare.py" /tmp/stock /tmp/candidate "$equip"
+              ;;
+            offline)
+              stage /tmp/r265-stock/demo2; stage demo2
+              sha256sum demo2/index.html demo2/sw.js
+              "$PY" ops/qa/gpt-salle-addenda2-r264/offline-composed.py /tmp/r265-stock/demo2 demo2
+              ;;
+            regression)
+              node demo2/tests/coach-salle-exercise-variation.cjs
+              for test in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-safety coach-extra-series coach-series-target; do node "demo2/tests/$test.cjs"; done
+              node demo2/tests/coach-progression.cjs demo2
+              node demo2/tests/coach-force.cjs demo2
+              node demo2/tests/coach-force-rotation.cjs demo2
+              node demo2/tests/coach-complementary-phase.cjs demo2
+              node --test demo2/tests/coach-local-consolidation.cjs demo2/tests/coach-resistance-experience.cjs demo2/tests/coach-gym-intro.cjs
+              ;;
+          esac
