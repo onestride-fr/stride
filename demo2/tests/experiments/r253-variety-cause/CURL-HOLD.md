@@ -1,0 +1,5 @@
+# HOLD rotation J5/J11 (r253)
+
+Candidat loopback `6f76133e16b3db20910e1906688fdf101bd93bfd`, run [49717533279](https://github.com/onestride-fr/stride/actions/runs/49717533279) job 153152828599, HTML `ba9609da0fbc4d2f7169c2d280a19aa954f1c247f1359c502e071b9ebed69594`, SW `d6e5eeee91242ea9d986694ab5bad3fd411855ebe1f3c65b41a8399bec9a31ae`. 30 vraies clôtures Chrome, 4 reload → Accueil → « Reprendre → » pour J5/J11 dans les deux modes. JSON programme/Journal/actif strictement égal avant/après. Le comparateur indépendant vérifie sur les 15 créneaux que les mêmes références et doses restent en place. Seul changement : J8 Pec Deck → écarté poulie, 2×10–15, 75 s, 6 min. Aucun J5/J11, même avec curl poulie explicitement déclaré et essai volume neutre. Le garde de progression « hold » ne transfère aucune preuve de charge ; le log n'attribue pas le refus spécifique à une donnée de charge. Pas de téléphone physique ou de service worker à chaud.
+
+Run 49717309016 : l'actif stock J5 avait bien été restauré ; le banc avait oublié le vrai clic Reprendre et attendait #kg. Banc corrigé, pas un défaut produit. Pas de publication.
