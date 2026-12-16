@@ -12,9 +12,10 @@ const oldCache=workerCache(previous),newCache=workerCache(release);
 assert.notEqual(oldCache,newCache);
 assert.match(oldCache,/1\.0\.192-r245/);assert.match(newCache,/1\.0\.193-r246/);
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
-let serving=previous;const attempts=[];
+let serving=previous, originOffline=false, offlineNav=0;const attempts=[];
 const server=http.createServer((req,res)=>{
  let u=new URL(req.url,'http://127.0.0.1'),buf;
+ if(originOffline){if(u.pathname==='/')offlineNav++;req.socket.destroy();return;}
  if(req.method!=='GET')return res.writeHead(405).end();
  const file=path.resolve(serving,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
  if(!file.startsWith(serving+path.sep))return res.writeHead(400).end();
@@ -27,7 +28,7 @@ try{
  b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
  const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'});
  await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
- const p=await ctx.newPage();await p.goto(base,{waitUntil:'domcontentloaded'});
+ const p=await ctx.newPage();const cdp=await ctx.newCDPSession(p);await cdp.send('Network.enable');await cdp.send('Network.clearBrowserCache');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});await p.goto(base,{waitUntil:'domcontentloaded'});
  await p.evaluate(()=>navigator.serviceWorker.register('./sw.js'));
  await p.waitForFunction(async expected=>!!navigator.serviceWorker.controller&&(await caches.keys()).includes(expected),oldCache);
  assert.equal(await p.locator('meta[name=application-version]').getAttribute('content'),'1.0.192');
@@ -42,9 +43,10 @@ try{
   localStorage.setItem(profileKey,JSON.stringify(profiles));localStorage.setItem(gymKey,JSON.stringify(gyms));show('train');
   return JSON.stringify({active:d.active,program:d.program,history:d.history});
  });
+ await p.evaluate(()=>{window.qaControllerChanged=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{window.qaControllerChanged=true;},{once:true});});
  serving=release;
  await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update();});
- await p.waitForFunction(async ({oldCache,newCache})=>{const keys=await caches.keys();return navigator.serviceWorker.controller?.state==='activated'&&keys.includes(newCache)&&!keys.includes(oldCache);},{oldCache,newCache});
+ await p.waitForFunction(async ({oldCache,newCache})=>{const keys=await caches.keys();return window.qaControllerChanged&&navigator.serviceWorker.controller?.state==='activated'&&keys.includes(newCache)&&!keys.includes(oldCache);},{oldCache,newCache});
  await p.reload({waitUntil:'domcontentloaded'});
  await p.waitForFunction(()=>document.querySelector('meta[name=application-version]')?.content==='1.0.193');
  const after=await p.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
@@ -64,11 +66,15 @@ try{
   }
   if(!(await caches.has(newCache)))throw Error('Published cache not active '+newCache);
   const c=await caches.open(newCache);
-  return {controlled:!!navigator.serviceWorker.controller,keys:await caches.keys(),cacheHasNewCss:!!await c.match(css.href),servedCss:css.search==='?v=1.0.193-r246',cssName,hash};
+  const cachedHtml={};for(const key of ['./','./index.html']){const res=await c.match(key);if(!res)throw Error('Missing cached HTML '+key);const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await res.arrayBuffer()));cachedHtml[key]=Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('');}
+  return {cachedHtml,controlled:!!navigator.serviceWorker.controller,keys:await caches.keys(),cacheHasNewCss:!!await c.match(css.href),servedCss:css.search==='?v=1.0.193-r246',cssName,hash};
  },newCache);
  assert(info.controlled&&info.cacheHasNewCss&&info.servedCss,JSON.stringify(info));assert(attempts.includes('r245')&&attempts.includes('r246'));
- await ctx.setOffline(true);
- await p.reload({waitUntil:'domcontentloaded'});
+ const expectedHtml=crypto.createHash('sha256').update(fs.readFileSync(path.join(release,'index.html'))).digest('hex');for(const [k,sha] of Object.entries(info.cachedHtml))assert.equal(sha,expectedHtml,'precache '+k);
+ originOffline=true;
+ const nav=await p.reload({waitUntil:'domcontentloaded'});
+ assert(nav?.fromServiceWorker(),'Offline reload must come from registered worker');assert(offlineNav>0,'Offline reload must physically hit the blocked origin socket');
+ assert.equal(crypto.createHash('sha256').update(await nav.body()).digest('hex'),expectedHtml,'offline navigation HTML');
  assert.equal(await p.locator('meta[name=application-version]').getAttribute('content'),'1.0.193');
  const offline=await p.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
  assert.equal(offline,before);
