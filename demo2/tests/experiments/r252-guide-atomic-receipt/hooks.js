@@ -118,7 +118,7 @@ function commitNative(tx,archived,receipt){
   window.qaGuideReaderProbe=()=>{
    const k=receipt.exercise,owner=profiles.current,row=d.history.at(-1),start=archived.end+7*86400000;
    const active={...structuredClone(archived),sessionNumber:archived.sessionNumber+3,start,i:archived.plan.indexOf(k),s:0,rest:0,logs:[]};
-   delete active.strideQaGuideEvidenceV1;
+   for(const field of ['strideQaGuideEvidenceV1','end','closureKind','feedback'])delete active[field];
    const request={owner,archive:row,active,exercise:k,stationId:receipt.station,venue:receipt.venue,loadKind:'external',now:start,guard:{medicalClear:true,inventoryConfirmed:true,sameStationAttested:true,stateUnchanged:true}};
    const frozen=JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)]);
    const cases={match:qaGuideReader.cue(request),
