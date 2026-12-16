@@ -4,13 +4,13 @@ const root=path.resolve(process.argv[2]),mode=process.argv[3],baseSha=process.ar
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'index.html'))).digest('hex'),baseSha);
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml'};
 const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://127.0.0.1').pathname);if(p.endsWith('/'))p+='index.html';if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile())return s.writeHead(404).end();s.setHeader('Content-Type',mime[path.extname(p)]||'application/octet-stream');s.setHeader('Cache-Control','no-store');fs.createReadStream(p).pipe(s)});
-async function seed(pg,legacy=false){
+async function seed(pg,legacy=''){
  return pg.evaluate(legacy=>{
   const gym='Salle fictive',start=Date.now()-600000,dose={sets:2,reps:'8–12',rest:75,minutes:6},plan=['hip','leg','ham'],prescription=Object.fromEntries(plan.map(k=>[k,{...dose}]));
   d={name:'Profil test',history:[],health:[],photos:[],settings:{},lastDuration:55,goal:95,theme:'green',powerCharacter:'male',focus:'glutes',level:'regular',birthDate:'1990-01-01',
    gym,strideGymConfirmed:true,strideGoalsConfirmed:true,coachScreen:'none',
    program:{id:'fixture',focus:'glutes',secondary:[],frequency:3,weeks:5,completed:0,total:15,started:start-86400000,sessions:[],changes:[],gym},
-   active:{programId:'fixture',sessionNumber:1,plan,originalPlan:[...plan],prescription,originalPrescription:structuredClone(prescription),i:0,s:1,rest:Date.now()+(legacy?2600:150000),start,mins:55,plannedMinutes:55,targetMinutes:55,coachRevision:legacy?'0.3.124':strideCoachRevision,gym,logs:[{k:'hip',setNumber:1,reps:10,kg:20,feel:'normal',status:'complete',date:start+300000,gym}],deferred:[],skips:[]}};
+   active:{programId:'fixture',sessionNumber:1,plan,originalPlan:[...plan],prescription,originalPrescription:structuredClone(prescription),i:0,s:1,rest:Date.now()+(legacy==='legacy-conflict'?8500:legacy?2600:150000),start,mins:55,plannedMinutes:55,targetMinutes:55,coachRevision:legacy?'0.3.124':strideCoachRevision,gym,logs:[{k:'hip',setNumber:1,reps:10,kg:20,feel:'normal',status:'complete',date:start+300000,gym}],deferred:[],skips:[]}};
   profiles={current:'fixture',items:{fixture:{name:d.name,data:d},peer:{name:'Témoin fictif',data:{history:[],marker:'keep'}}}};
   gyms={[gym]:{present:['hip','leg','ham','abduct','kick','cablekick','pec','row','lat','shoulder'],absent:[]}};gymQueue=[];
   localStorage.setItem(profileKey,JSON.stringify(profiles));localStorage.setItem(gymKey,JSON.stringify(gyms));show('train');
@@ -30,12 +30,12 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
  const base='http://127.0.0.1:'+srv.address().port+'/';
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
- try{for(const [scenario,w,h] of [['other-add',390,844],['other-series',844,390],['normal',390,844],...(mode==='candidate'?[['quota',390,844],['legacy-expiry',390,844]]:[])]){
+ try{for(const [scenario,w,h] of [['other-add',390,844],['other-series',844,390],['normal',390,844],...(mode==='candidate'?[['other-extra-choice',390,844],['quota',390,844],['legacy-expiry',390,844],['legacy-conflict',390,844]]:[])]){
   const ctx=await browser.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true,locale:'fr-FR',serviceWorkers:'block'});
   const errors=[];await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   const pg=await ctx.newPage();pg.on('pageerror',e=>errors.push(String(e)));
   await pg.goto(base);await pg.waitForFunction(()=>typeof strideOpenRestInsert==='function');pg.on('dialog',d=>d.accept());
-  const orig=await seed(pg,scenario==='legacy-expiry');assert(orig.keys.length>=2,JSON.stringify(orig));
+  const orig=await seed(pg,scenario.startsWith('legacy-')?scenario:'');assert(orig.keys.length>=2,JSON.stringify(orig));
   if(scenario==='legacy-expiry'){
    await pg.waitForFunction(()=>d.active?.rest===0,undefined,{timeout:8000});
    const v=await newState(pg);assert.equal(v.a.rest,0);assert.equal(v.a.logs.length,1);assert.equal(v.history.length,0);
@@ -68,17 +68,30 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
   if(scenario!=='normal'){
    other=await ctx.newPage();other.on('pageerror',e=>errors.push(String(e)));await other.goto(base);
    await other.waitForFunction(()=>!!d.active);await other.evaluate(()=>show('train'));
-   stale=await prepare(pg,2);
+   if(scenario!=='legacy-conflict')stale=await prepare(pg,2);
   }
   if(scenario==='other-add'){
    const ahead=await prepare(other,1);await ahead.confirm.tap();await ahead.dialog.waitFor({state:'detached'});
-  }else if(scenario==='other-series'){
+  }else if(scenario==='other-extra-choice'){
+   await other.getByRole('button',{name:/Ajouter une série/}).tap();
+   assert((await newState(other)).a.restSetChoice,'latest extra series choice must be durably stored');
+  }else if(['other-series','legacy-conflict'].includes(scenario)){
    await other.getByRole('button',{name:'Reprendre maintenant',exact:true}).tap();
    await other.locator('#kg').fill('31');await other.locator('#reps').fill('9');
    await other.locator('#strideWorkSetAction').tap();await other.waitForFunction(()=>d.active.logs.length===2&&d.active.rest>0);
   }else stale=await prepare(pg,2);
   await pg.bringToFront();
   const before=await newState(pg);
+  if(scenario==='legacy-conflict'){
+   assert.equal(before.a.logs.length,2);
+   await pg.waitForFunction(()=>document.querySelector('#clock')?.textContent==='00:00'&&document.querySelector('[data-stride-recovery-write-status]')?.textContent.includes('autre onglet'),undefined,{timeout:15000});
+   assert.equal((await newState(pg)).raw,before.raw);assert(await pg.evaluate(rest=>d.active.rest===rest,orig.rest));
+   await pg.reload();await pg.waitForFunction(()=>d.active?.logs.length===2);
+   assert.deepEqual((await newState(pg)).a.logs,before.a.logs);
+   assert.deepEqual(errors,[]);
+   console.log(JSON.stringify({mode,scenario,staleAutoExpiryBlocked:true,deviceTimer:'00:00',newerSeriesSurvived:true}));
+   await ctx.close();continue;
+  }
   const browserBefore=await pg.evaluate(()=>{window.qaActive=d.active;window.qaCanonicalWrites=0;
    const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===profileKey)window.qaCanonicalWrites++;return set.call(this,k,v);};
    return {rest:d.active.rest,timer:!!document.querySelector('.stride-pause-timer'),selection:document.querySelectorAll('input[data-rest-pick]:checked').length};});
