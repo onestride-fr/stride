@@ -37,6 +37,12 @@ jobs:
             d.history=[{programId:'fiction-other',closureKind:'finished',start:at,end:at+2000,logs,gym}];
            }
            if(gear==='low')d.readiness=[{day:localDay(Date.now()),sleep:4,sleepQuality:'poor',energy:'low',stress:'normal',soreness:'none',symptoms:'no'}];
+           if(['padel','cycling'].includes(gear))d.externalSports=[{type:gear==='padel'?'racket':'cycling',date:Date.now()-12*3600000,minutes:90,effort:'hard'}];
+           if(gear==='prior-hard'){
+            const end=Date.now()-20*3600000;
+            d.history=[{programId:'fiction-other',closureKind:'finished',gym,start:end-900000,end,feedback:{fatigue:'high',difficulty:'extreme'},logs:[{k:'press',reps:8,sets:2,setNumber:1,kg:20,gym,date:end-60000,status:'complete'}]}];
+           }
+           if(gear==='stop')d.readiness=[{day:localDay(Date.now()),sleep:7,sleepQuality:'normal',energy:'normal',stress:'normal',soreness:'none',symptoms:'yes'}];
            if(gear==='cold')d.strideResistanceExperience='new';
            if(gear==='moved')p.strideWeekdays=[2,4,6];
           }''',gear)
@@ -59,7 +65,7 @@ jobs:
             page.wait_for_function("!!d.active || !!document.querySelector('#launchadvice[open]')",timeout=5500)
             launch=page.locator('#launchadvice[open]')
             intro=launch.inner_text(timeout=3000) if (not page.evaluate('!!d.active') and launch.count()) else None
-            print(json.dumps({'entry':gear,'n':i+1,'home':home,'parcours':preview_text[:430],'launchAdvice':intro,'readiness':page.evaluate('readinessState()')},ensure_ascii=False),flush=True)
+            print(json.dumps({'entry':gear,'n':i+1,'home':home,'parcours':preview_text[:430],'launchAdvice':intro,'readiness':page.evaluate('readinessState()'),'hard':page.evaluate('hardFatigue()'),'external':page.evaluate('()=>({hard:externalExposure().hard,muscles:[...externalExposure().muscles]})')},ensure_ascii=False),flush=True)
             if gear=='recovery-follow' and intro:
              frozen=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
              launch.get_by_role('button',name='Fermer',exact=True).click()
@@ -87,8 +93,8 @@ jobs:
           cp -a demo2 candidate
           python3 demo2/tests/experiments/r249-sparse-sixty/stage.py candidate/index.html
           sha256sum candidate/index.html
-          for build in demo2 candidate; do
-          for gear in thin saturated low recovery-choice recovery-follow; do
+          for build in demo2; do
+          for gear in normal prior-hard padel cycling stop; do
            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py "$build" chest "$gear" >"$gear.log" 2>&1 || { tail -20 "$gear.log"; exit 1; }
            grep -E 'entry|sparse|naturalClosures|afterContinue|activeWarning|afterFollow' "$gear.log"
           done
