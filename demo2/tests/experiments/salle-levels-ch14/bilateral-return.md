@@ -1,0 +1,7 @@
+# Chapitre 14 — rappel technique de retour (lot bilatéral)
+
+Baseline du lot 1 `de8bdf055da6dce2f996e7ad7f1406dfef298cf1`. Reproduction native [49873934497](https://github.com/onestride-fr/stride/actions/runs/49873934497) : les historiques locaux vieux de 84/98 jours donnaient la dose habituelle sans rappel adapté à la reprise déclarée, pour squat gobelet, hack squat et hinge kettlebell.
+
+Candidat limitée à la consigne technique d’un adulte qui a explicitement déclaré une reprise, sur un poste confirmé admissible, pendant la première semaine d’un programme ordinaire en Salle. Un intervalle observé d’au moins 56 jours après deux passages comparables est un repère de produit, non un seuil physiologique. Une preuve locale récente sur deux passages comparables annule le rappel ; une seule nouvelle exposition ne suffit pas. Aucune inférence de reprise depuis la fréquence sportive, les séances incomplètes ou ambiguës, une autre salle, une unité différente ni une date manquante. Aucun changement de dose, sélection, charge, progression, calendrier, sauvegarde ni écran d'exécution. Le texte Guide utilise le mécanisme de conseil déjà en place, pas un nouveau mécanisme de séance.
+
+Intégration : branche indépendante du lot unilatéral. Les deux lots touchent les mêmes raccords `strideLiftTechniqueState` / `strideSeriesBudget`, donc combiner les conditions plutôt que remplacer les blocs. Aucun déploiement.

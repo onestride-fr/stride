@@ -34,6 +34,8 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
   const ages=historyMode==='fresh'?[14,4]:historyMode==='threshold'?[67,56]:historyMode==='before-threshold'?[67,55]:[98,84];
   history.push(...ages.map(days=>prior(now-86400000*days,station)));
   if(historyMode==='recent-incomplete')history.push({...prior(now-86400000*2,station),partial:true});
+  if(historyMode==='one-after-gap')history.push(prior(now-86400000*3,station));
+  if(historyMode==='two-after-gap')history.push(prior(now-86400000*10,station),prior(now-86400000*3,station));
  }
  const data={history,program:p,active:activeSnapshot||null,health:[],photos:[],settings:{},gym,level,focus,secondary:['balanced'],
   birthDate:'1990-01-01',lastDuration:duration,coachScreen:'none',strideGymConfirmed:true,strideGoalsConfirmed:true,
@@ -59,6 +61,16 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
     await page.goto(origin+'/'+side+'/',{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>typeof strideUpcomingSession==='function'&&Boolean(window.OneStrideCoachResistanceExperience));
     await page.evaluate(seed,config);
+    if(config.activeSnapshot){
+     const prior=await page.evaluate(()=>({active:JSON.stringify(d.active),history:JSON.stringify(d.history),other:JSON.stringify(profiles.items.other)}));
+     await page.locator('.routelaunch').getByRole('button',{name:'Reprendre →',exact:true}).click();
+     await page.waitForFunction(()=>d.active!==null&&page==='train');
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.waitForFunction(()=>d.active!==null);
+     const after=await page.evaluate(()=>({active:JSON.stringify(d.active),history:JSON.stringify(d.history),other:JSON.stringify(profiles.items.other)}));
+     assert.deepEqual(after,prior,'a stored older session must be preserved byte for byte');
+     return {oldActive:true};
+    }
     const before=await page.evaluate(()=>({history:JSON.stringify(d.history),other:JSON.stringify(profiles.items.other),program:JSON.stringify(d.program)}));
     await page.getByRole('button',{name:'Parcours',exact:false}).first().click();
     await page.getByRole('button',{name:'Voir et organiser les exercices'}).click();
@@ -94,23 +106,51 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
     await page.waitForFunction(()=>d.active!==null);
     const restored=await page.evaluate(()=>({plan:d.active.plan,details:d.active.originalPrescription,history:JSON.stringify(d.history),other:JSON.stringify(profiles.items.other)}));
     assert.deepEqual(restored,{plan:active.plan,details:active.details,history:before.history,other:before.other});
-    return chosen;
+    const savedActive=await page.evaluate(()=>structuredClone(d.active));
+    let guide='';
+    if(config.checkGuide){
+     // Use the ordinary workout Guide component with a disposable cursor on
+     // the movement, without recording exertion, passing work or saving edits.
+     await page.evaluate(key=>{d.active.i=d.active.plan.indexOf(key);show('train');},config.key);
+     await page.getByRole('button',{name:/Guide/}).click();
+     guide=await page.locator('#techdialog .techcoach p').textContent();
+    }
+    return {...chosen,savedActive,guide};
    } finally {await context.close();}
   }
   for(const key of ['kbgoblet','hack','kbdead']){
-   const base={exp:'returning',sports:3,duration:90,key,historyMode:'old'};
-   const [novice,familiar,returning]=await Promise.all([
-    visit('stock',base),visit('stock',{...base,exp:'familiar'},undefined,false),visit('stock',{...base,exp:'returning',historyMode:'fresh'},undefined,false)
+   const base={exp:'returning',sports:3,duration:90,key,historyMode:'old'},landscape={width:844,height:390};
+   const [before,cand,familiar,fresh,once,twice,oldUnit,other,two,three,restricted,absent,shortBefore,shortCand,unknown]=await Promise.all([
+    visit('stock',base),visit('candidate',{...base,checkGuide:true}),visit('candidate',{...base,exp:'familiar'},undefined,false),
+    visit('candidate',{...base,historyMode:'fresh'},undefined,false),visit('candidate',{...base,historyMode:'one-after-gap'},undefined,false),
+    visit('candidate',{...base,historyMode:'two-after-gap'},undefined,false),visit('candidate',{...base,historyMode:'wrong-unit'},undefined,false),
+    visit('candidate',{...base,historyMode:'different-gym'},undefined,false),visit('candidate',{...base,preferences:'two',level:'beginner'},undefined,false),
+    visit('candidate',{...base,preferences:'three'},undefined,false),visit('candidate',{...base,restricted:true},undefined,false),
+    visit('candidate',{...base,material:true},undefined,false),visit('stock',{...base,duration:30},landscape),visit('candidate',{...base,duration:30},landscape),
+    visit('candidate',{...base,ambiguous:true},undefined,false)
    ]);
-   assert(novice.details[key],JSON.stringify(novice.plan));
-   assert(familiar.details[key],JSON.stringify(familiar.plan));
-   assert(returning.details[key],JSON.stringify(returning.plan));
-   console.log(JSON.stringify({key,novice:novice.details[key],familiar:familiar.details[key],returning:returning.details[key],selected:novice.plan,estimate:novice.est}));
-   assert.equal(novice.details[key].reps,'8–12');
-   assert.deepEqual(novice.details[key],familiar.details[key]);
-   assert.equal(returning.details[key].techniqueGuidance,undefined);
-   assert(!novice.details[key].techniqueGuidance);
+   assert(before.details[key]&&cand.details[key]);
+   assert.deepEqual(cand.plan,before.plan);
+   const doses=x=>Object.fromEntries(x.plan.map(k=>[k,[x.details[k].sets,x.details[k].reps,x.details[k].rest,x.details[k].minutes]]));
+   assert.deepEqual(doses(cand),doses(before),'no change in prescriptions, not even extra rest');
+   const b=before.details[key],v=cand.details[key];
+   assert.equal(b.techniqueGuidance,undefined);
+   assert.equal(v.techniqueGuidance,true);
+   assert.match(v.intensity,/^Technique d’abord/);
+   assert.equal(cand.guide,v.intensity,'new reminder is visibly rendered in the actual Guide');
+   for(const a of [familiar,fresh,twice,unknown])assert.equal(a.details[key].techniqueGuidance,undefined);
+   assert.equal(once.details[key].techniqueGuidance,true,'a lone recent return should not erase a reminder');
+   assert(two.details[key].sets<=2);assert.equal(three.details[key].sets,b.sets);
+   assert(!restricted.plan.includes(key));
+   assert(!absent.plan.includes(key));
+   assert.deepEqual(shortCand.plan,shortBefore.plan);
+   assert.deepEqual(doses(shortCand),doses(shortBefore));
+   assert(shortCand.est<=30&&shortBefore.est===shortCand.est);
+   if(other.details[key]?.techniqueGuidance)assert.notEqual(other.details[key].reps,'8–12','other equipment starts with initial qualification, not gap proof');
+   assert((await visit('candidate',{...base,activeSnapshot:before.savedActive})).oldActive);
+   console.log(JSON.stringify({key,before:b,after:v,guide:cand.guide,oldUnit:oldUnit.details[key],other:other.details[key],prefTwo:two.details[key].sets,prefThree:three.details[key].sets,
+    short:{before:shortBefore.est,after:shortCand.est},plan:cand.plan}));
   }
-  console.log('Reproduced: explicit return and same-venue stale evidence lead to the normal setup, without a new movement-specific cue.');
+  console.log('PASS 48 contexts: 12 native preview/launch/reload, 3 older native resume and 3 Guide renders at a prepared cursor.');
  }finally{await browser?.close();server.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

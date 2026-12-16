@@ -2921,11 +2921,37 @@ function strideForceLabPick(p,rows,now,opts,budget){
 
 
 function strideNormalTechniqueCue(k){
+ const returnMovement={
+  kbgoblet:'retrouve ta profondeur confortable sans perdre tes appuis et garde la charge près du buste.',
+  hack:'repère les butées et retrouve une amplitude contrôlée sans décoller ton bassin du dossier.',
+  kbdead:'retrouve le mouvement des hanches vers l’arrière et garde la charge près du corps, sans forcer l’amplitude.'
+ };
+ if(returnMovement[k])return 'Technique d’abord : '+returnMovement[k];
  const specific={
   row:'garde la poitrine stable et ramène les coudes le long du corps, sans élan.',
   lat:'ramène les coudes vers les côtes, puis laisse la barre remonter sous contrôle.'
  };
  return 'Technique d’abord : '+(specific[k]||'choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.');
+}
+// A recorded gap is a product threshold for a reminder, not a medical or
+// physiological conclusion. It cannot infer an interruption on its own.
+function strideBilateralReturnReview({attempts,station,declaration,needsTechnique,now,ambiguous}){
+ if(declaration!=='returning'||typeof station!=='string'||!station||ambiguous||!Number.isFinite(now)||
+    !Array.isArray(attempts)||attempts.length<2||typeof needsTechnique!=='function')return false;
+ if(attempts.some(a=>!Number.isFinite(a?.at)||a.at>now||a.gym!==station))return false;
+ const day=86400000, rows=[...attempts].sort((a,b)=>a.at-b.at);
+ const distinct=rows.every((a,i)=>i===0||rows[i-1].at<a.at);
+ if(!distinct)return false;
+ const ok=pair=>pair.length===2&&pair[1].at-pair[0].at<=28*day&&
+  !needsTechnique({declaration,station,attempts:pair});
+ for(let i=rows.length-1;i>=1;i--){
+  const next=rows[i+1]?.at??now;
+  if(next-rows[i].at>=56*day&&ok(rows.slice(i-1,i+1))){
+   // In the first week, a lone new record is not a two-exposure confirmation.
+   return !ok(rows.slice(i+1).slice(-2));
+  }
+ }
+ return false;
 }
 function strideNormalTechniqueHistory({attempts,station,declaration,needsTechnique,ambiguous}){
  // Once a genuinely comparable pair was recorded, a date change, gap in
@@ -2982,7 +3008,10 @@ function strideLiftTechniqueState(p,k,now,opts){
     typeof target.reps!=='string'||!h.feedback?.difficulty||
     logs.some(z=>!z.status||!Number.isInteger(z.setNumber)||!Number.isFinite(z.kg));
   });
-  return strideNormalTechniqueHistory({attempts,station,declaration,needsTechnique,ambiguous})==='intro'?'intro':'';
+  const history=strideNormalTechniqueHistory({attempts,station,declaration,needsTechnique,ambiguous});
+  if(history==='familiar'&&opts.strideCheckBilateralReturn&&['kbgoblet','hack','kbdead'].includes(k)&&
+    strideBilateralReturnReview({attempts,station,declaration,needsTechnique,now,ambiguous}))return 'return-technique';
+  return history==='intro'?'intro':'';
  }
  if(needsTechnique({declaration,attempts,station}))return 'intro';
  return attempts.at(-1)?.target?.techniqueIntro===true?'handoff':'';
@@ -3049,9 +3078,11 @@ function strideSeriesBudget(p,pool,now,opts={}){
   const optional=!basePool.has(k);if(optional)desired=Math.min(desired,preferThree?3:2);
   const homeStrengthAnchor=opts.home&&k===opts.homeStrengthAnchor&&desired>=2;
   if(homeStrengthAnchor){rest=120;desired=Math.min(3,desired);}
-  const technical=!perSide&&compound?strideLiftTechniqueState(p,k,now,opts):'';
+  const checkReturn=!perSide&&compound&&!opts.strength&&!optional&&firstWeekGymLearning&&
+   d.strideResistanceExperience==='returning'&&['kbgoblet','hack','kbdead'].includes(k);
+  const technical=!perSide&&compound?strideLiftTechniqueState(p,k,now,checkReturn?{...opts,strideCheckBilateralReturn:true}:opts):'';
   const techniqueIntro=!!opts.strength&&technical==='intro',techniqueHandoff=technical==='handoff';
-  const techniqueGuidance=!opts.strength&&technical==='intro';
+  const techniqueGuidance=!opts.strength&&['intro','return-technique'].includes(technical);
   const reps=perSide?guideReps:homeStrengthAnchor?'6–8':opts.home?'8–10':opts.strength&&compound?(techniqueIntro?'8–10':'6–8'):['core','antiRotate'].includes(movementPatterns[k])?guideReps:compound?'8–12':'10–15';
   const learning=firstWeekGymLearning&&!optional&&!perSide&&exercisePresent(k)&&
    window.OneStrideCoachResistanceExperience?.initialGymDose?.({
