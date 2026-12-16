@@ -152,7 +152,7 @@ jobs:
           """)
           s=s.replace("  page.clock.set_fixed_time(t0+timedelta(days=day))","  page.clock.set_fixed_time(t0+timedelta(days=day,hours=4 if gear=='same-day' and i==1 else 0))")
           s=s.replace("viewport={'width':390,'height':844}","viewport={'width':int(os.environ['QA_WIDTH']),'height':int(os.environ['QA_HEIGHT'])},is_mobile=True,has_touch=True")
-          s=s.replace("             selector='[data-stride-ordinary-short]' if gear=='keep-short' else '[data-stride-ordinary-launch]'","""             nodes=launch.locator('[data-stride-ordinary-launch], [data-stride-ordinary-short], [data-stride-ordinary-recovery]')
+          s=s.replace("   selector='[data-stride-ordinary-short]' if gear=='keep-short' else '[data-stride-ordinary-launch]'","""   nodes=launch.locator('[data-stride-ordinary-launch], [data-stride-ordinary-short], [data-stride-ordinary-recovery]')
              assert nodes.count()==2
              dims=nodes.evaluate_all('''xs=>xs.map(x=>{const r=x.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})''')
              assert all(q['w']>=44 and q['h']>=36 and q['x']>=0 and q['x']+q['w']<=int(os.environ['QA_WIDTH'])+1 for q in dims),dims
@@ -190,6 +190,7 @@ jobs:
            read -r QA_WIDTH QA_HEIGHT <<< "$size"; export QA_WIDTH QA_HEIGHT
            for gear in saturated keep-short padel; do
             STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py shipped/demo2 chest "$gear" >"$gear.log" 2>&1 || { tail -30 "$gear.log"; exit 1; }
-            grep -E 'compatibleMobileChoice|chosenProgram|revalidatedWithoutLaunch' "$gear.log"
+            grep -q '"compatibleMobileChoice"' "$gear.log"
+           grep -E 'compatibleMobileChoice|chosenProgram|revalidatedWithoutLaunch' "$gear.log"
            done
           done
