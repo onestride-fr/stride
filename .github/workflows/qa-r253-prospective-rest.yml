@@ -1,7 +1,7 @@
 name: QA native r253 recovery observer
 on:
   push:
-    branches: [coach/qa-rest-observer-explicit-fixture-clock]
+    branches: [coach/qa-rest-observer-frame-atomic]
 permissions:
   contents: read
 jobs:

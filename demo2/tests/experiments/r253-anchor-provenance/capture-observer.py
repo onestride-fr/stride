@@ -41,8 +41,8 @@ with sync_playwright() as p:
  page.get_by_role('button',name='Accepter mon programme').click()
  assert page.evaluate("d.program.frequency===3 && d.program.completed===0 && !d.history.length && !Object.hasOwn(d.program,'gym')")
  def now_shift(ms):
-  page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
   page.evaluate('ms=>window.qaFixtureTime=ms',ms)
+  page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
  def complete():
   empty_value=None;seen_alt=False
   for n in range(110):
@@ -51,7 +51,8 @@ with sync_playwright() as p:
    if st['rest']:
     if gear=='quick':now_shift(st['now']+5000)
     else:now_shift(max(st['rest'],st['now'])+1000)
-    page.locator('button[onclick="strideFinishExerciseRest(d.active)"]').click()
+    if page.evaluate('!!d.active.rest'):
+     page.locator('button[onclick="strideFinishExerciseRest(d.active)"]').click()
     continue
    if st['timed']:
     page.locator('#strideCardioAction').click()
