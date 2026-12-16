@@ -1,7 +1,7 @@
-name: Recette Chromium du composé Salle r265 avec progression kettlebell (sans publication)
+name: Recette Chromium du composé Salle r265 avec kettlebell et deux onglets (sans publication)
 on:
   push:
-    branches: [qa/salle-r265-native-compose-kb-cache]
+    branches: [qa/salle-r265-kb-cache-two-tabs]
 permissions:
   contents: read
 jobs:
@@ -47,6 +47,24 @@ jobs:
           sed -i 's/coach-demo2-qa-stock-r265/coach-demo2-qa-compose-kb-r265/' "$d/demo2/sw.js"
           cmp "$d/demo2/stride-coach-resistance-experience.js" /tmp/salle-stock/demo2/stride-coach-resistance-experience.js
           git show "$HARNESS:ops/qa/gpt-salle-addenda2-r264/offline-composed.py" >/tmp/salle-native-compose.py
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('/tmp/salle-native-compose.py')
+          s = path.read_text()
+          def edit(old,new):
+              global s
+              assert s.count(old)==1, old
+              s=s.replace(old,new)
+          edit("        cdp=page.context.new_cdp_session(page)",
+               "        witness=page.context.new_page()\n        cdp=page.context.new_cdp_session(page)")
+          edit("            # Verify cache contains the exact required JS, not just the shell.",
+               "            if index==0:\n                witness.goto(origin,wait_until='domcontentloaded')\n                assert witness.evaluate(read_profile)==snapshot\n            # Verify cache contains the exact required JS, not just the shell.")
+          edit("            assert all(not k.startswith('stride-demo-current-') or k==key for k in cache['keys']),cache",
+               "            assert [k for k in cache['keys'] if k.startswith('coach-demo2-')]==[key],cache\n            print('SHELL_CACHE_KEYS:',cache['keys'],flush=True)")
+          edit("            assert page.evaluate(read_profile)==snapshot\n            print(json.dumps",
+               "            assert page.evaluate(read_profile)==snapshot\n            witness_response=witness.goto(origin+f'?witness-offline={index}',wait_until='domcontentloaded')\n            assert witness_response.from_service_worker\n            assert hashlib.sha256(witness_response.body()).hexdigest()==digest\n            assert witness.evaluate(read_profile)==snapshot\n            print('SECOND_TAB_OFFLINE:',index,key,digest,flush=True)\n            print(json.dumps")
+          path.write_text(s)
+          PY
       - name: Reprendre et clôturer hors ligne puis revenir au stock
         shell: bash
         run: |
