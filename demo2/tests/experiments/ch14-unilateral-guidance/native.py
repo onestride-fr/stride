@@ -72,7 +72,7 @@ try:
     if(story!=='unknown')d.strideResistanceExperience=story==='familiar'?'familiar':'new';
     const absent=['row','lowrow','highrow','lat','cablelat','cablelatbar','leg','ham','hip','hack','belt'];
     gyms={[venue]:{present:['bike','dbrow','cableone','dbpress','press','stepup','kbdead','kbgoblet','calf','curl','pec','tri','eq_singlepulley','eq_highpulley','eq_dumbbells','eq_bench','eq_kettlebell','eq_mat','eq_handle'],absent}};
-    if(story==='restriction')d.coachRestrictions=['back'];
+    if(story==='restriction')d.movementRestrictions=['overhead'];
     profiles={items:{fixture:{name:d.name,data:d},neighbor:{name:'Voisin',data:{marker:'unchanged',history:[]}}},current:'fixture'};
     let k;
     for(let j=0;j<3;j++){
@@ -92,10 +92,20 @@ try:
     return k;
    }""",story)
    prior=history(page)
+   before_objectifs=page.evaluate("JSON.stringify([d.program,d.history,d.strideResistanceExperience,d.movementRestrictions])")
    page.locator('nav button[onclick="show(\'journey\')"]').click()
+   page.get_by_role('button',name=re.compile('Objectifs')).first.click()
+   g=page.locator('#goaldialog[open]')
+   assert g.locator('#level').input_value()==('advanced' if story=='familiar' else 'regular')
+   assert g.locator('#focus').input_value()=='balanced'
+   assert g.locator('#movement_overhead').is_checked()==(story=='restriction')
+   page.keyboard.press('Escape');g.wait_for(state='hidden')
+   assert before_objectifs==page.evaluate("JSON.stringify([d.program,d.history,d.strideResistanceExperience,d.movementRestrictions])")
    page.locator('button[onclick="strideUpcomingSession()"]').click()
    dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for()
    shown=dlg.locator('.stride-route-preview-row').all_inner_texts()
+   if mode=='candidate' and story=='new':
+    assert dlg.locator('[data-stride-technique-intro]').is_visible()
    dlg.get_by_role('button',name='Fermer',exact=True).click()
    page.evaluate("show('home')")
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
