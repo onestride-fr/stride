@@ -1,3 +1,48 @@
+# OneStride · livraison native à revoir avec José / GPT
+
+Branche `codex/personalisation-partage-r264` du dépôt `onestride-fr/stride`. Reprise à f2beffaeba611729aacae76fcdf5a8acbc2a9d12. Dernier commit fonctionnel testé 3149abea18aabaed0ac06bc98ec3ebe3b8aa0345. Aucune fusion ou mise en ligne. L’ancienne revue f2beffa est conservée en fin de page, y compris ses limites et ses captures historiques.
+
+| Ensemble | Commit initial du lot | Revue |
+| --- | --- | --- |
+| Séance native et sauvegardes | 1eefb51 | [Contrats et preuves](native/README.md) |
+| Programmes multi-semaines | 8cc633a | [Maison et salle](programmes/README.md) |
+| Mes créations | 7368744 | [Bibliothèque](bibliotheque/README.md) |
+| Copie locale | 1161fce | [Format et confidentialité](partage/README.md) |
+| Reprise et cache communs | 3149abe | [Résultats finaux des dix bancs](validation-finale.log) |
+
+## Coordination chapitre 16
+
+José / GPT, rapprocher les adaptations du lecteur, du Journal et de la sauvegarde avant toute intégration. Le code de la branche n’a pas été rapproché de celui de Codex 1. Comparer les fonctions individuellement avec `git diff f2beffa 3149abe -- demo2/index.html demo2/sw.js`. Les changements communs sont concentrés dans 1eefb51 et 3149abe, avec un prédicat supplémentaire de restauration dans 8cc633a. Préserver les contrôles de santé et les règles REC-001, RESET-001 et BONUS-001.
+
+Le contrôle de reprise est maintenant dans show, resumeStopped, log et strideCardioPrimary. Aucune observation du DOM pour réécrire les charges et répétitions. La validation d’une série passe par strideCommitLoggedWorkSet et l’écriture canonique du profil. La transition est projetée par occurrence et tour. Les modifications de séries en cours d’exercice ne sont pas un mécanisme de création de circuit. Les sauvegardes locales contenant du manuel sont ajoutées comme copies avec réattribution du propriétaire. Ne pas confondre ce JSON privé avec la copie filtrée partageable.
+
+Le cache final est `coach-demo2-v1.0.211-r264-personalisation-native-2` et le module utilise `?v=manual-native-2`. Pour tout rapprochement avec un autre worker, réviser ensemble ces clés et la liste des fichiers puis rejouer les contrôles d’activation et de retour arrière. Le test ajoute au scénario de la [preuve isolée](https://github.com/onestride-fr/stride/actions/runs/49902223253) des données métier réelles du lecteur sur profils fictifs. Il attend les états activés, arrête le serveur, désactive le réseau du contexte, vérifie une requête non cachée et ferme l’onglet. La restauration d’un actif dans un profil neuf reprend au troisième mouvement. Lors du retour à f2beffa, un deuxième onglet reste ouvert. Le test compare les données sérialisées après rechargement puis réouverture.
+
+## Reproduction finale
+
+Depuis la racine d’une copie Git contenant f2beffa, avec Node 24, Playwright et Chromium 156. Aucun appel à un service de partage, aucune donnée réelle. Les bancs nécessitent des ports locaux libres.
+
+```bash
+set -e
+export CHROME_BIN=/usr/bin/chromium
+old=$(mktemp -d)
+git show f2beffa:demo2/index.html > "$old/index.html"
+git show f2beffa:demo2/sw.js > "$old/sw.js"
+cd demo2
+node --check onestride-creations.js
+node --check sw.js
+for t in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-shared-preview quality-profile-restore local-sharing-smoke creations-browser creations-library creations-offline; do
+  node tests/$t.cjs
+done
+node tests/quality-restore-cache.cjs . "$old" "$CHROME_BIN"
+```
+
+Dix sorties zéro. Le scénario Maison inclut désormais la validation de la planche, la mesure de durée réelle et le bilan mixte. Les tests de quota vérifient les opérations ciblées, sans garantie transactionnelle globale sur toutes les commandes historiques. Les essais portent sur Chromium mobile émulé et le stockage local. Aucun appareil physique, aucune synchronisation distante, aucun essai de concurrence d’écriture simultanée et aucune certification de la suite Coach exhaustive. Le retour arrière préserve les données, sans garantir qu’un ancien lecteur puisse interpréter un nouveau circuit actif. Les séances clôturées restent historiques. Le partage de programme associe Maison et une seule salle locale de destination.
+
+---
+
+## Archive de la livraison f2beffa
+
 # OneStride · séances personnalisées et Mes créations
 
 Revue indépendante du premier lot sur `onestride-fr/stride`, branche `codex/personalisation-partage-r264`. Le commit fonctionnel est `141b2428e19ceea6064e610c4611d165ea9e38b0`. Le commit suivant ajoute ce rapport. Base Démo 1.0.211 r264 `2ceaec81371b31f7b72d1723ccc8402298e7d180`. Lors du contrôle de main, seul 069fcac venait ensuite et concernait le Lab. Aucun changement dans le Lab, le Coach, les fonctions du moteur, le partage applicatif ou les services. Aucun déploiement.
