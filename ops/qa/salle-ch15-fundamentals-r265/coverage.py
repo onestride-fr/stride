@@ -37,7 +37,7 @@ with sync_playwright() as p:
  if(material==='db-presumed') gyms[gym].present=gyms[gym].present.filter(k=>k!=='press');
  if(material==='db-presumed') gyms[gym].present=gyms[gym].present.filter(k=>!['dbpress','eq_dumbbells','eq_bench'].includes(k));
  if(material==='restricted') d.movementRestrictions=['hinge'];
- if(material==='hinge-absent') gyms[gym].absent.push('kbdead','backext','strideHinge');
+ if(material==='hinge-absent'){gyms[gym].absent.push('kbdead','backext','strideHinge');gyms[gym].present=gyms[gym].present.filter(k=>!['kbdead','eq_kettlebell','backext','strideHinge'].includes(k));}
  if(material==='hinge-presumed') gyms[gym].present=gyms[gym].present.filter(k=>!['kbdead','eq_kettlebell','backext'].includes(k));
  if(focus==='chest') gyms[gym].absent.push('cableflylow','cablefly','cablebartri','overheadtri','hammercurl','cablecurl','facepull','dblateral');
  if(material==='calf-absent') gyms[gym].absent.push('seatedcalf');
@@ -54,7 +54,7 @@ with sync_playwright() as p:
  assert page.evaluate("f=>d.program.frequency===f && d.program.completed===0 && !d.history.length",frequency)
  matrix=page.evaluate("""()=>Object.fromEntries(['press','dbpress','cablepress','strideWallPush','pushup','pushupknee','pushupincline','rdl','kbdead','backext','strideHinge','ham','lyingham','row','trxrow','lat','leg','kbgoblet','stepup','hip','calf','seatedcalf','pal','plank'].map(k=>[k,{active:!!E[k],eligible:safeAvailable(k),confirmed:exercisePresent(k),pattern:movementPatterns[k]||null,media:strideMannequinEntry(k)?.images?.length||0,gear:equipmentDeps[k]||[],credits:muscleCredits(k)}]))""")
  print(json.dumps({'matrix':matrix,'focus':focus,'level':level,'material':material,'frequency':frequency},ensure_ascii=False),flush=True)
- if material=='hinge-known':
+ if material in ('hinge-known','hinge-absent','hinge-presumed','restricted'):
   page.evaluate("""()=>{
    const gym=d.gym,k='kbdead';
    for(const day of [12,9]){
@@ -90,7 +90,9 @@ with sync_playwright() as p:
     # Source exercise was trained at 20 kg; do not copy it to a new station.
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
    if st['k']=='dbpress' and page.evaluate('d.active.s===0'): assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
-   kg.fill('9' if st['k']=='dbpress' else ('12' if advanced else '20'))
+   if st['k']=='kbdead' and page.evaluate('d.active.s===0'):
+    assert kg.input_value() not in ('20','20.0'),kg.input_value()
+   kg.fill('10' if st['k']=='kbdead' else ('9' if st['k']=='dbpress' else ('12' if advanced else '20')))
    goal=page.evaluate("()=>{const a=d.active;return a.prescription[a.plan[a.i]].cycleTarget||null}")
    if goal and goal['action']=='reps' and goal['slot']==page.evaluate('d.active.s+1'):
     assert int(page.locator('#reps').input_value())==goal['target'],(goal,st)
@@ -119,6 +121,10 @@ with sync_playwright() as p:
    const usual=strideQaOrdinaryChoice(advised,target,p);
    return usual ? strideRouteOrdered(usual,strideRouteProgramKey(p,target),strideRouteFull(usual)) : advised;
   }''')
+  if desired.get('kind')=='lowerB':
+   gate=page.evaluate("""()=>({completed:d.program.completed,gym:gymName(),remainingDays:d.program.strideWeekdays,events:(d.history||[]).map(x=>({kind:x.sessionKind,n:x.sessionNumber,c:x.closureKind,end:x.end,once:x.once,gym:x.gym,health:strideHistoryHealthSignal(x),detail:x.logs?.slice(0,2)})),
+    counts:strideGymTargetWeeklyCounts(d.program,Date.now()),caps:['hamstrings','glutes'].map(m=>goalCap(d.program,m)),intro:d.program.strideWeekStrategy,fatigue:hardFatigue(Date.now()),health:strideRecentHealthSignal(Date.now()),ready:readinessState(Date.now()).factor})""")
+   print(json.dumps({'probe':gate,'case':material,'variant':candidate},ensure_ascii=False),flush=True)
   estimate=page.evaluate("([s,t])=>strideEstimateTarget(s,t)",[desired,minutes])
   labels=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
   shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()

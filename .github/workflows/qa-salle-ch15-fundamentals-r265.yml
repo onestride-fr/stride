@@ -12,21 +12,41 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Build exact stock and run existing safety rules
+      - name: Build exact stock and candidate and run existing safety rules
         run: |
+          mkdir -p /tmp/ch15-stock
+          git fetch --no-tags --depth=1 origin aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          git archive aa755d1f867e1552e5397082cbdd9b6f91a4ae11 demo2 | tar -xf - -C /tmp/ch15-stock
+          S=/tmp/ch15-stock/demo2
+          cp "$S/index.html" /tmp/stock.html
+          cp "$S/sw.js" /tmp/stock-sw.js
+          python3 ops/build-stride-demo-catalogue.py "$S"
+          mv /tmp/stock.html "$S/index.html"
+          mv /tmp/stock-sw.js "$S/sw.js"
           cp demo2/index.html /tmp/exact.html
           cp demo2/sw.js /tmp/exact-sw.js
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           mv /tmp/exact.html demo2/index.html
           mv /tmp/exact-sw.js demo2/sw.js
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
-      - name: Native catalogue/profiles and two training weeks
+      - name: Native matched positive and guards
         run: |
+          set -euo pipefail
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           F=ops/qa/salle-ch15-fundamentals-r265/coverage.py
-          .venv/bin/python "$F" demo2 balanced 0 2 hinge-known 90 4 "" advanced
-          .venv/bin/python "$F" demo2 balanced 0 2 hinge-known 60 4 "" regular
-          .venv/bin/python "$F" demo2 chest 0 1 hinge-presumed 45 3 "" beginner
-          .venv/bin/python "$F" demo2 back 0 1 restricted 60 3 "" regular
+          for case in hinge-known hinge-unpracticed hinge-presumed hinge-absent restricted budget-tight; do
+            weeks=1
+            mins=60
+            level=regular
+            material="$case"
+            if test "$case" = hinge-known; then weeks=2; fi
+            if test "$case" = budget-tight; then mins=90; level=advanced; material=hinge-known; fi
+            for ver in stock candidate; do
+              dir=demo2; flag=1
+              if test "$ver" = stock; then dir=/tmp/ch15-stock/demo2; flag=0; fi
+              .venv/bin/python "$F" "$dir" balanced "$flag" "$weeks" "$material" "$mins" 4 "" "$level" | tee "/tmp/$case-$ver.jsonl"
+            done
+          done
+          python3 ops/qa/salle-ch15-fundamentals-r265/compare.py
