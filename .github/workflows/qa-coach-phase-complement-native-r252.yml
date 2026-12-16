@@ -1,0 +1,31 @@
+name: Coach Salle — phases et compléments r252 QA
+on:
+  push:
+    branches: [qa/coach-phase-complement-native-r252]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        duration: [75, 90]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.199 r252'
+          D="demo2/tests/experiments/phase-complement-native-r252/"
+          node "$D/stage.cjs" demo2/index.html
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          python3 -m pip install --disable-pip-version-check playwright==1.53.0
+          for mode in stock variant; do
+            STRIDE_CHROMIUM="$(command -v google-chrome)" python3 "$D/native.py" demo2 glutes "$mode" "${{ matrix.duration }}" >"$mode.log" 2>&1 || { tail -30 "$mode.log"; exit 1; }
+            cat "$mode.log"
+          done
+          python3 "$D/compare.py"
