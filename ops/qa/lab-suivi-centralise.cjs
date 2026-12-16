@@ -19,6 +19,11 @@ const assert=require('node:assert/strict');
    assert(await root.evaluate(e=>e.scrollWidth<=e.clientWidth+1),key+' overflow');
    if(count===37){
     assert(await root.getByText('68 %',{exact:true}).first().isVisible());
+    assert.equal(await root.locator('.project-coach-tick').count(),114);
+    assert.equal(await root.locator('.project-coach-tick[data-morning]').count(),38);
+    assert.equal(await root.getByText('Stable depuis ce matin',{exact:true}).count(),38);
+    assert(await first.getByText('Historique de la jauge',{exact:true}).isVisible());
+    assert.equal(await root.locator('.project-coach-tick[data-morning]').first().evaluate(e=>e.style.getPropertyValue('--pos')),'68%');
     await root.getByRole('button',{name:'Priorité Salle'}).click();assert.equal(await root.locator('details:visible').count(),11);
     await root.getByRole('button',{name:'Tous les chapitres'}).click();assert.equal(await root.locator('details:visible').count(),37);
     assert(await root.getByRole('heading',{name:'Nouveaux développements du Coach 2.0'}).isVisible());
