@@ -27,6 +27,28 @@ const tests=[
  ["Je peux m’entraîner du lundi au vendredi. Mercredi pas possible.",'clarify',[]],
  ["Je peux m’entraîner du lundi au vendredi. Mercredi impossible.",'clarify',[]],
  ["Je peux m’entraîner du lundi au vendredi. Pas possible mercredi.",'clarify',[]],
+ ["Mercredi pas dispo.","clarify",[]],
+ ["Pas mercredi.","clarify",[]],
+ ["Mercredi non.","clarify",[]],
+ ["Mercredi ou jeudi.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Mercredi pas dispo.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Pas mercredi.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Mercredi non.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Mercredi ou jeudi.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. En fait, mercredi, non.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Pas dispo mercredi.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Mercredi je peux pas.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Pas mercredi ni jeudi.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Mercredi et jeudi non.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Mercredi ou jeudi selon les semaines.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Mercredi indispo.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Ni mercredi ni jeudi.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Finalement, mercredi pas dispo.","clarify",[]],
+ ["Je peux m’entraîner du lundi au vendredi. Je joue au padel mercredi ou jeudi.","explicit",[1,2,3,4,5]],
+ ["Je peux m’entraîner du lundi au vendredi. Je travaille le mercredi.","explicit",[1,2,3,4,5]],
+ ["Je suis disponible mercredi et jeudi en salle.","explicit",[3,4]],
+ ["Je veux travailler le dos.","not_stated",[]],
+ ["Mercredi ou jeudi selon les semaines.","not_stated",[]],
 ];
 for(const [s,status,days] of tests)assert.deepEqual(parse(s),{status,days},s);
 const names=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'], ids=[1,2,3,4,5,6,0];
@@ -36,6 +58,18 @@ for(let a=0;a<7;a++)for(let b=0;b<7;b++){
 }
 assert.equal(estimateLocalDay(new Date(2026,0,9),1,[1,2,3,4,5]).getDay(),1);
 const a=fs.readFileSync('demo2/index.html','utf8'),b=fs.readFileSync('demo2/sw.js','utf8');
-assert(a.includes('stride-coach-weekdays.js?v=2')&&b.includes('stride-coach-weekdays.js?v=2'));
-assert(!a.includes('stride-coach-weekdays.js?v=1')&&!b.includes('stride-coach-weekdays.js?v=1'));
-console.log('77 assertions : 26 formulations, 49 plages, 1 date suivante, 1 contrôle de versions.');
+assert(a.includes('stride-coach-weekdays.js?v=3')&&b.includes('stride-coach-weekdays.js?v=3'));
+for(const version of [1,2])assert(!a.includes('stride-coach-weekdays.js?v='+version)&&!b.includes('stride-coach-weekdays.js?v='+version));
+console.log('99 assertions : 48 formulations, 49 plages, 1 date suivante, 1 contrôle de versions.');
+
+const {execFileSync}=require('node:child_process');
+const output=execFileSync('git',['show','e657a1f77541da6b12f26864163282fccdcfd8cb:demo2/stride-coach-weekdays.js'],{encoding:'utf8'});
+const oldModule={exports:{}};
+new Function('module',output)(oldModule);
+for(const tail of ["Mercredi pas dispo.","Pas mercredi.","Mercredi non.","Mercredi ou jeudi."]){
+ const input='Je peux m’entraîner du lundi au vendredi. '+tail;
+ const before=oldModule.exports.parseWorkoutDays(input),after=parse(input);
+ assert.deepEqual(before,{status:'explicit',days:[1,2,3,4,5]});
+ assert.deepEqual(after,{status:'clarify',days:[]});
+ console.log(JSON.stringify({before,after,input}));
+}

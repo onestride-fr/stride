@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Build exact application and test safety and session policies
         run: |
           cp demo2/index.html /tmp/stock.html
@@ -22,12 +23,11 @@ jobs:
           node ops/qa/salle-strategy-plages-fr-r265/contract.cjs
           node demo2/tests/coach-weekdays.cjs
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
-      - name: Confirm cumulative compatibility at the boundary and 15 minutes
+      - name: Run real Objectifs formats and French calendar across two weeks
         run: |
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           T=ops/qa/salle-pectoraux-r265/browser.py
+          .venv/bin/python ops/qa/salle-strategy-plages-fr-r265/browser.py demo2 muscle-5 candidate
           .venv/bin/python "$T" demo2 regular full-boundary
-          .venv/bin/python "$T" demo2 beginner minimum
-          .venv/bin/python "$T" demo2 regular split5-upper

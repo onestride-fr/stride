@@ -150,5 +150,9 @@
   [
     "function sessionName(p,i){if(sessionKind(p,i)==='lowerA'",
     "function sessionName(p,i){\n const slot={...p,completed:i};\n if(strideProgramLayout(slot)==='ppl6'&&p.frequency===6&&!p.trial&&!p.onceKind&&!strideAtHome()&&!strideJunior()){\n  const k=sessionKind(slot,i),letter=i%6<3?'A':'B';\n  const label={push:'Poussées',pull:'Tirages',lowerSplit:'Jambes'}[k];\n  if(label)return label+' '+letter;\n }\n if(sessionKind(p,i)==='lowerA'"
+  ],
+  [
+    "stride-coach-weekdays.js?v=2",
+    "stride-coach-weekdays.js?v=3"
   ]
 ]
