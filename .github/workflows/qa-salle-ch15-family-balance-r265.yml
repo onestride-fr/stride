@@ -1,7 +1,6 @@
 name: Coach CH15 all movement families native baseline
 on:
-  push:
-    branches: [coach/salle-ch15-family-balance-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
