@@ -65,6 +65,7 @@ with sync_playwright() as p:
   choice={'full-new':'fullbody','full2':'fullbody','upper-new':'upperlower','ppl6':'ppl6','conflict':'ppl6','split5':'prioritysplit','split6':'prioritysplit'}[variant]
   pr=choose_layout(choice)
   assert 'Semaine 1' in pr.inner_text() and pr.locator(':scope > details').count()==freq
+  if variant=='ppl6':assert 'Poussées A' in pr.inner_text() and 'Poussées B' in pr.inner_text()
   print(json.dumps({'variant':variant,'creationPreview':pr.locator(':scope > details > summary').all_text_contents()},ensure_ascii=False),flush=True)
  page.get_by_role('button',name='Créer mon programme personnalisé').click()
  page.wait_for_function('!!d.program')
@@ -230,9 +231,10 @@ with sync_playwright() as p:
  if variant=='ppl6':
   for w in range(2):
    for i in range(3):
-    a,b=lifted[w*6+i],lifted[w*6+i+3]
-    assert a[1]==b[1] and set(a[2])!=set(b[2]),(w,i,a,b)
-    assert any(k in b[2] and m is not None for k,m in a[3].items()),(w,i,a,b)
+    a,second=lifted[w*6+i],lifted[w*6+i+3]
+    first_lifts={k for k,m in a[3].items() if m is not None}
+    second_lifts={k for k,m in second[3].items() if m is not None}
+    assert a[1]==second[1] and first_lifts!=second_lifts and first_lifts&second_lifts,(w,i,a,second)
  assert resumed==1 and (variant=='conflict' or closed+skipped==freq*2 or (variant=='minimum' and not expected['valid']))
  print(json.dumps({'level':level,'variant':variant,'naturalClosures':closed,'optionalSkipped':skipped,'reloadedActive':resumed,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()}),flush=True)
 

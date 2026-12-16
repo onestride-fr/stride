@@ -2500,7 +2500,14 @@ function stridePassRecovery(p,i,owner){
  show('journey');
  return true;
 }
-function sessionName(p,i){if(sessionKind(p,i)==='lowerA'&&strideProgramLayout({...p,completed:i})==='gymcardio')return 'Jambes et cardio';return {recovery:'Récupération active',mobility:'Mobilité douce',lowerFocus:'Bas du corps · Rappel avec un peu de haut',lowerSplit:'Jambes · Quadriceps, arrière des cuisses et mollets',lowerA:'Lower Body A · Fessiers et ischio-jambiers',lowerB:'Lower Body B · Fessiers et quadriceps',upperA:'Upper Body A · Haut du corps',upperB:'Upper Body B · Haut du corps',push:'Push · Pectoraux, épaules, triceps',pull:'Pull · Dos et biceps',fullA:'Full Body A',fullB:'Full Body B',endurance:'Endurance cardio',combined:'Renforcement et endurance'}[sessionKind(p,i)]}
+function sessionName(p,i){
+ const slot={...p,completed:i};
+ if(strideProgramLayout(slot)==='ppl6'&&p.frequency===6&&!p.trial&&!p.onceKind&&!strideAtHome()&&!strideJunior()){
+  const k=sessionKind(slot,i),letter=i%6<3?'A':'B';
+  const label={push:'Poussées',pull:'Tirages',lowerSplit:'Jambes'}[k];
+  if(label)return label+' '+letter;
+ }
+ if(sessionKind(p,i)==='lowerA'&&strideProgramLayout({...p,completed:i})==='gymcardio')return 'Jambes et cardio';return {recovery:'Récupération active',mobility:'Mobilité douce',lowerFocus:'Bas du corps · Rappel avec un peu de haut',lowerSplit:'Jambes · Quadriceps, arrière des cuisses et mollets',lowerA:'Lower Body A · Fessiers et ischio-jambiers',lowerB:'Lower Body B · Fessiers et quadriceps',upperA:'Upper Body A · Haut du corps',upperB:'Upper Body B · Haut du corps',push:'Push · Pectoraux, épaules, triceps',pull:'Pull · Dos et biceps',fullA:'Full Body A',fullB:'Full Body B',endurance:'Endurance cardio',combined:'Renforcement et endurance'}[sessionKind(p,i)]}
 const restrictedPatterns={knee:['squat','kneeExt','kneeFlex'],hinge:['hinge','hipExt'],overhead:['pushV','pullV','pullover'],push:['pushH','incline','fly','pushV'],pull:['pullH','pullV','pullover'],trunk:['core','antiRotate','crunch','hinge']};
 // A movement can load a restricted area even when its primary target is elsewhere.
 const strideUpperBearingCore=new Set(['plank','sideplank','bird','strideCorePlay','strideCorePlay-2','farmcarry','pal']);

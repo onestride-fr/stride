@@ -146,5 +146,9 @@
   [
     " const second={push:['press','incline','lateral','tri','shoulder','pec'],\n  pull:['row','lat','rear','pullover','curl'],lowerSplit:['leg','hip','ham','legext','calf','dead']}[kind];",
     " const confirmed=(extra,ordinary)=>exercisePresent(extra)&&safeAvailable(extra)?extra:ordinary;\n const second={push:['press','incline',confirmed('overheadtri','tri'),'lateral','shoulder'],\n  pull:['row','lat',confirmed('facepull','rear'),confirmed('preacher','curl'),'pullover'],\n  lowerSplit:['leg','hip',confirmed('lyingham','ham'),'legext','calf','dead']}[kind];"
+  ],
+  [
+    "function sessionName(p,i){if(sessionKind(p,i)==='lowerA'",
+    "function sessionName(p,i){\n const slot={...p,completed:i};\n if(strideProgramLayout(slot)==='ppl6'&&p.frequency===6&&!p.trial&&!p.onceKind&&!strideAtHome()&&!strideJunior()){\n  const k=sessionKind(slot,i),letter=i%6<3?'A':'B';\n  const label={push:'Poussées',pull:'Tirages',lowerSplit:'Jambes'}[k];\n  if(label)return label+' '+letter;\n }\n if(sessionKind(p,i)==='lowerA'"
   ]
 ]
