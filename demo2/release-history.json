@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.207",
+  "currentVersion": "1.0.208",
   "entries": [
+    {
+      "version": "1.0.208",
+      "displayVersion": "1.0.208",
+      "summary": [
+        "Fin de séance : suppression des quotas d’ajouts sportifs et des regroupements de variantes ; cinq choix sélectionnables, ajouts successifs.",
+        "Hors programme : filtre direct par catégorie du catalogue ; matériel et sécurité conservés. Les ajouts n’altèrent pas le programme de référence.",
+        "Le plafond technique de 80 entrées de sauvegarde reste en place ; aucun plafond sportif de trois ou cinq ajouts."
+      ]
+    },
     {
       "version": "1.0.207",
       "displayVersion": "1.0.207",

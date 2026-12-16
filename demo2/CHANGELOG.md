@@ -4,6 +4,12 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.208
+
+- Fin de séance : suppression des quotas d’ajouts sportifs et des regroupements de variantes ; cinq choix sélectionnables, ajouts successifs.
+- Hors programme : filtre direct par catégorie du catalogue ; matériel et sécurité conservés. Les ajouts n’altèrent pas le programme de référence.
+- Le plafond technique de 80 entrées de sauvegarde reste en place ; aucun plafond sportif de trois ou cinq ajouts.
+
 ## V1.0.207
 
 - Fin de séance : message de série supplémentaire simplifié, cinq propositions d’exercices au maximum, priorité aux muscles travaillés puis aux objectifs du programme.
