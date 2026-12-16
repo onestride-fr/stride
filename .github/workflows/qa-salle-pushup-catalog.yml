@@ -1,0 +1,29 @@
+name: Salle r264 — vérification native catalogue Pompes
+on:
+  push:
+    branches: [qa/salle-pushup-catalog-ch14-r264]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(cat demo2/BUILD_REVISION)" = r264
+          test "$(git hash-object demo2/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          "$STRIDE_CHROMIUM" --version
+          qa=ops/qa/coach-salle-pushup-catalog.py
+          for exp in new familiar; do
+           for material in confirmed absent; do
+            .venv/bin/python "$qa" demo2 chest "$exp" 2 "$material" 60 lowrow normal
+           done
+          done
+          .venv/bin/python "$qa" demo2 chest familiar 2 confirmed 60 lowrow normal restricted
