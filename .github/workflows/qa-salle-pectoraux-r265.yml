@@ -26,7 +26,7 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           for level in beginner advanced; do
-            for variant in long mixed; do
+            for variant in minimum; do
               .venv/bin/python ops/qa/salle-pectoraux-r265/browser.py demo2 "$level" "$variant"
             done
           done

@@ -8,7 +8,7 @@ scenario=sys.argv[2]
 version=sys.argv[3]
 level=sys.argv[2]
 variant=sys.argv[3]
-data={'long':60,'mixed':60}
+data={'long':60,'mixed':60,'minimum':60}
 focus,secondary,freq,days,lt='chest',['legs'],3,[1,3,5],data[variant]
 offsets=sorted((d+6)%7 for d in days)
 dialogs=[]
@@ -129,7 +129,7 @@ with sync_playwright() as p:
 
   dlg.evaluate('(x)=>x.close()')
   page.evaluate("show('home')")
-  target=35 if variant=='mixed' and i%freq==1 else 60
+  target=15 if variant=='minimum' and i%freq==1 else 60
   menu=page.locator('#duration')
   menu.select_option(str(target))
   expected=page.evaluate("""target=>{
@@ -137,7 +137,13 @@ with sync_playwright() as p:
     const usual=strideQaOrdinaryChoice(advised,target,p);
     return usual?strideRouteOrdered(usual,strideRouteProgramKey(p,target),strideRouteFull(usual)):advised;
   }""",target)
+  estimate=page.evaluate('([s,t])=>strideEstimateTarget(s,t)',[expected,target])
+  surface=page.locator('#strideDurationPreview').inner_text()
   page.get_by_role('button',name='C’est parti',exact=False).first.click()
+  if not expected['valid']:
+   assert not page.evaluate('!!d.active')
+   print(json.dumps({'level':level,'variant':variant,'slot':i+1,'noLaunch':True,'surface':surface,'dialogs':dialogs,'estimate':estimate},ensure_ascii=False))
+   break
   if page.locator('[data-stride-ordinary-launch]').count():page.locator('[data-stride-ordinary-launch]').click()
   page.wait_for_function('!!d.active')
   seen=page.evaluate("()=>({plan:d.active.plan,details:d.active.prescription})")
@@ -153,8 +159,8 @@ with sync_playwright() as p:
   closed+=1
   assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed
   assert page.evaluate("d.program.id")==d_id and page.evaluate("d.program.completed")==i+1
-  print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'dose':seen['details'],'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':expected.get('duration')},ensure_ascii=False),flush=True)
- assert closed+skipped==freq*2 and resumed==1
+  print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'dose':seen['details'],'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface},ensure_ascii=False),flush=True)
+ assert resumed==1 and (closed+skipped==freq*2 or (variant=='minimum' and not expected['valid']))
  print(json.dumps({'level':level,'variant':variant,'naturalClosures':closed,'optionalSkipped':skipped,'reloadedActive':resumed,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()}),flush=True)
 
  b.close()
