@@ -1,0 +1,30 @@
+name: QA native r253 recovery observer
+on:
+  push:
+    branches: [coach/qa-r253-prospective-rest]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Measure the r253 rest UI without persisting samples
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.200 r253'
+          test "$(git hash-object demo2/index.html)" = 6385dad4a49df86b965204da76610f79c33f8fd7
+          test "$(git hash-object demo2/sw.js)" = 887d6d35b7bbc01ffc30bc7e7803bfebaea7c731
+          F="demo2/tests/experiments/r253-anchor-provenance"
+          node --test "$F/evidence.test.cjs"
+          node --test "$F/recovery-observer.test.cjs"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          python3 "$F/instrument-observer.py" demo2/index.html
+          for mode in normal quick; do
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$F/capture-observer.py" demo2 chest "$mode" > "$mode.log" 2>&1 || { tail -15 "$mode.log"; exit 1; }
+          done
+          grep observations normal.log quick.log
