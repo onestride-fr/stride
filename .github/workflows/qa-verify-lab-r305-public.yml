@@ -1,0 +1,36 @@
+name: Vérifier Lab 1.92.305 public
+on:
+  push:
+    branches: [qa/verify-lab-r305-public]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 42c32b19471301f8c1eae0dba62b503f687a38a8
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          root=https://onestride-fr.github.io/stride
+          q=lab305-${GITHUB_RUN_ID}
+          for n in {1..27}; do
+            v=$(curl -fsS --max-time 8 "$root/BUILD.txt?$q-$n" || true)
+            if [[ "$v" == "42c32b19471301f8c1eae0dba62b503f687a38a8" ]]; then break; fi
+            sleep 7
+          done
+          test "$v" = "42c32b19471301f8c1eae0dba62b503f687a38a8"
+          mkdir -p /tmp/lab-pub
+          for f in index.html lab-shell.js exercise-images/review.js exercise-images/rose-f-stepup-floor-r2.webp quality-reliability/progress.json; do
+            curl -fsS --max-time 12 "$root/animation-lab/$f?$q" -o /tmp/lab-pub/resource
+            cmp "animation-lab/$f" /tmp/lab-pub/resource
+            sha256sum "animation-lab/$f"
+          done
+          grep -Fq 'application-version" content="1.92.305"' animation-lab/index.html
+          grep -Fq '"playSequence":[3,0,1,0,3,2,1,2]' animation-lab/exercise-images/review.js
+          test "$(curl -fsS --max-time 12 "$root/demo2/VERSION?$q")" = 1.0.199
+          test "$(curl -fsS --max-time 12 "$root/demo2/BUILD_REVISION?$q")" = r252
+          test "$(curl -fsS --max-time 12 "$root/BUILD.txt")" = "42c32b19471301f8c1eae0dba62b503f687a38a8"
