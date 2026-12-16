@@ -1,0 +1,32 @@
+name: Guide Salle - actualisation sans rechargement
+on:
+  push:
+    branches: [qa/salle-guide-actualisation-r265]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - name: Rejouer le même Guide natif avant et après
+        run: |
+          set -euo pipefail
+          test "$(git diff --name-only d0f4d997580efefc77729410f699080b1b9c9299 e6d1f8953b8d7f085f79104eff005de4756d526b)" = demo2/index.html
+          mkdir /tmp/guide-stock
+          cp -a demo2/. /tmp/guide-stock/
+          git show d0f4d997580efefc77729410f699080b1b9c9299:demo2/index.html > /tmp/guide-stock/index.html
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          if .venv/bin/python ops/qa/salle-guide-refresh-r265.py /tmp/guide-stock arms 1 6 plateau >/tmp/guide-before 2>&1; then
+            echo "Le témoin aurait dû exposer le conseil périmé"; exit 1
+          fi
+          tail -20 /tmp/guide-before
+          grep -q '^AssertionError: GUIDE_CACHED$' /tmp/guide-before
+          .venv/bin/python ops/qa/salle-guide-refresh-r265.py demo2 arms 1 6 plateau | tee /tmp/guide-after
+          grep -q '^GUIDE_FRESH_WITHOUT_MUTATION$' /tmp/guide-after
