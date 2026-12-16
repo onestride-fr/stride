@@ -628,7 +628,7 @@ const variants={
  'gold-h:backext':{"file":"gold-h-backext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Extension du dos : pieds calés et banc immobile."},
  'gold-h:dead':{"file":"gold-h-dead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dead bug : bras et jambe opposés, avec retour au centre.","oppositeFile":"gold-h-dead-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
  'gold-h:strideCorePlay-2':{"file":"gold-h-strideCorePlay-2-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Gainage Bird dog : garder le regard vers le tapis et alterner les deux côtés.","oppositeFile":"gold-h-strideCorePlay-2-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
- 'gold-h:bird':{"file":"gold-h-bird-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bird dog : retour au centre, puis bras et jambe opposés.","oppositeFile":"gold-h-bird-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'gold-h:bird':{"file":"gold-h-bird-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Bird dog : retour au centre, puis bras et jambe opposés.","oppositeFile":"gold-h-strideCorePlay-2-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
  'gold-h:calf':{"file":"gold-h-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout : appui sur la pointe des pieds et descente contrôlée."},
  'gold-h:hack':{"file":"gold-h-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hack squat : appuis stables et chariot guidé sur les rails."},
  'gold-h:leg':{"file":"gold-h-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Presse à cuisses : pieds stables, plateau mobile sur les rails."},
