@@ -42,3 +42,5 @@ jobs:
           sha256sum stage-new/demo2/{index.html,sw.js,VERSION,BUILD_REVISION,stride-session-ui.css,stride-session-ui.js}
 
 # Do not publish from this ref.
+
+# QA-only ref, no deployment.
