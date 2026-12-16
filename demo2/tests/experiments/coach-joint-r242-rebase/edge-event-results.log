@@ -1,0 +1,7 @@
+303d8e2f052e9fc39a40cda3baba9cbd64950ef9b373dbf9334a626669e39f00  demo2/index.html
+{"scopeControls": {"frequency2": true, "force": true, "unmutated": true}}
+{"focus": "glutes", "gear": "stock", "virtualDevice": "Chromium143", "naturalClosures": 15, "sha": "303d8e2f052e9fc39a40cda3baba9cbd64950ef9b373dbf9334a626669e39f00"}
+{"scopeControls": {"frequency2": true, "force": true, "unmutated": true}}
+{"focus": "glutes", "gear": "edge", "virtualDevice": "Chromium143", "naturalClosures": 15, "sha": "303d8e2f052e9fc39a40cda3baba9cbd64950ef9b373dbf9334a626669e39f00"}
+{"mode": "stock.log", "upperSessions": [{"session": 2, "peakAboveStock": {}}, {"session": 5, "peakAboveStock": {}}, {"session": 8, "peakAboveStock": {}}, {"session": 11, "peakAboveStock": {}}, {"session": 14, "peakAboveStock": {}}], "events": 212}
+{"mode": "edge.log", "upperSessions": [{"session": 2, "peakAboveStock": {}}, {"session": 5, "peakAboveStock": {}}, {"session": 8, "peakAboveStock": {}}, {"session": 11, "peakAboveStock": {"back": [9, 8]}}, {"session": 14, "peakAboveStock": {}}], "events": 235}
