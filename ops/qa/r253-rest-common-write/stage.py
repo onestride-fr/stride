@@ -87,3 +87,37 @@ one("clearInterval(tick);a.partial=true;a.stoppedAt=Date.now();a.rest=0;captureI
  else{stop(a);save();}
  clearInterval(tick);render();finish()}function strideMayAdvancePartial""")
 file.write_text(s)
+
+
+# External UI path still visible at an inter-exercise rest.
+asset=file.with_name('stride-session-ui.js'); s=asset.read_text()
+one(""" const u=a.busyUndo,undo=returnNow&&u===originalUndo&&strideCanUndoBusy(a,k);
+ if(undo){
+  a.plan.splice(u.i,2,k);a.plan.splice(u.j,0,u.next);
+  if(u.nextPending!==undefined){a.pendingSets??={};a.pendingSets[u.next]=u.nextPending;}
+  const n=a.skipEvents?.findLastIndex(x=>x.k===k&&x.reason==='occupied'&&x.date===u.date)??-1;
+  if(n>=0)a.skipEvents.splice(n,1);
+  if(!u.wasDeferred)a.deferred=(a.deferred||[]).filter(x=>x!==k);
+  resumeDeferred(a);
+ }
+ if(undo&&u.attemptBefore!==undefined)a.occupiedAttemptAt[k]=u.attemptBefore;
+ else delete a.occupiedAttemptAt[k];
+ if(u?.k===k)delete a.busyUndo;
+ save();""",
+""" const u=a.busyUndo,undo=returnNow&&u===originalUndo&&strideCanUndoBusy(a,k);
+ const apply=draft=>{
+  if(undo){
+   draft.plan.splice(u.i,2,k);draft.plan.splice(u.j,0,u.next);
+   if(u.nextPending!==undefined){draft.pendingSets??={};draft.pendingSets[u.next]=u.nextPending;}
+   const n=draft.skipEvents?.findLastIndex(x=>x.k===k&&x.reason==='occupied'&&x.date===u.date)??-1;
+   if(n>=0)draft.skipEvents.splice(n,1);
+   if(!u.wasDeferred)draft.deferred=(draft.deferred||[]).filter(x=>x!==k);
+   resumeDeferred(draft);
+  }
+  if(undo&&u.attemptBefore!==undefined)draft.occupiedAttemptAt[k]=u.attemptBefore;
+  else delete draft.occupiedAttemptAt[k];
+  if(u?.k===k)delete draft.busyUndo;
+ };
+ if(a.rest>0){if(!strideCommitRecoveryEdit(a,apply))return;}
+ else{apply(a);save();}""")
+asset.write_text(s)

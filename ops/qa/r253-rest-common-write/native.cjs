@@ -30,12 +30,56 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
  const base='http://127.0.0.1:'+srv.address().port+'/';
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
- try{for(const [scenario,w,h] of [['other-add',390,844],['other-series',844,390],['normal',390,844],...(mode==='candidate'?[['other-extra-choice',390,844],['quota',390,844],['legacy-expiry',390,844],['legacy-conflict',390,844]]:[])]){
+ try{for(const [scenario,w,h] of [['other-add',390,844],['other-series',844,390],['normal',390,844],...(mode==='candidate'?[['other-extra-choice',390,844],['quota',390,844],['legacy-expiry',390,844],['legacy-conflict',390,844],['legacy-migration',390,844],['machine-conflict',390,844],['machine-normal',390,844]]:[])]){
   const ctx=await browser.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true,locale:'fr-FR',serviceWorkers:'block'});
   const errors=[];await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   const pg=await ctx.newPage();pg.on('pageerror',e=>errors.push(String(e)));
   await pg.goto(base);await pg.waitForFunction(()=>typeof strideOpenRestInsert==='function');pg.on('dialog',d=>d.accept());
-  const orig=await seed(pg,scenario.startsWith('legacy-')?scenario:'');assert(orig.keys.length>=2,JSON.stringify(orig));
+  const orig=await seed(pg,['legacy-conflict','legacy-expiry'].includes(scenario)?scenario:'');assert(orig.keys.length>=2,JSON.stringify(orig));
+  if(scenario==='legacy-migration'){
+   await pg.evaluate(()=>{
+    localStorage.setItem(legacyStorageKey+'-profiles',localStorage.getItem(profileKey));
+    localStorage.setItem(legacyStorageKey+'-gyms',localStorage.getItem(gymKey));
+    localStorage.removeItem(profileKey);localStorage.removeItem(gymKey);localStorage.removeItem(strideStorageKey+'-migration-complete');
+   });
+   await pg.reload();await pg.waitForFunction(()=>!!d.active);
+   assert(await pg.evaluate(()=>localStorage.getItem(strideStorageKey+'-migration-complete')==='1'&&key===strideStorageKey));
+   await pg.getByRole('button',{name:/Reprendre l’exercice|Reprendre →/}).first().tap();
+   const pk=await prepare(pg,2);await pk.confirm.tap();await pk.dialog.waitFor({state:'detached'});
+   const recovered=await newState(pg);assert.deepEqual(recovered.a.strideRestInserted,orig.keys.slice(0,2));
+   assert.equal(recovered.a.rest,orig.rest);assert.equal(recovered.a.logs.length,1);
+   await pg.reload();await pg.waitForFunction(()=>!!d.active);assert.deepEqual((await newState(pg)).a.strideRestInserted,recovered.a.strideRestInserted);
+   console.log(JSON.stringify({mode,scenario,nativeLegacyKeyMigrated:true,normalInsert:true,historyPreserved:true}));
+   assert.deepEqual(errors,[]);await ctx.close();continue;
+  }
+  if(scenario.startsWith('machine-')){
+   await pg.evaluate(()=>{
+    const a=d.active;a.i=1;a.s=0;a.logs.push({...a.logs[0],setNumber:2,kg:22});
+    a.deferred=['ham'];a.pendingSets={ham:0};a.occupiedAttemptAt={ham:a.start};
+    save();show('train');
+   });
+   if(scenario==='machine-conflict'){
+    const fresh=await ctx.newPage();fresh.on('pageerror',e=>errors.push(String(e)));await fresh.goto(base);await fresh.waitForFunction(()=>!!d.active);await fresh.evaluate(()=>show('train'));
+    await fresh.getByRole('button',{name:'Reprendre maintenant',exact:true}).tap();await fresh.locator('#kg').fill('37');await fresh.locator('#reps').fill('10');
+    await fresh.locator('#strideWorkSetAction').tap();await fresh.waitForFunction(()=>d.active.logs.length===3&&d.active.rest>0);
+   }
+   await pg.bringToFront();
+   const beforeMachine=await newState(pg);
+   await pg.getByRole('button',{name:'Machine libérée',exact:true}).tap();
+   await pg.getByRole('button',{name:/Garder l’exercice en cours/}).tap();
+   const afterMachine=await newState(pg);
+   if(scenario==='machine-conflict'){
+    assert.equal(afterMachine.raw,beforeMachine.raw);assert.equal(afterMachine.a.logs.length,3);
+    assert.match(await pg.locator('[data-stride-recovery-write-status]').textContent(),/autre onglet/);
+   }else{
+    assert.equal(afterMachine.a.logs.length,2);assert.equal(afterMachine.a.rest,orig.rest);
+    assert.equal(afterMachine.a.occupiedAttemptAt.ham,undefined);assert.deepEqual(afterMachine.a.pendingSets,beforeMachine.a.pendingSets);
+   }
+   assert.deepEqual(afterMachine.history,beforeMachine.history);assert.deepEqual(afterMachine.other,beforeMachine.other);
+   await pg.reload();await pg.waitForFunction(()=>!!d.active);assert.deepEqual((await newState(pg)).a.logs,afterMachine.a.logs);
+   console.log(JSON.stringify({mode,scenario,updatedOtherPreserved:beforeMachine.a.logs.length===afterMachine.a.logs.length,successOrRefusal:scenario.endsWith('conflict')?'refusal':'success'}));
+   assert.deepEqual(errors,[]);await ctx.close();continue;
+  }
   if(scenario==='legacy-expiry'){
    await pg.waitForFunction(()=>d.active?.rest===0,undefined,{timeout:8000});
    const v=await newState(pg);assert.equal(v.a.rest,0);assert.equal(v.a.logs.length,1);assert.equal(v.history.length,0);
