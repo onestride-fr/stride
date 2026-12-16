@@ -17,9 +17,9 @@
   };
   const modules = [
     { key:'accueil', label:'Accueil du Lab', panel:'labDashboard' },
-    { key:'projet-coach', label:'Projet Coach', panel:'labProjectCoach', load:()=>import('./project-coach/workshop.js?v=4') },
-    { key:'qualite-fiabilite', label:'Qualité et fiabilité', panel:'labQualityReliability', load:()=>import('./quality-reliability/workshop.js?v=1') },
-    { key:'personnalisation-partage', label:'Personnalisation et partage', panel:'labPersonalisationPartage', load:()=>import('./personalisation-partage/workshop.js?v=2') },
+    { key:'projet-coach', label:'Projet Coach', panel:'labProjectCoach', load:()=>import('./project-coach/workshop.js?v=5') },
+    { key:'qualite-fiabilite', label:'Qualité et fiabilité', panel:'labQualityReliability', load:()=>import('./quality-reliability/workshop.js?v=2') },
+    { key:'personnalisation-partage', label:'Personnalisation et partage', panel:'labPersonalisationPartage', load:()=>import('./personalisation-partage/workshop.js?v=3') },
     { key:'images', label:'Images d’exercices', panel:'labExerciseImages', load:loadExerciseImages },
     { key:'nouveaux-exercices', label:'Nouveaux exercices à vérifier', panel:'labFutureExercises', load:loadExerciseImages, future:true },
     { key:'silhouettes', label:'Silhouettes', panel:'labSilhouettes', load:loadSilhouettes },

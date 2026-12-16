@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T05:05:00Z",
+  "date": "2026-12-16T16:35:00Z",
   "rows": [
     {
       "id": 1,
@@ -9,7 +9,12 @@
       "live": "Retours traités dans Coach 2.0.",
       "tests": "64 configurations et 16 paires 60/90 min sans différence sur les profils comparés. Estimations, pas de séance chronométrée.",
       "next": "Élargir les exercices compatibles ; expliquer la durée estimée sans remplir artificiellement.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Coordination Coach",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "64 configurations et 16 paires 60/90 min sans différence sur les profils comparés. Estimations, pas de séance chronométrée.",
+      "demoStatus": "Retours traités dans Coach 2.0.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 2,
@@ -19,7 +24,12 @@
       "live": "Démo 1.0.168 : passer une phase complémentaire ne pénalise plus le travail principal terminé.",
       "tests": "11 scénarios fictifs : phases passées ou écourtées, exercice principal interrompu, douleur, séance ponctuelle et Journal.",
       "next": "Vérifier sur téléphone réel.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Coordination Coach",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "11 scénarios fictifs : phases passées ou écourtées, exercice principal interrompu, douleur, séance ponctuelle et Journal.",
+      "demoStatus": "Démo 1.0.168 : passer une phase complémentaire ne pénalise plus le travail principal terminé.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 3,
@@ -29,7 +39,12 @@
       "live": "Aucun changement publié.",
       "tests": "Navigation, aperçu, annulation et confirmation en Chromium.",
       "next": "Raccorder l’éditeur sans publier de faux accès aux programmes personnalisés.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Dépôt et branche de la nouvelle tâche à confirmer ; les prototypes existants restent isolés.",
+      "owner": "Codex 2 · revue GPT, suivi José",
+      "inProgress": "Raccorder l’accès « Mes créations » à l’éditeur existant.",
+      "validation": "Navigation, aperçu, annulation et confirmation en Chromium.",
+      "demoStatus": "Aucun changement publié.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 4,
@@ -39,17 +54,27 @@
       "live": "Non raccordé à l’éditeur dans la Démo.",
       "tests": "Salle : refus si la machine n’est plus confirmée ; Maison : refus si le tapis n’est plus présent.",
       "next": "Rejouer les changements de lieu et d’inventaire sur la Démo actuelle.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Dépôt et branche de la nouvelle tâche à confirmer ; les prototypes existants restent isolés.",
+      "owner": "Codex 2 · revue GPT, suivi José",
+      "inProgress": "Réutiliser le catalogue filtré par lieu et recontrôler l’inventaire au lancement.",
+      "validation": "Salle : refus si la machine n’est plus confirmée ; Maison : refus si le tapis n’est plus présent.",
+      "demoStatus": "Non raccordé à l’éditeur dans la Démo.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 5,
       "title": "Séance personnalisée",
       "percent": null,
-      "built": "Modèle préchargé lancé via le lecteur commun, en Maison et en Salle.",
+      "built": "Séance manuelle locale : lieu, sélection filtrée, séries, répétitions, charges, minuteur et repos, via Objectifs → Mes créations.",
       "live": "Pas de séance personnalisée disponible dans la Démo.",
       "tests": "Quatre parcours Chromium avec annulation, double clic, sauvegarde refusée et reprise du Journal.",
       "next": "Créer, enregistrer puis lancer le modèle dans le même parcours ; circuits et doublons hors lancement.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Cache à isoler par version ; prescriptions manuelles et sauvegarde cloud non validées.",
+      "owner": "Codex 2 · revue GPT, suivi José",
+      "inProgress": "Première version livrée en branche ; vérification indépendante des doses, de la reprise et du retour de version.",
+      "validation": "Recette navigateur et 6 contrôles ciblés rapportés par le lot. Un module résiduel au retour hors ligne a été reproduit en simulation ; correction simulée à confirmer au navigateur.",
+      "demoStatus": "Prototype en branche seulement. Ni fusion ni publication.",
+      "officialStatus": "Non disponible."
     },
     {
       "id": 6,
@@ -59,7 +84,12 @@
       "live": "Non publié.",
       "tests": "À tester.",
       "next": "Réutiliser l’éditeur de séances pour composer les semaines et phases.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "Codex 2 · revue GPT, suivi José",
+      "inProgress": "Après l’éditeur : composition des semaines et phases d’un programme manuel.",
+      "validation": "À tester.",
+      "demoStatus": "Non publié.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 7,
@@ -69,27 +99,42 @@
       "live": "Non publié.",
       "tests": "À tester.",
       "next": "Conserver le lieu et valider un changement ponctuel sans réécrire le plan.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "Codex 2 · revue GPT, suivi José",
+      "inProgress": "Après l’éditeur : séances par lieu et changement ponctuel sans réécriture.",
+      "validation": "À tester.",
+      "demoStatus": "Non publié.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 8,
       "title": "Mes créations",
       "percent": null,
-      "built": "Liste locale, aperçu et choix de lancer testés.",
+      "built": "Première bibliothèque locale de séances personnelles, accessible via Objectifs → Mes créations.",
       "live": "Non publié.",
       "tests": "Un modèle devenu obsolète est refusé sans écritures.",
-      "next": "Relier la sauvegarde de l’éditeur ; modifier, dupliquer, supprimer et gérer les favoris.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "next": "Bibliothèque de programmes, favoris, créations reçues, restauration cloud et recette plus large.",
+      "blocker": "Dépôt et branche de la nouvelle tâche à confirmer ; les prototypes existants restent isolés.",
+      "owner": "Codex 2 · revue GPT, suivi José",
+      "inProgress": "Dans le premier lot : raccorder la sauvegarde et la réutilisation de séances.",
+      "validation": "Un modèle devenu obsolète est refusé sans écritures.",
+      "demoStatus": "Prototype en branche seulement. Ni fusion ni publication.",
+      "officialStatus": "Non disponible."
     },
     {
       "id": 9,
       "title": "Partage par copie",
       "percent": null,
-      "built": "Architecture étudiée",
+      "built": "Contrat de copie anonymisée testé localement ; aucun envoi à un autre compte.",
       "live": "Partage actuel de la Démo limité aux profils locaux du navigateur.",
       "tests": "Pas d’essai entre téléphones.",
-      "next": "Prévisualiser puis importer une copie indépendante, sans données personnelles ni écrasement.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "next": "Invitation, acceptation et refus, import sans écrasement et test entre comptes fictifs.",
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "Codex 2 · revue GPT, suivi José",
+      "inProgress": "Après l’éditeur : partage par copie indépendante, sans données personnelles.",
+      "validation": "Pas d’essai entre téléphones.",
+      "demoStatus": "Test local en branche seulement ; partage non disponible.",
+      "officialStatus": "Non disponible."
     },
     {
       "id": 10,
@@ -99,7 +144,12 @@
       "live": "Non publié.",
       "tests": "À tester.",
       "next": "Même trame, paramètres individuels et historique distinct.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Pilotage",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "À tester.",
+      "demoStatus": "Non publié.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 11,
@@ -109,7 +159,12 @@
       "live": "Aucune synchronisation activée.",
       "tests": "Aucun test multiappareil.",
       "next": "Mesurer le budget réseau réel et la reprise autonome en cas de déconnexion.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Pilotage",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "Aucun test multiappareil.",
+      "demoStatus": "Aucune synchronisation activée.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 12,
@@ -119,7 +174,12 @@
       "live": "Pas de nouveau parcours publié.",
       "tests": "Portrait et paysage sur Chromium ; aucun test sur téléphone physique.",
       "next": "Vérifier la reprise d’un chrono commencé et les remplacements.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Pilotage",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "Portrait et paysage sur Chromium ; aucun test sur téléphone physique.",
+      "demoStatus": "Pas de nouveau parcours publié.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 13,
@@ -129,7 +189,12 @@
       "live": "Non publié pour les créations.",
       "tests": "Ancien Journal intact ; aucune avance du programme Coach ; pas de doublon après relance de l’enregistrement.",
       "next": "Tester les statistiques et l’utilisation des performances comparables par le Coach.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Pilotage",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "Ancien Journal intact ; aucune avance du programme Coach ; pas de doublon après relance de l’enregistrement.",
+      "demoStatus": "Non publié pour les créations.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 14,
@@ -139,7 +204,12 @@
       "live": "Non publié.",
       "tests": "Des doses indépendantes sur le même exercice sont distinguées en prototype.",
       "next": "Adapter progressivement le moteur sans mêler les clés du catalogue et les séries réalisées.",
-      "blocker": "Le moteur actuel indexe les charges et les doses par exercice : circuits et doublons attendent le support complet des occurrences."
+      "blocker": "Le moteur actuel indexe les charges et les doses par exercice : circuits et doublons attendent le support complet des occurrences.",
+      "owner": "José · Pilotage",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "Des doses indépendantes sur le même exercice sont distinguées en prototype.",
+      "demoStatus": "Non publié.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 15,
@@ -149,7 +219,12 @@
       "live": "Aucun programme personnalisé en ligne.",
       "tests": "Quatre parcours Chromium Maison/Salle ; vérification des refus et des données conservées.",
       "next": "Rejouer depuis la création du modèle sur la Démo actuelle, hors ligne et sur téléphone physique.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Pilotage",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "Quatre parcours Chromium Maison/Salle ; vérification des refus et des données conservées.",
+      "demoStatus": "Aucun programme personnalisé en ligne.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 16,
@@ -159,7 +234,12 @@
       "live": "Cet atelier de suivi est disponible.",
       "tests": "Trois suivis distincts dans le Lab.",
       "next": "Démo après validation ; Officielle seulement sur autorisation explicite.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Pilotage",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "Trois suivis distincts dans le Lab.",
+      "demoStatus": "Cet atelier de suivi est disponible.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 17,
@@ -169,7 +249,12 @@
       "live": "Pas encore déployé.",
       "tests": "Faisabilité Web Push étudiée ; aucun essai sur appareil.",
       "next": "Réutiliser le catalogue et le Journal sans double comptage ni changement du programme ; tester iOS et Android.",
-      "blocker": "Planifié sans changer les priorités actuelles."
+      "blocker": "Planifié sans changer les priorités actuelles.",
+      "owner": "José · Pilotage",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "Faisabilité Web Push étudiée ; aucun essai sur appareil.",
+      "demoStatus": "Pas encore déployé.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 18,
@@ -179,7 +264,12 @@
       "live": "Pas encore déployé.",
       "tests": "Aucune fonctionnalité testée.",
       "next": "Limiter le partage aux données choisies pour le défi ; tester invitation, refus et sortie.",
-      "blocker": "Planifié sans changer les priorités actuelles."
+      "blocker": "Planifié sans changer les priorités actuelles.",
+      "owner": "José · Pilotage",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "Aucune fonctionnalité testée.",
+      "demoStatus": "Pas encore déployé.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
     {
       "id": 19,
@@ -189,7 +279,12 @@
       "live": "Pas encore déployé.",
       "tests": "Aucune fonctionnalité testée.",
       "next": "Vérifier que le Coach ne déduit pas la fatigue du nom du sport et garde le programme cohérent.",
-      "blocker": "Planifié sans changer les priorités actuelles."
+      "blocker": "Planifié sans changer les priorités actuelles.",
+      "owner": "José · Pilotage",
+      "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
+      "validation": "Aucune fonctionnalité testée.",
+      "demoStatus": "Pas encore déployé.",
+      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     }
   ]
 }
