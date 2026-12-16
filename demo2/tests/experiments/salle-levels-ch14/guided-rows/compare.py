@@ -22,8 +22,14 @@ out=[x for x in competent if k in x['plan']]
 assert len(out)>=3
 assert out[0]['dose'][k]['reps']=='8–10'
 assert any(o['session']>3 and o['dose'][k]['reps']=='8–12' and not o['dose'][k].get('techniqueGuidance') for o in out),(k,out)
-assert any(k in x['plan'] for x in unconfirmed),(k,unconfirmed)
-assert all(x['dose'][k]['reps']=='8–12' and not x['dose'][k].get('techniqueGuidance') for x in unconfirmed if k in x['plan'])
+availability=[x for x in unconfirmed if k in x['plan']]
+assert availability and not availability[0]['stationConfirmed'],(k,availability)
+assert any(x['stationConfirmed'] for x in availability[1:]),(k,availability)
+for x in availability:
+ if x['stationConfirmed']:
+  assert x['dose'][k]['reps']=='8–10' and x['dose'][k].get('techniqueGuidance') and x['dose'][k]['sets']<=2
+ else:
+  assert x['dose'][k]['reps']=='8–12' and not x['dose'][k].get('techniqueGuidance')
 assert any(k in x['plan'] for x in familiar)
 assert all(x['dose'][k]['reps']=='8–12' and not x['dose'][k].get('techniqueGuidance') for x in familiar if k in x['plan'])
-print(json.dumps({'movement':k,'nativeClosures':24,'limitedTargetSlots':changes,'qualifiedReturnSlots':[o['session'] for o in out if o['dose'][k]['reps']=='8–12'],'unconfirmedNoQualifiedAdaptation':True}))
+print(json.dumps({'movement':k,'nativeClosures':24,'limitedTargetSlots':changes,'qualifiedReturnSlots':[o['session'] for o in out if o['dose'][k]['reps']=='8–12'],'availabilityBySession':[[x['session'],x['stationConfirmed'],x['dose'][k]['reps'],x['dose'][k]['sets']] for x in availability]}))

@@ -103,6 +103,7 @@ with sync_playwright() as p:
   day=i//3*7+[0,2,4][i%3]
   page.clock.set_fixed_time(t0+timedelta(days=day))
   before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+  confirmed=page.evaluate('k=>exercisePresent(k)',target_key)
   page.evaluate("show('journey')")
   page.locator('button[onclick="strideUpcomingSession()"]').click()
   dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for()
@@ -157,6 +158,6 @@ with sync_playwright() as p:
   assert original==seen['details']
   print(json.dumps({'session':i+1,'kind':desired['kind'],'plan':seen['plan'],'dose':seen['details'],
      'work':{k:len([z for z in prior['logs'] if z['k']==k and z.get('reps',0)>0]) for k in seen['plan']},
-     'gym':prior['gym'],'closure':prior['closureKind'],'feedback':prior['feedback'],'guide':guide},ensure_ascii=False),flush=True)
+     'gym':prior['gym'],'closure':prior['closureKind'],'feedback':prior['feedback'],'guide':guide,'stationConfirmed':confirmed},ensure_ascii=False),flush=True)
  b.close()
 srv.shutdown()
