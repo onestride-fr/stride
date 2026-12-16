@@ -46,7 +46,7 @@ def change(page,branch):
  else:
   dlg.get_by_role('button',name='Équipements du club',exact=True).click()
   inv=page.locator('#inventorydialog[open]')
-  target=inv.locator("select[onchange=\"inventoryStatus('hip',this.value)\"]")
+  target=inv.locator("select[onchange=\"strideOfficialInventoryStatus('hip',this.value)\"]")
   inv.wait_for()
   counts=target.count()
   if counts!=1:
