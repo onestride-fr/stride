@@ -58,6 +58,6 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for case in force-lower-3 force-upper-4; do
+          for case in force-lower-3 force-upper-4 ppl-short; do
             .venv/bin/python "$Z/browser.py" demo2 "$case" baseline
           done

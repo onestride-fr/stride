@@ -9,6 +9,7 @@ version=sys.argv[3]
 data={
  'force-lower-3':('strength',['legs'],3,[1,2,6],35),
  'force-upper-4':('strength',['upper'],4,[1,2,4,0],45),
+ 'ppl-short':('strength',['legs'],3,[1,2,6],35),
 }
 focus,secondary,freq,days,lt=data[scenario]
 offsets=sorted((d+6)%7 for d in days)
@@ -80,7 +81,7 @@ with sync_playwright() as p:
   chooser.locator('#strideLayoutOption').select_option('ppl')
   editor.get_by_role('button',name='Mettre à jour mon programme actuel').click()
  else:
-  assert option.count()==0
+  assert option.count()==int(freq==3)
   editor.get_by_role('button',name='Annuler',exact=True).click()
  editor.wait_for(state='detached')
  mark=page.evaluate("""()=>({roles:weekKinds(d.program),snapshot:d.program.stridePriorityCalendarV1||null,
