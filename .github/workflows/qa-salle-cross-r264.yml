@@ -10,9 +10,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {focus: arms, equipment: confirmed}
-          - {focus: arms, equipment: presumed}
-          - {focus: chest, equipment: cable-only}
+          - {focus: arms, equipment: confirmed, weeks: 4}
+          - {focus: arms, equipment: presumed, weeks: 4}
+          - {focus: chest, equipment: cable-only, weeks: 4}
     runs-on: ubuntu-24.04
     timeout-minutes: 7
     steps:
@@ -23,6 +23,7 @@ jobs:
         shell: bash
         env:
           FOCUS: ${{ matrix.focus }}
+          WEEKS: ${{ matrix.weeks }}
           EQUIP: ${{ matrix.equipment }}
         run: |
           set -euo pipefail
@@ -41,7 +42,7 @@ jobs:
           git hash-object demo2/index.html demo2/sw.js
           test "$(git hash-object demo2/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
           test "$(git hash-object demo2/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
-          .venv/bin/python "$A/native.py" demo2 "$FOCUS" 0 2 "$EQUIP" 90 | tee /tmp/stock.jsonl
+          .venv/bin/python "$A/native.py" demo2 "$FOCUS" 0 "$WEEKS" "$EQUIP" 90 | tee /tmp/stock.jsonl
           base64 -d "$A/composition.patch.gz.b64" | gzip -dc > /tmp/coach.patch
           git apply --check /tmp/coach.patch
           git apply /tmp/coach.patch
@@ -54,5 +55,5 @@ jobs:
           test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 99d8415ae6b20d1de39124f8b13709d6ac448247
           node demo2/tests/coach-end-bonus-advisory.cjs
           node demo2/tests/coach-safety.cjs
-          .venv/bin/python "$A/native.py" demo2 "$FOCUS" 1 2 "$EQUIP" 90 | tee /tmp/combined.jsonl
-          python3 "$A/compare.py" /tmp/stock.jsonl /tmp/combined.jsonl "$EQUIP"
+          .venv/bin/python "$A/native.py" demo2 "$FOCUS" 1 "$WEEKS" "$EQUIP" 90 | tee /tmp/combined.jsonl
+          python3 "$A/compare.py" /tmp/stock.jsonl /tmp/combined.jsonl "$EQUIP" "$WEEKS"
