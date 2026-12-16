@@ -1,4 +1,4 @@
-name: QA r265 Maison : preuve native du signal de tirage manquant
+name: QA r265 Maison - preuve native du signal de tirage manquant
 on:
   push:
     branches: [coach/qa-r265-home-strategy-matrix]
