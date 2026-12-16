@@ -79,6 +79,26 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
  }.toString()+')()');
  console.log(JSON.stringify({w,h,m}));assert(!m.absent.visible&&m.added.visible&&!m.removed.visible);for(const o of Object.values(m))assert(o.seriesFits&&(o.visible||!o.focus)&&o.overflow<=1&&o.y.every((y,i)=>Math.abs(y-m.absent.y[i])<=1),JSON.stringify({w,h,m}));
  }
+  await ev("qa('Machine libérée',{i:1,s:0,completed:2});d.active.pendingSets={leg:0};d.active.occupiedAttemptAt={leg:Date.now()-1000};render()");
+  const busy=await ev("(()=>{const take=()=>({shown:!!document.querySelector('.stride-busy-return'),buttons:['.stride-pause-actions>button','.stride-rest-view>button','.stride-rest-stop>button'].map(x=>document.querySelector(x).getBoundingClientRect().top)});const a=take();document.querySelector('.stride-rest-extra-set').click();return {before:a,after:take()};})()");
+  console.log(JSON.stringify({busy}));assert(busy.before.shown&&!busy.after.shown);
+  if(process.env.QA_PREVIOUS_ROOT){
+   const url='http://127.0.0.1:'+server.address().port+'/';
+   servingRoot=path.resolve(process.env.QA_PREVIOUS_ROOT);
+   await ask('Page.navigate',{url:url+'?stock=1'});
+   const wait=async (expr)=>{for(let i=0;i<100;i++){if(await ev(expr))return;await sleep(100);}throw Error(expr);};
+   await wait("document.querySelector('meta[name=application-version]')?.content==='1.0.193'");
+   await ev('qaNativeRegister("./sw.js")');
+   await wait("(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).some(k=>k.includes('r246')))()");
+   servingRoot=root;
+   await ev("(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()})()");
+   await wait("(async()=>{const x=await caches.keys();return x.some(k=>k.includes('r247'))&&!x.some(k=>k.includes('r246'))})()");
+   await ask('Page.reload',{ignoreCache:false});
+   await wait("document.querySelector('meta[name=application-version]')?.content==='1.0.194'");
+   const sha=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'stride-session-ui.css'))).digest('hex');
+   const got=await ev("(async()=>{const href=document.querySelector('link[href*=stride-session-ui]').href;const bytes=await (await caches.match(href)).arrayBuffer();return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')})()");
+   assert.equal(got,sha);console.log(JSON.stringify({upgrade:'r246→r247',css:got}));
+  }
  }finally{
   if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:-1,method:'Browser.close'}));
   if(chrome&&chrome.exitCode===null&&chrome.signalCode===null){
