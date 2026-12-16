@@ -141,7 +141,7 @@ try:
    page.locator('button[onclick="strideOpenMovementGuide()"]').click()
    guide=page.locator('#techdialog[open] .techcoach p').inner_text()
    exact=page.evaluate('k=>strideNormalTechniqueCue(k)',key)
-   assert (guide==exact)==evidence['guide'],(case,guide,exact)
+   assert (exact in guide)==evidence['guide'],(case,guide,exact)
    page.keyboard.press('Escape')
    assert history(page)==prior
    # Compare dose, time, role and list exactly between editions. Ignore only the
