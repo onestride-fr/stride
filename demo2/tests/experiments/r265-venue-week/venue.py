@@ -95,14 +95,14 @@ def complete(page,idx,venue):
     assert r['kg'] in ('','0') and not (r['dose'].get('cycleTarget') or {}).get('kg'),(idx,k,r)
   kg.fill('33' if venue==A else '19')
   page.locator('#reps').fill('10');page.locator('#strideWorkSetAction').click()
-  if idx in (3,9) and not resumed:
+  if idx in (3,12) and not resumed:
    before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs])")
    page.reload(wait_until='domcontentloaded')
    assert before==page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs])")
    page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
    resumed=True
  assert page.evaluate('d.active.i>=d.active.plan.length')
- assert (idx not in (3,9)) or resumed
+ assert (idx not in (3,12)) or resumed
  page.locator('button[onclick="finish()"]').click()
  page.get_by_role('button',name='Enregistrer mon bilan').click()
  page.wait_for_function('!d.active')
@@ -114,7 +114,7 @@ try:
   ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
   ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
   page=ctx.new_page();prep(page);id0=identity(page); rows=[]
-  for idx in range(12):
+  for idx in range(15):
    date(page,(idx//3)*7+[0,2,4][idx%3])
    if idx==3 and mode!='intact':change(page,mode)
    seen=planned(page);venue=B if mode=='move' and idx>=3 else A
@@ -131,7 +131,7 @@ try:
    row={'mode':mode,'n':idx+1,'phase':seen['pt'],'gym':venue,'plan':seen['plan'],'sets':{k:v['sets'] for k,v in seen['details'].items()},'gluteDirect':glute,'upperDirect':upper,'recall':val,'resumed':resumed,'program':id0,'previewExact':seen['preview']['exact']}
    rows.append(row); print(json.dumps(row,ensure_ascii=False),flush=True)
   hist=page.evaluate("d.history.map(x=>({plan:x.originalPlan,gym:x.gym,logs:x.logs}))")
-  assert len(hist)==12
+  assert len(hist)==15
   assert len(set(r['phase']['phase'] for r in rows))>=3
   same=[(r['n'],k) for r in rows for k,x in r['recall'].items() if x['same'] and x['kg'] in ('33','19')]
   foreign=[(r['n'],k) for r in rows for k,x in r['recall'].items() if x['any'] and not x['same'] and x['foreign']]
@@ -139,6 +139,6 @@ try:
   assert baseline_hip,rows[:3]
   assert same
   if mode=='move':assert foreign
-  print(json.dumps({'mode':mode,'closures':12,'resumes':2,'chrome':b.version,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest(),'sameStationRecall':same,'foreignRecallReadOnly':foreign,'weekTotals':[{'glute':sum(r['gluteDirect'] for r in rows[i:i+3]),'upper':sum(r['upperDirect'] for r in rows[i:i+3])} for i in range(0,12,3)]}),flush=True)
+  print(json.dumps({'mode':mode,'closures':15,'resumes':2,'chrome':b.version,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest(),'sameStationRecall':same,'foreignRecallReadOnly':foreign,'weekTotals':[{'glute':sum(r['gluteDirect'] for r in rows[i:i+3]),'upper':sum(r['upperDirect'] for r in rows[i:i+3])} for i in range(0,15,3)]}),flush=True)
   ctx.close();b.close()
 finally:srv.shutdown()
