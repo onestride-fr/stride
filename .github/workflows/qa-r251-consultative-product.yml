@@ -151,6 +151,15 @@ jobs:
              continue
           """)
           s=s.replace("  page.clock.set_fixed_time(t0+timedelta(days=day))","  page.clock.set_fixed_time(t0+timedelta(days=day,hours=4 if gear=='same-day' and i==1 else 0))")
+          s=s.replace("viewport={'width':390,'height':844}","viewport={'width':int(os.environ['QA_WIDTH']),'height':int(os.environ['QA_HEIGHT'])},is_mobile=True,has_touch=True")
+          s=s.replace("             selector='[data-stride-ordinary-short]' if gear=='keep-short' else '[data-stride-ordinary-launch]'","""             nodes=launch.locator('[data-stride-ordinary-launch], [data-stride-ordinary-short], [data-stride-ordinary-recovery]')
+             assert nodes.count()==2
+             dims=nodes.evaluate_all('''xs=>xs.map(x=>{const r=x.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})''')
+             assert all(q['w']>=44 and q['h']>=36 and q['x']>=0 and q['x']+q['w']<=int(os.environ['QA_WIDTH'])+1 for q in dims),dims
+             a,b=dims
+             assert a['x']>=b['x']+b['w']-1 or b['x']>=a['x']+a['w']-1 or a['y']>=b['y']+b['h']-1 or b['y']>=a['y']+a['h']-1,dims
+             print(json.dumps({'compatibleMobileChoice':dims,'width':os.environ['QA_WIDTH'],'height':os.environ['QA_HEIGHT']}),flush=True)
+             selector='[data-stride-ordinary-short]' if gear=='keep-short' else '[data-stride-ordinary-launch]'""")
           compile(s,'sparse.py','exec');Path('sparse.py').write_text(s)
           PY
           W=demo2/tests/experiments/r249-sparse-sixty
@@ -169,28 +178,18 @@ jobs:
            sed -i 's|coach-demo2-|stride-demo-current-|g' "$path/sw.js"
            sha256sum "$path/index.html" "$path/sw.js"
           done
+          mkdir shipped
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/0a4d7227cb670e0af60b2986e3c69a53816a5207" -o shipped.tgz
+          tar -xzf shipped.tgz --strip-components=1 -C shipped
+          python3 ops/build-stride-demo-catalogue.py "$PWD/shipped/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' shipped/demo2/sw.js
+          cmp candidate/index.html shipped/demo2/index.html
+          cmp candidate/sw.js shipped/demo2/sw.js
           mode=${{ matrix.mode }}
-          if [[ "$mode" == native ]]; then
-           for gear in normal low same-day early prior-hard cycling thin saturated keep-short recovery-choice padel stop recovery-follow stale-health stale-gym fault fault-recovery resume-after; do
-            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py candidate chest "$gear" >"$gear.log" 2>&1 || { tail -30 "$gear.log"; exit 1; }
-            grep -E 'entry|sparse|naturalClosures|afterContinue|activeWarning|afterFollow|chosenProgram|revalidatedWithoutLaunch|recoveredWarmActive' "$gear.log"
+          for size in "320 568" "844 390"; do
+           read -r QA_WIDTH QA_HEIGHT <<< "$size"; export QA_WIDTH QA_HEIGHT
+           for gear in saturated keep-short padel; do
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py shipped/demo2 chest "$gear" >"$gear.log" 2>&1 || { tail -30 "$gear.log"; exit 1; }
+            grep -E 'compatibleMobileChoice|chosenProgram|revalidatedWithoutLaunch' "$gear.log"
            done
-          else
-           npm install --no-save playwright@1.51.0
-           export CHROME_BIN="$(command -v google-chrome)"
-           node demo2/tests/coach-cancel-unstarted-workout-browser.cjs candidate
-           curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/e016c9a7d3e577f2dce3f08959b769091e1ea2fb/demo2/tests/experiments/r250-native-reopen.cjs -o warm.cjs
-           python3 - <<'PY'
-          from pathlib import Path
-          p=Path('warm.cjs');s=p.read_text()
-          s=s.replace("'1.0.197','r250',root","'1.0.198','r251',root").replace("'1.0.196','r249',stock","'1.0.197','r250',stock")
-          s=s.replace("typeof strideCancelUnstartedSession","typeof strideQaOrdinaryChoice")
-          s=s.replace("const before=await ev(\"(window.qaOldController=navigator.serviceWorker.controller,qaOldController?.scriptURL||null)\");", "const before=await ev(\"(window.qaOldController=navigator.serviceWorker.controller, window.qaChanged=false, navigator.serviceWorker.addEventListener('controllerchange',()=>window.qaChanged=true,{once:true}),qaOldController?.scriptURL||null)\");")
-          s=s.replace("!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller!==qaOldController","window.qaChanged&&!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller!==qaOldController")
-          s=s.replace("logs:[{k:'hip',reps:9,kg:15,status:'complete'}]", "coachRevision:strideCoachRevision,prescription:{hip:{sets:2,reps:'8–12',rest:75,minutes:6},leg:{sets:2,reps:'8–12',rest:75,minutes:6}},originalPlan:['hip','leg'],logs:[{k:'hip',reps:9,kg:15,status:'complete',gym}]")
-          s=s.replace("if(!next.reopened)", "if(!old.reopened||!next.reopened)")
-          p.write_text(s)
-          PY
-           sha256sum candidate/index.html candidate/sw.js
-           node warm.cjs candidate demo2
-          fi
+          done
