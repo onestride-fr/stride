@@ -1,0 +1,9 @@
+# Optional progression evidence: event-to-receipt contract (QA only)
+
+`node --test demo2/tests/experiments/anchor-evidence-r249/receipt.test.cjs`
+
+This experiment produces a read-only receipt for the existing QA progression adapter, not a prescription or profile change. It expects a single isolated active owner to supply genuine page events; it is not an export/import format and cannot certify a history from a copied object. It neither writes localStorage nor sends data. No input is read from existing profiles.
+
+Candidate journey: optionally identify the physical station and actual load type in Guide before a reference movement; record only the native successful set confirmations and uninterrupted automatic inter-series rest completion; after all sets, optional technique confirmation; at normal workout closure, bind the verified native archive and build the receipt. No new step is mandatory. Confirmations absent, a changed/shortened/skipped/paused rest, a different exercise, any symptom flagged in the workout, mixed venue, partial/restart, or a stale owner refuse the receipt. Completing a timer says only that the full timer elapsed, not that motion started at the exact sound or that there was no additional rest. No equivalence between machine indications and actual loads. Do not paper over missing capture by guessing or requiring retroactive attestations.
+
+The synthetic contract and round-trip were tested with Node. The browser does not emit these event records yet; no live feature, persistence, outcome evidence, browser or phone validation is claimed. Next: test a read-only preview in the actual Guide after real inter-series flow, including cancellation, reload and current-profile ownership, before considering persistent capture. Don't include this work with the séance menu release.
