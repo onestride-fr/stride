@@ -74,17 +74,34 @@ with sync_playwright() as p:
      tip=guide.locator('.techcoach p').first.inner_text()
      guide.get_by_role('button',name='Retour à la série',exact=True).click()
      if cycle_no==1 and i==9 and stagnant and candidate:
-      before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+      snapshot='JSON.stringify([d.program,d.history,d.active.plan,d.active.prescription,d.active.logs,d.active.i,d.active.s])'
+      before=page.evaluate(snapshot)
       clock=page.evaluate('Date.now()')
-      now_shift(clock+18*86400000)
+      late_clock=clock+18*86400000
+      now_shift(late_clock)
+      # A suspended app may still contain previously rendered dialog text.
+      # Exercise the actual reload/resume route, not merely reopening its cached DOM.
+      page.reload(wait_until='domcontentloaded')
+      now_shift(late_clock)
+      page.wait_for_function('!!d.active')
+      page.get_by_role('button',name='Reprendre',exact=False).first.click()
+      assert page.evaluate('Date.now()')>=late_clock
+      assert page.evaluate(snapshot)==before
+      live=page.evaluate("()=>strideProgressionCue(d.program,'curl',d.active.prescription.curl)")
+      assert not any(w in live.lower() for w in ['essaie','vise','incrément','depuis au moins deux semaines']),live
       page.get_by_role('button',name='Guide',exact=False).click()
       late=page.locator('#techdialog[open]')
       after_gap=late.locator('.techcoach p').first.inner_text()
-      assert not any(w in after_gap.lower() for w in ['essaie','vise','incrément','depuis au moins deux semaines']),after_gap
+      assert after_gap==live,(after_gap,live)
       late.get_by_role('button',name='Retour à la série',exact=True).click()
       now_shift(clock)
-      assert page.evaluate('JSON.stringify([d.program,d.history,d.active])')==before
-      print(json.dumps({'same_program_18_day_gap':after_gap,'stored_plan_unchanged':True}),flush=True)
+      page.reload(wait_until='domcontentloaded')
+      now_shift(clock)
+      page.wait_for_function('!!d.active')
+      page.get_by_role('button',name='Reprendre',exact=False).first.click()
+      assert page.evaluate(snapshot)==before
+      page.locator('#kg').fill('20')
+      print(json.dumps({'same_program_18_day_gap':after_gap,'stored_plan_unchanged':True,'native_reload_resume':True}),flush=True)
      if cycle_no==1 and i==9:
       assert ('passages comparables sont stables' in tip) is (candidate and stagnant),tip
       if not candidate or not stagnant: assert 'essaie' in tip,tip
