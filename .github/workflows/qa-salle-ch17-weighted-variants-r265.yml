@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [kbdead, kbgoblet]
+        case: [venue, home, ceiling]
     runs-on: ubuntu-24.04
     timeout-minutes: 19
     steps:
@@ -34,6 +34,6 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          FOCUS=legs; if test "$KEY" = kbdead; then FOCUS=sport; fi
-          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" /tmp/ch17-before/demo2 "$FOCUS" 0 4 recent "$KEY" | tee /tmp/before.jsonl
-          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" demo2 "$FOCUS" 1 4 recent "$KEY" | tee /tmp/after.jsonl
+          FOCUS=sport; VARIANT=kbdead; if test "$KEY" = home; then FOCUS=legs; VARIANT=kbgoblet; fi
+          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" /tmp/ch17-before/demo2 "$FOCUS" 0 4 "$KEY" "$VARIANT" --follow | tee /tmp/before.jsonl
+          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" demo2 "$FOCUS" 1 4 "$KEY" "$VARIANT" --follow | tee /tmp/after.jsonl

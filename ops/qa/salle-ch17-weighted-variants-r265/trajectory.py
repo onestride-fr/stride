@@ -13,6 +13,7 @@ dialogs=[]
 key=sys.argv[6] if len(sys.argv)>6 else 'kbdead'
 stagnant=scenario=='plateau'
 trajectory=[]
+negative_done=False
 cycle_no=1
 exposures=0
 class Handler(SimpleHTTPRequestHandler):
@@ -51,7 +52,7 @@ with sync_playwright() as p:
  def now_shift(ms):
   page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
  def complete():
-  global exposures
+  global exposures,negative_done
   for n in range(110):
    st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timer:d.active.cardioTimer?.end,kind:d.active.sessionKind,timed:!!document.querySelector('#strideCardioAction')})""")
    if st['i']>=st['n']:break
@@ -79,6 +80,25 @@ with sync_playwright() as p:
      guide=page.locator('#techdialog[open]')
      tip=guide.locator('.techcoach p').first.inner_text()
      guide.get_by_role('button',name='Retour à la série',exact=True).click()
+     if candidate and goal and goal['action']=='reps' and not negative_done and scenario in ('venue','recent'):
+      # These are reversible test fixtures, not real historical edits.
+      for mutation in ('exact-variant-only','another-room','same-day-conflict','missing-gear'):
+       original=page.evaluate("""()=>JSON.stringify([d.history,gyms[d.gym]])""")
+       page.evaluate("""([kind,k])=>{
+        const refs=d.history.filter(h=>h.programId===d.program.id&&h.originalPlan?.includes(k));
+        const h=refs.at(-1),alternate=k==='kbdead'?'kbgoblet':'kbdead';
+        if(kind==='exact-variant-only')h.originalPlan=h.originalPlan.map(x=>x===k?alternate:x);
+        if(kind==='another-room')h.gym='Autre salle fictive';
+        if(kind==='same-day-conflict'){const copy=structuredClone(h);copy.logs=copy.logs.map(x=>x.k===k?{...x,feel:'pain'}:x);d.history.push(copy);}
+        if(kind==='missing-gear')gyms[d.gym].present=gyms[d.gym].present.filter(x=>x!=='eq_kettlebell');
+       }""",[mutation,key])
+       page.get_by_role('button',name='Guide',exact=False).click()
+       mutated=page.locator('#techdialog[open] .techcoach p').first.inner_text()
+       page.locator('#techdialog[open]').get_by_role('button',name='Retour à la série',exact=True).click()
+       assert not any(w in mutated.lower() for w in ['essaie','vise','incrément']),[mutation,mutated]
+       page.evaluate("""payload=>{const [history,gear]=JSON.parse(payload);d.history=history;gyms[d.gym]=gear;}""",original)
+       print(json.dumps({'nativeIneligible':mutation,'tip':mutated}),flush=True)
+      negative_done=True
      trajectory.append({'cycle':cycle_no,'exposure':exposures,'index':i+1,'key':key,'dose':row,'tip':tip})
      print(json.dumps(trajectory[-1]),flush=True)
     low=int(row['reps'].split()[0].split('–')[0].split('-')[0])
@@ -179,6 +199,6 @@ with sync_playwright() as p:
   clean={k:{field:v for field,v in row.items() if field not in ('cycleTarget','cycleIntent')} for k,row in seen['details'].items()}
   print(json.dumps({'scenario':scenario,'anchor':mode,'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
  assert len(cases)==weeks*4
- print(json.dumps({'summary':len(cases),'closed':page.evaluate('d.history.length'),'keyExposures':len(trajectory),'cycles':cycle_no}),flush=True)
+ print(json.dumps({'negative_done':negative_done,'summary':len(cases),'closed':page.evaluate('d.history.length'),'keyExposures':len(trajectory),'cycles':cycle_no}),flush=True)
  b.close()
 srv.shutdown()
