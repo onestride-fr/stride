@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T17:05:00Z",
+  "date": "2026-12-16T20:35:00Z",
   "rows": [
     {
       "id": 1,
@@ -68,10 +68,10 @@
       "built": "Séance manuelle locale : lieu, sélection filtrée, séries, répétitions, charges, minuteur et repos, via Objectifs → Mes créations.",
       "live": "Pas de séance personnalisée disponible dans la Démo.",
       "tests": "Quatre parcours Chromium avec annulation, double clic, sauvegarde refusée et reprise du Journal.",
-      "next": "Créer, enregistrer puis lancer le modèle dans le même parcours ; circuits et doublons hors lancement.",
-      "blocker": "Nettoyage lors du retour de version, raccordement natif des doses et restauration des créations non validés.",
+      "next": "Terminer le parcours de bout en bout : doses natives, repos, circuits, reprise, clôture, sauvegarde et restauration hors ligne. Les chapitres Programme, Bibliothèque et Partage suivent.",
+      "blocker": "Nettoyage lors du retour de version, raccordement natif des doses et restauration des créations non validés. Changements communs au lecteur et à la sauvegarde à coordonner avec le chapitre 16.",
       "owner": "Codex 2 · revue GPT, suivi José",
-      "inProgress": "Première version livrée en branche ; vérification indépendante des doses, de la reprise et du retour de version.",
+      "inProgress": "Premier lot livré en branche. Codex 2 reprendra le chapitre Séance personnalisée comme un lot complet ; reprise non confirmée.",
       "validation": "Rapport Codex : recette navigateur et six contrôles ciblés. Recette indépendante Chrome 49852565381 : après retour à la Démo r264, le module du candidat reste servi hors ligne si la clé de cache est commune. Avec une clé distincte, l’ancien écran est servi et le module n’est plus accessible, mais le nettoyage du cache reste incomplet.",
       "demoStatus": "Prototype en branche seulement. Ni fusion ni publication.",
       "officialStatus": "Non disponible."
