@@ -1,7 +1,7 @@
-name: QA r253 biset pain without persisted movement proof
+name: QA r253 read-only stop receipt keyboard and offline fallback
 on:
   push:
-    branches: ['coach/qa-r253-biset-pain-reopened']
+    branches: ['coach/qa-r253-reader-first-focus']
 permissions:
   contents: read
 jobs:
@@ -171,6 +171,18 @@ jobs:
                  receipt:Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).length})`);
              assert(floorState.hold&&!floorState.unsafe&&floorState.receipt===1);assert.equal(floorState.raw,rawBefore);
              assert.equal(floorState.history,prior.history.length);assert.deepEqual(floorState.logs,[['dbpress',1,22,10]]);
+             const focus=[];
+             await ev('document.activeElement?.blur()');
+             for(let j=0;j<32;j++){
+              await ask('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+              await ask('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+              const t=await ev("document.activeElement?.closest('[data-classic-pending-stop]')?(document.activeElement.textContent||'').trim():''");
+              if(t&&!focus.includes(t))focus.push(t);
+              if(focus.length===2)break;
+             }
+             assert.deepEqual(focus,['Retour à l’accueil','Ouvrir le Journal']);
+             assert.equal(await ev('localStorage.getItem(profileKey)'),rawBefore);
+             console.log('RECEIPT_FALLBACK_TAB_ORDER',JSON.stringify(focus));
              delete floorState.raw;
              console.log('ACTUAL_RECEIPT_READER_FALLBACK',JSON.stringify({...floorState,documentFromSW:true}));
              await takeover(fixtureRoot,fixture240,true);
