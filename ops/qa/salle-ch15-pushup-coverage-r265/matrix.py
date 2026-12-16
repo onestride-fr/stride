@@ -40,13 +40,15 @@ with sync_playwright() as p:
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box','eq_bench','eq_dumbbells','facepull','rear','lowrow','highrow','dbrow','pullover','straightpull','dblateral','rear','cablecurl','hammercurl','neutralpulldown'],absent:[]}};
 
- if(variant==='back3-unavailable'){
-   const missing=['pullover','straightpull'];
-   gyms[gym].absent=missing;gyms[gym].present=gyms[gym].present.filter(k=>!missing.includes(k));
- }
- if(variant==='dual3-no-leg'){
-   const missing=['leg','ham','hip','abduct','kick','kbdead','stepup','legext','hack','belt','kbgoblet','lyingham','standingham','glutebridge','calf','seatedcalf','dbsquat'];
-   gyms[gym].absent=missing;gyms[gym].present=gyms[gym].present.filter(k=>!missing.includes(k));
+ if(variant.startsWith('home-')){
+   d.strideHomeGear={items:variant==='home-trx'?['trx','mat']:['mat'],custom:[]};d.homeMode='classic';
+ }else{
+   const equip=gyms[gym];
+   equip.absent=['incline','pec','cablefly','dbpress','barbench','cablepress','decline','smithbench'];
+   if(variant!=='gym-confirmed-press')equip.present=equip.present.filter(k=>k!=='press');
+   if(variant!=='gym-press-presumed'&&variant!=='gym-confirmed-press')equip.absent.push('press');
+   equip.present=equip.present.filter(k=>!equip.absent.includes(k));
+   if(variant!=='gym-trx-presumed')equip.present.push('trxpress','trxrow','eq_trx');
  }
  show('home');save();goalEditor(true);
  }""",{'focus':focus,'secondary':secondary,'lt':lt,'days':days,'freq':freq,'level':level,'variant':variant})
@@ -63,8 +65,8 @@ with sync_playwright() as p:
  remove=page.get_by_role('button',name='Retirer cet objectif')
  while remove.count():remove.first.click()
  for goal in secondary:page.locator('#secondaryPicker').select_option(goal)
- if variant=='back3-restricted':
-  restriction=page.locator('#movement_overhead')
+ if variant=='gym-push-restricted':
+  restriction=page.locator('#movement_push')
   restriction.evaluate("""e=>{for(let x=e.parentElement;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;}""")
   restriction.check()
  def choose_layout(value):
@@ -104,9 +106,9 @@ with sync_playwright() as p:
    kg=page.locator('#kg')
    if st['k'] in ('seatedcalf','overheadtri') and not seen_alt:
     empty_value=kg.input_value();seen_alt=True
-   if st['k'] in ('pullover','straightpull') and page.evaluate('d.active.s===0') and not page.evaluate("k=>d.history.some(h=>h.logs?.some(z=>z.k===k))",st['k']):
+   if st['k'] in ('trxpress','strideWallPush') and page.evaluate('d.active.s===0') and not page.evaluate("k=>d.history.some(h=>h.logs?.some(z=>z.k===k))",st['k']):
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
-   kg.fill('8' if st['k'] in ('pullover','straightpull') else '20')
+   kg.fill('0' if st['k'] in ('trxpress','strideWallPush') else '20')
    page.locator('#reps').fill('10')
    page.locator('#strideWorkSetAction').click()
   assert page.evaluate('d.active.i>=d.active.plan.length')
@@ -125,15 +127,6 @@ with sync_playwright() as p:
  total=page.evaluate('d.program.total')
  skipped=0;closed=0;resumed=0
  for i in range(freq*waves):
-  next_path=os.environ.get('STRIDE_CH15_NEXT_ROOT')
-  if next_path and i==freq:
-   before_version=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
-   root=Path(next_path).resolve()
-   page.reload(wait_until='domcontentloaded')
-   page.wait_for_function('!!d.program')
-   assert page.evaluate("typeof strideBackShoulderExtension==='function'")
-   assert before_version==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
-   print(json.dumps({'previousVersionKept':True}),flush=True)
   day=i//freq*7+offsets[i%freq]
   page.clock.set_fixed_time(t0+timedelta(days=day))
   before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
