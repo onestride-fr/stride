@@ -103,6 +103,19 @@ if(!expected){
   await showKey('ergellip');await inspect(work,'ergellip',false);
   await showKey('ham');await inspect(work,'Seated Leg Curl');
   console.log(JSON.stringify({fixture:'roster cardinality in actual resolver',roster}));
+  await pg.evaluate(()=>{gyms[d.gym].present.push('lowrow','bike');});
+  await showKey('row');
+  await pg.getByRole('button',{name:'Indisponible',exact:true}).click();
+  await pg.getByRole('button',{name:/Temporairement hors service/}).click();
+  const replacement=await pg.evaluate(()=>({k:d.active.plan[d.active.i],reason:d.active.skipEvents.at(-1)?.reason,previous:d.active.skipEvents.at(-1)?.k}));
+  assert(replacement.k!=='row'&&replacement.previous==='row'&&replacement.reason==='not_found',JSON.stringify(replacement));await inspect(work,replacement.k);
+  const program=await pg.evaluate(()=>{const frozen=JSON.stringify(d.program);d.active=null;d.strideOnce={focus:'back',effort:'normal',level:'regular',duration:45,done:false};show('home');return frozen;});
+  await pg.getByRole('button',{name:/C’est parti/}).click();
+  await pg.waitForFunction(()=>!!d.active?.once,undefined,{timeout:5000});
+  const one=await pg.evaluate(()=>({plan:d.active.plan,k:d.active.plan.find((k)=>strideMannequinEntry(k)?.images.length>=2),frozen:JSON.stringify(d.program),logs:d.active.logs.length}));
+  assert.equal(one.frozen,program);assert.equal(one.logs,0);assert(one.k);
+  await reveal(one.plan.indexOf(one.k));await inspect(work,one.k);
+  console.log(JSON.stringify({replacement,oneOff:one.k,fixture:'real Indisponible and home launch; one-off parameters seeded'}));
  }
 }
 console.log(JSON.stringify({w,h,expected,additions,ratios:rows.map(x=>x.map(y=>y.ratio)),fixture:'real final selectors and Continue; force cursor for slots and original keys'}));

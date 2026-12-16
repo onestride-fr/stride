@@ -1,7 +1,7 @@
 name: QA Démo atlas crop r247
 on:
   push:
-    branches: ['qa/demo-r247-atlas-cardio']
+    branches: ['qa/demo-r247-atlas-extra-paths']
 permissions:
   contents: read
 jobs:
