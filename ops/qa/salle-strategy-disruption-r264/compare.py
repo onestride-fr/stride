@@ -6,7 +6,7 @@ assert [r['kind'] for r in x]==[r['kind'] for r in y]==['upperA','lowerA','upper
 def legsets(s):return sum(r['dose'][k]['sets'] for r in s for k,m in r['coverage'].items() if m in ('glutes','quads','hamstrings','calves'))
 def direct(s,region):
  group=('glutes','quads','hamstrings','calves') if region=='lower' else ('chest','back','shoulders','biceps','triceps')
- return sum(r['dose'][k]['sets'] for k,m in s['coverage'].items() if m in group)
+ return sum(s['dose'][k]['sets'] for k,m in s['coverage'].items() if m in group)
 mix=[]
 for i in [3,4,7]:
  region='lower' if i%4==3 else 'upper'
