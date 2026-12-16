@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.193",
+  "currentVersion": "1.0.194",
   "entries": [
+    {
+      "version": "1.0.194",
+      "displayVersion": "1.0.194",
+      "summary": [
+        "Dans les trois points d’un exercice, « Annuler le démarrage de la séance » revient à l’accueil sans rien inscrire au Journal si aucun travail n’a commencé.",
+        "« Recommencer la séance » repart de zéro avec une nouvelle heure de début après confirmation. Le plan et les séances précédentes ne changent pas."
+      ]
+    },
     {
       "version": "1.0.193",
       "displayVersion": "1.0.193",
