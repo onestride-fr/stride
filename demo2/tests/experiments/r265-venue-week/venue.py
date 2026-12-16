@@ -47,7 +47,11 @@ def change(page,branch):
   dlg.get_by_role('button',name='Équipements du club',exact=True).click()
   inv=page.locator('#inventorydialog[open]')
   target=inv.locator("select[onchange=\"inventoryStatus('hip',this.value)\"]")
-  assert target.count()==1
+  inv.wait_for()
+  counts=target.count()
+  if counts!=1:
+   print('inventory',inv.locator('select').evaluate_all("els=>els.map(s=>[s.getAttribute('onchange'),s.value]).filter(([x])=>x?.includes('hip'))"),page.evaluate("({entry:E.hip,deps:equipmentDeps.hip,raw:document.querySelector('#inventorydialog')?.querySelector('select')?.outerHTML})"),flush=True)
+   raise AssertionError(('incorrect actual selector',counts))
   assert target.input_value()=='present'
   target.select_option('absent')
   inv.get_by_role('button',name='Terminé').click()
