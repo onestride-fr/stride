@@ -2,7 +2,7 @@ from pathlib import Path
 import os,sys
 root=Path(sys.argv[1])
 mode=os.environ['CONDITION']
-assert mode in ('memory-only','canonical-only','all-local-storage','browser-tab-closed')
+assert mode in ('memory-only','canonical-only','all-local-storage','browser-tab-closed','classic-before-retry','ordinary-resume')
 if mode=='memory-only':
     raise SystemExit(0)
 with (root/'r239-safety-transform.py').open('a') as f:

@@ -20,6 +20,10 @@ jobs:
             condition: all-local-storage
           - case: direct-pain
             condition: browser-tab-closed
+          - case: direct-pain
+            condition: classic-before-retry
+          - case: direct-pain
+            condition: ordinary-resume
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -110,9 +114,16 @@ jobs:
              assert(report.pairActions.some(([k,disabled])=>!disabled&&['stop','pain'].includes(k)),'no usable retry following failed stop');
              const condition="QA_CONDITION_TO_INJECT";
              const cell=await ev("Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).map(k=>localStorage.getItem(k))");
-             assert.equal(cell.length,['canonical-only','browser-tab-closed'].includes(condition)?1:0);
+             assert.equal(cell.length,['canonical-only','browser-tab-closed','classic-before-retry'].includes(condition)?1:0);
              if(cell.length){
               const obj=JSON.parse(cell[0]);assert.equal(obj.type,scenario==='direct-pain'?'pain':'unusual_symptom');assert.equal(Object.keys(obj).length,1);
+             }
+             if(condition==='classic-before-retry'){
+              await takeover(rollbackRoot,stock239,false);await ev('show("train")');
+              await wait("!!document.querySelector('#strideWorkSetAction')");
+              const unresolved=await ev(`({step:d.active.plan[d.active.i],partial:!!d.active.partial,receipt:Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).length,logs:d.active.logs.map(l=>[l.k,l.setNumber,l.kg,l.reps]),raw:localStorage.getItem(profileKey)})`);
+              assert.equal(unresolved.raw,rawBefore);assert.equal(unresolved.step,'dbpress');assert(!unresolved.partial&&unresolved.receipt===1);assert.deepEqual(unresolved.logs,[['dbpress',1,22,10]]);
+              delete unresolved.raw;console.log('STOP_UNSAFE_CLASSIC_FALLBACK',JSON.stringify(unresolved));return;
              }
              if(condition==='browser-tab-closed'){
               const {targetId}=await ask('Target.createTarget',{url:'about:blank'});
@@ -192,4 +203,6 @@ jobs:
           """)
           PY
           python3 ops/qa/r253-biset-stop-reload/receipt.py kit
-          python3 ops/qa/r253-biset-writer/run.py kit stock/demo2 "$(command -v google-chrome)" health
+          mode=health
+          if [[ "$CONDITION" == ordinary-resume ]]; then mode=ordinary; fi
+          python3 ops/qa/r253-biset-writer/run.py kit stock/demo2 "$(command -v google-chrome)" "$mode"
