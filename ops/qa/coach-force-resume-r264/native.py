@@ -166,7 +166,7 @@ with sync_playwright() as p:
   page.evaluate("show('history');sessionDetail(d.history.length-1)")
   assert page.locator('.journal-target').count()>0
   clean={k:{field:v for field,v in row.items() if field not in ('cycleTarget','cycleIntent')} for k,row in seen['details'].items()}
-  print(json.dumps({'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
+  print(json.dumps({'strengthPhases':strengths,'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
  assert len(cases)==weeks*3
  if focus=='strength':
   assert proof_options, 'aucune continuation observée dans le parcours réel'

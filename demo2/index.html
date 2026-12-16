@@ -2785,12 +2785,23 @@ function strideStrengthPhaseCandidate(p,k,now,opts){
  const venue=gymName(),h=recent?.h;
  // Carry forward short sets only if the most recent attempt supports
  // continuation, not if a later record merely omitted all sets.
- if(!h||recent.interrupted||recent.hard||h.programId!==p.id||(h.end||h.start)<now-21*86400000||h.gym!==venue||
-    !['normal','easy'].includes(h.feedback?.difficulty)||
-    !['start','continue'].includes(h.originalPrescription?.[k]?.strengthPhase)||!strideStrengthCycleDoseMatches(h,p,k,'5–7'))return '';
- const logs=recent.logs;
- return logs.length===3&&logs.every(z=>z.status==='complete'&&(z.gym||h.gym)===venue&&Number.isInteger(z.reps)&&z.reps>=5&&z.reps<=7&&
-  Number.isFinite(z.kg)&&z.kg===logs[0].kg&&z.kg>0&&['normal','easy'].includes(z.feel))?'continue':'';
+ const prior=h?.originalPrescription?.[k];
+ // Continue a phase only from traceable work on the same station and cycle.
+ // Past records are retained unchanged; incomplete evidence keeps the base dose.
+ if(!h||recent.interrupted||recent.hard||!d.strideGymConfirmed||h.programId!==p.id||
+    h.closureKind!=='finished'||!Number.isFinite(h.start)||!Number.isFinite(h.end)||
+    !(h.start>=Math.max(p.started||0,p.strideVolumeGoalChangedAt||0)&&h.start<h.end&&h.end<=now&&now-h.end<=14*86400000)||
+    h.gym!==venue||(h.originalGym&&h.originalGym!==venue)||
+    (h.resumeEvents!=null&&(!Array.isArray(h.resumeEvents)||h.resumeEvents.some(e=>e?.fromGym!==venue||e?.toGym!==venue)))||
+    !Array.isArray(h.originalPlan)||h.originalPlan.filter(z=>z===k).length!==1||
+    (h.strideRestInserted!=null&&(!Array.isArray(h.strideRestInserted)||h.strideRestInserted.includes(k)))||
+    !Number.isInteger(opts.anchorRest)||prior?.rest!==opts.anchorRest||!['normal','easy'].includes(h.feedback?.difficulty)||
+    !['start','continue'].includes(prior?.strengthPhase)||!strideStrengthCycleDoseMatches(h,p,k,'5–7'))return '';
+ const logs=[...recent.logs].sort((a,b)=>a.setNumber-b.setNumber);
+ return logs.length===3&&logs.every((z,i)=>z.setNumber===i+1&&z.status==='complete'&&z.gym===venue&&
+  Number.isFinite(z.date)&&z.date>=h.start&&z.date<=h.end&&!z.durationSeconds&&z.loadKind!=='assistance'&&
+  Number.isInteger(z.reps)&&z.reps>=5&&z.reps<=7&&Number.isFinite(z.kg)&&z.kg===logs[0].kg&&z.kg>0&&
+  ['normal','easy'].includes(z.feel))?'continue':'';
 }
 // Pilot for synthetic comparisons only until the preference UI and the
 // no-history scenario are tested on the real allocator.
@@ -3091,7 +3102,7 @@ function strideSeriesBudget(p,pool,now,opts={}){
   check.rows=rows.map(({k,n,optional,reps,rest})=>({k,n,optional,reps,rest}));
   check.budget=budget;
  }
- const stage=anchor?strideStrengthPhaseCandidate(p,anchor.k,now,opts):'',selected=stage?anchor.k:null;
+ const stage=anchor?strideStrengthPhaseCandidate(p,anchor.k,now,{...opts,anchorRest:anchor.rest}):'',selected=stage?anchor.k:null;
  const choice=strideForceLabPick(p,rows,now,opts,budget);
  // Never displace the existing progression of a different movement.
  const pilot=choice&&(!selected||choice.k===selected)?choice:null;

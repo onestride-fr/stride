@@ -31,4 +31,7 @@ jobs:
           set -o pipefail
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           bench=ops/qa/coach-force-resume-r264/native.py
+          node ops/qa/coach-force-resume-r264/gates.cjs /tmp/ch17-phase-stock/demo2/index.html demo2/index.html
           python3 "$bench" /tmp/ch17-phase-stock/demo2 "$FOCUS" 0 8 | tee /tmp/phase-stock.jsonl
+          python3 "$bench" demo2 "$FOCUS" 1 8 | tee /tmp/phase-candidate.jsonl
+          python3 ops/qa/coach-force-resume-r264/compare.py /tmp/phase-stock.jsonl /tmp/phase-candidate.jsonl
