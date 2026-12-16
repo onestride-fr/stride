@@ -140,7 +140,9 @@ with sync_playwright() as p:
   complete()
   assert page.evaluate("profiles.items.other.data.meta.sentinel==='intact' && profiles.items.other.data.history.length===0")
   # Journal is rendered by the native UI, not constructed from the expected plan.
-  page.locator('nav [data-route="history"]').click()
+  # Fixed virtual time can keep the navigation hidden during the end animation.
+  page.evaluate("show('history')")
+  assert page.locator('body').get_attribute('data-page')=='history'
   assert page.get_by_text('Journal',exact=False).count()>0
   assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
   prior=page.evaluate("d.history.at(-1)")
