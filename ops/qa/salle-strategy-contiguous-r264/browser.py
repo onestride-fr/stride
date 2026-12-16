@@ -42,10 +42,11 @@ with sync_playwright() as p:
  intent='Je veux prendre du muscle.' if focus=='muscle' else 'Je veux développer ma force.'
  day_list=', '.join(day_names[d] for d in days[:-1])+' et '+day_names[days[-1]]
  page.locator('#goaltext').fill(intent+" Je peux m’entraîner uniquement le "+day_list+".")
- page.get_by_role('button',name='Analyser mes objectifs').click()
+ page.locator('#aibutton').click()
  page.locator('[data-stride-days-draft]').get_by_role('button').click()
  assert page.locator('#preferredfreq').input_value()==str(freq)
  assert page.evaluate('!d.program && !d.stridePreferredWeekdays')
+ page.locator('#strideIntakeDuration').select_option(str(lt))
  page.locator('#focus').select_option(focus)
  remove=page.get_by_role('button',name='Retirer cet objectif')
  while remove.count():remove.first.click()
