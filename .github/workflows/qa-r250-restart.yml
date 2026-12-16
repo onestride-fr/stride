@@ -1,0 +1,42 @@
+name: QA Démo r250 reprise
+on:
+  push:
+    branches: [qa/run-demo-r250-restart]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [actions, pwa]
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 10
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euxo pipefail
+          mkdir stock candidate
+          git archive 579e04416de001b3c3502242945b136ffa95ed53 demo2 animation-lab | tar -xf - -C stock
+          git archive HEAD demo2 animation-lab | tar -xf - -C candidate
+          for build in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$build/demo2"
+            python3 ops/build-stride-lab-cards.py "$build/demo2" "$build/animation-lab"
+          done
+          export CHROME_BIN="$(command -v google-chrome)"
+          if [ "${{ matrix.check }}" = actions ]; then
+            npm install --prefix /tmp/stride-qa --no-audit --no-fund --ignore-scripts playwright@1.58.2
+            export NODE_PATH=/tmp/stride-qa/node_modules
+            node demo2/tests/coach-cancel-unstarted-workout-browser.cjs candidate/demo2
+            node demo2/tests/coach-recovery-session-browser.cjs candidate/demo2
+            node demo2/tests/coach-rest-complements-browser.cjs candidate/demo2
+          else
+            node demo2/tests/experiments/r250-native-reopen.cjs candidate/demo2 stock/demo2
+          fi
+          sha256sum candidate/demo2/{index.html,sw.js,VERSION,BUILD_REVISION}
