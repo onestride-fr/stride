@@ -14,10 +14,7 @@ assert.equal(edit.split(needle).length,2);
 const safeEdit=edit.replace(needle,`  const disk=JSON.parse(localStorage.getItem(profileKey)||'null');
   const current=disk?.items?.[owner]?.data?.active;
   if(!current||disk.current!==owner)return false;
-  const snapshot=(root,active)=>JSON.stringify(root,function(k,v){
-   return this===active&&k==='restSetChoice'?undefined:v;
-  });
-  if(snapshot(disk,current)!==snapshot(profiles,a))return false;
+  if(JSON.stringify(disk)!==JSON.stringify(profiles))return false;
   localStorage.setItem(profileKey,JSON.stringify({...disk,items:{...disk.items,[owner]:{...item,data:{...d,active:draft}}}}));`);
 const safeFinish=`function strideFinishExerciseRest(a,repaint=true){
  if(!a||d.active!==a||a.partial||!a.rest)return;
@@ -43,7 +40,8 @@ function run(src,kind,repaint=true){
  if(kind==='closed'){disk.items.p.data.active=null;disk.items.p.data.history=[{complete:true}];}
  if(kind==='neighbor')disk.items.q.data.history.push({done:true});
  if(kind==='switched')disk.current='q';
- if(kind==='overlay'||kind==='health')active.restSetChoice={warnings:['fixture']};
+ if(kind==='overlay'||kind==='health'){active.restSetChoice={warnings:['fixture']};remote.restSetChoice={warnings:['fixture']};}
+ if(kind==='remote-choice')remote.restSetChoice={warnings:['newer']};
  if(kind==='prior-overlay') {active.restSetChoice={warnings:['new']};remote.restSetChoice={warnings:['old']};}
  const before=JSON.stringify(disk);
  const storage={getItem:()=>JSON.stringify(disk),setItem:(_,s)=>{
@@ -61,7 +59,7 @@ function run(src,kind,repaint=true){
  const ok=fn(active,repaint);
  return {writes,queues,renders,untouched:JSON.stringify(disk)===before,active,disk,ok,identity:active===d.active};
 }
-for(const kind of ['added','closed','neighbor','switched','quota']){
+for(const kind of ['added','closed','neighbor','switched','quota','remote-choice','prior-overlay']){
  const stock=run(edit+'\n'+finish,kind);
  const fixed=run(safeEdit+'\n'+safeFinish,kind);
  assert.equal(stock.active.rest,0,kind+' stock advances in memory');
@@ -71,17 +69,17 @@ for(const kind of ['added','closed','neighbor','switched','quota']){
  assert.equal(fixed.active.rest,1234,kind+' clock');
  assert(fixed.identity);
 }
-for(const kind of ['normal','overlay','prior-overlay','health']){
+for(const kind of ['normal','overlay','health']){
  const r=run(safeEdit+'\n'+safeFinish,kind);
  assert(r.ok&&r.identity&&r.writes===1&&r.queues===1&&r.renders===1,kind+' next step');
  assert.equal(r.active.rest,0);
  assert.equal(r.active.restSetChoice,undefined);
  assert.equal(r.disk.items.p.data.active.logs.length,1);
- if(kind==='overlay'||kind==='prior-overlay'){
+ if(kind==='overlay'){
   assert.deepEqual(r.active.pendingSets,{calf:1});
   assert.deepEqual(r.active.adjusted,{k:'leg',n:2});
  }else assert.equal(r.active.adjusted,undefined);
 }
 const auto=run(safeEdit+'\n'+safeFinish,'added',false);
 assert(!auto.ok&&auto.untouched&&auto.renders===0&&auto.active.rest===1234);
-console.log(JSON.stringify({stockWitnesses:5,candidateRejected:5,candidateControls:4,automaticCallSite:1,limits:'isolated V8, no actual UI expiry or multi-tab concurrency'}));
+console.log(JSON.stringify({stockWitnesses:7,candidateRejected:7,candidateControls:3,automaticCallSite:1,limits:'isolated V8, no actual UI expiry or multi-tab concurrency'}));
