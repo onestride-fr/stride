@@ -1,4 +1,4 @@
-name: Coach CH13 sport mix native comparison
+name: Coach CH13 sport mix existing plan and equipment guards
 on:
   push:
     branches: [coach/salle-ch13-sport-mixed-r265]
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [run2, run3, run5, controls]
+        case: [upgrade, running-no-pull, running-short]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
@@ -40,11 +40,20 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           F=ops/qa/salle-ch13-sport-mixed-r265/matrix.py
           set -euo pipefail
-          W=0; cases="$CASE"
-          if test "$CASE" = controls; then
-            W=1; cases="run5-zero team3 team5"
+          if test "$CASE" = upgrade; then
+            .venv/bin/python "$F" /tmp/ch13-stock/demo2 run3 2 | tee /tmp/stock.jsonl
+            STRIDE_CH13_NEXT_ROOT=demo2 .venv/bin/python "$F" /tmp/ch13-stock/demo2 run3 2 | tee /tmp/candidate.jsonl
+          else
+            .venv/bin/python "$F" /tmp/ch13-stock/demo2 "$CASE" 1 | tee /tmp/stock.jsonl
+            .venv/bin/python "$F" demo2 "$CASE" 1 | tee /tmp/candidate.jsonl
           fi
-          for fixture in $cases; do
-            .venv/bin/python "$F" /tmp/ch13-stock/demo2 "$fixture" "$W" | tee "/tmp/$fixture-stock.jsonl"
-            .venv/bin/python "$F" demo2 "$fixture" "$W" | tee "/tmp/$fixture-candidate.jsonl"
-          done
+          python3 - <<'PY'
+          import json, os
+          def slots(arm):
+            return [{k:v for k,v in s.items() if k in ('slot','kind','plan','dose','coverage','noLaunch','noJournalEntry')}
+                    for s in map(json.loads,open('/tmp/'+arm+'.jsonl')) if 'slot' in s]
+          s=slots('stock');c=slots('candidate')
+          assert s and len(s)==len(c) and s==c,(s,c)
+          if os.getenv('CASE')=='upgrade':
+            assert any(json.loads(line).get('previousVersionKept') for line in open('/tmp/candidate.jsonl'))
+          PY

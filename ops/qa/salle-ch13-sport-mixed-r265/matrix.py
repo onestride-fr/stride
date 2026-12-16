@@ -7,6 +7,9 @@ root=Path(sys.argv[1]).resolve()
 variant=sys.argv[2]
 waves=int(sys.argv[3])
 keys={
+ 'running-unconfirmed':('regular','sport',['strength','legs'],3,[1,3,5],45,''),
+ 'running-short':('regular','sport',['strength','legs'],3,[1,3,5],25,''),
+ 'running-no-pull':('regular','sport',['strength','legs'],3,[1,3,5],45,''),
  'run2':('regular','sport',['strength','legs'],2,[1,4],45,''),
  'run3':('regular','sport',['strength','legs'],3,[1,3,5],45,''),
  'run5':('regular','sport',['strength','legs'],5,[1,2,3,5,6],45,''),
@@ -52,6 +55,11 @@ with sync_playwright() as p:
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box'],absent:[]}};
 
+ if(variant==='running-no-pull'){
+   const noPull=['row','lat','barrow','dbrow','lowrow','cablerow','pullup','rear','reversefly','pulldown','latpulldown'];
+   gyms[gym].absent=noPull;gyms[gym].present=gyms[gym].present.filter(k=>!noPull.includes(k));
+ }
+ if(variant==='running-unconfirmed')d.strideGymConfirmed=false;
  if(variant==='dual3-no-leg'){
    const missing=['leg','ham','hip','abduct','kick','kbdead','stepup','legext','hack','belt','kbgoblet','lyingham','standingham','glutebridge','calf','seatedcalf','dbsquat'];
    gyms[gym].absent=missing;gyms[gym].present=gyms[gym].present.filter(k=>!missing.includes(k));
@@ -92,6 +100,7 @@ with sync_playwright() as p:
  assert page.evaluate("d.program.frequency")==freq and page.evaluate("d.program.completed===0 && !d.history.length")
  assert page.evaluate("d.program.strideWeekdays")==days
  assert page.evaluate("d.program.sportPriority")==sport_type
+ assert page.evaluate("d.program.sportFrequency")== (0 if variant.endswith('-zero') else 2)
  assert page.evaluate("d.program.focus")==focus and page.evaluate("d.program.secondary")==secondary
  def now_shift(ms):
   page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
@@ -131,6 +140,15 @@ with sync_playwright() as p:
  total=page.evaluate('d.program.total')
  skipped=0;closed=0;resumed=0
  for i in range(freq*waves):
+  next_path=os.environ.get('STRIDE_CH13_NEXT_ROOT')
+  if next_path and i==freq:
+   prior=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   root=Path(next_path).resolve()
+   page.reload(wait_until='domcontentloaded')
+   page.wait_for_function('!!d.program')
+   assert page.evaluate("sportTemplate.toString().includes('Two complementary strength exposures')")
+   assert prior==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   print(json.dumps({'previousVersionKept':True}),flush=True)
   day=i//freq*7+offsets[i%freq]
   page.clock.set_fixed_time(t0+timedelta(days=day))
   before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
