@@ -4174,6 +4174,34 @@ function strideCycleSample(attempt,key,dose,gym,program,recovering,extra){
      !(recovering?['easy','normal','hard']:['easy','normal']).includes(r.feel)))return null;
  return rows;
 }
+// Don't keep promoting the same optional step when two comparable workouts
+// actually recorded that it was not reached. A forecast alone is no evidence.
+function strideCycleRepeatNeedsConsolidation(target,attempts,k,dose,p,now,gym){
+ if(target?.action!=='reps'||attempts.length<2)return false;
+ const newest=attempts.slice(-2);
+ const sameRow=(z,prior)=>z.kg===prior.kg&&z.reps===prior.reps;
+ const newestRows=newest.map(a=>strideCycleSample(a,k,dose,gym,p,false,false));
+ if(!newestRows[0]||!newestRows[1]||!newestRows[0].every((r,i)=>{
+  const z=newestRows[1][i];return !!z&&sameRow(z,r);
+ }))return false;
+ const anchor=newestRows[1][target.slot-1];
+ if(!anchor||anchor.kg!==target.kg||anchor.reps>=target.target)return false;
+ const since=now-28*86400000;
+ // An intervening incomparable day interrupts the chain. Earlier receipts
+ // from another station, load, or dose cannot contribute.
+ let misses=0;
+ for(let i=attempts.length-1;i>=0;i--){
+  const a=attempts[i],at=a.h.end;
+  if(!Number.isFinite(at)||at<since||at>now)break;
+  if(!Array.isArray(a.h.originalPlan)||!a.h.originalPlan.includes(k))break;
+  const rows=strideCycleSample(a,k,dose,gym,p,false,false);
+  if(!rows||!rows.every((r,j)=>r.kg===target.kg&&sameRow(r,newestRows[1][j])))break;
+  const before=a.h.originalPrescription?.[k]?.cycleTarget;
+  if(before?.action==='reps'&&before.slot===target.slot&&before.kg===target.kg&&before.target===target.target&&
+     rows[target.slot-1]?.reps<target.target)misses++;
+ }
+ return misses>=2;
+}
 function strideCycleTargetForRow(p,row,now){
  const k=row.k,gym=gymName();
  if(!p.id||p.onceKind||p.trial||!['strength','muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus)||
@@ -4191,7 +4219,10 @@ function strideCycleTargetForRow(p,row,now){
  }
  const restricted=(d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length;
  if(restricted||p.gym&&p.gym!==gym||strideRecentHealthSignal(now))return {action:'hold',reason:'reference'};
- return strideCycleWorkTarget({attempts,extras,key:k,dose:row,gym,program:p,now,phase:cyclePhase(p).phase,decision});
+ const target=strideCycleWorkTarget({attempts,extras,key:k,dose:row,gym,program:p,now,phase:cyclePhase(p).phase,decision});
+ if(target.action==='reps'&&strideCycleRepeatNeedsConsolidation(target,strideRecentAttemptDays(k,now,4),k,row,p,now,gym))
+  return {action:'hold',reason:'same_target_consolidation'};
+ return target;
 }
 function strideCycleLiveTarget(a,p,k,dose,now){
  const target=dose.cycleTarget;
@@ -4250,6 +4281,7 @@ function strideCycleTargetText(step){
  if(step.reason==='cycle_consolidate')return 'Conserve la plage et la charge sur ce mouvement. Cette séance concentre la progression sur un autre repère.';
  if(step.reason==='cycle_recovery')return 'Conserve tes repères. Cette séance privilégie la récupération après deux passages difficiles.';
  if(step.reason==='phase')return 'Prends ou consolide ton repère dans la plage prévue.';
+ if(step.reason==='same_target_consolidation')return 'Deux passages comparables sont restés au même niveau malgré la proposition. Consolide tes répétitions et ta charge dans la plage prévue ; le coach réévaluera après de nouveaux passages.';
  if(step.reason==='maintain'||step.reason==='stable_reps')return 'Conserve tes répétitions et ta charge pour consolider ce passage.';
  return 'Garde une charge maîtrisée dans la plage prévue. Les données disponibles ne justifient pas de hausse.';
 }

@@ -7,16 +7,30 @@ permissions:
 jobs:
   repeat:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [stalled, recovery]
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
           fetch-depth: 5
       - run: |
+          git cat-file -e 2ceaec81371b31f7b72d1723ccc8402298e7d180^{commit}
+          git worktree add --detach /tmp/ch17-stable-stock 2ceaec81371b31f7b72d1723ccc8402298e7d180
           command -v google-chrome
           python3 -m pip install --disable-pip-version-check playwright==1.53.0
       - run: |
+          node ops/qa/coach-stagnation-r264/gates.cjs
+          node demo2/tests/experiments/salle-progression-cycles/live-targets.cjs
+      - env:
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
           set -o pipefail
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          python3 ops/qa/coach-stagnation-r264/native.py demo2 upper 0 8 stalled
+          bench=ops/qa/coach-stagnation-r264/native.py
+          python3 "$bench" /tmp/ch17-stable-stock/demo2 upper 0 8 "$SCENARIO" | tee /tmp/stable-stock.jsonl
+          python3 "$bench" demo2 upper 1 8 "$SCENARIO" | tee /tmp/stable-candidate.jsonl
+          python3 ops/qa/coach-stagnation-r264/compare.py /tmp/stable-stock.jsonl /tmp/stable-candidate.jsonl

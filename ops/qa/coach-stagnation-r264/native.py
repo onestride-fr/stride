@@ -10,6 +10,8 @@ weeks=int(sys.argv[4])
 follow_targets='--follow' in sys.argv[5:]
 scenario=sys.argv[5] if len(sys.argv)>5 else 'stalled'
 expected='shoulder'
+marks=[]
+visible=[]
 dialogs=[]
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*a,**kw):super().__init__(*a,directory=str(root),**kw)
@@ -40,9 +42,10 @@ with sync_playwright() as p:
  assert page.evaluate("d.program.frequency===3 && d.program.completed===0 && !d.history.length")
  def now_shift(ms):
   page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
- def complete():
+ def complete(session):
+  partial=False
   for n in range(110):
-   st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timer:d.active.cardioTimer?.end,kind:d.active.sessionKind,timed:!!document.querySelector('#strideCardioAction')})""")
+   st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,s:d.active.s,k:d.active.plan[d.active.i],timer:d.active.cardioTimer?.end,kind:d.active.sessionKind,timed:!!document.querySelector('#strideCardioAction')})""")
    if st['i']>=st['n']:break
    if st['rest']:
     now_shift(max(st['rest'],st['now'])+1000)
@@ -55,9 +58,23 @@ with sync_playwright() as p:
     page.evaluate("strideUpdateCardioAction()")
     page.locator('#strideCardioAction').click()
     continue
+   if st['k']==expected and st['s']==1 and scenario=='recovery' and session==10:
+    page.locator('button[onclick="strideOpenExerciseOptions()"]').click()
+    page.get_by_role('button',name='Passer / abandonner',exact=True).click()
+    page.wait_for_function("!d.active.plan.includes('shoulder')")
+    if page.get_by_role('button',name='Reprendre →',exact=True).count():
+     page.get_by_role('button',name='Reprendre →',exact=True).click()
+    partial=True
+    continue
    kg=page.locator('#kg')
    kg.fill('20')
    goal=page.evaluate("()=>{const a=d.active;return a.prescription[a.plan[a.i]].cycleTarget||null}")
+   if st['k']==expected and st['s']==0 and goal and goal.get('reason')=='same_target_consolidation':
+    page.get_by_role('button',name='Guide',exact=False).click()
+    guide=page.locator('#techdialog[open]')
+    assert 'Consolide tes répétitions et ta charge' in guide.inner_text()
+    guide.get_by_role('button',name='Fermer',exact=True).click()
+    visible.append(session)
    if goal and goal['action']=='reps' and goal['slot']==page.evaluate('d.active.s+1'):
     assert int(page.locator('#reps').input_value())==goal['target'],(goal,st)
    page.locator('#feel').select_option('easy')
@@ -65,12 +82,16 @@ with sync_playwright() as p:
     reps=page.locator('#reps')
     reps.fill(str(max(10,int(reps.input_value() or 0))))
    else:
-    page.locator('#reps').fill('10')
+    page.locator('#reps').fill('11' if scenario=='recovery' and st['k']==expected and session>10 else '10')
    page.locator('#strideWorkSetAction').click()
   assert page.evaluate('d.active.i>=d.active.plan.length')
   page.locator('button[onclick="finish()"]').click()
-  page.get_by_role('button',name='Enregistrer mon bilan').click()
+  if partial:
+   page.get_by_role('button',name='Enregistrer et passer à la suite',exact=True).click()
+  else:
+   page.get_by_role('button',name='Enregistrer mon bilan').click()
   page.wait_for_function('!d.active')
+  return partial
  for i in range(weeks*3):
   day=i//3*7+[0,2,4][i%3]
   page.clock.set_fixed_time(t0+timedelta(days=day))
@@ -84,6 +105,8 @@ with sync_playwright() as p:
    const usual=strideQaOrdinaryChoice(advised,minutes,p);
    return usual?strideRouteOrdered(usual,strideRouteProgramKey(p,minutes),strideRouteFull(usual)):advised;
    }""")
+  labels=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
+  assert dlg.locator('.stride-route-preview-row .journey-step b').all_inner_texts()==labels
   intents={v['cycleIntent'] for v in desired['details'].values() if v.get('cycleIntent')}
   if intents:
    assert len(intents)==1 and next(iter(intents)) in dlg.inner_text(),(i+1,intents,dlg.inner_text())
@@ -93,8 +116,19 @@ with sync_playwright() as p:
   page.wait_for_function('!!d.active')
   seen=page.evaluate("()=>({plan:d.active.plan,details:d.active.prescription})")
   assert desired['plan']==seen['plan'] and desired['details']==seen['details'],(i+1,desired['plan'],seen['plan'])
-  complete()
+  if i==12:
+   state=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   page.reload(wait_until='domcontentloaded')
+   page.wait_for_function('!!d.active')
+   assert state==page.evaluate('JSON.stringify([d.program,d.history,d.active])'),'record changed after reload'
+   page.get_by_role('button',name='Reprendre →',exact=True).click()
+  partial=complete(i+1)
   assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
+  assert partial==page.evaluate('!!d.history.at(-1).partial')
+  shoulder=seen['details'].get(expected,{}).get('cycleTarget')
+  work=page.evaluate("x=>d.history.at(-1).logs.filter(z=>z.k===x).map(z=>z.reps)",expected)
+  if shoulder: marks.append((i+1,shoulder,work))
+  if partial: assert work==[10]
   prior=page.evaluate("d.history.at(-1)")
   targets={k:v['cycleTarget'] for k,v in seen['details'].items() if 'cycleTarget' in v}
   progressions=sum(t['action'] in ('load','reps') for t in targets.values())
@@ -106,7 +140,17 @@ with sync_playwright() as p:
   page.evaluate("show('history');sessionDetail(d.history.length-1)")
   assert page.locator('.journal-target').count()>0
   clean={k:{field:v for field,v in row.items() if field not in ('cycleTarget','cycleIntent')} for k,row in seen['details'].items()}
-  print(json.dumps({'scenario':scenario,'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
+  print(json.dumps({'scenario':scenario,'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs']),'shoulder_work':work,'partial':partial}),flush=True)
  assert len(cases)==weeks*3
+ if scenario=='stalled':
+  if candidate:
+   assert visible and all(s>=13 for s in visible),(visible,marks)
+  else:
+   assert not visible and sum(t['action']=='reps' and t.get('target')==11 for _,t,_ in marks)>=3,marks
+ else:
+  assert not visible and any(s==10 and work==[10] for s,t,work in marks),marks
+  assert any(s>10 and t['action']=='hold' and t.get('reason')=='reference' for s,t,_ in marks),marks
+  assert any(s>=16 and t['action']=='reps' and t.get('target')==12 for s,t,_ in marks),marks
+ print(json.dumps({'scenario':scenario,'marks':marks,'visibleConsolidation':visible}),flush=True)
  b.close()
 srv.shutdown()
