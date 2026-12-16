@@ -62,8 +62,7 @@ with sync_playwright() as p:
     page.locator('button[onclick="strideOpenExerciseOptions()"]').click()
     page.locator('#strideQuickModal[open]').get_by_role('button',name='Passer / abandonner',exact=False).click()
     page.wait_for_function("!d.active.plan.includes('shoulder')")
-    if page.get_by_role('button',name='Reprendre →',exact=True).count():
-     page.get_by_role('button',name='Reprendre →',exact=True).click()
+    page.get_by_role('button',name='Reprendre l’exercice →',exact=True).click()
     partial=True
     continue
    kg=page.locator('#kg')
