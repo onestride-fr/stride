@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.210",
+  "currentVersion": "1.0.211",
   "entries": [
+    {
+      "version": "1.0.211",
+      "displayVersion": "1.0.211",
+      "summary": [
+        "Les exercices ajoutés en fin de séance reprennent le nombre typique de séries réellement effectuées dans la séance, même après modification du programme initial.",
+        "À défaut, le coach reprend la prescription courante puis sa dose habituelle ; répétitions et repos propres au mouvement, durée recalculée. Aucun écran supplémentaire."
+      ]
+    },
     {
       "version": "1.0.210",
       "displayVersion": "1.0.210",
