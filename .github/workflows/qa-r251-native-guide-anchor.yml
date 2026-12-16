@@ -1,0 +1,40 @@
+name: Native Guide anchor evidence r251 QA only
+on:
+  push:
+    branches: [coach/qa-r251-native-guide-anchor]
+permissions: {}
+jobs:
+  test-loopback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Run bridge and real native UI proof with no persistence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA}" -o archive.tgz
+          tar -xzf archive.tgz --strip-components=1 -C code
+          cd code
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.198 r251'
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          F=demo2/tests/experiments
+          W="$F/r251-native-guide-anchor"
+          for f in receipt.cjs receipt.test.cjs native-bridge.cjs native-bridge.test.cjs; do
+            curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/a99c18c6eda01f3909701a85068f547b6ee04bc5/$F/anchor-evidence-r249/$f" -o "$W/$f"
+          done
+          node --test "$W/receipt.test.cjs" "$W/native-bridge.test.cjs" | tail -10
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/d54c5096c6a8d47daaaa0131a50dbc1f3358be21/$F/coach-joint-week-r241/native.py" -o native.py
+          python3 "$W/native-prep.py"
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          node "$W/stage.cjs" demo2/index.html
+          sha256sum demo2/index.html
+          "$(command -v google-chrome)" --version
+          failures=0
+          for gear in ok close early work-quota finish-quota reload venue pain; do
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python guide-native.py demo2 chest "$gear" >"$gear.log" 2>&1 || { echo "Failed $gear"; tail -25 "$gear.log"; failures=$((failures+1)); continue; }
+            grep -E '"mode"|naturalClosures' "$gear.log"
+          done
+          test "$failures" -eq 0
