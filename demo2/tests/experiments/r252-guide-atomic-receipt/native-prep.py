@@ -39,7 +39,7 @@ s=s.replace(a,"""   if st['k']=='press' and not attested:
      page.get_by_role('button',name='Recommencer la séance',exact=True).click()
      try:page.wait_for_function('old=>d.active?.start>old',arg=old,timeout=3500)
      except Exception:
-      print(json.dumps({'restartFailure':dialogs,'facts':page.evaluate("()=>({secure:isSecureContext,crypto:!!crypto.subtle,input:strideUnstartedSessionHasInput(),current:Date.now(),previous:d.active?.start,aligned:JSON.stringify(d)===localStorage.getItem(profileKey),history:d.history.length})")}),flush=True)
+      print(json.dumps({'restartFailure':dialogs,'facts':page.evaluate("()=>({secure:isSecureContext,crypto:!!crypto.subtle,input:strideUnstartedSessionHasInput(),current:Date.now(),previous:d.active?.start,mismatch:(()=>{const x=JSON.parse(localStorage.getItem(profileKey)),other=x.items[profiles.current].data;return {ownerMatches:x.current===profiles.current,diff:Object.keys({...d,...other}).filter(k=>JSON.stringify(d[k])!==JSON.stringify(other[k]))}})(),history:d.history.length})")}),flush=True)
       raise
      assert page.evaluate('d.active.logs.length===0 && window.qaGuideReceipt===null')
      continue
