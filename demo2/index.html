@@ -3061,7 +3061,7 @@ function strideSeriesBudget(p,pool,now,opts={}){
     technique:opts.strength&&technical==='intro'?strideLiftTechniqueState(p,k,now,{...opts,strength:false}):technical,
     eligible:true
    });
-  rows.push({k,n:0,desired:learning?.desired??desired,credits,rest,optional,seriesPreference,homeStrengthAnchor,techniqueIntro,techniqueHandoff,techniqueGuidance,reps:learning?.reps??reps,learning,score:strideSetPriority(p,primary)*10+(compound?3:0)});
+  rows.push({k,n:0,desired,credits,rest,optional,seriesPreference,homeStrengthAnchor,techniqueIntro,techniqueHandoff,techniqueGuidance,reps,learning,score:strideSetPriority(p,primary)*10+(compound?3:0)});
  }
  // At regular or experienced levels, budget the core work before adding exercises.
  const main=rows.filter(x=>!x.optional);
@@ -3101,9 +3101,12 @@ function strideSeriesBudget(p,pool,now,opts={}){
  const preferenceAnchor=main.find(row=>row.seriesPreference==='try-three'&&row.n>=2);
  if(preferenceAnchor?.n===2&&fits(preferenceAnchor,1))assign(preferenceAnchor,1);
  for(const row of main)if(row.seriesPreference==='cap-two'&&row.n>2)assign(row,2-row.n);
- // Add room to reset on a higher-coordination learning movement only when
- // all work is already selected and its real estimated cost still fits.
- for(const row of main)if(row.n>1&&row.learning?.restIfRoom>row.rest){
+ // Freeze selection before adjusting the learning dose: freed time cannot
+ // introduce another exercise or displace a complementary muscle group.
+ for(const row of main)if(row.n&&row.learning){
+  if(row.n>row.learning.desired)assign(row,row.learning.desired-row.n);
+  row.reps=row.learning.reps;
+  if(row.n<2||row.learning.restIfRoom<=row.rest)continue;
   const before=cost(row,row.n),after=strideSeriesMinutes(row.n,row.learning.restIfRoom,row.reps);
   if(after>before&&after-before<=budget+1e-8){budget-=after-before;row.rest=row.learning.restIfRoom;}
  }
