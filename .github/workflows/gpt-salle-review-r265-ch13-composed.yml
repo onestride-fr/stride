@@ -1,0 +1,99 @@
+name: GPT — CH13 r265 composition indépendante
+on:
+  push:
+    branches: [qa/gpt-salle-review-r265-ch13-composed]
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [calendar-counterexamples, offline, regression]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compose immutable sources and verify exact scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          CH=1bb1fb4edea8aeb6960ef13b841fb9803db3c92f
+          GUIDE=e6d1f8953b8d7f085f79104eff005de4756d526b
+          OLD=8cc8b7373a71b45780a07f6ceec4d4beb4c1a1a4
+          git fetch --no-tags --depth=1 origin "$BASE" "$CH" "$GUIDE" "$OLD"
+          test "$(git hash-object demo2/index.html)" = a765213ff5fbc3ee6e0dab131d237586c0b025e7
+          git show "$CH:ops/qa/salle-pectoraux-r265/delta.json" > /tmp/ch13-delta.json
+          git show "$BASE:demo2/index.html" > /tmp/stock.html
+          git show "$CH:demo2/index.html" > /tmp/ch13.html
+          git show "$CH:demo2/stride-coach-weekdays.js" > demo2/stride-coach-weekdays.js
+          git show "$CH:demo2/tests/coach-weekdays.cjs" > demo2/tests/coach-weekdays.cjs
+          git show "$CH:demo2/tests/coach-safety.cjs" > demo2/tests/coach-safety.cjs
+          git show "$OLD:ops/qa/gpt-salle-addenda2-r264/offline-composed.py" > /tmp/offline.py
+          mkdir -p /tmp/stock
+          git archive "$BASE" demo2 | tar -xf - -C /tmp/stock
+          python3 - <<'PY'
+          import json, pathlib, hashlib
+          edits=json.loads(pathlib.Path('/tmp/ch13-delta.json').read_text())
+          def apply(src):
+              for i,(before,after) in enumerate(edits):
+                  assert src.count(before)==1,(i,src.count(before))
+                  src=src.replace(before,after,1)
+              return src
+          assert apply(pathlib.Path('/tmp/stock.html').read_text())==pathlib.Path('/tmp/ch13.html').read_text()
+          p=pathlib.Path('demo2/index.html')
+          p.write_text(apply(p.read_text()))
+          s=pathlib.Path('demo2/sw.js')
+          raw=s.read_text()
+          assert raw.count('stride-coach-weekdays.js?v=1')==1
+          s.write_text(raw.replace('stride-coach-weekdays.js?v=1','stride-coach-weekdays.js?v=2'))
+          print('CH13 delta verified byte-for-byte; all 38 replacements unique on composed guide.')
+          for f in [p,s,pathlib.Path('demo2/stride-coach-weekdays.js'),pathlib.Path('demo2/coach-salle-exercise-variation.js')]:
+              print(f,hashlib.sha256(f.read_bytes()).hexdigest())
+          PY
+          git diff --exit-code HEAD -- animation-lab ops/stride-official-source.txt ops/stride-official-version.txt
+      - name: Independent counterexamples to availability parsing
+        if: matrix.check == 'calendar-counterexamples'
+        run: |
+          node - <<'JS'
+          const {parseWorkoutDays:p}=require('./demo2/stride-coach-weekdays.js');
+          const cases=['Mercredi pas possible.','Mercredi impossible.','Pas possible mercredi.','Je peux m’entraîner du lundi au vendredi. Mercredi pas possible.','Je peux m’entraîner du lundi au vendredi. Mercredi pas dispo.','Je peux m’entraîner du lundi au vendredi. Pas mercredi.','Je peux m’entraîner du lundi au vendredi. Mercredi non.','Je peux m’entraîner du lundi au vendredi. Mercredi ou jeudi.'];
+          let failed=0;
+          for(const input of cases){const result=p(input),ok=result.status==='clarify'&&!result.days.length;console.log(JSON.stringify({input,result,ok}));if(!ok)failed++}
+          if(failed)throw Error(failed+' counterexamples still require clarification');
+          JS
+      - name: Core safety and session protections on composed source
+        if: matrix.check == 'regression'
+        run: |
+          set -euo pipefail
+          for s in coach-weekdays coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-extra-series coach-series-target; do node "demo2/tests/$s.cjs"; done
+          node demo2/tests/coach-progression.cjs demo2
+          node demo2/tests/coach-force.cjs demo2
+          node demo2/tests/coach-force-rotation.cjs demo2
+      - name: Real service worker, offline completion and rollback on composition
+        if: matrix.check == 'offline'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for dir in /tmp/stock/demo2 demo2; do
+            python3 ops/build-stride-demo-catalogue.py "$dir"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$dir/sw.js"
+            sha256sum "$dir/index.html" "$dir/sw.js" "$dir/stride-coach-weekdays.js"
+          done
+          # Extend the prior CDP proof to the newly versioned weekday parser.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/offline.py')
+          s=p.read_text()
+          assert 'stride-coach-resistance-experience|coach-salle-exercise-variation' in s
+          s=s.replace('stride-coach-resistance-experience|coach-salle-exercise-variation','stride-coach-resistance-experience|coach-salle-exercise-variation|stride-coach-weekdays')
+          s=s.replace('assert len(required)==(2 if (current/','assert len(required)==(3 if (current/').replace("else 1),required","else 2),required")
+          p.write_text(s)
+          PY
+          .venv/bin/python /tmp/offline.py /tmp/stock/demo2 demo2
