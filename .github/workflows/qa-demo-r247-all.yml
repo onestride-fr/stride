@@ -39,3 +39,5 @@ jobs:
           node demo2/tests/experiments/r247-real-worker-upgrade.cjs stage-old/demo2 stage-new/demo2
           node demo2/tests/coach-cancel-unstarted-workout-browser.cjs stage-new/demo2
           sha256sum stage-new/demo2/{index.html,sw.js,VERSION,BUILD_REVISION,stride-session-ui.css,stride-session-ui.js}
+
+# Do not publish from this ref.
