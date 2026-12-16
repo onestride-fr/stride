@@ -1,0 +1,79 @@
+two storage contexts, revision conflict OK
+catalogue {
+  catalogue: 115,
+  examined: 13110,
+  super: 3294,
+  biset: 189,
+  excluded: 9627,
+  weightedCandidates: 67,
+  roundTrips: 3483,
+  participating: 64,
+  examples: [
+    [ 'press', 'row', 'super' ],
+    [ 'press', 'leg', 'super' ],
+    [ 'press', 'curl', 'super' ]
+  ]
+}
+viewport OK 320 568
+viewport OK 390 844
+viewport OK 844 390
+viewport OK 640 360
+offline A to B OK { legacy: false }
+offline A to B OK { legacy: true }
+Offline codec upgrade and rollback OK [
+  [ 'dbrow,dbpress,lateral', 1, 10, null, null ],
+  [ 'dbrow,dbpress,lateral', 1, 10, 2, 0 ],
+  [ 'dbrow,dbpress,lateral', 1, 10, null, null ],
+  [ 'dbrow,dbpress,lateral', 1, 10, 2, 0 ]
+]
+{
+  home: false,
+  once: false,
+  plan: [ 'bike', 'press', 'row', 'leg' ],
+  tempo: 9,
+  logged: 9,
+  history: 1,
+  closed: true,
+  advance: 1
+}
+{
+  home: true,
+  once: false,
+  plan: [
+    'strideWarm',
+    'strideSquat',
+    'dbpress',
+    'dbrow',
+    'glutebridge',
+    'strideCool'
+  ],
+  tempo: 9,
+  logged: 9,
+  history: 1,
+  closed: true,
+  advance: 1
+}
+{
+  home: false,
+  once: true,
+  plan: [ 'bike', 'press', 'row', 'shoulder' ],
+  tempo: 9,
+  logged: 9,
+  history: 1,
+  closed: true,
+  advance: 0
+}
+{
+  home: true,
+  once: true,
+  plan: [ 'strideWarm', 'dbpress', 'dbrow', 'dbshoulder', 'strideCool' ],
+  tempo: 9,
+  logged: 9,
+  history: 1,
+  closed: true,
+  advance: 0
+}
+12 controlled journeys OK { home: false, once: false }
+12 controlled journeys OK { home: false, once: true }
+12 controlled journeys OK { home: true, once: false }
+12 controlled journeys OK { home: true, once: true }

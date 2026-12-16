@@ -144,6 +144,33 @@ const server=http.createServer((q,s)=>{
  console.log('offline A to B OK',{legacy});await off.context().close();
  }
 
+ // Optional old codec, supplied locally. No remote service or installed app update.
+ if(process.argv[4]){
+  const p=await open();
+  await p.context().setOffline(true);
+  await p.addScriptTag({path:path.resolve(process.argv[4])});
+  await p.evaluate(()=>{window.oldCodec=window.StrideBackupCore});
+  await p.addScriptTag({path:path.join(root,'backup-core.js')});
+  const result=await p.evaluate(()=>{
+   const profile=profiles.items.test,a=profile.data.active;
+   a.originalPlan=['dbpress','lateral','dbrow'];a.plan=['dbrow','dbpress','lateral'];
+   a.prescription.lateral={sets:3,reps:'8–12',rest:90,minutes:7};
+   a.originalPrescription=structuredClone(a.prescription);
+   a.logs=[{k:'dbpress',status:'complete',setNumber:1,kg:10,reps:10,feel:'normal',
+    technique:'super',biset:'A',partner:'dbrow',afterIndex:0,movedFrom:2}];
+   a.pendingSets={dbpress:1};a.rest=Date.now()+30000;
+   const current=window.StrideBackupCore,old=window.oldCodec;
+   const snap=current.snapshot(profile);
+   const read=(codec,data)=>codec.unpackWorkout(codec.restore(structuredClone(data)).data.strideBackupRecovery);
+   return [read(current,old.snapshot(profile)),read(current,snap),read(old,snap),read(current,snap)]
+    .map(x=>[x.plan.join(),x.pendingSets.dbpress,x.logs[0].kg,x.logs[0].movedFrom??null,x.logs[0].afterIndex??null]);
+  });
+  const base=['dbrow,dbpress,lateral',1,10];
+  assert.deepEqual(result,[null,2,null,2].map(j=>[...base,j,j===null?null:0]));
+  console.log('Offline codec upgrade and rollback OK',result);
+  await p.context().close();
+ }
+
  const launch=async function prepare(home,once){
  d.active=null;d.history=[];d.strideGymConfirmed=true;d.strideGoalsConfirmed=true;d.level='regular';d.strideResistanceExperience='familiar';d.focus='muscle';d.lastDuration=30;d.coachScreen='none';
  if(home){d.gym=strideHome;d.homeMode='classic';d.strideHomeGear={items:['mat','dumbbells','bench'],details:{dumbbells:[4,6,8,10]},custom:[]};gyms[d.gym]={present:['dbrow','dbpress','hammercurl','dblateral'],absent:[]}}
@@ -181,7 +208,7 @@ const server=http.createServer((q,s)=>{
   const entry=d.history.at(-1);
   return {home,once,plan,tempo,logged:entry?.logs.filter(z=>z.technique==='tempo').length,history:d.history.length,closed:!d.active,advance:d.program.completed-index};
  };
- for(const pair of [[true,false],[false,true],[true,true]]){
+ for(const pair of [[false,false],[true,false],[false,true],[true,true]]){
   await pg.evaluate('(()=>{'+fixture+'})()');
   const result=await pg.evaluate('('+journey.toString().replace("await launch(home,once)","await ("+launch.toString()+")(home,once)")+")("+JSON.stringify(pair)+")");
   console.log(result);
@@ -189,6 +216,62 @@ const server=http.createServer((q,s)=>{
   assert.equal(result.advance,pair[1]?0:1);
  }
 
+ // Native launch and close, controlled eligible prescriptions and two prior exposures.
+ const matrix=async([home,once,method,accept])=>{
+  const history=structuredClone(d.history);
+  await launch(home,once);
+  let a=d.active,index=d.program.completed,gym=a.gym;
+  const pair=['biset','super'].includes(method);
+  const plan=method==='biset'?['dbshoulder','dblateral']:pair?['dbpress','dbrow']:['hammercurl'];
+  const rx=Object.fromEntries(plan.map(k=>[k,{sets:3,reps:'8–12',rest:90,minutes:7}]));
+  gyms[gym].present=plan;
+  Object.assign(a,{plan,originalPlan:[...plan],prescription:rx,originalPrescription:structuredClone(rx),targetMinutes:45});
+  d.history=history;
+  for(const x of history){
+   x.gym=gym;x.originalPrescription=structuredClone(rx);
+   x.logs=plan.flatMap(k=>[1,2,3].map(setNumber=>({k,gym,status:'complete',setNumber,kg:8,reps:10,feel:'normal'})));
+  }
+  save();render();
+  const el=id=>document.getElementById(id);
+  for(let n=0;n<plan.length*3;n++){
+   if(a.rest)strideFinishExerciseRest(a);
+   const second=strideBisetSecond(a);
+   if(!second&&(accept||n===0||['drop','pause'].includes(method))&&(!['drop','pause'].includes(method)||a.s===2)){
+    el('strideMethodLabel')?.click();
+    const button=document.querySelector('[data-choice="'+method+'"]');
+    if(!button)throw Error(JSON.stringify({home,once,method,n,options:strideMethodOptions(a),plan,goal:a.once?.focus,known:strideMethodKnown(a,plan[0],rx[plan[0]])}));
+    button.click();
+    if(!accept)strideMethodPick('');
+   }
+   el('kg').value=method==='pyramid'?6+2*a.s:10;
+   el('reps').value=method==='pyramid'?12-2*a.s:10;
+   el('feel').value='normal';el('strideWorkSetAction').click();
+   a=d.active;
+   if(a.methodFollow){
+    if(method==='pause'){
+     if(!el('methodSave').disabled)throw Error('early pause');
+     a.methodFollow.until=Date.now()-1;save();render();
+    }else el('methodKg').value=6;
+    el('methodReps').value=4;el('methodSave').click();
+   }
+   a=d.active;
+   if(a.logs.length!==n+1)throw Error(JSON.stringify([home,once,method,accept,n,d.active===a,d.active.logs.length,app.innerText.slice(0,250)]));
+  }
+  if(a.rest)strideFinishExerciseRest(a);
+  finish();commitFeedback();
+  const entry=d.history.at(-1),rows=entry.logs.filter(z=>z.technique===method);
+  return [!d.active,d.history.length,d.program.completed-index,entry.logs.length,rows.length,entry.logs.at(-1).segment?.kg||0];
+ };
+ for(const home of [false,true])for(const once of [false,true]){
+  for(const method of ['biset','super','drop','pause','pyramid','tempo'])for(const accept of [true,false]){
+   await pg.evaluate('(()=>{'+fixture+'})()');
+   const args=[home,once,method,accept];
+   const result=await pg.evaluate('('+matrix.toString().replace("await launch(home,once)","await ("+launch.toString()+")(home,once)")+")("+JSON.stringify(args)+")");
+   const sets=['biset','super'].includes(method)?6:3,kg={drop:6,pause:10}[method]||0;
+   assert.deepEqual(result,[true,3,once?0:1,sets,accept?(kg?1:sets):0,accept?kg:0],JSON.stringify(args));
+  }
+  console.log('12 controlled journeys OK',{home,once});
+ }
  assert.deepEqual(errors,[]);
  }finally{await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
