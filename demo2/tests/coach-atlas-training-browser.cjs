@@ -61,6 +61,18 @@ if(!expected){
  await track.focus();await pg.keyboard.press('Space');first=await position();
  await pg.waitForTimeout(1450);assert.equal(await position(),first,'pause did not preserve active phase');
  await pg.keyboard.press('Space');await pg.waitForFunction(n=>{const e=document.querySelector('.routevisual .stride-mannequin-track');return Math.round(e.scrollLeft/e.clientWidth)!==n},first,{timeout:4000});
+ if(process.argv[4]==='pause'){
+  const frame=track.locator('.stride-avatar-frame-button').nth(await position());const box=await frame.boundingBox();
+  async function hold(){await pg.mouse.move(box.x+box.width/2,box.y+box.height/2);await pg.mouse.down();await pg.waitForTimeout(400);await pg.mouse.up();}
+  await hold();assert.equal(await pg.locator('#strideLargeViewer').count(),0);
+  let at=await position();await pg.waitForTimeout(1250);assert.equal(await position(),at,'long hold must latch pause');
+  await hold();await pg.waitForFunction(n=>{const e=document.querySelector('.routevisual .stride-mannequin-track');return Math.round(e.scrollLeft/e.clientWidth)!==n},at,{timeout:3500});
+  await track.locator('.stride-avatar-frame-button').nth(await position()).tap();const full=pg.locator('#strideLargeViewer');await full.waitFor();
+  await full.locator('.slv-stage').tap();const stopped=await full.locator('footer span').textContent();
+  await pg.waitForTimeout(1250);assert.equal(await full.locator('footer span').textContent(),stopped);
+  await full.getByRole('button',{name:'Image suivante'}).click();assert.notEqual(await full.locator('footer span').textContent(),stopped);
+  await full.getByRole('button',{name:'Fermer',exact:true}).click();
+ }
  await pg.getByRole('button',{name:/Guide/}).first().click();
  const guide=pg.locator('#techdialog');await guide.waitFor();const gd=await inspect(guide,'guide Crunch');
  await guide.locator('.stride-avatar-frame-button').first().evaluate(button=>button.click());

@@ -1,7 +1,7 @@
 name: QA Démo atlas crop r247
 on:
   push:
-    branches: ['qa/demo-r247-atlas-geometry']
+    branches: ['qa/demo-r247-atlas-exact']
 permissions:
   contents: read
 jobs:
@@ -10,6 +10,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -18,16 +20,10 @@ jobs:
           mkdir -p stock
           git archive HEAD demo2 | tar -xf - -C stock
           python3 ops/build-stride-demo-catalogue.py stock/demo2
-          cp -a stock candidate
-          python3 - <<'PY'
-          from pathlib import Path
-          p=Path('candidate/demo2/index.html')
-          text=p.read_text()
-          a='body.training .routevisual .stride-mannequin-frame img,body.training #techdialog .stride-mannequin-frame img{'
-          assert text.count(a)==1
-          p.write_text(text.replace(a,'body.training .routevisual .stride-mannequin-frame img:not(.stride-atlas-image),body.training #techdialog .stride-mannequin-frame img:not(.stride-atlas-image){'))
-          PY
+          mkdir candidate
+          git archive 79a76f56474ef915c3654522e68b04be589e86a1 demo2 | tar -xf - -C candidate
+          python3 ops/build-stride-demo-catalogue.py candidate/demo2
           npm install --prefix "$RUNNER_TEMP/stride-qa" --no-audit --no-fund --ignore-scripts playwright@1.58.2
           export NODE_PATH="$RUNNER_TEMP/stride-qa/node_modules" CHROME_BIN="$(command -v google-chrome)"
           node demo2/tests/coach-atlas-training-browser.cjs stock/demo2 broken
-          node demo2/tests/coach-atlas-training-browser.cjs candidate/demo2 fixed
+          node demo2/tests/coach-atlas-training-browser.cjs candidate/demo2 fixed pause
