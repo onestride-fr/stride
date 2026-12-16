@@ -1,0 +1,81 @@
+name: QA CH14 continuité de dosage
+on:
+  push:
+    branches: [coach/qa-ch14-dose-continuity-native-r265]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 8
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/salle-dose-ch14"
+          test "$(git rev-parse HEAD^)" = 58f9ad96adb4efbee0ef2cd5c1bf7b15c5f7a3e2
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse 58f9ad96adb4efbee0ef2cd5c1bf7b15c5f7a3e2:demo2/index.html)"
+          tmp=$(mktemp -d)
+          cp -a demo2 "$tmp/candidate"
+          cp -a demo2 "$tmp/stock"
+          mkdir "$tmp/expected"
+          git show e6a379c4593c5d20365b9171e067dd21e4151b86:demo2/index.html > "$tmp/stock/index.html"
+          cp "$tmp/stock/index.html" "$tmp/expected/index.html"
+          python3 "$P/stage.py" "$tmp/expected"
+          cmp "$tmp/expected/index.html" "$tmp/candidate/index.html"
+          sha256sum "$tmp/candidate/index.html" "$tmp/expected/index.html"
+          cp -a demo2 "$tmp/previous"
+          cp "$P/previous-stage.py" "$tmp/previous-stage.py"
+          cp "$tmp/stock/index.html" "$tmp/previous/index.html"
+          python3 "$tmp/previous-stage.py" "$tmp/previous"
+          QA_HTML="$tmp/candidate/index.html" node --test "$P/model.test.cjs"
+          node "$P/continuity.cjs" "$tmp/candidate"
+          for suite in coach-recovery-pass coach-extra-series coach-series-target; do node "demo2/tests/$suite.cjs" "$tmp/candidate"; done
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          for build in stock previous candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$build"
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/continuity-native.py" "$tmp/$build" "$build"
+          done
+          for build in previous candidate; do
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/native.py" "$tmp/$build" "$build" portrait > "$tmp/$build.regression"
+            sed -n '/^CASE /p' "$tmp/$build.regression"
+          done
+          python3 - "$tmp/previous.regression" "$tmp/candidate.regression" <<'PY'
+          import json,sys
+          def read(path):
+              return json.loads(next(x[len("EVIDENCE "):] for x in open(path) if x.startswith("EVIDENCE ")))
+          a,b=map(read,sys.argv[1:3])
+          def result(c):return c['preview'],c['weekly'],c['launch'],c['journal']['sets']
+          assert len(a)==len(b)==14 and list(map(result,a))==list(map(result,b))
+          print("14 first-launch scenarios unchanged versus the dose candidate")
+          PY
+  pwa-bonus:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [pwa, bonus]
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 8
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/salle-dose-ch14"
+          tmp=$(mktemp -d)
+          cp -a demo2 "$tmp/candidate"
+          cp -a demo2 "$tmp/stock"
+          mkdir "$tmp/expected"
+          git show e6a379c4593c5d20365b9171e067dd21e4151b86:demo2/index.html > "$tmp/stock/index.html"
+          cp "$tmp/stock/index.html" "$tmp/expected/index.html"
+          python3 "$P/stage.py" "$tmp/expected"
+          cmp "$tmp/expected/index.html" "$tmp/candidate/index.html"
+          sha256sum "$tmp/candidate/index.html" "$tmp/expected/index.html"
+          for build in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$build"; done
+          python3 "$P/compat-cache.py" "$tmp/candidate"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          CH14_TEST="${{ matrix.mode }}" STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/compat-pwa.py" "$tmp/stock" "$tmp/candidate"
