@@ -55,6 +55,8 @@ def planned(page,idx):
  assert before==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
  target=page.evaluate('strideRouteTarget()')
  displayed=dlg.locator('.stride-route-preview-row').all_inner_texts()
+ gap=dlg.locator('[data-stride-home-role-gap]').all_inner_texts()
+ if mode=='body' and idx in (1,4):assert any('Pas de tirage' in s for s in gap),gap
  desired=page.evaluate("""n=>{const p=d.program;const raw=strideRouteProgramAt(p,p.completed,n);const ordinary=strideQaOrdinaryChoice(raw,n,p);const v=ordinary?strideRouteOrdered(ordinary,strideRouteProgramKey(p,n),strideRouteFull(ordinary)):raw;return {plan:v.plan,details:v.details,rawPlan:raw.plan,ordinary:!!ordinary};}""",target)
  dlg.evaluate('(x)=>x.close()')
  page.evaluate("show('home')")
@@ -78,7 +80,7 @@ def planned(page,idx):
  seen['preview']={'plan':desired['plan'],'rawPlan':desired['rawPlan'],'displayed':displayed,'ordinary':desired['ordinary'],'exact':desired['plan']==seen['plan'] and desired['details']==seen['details']}
  print(json.dumps({'observation':'preview','i':page.evaluate('d.program.completed'),'venue':seen['gym'],'target':target,'actual':seen['plan'],'preview':seen['preview'],'recovery':advisory},ensure_ascii=False),flush=True)
  assert not seen['unsafe'],seen
- seen['advisory']=advisory
+ seen['advisory']=advisory;seen['gap']=gap
  return seen
 def complete(page,idx):
  prefills={}; skipped=[]; resumed=False
@@ -122,7 +124,24 @@ try:
   page=ctx.new_page();prep(page);id0=identity(page); rows=[]
   for idx in range(6):
    date(page,(idx//3)*7+[0,2,4][idx%3])
-   if idx==3:add_fatigue(page)
+   if idx==3:
+    add_fatigue(page)
+    if mode=='body':
+     page.evaluate("show('home')")
+     page.get_by_role('button',name='C’est parti',exact=False).first.click()
+     dlg=page.locator('#launchadvice[open]');dlg.wait_for()
+     soft=dlg.locator('[data-stride-ordinary-recovery]')
+     assert soft.count()==1
+     before=identity(page); index=page.evaluate('d.program.completed')
+     soft.click();page.wait_for_function('!!d.active')
+     assert page.evaluate('d.active.supplemental===true')
+     complete(page,-1)
+     assert identity(page)==before and page.evaluate('d.program.completed')==index
+     assert page.evaluate('d.history.at(-1).supplemental===true')
+     page.locator('nav [data-route="history"]').click()
+     assert page.locator('#sessionpage .journalstatus').first.inner_text()=='Terminée'
+     print('SOFT_RECOVERY_JOURNAL',index,page.evaluate('d.history.length'),flush=True)
+     date(page,8)
    seen=planned(page,idx)
    assert identity(page)==id0
    pre,skipped,resumed=complete(page,idx)
@@ -131,8 +150,11 @@ try:
    lower=sum(seen['details'][k]['sets'] for k,m in seen['roles'].items() if m in ['glutes','quads','hamstrings','calves'])
    upper=sum(seen['details'][k]['sets'] for k,m in seen['roles'].items() if m in ['back','chest','shoulders','biceps','triceps'])
    row={'mode':mode,'n':idx+1,'phase':seen['pt'],'plan':seen['plan'],'roles':seen['roles'],'sets':{k:v['sets'] for k,v in seen['details'].items()},'lower':lower,'upper':upper,'prefills':pre,'optionalSkipped':skipped,'recoveryAdvisory':bool(seen['advisory']),'resumed':resumed,'previewExact':seen['preview']['exact'],'closure':prior['closureKind'],'progress':page.evaluate('d.program.completed')}
+   page.locator('nav [data-route="history"]').click()
+   row['journalLabel']=page.locator('#sessionpage .journalstatus').first.inner_text()
+   row['gap']=seen['gap']
    rows.append(row); print(json.dumps(row,ensure_ascii=False),flush=True)
-   assert row['closure']=='finished' and row['progress']==idx+1,row
+   assert row['closure']=='finished' and row['progress']==idx+1 and row['journalLabel']=='Terminée',row
   print(json.dumps({'mode':mode,'closures':len(rows),'resumes':sum(r['resumed'] for r in rows),'chrome':b.version,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest(),'nativeAgenda':[[r['lower'],r['upper']] for r in rows],'previewExact':sum(r['previewExact'] for r in rows),'optionalSkips':sum(len(r['optionalSkipped']) for r in rows)},ensure_ascii=False),flush=True)
   ctx.close();b.close()
 finally:srv.shutdown()
