@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [calendar-chest, calendar-glutes, calendar-transition, levels, progression-chest, progression-legs]
+        case: [calendar-chest, calendar-glutes, transition-broken, transition-fixed, transition-cancel, transition-boundary, levels, progression-chest, progression-legs, variety-confirmed, variety-presumed, variety-cable-only]
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -41,6 +41,9 @@ jobs:
           curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/f382ec426ad79aa8c50fcc0415ce90c76c415952/demo2/coach-salle-exercise-variation.js" -o demo2/coach-salle-exercise-variation.js
           test "$(git hash-object demo2/stride-coach-resistance-experience.js)" = a378df044aa5fe3ff0c65f9df792db2c2be822e4
           test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 99d8415ae6b20d1de39124f8b13709d6ac448247
+          cp demo2/index.html /tmp/composed-before-fix.html
+          python3 ops/qa/gpt-salle-review-r264/apply-cbe88f4.py demo2/index.html
+          git hash-object demo2/index.html demo2/sw.js demo2/stride-coach-resistance-experience.js demo2/coach-salle-exercise-variation.js
           node demo2/tests/coach-recovery-advisory.cjs
           node demo2/tests/coach-reset-options.cjs
           node demo2/tests/coach-end-bonus-advisory.cjs
@@ -66,8 +69,19 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           PY=.venv/bin/python
-          if [ "$CASE" = calendar-transition ]; then
-            "$PY" "$A/calendar-transition.py" demo2 glutes candidate 45
+          if [[ "$CASE" == transition-* ]]; then
+            mode="${CASE#transition-}"
+            if [ "$mode" = broken ]; then
+              cp /tmp/composed-before-fix.html demo2/index.html
+            fi
+            "$PY" "$A/calendar-boundary.py" demo2 glutes "$mode" 45
+          elif [[ "$CASE" == variety-* ]]; then
+            equip="${CASE#variety-}"
+            focus=arms
+            if [ "$equip" = cable-only ]; then focus=chest; fi
+            "$PY" "$A/variety-native.py" /tmp/gpt-stock "$focus" 0 4 "$equip" 90 | tee /tmp/stock.jsonl
+            "$PY" "$A/variety-native.py" demo2 "$focus" 1 4 "$equip" 90 | tee /tmp/candidate.jsonl
+            "$PY" "$A/variety-compare.py" /tmp/stock.jsonl /tmp/candidate.jsonl "$equip" 4
           elif [[ "$CASE" == calendar-* ]]; then
             focus="${CASE#calendar-}"
             "$PY" "$A/calendar-native.py" /tmp/gpt-stock "$focus" stock 45 | tee "$focus-stock.jsonl"
