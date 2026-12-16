@@ -1,0 +1,20 @@
+name: QA CH18 provenance historique
+on:
+  push:
+    branches: [coach/qa-r265-ch18-provenance]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/ch18-provenance"
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          tmp=$(mktemp -d)
+          cp demo2/index.html "$tmp/"
+          python3 "$P/stage.py" "$tmp"
+          node "$P/provenance.cjs" demo2 stock
+          node "$P/provenance.cjs" "$tmp" candidate
