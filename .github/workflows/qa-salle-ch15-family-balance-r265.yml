@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [box-press-presumed]
+        case: [old-plan, box-short, box-presumed, box-knee-restricted, glute3-advanced, push3]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
@@ -34,5 +34,19 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/salle-ch15-family-balance-r265/matrix.py /tmp/fb-stock/demo2 "$CASE" 0 | tee /tmp/fb-before.jsonl
-          .venv/bin/python ops/qa/salle-ch15-family-balance-r265/matrix.py demo2 "$CASE" 0 | tee /tmp/fb-after.jsonl
+          F="ops/qa/salle-ch15-family-balance-r265/matrix.py"
+          if test "$CASE" = old-plan; then
+            .venv/bin/python "$F" /tmp/fb-stock/demo2 box-press-presumed 2 | tee /tmp/fb-before.jsonl
+            STRIDE_CH15_BOX_NEXT_ROOT=demo2 .venv/bin/python "$F" /tmp/fb-stock/demo2 box-press-presumed 2 | tee /tmp/fb-after.jsonl
+          else
+            .venv/bin/python "$F" /tmp/fb-stock/demo2 "$CASE" 1 | tee /tmp/fb-before.jsonl
+            .venv/bin/python "$F" demo2 "$CASE" 1 | tee /tmp/fb-after.jsonl
+          fi
+          python3 - <<'PY'
+          import json,os
+          a,b=([json.loads(x) for x in open('/tmp/fb-'+i+'.jsonl')] for i in ('before','after'))
+          old=os.getenv('CASE')=='old-plan'
+          if old:assert any(x.get('oldProgrammeIntact') for x in b)
+          s,c=([x for x in j if 'slot' in x] for j in (a,b))
+          assert len(s)==len(c)==(6 if old else 3) and s==c
+          PY
