@@ -8,11 +8,12 @@ scenario=sys.argv[2]
 version=sys.argv[3]
 level=sys.argv[2]
 variant=sys.argv[3]
-data={'long':60,'mixed':60,'minimum':60,'full-new':60,'upper-new':60,'full-boundary':60,'stock-upper':60,'full2':45,'ppl6':45,'split5':50,'split6':50,'conflict':45}
+data={'long':60,'mixed':60,'minimum':60,'full-new':60,'upper-new':60,'full-boundary':60,'stock-upper':60,'full2':45,'ppl6':45,'split5':50,'split6':50,'split5-upper':50,'conflict':45}
 focus,secondary,freq,days,lt='chest',['legs'],3,[1,3,5],data[variant]
 if variant in ('upper-new','stock-upper'):freq,days=4,[1,2,4,6]
 if variant=='full2':freq,days=2,[1,4]
 if variant in ('ppl6','conflict'):focus,secondary,freq,days='muscle',['legs'],6,[1,2,3,4,5,6]
+if variant=='split5-upper':freq,days=5,[1,2,3,5,6]
 if variant in ('split5','split6'):focus,secondary,freq,days='glutes',['upper'],(5 if variant=='split5' else 6),([1,2,3,5,6] if variant=='split5' else [1,2,3,4,5,6])
 offsets=sorted((d+6)%7 for d in days)
 dialogs=[]
@@ -61,8 +62,8 @@ with sync_playwright() as p:
   if not panel.evaluate("(x)=>x.open"):panel.locator('summary').click()
   panel.locator('[data-stride-deep-show]').click()
   return panel.locator('[data-stride-deep-result]')
- if variant in ('full-new','upper-new','full2','ppl6','split5','split6','conflict'):
-  choice={'full-new':'fullbody','full2':'fullbody','upper-new':'upperlower','ppl6':'ppl6','conflict':'ppl6','split5':'prioritysplit','split6':'prioritysplit'}[variant]
+ if variant in ('full-new','upper-new','full2','ppl6','split5','split6','split5-upper','conflict'):
+  choice={'full-new':'fullbody','full2':'fullbody','upper-new':'upperlower','ppl6':'ppl6','conflict':'ppl6','split5':'prioritysplit','split6':'prioritysplit','split5-upper':'prioritysplit'}[variant]
   pr=choose_layout(choice)
   assert 'Semaine 1' in pr.inner_text() and pr.locator(':scope > details').count()==freq
   if variant=='ppl6':assert 'Poussées A' in pr.inner_text() and 'Poussées B' in pr.inner_text()
@@ -116,6 +117,8 @@ with sync_playwright() as p:
  if variant=='full-new':assert mark['roles']==['fullA','fullB','fullA']
  if variant=='upper-new':assert mark['roles']==['upperA','lowerA','upperB','lowerB']
  if variant=='stock-upper':assert mark['roles'].count('recovery')==1
+ if variant=='split5-upper':
+  assert sum(k.startswith('upper') for k in mark['roles'])==3 and sum(k.startswith('lower') for k in mark['roles'])==2
  d_id=page.evaluate('d.program.id')
  skipped=0;closed=0;resumed=0
  lifted=[]
@@ -188,6 +191,8 @@ with sync_playwright() as p:
    resumed+=1
   coverage=page.evaluate('()=>Object.fromEntries(d.active.plan.map(k=>[k,muscleFor(k)]))')
   lifted.append((i,kind,seen['plan'],coverage))
+  if variant=='split5-upper':
+   assert ('chest' in coverage.values() if kind.startswith('upper') else any(m in ('quads','hamstrings','glutes','calves') for m in coverage.values())),seen
   if variant=='full2':
    assert any(m=='chest' for m in coverage.values()) and any(m in ('quads','hamstrings','glutes','calves') for m in coverage.values()),seen
   complete()
