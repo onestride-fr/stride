@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [back3, shoulder3, upper4]
+        case: [back3, controls]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
@@ -39,4 +39,14 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           F=ops/qa/salle-ch15-upper-families-r265/matrix.py
-          .venv/bin/python "$F" /tmp/ch13-stock/demo2 "$CASE" 2
+          if test "$CASE" = controls; then
+            cases="shoulder3 upper4 back3-restricted back3-unavailable"
+            W=1
+          else
+            cases="$CASE"
+            W=4
+          fi
+          for f in $cases; do
+            .venv/bin/python "$F" /tmp/ch13-stock/demo2 "$f" "$W" | tee "/tmp/$f-before.jsonl"
+            .venv/bin/python "$F" demo2 "$f" "$W" | tee "/tmp/$f-after.jsonl"
+          done

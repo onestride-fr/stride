@@ -7,6 +7,8 @@ root=Path(sys.argv[1]).resolve()
 variant=sys.argv[2]
 waves=int(sys.argv[3])
 keys={
+ 'back3-restricted':('regular','back',['legs'],3,[1,3,5],60,''),
+ 'back3-unavailable':('regular','back',['legs'],3,[1,3,5],60,''),
  'back3':('regular','back',['legs'],3,[1,3,5],60,''),
  'shoulder3':('regular','shoulders',['legs'],3,[1,3,5],60,''),
  'upper4':('regular','upper',[],4,[1,2,4,6],60,''),
@@ -55,6 +57,10 @@ with sync_playwright() as p:
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box','eq_bench','eq_dumbbells','facepull','rear','lowrow','highrow','dbrow','pullover','straightpull','dblateral','rear','cablecurl','hammercurl','neutralpulldown'],absent:[]}};
 
+ if(variant==='back3-unavailable'){
+   const missing=['pullover','straightpull'];
+   gyms[gym].absent=missing;gyms[gym].present=gyms[gym].present.filter(k=>!missing.includes(k));
+ }
  if(variant==='dual3-no-leg'){
    const missing=['leg','ham','hip','abduct','kick','kbdead','stepup','legext','hack','belt','kbgoblet','lyingham','standingham','glutebridge','calf','seatedcalf','dbsquat'];
    gyms[gym].absent=missing;gyms[gym].present=gyms[gym].present.filter(k=>!missing.includes(k));
@@ -74,6 +80,10 @@ with sync_playwright() as p:
  remove=page.get_by_role('button',name='Retirer cet objectif')
  while remove.count():remove.first.click()
  for goal in secondary:page.locator('#secondaryPicker').select_option(goal)
+ if variant=='back3-restricted':
+  restriction=page.locator('#movement_overhead')
+  restriction.evaluate("""e=>{for(let x=e.parentElement;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;}""")
+  restriction.check()
  def choose_layout(value):
   sec=page.locator('[data-stride-layout]')
   if not sec.evaluate("(x)=>x.open"):sec.locator('summary').click()
@@ -111,7 +121,9 @@ with sync_playwright() as p:
    kg=page.locator('#kg')
    if st['k'] in ('seatedcalf','overheadtri') and not seen_alt:
     empty_value=kg.input_value();seen_alt=True
-   kg.fill('20')
+   if st['k'] in ('pullover','straightpull') and page.evaluate('d.active.s===0') and not page.evaluate("k=>d.history.some(h=>h.logs?.some(z=>z.k===k))",st['k']):
+    assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
+   kg.fill('8' if st['k'] in ('pullover','straightpull') else '20')
    page.locator('#reps').fill('10')
    page.locator('#strideWorkSetAction').click()
   assert page.evaluate('d.active.i>=d.active.plan.length')
