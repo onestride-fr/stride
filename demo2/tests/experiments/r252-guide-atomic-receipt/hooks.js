@@ -1,5 +1,6 @@
 // Prove real user actions and durable native writes only. No persistence of proof.
 let candidate=null,attempt=null;
+const qaGuideReader=createGuideReceiptReader();
 window.qaGuideReceipt=null;window.qaGuideTrace=[];
 const trace=(event,reason='')=>window.qaGuideTrace.push({event,reason,at:Date.now()});
 const discard=reason=>{if(candidate){candidate.bridge.invalidate();candidate=null;}trace('discard',reason);};
@@ -112,6 +113,27 @@ function commitNative(tx,archived,receipt){
   return false;
  }
  window.qaGuideReceipt=receipt;
+ if(receipt&&qaGuideReader.observe({owner:tx.owner,archive:archived,persisted:saved(tx.owner)?.history?.at(-1),origin:'native-atomic-closure'})){
+  // QA probe only: current future proposal is explicitly synthetic, the archived history is from the native Bilan above.
+  window.qaGuideReaderProbe=()=>{
+   const k=receipt.exercise,owner=profiles.current,row=d.history.at(-1),start=archived.end+7*86400000;
+   const active={...structuredClone(archived),sessionNumber:archived.sessionNumber+3,start,i:archived.plan.indexOf(k),s:0,rest:0,logs:[]};
+   delete active.strideQaGuideEvidenceV1;
+   const request={owner,archive:row,active,exercise:k,stationId:receipt.station,venue:receipt.venue,loadKind:'external',now:start,guard:{medicalClear:true,inventoryConfirmed:true,sameStationAttested:true,stateUnchanged:true}};
+   const frozen=JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)]);
+   const cases={match:qaGuideReader.cue(request),
+    otherVenue:qaGuideReader.cue({...request,venue:'Autre salle'}),
+    otherStation:qaGuideReader.cue({...request,stationId:'Presse B-01'}),
+    assistance:qaGuideReader.cue({...request,loadKind:'assistance'}),
+    otherProgram:qaGuideReader.cue({...request,active:{...active,programId:'autre'}}),
+    otherOwner:qaGuideReader.cue({...request,owner:'autre'}),
+    dose:qaGuideReader.cue({...request,active:{...active,prescription:{...active.prescription,[k]:{...active.prescription[k],sets:2}}}}),
+    medical:qaGuideReader.cue({...request,guard:{...request.guard,medicalClear:false}}),
+    imported:qaGuideReader.cue({...request,archive:structuredClone(row)}),
+    alreadyStarted:qaGuideReader.cue({...request,active:{...active,s:1}})};
+   return {...cases,readOnly:frozen===JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])};
+  };
+ }
  if(receipt)trace('native-journal');else trace('native-journal-without-proof');
  candidate=null;attempt=null;
  if(tx.owner==='initial')try{localStorage.setItem(key,JSON.stringify(d));}catch{}
