@@ -3,7 +3,7 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..')),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.json':'application/json','.svg':'image/svg+xml'};
 (async()=>{const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://127.0.0.1').pathname);if(p.endsWith('/'))p+='index.html';if(!fs.existsSync(p)||!fs.statSync(p).isFile())return s.writeHead(404).end();s.setHeader('Content-Type',types[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(s)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+srv.address().port+'/';const b=await chromium.launch({executablePath:process.env.CHROME_BIN||path.resolve('chromium'),args:['--no-sandbox']});
-try{for(const [w,h] of [[390,844],[844,390]]){
+try{for(const [w,h] of [[320,568],[390,844],[844,390],[640,360]]){
 const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true,locale:'fr-FR',serviceWorkers:'block'});
 await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
 const pg=await ctx.newPage();pg.on('pageerror',e=>console.error('page error',e));await pg.goto(base,{waitUntil:'domcontentloaded'});
@@ -26,16 +26,33 @@ else assert(timer.x<card.x&&card.y<go.y);
 assert(last.y>go.y&&last.y+last.height<=h+1);
 const gallery=pg.locator('#strideLargeViewer');
 const phase=preview=>preview.locator('.stride-picker-motion').getAttribute('data-phase');
-const ensureChange=async(sel,start)=>pg.waitForFunction(({sel,start})=>document.querySelector(sel)?.getAttribute('data-phase')!==start&&document.querySelector(sel)?.hasAttribute('data-phase'),{sel,start},{timeout:5500});
 async function zoomProcess(dlg,game,swipe=false){
  const card=dlg.locator('.stride-exercise-picker-row').first(),zoomButton=card.getByRole('button',{name:/Agrandir le mouvement/});
- const check=card.getByRole('checkbox');await check.check();await check.uncheck();
+ const check=card.getByRole('checkbox'),title=card.locator('.stride-exercise-picker-label b');
  const m=card.locator('.stride-picker-motion');await m.locator('[data-pose-state="ready"]').waitFor();
- const start=await phase(card);
- const sel='#'+await dlg.getAttribute('id')+' [data-stride-picker-art='+JSON.stringify(await zoomButton.getAttribute('data-stride-picker-art'))+'] .stride-picker-motion';
- await ensureChange(sel,start);
- const phaseNumber=await phase(card);
- await zoomButton.tap();await gallery.waitFor();assert.equal(await check.isChecked(),false);
+ const [pic,label,circle]=await Promise.all([zoomButton.boundingBox(),title.boundingBox(),check.boundingBox()]);
+ assert(pic&&label&&circle&&pic.x+pic.width<=label.x&&label.x<label.x+label.width&&label.x+label.width<=circle.x);
+ assert(pic.width>=44&&pic.height>=44&&circle.x+circle.width<=w+1);
+ assert.equal(await check.evaluate(x=>getComputedStyle(x).borderTopLeftRadius),'50%');
+ assert.equal(await check.evaluate(x=>getComputedStyle(x).appearance),'none');
+ assert.deepEqual(await zoomButton.evaluate(b=>[...b.children].map(x=>x.className)),['stride-picker-motion']);
+ const phaseNumber=await phase(card);assert.equal(phaseNumber,'0');
+ await check.focus();await check.press('Space');assert.equal(await check.isChecked(),true);
+ const themes=await check.evaluate(el=>{
+  const html=document.documentElement,original=html.getAttribute('data-theme'),results={};
+  const rgb=s=>((s.match(/[0-9.]+/g)||[]).slice(0,3)).map(Number);
+  const lum=rgb=>rgb.map(x=>x/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((num,c,i)=>num+c*[.2126,.7152,.0722][i],0);
+  for(const theme of ['green','purple','obsidienne','opale','spectrolite']){
+   html.dataset.theme=theme;
+   const st=getComputedStyle(el),stroke=decodeURIComponent(st.backgroundImage).match(/stroke=['"]#([0-9a-f]{6})/i)?.[1];
+   const f=stroke?.match(/../g).map(x=>parseInt(x,16));const z=f?[lum(f),lum(rgb(st.backgroundColor))].sort((a,b)=>a-b):[];
+   results[theme]={ratio:z.length?(z[1]+.05)/(z[0]+.05):0,focus:el.matches(':focus-visible')&&st.outlineStyle!=='none'&&parseFloat(st.outlineWidth)>=2};
+  }
+  if(original===null)html.removeAttribute('data-theme');else html.dataset.theme=original;
+  return results;
+ });
+ assert(Object.values(themes).every(x=>x.ratio>=3&&x.focus),JSON.stringify(themes));
+ await zoomButton.tap();await gallery.waitFor();assert.equal(await check.isChecked(),true);
  const css='#strideLargeViewer footer span',initial=await gallery.locator('footer span').textContent();
  await pg.waitForFunction(({css,initial})=>document.querySelector(css)?.textContent!==initial,{css,initial},{timeout:5500});
  const after=await gallery.locator('footer span').textContent();
@@ -49,12 +66,14 @@ async function zoomProcess(dlg,game,swipe=false){
    stage.dispatchEvent(new TouchEvent('touchend',{changedTouches:[t(115)],bubbles:true,cancelable:true}));
   });
  }else await gallery.getByRole('button',{name:'Fermer',exact:true}).click();
- await gallery.waitFor({state:'detached'});assert.equal(await check.isChecked(),false);
- const reduced=await phase(card);
- await pg.emulateMedia({reducedMotion:'reduce'});await pg.waitForTimeout(1250);assert.equal(await phase(card),reduced);
- await pg.emulateMedia({reducedMotion:'no-preference'});
+ await gallery.waitFor({state:'detached'});assert.equal(await check.isChecked(),true);
+ assert.equal(await phase(card),phaseNumber);
+ await check.focus();await check.press('Space');assert.equal(await check.isChecked(),false);
+ await zoomButton.focus();await zoomButton.press('Enter');await gallery.waitFor();
+ await gallery.getByRole('button',{name:'Fermer',exact:true}).click();await gallery.waitFor({state:'detached'});
+ assert.equal(await check.isChecked(),false);
  await check.check();
- return {game,initial,after,inline:true,swipe};
+ return {game,initial,after,fixedThumbnail:true,animatedGallery:true,swipe,keyboard:true,themes,pic:pic.x,label:label.x,circle:circle.x};
 }
 assert(seeded.rows.length>0&&seeded.rows.length<=3);
 await pg.getByRole('button',{name:/Ajouter un exercice/}).tap();

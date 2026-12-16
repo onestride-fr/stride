@@ -4354,9 +4354,9 @@ function strideOpenBonusPicker(trigger,group){
  // Other selected movements keep their place. Switching groups never silently drops a choice.
  const cap=strideBonusSlots(a)-reserved.length;
  const dialog=strideEndBonusDialog(a,trigger,group==='program'?'Compléments pour cette séance':strideBonusGroups[group],
-  (rows.length?rows.map((row,i)=>'<section class="stride-exercise-picker-row"><label class="stride-exercise-picker-label"><input type="checkbox" data-end-bonus-choice="'+i+'"'+
-   (selected.some(x=>x.k===row.k)?' checked':'')+'><span>'+esc(strideExerciseTitle(row.k))+' '+strideMuscleBadge(row.k)+'</span></label>'+
-   stridePickerArtwork(row.k)+'</section>').join(''):
+  (rows.length?rows.map((row,i)=>'<section class="stride-exercise-picker-row">'+stridePickerArtwork(row.k)+'<label class="stride-exercise-picker-label">'+
+   '<span><b>'+esc(strideExerciseTitle(row.k))+'</b>'+strideMuscleBadge(row.k)+'</span><input type="checkbox" data-end-bonus-choice="'+i+'"'+
+   (selected.some(x=>x.k===row.k)?' checked':'')+'></label></section>').join(''):
    '<p>Aucun exercice compatible à ajouter pour ce choix.</p>')+
   '<p role="status" data-end-picker-status></p><button class="primary stride-exercise-picker-confirm" type="button" data-end-bonus-keep>Garder mes choix</button>');
  if(!dialog)return;
@@ -6816,10 +6816,9 @@ function strideOpenRestInsert(trigger){
  const showRows=()=>{
   options.innerHTML=rows.map((row,i)=>{
    const name=esc(strideExerciseTitle(row.k));
-   return '<section class="stride-exercise-picker-row"><label class="stride-exercise-picker-label">'+
-    '<input type="checkbox" data-rest-pick="'+i+'"><span><b>'+name+'</b>'+strideMuscleBadge(row.k)+
-    '<small>'+row.sets+' série'+(row.sets===1?'':'s')+'</small></span></label>'+
-    stridePickerArtwork(row.k)+'</section>';
+   return '<section class="stride-exercise-picker-row">'+stridePickerArtwork(row.k)+'<label class="stride-exercise-picker-label">'+
+    '<span><b>'+name+'</b>'+strideMuscleBadge(row.k)+
+    '<small>'+row.sets+' série'+(row.sets===1?'':'s')+'</small></span><input type="checkbox" data-rest-pick="'+i+'"></label></section>';
   }).join('');
   for(const b of boxes())b.onchange=update;
   stopArtwork?.();stopArtwork=strideBindPickerArtwork(options,valid);
