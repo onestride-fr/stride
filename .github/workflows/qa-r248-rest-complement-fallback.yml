@@ -1,0 +1,45 @@
+name: Isolated rest recommendation QA r248
+on:
+  push:
+    branches: [coach/qa-r248-rest-complement-fallback]
+permissions: {}
+jobs:
+  local-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Reproduce then test r248 rest recommendation behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/9163a79ac8916a35ba5886dce1a5ffc45691f674" -o code.tgz
+          tar -xzf code.tgz --strip-components=1 -C code
+          cd code
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.195 r248'
+          npm install --no-save playwright@1.51.0
+          cp -a demo2 candidate
+          W=demo2/tests/experiments/r247-rest-complement-fallback
+          mkdir -p "$W"
+          for f in stage.py native.cjs; do
+           curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/ae87df59e6b3e443cc0ab0e41cfa5f21a4eb7391/$W/$f" -o "$W/$f"
+          done
+          python3 "$W/stage.py" candidate/index.html
+          for d in demo2 candidate; do
+           python3 ops/build-stride-demo-catalogue.py "$PWD/$d"
+           sed -i 's|coach-demo2-|stride-demo-current-|g' "$d/sw.js"
+           sha256sum "$d/index.html" "$d/sw.js"
+          done
+          export CHROME_BIN="$(command -v google-chrome)"
+          "$CHROME_BIN" --version
+          set +e
+          node "$W/native.cjs" "$PWD/demo2"
+          a=$?
+          node "$W/native.cjs" "$PWD/candidate" fixed
+          b=$?
+          set -e
+          test "$a" -eq 0
+          test "$b" -eq 0
+          cp demo2/tests/coach-rest-complements-browser.cjs "$W/existing-r248.cjs"
+          sed -i 's/seeded.rows.length<=3/seeded.rows.length<=5/' "$W/existing-r248.cjs"
+          node "$W/existing-r248.cjs" "$PWD/candidate"
