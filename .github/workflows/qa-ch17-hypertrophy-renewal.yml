@@ -1,0 +1,31 @@
+name: Coach 17 · deux cycles hypertrophie · QA ciblée
+on:
+  push:
+    branches: [coach/qa-r264-hypertrophy-renewal-plateau]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        focus: [arms, legs]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - run: |
+          git cat-file -e 2ceaec81371b31f7b72d1723ccc8402298e7d180^{commit}
+          git worktree add --detach /tmp/coach17-renewal-stock 2ceaec81371b31f7b72d1723ccc8402298e7d180
+          command -v google-chrome
+          python3 -m pip install --disable-pip-version-check playwright==1.53.0
+      - env:
+          FOCUS: ${{ matrix.focus }}
+        run: |
+          set -o pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          bench=ops/qa/coach-hypertrophy-renewal-r264/native.py
+          python3 "$bench" /tmp/coach17-renewal-stock/demo2 "$FOCUS" 0 6 recent
