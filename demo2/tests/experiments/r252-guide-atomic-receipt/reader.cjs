@@ -30,7 +30,7 @@ function createGuideReceiptReader(){
  }
  function cue({owner,archive,active,exercise,venue,stationId,loadKind,guard,now}){
   const proof=archive&&proofs.get(archive),r=archive?.strideQaGuideEvidenceV1;
-  if(!proof||proof.owner!==owner||proof.bytes!==JSON.stringify(archive)||!active||!clean(active)||!check(archive)||
+  if(!proof||proof.owner!==owner||proof.bytes!==JSON.stringify(archive)||!active||active.end||active.closureKind||!clean(active)||!check(archive)||
    !guard||guard.medicalClear!==true||guard.inventoryConfirmed!==true||guard.sameStationAttested!==true||guard.stateUnchanged!==true||
    !num(now)||!num(active.start)||now<active.start||active.start<=archive.end||active.start-archive.end>MAX_GAP||
    !num(active.sessionNumber)||active.sessionNumber<=archive.sessionNumber||
