@@ -1,0 +1,38 @@
+name: QA Démo r249 compléments de séance
+on:
+  push:
+    branches: ['qa/run-demo-r249-additions']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          mkdir stock candidate
+          git archive 9163a79ac8916a35ba5886dce1a5ffc45691f674 demo2 | tar -xf - -C stock
+          git archive 579e04416de001b3c3502242945b136ffa95ed53 demo2 | tar -xf - -C candidate
+          for dir in stock candidate; do
+            rm -rf "$dir/demo2/tests"
+            python3 ops/build-stride-demo-catalogue.py "$dir/demo2"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$dir/demo2/sw.js"
+          done
+          sha256sum candidate/demo2/{index.html,stride-session-ui.css,stride-session-ui.js,sw.js}
+          cat candidate/demo2/{VERSION,BUILD_REVISION}
+          node --check candidate/demo2/stride-session-ui.js
+          for name in safety progression force complementary-phase; do node "demo2/tests/coach-$name.cjs" candidate/demo2; done
+          export CHROME_BIN="$(command -v google-chrome)"
+          QA_PREVIOUS_ROOT=stock/demo2 node demo2/tests/experiments/qa-r249-warm.cjs candidate/demo2
+          npm install --prefix "$RUNNER_TEMP/stride-qa" --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/stride-qa/node_modules"
+          node demo2/tests/coach-atlas-training-browser.cjs candidate/demo2 fixed pause
+          node demo2/tests/coach-rest-complements-browser.cjs candidate/demo2
+          node demo2/tests/experiments/r248-rest-joint-picks/native.cjs candidate/demo2 fixed
