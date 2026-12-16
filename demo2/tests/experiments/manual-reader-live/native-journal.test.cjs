@@ -23,7 +23,7 @@ const server=http.createServer((req,res)=>{
    const {previewManual,recheckManual}=Function('module',source+';return module.exports;')({exports:{}});
    const old={start:now-86400000-60000,end:now-86400000,programId:'archived',plan:['strideWallPush'],i:1,s:0,gym,
     logs:[{k:'strideWallPush',kg:25,reps:12,gym,date:now-86400000,setNumber:1,status:'complete',feel:'normal'}]};
-   d={name:'Profil fictif',history:[old],health:[],photos:[],settings:{},lastDuration:35,goal:95,theme:'green',powerCharacter:'male',level:'regular',
+   d={name:'Profil fictif',active:null,history:[old],health:[],photos:[],settings:{},lastDuration:35,goal:95,theme:'green',powerCharacter:'male',level:'regular',
     birthDate:'1990-01-01',gym,strideGymConfirmed:true,strideGoalsConfirmed:true,coachScreen:'none',coachLevel:2,
     strideHomeGear:{items:['mat'],details:{}},program:{id:'main',name:'Programme témoin',focus:'balanced',secondary:[],frequency:3,weeks:5,completed:4,total:15,started:now-86400000*9,sessions:[],changes:[],gym}};
    profiles={current:owner,items:{[owner]:{name:d.name,data:d}}};gyms={};gymQueue=[];
@@ -40,7 +40,7 @@ const server=http.createServer((req,res)=>{
    const writer=Storage.prototype.setItem;window.qaManualQuota=false;
    Storage.prototype.setItem=function(k,v){if(window.qaManualQuota&&this===localStorage&&k===profileKey)throw new DOMException('Quota fictif','QuotaExceededError');return writer.call(this,k,v);};
    window.qaManualBaseline={old,program:structuredClone(d.program),coachLevel:d.coachLevel};
-   return preview;
+   return {...preview,proof:{old,program:structuredClone(d.program),coachLevel:d.coachLevel}};
   },sources);
   A(setup.admissible,JSON.stringify(setup));A.equal(setup.launchEnabled,false);
   A.equal(await p.evaluate(()=>{qaManualQuota=true;return qaManualStart()}),false);
@@ -107,7 +107,7 @@ const server=http.createServer((req,res)=>{
   A.equal(end.history[1].manualId,identity);A(!end.history[1].partial);
   A.deepEqual(end.history[1].logs.map(z=>[z.k,z.kg,z.reps,z.durationSeconds||0]),[['plank',0,0,42],['plank',0,0,42],['strideWallPush',0,9,0],['strideWallPush',0,8,0]]);
   for(const v of [end.program,end.saved.program])A.equal(v.completed,4);
-  A.equal(end.coachLevel,2);A.deepEqual(end.program,end.saved.program);A.deepEqual(errors,[]);
+  A.equal(end.coachLevel,setup.proof.coachLevel);A.deepEqual(end.program,end.saved.program);A.deepEqual(end.program,setup.proof.program);A.deepEqual(end.history[0],setup.proof.old);A.deepEqual(errors,[]);
   console.log(JSON.stringify({width,height,nativeRestAndGuide:true,manualZeroLoad:true,oldHistoryPreserved:true,journalResumeReload:true,wrongVenueDenied:true,healthRestrictionDenied:true,quotaAndCancelAtomic:true,noProgramAdvance:true,noDuplicate:true}));
   await ctx.close();
  }
