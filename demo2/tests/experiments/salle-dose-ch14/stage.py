@@ -33,6 +33,21 @@ function strideDoseWeeklyTarget(p,m){
  if(p.focus==='maintenance')return w>1?8:6;
  return growth?(w>=5?10:8):6;
 }
+// A single proven occurrence can justify retaining an existing third set,
+// never adding one when the prior prescribed work had only two.
+function strideDoseContinuity(attempt,{p,k,now,gym,reps,rest}){
+ const h=attempt?.h, at=h?.end||h?.start, goal=h?.originalPrescription?.[k];
+ if(!Number.isInteger(p.completed)||p.completed<1||!Number.isFinite(p.started)||!Number.isFinite(at)||
+    at<Math.max(p.started,Number(p.strideVolumeGoalChangedAt)||0,now-14*86400000)||at>=now||
+    !h||h.programId!==p.id||h.gym!==gym||h.closureKind!=='finished'||attempt.interrupted||attempt.hard||
+    h.once||h.supplemental||h.isSharedWorkout||!h.originalPlan?.includes(k)||strideTechniqueWasSubstituted(h,k)||
+    !['normal','easy'].includes(h.feedback?.difficulty)||goal?.sets!==3||goal.reps!==reps||goal.rest!==rest)return false;
+ const range=/^([0-9]+)[–-]([0-9]+)$/.exec(reps);
+ if(!range||!Array.isArray(attempt.logs)||attempt.logs.length!==3)return false;
+ return attempt.logs.every((z,i)=>z.k===k&&(z.gym||h.gym)===gym&&z.setNumber===i+1&&
+  z.status==='complete'&&['easy','normal'].includes(z.feel)&&!z.durationSeconds&&z.loadKind!=='assistance'&&
+  Number.isFinite(z.kg)&&z.kg>0&&z.kg===attempt.logs[0].kg&&Number.isInteger(z.reps)&&z.reps>=+range[1]&&z.reps<=+range[2]);
+}
 function strideDoseRowCap({lastSets,stage,primary,growth,compound,priorAllowed}){
  // Two is a starting dose, not an ability label. Preserve a compatible
  // previously tolerated dose and offer one extra only after local evidence.
@@ -78,4 +93,9 @@ inject("  if(row.n>row.learning.desired)assign(row,row.learning.desired-row.n);"
   const learningLimit=doseContext&&row===preferenceAnchor&&row.seriesPreference==='try-three'
    ?Math.max(3,row.learning.desired):row.learning.desired;
   if(row.n>learningLimit)assign(row,learningLimit-row.n);""")
+inject("  rows.push({k,n:0,desired,credits,rest,optional,seriesPreference,", """  if(doseContext&&!optional&&!perSide&&compound&&!techniqueIntro&&!techniqueGuidance&&
+     seriesPreference!=='cap-two'&&desired===2&&exercisePresent(k)&&
+     ['press','leg','row','hip'].includes(k)&&
+     strideDoseContinuity(strideRecentAttemptDays(k,now,1)[0],{p,k,now,gym:gymName(),reps,rest}))desired=3;
+  rows.push({k,n:0,desired,credits,rest,optional,seriesPreference,""")
 file.write_text(source)

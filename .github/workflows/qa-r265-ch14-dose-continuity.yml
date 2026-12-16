@@ -1,0 +1,21 @@
+name: QA CH14 continuité de dosage
+on:
+  push:
+    branches: [coach/qa-r265-ch14-dose-continuity]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/salle-dose-ch14"
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          tmp=$(mktemp -d)
+          cp -a demo2 "$tmp/candidate"
+          python3 "$P/stage.py" "$tmp/candidate"
+          QA_HTML="$tmp/candidate/index.html" node --test "$P/model.test.cjs"
+          node "$P/continuity.cjs" "$tmp/candidate"
+          for suite in coach-recovery-pass coach-extra-series coach-series-target; do node "demo2/tests/$suite.cjs" "$tmp/candidate"; done
