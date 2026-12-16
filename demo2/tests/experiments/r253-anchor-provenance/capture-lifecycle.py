@@ -82,10 +82,13 @@ try:
    assert page.evaluate("d.active.logs.at(-1).k==='press' && d.active.logs.at(-1).setNumber===1")
    assert page.evaluate('d.active.rest>Date.now()')
    if mode=='hidden':
+    cdp1=ctx.new_cdp_session(page)
+    cdp1.send('Emulation.setFocusEmulationEnabled',{'enabled':False})
     with ctx.expect_page() as opened:
      page.evaluate("url=>{window.open(url,'_blank')}", origin+'blank')
-    other=opened.value;other.wait_for_load_state('domcontentloaded');other.bring_to_front()
-    cdp1=ctx.new_cdp_session(page);cdp2=ctx.new_cdp_session(other)
+    other=opened.value;other.wait_for_load_state('domcontentloaded')
+    cdp2=ctx.new_cdp_session(other);cdp2.send('Emulation.setFocusEmulationEnabled',{'enabled':False})
+    other.bring_to_front()
     wid1=cdp1.send('Browser.getWindowForTarget')['windowId'];wid2=cdp2.send('Browser.getWindowForTarget')['windowId']
     print('browser windows',wid1,wid2, 'visibility',page.evaluate('document.visibilityState'),other.evaluate('document.visibilityState'),flush=True)
     assert wid1==wid2,(wid1,wid2)
