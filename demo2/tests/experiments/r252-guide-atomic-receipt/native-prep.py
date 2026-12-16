@@ -37,7 +37,10 @@ s=s.replace(a,"""   if st['k']=='press' and not attested:
      now_shift(page.evaluate('Date.now()')+2000)
      page.locator('button[onclick*="optionsdialog"]').first.click()
      page.get_by_role('button',name='Recommencer la séance',exact=True).click()
-     page.wait_for_function('old=>d.active?.start>old',arg=old)
+     try:page.wait_for_function('old=>d.active?.start>old',arg=old,timeout=3500)
+     except Exception:
+      print(json.dumps({'restartFailure':dialogs,'facts':page.evaluate("()=>({secure:isSecureContext,crypto:!!crypto.subtle,input:strideUnstartedSessionHasInput(),current:Date.now(),previous:d.active?.start,aligned:JSON.stringify(d)===localStorage.getItem(profileKey),history:d.history.length})")}),flush=True)
+      raise
      assert page.evaluate('d.active.logs.length===0 && window.qaGuideReceipt===null')
      continue
     if gear=='reload':
