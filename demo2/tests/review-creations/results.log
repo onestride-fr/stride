@@ -1,0 +1,27 @@
+coach-recovery-advisory
+141 REC-001 checks, 5 wiring checks
+exit 0
+coach-reset-options
+45 reset option checks passed
+exit 0
+coach-end-bonus-advisory
+BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK
+exit 0
+coach-shared-preview
+Coach partage : 7 scénarios santé et matériel, vérification commune au lancement et à l’aperçu.
+exit 0
+local-sharing-smoke
+Démo locale : unicité, recherche préfixe, refus et glisser, deux réponses, plan identique, départ indépendant, restrictions et journal validés.
+exit 0
+creations-browser
+édition OK
+Exercice ou matériel indisponible dans ce lieu.
+Termine la séance en cours avant de continuer.
+Lieu différent ou indisponible. Vérifie ton lieu puis modifie la séance.
+Données invalides. Aucune modification effectuée.
+Stockage indisponible ou plein.
+Retour, copie et cinq refus sans écriture OK
+Exercice ou matériel indisponible dans ce lieu.
+Maison, tapis retiré puis rétabli, chrono planche 5 s OK
+Double clic, recharge, reprise, bilan, programme inchangé et second profil OK
+exit 0

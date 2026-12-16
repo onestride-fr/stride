@@ -1,0 +1,91 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox']});
+ try{
+ const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+ p.setDefaultTimeout(2500);
+ const dialogs=[];
+ p.on('dialog',async x=>{dialogs.push(x.message());console.log(x.message());await x.accept()});
+ const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ await p.route('**/*',r=>{
+  const u=new URL(r.request().url()),root=path.resolve(__dirname,'..'),file=path.resolve(root,'.'+u.pathname);
+  return u.origin==='http://localhost'&&file.startsWith(root+'/')&&fs.existsSync(file)&&fs.statSync(file).isFile()?r.fulfill({path:file}):r.abort();
+ });
+ await p.goto('http://localhost/index.html');
+ const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
+ await ev(`d={...d,gym:'QA',name:'Ada',coachScreen:'none',birthDate:'1990-01-01',level:'regular',strideGymConfirmed:true,strideGoalsConfirmed:true,readiness:[],program:{id:123,completed:0,weeks:4,total:8,frequency:2,focus:'upper',started:Date.now(),sessions:[],changes:[]}};
+ profiles={current:'qa',items:{qa:{name:'Ada',data:d},qb:{name:'Ben',data:structuredClone(d)}}};gyms={QA:{present:['press','row'],absent:[]}};save();show('home');void 0`);
+ const dump=async()=>console.log((await p.locator('body').innerText()).slice(-800),await ev("Array.from(document.querySelectorAll('dialog[open]')).map(x=>x.id)"));
+ try{
+ await p.context().setOffline(true);
+ const open=async()=>{await click('◎ Objectifs');await click('Mes créations · Créer une séance')};
+ const capture=async name=>{if(process.env.CAPTURES)await p.screenshot({path:path.join(process.env.CAPTURES,name+'.png')})};
+ const program=await ev('JSON.stringify(d.program)');
+ await open();await click('Créer une séance');
+ await p.fill('#manualName','Force QA');
+ await p.selectOption('#creations select','press');await click('Ajouter');
+ await p.fill('[data-key=reps]','7');await p.fill('[data-key=kg]','12.5');
+ await p.selectOption('#creations select','row');await click('Ajouter');
+ await p.locator('[data-op=up]').last().click();
+ assert.match(await p.locator('#creations section b').first().innerText(),/Row|Tirage/i);
+ await p.locator('[data-op=remove]').first().click();
+ await p.fill('[data-key=count]','2');
+ await p.fill('[data-key=rest]','135');
+ await capture('editeur');
+ await p.locator('#creations [type=submit]').click();
+ await click('Modifier');await p.fill('#manualName','Force B');await p.locator('#creations [type=submit]').click();
+ console.log('édition OK');
+ await click('Modifier');await p.fill('#manualName','Annulé');await click('Retour sans enregistrer');
+ assert.equal(await p.locator('#creations h3').innerText(),'Force B');
+ const key='onestride.manual.templates.v1:qa';
+ const copy=await ev(`StrideCreations.independentCopy(JSON.parse(localStorage.getItem('${key}')).models[0].draft)`);
+ assert.deepEqual(copy.exercises[0].series,Array(2).fill({rest:135,reps:7}));assert(!JSON.stringify(copy).includes('Force'));
+ await ev('window.calls=0;window.put=Storage.prototype.setItem;Storage.prototype.setItem=function(...args){calls++;return put.apply(this,args)};void 0');
+ async function refuse(set,restore,reason){
+  await ev(set+';calls=0');await click('Lancer');
+  assert.match(dialogs.at(-1),reason);assert.equal(await ev('calls'),0);
+  await ev(restore+';void 0');
+ }
+ await refuse("gyms.QA.absent=['press']","gyms.QA.absent=[]",/matériel/);
+ await refuse("d.active={}",'d.active=null',/en cours/);
+ await refuse("d.gym='Maison';save()","d.gym='QA';save()",/Lieu/);
+ await refuse(`window.raw=localStorage.getItem('${key}');localStorage.setItem('${key}','{')`,`localStorage.setItem('${key}',raw)`,/invalides/);
+ await refuse("Storage.prototype.setItem=()=>{throw new Error()}","Storage.prototype.setItem=put",/Stockage/);
+ assert.equal(await ev('d.active'),null);
+ console.log('Retour, copie et cinq refus sans écriture OK');
+ await p.locator('[data-op=start]').dblclick();
+ assert.equal(await ev('d.active.manualTitle'),'Force B');
+ await capture('lecteur');
+ assert.equal(await p.inputValue('#reps'),'7');assert.equal(await p.inputValue('#kg'),'12.5');
+ await p.click('#strideWorkSetAction');
+ assert.equal(await ev('d.active.s'),1);
+ assert.ok(await ev('Math.abs(d.active.rest-Date.now()-135000)<3000'));
+ await p.reload();await ev("show('history')");await click('Reprendre · Force B');await click('Reprendre maintenant');
+ assert.equal(await p.inputValue('#kg'),'12.5');
+ await p.click('#strideWorkSetAction');
+ await click('Terminer la séance');await click('Enregistrer mon bilan');await click('Force B');
+ await capture('journal');
+ assert.equal(await ev('JSON.stringify(d.program)'),program);
+ assert.deepEqual(await ev('[d.active,d.history.length,d.history[0].sessionKind,d.history[0].logs[0].kg,d.history[0].logs[0].reps]'),[null,1,'manual',12.5,7]);
+ await ev("switchProfile('qb')");await open();assert.equal(await p.locator('#creations section').count(),0);
+ await click('Créer une séance');await p.goBack();await p.waitForSelector('#creations',{state:'detached'});
+ assert.equal(await ev("localStorage.getItem('onestride.manual.templates.v1:qb')"),null);
+ await ev("d.gym='Maison';d.strideHomeGear={items:['mat'],custom:[]};save()");
+ await click('Mes créations · Créer une séance');await click('Créer une séance');
+ await p.fill('#manualName','Maison QA');
+ assert.equal(await p.locator('#creations option[value=press]').count(),0);
+ await p.selectOption('#creations select','plank');await click('Ajouter');
+ await p.fill('[data-key=seconds]','5');
+ await p.selectOption('#creations select','bird');await click('Ajouter');
+ await p.locator('#creations [type=submit]').click();
+ await ev("d.strideHomeGear.items=[];save()");
+ await click('Lancer');assert.match(dialogs.at(-1),/matériel/);
+ await ev("d.strideHomeGear.items=['mat'];save()");
+ await click('Lancer');await p.click('#strideCardioAction');
+ assert.equal(await ev('d.active.cardioTimer.end-d.active.cardioTimer.start'),5000);
+ console.log('Maison, tapis retiré puis rétabli, chrono planche 5 s OK');
+ assert.deepEqual(errors,[]);
+ console.log('Double clic, recharge, reprise, bilan, programme inchangé et second profil OK');
+ }catch(e){await dump();throw e}
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
