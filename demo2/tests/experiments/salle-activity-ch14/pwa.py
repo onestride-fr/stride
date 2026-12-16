@@ -6,7 +6,10 @@ from datetime import datetime,timezone
 import hashlib,threading,os,sys,socket,json,re
 stock,candidate=map(lambda x:Path(x).resolve(),sys.argv[1:3])
 version=stock; network_off=False; hits=[]; rejected=0
-OLD='coach-demo2-v1.0.212-r265';NEW=OLD+'-ch14-pwa-qa'
+def actual_cache(root):return re.search(r"const C='([^']+)'",(root/'sw.js').read_text())[1]
+OLD=actual_cache(stock);NEW=actual_cache(candidate)
+assert re.fullmatch(r'coach-demo2-v1\.0\.212-r265-catalogue-5-[a-f0-9]{16}',OLD),OLD
+assert re.fullmatch(r'coach-demo2-v1\.0\.212-r265-ch14-pwa-qa-[a-f0-9]{16}',NEW),NEW
 ASSET='stride-salle-daily-context.js?v=ch14-pwa-1'
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*a,**kw):super().__init__(*a,directory=str(version),**kw)
