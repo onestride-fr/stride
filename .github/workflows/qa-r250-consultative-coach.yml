@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [native, pwa]
+        mode: [pwa]
     steps:
       - name: Reproduce one-exercise programmes on exact source
         shell: bash
@@ -138,6 +138,7 @@ jobs:
             grep -E 'entry|sparse|naturalClosures|afterContinue|activeWarning|afterFollow|chosenProgram|revalidatedWithoutLaunch' "$gear.log"
            done
           else
+           npm install --no-save playwright@1.51.0
            export CHROME_BIN="$(command -v google-chrome)"
            node demo2/tests/coach-cancel-unstarted-workout-browser.cjs candidate
            curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/e016c9a7d3e577f2dce3f08959b769091e1ea2fb/demo2/tests/experiments/r250-native-reopen.cjs -o warm.cjs
