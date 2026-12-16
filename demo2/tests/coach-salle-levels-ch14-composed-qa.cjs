@@ -87,6 +87,12 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
     assert.equal(active.history,before.history);assert.equal(active.other,before.other);assert.equal(active.completed,0);
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>d.active!==null);
+    const restartHome=page.locator('nav [data-route="home"]');
+    if(!(await page.locator('.routelaunch').getByRole('button',{name:'Reprendre →',exact:true}).isVisible())){
+     await restartHome.click();
+    }
+    await page.locator('.routelaunch').getByRole('button',{name:'Reprendre →',exact:true}).click();
+    await page.waitForFunction(()=>d.active!==null&&page==='train');
     const restored=await page.evaluate(()=>({plan:d.active.plan,details:d.active.originalPrescription,history:JSON.stringify(d.history),other:JSON.stringify(profiles.items.other)}));
     assert.deepEqual(restored,{plan:active.plan,details:active.details,history:before.history,other:before.other});
     return chosen;
@@ -124,7 +130,7 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
   ]);
   console.log('history probes',JSON.stringify({known:known.details.dbpress,other:other.details.dbpress,ambiguous:ambiguous.details.dbpress}));
   assert.equal(known.details.dbpress.reps,'8–12');assert.equal(other.details.dbpress.reps,'8–10');assert.equal(ambiguous.details.dbpress.reps,'8–12');
-  console.log(JSON.stringify({profileComparison:'same bodyweight/cardio arrangements, resistance declaration distinct',nativeContexts:15,previewLaunchReloadPairs:5,short:{stock:short.est,candidate:short.est,portrait:false},absence:{stock:absentStock.plan,candidate:absent.plan},isolatedOtherProfile:true}));
+  console.log(JSON.stringify({profileComparison:'declared resistance experience varied independently of sport frequency',nativeContexts:15,previewLaunchReloadResumePairs:5,short:{stock:short.est,candidate:short.est,portrait:false},absence:{stock:absentStock.plan,candidate:absent.plan},isolatedOtherProfile:true}));
   console.log('PASS tests natifs comparatifs, profils exclusivement fictifs');
  }finally{await browser?.close();server.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
