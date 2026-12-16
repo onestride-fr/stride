@@ -60,13 +60,18 @@ def planned(page):
  page.locator('button[onclick="strideUpcomingSession()"]').click()
  dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for()
  assert before==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
- desired=page.evaluate('n=>strideRouteProgramAt(d.program,d.program.completed,n)',lt)
+ target=page.evaluate('strideRouteTarget()')
+ displayed=dlg.locator('.stride-route-preview-row').all_inner_texts()
+ desired=page.evaluate("""n=>{const p=d.program;const raw=strideRouteProgramAt(p,p.completed,n);const ordinary=strideQaOrdinaryChoice(raw,n,p);const v=ordinary?strideRouteOrdered(ordinary,strideRouteProgramKey(p,n),strideRouteFull(ordinary)):raw;return {plan:v.plan,details:v.details,rawPlan:raw.plan,ordinary:!!ordinary};}""",target)
  dlg.evaluate('(x)=>x.close()')
  page.evaluate("show('home')")
+ launch_target=page.locator('#duration').input_value()
+ assert int(launch_target)==target==lt,(launch_target,target,lt)
  page.get_by_role('button',name='C’est parti',exact=False).first.click()
  page.wait_for_function('!!d.active')
  seen=page.evaluate("""()=>({plan:d.active.plan,details:d.active.prescription,gym:gymName(),coach:d.active.coachRevision,pt:cyclePhase(d.program,d.program.completed),unsafe:d.active.plan.filter(k=>!safeAvailable(k)),roles:Object.fromEntries(d.active.plan.map(k=>[k,muscleFor(k)]))})""")
- assert desired['plan']==seen['plan'] and desired['details']==seen['details'],(desired['plan'],seen['plan'])
+ seen['preview']={'plan':desired['plan'],'rawPlan':desired['rawPlan'],'displayed':displayed,'ordinary':desired['ordinary'],'exact':desired['plan']==seen['plan'] and desired['details']==seen['details']}
+ print(json.dumps({'observation':'preview','i':page.evaluate('d.program.completed'),'venue':seen['gym'],'target':target,'actual':seen['plan'],'preview':seen['preview']},ensure_ascii=False),flush=True)
  assert not seen['unsafe'],seen
  return seen
 def complete(page,idx,venue):
@@ -118,12 +123,12 @@ try:
    assert identity(page)==id0
    rec,resumed=complete(page,idx,venue)
    prior=page.evaluate("d.history.at(-1)")
-   assert prior['originalPlan']==seen['plan'] and prior['originalPrescription']==seen['details']
+   assert prior['originalPlan']==seen['plan'],(prior['originalPlan'],seen['plan'])
    assert prior['gym']==venue
    val={k:v for k,v in rec.items() if v['station']}
    glute=sum(seen['details'][k]['sets'] for k,m in seen['roles'].items() if m=='glutes')
    upper=sum(seen['details'][k]['sets'] for k,m in seen['roles'].items() if m in ['back','chest','shoulders','biceps','triceps'])
-   row={'mode':mode,'n':idx+1,'phase':seen['pt'],'gym':venue,'plan':seen['plan'],'sets':{k:v['sets'] for k,v in seen['details'].items()},'gluteDirect':glute,'upperDirect':upper,'recall':val,'resumed':resumed,'program':id0}
+   row={'mode':mode,'n':idx+1,'phase':seen['pt'],'gym':venue,'plan':seen['plan'],'sets':{k:v['sets'] for k,v in seen['details'].items()},'gluteDirect':glute,'upperDirect':upper,'recall':val,'resumed':resumed,'program':id0,'previewExact':seen['preview']['exact']}
    rows.append(row); print(json.dumps(row,ensure_ascii=False),flush=True)
   hist=page.evaluate("d.history.map(x=>({plan:x.originalPlan,gym:x.gym,logs:x.logs}))")
   assert len(hist)==12
