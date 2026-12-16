@@ -1,7 +1,6 @@
 name: Coach CH15 upper movement families baseline
 on:
-  push:
-    branches: [coach/salle-ch15-upper-families-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -9,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [upgrade]
+        case: [back3, controls]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
@@ -39,13 +38,15 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           F=ops/qa/salle-ch15-upper-families-r265/matrix.py
-          .venv/bin/python "$F" /tmp/ch13-stock/demo2 back3 2 | tee /tmp/back3-stock.jsonl
-          STRIDE_CH15_NEXT_ROOT=demo2 .venv/bin/python "$F" /tmp/ch13-stock/demo2 back3 2 | tee /tmp/back3-updated.jsonl
-          python3 - <<'PY'
-          import json
-          def slots(arm):
-            a=[json.loads(x) for x in open('/tmp/back3-'+arm+'.jsonl')]
-            return [x for x in a if 'slot' in x], any(x.get('previousVersionKept') for x in a)
-          s,_=slots('stock');c,proof=slots('updated')
-          assert proof and len(s)==6 and s==c
-          PY
+          if test "$CASE" = controls; then
+            cases="shoulder3 upper4 back3-restricted back3-unavailable"
+            W=1
+          else
+            cases="$CASE"
+            W=0
+          fi
+          for f in $cases; do
+            .venv/bin/python "$F" /tmp/ch13-stock/demo2 "$f" "$W" | tee "/tmp/$f-before.jsonl"
+            .venv/bin/python "$F" demo2 "$f" "$W" | tee "/tmp/$f-after.jsonl"
+          done
+          python3 ops/qa/salle-ch15-upper-families-r265/compare.py $cases
