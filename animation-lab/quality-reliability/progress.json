@@ -9,7 +9,12 @@
       "live": "Export et restauration locale vérifiés sur la Démo 1.0.166. Pilote cloud non activé sur la Démo.",
       "tests": "420 séances fictives avec mesures, journal, programme et séance entamée conservés dans le fichier local. Limite de 220 000 octets UTF-8 vérifiée séparément pour le pilote, sans réseau.",
       "next": "Vérifier la couverture des données dans un format compatible et tester le changement d’appareil. Les photos restent sur l’appareil, hors sauvegarde cloud.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "420 séances fictives avec mesures, journal, programme et séance entamée conservés dans le fichier local. Limite de 220 000 octets UTF-8 vérifiée séparément pour le pilote, sans réseau.",
+      "demoStatus": "Export et restauration locale vérifiés sur la Démo 1.0.166. Pilote cloud non activé sur la Démo.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 2,
@@ -19,7 +24,12 @@
       "live": "Démo 1.0.199 : protections des séries ordinaires et de la reprise du Journal. Les refus d’import de sauvegardes incompatibles restent en place. Officielle inchangée.",
       "tests": "Neuf cas d’import dans Chromium : six sauvegardes incompatibles refusées et trois valides chargées, sur données fictives. Nouveau test Chromium avec stockage plein et réessai sans doublon.",
       "next": "Tester les autres interruptions, puis la restauration lors d’un changement d’appareil.",
-      "blocker": "Aucun blocage confirmé pour ce correctif."
+      "blocker": "Aucun blocage confirmé pour ce correctif.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Étendre les contrôles d’interruption et de reprise.",
+      "validation": "Neuf cas d’import dans Chromium : six sauvegardes incompatibles refusées et trois valides chargées, sur données fictives. Nouveau test Chromium avec stockage plein et réessai sans doublon.",
+      "demoStatus": "Démo 1.0.199 : protections des séries ordinaires et de la reprise du Journal. Les refus d’import de sauvegardes incompatibles restent en place. Officielle inchangée.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 3,
@@ -29,7 +39,12 @@
       "live": "Démo 1.0.179 : un import multiple refuse le fichier incompatible sans modifier le profil préexistant.",
       "tests": "Aucun résultat publié dans ce suivi.",
       "next": "Étendre la vérification à la synchronisation connectée et aux appareils physiques.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Aucun résultat publié dans ce suivi.",
+      "demoStatus": "Démo 1.0.179 : un import multiple refuse le fichier incompatible sans modifier le profil préexistant.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 4,
@@ -39,7 +54,12 @@
       "live": "Aucune livraison attribuée à ce chapitre.",
       "tests": "Aucun résultat publié dans ce suivi.",
       "next": "Tester les conflits, les doublons, la reconnexion et la conservation des séances en cours.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Aucun résultat publié dans ce suivi.",
+      "demoStatus": "Aucune livraison attribuée à ce chapitre.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 5,
@@ -49,7 +69,12 @@
       "live": "Démo 1.0.199 : si le stockage est plein, l’archive reste au Journal. La reprise n’est ouverte qu’après l’enregistrement.",
       "tests": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement. Clôture et rechargement rejoués sur la Démo 1.0.176, sans doublon ni perte de séries. Reprise dans une autre salle, réessai et rechargement vérifiés en Chromium à partir de profils fictifs.",
       "next": "Vérifier davantage de statuts, les séances ponctuelles et partagées ainsi que les filtres.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement. Clôture et rechargement rejoués sur la Démo 1.0.176, sans doublon ni perte de séries. Reprise dans une autre salle, réessai et rechargement vérifiés en Chromium à partir de profils fictifs.",
+      "demoStatus": "Démo 1.0.199 : si le stockage est plein, l’archive reste au Journal. La reprise n’est ouverte qu’après l’enregistrement.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 6,
@@ -59,7 +84,12 @@
       "live": "Aucune livraison attribuée à ce chapitre.",
       "tests": "Aucun résultat publié dans ce suivi.",
       "next": "Vérifier les volumes, les charges et contrepoids d’assistance. Améliorer les périodes et comparaisons de mesures.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Aucun résultat publié dans ce suivi.",
+      "demoStatus": "Aucune livraison attribuée à ce chapitre.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 7,
@@ -69,7 +99,12 @@
       "live": "Aucune livraison attribuée à ce chapitre.",
       "tests": "Aucun résultat publié dans ce suivi.",
       "next": "Revoir les écrans et parcours sans dégrader les éléments validés.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Aucun résultat publié dans ce suivi.",
+      "demoStatus": "Aucune livraison attribuée à ce chapitre.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 8,
@@ -79,7 +114,12 @@
       "live": "Aucune livraison attribuée à ce chapitre.",
       "tests": "Aucun résultat publié dans ce suivi.",
       "next": "Vérifier iPhone, Android, tablettes, portrait, paysage, navigateur et application web installée. Distinguer émulation et appareils réels.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Aucun résultat publié dans ce suivi.",
+      "demoStatus": "Aucune livraison attribuée à ce chapitre.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 9,
@@ -89,7 +129,12 @@
       "live": "Les garde-fous du Journal et des séries ordinaires sont publiés sur la Démo 1.0.199.",
       "tests": "Chromium hors ligne : reprise active conservée au retour arrière, clôture et rechargement. Un seul Journal et un seul avancement dans le scénario fictif.",
       "next": "Tester la séance complète, la resynchronisation et les appareils physiques.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Chromium hors ligne : reprise active conservée au retour arrière, clôture et rechargement. Un seul Journal et un seul avancement dans le scénario fictif.",
+      "demoStatus": "Les garde-fous du Journal et des séries ordinaires sont publiés sur la Démo 1.0.199.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 10,
@@ -99,7 +144,12 @@
       "live": "Aucune livraison attribuée à ce chapitre.",
       "tests": "Aucun résultat publié dans ce suivi.",
       "next": "Mesurer le démarrage, la fluidité et la taille des ressources avec des historiques fictifs étoffés.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Aucun résultat publié dans ce suivi.",
+      "demoStatus": "Aucune livraison attribuée à ce chapitre.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 11,
@@ -109,7 +159,12 @@
       "live": "Aucune livraison attribuée à ce chapitre.",
       "tests": "Aucun résultat publié dans ce suivi.",
       "next": "Vérifier la protection des données et la séparation des accès uniquement dans des environnements de test autorisés.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Aucun résultat publié dans ce suivi.",
+      "demoStatus": "Aucune livraison attribuée à ce chapitre.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 12,
@@ -119,7 +174,12 @@
       "live": "Aucune livraison attribuée à ce chapitre.",
       "tests": "Aucun résultat publié dans ce suivi.",
       "next": "Vérifier le catalogue partagé, les doublons, les inventaires et la disponibilité du matériel.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Aucun résultat publié dans ce suivi.",
+      "demoStatus": "Aucune livraison attribuée à ce chapitre.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 13,
@@ -129,7 +189,12 @@
       "live": "Aucune livraison attribuée à ce chapitre.",
       "tests": "Aucun résultat publié dans ce suivi.",
       "next": "Séparer progressivement interface, stockage, synchronisation, journal et statistiques, sans réécriture complète.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Aucun résultat publié dans ce suivi.",
+      "demoStatus": "Aucune livraison attribuée à ce chapitre.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 14,
@@ -139,7 +204,12 @@
       "live": "La correction de reprise est vérifiée sur la Démo 1.0.173 ; les tests ne sont pas un mode visible dans l’application.",
       "tests": "Correctifs de restauration et de reprise rejoués sur les fichiers publics avec profils fictifs. Aucun verdict sur la synchronisation multiappareil.",
       "next": "Étendre ces vérifications aux autres interactions et aux appareils physiques.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Correctifs de restauration et de reprise rejoués sur les fichiers publics avec profils fictifs. Aucun verdict sur la synchronisation multiappareil.",
+      "demoStatus": "La correction de reprise est vérifiée sur la Démo 1.0.173 ; les tests ne sont pas un mode visible dans l’application.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
       "id": 15,
@@ -149,7 +219,12 @@
       "live": "Le lot de protection des séries et du Journal est publié et vérifié sur la Démo 1.0.199 uniquement.",
       "tests": "Build et ressources publiques comparés. Retour en arrière vérifié en environnement isolé.",
       "next": "Maintenir ce suivi séparé du Coach et distinguer tests navigateur et appareils physiques.",
-      "blocker": "Aucun blocage confirmé dans ce suivi."
+      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "owner": "José · Qualité et fiabilité",
+      "inProgress": "Pas de nouveau lot distinct attesté dans ce relevé.",
+      "validation": "Build et ressources publiques comparés. Retour en arrière vérifié en environnement isolé.",
+      "demoStatus": "Le lot de protection des séries et du Journal est publié et vérifié sur la Démo 1.0.199 uniquement.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     }
   ]
 }

@@ -222,11 +222,11 @@
       "tests": "Les 8 772 prescriptions spécialisées réalisables travaillent la cible ; pas de substitution hors cible quand le matériel manque ; essais préparatoires sur séances fictives et changements de salle : variante allongée uniquement si le poste est confirmé, sans transfert de charge.",
       "next": "Étendre les compléments utiles en Salle et à la Maison. Les pompes classiques, sur genoux et inclinées sur banc ne sont pas au catalogue actif. Vérifier les variantes sans activer de gestes non validés. Lot Salle repris en branche dédiée : sélection et variété du catalogue salle. Aucun nouveau résultat intégré à ce stade.",
       "owner": "José · Bibliothèque et variété",
-      "inProgress": "Variantes d’accessoires compatibles à dose constante, sans toucher aux exercices repères.",
-      "validation": "Premier candidat : 36 clôtures comparées et 12 reprises, dont une substitution triceps si matériel confirmé (CI 49840604599). Révision suivante encore en recette.",
+      "inProgress": "Revue GPT : variantes d’accessoires à dose constante, sans toucher aux exercices repères.",
+      "validation": "CI 49841594770 verte : 60 clôtures fictives A/B et 20 reprises. Trois substitutions ciblées (poulies, haltères, triceps), zéro écart si matériel présumé ou absent.",
       "demoStatus": "Versions existantes inchangées ; candidat non intégré.",
       "officialStatus": "Candidat non transféré.",
-      "blocker": "Variantes pectoraux encore en recette ; pas de preuve native poids du corps."
+      "blocker": "Poids du corps, autres fréquences/niveaux et téléphone physique non vérifiés."
     },
     {
       "id": 16,
@@ -252,11 +252,11 @@
       "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés. Sur r237 : 1 776 configurations fictives et 13 parcours Chromium par version ; désaccords aperçu/séance de 159 à 0. Prototype Salle : premiers cycles fictifs de 4, 8 et 12 semaines testés en branche non intégrée. Périodisation générale, cache et vérifications restent à poursuivre. Revue r254 : 96 clôtures Chromium (cycles 4/8/12 semaines + trajectoire 8 semaines suivant les cibles), tests Coach verts ; 17 280 positions par édition r253/r254, allocations identiques dans le banc déterministe. Aller-retour cache réel r253/r254/r253 : programme, actif et Journal inchangés. Deux anciens bancs récupération échouent à l’identique sur r253 et r254 (fonction non chargée par le banc) ; parcours Chromium de récupération, illustrations, redémarrage et stockage réussis. CI 49759870272.",
       "next": "Tester la progression sur téléphone et les variantes sans modifier arbitrairement les exercices repères ni transférer de charge. Étendre à d’autres objectifs, niveaux et mouvements, notamment débutants et force ; valider sur iPhone et en salle. Périodisation générale et décharge globale non achevées. Lot Salle repris en branche dédiée : généralisation progression et cycles salle. Aucun nouveau résultat intégré à ce stade.",
       "owner": "José · Progression Salle ; socle r254 livré par Codex",
-      "inProgress": "Extension au-delà des sept mouvements r254, sans augmenter le nombre de cibles ni changer la dose.",
-      "validation": "Deux trajectoires Chromium de 4/8 semaines vertes sur le dernier candidat ; troisième trajectoire de 12 semaines en recette (CI 49841124473).",
+      "inProgress": "Revue GPT : extension des cibles au-delà des sept mouvements r254, sans modifier la dose.",
+      "validation": "CI 49841124473 verte : 144 clôtures fictives A/B, 72 paires identiques hors conseils ; 12 nouvelles cibles observées sur trois machines, cycles 4/8/12 semaines.",
       "demoStatus": "Socle r254 intégré dans r264 ; nouvelle extension non intégrée.",
       "officialStatus": "Extension et socle Coach 2.0 non transférés.",
-      "blocker": "Attendre la trajectoire de 12 semaines et la revue GPT."
+      "blocker": "Cinq des huit machines candidates sans effet natif attesté ; cycles successifs, autre fréquence et téléphone non vérifiés."
     },
     {
       "id": 18,

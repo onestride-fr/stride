@@ -7,6 +7,7 @@ const priorityGroups=[
  {title:'Ergonomie, performances et maintenance',ids:[7,10,13,15]}
 ];
 const fields=[['Réalisé','built'],['Déployé','live'],['Tests','tests'],['À faire','next'],['Blocage','blocker']];
+const trackingFields=[['Responsable','owner'],['En cours','inProgress'],['Réalisé','built'],['Reste à développer','next'],['Blocages','blocker'],['Validation et tests','validation'],['Démo','demoStatus'],['Officielle','officialStatus']];
 const chapterCount=priorityGroups.reduce((count,group)=>count+group.ids.length,0);
 const formatPercent=value=>value===null?'À estimer':value+' %';
 const stamp=new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Paris'});
@@ -54,7 +55,7 @@ export async function mount(panel){
    const bar=make('progress');bar.max=100;if(r.percent!==null)bar.value=r.percent;else bar.hidden=true;bar.setAttribute('aria-label','Avancement estimé : '+r.title);
    summary.append(label,pct,bar);
    const detail=make('dl');
-   for(const [caption,key] of fields)detail.append(make('dt',caption),make('dd',r[key]));
+   for(const [caption,key] of (r.owner?trackingFields:fields))detail.append(make('dt',caption),make('dd',r[key]||'Non documenté'));
     card.append(summary,detail);list.append(card);cards.push([index,card]);
    }
    return section;

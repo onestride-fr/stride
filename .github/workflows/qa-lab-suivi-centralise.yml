@@ -1,0 +1,19 @@
+name: Recette Lab suivi centralisé
+on:
+  push:
+    branches: [qa/lab-suivi-centralise-r264]
+permissions:
+  contents: read
+jobs:
+  navigateur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/animation-lab/ >/dev/null && break; sleep 1; done
+          node ops/qa/lab-suivi-centralise.cjs
