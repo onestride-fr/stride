@@ -24,8 +24,10 @@ test('labels and regular weekly sport do not grant technical skill or more defau
 test('2/3/4 days and scope beyond initial week; one-off, active, trial, venue, recovery, manually added work excluded',()=>{
  for(const frequency of [2,3,4])a(ctx({},1,{...p,frequency,completed:frequency}));
  for(const flags of [{onceKind:'single'},{trial:true},{closed:true},{gym:'other'},{frequency:5}])a.equal(ctx({},1,{...p,...flags}),null);
- for(const flags of [{home:true},{restManualComplement:true},{chooseTraining:true},{protectRecent:true},{strength:true},{forceCheck:{}},{qaColdCeil:{}},{strideOrdinaryVolume:box.strideQaOrdinaryVolumeToken}])a.equal(ctx(flags),null);
+ for(const flags of [{home:true},{restManualComplement:true},{chooseTraining:true},{protectRecent:true},{strength:true},{forceCheck:{}},{qaColdCeil:{}}])a.equal(ctx(flags),null);
  a.equal(ctx({},0.75),null);
+ a(ctx({strideOrdinaryVolume:box.strideQaOrdinaryVolumeToken}));
+ a.equal(ctx({strideOrdinaryVolume:box.strideQaOrdinaryVolumeToken,restManualComplement:true}),null);
  for(const [k,v] of Object.entries({active:{i:1},painExcluded:['leg'],movementRestrictions:['knee'],coachRestrictions:['restriction'],strideGymConfirmed:false,strideResistanceExperience:undefined})){
   const previous=box.d[k];box.d[k]=v;try{a.equal(ctx(),null,k);}finally{box.d[k]=previous;}
  }
@@ -36,5 +38,5 @@ test('tolerance and role must independently qualify a third set; declared expert
  a.equal(cap({stage:'build',lastSets:2,priorAllowed:false}),2);
  for(const k of ['primary','growth','compound'])a.equal(cap({stage:'build',lastSets:2,priorAllowed:true,[k]:false}),2,k);
  a.equal(cap({stage:'base',lastSets:3,priorAllowed:true}),3);
- a.equal(cap({stage:'build',lastSets:4,priorAllowed:true}),3);
+ a.equal(cap({stage:'build',lastSets:4,priorAllowed:true}),4);
 });

@@ -20,7 +20,7 @@ function strideDoseContext(p,now,opts,factor){
  if(!['new','returning','familiar'].includes(experience)||![2,3,4].includes(p.frequency)||
     !p?.id||!Number.isInteger(p.completed)||p.completed<0||p.closed||p.onceKind||p.trial||d.active||
     opts.home||opts.strength||opts.chooseTraining||opts.restManualComplement||opts.protectRecent||
-    opts.forceCheck||opts.qaColdCeil||opts.strideOrdinaryVolume===strideQaOrdinaryVolumeToken||factor!==1||
+    opts.forceCheck||opts.qaColdCeil||factor!==1||
     strideAtHome()||!(strideAge()>=18)||d.strideGymConfirmed!==true||gyms[gymName()]?.archived||
     (p.gym&&p.gym!==gymName())||!coachScreenAllows(d.coachScreen)||
     d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||
@@ -36,8 +36,8 @@ function strideDoseWeeklyTarget(p,m){
 function strideDoseRowCap({lastSets,stage,primary,growth,compound,priorAllowed}){
  // Two is a starting dose, not an ability label. Preserve a compatible
  // previously tolerated dose and offer one extra only after local evidence.
- const prior=priorAllowed&&Number.isInteger(lastSets)?Math.min(3,Math.max(1,lastSets)):2;
- if(prior>=3)return 3;
+ const prior=priorAllowed&&Number.isInteger(lastSets)?Math.min(4,Math.max(1,lastSets)):2;
+ if(prior>=3)return prior;
  if(stage==='base'||stage==='review'||!primary||!growth||!compound)return 2;
  return priorAllowed&&prior===2?3:2;
 }
@@ -65,4 +65,11 @@ inject("  const seriesPreference=basePool.has(k)&&!perSide?strideGymSeriesPrefer
 inject("  let rest=strideJunior()?(opts.home?60:opts.strength&&compound?180:compound?120:90):strideCoachRestFor(k,experiencedSplit?{...opts,splitRest:true}:opts);", """  let rest=strideJunior()?(opts.home?60:opts.strength&&compound?180:compound?120:90):
    strideCoachRestFor(k,(doseContext?!doseContext.learning&&compound&&desired>=3:experiencedSplit)
     ?{...opts,splitRest:true}:opts);""")
+inject(" // Add complementary patterns only after the core work is budgeted.", """ // A compatible explicit choice comes after the required movements but
+ // before an optional complementary movement, within the same budget.
+ if(doseContext){
+  const chosen=main.find(row=>row.seriesPreference==='try-three'&&row.n>=2);
+  if(chosen?.n===2&&fits(chosen,1))assign(chosen,1);
+ }
+ // Add complementary patterns only after the core work is budgeted.""")
 file.write_text(source)

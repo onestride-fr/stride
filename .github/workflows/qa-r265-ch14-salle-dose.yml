@@ -24,8 +24,13 @@ jobs:
           cp -a demo2 "$tmp/candidate"
           python3 "$P/stage.py" "$tmp/candidate"
           QA_HTML="$tmp/candidate/index.html" node --test "$P/model.test.cjs"
+          for suite in coach-recovery-pass coach-extra-series coach-series-target; do node "demo2/tests/$suite.cjs" "$tmp/candidate"; done
+          node --test demo2/tests/coach-resistance-experience.cjs
           for build in stock candidate; do
             python3 ops/build-stride-demo-catalogue.py "$tmp/$build"
             STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/native.py" "$tmp/$build" "$build" portrait | tee "$tmp/$build.log"
           done
           python3 "$P/compare.py" "$tmp/stock.log" "$tmp/candidate.log"
+          for build in stock candidate; do
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/longitudinal.py" "$tmp/$build" "$build"
+          done

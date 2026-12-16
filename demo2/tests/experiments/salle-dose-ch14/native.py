@@ -33,7 +33,7 @@ try:
     'days':{2:[1,4],3:[1,3,5],4:[1,2,4,6]}[freq],'duration':mins,'preference':None}
    for freq,mins in [(2,35),(3,45),(4,60)]
    for level,exp,sports,sport in [('beginner','new','',0),('regular','new','Padel et course',3),('advanced','familiar','',0)]]
-  cases += [dict(cases[3], preference='three'),dict(cases[5], preference='two'),dict(cases[4],experience=None)]
+  cases += [dict(cases[3], preference='three', duration=60),dict(cases[5], preference='two'),dict(cases[4],experience=None)]
   out=[]
   for ident,case in enumerate(cases):
    page.goto(origin,wait_until='domcontentloaded');page.clock.set_fixed_time(t0)
