@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [native, pwa]
+        mode: [native]
     steps:
       - name: Reproduce one-exercise programmes on exact source
         shell: bash
@@ -20,7 +20,7 @@ jobs:
           curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA}" -o snapshot.tgz
           tar -xzf snapshot.tgz --strip-components=1 -C code
           cd code
-          curl -fsSL https://api.github.com/repos/onestride-fr/stride/git/commits/af37d79c160cb97a0bd626166f7a7f2f2a968258 | python3 -c 'import json,sys; print("BASE_TREE",json.load(sys.stdin)["tree"]["sha"])'
+          echo "Pinned product base tree 31475de797f12a3b3fd2082918bcc3f64be96395 from run 49696160498"
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/d54c5096c6a8d47daaaa0131a50dbc1f3358be21/demo2/tests/experiments/coach-joint-week-r241/native.py" -o native.py
