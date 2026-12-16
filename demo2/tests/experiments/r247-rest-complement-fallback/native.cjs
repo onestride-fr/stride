@@ -23,7 +23,7 @@ try{for(const mode of ['between','within','unsafe','wide']){
   gym,strideGymConfirmed:true,strideGoalsConfirmed:true,coachScreen:'none',program:{id:'fixture',focus:wide?'chest':'glutes',secondary:[],frequency:3,weeks:5,completed:0,total:15,started:start-86400000,sessions:[],changes:[],gym},
   active:{programId:'fixture',plan,originalPlan:[...plan],prescription,originalPrescription:structuredClone(prescription),i:within?0:3,s:within?1:0,rest:now+85000,start,mins:15,plannedMinutes:15,coachRevision:strideCoachRevision,gym,logs,deferred:[],skips:[]}};
   profiles={current:'fixture',items:{fixture:{name:d.name,data:d}}};
-  gyms={[gym]:{present:wide?[...Object.keys(E)]:[...plan,'abduct','kick','cablekick','row','lat','cablelat','pullover','shoulder','pec'],absent:[]}};gymQueue=[];
+  gyms={[gym]:{present:wide?[...Object.keys(E)]:[...plan,'leg','hack','belt','smithsquat','abduct','kick','cablekick','row','lat','cablelat','pullover','shoulder','pec'],absent:[]}};gymQueue=[];
   const m=muscleFor(anchor), cap=goalCap(d.program,m), done=logs.reduce((v,z)=>v+(muscleCredits(z.k)[m]||0),0),historyDate=now-5*86400000;
   const n=cap-done-(within?1:0);
   if(!m||!Number.isInteger(n)||n<1)throw Error(JSON.stringify({m,cap,done,n,anchor}));
@@ -38,6 +38,7 @@ try{for(const mode of ['between','within','unsafe','wide']){
  if(mode==='unsafe'){assert(await button.isDisabled());assert.deepEqual(seed.rows,[]);}
  else {
  assert(await button.isEnabled());await button.tap();
+ if(mode==='between'&&!fixed){assert.equal(seed.rows.length,0,JSON.stringify(seed));assert.equal(seed.outcome.reason,'dose');}
  if(!seed.rows.length){
   await pg.locator('[data-rest-no-complement]').waitFor();
   assert.equal(fixed,false,JSON.stringify(seed));
