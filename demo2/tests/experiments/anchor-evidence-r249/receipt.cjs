@@ -38,7 +38,8 @@ function createAnchorReceipt(ctx,events,archived){
      !Number.isFinite(log.kg)||log.kg<=0||log.loadKind&&log.loadKind!=='external'||log.reason||log.durationSeconds)return null;
   }else{
    if(ev.type!=='rest-elapsed'||ev.number!==n||ev.timerStartedAt<events[j-1].at||
-     !time(ev.timerStartedAt)||ev.at-ev.timerStartedAt!==ctx.rest*1000||ev.skipped||
+     !time(ev.timerStartedAt)||ev.at-ev.timerStartedAt<ctx.rest*1000||
+     (ev.dueAt===undefined?ev.at-ev.timerStartedAt!==ctx.rest*1000:ev.dueAt!==ev.timerStartedAt+ctx.rest*1000)||ev.skipped||
      ev.paused||ev.changed||ev.origin!=='exercise-rest')return null;
   }
  }
@@ -46,3 +47,4 @@ function createAnchorReceipt(ctx,events,archived){
   key:ctx.key,station:claim.station,venue:ctx.venue,restSeconds:ctx.rest,loadKind:'external',techniqueOk:true};
 }
 module.exports={createAnchorReceipt};
+
