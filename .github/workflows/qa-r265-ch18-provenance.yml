@@ -14,7 +14,14 @@ jobs:
           P="$PWD/demo2/tests/experiments/ch18-provenance"
           test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
           tmp=$(mktemp -d)
-          cp demo2/index.html "$tmp/"
-          python3 "$P/stage.py" "$tmp"
+          cp -a demo2 "$tmp/stock"
+          cp -a demo2 "$tmp/candidate"
+          python3 "$P/stage.py" "$tmp/candidate"
           node "$P/provenance.cjs" demo2 stock
-          node "$P/provenance.cjs" "$tmp" candidate
+          node "$P/provenance.cjs" "$tmp/candidate" candidate
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          for v in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$v"
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/native.py" "$tmp/$v" "$v"
+          done
