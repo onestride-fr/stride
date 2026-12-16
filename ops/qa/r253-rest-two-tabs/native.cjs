@@ -30,7 +30,7 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
  const base='http://127.0.0.1:'+srv.address().port+'/';
  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
- try{for(const [scenario,w,h] of [['other-add',390,844],['other-series',844,390],['normal',390,844]]){
+ try{for(const [scenario,w,h] of [['other-add',390,844],['other-series',844,390],['normal',390,844],...(mode==='candidate'?[['stale-resume',390,844]]:[])]){
   const ctx=await browser.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true,locale:'fr-FR',serviceWorkers:'block'});
   const errors=[];await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   const pg=await ctx.newPage();pg.on('pageerror',e=>errors.push(String(e)));
@@ -44,7 +44,7 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
   }
   if(scenario==='other-add'){
    const ahead=await prepare(other,1);await ahead.confirm.tap();await ahead.dialog.waitFor({state:'detached'});
-  }else if(scenario==='other-series'){
+  }else if(['other-series','stale-resume'].includes(scenario)){
    await other.getByRole('button',{name:'Reprendre maintenant',exact:true}).tap();
    await other.locator('#kg').fill('31');await other.locator('#reps').fill('9');
    await other.locator('#strideWorkSetAction').tap();await other.waitForFunction(()=>d.active.logs.length===2&&d.active.rest>0);
@@ -68,6 +68,19 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
    await stale.confirm.evaluate(b=>b.click());assert.equal((await newState(pg)).raw,before.raw);
   }
   assert.deepEqual(after.history,before.history);assert.deepEqual(after.program,before.program);assert.deepEqual(after.other,before.other);
+  if(scenario==='stale-resume'){
+   assert.equal(before.a.logs.length,2);
+   await stale.dialog.getByRole('button',{name:'Retour au chrono',exact:true}).tap();await stale.dialog.waitFor({state:'detached'});
+   await pg.getByRole('button',{name:'Reprendre maintenant',exact:true}).tap();await pg.waitForFunction(()=>!d.active.rest);
+   const unsafe=await newState(pg);
+   assert.equal(unsafe.a.logs.length,1,'Known separate stale resume writer must remain explicit until separately fixed');
+   assert.notEqual(unsafe.raw,before.raw);assert.deepEqual(unsafe.history,before.history);assert.deepEqual(unsafe.other,before.other);
+   await pg.reload();await pg.waitForFunction(()=>!!d.active);
+   assert.equal((await newState(pg)).a.logs.length,1);
+   console.log(JSON.stringify({mode,scenario,knownUnfixed:true,realButton:true,before:before.a.logs.length,afterUnsafeResume:unsafe.a.logs.length,status:ui.status}));
+   assert.deepEqual(errors,[]);
+   await ctx.close();continue;
+  }
   await pg.reload();await pg.waitForFunction(()=>!!d.active);
   const afterReload=await newState(pg);
   assert.deepEqual(afterReload.a.logs,after.a.logs);assert.deepEqual(afterReload.a.plan,after.a.plan);assert.equal(afterReload.a.rest,after.a.rest);assert.deepEqual(afterReload.history,after.history);
