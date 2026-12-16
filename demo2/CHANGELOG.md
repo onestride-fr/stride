@@ -4,6 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.199
+
+- Si le stockage refuse une série ordinaire, la séance reste sur la série et conserve la charge et les répétitions saisies pour réessayer.
+- Si le stockage refuse une reprise depuis le Journal, la séance partielle et ses séries restent dans le Journal. La reprise n’est ouverte qu’une fois enregistrée.
+
 ## V1.0.198
 
 - Accueil et Parcours annoncent la durée réellement estimée et les choix disponibles avant le départ.

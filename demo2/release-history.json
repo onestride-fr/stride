@@ -1,6 +1,7 @@
 {
-  "currentVersion": "1.0.198",
+  "currentVersion": "1.0.199",
   "entries": [
+    {"version":"1.0.199","displayVersion":"1.0.199","summary":["Si le stockage refuse une série ordinaire, la séance reste sur la série et conserve la charge et les répétitions saisies pour réessayer.","Si le stockage refuse une reprise depuis le Journal, la séance partielle et ses séries restent dans le Journal. La reprise n’est ouverte qu’une fois enregistrée."]},
     {"version":"1.0.198","displayVersion":"1.0.198","summary":["Accueil et Parcours annoncent la durée réellement estimée et les choix disponibles avant le départ.","En Salle, une recommandation de récupération ou de volume récent ne bloque pas la séance du programme quand elle reste compatible avec le matériel et les restrictions. La récupération indépendante ne fait pas avancer le programme.","Si le contexte change ou que l’enregistrement échoue, la séance ne démarre pas et le programme comme le journal restent intacts."]},
     {"version":"1.0.197","displayVersion":"1.0.197","summary":["Dans les trois points d’un exercice, « Annuler le démarrage de la séance » revient à l’accueil sans rien inscrire au Journal si aucun travail n’a commencé.","« Recommencer la séance » repart de zéro avec une nouvelle heure de début après confirmation. Le plan et les séances précédentes ne changent pas."]},
     {"version":"1.0.196","displayVersion":"1.0.196","summary":["En récupération, jusqu’à cinq exercices compatibles peuvent être cochés ensemble, sans doublons.","En fin de séance, un message explique pourquoi aucune option n’apparaît ; le bouton de confirmation ne s’affiche pas à vide."]},
