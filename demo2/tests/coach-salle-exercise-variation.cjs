@@ -23,6 +23,7 @@ const cases=[
  ['time changed by allocator',x=>{x.allocate=ks=>ks.map(k=>({...row(k),minutes:5}))},null],
  ['candidate introduced a different order',x=>{x.allocate=ks=>ks.map(row).reverse()},null],
  ['no past exposure',x=>{x.history=[]},null],
+ ['redundant extra copy of a scheduled set',x=>{x.history[0].logs.push({...x.history[0].logs[0]})},null],
  ['invalid proof with duplicate series',x=>{x.history[0].logs[1].setNumber=1},null],
  ['unregistered exercise in original plan',x=>{x.history[0].originalPlan=['row']},null],
  ['two alternate versions of same archived session',x=>{x.history.push(structuredClone(x.history[0]))},null],

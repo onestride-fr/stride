@@ -24,9 +24,9 @@
   const n=h.originalPrescription?.[key]?.sets;
   if(!Number.isInteger(n)||n<2||n>6||!h.originalPlan?.includes(key))return false;
   const logs=(h.logs||[]).filter(z=>z?.k===key);
-  return new Set(logs.filter(z=>z.status==='complete'&&z.gym===venue&&['normal','easy'].includes(z.feel)&&
-   !z.durationSeconds&&Number.isInteger(z.reps)&&z.reps>0&&Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=n)
-   .map(z=>z.setNumber)).size===n;
+  const qualified=logs.filter(z=>z.status==='complete'&&z.gym===venue&&['normal','easy'].includes(z.feel)&&
+   !z.durationSeconds&&Number.isInteger(z.reps)&&z.reps>0&&Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=n);
+  return qualified.length===n&&new Set(qualified.map(z=>z.setNumber)).size===n;
  }
  function select({rows,pool,allocate,info,history,programId,venue,frequency,index,kind,now,since,health}){
   if(!related[kind]||!programId||!venue||!Number.isInteger(frequency)||frequency<2||frequency>7||
@@ -59,7 +59,8 @@
     if(stockKeys.includes(k)||!target?.allowed||target.compound||target.timed||target.perSide||
       !target.media||!target.confirmed||source.pattern!==target.pattern||!equal(sorted(source.credits),sorted(target.credits)))continue;
     const retained=oldSlot.length>0&&oldSlot.every(h=>h.originalPlan?.includes(k)&&!h.originalPlan.includes(old.k));
-    const last=oldSlot.find(h=>h.sessionNumber===index+1-frequency);
+    const lastMatches=oldSlot.filter(h=>h.sessionNumber===index+1-frequency);
+    const last=lastMatches.length===1?lastMatches[0]:null;
     if(oldSlot.length&&(!retained||!local(last,index+1-frequency)||!completed(last,k,venue)))continue;
     if(!retained&&!earlier.some(h=>completed(h,old.k,venue)&&!h.originalPlan.includes(k)))continue;
     const alternate=allocate(pool.filter(x=>x!==k).map(x=>x===old.k?k:x));

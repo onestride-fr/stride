@@ -16,6 +16,8 @@ jobs:
           test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
           node --check demo2/coach-salle-exercise-variation.js
           node demo2/tests/coach-salle-exercise-variation.cjs
+          node demo2/tests/coach-end-bonus-advisory.cjs
+          node demo2/tests/coach-safety.cjs
           python3 -m py_compile demo2/tests/experiments/salle-variation-ch15/native.py
   browser:
     strategy:
@@ -25,6 +27,8 @@ jobs:
           - {focus: arms, minutes: 90, equipment: confirmed}
           - {focus: arms, minutes: 90, equipment: unavailable}
           - {focus: arms, minutes: 90, equipment: presumed}
+          - {focus: chest, minutes: 90, equipment: cable-only}
+          - {focus: upper, minutes: 90, equipment: free-only}
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:

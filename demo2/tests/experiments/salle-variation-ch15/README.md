@@ -12,3 +12,5 @@
 ## Référence négative
 
 La branche de recherche précédente `7f57b5c` avait 19 cas de politique mais aucun effet natif (run 49832141380). Ce candidat ne réutilise pas la règle mollets, ni une exigence de presse à cuisses pour permettre une variante bras/pectoraux. Un écart affiché et persistant dans le vrai parcours avec les mêmes doses, et des témoins négatifs, est obligatoire avant revue de livraison. Les logements de cycle non encore amorcés en calendrier montrent le stock tant que leur exposition préalable est inconnue ; aucun changement garanti à l’utilisateur.
+
+Deux profils complémentaires sont vérifiés en isolant les destinations : Pectoraux / poulie et Haut du corps / haltères. La charge fictive du poste d’origine est 20 kg ; celle du nouvel accessoire est 12 kg, ce qui vérifie que la saisie n’importe pas la charge du mouvement remplacé.

@@ -22,7 +22,7 @@ for i,(a,b) in enumerate(zip(before,after),1):
  assert {k:v for k,v in a['dose'].items() if k!=orig}=={k:v for k,v in b['dose'].items() if k!=new},(i,a,b)
  diff.append([i,orig,new])
 print(json.dumps({'equipment':equipment,'nativeClosures':12,'controlledChanges':diff}),flush=True)
-if equipment=='confirmed':
+if equipment in ('confirmed','cable-only','free-only'):
  assert diff,'No controlled variation in native app'
 else:
  assert not diff,'Presumed/absent station produced a variation'

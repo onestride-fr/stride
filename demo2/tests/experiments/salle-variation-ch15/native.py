@@ -31,6 +31,8 @@ with sync_playwright() as p:
  const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary:[],preferredFrequency:3,lastDuration:minutes,level:'regular',strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','seatedcalf','overheadtri','abduct','kick','dbrow','hammercurl','dblateral','cableflylow','cablebartri','facepull'],absent:material==='unavailable'?['hammercurl','dblateral','cableflylow','cablefly','cablebartri','facepull','cablecurl']:[]}};
+ if(material==='cable-only') gyms[gym].absent.push('hammercurl','dblateral','cablebartri','facepull','cablecurl');
+ if(material==='free-only') gyms[gym].absent.push('cableflylow','cablefly','cablebartri','facepull','cablecurl');
  if(material==='presumed') gyms[gym].present=gyms[gym].present.filter(k=>!['hammercurl','dblateral','cableflylow','cablefly','cablebartri','facepull','cablecurl'].includes(k));
  show('home');save();programDialog();programSetup();
  }""",[focus,material,minutes])
@@ -57,7 +59,12 @@ with sync_playwright() as p:
     page.locator('#strideCardioAction').click()
     continue
    kg=page.locator('#kg')
-   kg.fill('20')
+   changed={'hammercurl','dblateral','cableflylow','cablebartri'}
+   advanced=st['k'] in changed
+   if advanced and page.evaluate('d.active.s===0'):
+    # Source exercise was trained at 20 kg; do not copy it to a new station.
+    assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
+   kg.fill('12' if advanced else '20')
    goal=page.evaluate("()=>{const a=d.active;return a.prescription[a.plan[a.i]].cycleTarget||null}")
    if goal and goal['action']=='reps' and goal['slot']==page.evaluate('d.active.s+1'):
     assert int(page.locator('#reps').input_value())==goal['target'],(goal,st)
