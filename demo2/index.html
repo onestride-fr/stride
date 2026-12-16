@@ -2923,7 +2923,9 @@ function strideForceLabPick(p,rows,now,opts,budget){
 function strideNormalTechniqueCue(k){
  const specific={
   row:'garde la poitrine stable et ramène les coudes le long du corps, sans élan.',
-  lat:'ramène les coudes vers les côtes, puis laisse la barre remonter sous contrôle.'
+  lat:'ramène les coudes vers les côtes, puis laisse la barre remonter sous contrôle.',
+  lowrow:'garde le buste stable, tire les coudes vers toi sans élan et contrôle le retour.',
+  highrow:'tire les coudes vers les côtes en gardant les épaules basses, puis relâche sous contrôle.'
  };
  return 'Technique d’abord : '+(specific[k]||'choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.');
 }
@@ -3021,13 +3023,15 @@ function strideSeriesBudget(p,pool,now,opts={}){
  // Fitness and musculation familiarity are distinct. This scope only changes
  // the first week's ordinary prescribed work, never a manual/rest addition,
  // a shared/one-off session or an active/suspended prescription.
- const firstWeekGymLearning=!!(p?.id&&Number.isInteger(p.completed)&&p.completed>=0&&p.completed<p.frequency&&
+ const ordinaryGymLearning=!!(p?.id&&Number.isInteger(p.completed)&&p.completed>=0&&
   !p.closed&&!p.onceKind&&!p.trial&&!d.active&&!opts.home&&!opts.restManualComplement&&
   !opts.protectRecent&&factor===1&&strideAge()>=18&&!strideAtHome()&&d.strideGymConfirmed===true&&
   ['new','returning'].includes(d.strideResistanceExperience)&&
   coachScreenAllows(d.coachScreen)&&!d.coachRestrictions?.length&&!d.movementRestrictions?.length&&!d.painExcluded?.length&&
   !strideRecentHealthSignal(now)&&readinessState(now).level!=='stop'&&
   eventContext(p,opts.eventNow??now).stage==='none');
+ const firstWeekGymLearning=ordinaryGymLearning&&p.completed<p.frequency;
+ const firstTwoWeeksGuidedRow=ordinaryGymLearning&&!opts.strength&&p.completed<2*p.frequency;
  const experiencedSplit=strideEligiblePPL(p)&&d.level==='advanced';
  const basePool=new Set(pool),extras=opts.extraPool||[],optionalMax=Math.max(0,opts.optionalMax||0);
  const alloc={},rows=[],seen=new Set();let budget=Math.max(0,opts.budget||0),maxExercises=Math.max(0,opts.maxExercises??pool.length);
@@ -3053,7 +3057,13 @@ function strideSeriesBudget(p,pool,now,opts={}){
   const techniqueIntro=!!opts.strength&&technical==='intro',techniqueHandoff=technical==='handoff';
   const techniqueGuidance=!opts.strength&&technical==='intro';
   const reps=perSide?guideReps:homeStrengthAnchor?'6–8':opts.home?'8–10':opts.strength&&compound?(techniqueIntro?'8–10':'6–8'):['core','antiRotate'].includes(movementPatterns[k])?guideReps:compound?'8–12':'10–15';
-  const learning=firstWeekGymLearning&&!optional&&!perSide&&exercisePresent(k)&&
+  // Supported bilateral pulls stay in their conservative learning range
+  // until two comparable local passages, for at most the first two weeks.
+  // This changes neither the chosen sets nor their rest and does not infer a load.
+  const guidedLearning=firstTwoWeeksGuidedRow&&!optional&&!perSide&&exercisePresent(k)&&
+   ['lowrow','highrow'].includes(k)&&technical==='intro'&&reps==='8–12'?
+   {desired,reps:'8–10',restIfRoom:rest}:null;
+  const learning=guidedLearning||firstWeekGymLearning&&!optional&&!perSide&&exercisePresent(k)&&
    window.OneStrideCoachResistanceExperience?.initialGymDose?.({
     key:k,base:{reps,desired,rest},experience:d.strideResistanceExperience,
     // Use the ordinary history reader to reject legacy ambiguity and preserve

@@ -2,12 +2,28 @@ from pathlib import Path
 import json,sys
 def read(p):
  return [json.loads(l) for l in Path(p).read_text().splitlines() if l.startswith('{"session":')]
-a,b=map(read,sys.argv[1:3])
-k=sys.argv[3]
-assert len(a)==len(b)==6
-pairs=[(x,y) for x,y in zip(a,b) if k in x['plan'] and k in y['plan']]
-assert len(pairs)>=3 and pairs[-1][0]['session']>3,(k,[x['plan'] for x in a],[x['plan'] for x in b])
-physical=lambda d:tuple(d[j] for j in ('sets','rest','reps','minutes'))
-assert all(physical(x['dose'][k])==physical(y['dose'][k]) for x,y in pairs),pairs
-assert any(y['dose'][k].get('techniqueGuidance') for _,y in pairs),pairs
-print(json.dumps({'movement':k,'nativeClosures':12,'pairedSlots':[[x['session'],physical(x['dose'][k]),physical(y['dose'][k]),bool(y['dose'][k].get('techniqueGuidance'))] for x,y in pairs]}))
+before,after,competent,unconfirmed,familiar=map(read,sys.argv[1:6]);k=sys.argv[6]
+assert len(before)==len(after)==len(competent)==6 and len(unconfirmed)==len(familiar)==3
+changes=[]
+depth=lambda d:tuple(d[j] for j in ('sets','rest','minutes'))
+for a,b in zip(before,after):
+ assert a['session']==b['session'] and a['kind']==b['kind'] and a['closure']==b['closure']=='finished'
+ assert a['plan']==b['plan'] and a['work']==b['work']
+ for x in a['plan']:
+  assert depth(a['dose'][x])==depth(b['dose'][x]),(a,b,x)
+  if x!=k:assert a['dose'][x]==b['dose'][x],(a,b,x)
+ if k in a['plan']:
+  assert a['dose'][k]['reps']=='8–12' and b['dose'][k]['reps']=='8–10',(k,a,b)
+  assert b['dose'][k]['techniqueGuidance']
+  if b['guide']:assert 'Technique d’abord' in b['guide'] and 'contrôl' in b['guide']
+  changes.append(a['session'])
+assert len(changes)>=3 and any(i>3 for i in changes)
+out=[x for x in competent if k in x['plan']]
+assert len(out)>=3
+assert out[0]['dose'][k]['reps']=='8–10'
+assert any(o['session']>3 and o['dose'][k]['reps']=='8–12' and not o['dose'][k].get('techniqueGuidance') for o in out),(k,out)
+assert any(k in x['plan'] for x in unconfirmed),(k,unconfirmed)
+assert all(x['dose'][k]['reps']=='8–12' and not x['dose'][k].get('techniqueGuidance') for x in unconfirmed if k in x['plan'])
+assert any(k in x['plan'] for x in familiar)
+assert all(x['dose'][k]['reps']=='8–12' and not x['dose'][k].get('techniqueGuidance') for x in familiar if k in x['plan'])
+print(json.dumps({'movement':k,'nativeClosures':24,'limitedTargetSlots':changes,'qualifiedReturnSlots':[o['session'] for o in out if o['dose'][k]['reps']=='8–12'],'unconfirmedNoQualifiedAdaptation':True}))

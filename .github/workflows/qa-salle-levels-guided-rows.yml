@@ -24,6 +24,14 @@ jobs:
           "$STRIDE_CHROMIUM" --version
           test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
           A=demo2/tests/experiments/salle-levels-ch14/guided-rows
-          .venv/bin/python "$A/native.py" demo2 back familiar 2 confirmed 90 "${{matrix.station}}" under-target | tee /tmp/familiar
-          .venv/bin/python "$A/native.py" demo2 back new 2 confirmed 90 "${{matrix.station}}" under-target | tee /tmp/novice
-          python3 "$A/compare.py" /tmp/familiar /tmp/novice "${{matrix.station}}"
+          cp demo2/index.html /tmp/candidate.html
+          git show "de8bdf055da6dce2f996e7ad7f1406dfef298cf1:demo2/index.html" > demo2/index.html
+          .venv/bin/python "$A/native.py" demo2 back new 2 confirmed 90 "${{matrix.station}}" under-target three | tee /tmp/stock
+          cp /tmp/candidate.html demo2/index.html
+          .venv/bin/python "$A/native.py" demo2 back new 2 confirmed 90 "${{matrix.station}}" under-target three | tee /tmp/candidate
+          .venv/bin/python "$A/native.py" demo2 back new 2 confirmed 90 "${{matrix.station}}" good three | tee /tmp/qualified
+          .venv/bin/python "$A/native.py" demo2 back new 1 presumed 90 "${{matrix.station}}" under-target two | tee /tmp/presumed
+          .venv/bin/python "$A/native.py" demo2 back familiar 1 confirmed 90 "${{matrix.station}}" under-target three | tee /tmp/familiar
+          python3 "$A/compare.py" /tmp/stock /tmp/candidate /tmp/qualified /tmp/presumed /tmp/familiar "${{matrix.station}}"
+          node --test demo2/tests/coach-resistance-experience.cjs demo2/tests/coach-salle-levels-ch14.cjs
+          node demo2/tests/coach-end-bonus-advisory.cjs

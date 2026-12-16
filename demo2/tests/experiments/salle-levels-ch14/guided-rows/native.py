@@ -9,6 +9,7 @@ experience=sys.argv[3]
 target_key=sys.argv[7]
 trace=sys.argv[8]
 material=sys.argv[5]
+options=sys.argv[9] if len(sys.argv)>9 else 'auto'
 minutes=int(sys.argv[6])
 weeks=int(sys.argv[4])
 follow_targets=False
@@ -29,8 +30,8 @@ with sync_playwright() as p:
  page.goto(origin,wait_until='domcontentloaded')
  t0=datetime(2026,1,5,18,tzinfo=timezone.utc)
  page.clock.set_fixed_time(t0)
- page.evaluate("""([focus,material,minutes,experience,target])=>{
- const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary:[],preferredFrequency:3,lastDuration:minutes,level:'regular',strideResistanceExperience:experience,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+ page.evaluate("""([focus,material,minutes,experience,target,options])=>{
+ const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary:[],preferredFrequency:3,lastDuration:minutes,level:'regular',strideResistanceExperience:experience,...(options!=='auto'?{strideSeriesPreference:options}:{}),coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d},other:{name:'Autre profil fictif',data:{history:[],meta:{sentinel:'intact'}}}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','seatedcalf','overheadtri','abduct','kick','dbrow','hammercurl','dblateral','cableflylow','cablebartri','facepull'],absent:material==='unavailable'?['hammercurl','dblateral','cableflylow','cablefly','cablebartri','facepull','cablecurl']:[]}};
  if(material==='cable-only') gyms[gym].absent.push('hammercurl','dblateral','cablebartri','facepull','cablecurl');
@@ -40,8 +41,9 @@ with sync_playwright() as p:
  if(material==='confirmed')gyms[gym].present.push(target);
  gyms[gym].absent.push('row',...(target==='highrow'?['lowrow']:['highrow']));
  if(material==='absent')gyms[gym].absent.push(target);
+ if(material==='presumed')gyms[gym].absent.push('dbrow','trxrow','cableone');
  show('home');save();
- }""",[focus,material,minutes,experience,target_key])
+ }""",[focus,material,minutes,experience,target_key,options])
  page.get_by_role('button',name='Objectifs',exact=False).first.click()
  objective=page.locator('#goaldialog[open]')
  objective.locator('#focus').select_option(focus)
@@ -146,6 +148,7 @@ with sync_playwright() as p:
   assert page.get_by_text('Journal',exact=False).count()>0
   assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
   prior=page.evaluate("d.history.at(-1)")
+  assert all(x.get('kg')==20 for x in prior['logs'] if x['k']==target_key and x.get('reps',0)>0)
   original={k:prior['originalPrescription'][k] for k in seen['plan']}
   assert original==seen['details']
   print(json.dumps({'session':i+1,'kind':desired['kind'],'plan':seen['plan'],'dose':seen['details'],
