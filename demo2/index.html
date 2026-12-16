@@ -4365,9 +4365,10 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
    {...strideLowerOptions,extraPool:mapSlot(extraPool,from,to)});
   rankedAccessory=variationApi.select({rows:prescribedRows,pool:[...new Set([...pool,...extraPool])],
    allocate:replaceAccessory,info:station,history:d.history,
-   programId:p.id,venue:gymName(),frequency:p.frequency,index:p.completed,kind,now,
+   programId:p.id,venue:gymName(),frequency:p.frequency,index:p.completed,kind,now,dayKey:localDay,
    since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal});
-  if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
+  if(rankedAccessory?.key==='overheadtri')warnings.push('Après les extensions vers le sol, tu retrouves l’extension au-dessus de la tête déjà pratiquée ici. Garde une position confortable, sans cambrer, et utilise la charge propre à ce mouvement.');
+  else if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
    ' varie le travail accessoire de la semaine. Tes repères, la dose et le repos restent identiques. Utilise une charge adaptée à ce mouvement.');
  }
 for(const row of rankedAccessory?.rows||prescribedRows){

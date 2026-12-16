@@ -9,7 +9,7 @@
   lateral:['dblateral'],
   rear:['facepull'],
   curl:['hammercurl','cablecurl'],
-  tri:['cablebartri'],
+  tri:['overheadtri','cablebartri'],
   cablecrunch:['crunch'],
   calf:['seatedcalf']
  });
@@ -29,7 +29,16 @@
    !z.durationSeconds&&Number.isInteger(z.reps)&&z.reps>0&&Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=n);
   return qualified.length===n&&new Set(qualified.map(z=>z.setNumber)).size===n;
  }
- function select({rows,pool,allocate,info,history,programId,venue,frequency,index,kind,now,since,health}){
+ function practicedOverhead(history,venue,now,health,dayKey){
+  if(typeof dayKey!=='function')return false;
+  const valid=history.filter(h=>h&&h.gym===venue&&(!h.originalGym||h.originalGym===venue)&&
+   h.closureKind==='finished'&&!h.partial&&!h.shortened&&!h.supplemental&&!h.isSharedWorkout&&
+   (h.resumeEvents||[]).every(f=>station(f)&&f.toGym===venue)&&!h.feedback?.stopReason&&
+   h.feedback?.fatigue!=='high'&&['normal','easy'].includes(h.feedback?.difficulty)&&health(h)===false&&
+   Number.isFinite(h.end)&&h.end<=now&&h.end>=now-28*86400000&&completed(h,'overheadtri',venue));
+  return new Set(valid.map(h=>dayKey(h.end))).size>=2;
+ }
+ function select({rows,pool,allocate,info,history,programId,venue,frequency,index,kind,now,since,health,dayKey}){
   if(!related[kind]||!programId||!venue||!Number.isInteger(frequency)||frequency<2||frequency>7||
     !Number.isInteger(index)||index<1||index%frequency===0||!Number.isFinite(since)||!Number.isFinite(now)||
     !Array.isArray(rows)||rows.length<3||!Array.isArray(pool)||!Array.isArray(history))return null;
@@ -58,6 +67,7 @@
    // Either prove that the identical loading was performed in another slot
    // of the current week, or keep the same already established variant.
    for(const k of pairs[old.k]){
+    if(k==='overheadtri'&&(!['upperB','fullB'].includes(kind)||!practicedOverhead(history,venue,now,health,dayKey)))continue;
     const target=info(k);
     if(stockKeys.includes(k)||!target?.allowed||target.compound||target.timed||target.perSide||
       !target.media||!target.confirmed||source.pattern!==target.pattern||!equal(sorted(source.credits),sorted(target.credits)))continue;

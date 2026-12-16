@@ -32,6 +32,8 @@ with sync_playwright() as p:
  const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary:[],preferredFrequency:3,lastDuration:minutes,level:'regular',strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','seatedcalf','overheadtri','abduct','kick','pushup','trxrow','trxpress','cablepress','incline','highrow','lowrow','dbshoulder','dbrow','hammercurl','dblateral','cableflylow','cablebartri','facepull','hack','lyingham','legext','stepup','adduct','backext','pullover','straightpull'],absent:material==='unavailable'?['hammercurl','dblateral','cableflylow','cablefly','cablebartri','facepull','cablecurl']:[]}};
+ if(material==='above-absent') gyms[gym].absent.push('overheadtri');
+ if(material==='above-presumed') gyms[gym].present=gyms[gym].present.filter(k=>k!=='overheadtri');
  if(material==='calf-absent') gyms[gym].absent.push('seatedcalf');
  if(material==='calf-presumed') gyms[gym].present=gyms[gym].present.filter(k=>k!=='seatedcalf');
  if(material==='cable-only') gyms[gym].absent.push('hammercurl','dblateral','cablebartri','facepull','cablecurl');
@@ -44,6 +46,19 @@ with sync_playwright() as p:
  page.locator('#pfreq').select_option(str(frequency))
  page.get_by_role('button',name='Valider',exact=True).click()
  assert page.evaluate("f=>d.program.frequency===f && d.program.completed===0 && !d.history.length",frequency)
+ # Fictitious imported-history contract. Changes below are exercised through the live UI.
+ page.evaluate("""material=>{
+  if(material==='above-untried')return;
+  const gym=d.gym, k='overheadtri';
+  for(const day of [12,8]){
+   const end=Date.now()-day*86400000;
+   d.history.push({programId:'previous-fictitious',start:end-1800000,end,gym,originalGym:gym,once:true,closureKind:'finished',
+    originalPlan:[k],originalPrescription:{[k]:{sets:2}},feedback:{difficulty:'normal',fatigue:'normal'},
+    logs:[1,2].map(setNumber=>({k,kg:7,reps:10,feel:'normal',setNumber,gym,date:end-setNumber*60000,status:'complete'}))});
+  }
+  save();
+ }""",material)
+ seed_count=page.evaluate("d.history.length")
  def now_shift(ms):
   page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
  def complete():
@@ -62,12 +77,13 @@ with sync_playwright() as p:
     page.locator('#strideCardioAction').click()
     continue
    kg=page.locator('#kg')
-   changed={'hammercurl','dblateral','cableflylow','cablebartri','seatedcalf','straightpull'}
+   changed={'hammercurl','dblateral','cableflylow','cablebartri','seatedcalf','straightpull','overheadtri'}
    advanced=st['k'] in changed
    if advanced and page.evaluate('d.active.s===0'):
     # Source exercise was trained at 20 kg; do not copy it to a new station.
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
-   kg.fill('12' if advanced else '20')
+   if st['k']=='overheadtri' and page.evaluate('d.active.s===0'): assert kg.input_value() not in ('12','12.0'),(st,kg.input_value())
+   kg.fill('9' if st['k']=='overheadtri' else ('12' if advanced else '20'))
    goal=page.evaluate("()=>{const a=d.active;return a.prescription[a.plan[a.i]].cycleTarget||null}")
    if goal and goal['action']=='reps' and goal['slot']==page.evaluate('d.active.s+1'):
     assert int(page.locator('#reps').input_value())==goal['target'],(goal,st)
@@ -116,7 +132,7 @@ with sync_playwright() as p:
    page.get_by_role('button',name='Reprendre →',exact=True).click()
    assert held==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
   complete()
-  assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
+  assert page.evaluate("seed=>d.program.completed===d.history.length-seed && d.history.at(-1).closureKind==='finished'",seed_count)
   prior=page.evaluate("d.history.at(-1)")
   original={k:prior['originalPrescription'][k] for k in seen['plan']}
   assert original==seen['details']

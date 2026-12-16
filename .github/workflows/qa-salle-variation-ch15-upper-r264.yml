@@ -1,4 +1,4 @@
-name: Ch15 Salle — upper coverage probe
+name: Ch15 Salle — overhead complement native QA
 on:
   push:
     branches: [coach/salle-library-ch15-upper-r264]
@@ -24,8 +24,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {focus: back, minutes: 90, equipment: confirmed}
-          - {focus: shoulders, minutes: 60, equipment: confirmed}
+          - {focus: arms, minutes: 90, equipment: confirmed}
+          - {focus: arms, minutes: 90, equipment: above-absent}
+          - {focus: arms, minutes: 90, equipment: above-presumed}
+          - {focus: arms, minutes: 90, equipment: above-untried}
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:
@@ -47,5 +49,16 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           F=demo2/tests/experiments/salle-variation-ch15
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          .venv/bin/python "$F/upper-native.py" demo2 "$FOCUS" 0 2 "$EQUIP" "$MINUTES" 3 | tee /tmp/lower.jsonl
-          python3 -c 'import json; d=[json.loads(l) for l in open("/tmp/lower.jsonl") if l.startswith("{\"session\":")]; print([(x["session"],x["kind"],{k:x["work"][k] for k in ("press","lat","row","lowrow","dbrow","trxrow","pullover","straightpull","rear","lateral","facepull","dblateral","shoulder","dbshoulder") if k in x["work"]}) for x in d]); assert len(d)==6'
+          cp demo2/index.html /tmp/upper-new.html
+          cp demo2/coach-salle-exercise-variation.js /tmp/upper-new.js
+          BASE=fb78c2cd6c7aae58ec88a82570f9c3a7da1429ca
+          for f in index.html coach-salle-exercise-variation.js; do
+            curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$BASE/demo2/$f" -o "demo2/$f"
+          done
+          test "$(git hash-object demo2/index.html)" = 8b3067f5f79177c7c50156a469855d18e9eca515
+          test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 0578306ab12922912e10eb65706cdc65ea7ce9e1
+          .venv/bin/python "$F/upper-native.py" demo2 "$FOCUS" 0 2 "$EQUIP" "$MINUTES" 3 | tee /tmp/stock.jsonl
+          cp /tmp/upper-new.html demo2/index.html
+          cp /tmp/upper-new.js demo2/coach-salle-exercise-variation.js
+          .venv/bin/python "$F/upper-native.py" demo2 "$FOCUS" 1 2 "$EQUIP" "$MINUTES" 3 | tee /tmp/candidate.jsonl
+          python3 "$F/upper-compare.py" /tmp/stock.jsonl /tmp/candidate.jsonl "$EQUIP"

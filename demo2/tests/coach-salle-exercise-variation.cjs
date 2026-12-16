@@ -78,4 +78,20 @@ rearranged.history.push({...h,sessionNumber:6});
 assert.equal(select(rearranged).key,k,'Retain by real role after a schedule change, not by position');
 rearranged.history.pop();
 assert.equal(select(rearranged),null,'No calf variation if standing work is not confirmed this week');
-console.log('PASS '+(cases.length+5)+' conservative exercise variety contracts');
+function arms(){
+ const x=fixture();x.dayKey=at=>Math.floor(at/86400000);
+ x.rows=['press','tri','pec'].map(row);x.pool=x.rows.map(r=>r.k);
+ x.allocate=(a,b)=>x.pool.map(k=>row(k===a?b:k));
+ const h=x.history[0];h.originalPlan=['press','tri'];h.originalPrescription={tri:{sets:2}};h.logs=h.logs.map(z=>({...z,k:'tri'}));
+ for (const days of [8,12])
+  x.history.push({...h,programId:'previous',end:x.now-days*86400000,
+   originalPlan:['overheadtri'],originalPrescription:{overheadtri:{sets:2}},logs:h.logs.map(z=>({...z,k:'overheadtri',kg:7}))});
+ x.info=k=>({allowed:true,confirmed:true,media:true,pattern:'tri',credits:{triceps:1}});
+ return x;
+}
+assert.equal(select(arms()).key,'overheadtri');
+const untried=arms();untried.history.pop();assert.equal(select(untried).key,'cablebartri');
+const sameDay=arms();sameDay.dayKey=()=>1;assert.equal(select(sameDay).key,'cablebartri');
+const different=arms();different.history[2].gym='different';assert.equal(select(different).key,'cablebartri');
+const stopped=arms();stopped.history[2].feedback={difficulty:'normal',stopReason:'pain'};assert.equal(select(stopped).key,'cablebartri');
+console.log('PASS '+(cases.length+10)+' conservative exercise variety contracts');
