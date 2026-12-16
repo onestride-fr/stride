@@ -256,8 +256,7 @@ function stridePickerArtwork(k){
  const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m6 15 4-4 3 3 2-2 3 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
  if(!strideMannequinEntry(k)?.images?.length)return '<span class="stride-picker-no-art" role="img" aria-label="Illustration indisponible : '+title+'">'+icon+'</span>';
  return '<button class="stride-picker-art" type="button" data-stride-picker-art="'+esc(k)+'" aria-label="Agrandir le mouvement : '+title+'">'+
-  '<span class="stride-picker-motion" aria-hidden="true">'+icon+'</span>'+
-  '<span class="stride-picker-zoom" aria-hidden="true">+</span></button>';
+  '<span class="stride-picker-motion" aria-hidden="true">'+icon+'</span></button>';
 }
 function strideBindPickerArtwork(root,valid){
  const stops=[],dialog=root.closest('dialog');
@@ -268,10 +267,10 @@ function strideBindPickerArtwork(root,valid){
   const k=button.dataset.stridePickerArt,title=strideExerciseTitle(k),motion=button.querySelector('.stride-picker-motion');
   const sources=(strideMannequinEntry(k)?.images||[]).map(im=>({src:im.url,pose:im.pose,title,label:im.label,alt:title+' — '+im.label}));
   if(!sources.length)return;
-  let phase=0,visible=false,started=false;
+  let started=false;
   const show=()=>{
    started=true;
-   const item=sources[phase];motion.dataset.phase=String(phase);
+   const item=sources[0];motion.dataset.phase='0';
    if(item.pose){
     if(!strideReuseAtlasPose(motion.firstElementChild,item))motion.innerHTML=strideAtlasPose(item.src,item.pose,'aria-hidden="true"');
    }else{
@@ -286,17 +285,11 @@ function strideBindPickerArtwork(root,valid){
    }
   };
   motion.stridePickerVisibility=on=>{
-   visible=on;motion.dataset.stridePickerVisible=String(on);
-   if(!on)return;
-   if(!started)show();
-   stridePoseResume(motion);
-  };
-  if(sources.length>1)motion.stridePoseCycle=()=>{
-   if(visible&&valid()){phase=(phase+1)%sources.length;show();}
+   if(on&&!started)show();
   };
   if(observe)observe.observe(motion);else motion.stridePickerVisibility(true);
-  button.addEventListener('click',()=>{if(valid())strideOpenExerciseGallery(sources,phase,button)});
-  stops.push(()=>{delete motion.stridePickerVisibility;delete motion.stridePoseCycle;});
+  button.addEventListener('click',()=>{if(valid())strideOpenExerciseGallery(sources,0,button)});
+  stops.push(()=>{delete motion.stridePickerVisibility;});
  });
  const stop=()=>{observe?.disconnect();for(const fn of stops)fn();dialog?.removeEventListener('close',stop);};
  dialog?.addEventListener('close',stop,{once:true});
