@@ -27,8 +27,8 @@ function strideInterruptedForHealth(a){
     s=replace(s,anchor,anchor+"if(strideHasDurableReview(h))return alert('Cette séance a été arrêtée pour sécurité. Ne la reprends pas sans réévaluation.');")
     # Remove the false affordance on the active screen and Bilan only
     # for the neutral marker. Native unflagged data retain original UI.
-    s=replace(s,"(a.partial&&coachScreenAllows(d.coachScreen)?btn('Reprendre','resumeStopped()'):'')",
-                "(a.partial&&coachScreenAllows(d.coachScreen)&&!strideHasDurableReview(a)?btn('Reprendre','resumeStopped()'):'')")
+    s=replace(s,"(coachScreenAllows(d.coachScreen)?btn('Reprendre','resumeStopped()'):'')",
+                "(coachScreenAllows(d.coachScreen)&&!strideHasDurableReview(a)?btn('Reprendre','resumeStopped()'):'')")
     s=replace(s,"+btn(d.active.partial?'Continuer ma séance':'Retour',d.active.partial?'resumeStopped()':'document.getElementById(\"feedbackdialog\").remove()')",
                 "+(strideHasDurableReview(d.active)?'':btn(d.active.partial?'Continuer ma séance':'Retour',d.active.partial?'resumeStopped()':'document.getElementById(\"feedbackdialog\").remove()'))")
     return s
