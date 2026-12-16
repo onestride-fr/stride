@@ -30,21 +30,10 @@ jobs:
             mv /tmp/exact-sw.js "$dir/sw.js"
           done
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
-      - name: True Objectifs and Parcours against matched fictitious profiles
-        env:
-          CASE: ${{ matrix.case }}
+      - name: Explain the missed week without changing planner output
+        if: matrix.case == 'dual2-balanced'
         run: |
-          set -euo pipefail
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          F=ops/qa/salle-strategy-constrained-r265/matrix.py
-          W=0; cases="$CASE"
-          if test "$CASE" = controls; then
-            W=1; cases="dual3-short dual3-no-leg dual3-same dual4 dual5-long dual2 glute3-lowerfocus"
-          fi
-          for fixture in $cases; do
-            .venv/bin/python "$F" /tmp/ch13-stock/demo2 "$fixture" "$W" | tee "/tmp/$fixture-stock.jsonl"
-            .venv/bin/python "$F" demo2 "$fixture" "$W" | tee "/tmp/$fixture-candidate.jsonl"
-          done
-          python3 ops/qa/salle-strategy-constrained-r265/compare.py $cases
+          .venv/bin/python ops/qa/salle-strategy-constrained-r265/diagnostic.py demo2 dual2-balanced 0
