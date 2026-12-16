@@ -63,7 +63,9 @@ def pick(page,name):
  page.get_by_role('button',name='Menu',exact=True).click()
  page.get_by_role('button',name='Gestion des profils',exact=True).click()
  dlg=page.locator('#profilepicker[open]')
- if name:dlg.get_by_role('button',name=re.compile(r'^'+re.escape(name))).click()
+ if name:
+  dlg.locator('button.profiletile').filter(has=page.get_by_text(name,exact=True)).click()
+  page.wait_for_function("name=>profiles.items[profiles.current].name===name",arg=name)
  return dlg
 def profile(page):
  dlg=pick(page,None);dlg.get_by_role('button',name='Modifier mon profil',exact=True).click();return dlg
