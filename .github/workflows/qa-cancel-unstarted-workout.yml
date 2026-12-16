@@ -1,7 +1,7 @@
 name: QA Annuler un départ sans travail
 on:
   push:
-    branches: [qa/demo-r246-cancel-unstarted]
+    branches: [qa/demo-r246-restart-session]
 permissions:
   contents: read
 jobs:
