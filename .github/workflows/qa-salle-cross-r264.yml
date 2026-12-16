@@ -1,0 +1,48 @@
+name: Salle r264 — recette des quatre lots ensemble
+on:
+  push:
+    branches: [qa/coach-salle-cross-r264]
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {focus: arms, equipment: confirmed}
+          - {focus: arms, equipment: presumed}
+          - {focus: chest, equipment: cable-only}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compare stock and four-lot composition in the native workout reader
+        shell: bash
+        env:
+          FOCUS: ${{ matrix.focus }}
+          EQUIP: ${{ matrix.equipment }}
+        run: |
+          set -euo pipefail
+          A=ops/qa/coach-salle-cross-r264/
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
+          test "$(git hash-object demo2/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
+          test "$(git hash-object demo2/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          .venv/bin/python "$A/native.py" demo2 "$FOCUS" 0 2 "$EQUIP" 90 | tee /tmp/stock.jsonl
+          base64 -d "$A/composition.patch.gz.b64" | gzip -dc > /tmp/coach.patch
+          git apply --check /tmp/coach.patch
+          git apply /tmp/coach.patch
+          test "$(git hash-object demo2/index.html)" = 73a19b671c10c96f36548e01aab30aae6b22f84f
+          test "$(git hash-object demo2/sw.js)" = a72562ddce773ec2f40efa1bafba61906f6bdf16
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/de8bdf055da6dce2f996e7ad7f1406dfef298cf1/demo2/stride-coach-resistance-experience.js" -o demo2/stride-coach-resistance-experience.js
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/f382ec426ad79aa8c50fcc0415ce90c76c415952/demo2/coach-salle-exercise-variation.js" -o demo2/coach-salle-exercise-variation.js
+          node demo2/tests/coach-end-bonus-advisory.cjs
+          node demo2/tests/coach-safety.cjs
+          .venv/bin/python "$A/native.py" demo2 "$FOCUS" 1 2 "$EQUIP" 90 | tee /tmp/combined.jsonl
+          python3 "$A/compare.py" /tmp/stock.jsonl /tmp/combined.jsonl "$EQUIP"
