@@ -1,0 +1,27 @@
+name: QA CH14 complexité unilatérale en cours de cycle
+on:
+  push:
+    branches: [coach/qa-r265-ch14-unilateral-guidance]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/ch14-unilateral-guidance"
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          tmp=$(mktemp -d)
+          cp -a demo2 "$tmp/stock"
+          cp -a demo2 "$tmp/candidate"
+          python3 "$P/stage.py" "$tmp/candidate"
+          for build in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$build"
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/native.py" "$tmp/$build" "$build" | tee "$tmp/$build.log"
+          done
+          python3 "$P/compare.py" "$tmp/stock.log" "$tmp/candidate.log"
