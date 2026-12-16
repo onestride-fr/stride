@@ -1,0 +1,33 @@
+name: QA Démo r247 bandeau fixe
+on:
+  push:
+    branches: ['qa/run-demo-r247-fixed-banner-versioned']
+permissions:
+  contents: read
+jobs:
+  rest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          git diff --quiet a37f9921e9632bcf2a2cf1c95d20e84b55ed85b8 HEAD -- demo2 ops ':(exclude)demo2/tests/**'
+          mkdir -p site prev
+          git archive a37f9921e9632bcf2a2cf1c95d20e84b55ed85b8 demo2 | tar -xf - -C site
+          git archive 01c3a32362e1ec37c3f541de10bf3c0c54dfff82 demo2 | tar -xf - -C prev
+          for dir in site prev; do
+            rm -rf "$dir/demo2/tests"
+            python3 ops/build-stride-demo-catalogue.py "$dir/demo2"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$dir/demo2/sw.js"
+          done
+          sha256sum site/demo2/{index.html,stride-session-ui.css,sw.js}
+          cat site/demo2/{VERSION,BUILD_REVISION}
+          for name in safety progression force force-rotation complementary-phase; do node "demo2/tests/coach-$name.cjs" site/demo2; done
+          for name in local-consolidation resistance-experience gym-intro; do node --test "demo2/tests/coach-$name.cjs"; done
+          export CHROME_BIN="$(command -v google-chrome)"
+          node demo2/tests/experiments/r246-fixed-banner.cjs site/demo2
