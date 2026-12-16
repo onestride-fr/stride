@@ -9,7 +9,7 @@ version=sys.argv[3]
 equip=sys.argv[4]
 data={
  'four':('glutes',['upper'],4,[1,2,3,0],45,['recovery','upperA','lowerA','lowerB'],['upperA','recovery','lowerA','lowerB']),
- 'five':('glutes',['upper'],5,[1,2,4,5,6],90,['lowerA','recovery','upperA','lowerB','recovery'],['lowerA','recovery','lowerB','recovery','upperA']),
+ 'five':('glutes',['upper'],5,[1,2,4,5,6],90,['lowerA','recovery','upperA','recovery','lowerB'],['lowerA','recovery','lowerB','recovery','upperA']),
  'six':('glutes',['upper'],6,[1,2,4,5,6,0],60,['lowerA','recovery','upperA','lowerB','recovery','recovery'],['lowerA','recovery','lowerB','recovery','upperA','recovery']),
  'upper-lower':('balanced',[],4,[1,2,4,5],45,['upperA','lowerA','upperB','lowerB'],['upperA','lowerA','upperB','lowerB']),
  'ppl':('balanced',[],3,[1,2,6],45,['push','pull','lowerSplit'],['push','pull','lowerSplit']),
