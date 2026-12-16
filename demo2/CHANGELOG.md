@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.196
+- En récupération, jusqu’à cinq exercices compatibles peuvent être cochés ensemble, sans doublons.
+- En fin de séance, un message explique pourquoi aucune option n’apparaît ; le bouton de confirmation ne s’affiche pas à vide.
+
 ## V1.0.195
 - Corrige le cadrage des exercices : une seule pose s’affiche à la fois sur la séance et dans le Guide.
 - Le défilement peut être mis en pause. Le vélo et l’elliptique gardent une illustration fixe.
