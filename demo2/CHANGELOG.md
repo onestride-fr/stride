@@ -4,6 +4,12 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.200
+
+- Une séance marquée explicitement comme arrêtée pour sécurité reste consultable au Journal, avec ses séries, mais ne peut pas être reprise sans réévaluation.
+- Les anciennes sauvegardes et les reprises ordinaires restent compatibles. Aucune technique avancée n’est activée.
+- Afficher les réglages d’une machine ne les modifie plus. Après le vélo, tu peux recommencer une séance sans faux refus ; tes réglages restent enregistrés par salle.
+
 ## V1.0.199
 
 - Si le stockage refuse une série ordinaire, la séance reste sur la série et conserve la charge et les répétitions saisies pour réessayer.
