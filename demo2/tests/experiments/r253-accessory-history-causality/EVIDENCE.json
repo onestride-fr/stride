@@ -1,0 +1,335 @@
+{
+  "base": "83cf5fa25f8ee17d2749db8a1d8ac7fcc85d311f",
+  "htmlPublicSha256": "b571e7b55de23237a45f5737044baf5b73c107cc34d01356ba45dc21bad3703a",
+  "candidate": "72d7c0d15d89d9711fc4ec04f00b0fdf08d2bceb",
+  "run": 49717405119,
+  "job": 153152406413,
+  "firstRun": 49717214033,
+  "profile": "fictif : Fessiers + Haut, débutant, 3 créneaux/75 min, 8 semaines",
+  "nativeClosures": 24,
+  "controlledSnapshots": 16,
+  "simulatedExercise": "pec à J8 → cablefly dans une copie, aucune valeur de charge transférée.",
+  "comparator": [
+    {
+      "next": 9,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        2,
+        0
+      ],
+      "duration": [
+        36,
+        36
+      ],
+      "exposure": [
+        5,
+        5
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 10,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        2,
+        0
+      ],
+      "duration": [
+        50,
+        50
+      ],
+      "exposure": [
+        5,
+        5
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 11,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        2,
+        0
+      ],
+      "duration": [
+        36,
+        36
+      ],
+      "exposure": [
+        5,
+        5
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 12,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        2,
+        0
+      ],
+      "duration": [
+        48,
+        48
+      ],
+      "exposure": [
+        2,
+        2
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 13,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        2,
+        0
+      ],
+      "duration": [
+        44,
+        44
+      ],
+      "exposure": [
+        2,
+        2
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 14,
+      "sets": [
+        3,
+        2
+      ],
+      "pecEvidence": [
+        2,
+        0
+      ],
+      "duration": [
+        64,
+        62
+      ],
+      "exposure": [
+        2,
+        2
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 15,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        0,
+        0
+      ],
+      "duration": [
+        48,
+        48
+      ],
+      "exposure": [
+        5,
+        5
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 16,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        0,
+        0
+      ],
+      "duration": [
+        50,
+        50
+      ],
+      "exposure": [
+        5,
+        5
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 17,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        0,
+        0
+      ],
+      "duration": [
+        42,
+        42
+      ],
+      "exposure": [
+        5,
+        5
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 18,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        0,
+        0
+      ],
+      "duration": [
+        36,
+        36
+      ],
+      "exposure": [
+        2,
+        2
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 19,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        0,
+        0
+      ],
+      "duration": [
+        50,
+        50
+      ],
+      "exposure": [
+        2,
+        2
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 20,
+      "sets": [
+        2,
+        2
+      ],
+      "pecEvidence": [
+        0,
+        0
+      ],
+      "duration": [
+        60,
+        60
+      ],
+      "exposure": [
+        2,
+        2
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 21,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        0,
+        0
+      ],
+      "duration": [
+        48,
+        48
+      ],
+      "exposure": [
+        5,
+        5
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 22,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        0,
+        0
+      ],
+      "duration": [
+        44,
+        44
+      ],
+      "exposure": [
+        5,
+        5
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 23,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        0,
+        0
+      ],
+      "duration": [
+        36,
+        36
+      ],
+      "exposure": [
+        5,
+        5
+      ],
+      "unchangedExerciseOrder": true
+    },
+    {
+      "next": 24,
+      "sets": [
+        null,
+        null
+      ],
+      "pecEvidence": [
+        0,
+        0
+      ],
+      "duration": [
+        48,
+        48
+      ],
+      "exposure": [
+        2,
+        2
+      ],
+      "unchangedExerciseOrder": true
+    }
+  ],
+  "decision": "La disparition de la preuve propre à Pec Deck explique J14 dans cette expérience (pas le temps disponible, ni le volume cible). N'explique pas à elle seule J17/J20/J23 dans l'ancien pilote. Aucun changement de programme publié ; ne pas assimiler deux exercices comparables biomécaniquement au même poste de progression."
+}
