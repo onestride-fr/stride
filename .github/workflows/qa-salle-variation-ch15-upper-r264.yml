@@ -1,0 +1,51 @@
+name: Ch15 Salle — upper coverage probe
+on:
+  push:
+    branches: [coach/salle-library-ch15-upper-r264]
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
+          node --check demo2/coach-salle-exercise-variation.js
+          node demo2/tests/coach-salle-exercise-variation.cjs
+          node demo2/tests/coach-end-bonus-advisory.cjs
+          node demo2/tests/coach-safety.cjs
+          python3 -m py_compile demo2/tests/experiments/salle-variation-ch15/native.py
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {focus: back, minutes: 90, equipment: confirmed}
+          - {focus: shoulders, minutes: 60, equipment: confirmed}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run stock and candidate through real preview, exercise, rest, resume and closure
+        shell: bash
+        env:
+          FOCUS: ${{ matrix.focus }}
+          MINUTES: ${{ matrix.minutes }}
+          EQUIP: ${{ matrix.equipment }}
+        run: |
+          set -euo pipefail
+          BASE=2ceaec81371b31f7b72d1723ccc8402298e7d180
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          F=demo2/tests/experiments/salle-variation-ch15
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          .venv/bin/python "$F/upper-native.py" demo2 "$FOCUS" 0 2 "$EQUIP" "$MINUTES" 3 | tee /tmp/lower.jsonl
+          python3 -c 'import json; d=[json.loads(l) for l in open("/tmp/lower.jsonl") if l.startswith("{\"session\":")]; print([(x["session"],x["kind"],{k:x["work"][k] for k in ("press","lat","row","lowrow","dbrow","trxrow","pullover","straightpull","rear","lateral","facepull","dblateral","shoulder","dbshoulder") if k in x["work"]}) for x in d]); assert len(d)==6'
