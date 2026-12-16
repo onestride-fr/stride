@@ -1,0 +1,32 @@
+name: Salle specialization native r265
+on:
+  push:
+    branches: [coach/salle-strategy-ch13-r265-pectoraux-window]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build exact application and test safety and session policies
+        run: |
+          cp demo2/index.html /tmp/stock.html
+          cp demo2/sw.js /tmp/stock-sw.js
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          mv /tmp/stock.html demo2/index.html
+          mv /tmp/stock-sw.js demo2/sw.js
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
+      - name: Run both levels, long and mixed time, across two weeks
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for level in beginner advanced; do
+            for variant in long mixed; do
+              .venv/bin/python ops/qa/salle-pectoraux-r265/browser.py demo2 "$level" "$variant"
+            done
+          done
