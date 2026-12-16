@@ -2,7 +2,7 @@ from pathlib import Path
 import os,sys
 root=Path(sys.argv[1])
 mode=os.environ['CONDITION']
-assert mode in ('memory-only','canonical-only','all-local-storage')
+assert mode in ('memory-only','canonical-only','all-local-storage','browser-tab-closed')
 if mode=='memory-only':
     raise SystemExit(0)
 with (root/'r239-safety-transform.py').open('a') as f:
@@ -28,10 +28,16 @@ change('pair-controller',
    try{globalThis.localStorage?.removeItem(receiptKey(active));}catch{}
   }'''))
 """)
-# Native pain is already represented durably by the old writer. For unusual
-# symptom, include the same schema understood by the exact r253 reader.
-p=root/'r240-classic-health-compat.py'
-s=p.read_text()
-before="if(active.pairStopReason==='health_hold'){"
-assert s.count(before)==1
-p.write_text(s.replace(before,"if(['health_hold','unusual_symptom'].includes(active.pairStopReason)){"))
+# Preserve the exact receipt marker after the native symptom branch sets its
+# readiness entry and replaces data.active; never remove native evidence.
+with (root/'r239-safety-transform.py').open('a') as f:
+ f.write("""
+change('live-fixture-bridge',
+ ("  // Serialize just once into the app's local profile record.",'''  if(active.pairStopReason==='unusual_symptom'){
+   const at=active.stoppedAt;
+   if(!Number.isSafeInteger(at)||at<=0)return false;
+   data.active={...data.active,skipEvents:[...(data.active.skipEvents||[]),
+    {reason:'restriction',healthReview:'health_review_required_v1',date:at}]};
+  }
+  // Serialize just once into the app's local profile record.'''))
+""")

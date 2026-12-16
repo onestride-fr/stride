@@ -18,6 +18,8 @@ jobs:
             condition: canonical-only
           - case: direct-pain
             condition: all-local-storage
+          - case: direct-pain
+            condition: browser-tab-closed
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -74,6 +76,7 @@ jobs:
              await clk(31000);await head('Séance à interrompre');
             }
             const action=scenario==='direct-pain'?'[data-pair-action=pain]':'[data-pair-action=symptom]';
+            const conditionNotClosing='QA_CONDITION_TO_INJECT'!=='browser-tab-closed';
             const rawBefore=await ev('localStorage.getItem(profileKey)');
             const priorDialogs=jsDialogs.length;
             await ev(`(()=>{const original=Storage.prototype.setItem,key=profileKey;
@@ -107,9 +110,43 @@ jobs:
              assert(report.pairActions.some(([k,disabled])=>!disabled&&['stop','pain'].includes(k)),'no usable retry following failed stop');
              const condition="QA_CONDITION_TO_INJECT";
              const cell=await ev("Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).map(k=>localStorage.getItem(k))");
-             assert.equal(cell.length,condition==='canonical-only'?1:0);
+             assert.equal(cell.length,['canonical-only','browser-tab-closed'].includes(condition)?1:0);
              if(cell.length){
               const obj=JSON.parse(cell[0]);assert.equal(obj.type,scenario==='direct-pain'?'pain':'unusual_symptom');assert.equal(Object.keys(obj).length,1);
+             }
+             if(condition==='browser-tab-closed'){
+              const {targetId}=await ask('Target.createTarget',{url:'about:blank'});
+              let other;
+              for(let i=0;i<60&&!other;i++){
+               other=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.id===targetId);
+               if(!other)await sleep(75);
+              }
+              assert(other?.webSocketDebuggerUrl);
+              const channel=new WebSocket(other.webSocketDebuggerUrl);await new Promise((ok,no)=>{channel.onopen=ok;channel.onerror=no});
+              let seq=0;const resolved=new Map(),documents=[];
+              channel.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Network.responseReceived'&&m.params.type==='Document')documents.push(m.params.response);
+               if(m.id&&resolved.has(m.id)){const [ok,no]=resolved.get(m.id);resolved.delete(m.id);m.error?no(Error(JSON.stringify(m.error))):ok(m.result);}};
+              const call=(method,params={})=>new Promise((ok,no)=>{const id=++seq;resolved.set(id,[ok,no]);channel.send(JSON.stringify({id,method,params}));});
+              const get=async expression=>{const z=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(z.exceptionDetails)throw Error(JSON.stringify(z.exceptionDetails));return z.result.value};
+              await call('Page.enable');await call('Runtime.enable');await call('Network.enable');
+              const priorTab=tab.id;
+              assert((await call('Target.closeTarget',{targetId:priorTab})).success);
+              assert(!(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).some(v=>v.id===priorTab));
+              offline=true;
+              try{
+               await call('Page.navigate',{url:uri});
+               let loaded=false;
+               for(let i=0;i<120&&!loaded;i++){loaded=await get("typeof pairNativeFixture==='object'&&!!navigator.serviceWorker.controller");if(!loaded)await sleep(100);}
+               assert(loaded&&documents.some(v=>v.url===uri&&v.fromServiceWorker===true));
+               await get('show("train")');
+               let held;
+               for(let i=0;i<60&&!held;i++){held=await get("document.querySelector('[data-pair-heading]')?.textContent==='Séance à interrompre'");if(!held)await sleep(75);}
+               assert(held);
+               const v=await get(`({unsafe:!!document.querySelector('[data-pair-action=continue],[data-pair-action=replace],[data-pair-action=validate],#strideWorkSetAction'),logs:d.active.logs.map(l=>[l.k,l.setNumber,l.kg,l.reps]),history:d.history.length,raw:localStorage.getItem(profileKey)})`);
+               assert(!v.unsafe);assert.equal(v.raw,rawBefore);assert.deepEqual(v.logs,[['dbpress',1,22,10]]);assert.equal(v.history,prior.history.length);
+               console.log('STOP_AFTER_TAB_CLOSE',JSON.stringify({condition,closed:true,offline:true,history:v.history,logs:v.logs,unsafe:v.unsafe}));
+               return;
+              }finally{offline=false;channel.close();}
              }
              // Real network-offline new document, before any retry. A full page
              // reload discards the old callback and its in-memory stop state.
@@ -127,8 +164,9 @@ jobs:
               return;
              }
              assert(!afterLoad.unsafe&&afterLoad.block&&afterLoad.heading.includes('interrompre'));
-             await press('[data-pair-action=stop]');
-            }finally{await ev('window.qaRestoreStopWrites?.()');}
+             await press('[data-pair-action=stop]');await wait('d.active.partial&&!d.active.coachPair');
+             assert.equal(await ev("Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).length"),0);
+            }finally{if(ws.readyState===WebSocket.OPEN&&conditionNotClosing)await ev('window.qaRestoreStopWrites?.()');}
           '''.replace('\\'+chr(96),chr(96)).replace('QA_CONDITION_TO_INJECT',os.environ['CONDITION'])+s[end:]
           p.write_text(s)
           PY
