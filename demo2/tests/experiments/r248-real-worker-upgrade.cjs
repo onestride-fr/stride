@@ -73,22 +73,18 @@ try{
  await new Promise(resolve=>{server.close(resolve);for(const s of sockets)s.destroy();});
  const failure=await new Promise((resolve,reject)=>{const check=http.get(base,res=>{res.resume();reject(Error('Origin is still reachable'));});check.on('error',e=>resolve(e.code));});
  assert.equal(failure,'ECONNREFUSED','Loopback listener must be truly offline');
- const trace=[];let navigation;
- cdp.on('Network.requestWillBeSent',e=>{if(e.type==='Document')trace.push(['request',e.request.url]);});
- cdp.on('Network.loadingFailed',e=>trace.push(['failed',e.errorText]));
- cdp.on('Network.responseReceived',e=>{if(e.type==='Document'&&e.response.url===base){navigation=e;trace.push(['response',e.response.status,e.response.fromServiceWorker]);}});
- await cdp.send('Page.enable');
- // Issue a real Chromium reload, without Playwright navigation watchers or request routing.
- await cdp.send('Page.reload',{ignoreCache:false});
- for(let i=0;i<100&&!navigation;i++)await new Promise(r=>setTimeout(r,100));
- if(!navigation)throw Error('No offline Chromium reload response: '+JSON.stringify({trace,info}));
- assert(navigation.response.fromServiceWorker,'Offline reload must come from registered worker');
- const bytes=await cdp.send('Network.getResponseBody',{requestId:navigation.requestId});
- assert.equal(crypto.createHash('sha256').update(Buffer.from(bytes.body,bytes.base64Encoded?'base64':'utf8')).digest('hex'),expectedHtml,'offline navigation HTML');
- await p.waitForFunction(()=>document.querySelector('meta[name=application-version]')?.content==='1.0.195'&&typeof show==='function'&&typeof d==='object'&&!!d.active,undefined,{timeout:20000});
- const offline=await p.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
- assert.equal(offline,before);
- assert(await p.locator('.stride-rest-action-tiles').isVisible());
+ // This is a normal, fresh app opening in the same installed browser profile.
+ // Do not carry CDP's old tab cache-bypass/reload semantics into the offline launch.
+ await cdp.send('Network.clearBrowserCache');await cdp.send('Network.setCacheDisabled',{cacheDisabled:false});
+ const fresh=await ctx.newPage();const trace=[];
+ fresh.on('requestfailed',q=>trace.push([q.url(),q.failure()?.errorText]));
+ let nav;try{nav=await fresh.goto(base,{waitUntil:'commit',timeout:20000});}
+ catch(e){throw Error('No offline app launch: '+JSON.stringify({trace,info}),{cause:e});}
+ assert(nav?.fromServiceWorker(),'Offline app launch must come from registered worker');
+ await fresh.waitForFunction(()=>document.querySelector('meta[name=application-version]')?.content==='1.0.195'&&typeof show==='function'&&typeof d==='object'&&!!d.active,undefined,{timeout:20000});
+ assert.equal(crypto.createHash('sha256').update(await nav.body()).digest('hex'),expectedHtml,'offline navigation HTML');
+ const state=await fresh.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
+ assert.equal(state,before);assert(await fresh.locator('.stride-rest-action-tiles').isVisible());
  for(const [name,actual] of Object.entries(info.hash))assert.equal(actual,crypto.createHash('sha256').update(fs.readFileSync(path.join(release,name.split('?')[0]))).digest('hex'),name);
- console.log(JSON.stringify({upgrade:'1.0.194 r247 -> 1.0.195 r248',activeAndDeadlineUnchanged:true,offlineReload:true,loopbackProbe:failure,...info}));
+ console.log(JSON.stringify({upgrade:'1.0.194 r247 -> 1.0.195 r248',activeAndDeadlineUnchanged:true,offlineLaunchFromNewTab:true,loopbackProbe:failure,...info}));
 }finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
