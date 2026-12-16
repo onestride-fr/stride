@@ -94,6 +94,25 @@ assert(await final.locator('.stride-final-tile-series').isDisabled());
 const [head,tiles,fStop]=await Promise.all([final.locator('.stride-final-heading').boundingBox(),final.locator('.stride-final-tiles').boundingBox(),final.getByRole('button',{name:'Terminer la séance'}).boundingBox()]);
 assert(head&&tiles&&fStop&&head.y<tiles.y&&tiles.y+tiles.height+8<fStop.y&&fStop.y+fStop.height<=h+1);
 const bonus=pg.locator('#strideEndBonusDialog');
+ // Exercise picker geometry with five choices and the two advisory notes.
+ await pg.evaluate(()=>{
+  const original=strideBonusPlan;
+  strideBonusPlan=(a,group,preceding,wanted,outcome={})=>{
+   outcome.fallback=true;
+   return ['hip','abduct','kick','glutebridge','cablekick'].filter(k=>!wanted||wanted===k).map(k=>({k,sets:1,reps:'10',rest:60,minutes:3,advisory:true}));
+  };
+  try{strideOpenBonusPicker(document.querySelector('.stride-final-tile-program'),'program');}finally{strideBonusPlan=original;}
+ });
+ await bonus.waitFor();
+ assert.equal(await bonus.locator('[data-end-bonus-choice]').count(),5);
+ const geometry=await bonus.evaluate(el=>{
+  const rect=x=>x.getBoundingClientRect();
+  const button=rect(el.querySelector('[data-end-bonus-keep]'));
+  return {scroll:el.scrollHeight-el.clientHeight,buttonBottom:button.bottom,allVisible:[...el.querySelectorAll('.stride-exercise-picker-row')].every(x=>rect(x).top>=0&&rect(x).bottom<=button.top)};
+ });
+ assert(geometry.scroll<=2&&geometry.buttonBottom<=h+1&&geometry.allVisible,JSON.stringify({w,h,geometry}));
+ await bonus.locator('[data-end-bonus-close]').first().tap();await bonus.waitFor({state:'detached'});
+
 
 // A declared restriction can leave both pickers empty; the user must have a way out, not an empty confirmation.
 await pg.evaluate(()=>{d.coachRestrictions=['lower'];});

@@ -965,3 +965,40 @@ body.training .stride-final-tile-other{color:#c6d5fa!important;}
  min-width:48px;min-height:48px;width:48px;
 }
 body.training dialog#strideActiveRestSession[open]{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;}
+
+/* BONUS-UI-001: five end-of-session options, no scrolling on normal phones.
+   Keep the zoom and the touch targets; exceptional tiny viewports can scroll. */
+html body.training #strideEndBonusDialog.stride-end-bonus-compact[open]{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto minmax(min-content,1fr) auto auto;
+ align-content:start;justify-content:stretch;align-items:stretch;
+ gap:clamp(3px,1dvh,8px);
+ padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;
+ width:100%;height:100dvh;max-height:none;box-sizing:border-box;overflow-y:auto!important;overflow-x:hidden!important;
+}
+#strideEndBonusDialog.stride-end-bonus-compact .programheader{gap:8px;margin:0;}
+#strideEndBonusDialog.stride-end-bonus-compact .programheader>button{margin:0;width:44px;min-width:44px;padding:0;}
+#strideEndBonusDialog.stride-end-bonus-compact h2{font-size:clamp(17px,4.6vw,24px)!important;line-height:1.12;margin:0;}
+#strideEndBonusDialog .stride-end-bonus-list{display:grid;grid-template-columns:minmax(0,1fr);align-content:space-evenly;gap:2px;min-width:0;}
+#strideEndBonusDialog .stride-end-bonus-list>.stride-exercise-picker-row{min-width:0;gap:8px;padding:2px 0;}
+#strideEndBonusDialog .stride-end-bonus-list .stride-exercise-picker-label{grid-template-columns:minmax(0,1fr) 32px;gap:4px;padding:0;min-height:44px;}
+#strideEndBonusDialog .stride-end-bonus-list .stride-exercise-picker-label>span{gap:1px;}
+#strideEndBonusDialog .stride-end-bonus-list .stride-exercise-picker-label b{font-size:clamp(13px,3.8vw,16px);line-height:1.15;}
+#strideEndBonusDialog .stride-end-bonus-list .stride-exercise-picker-label small{font-size:12px;line-height:1.1;margin:0;padding:0;}
+#strideEndBonusDialog .stride-end-bonus-list :is(.stride-picker-art,.stride-picker-no-art){
+ width:clamp(54px,17vw,80px);height:clamp(44px,8dvh,64px);min-height:44px;
+}
+#strideEndBonusDialog.stride-end-bonus-compact .stride-end-bonus-notes{display:grid;gap:2px;}
+#strideEndBonusDialog.stride-end-bonus-compact .stride-end-bonus-notes:empty,
+#strideEndBonusDialog.stride-end-bonus-compact [data-end-picker-status]:empty{display:none;}
+#strideEndBonusDialog.stride-end-bonus-compact :is(.stride-end-bonus-notes,[data-end-picker-status]) p,
+#strideEndBonusDialog.stride-end-bonus-compact [data-end-picker-status]{font-size:12px;line-height:1.2;margin:0;}
+#strideEndBonusDialog.stride-end-bonus-compact .stride-end-bonus-footer{grid-row:4;display:grid;gap:3px;align-self:end;}
+#strideEndBonusDialog.stride-end-bonus-compact [data-end-bonus-keep]{width:100%;min-height:44px;margin:0;padding:6px 12px;}
+@media (orientation:landscape) and (max-height:540px){
+ #strideEndBonusDialog .stride-end-bonus-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;align-content:space-evenly;}
+ #strideEndBonusDialog .stride-end-bonus-list :is(.stride-picker-art,.stride-picker-no-art){width:60px;height:44px;}
+ #strideEndBonusDialog .stride-end-bonus-list .stride-exercise-picker-label b{font-size:14px;}
+ #strideEndBonusDialog.stride-end-bonus-compact h2{font-size:19px!important;}
+}

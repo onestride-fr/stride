@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.208",
+  "currentVersion": "1.0.209",
   "entries": [
+    {
+      "version": "1.0.209",
+      "displayVersion": "1.0.209",
+      "summary": [
+        "Sélecteurs de fin de séance : cinq exercices sur un écran, vignettes et cases conservées, bouton Valider en bas.",
+        "Disposition compacte en portrait et deux colonnes en paysage ; défilement de secours uniquement pour les très petits écrans."
+      ]
+    },
     {
       "version": "1.0.208",
       "displayVersion": "1.0.208",
