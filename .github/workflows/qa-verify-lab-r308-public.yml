@@ -32,7 +32,7 @@ jobs:
             sha256sum "animation-lab/$f"
           done
           grep -Fq 'application-version" content="1.92.308"' animation-lab/index.html
-          grep -F '"gold-h:stepup"' animation-lab/exercise-images/review.js | grep -F '"playSequence":[3,0,1,0,3,2,1,2]' >/dev/null
+          grep -F "'gold-h:stepup':" animation-lab/exercise-images/review.js | grep -F '"playSequence":[3,0,1,0,3,2,1,2]' >/dev/null
           test "$(curl -fsS --max-time 12 "$root/demo2/VERSION?$q")" = 1.0.200
           test "$(curl -fsS --max-time 12 "$root/demo2/BUILD_REVISION?$q")" = r253
           test "$(curl -fsS --max-time 12 "$root/BUILD.txt")" = "6b9c4105335dcebd029133f4505055f3fd91504f"
