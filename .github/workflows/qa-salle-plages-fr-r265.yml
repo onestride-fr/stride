@@ -1,0 +1,28 @@
+name: French training ranges from Objectifs r265
+on:
+  push:
+    branches: [coach/salle-strategy-ch13-r265-plages-fr]
+permissions: {}
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - name: Verify explicit ranges without committing ambiguous availabilities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA}" -o snapshot.tgz
+          tar -xzf snapshot.tgz --strip-components=1 -C code
+          cd code
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.212 r265'
+          Z=ops/qa/salle-strategy-plages-fr-r265
+          node "$Z/contract.cjs"
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for case in muscle-4 muscle-5 force-6 ppl-short; do
+            .venv/bin/python "$Z/browser.py" demo2 "$case" candidate
+          done

@@ -441,7 +441,7 @@ body.training:has(#app> :is(.routework:not(.stride-video-work),.routepause.strid
 body.training #app:has(> :is(.routework:not(.stride-video-work),.routepause.stride-gym-pause)){
  overscroll-behavior:none!important;
 }
-</style><script src="./stride-coach-safety.js?v=12"></script><script src="./stride-coach-weekdays.js?v=1"></script><script src="./stride-coach-aerobic.js?v=2"></script><script src="./coach-salle-exercise-variation.js?v=1"></script></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
+</style><script src="./stride-coach-safety.js?v=12"></script><script src="./stride-coach-weekdays.js?v=2"></script><script src="./stride-coach-aerobic.js?v=2"></script><script src="./coach-salle-exercise-variation.js?v=1"></script></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
  const root=document.documentElement,portrait=matchMedia('(orientation:portrait)');
  const short=Math.min(screen.width,screen.height),long=Math.max(screen.width,screen.height);
@@ -1137,9 +1137,16 @@ function strideWeekdayNames(days){
 }
 function strideOfferWeekdays(dlg,raw,current){
  const inferred=window.OneStrideWorkoutDays?.parseWorkoutDays(raw);
- if(!inferred||inferred.status!=='explicit'||d.active||!current())return false;
+ if(!inferred||inferred.status==='not_stated'||d.active||!current())return false;
  const select=dlg.querySelector('#preferredfreq'),status=dlg.querySelector('#aistatus'),field=dlg.querySelector('#goaltext');
  if(!select||!status||!field)return false;
+ if(inferred.status==='clarify'){
+  const advice=document.createElement('p');advice.dataset.strideDaysDraft='';
+  advice.textContent='Je ne suis pas sûr des jours où tu es disponible. Énumère-les, par exemple lundi, mercredi et vendredi. Aucun jour n’a été ajouté.';
+  status.after(advice);field.addEventListener('input',()=>advice.remove(),{once:true});
+  return true;
+ }
+ if(inferred.status!=='explicit')return false;
  const days=strideCheckedWeekdays(inferred.days,inferred.days.length),n=days.length,initial=select.value,programme=strideGoalProgramInProgress();
  if(!n||!Array.from(select.options).some(o=>+o.value===n))return false;
  const tip=document.createElement('p');tip.dataset.strideDaysDraft='';
