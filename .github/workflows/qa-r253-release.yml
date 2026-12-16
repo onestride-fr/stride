@@ -125,3 +125,5 @@ jobs:
             fi
           fi
           sha256sum site/demo2/{index.html,sw.js,VERSION,BUILD_REVISION}
+
+# Ref de tests uniquement.
