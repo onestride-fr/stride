@@ -1,0 +1,26 @@
+name: QA Lab Aurea reverse lunge r327
+on:
+  push:
+    branches: [qa/lab-aurea-lunge-r327]
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0
+      - name: Tester le véritable atelier Images sans appels externes
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          mkdir -p "$tmp/original" "$tmp/revised"
+          git archive d3b3c0b38484f24d8b0fccb26de2969d5432a368 animation-lab | tar -x -C "$tmp/original"
+          git archive 9f7057f4f6597e81bb0106a994381f3a43bf727c animation-lab | tar -x -C "$tmp/revised"
+          cp qa-lab/aurea-reverse-lunge/check.py "$tmp"
+          python "$tmp/check.py"
