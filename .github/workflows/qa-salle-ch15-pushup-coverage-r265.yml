@@ -1,0 +1,35 @@
+name: Coach CH15 push-up coverage
+on:
+  push:
+    branches: [coach/salle-ch15-pushup-coverage-r265]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [gym, home]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          cp demo2/index.html /tmp/exact.html
+          cp demo2/sw.js /tmp/exact-sw.js
+          python3 ops/build-stride-demo-catalogue.py demo2
+          mv /tmp/exact.html demo2/index.html
+          mv /tmp/exact-sw.js demo2/sw.js
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
+      - env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for fixture in $(if test "$GROUP" = gym; then echo gym-confirmed-press gym-trx-only gym-press-presumed gym-trx-presumed gym-push-restricted; else echo home-wall home-trx; fi); do
+            .venv/bin/python ops/qa/salle-ch15-pushup-coverage-r265/matrix.py demo2 "$fixture" 1
+          done
