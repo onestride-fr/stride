@@ -21,7 +21,7 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           F=demo2/tests/experiments
           W="$F/r251-native-guide-anchor"
-          for f in receipt.cjs receipt.test.cjs native-bridge.cjs native-bridge.test.cjs native-anchor-evidence.cjs; do
+          for f in receipt.cjs receipt.test.cjs native-bridge.cjs native-bridge.test.cjs native-anchor-evidence.cjs anchor.cjs; do
             curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/a99c18c6eda01f3909701a85068f547b6ee04bc5/$F/anchor-evidence-r249/$f" -o "$W/$f"
           done
           node --test "$W/receipt.test.cjs" "$W/native-bridge.test.cjs" >unit.log || { grep -A 24 "^not ok" unit.log; exit 1; }; tail -10 unit.log
