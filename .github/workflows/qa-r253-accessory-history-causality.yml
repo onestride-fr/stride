@@ -1,0 +1,24 @@
+name: Coach Salle — causalité complément r253 QA
+on:
+  push:
+    branches: [coach/qa-r253-accessory-history-causality]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.200 r253'
+          test "$(git hash-object demo2/index.html)" = 6385dad4a49df86b965204da76610f79c33f8fd7
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          python3 -m pip install --disable-pip-version-check playwright==1.53.0
+          STRIDE_CHROMIUM="$(command -v google-chrome)" python3 demo2/tests/experiments/r253-accessory-history-causality/native-probe.py demo2 glutes normal 75 8 24 >native.log 2>&1 || { tail -12 native.log; exit 1; }
+          cat native.log
+          grep -q '"counterfactualSession"' native.log
