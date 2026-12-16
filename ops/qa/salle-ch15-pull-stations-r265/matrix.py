@@ -139,7 +139,9 @@ with sync_playwright() as p:
     empty_value=kg.input_value();seen_alt=True
    if st['k'] in ('pullover','straightpull') and page.evaluate('d.active.s===0') and not page.evaluate("k=>d.history.some(h=>h.logs?.some(z=>z.k===k))",st['k']):
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
-   kg.fill('8' if st['k'] in ('pullover','straightpull') else '20')
+   if st['k']=='highrow' and page.evaluate("d.active.s===0&&!d.history.some(h=>h.logs?.some(z=>z.k==='highrow'))"):
+    assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
+   kg.fill('8' if st['k'] in ('pullover','straightpull','highrow') else '20')
    page.locator('#reps').fill('10')
    page.locator('#strideWorkSetAction').click()
   assert page.evaluate('d.active.i>=d.active.plan.length')

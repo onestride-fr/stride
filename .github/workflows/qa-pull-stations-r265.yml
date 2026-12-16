@@ -1,11 +1,11 @@
 name: QA Coach CH15 confirmed horizontal and vertical pulling
 on:
   push:
-    branches: [qa/salle-ch15-pull-stations-r265]
+    branches: [coach/salle-ch15-pull-stations-r265]
 permissions:
   contents: read
 jobs:
-  stock:
+  matched:
     strategy:
       fail-fast: false
       matrix:
@@ -20,8 +20,17 @@ jobs:
           CASE: ${{ matrix.fixture }}
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          git fetch --no-tags --depth=1 origin aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          mkdir -p /tmp/stock
+          git archive aa755d1f867e1552e5397082cbdd9b6f91a4ae11 demo2 | tar -xf - -C /tmp/stock
+          git hash-object demo2/index.html
+          sha256sum demo2/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/salle-ch15-pull-stations-r265/matrix.py demo2 "$CASE" 2
+          W=2
+          case "$CASE" in pull-highrow|pull-vertical-cable) W=0 ;; esac
+          .venv/bin/python ops/qa/salle-ch15-pull-stations-r265/matrix.py /tmp/stock/demo2 "$CASE" "$W" | tee /tmp/p-stock.jsonl
+          .venv/bin/python ops/qa/salle-ch15-pull-stations-r265/matrix.py demo2 "$CASE" "$W" | tee /tmp/p-cand.jsonl
+          python3 ops/qa/salle-ch15-pull-stations-r265/compare.py "$CASE"
