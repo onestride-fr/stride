@@ -10,7 +10,9 @@ function fixture(){
   originalPlan:['row','curl'],originalPrescription:{curl:{sets:2}},
   end:now-86400000,closureKind:'finished',feedback:{difficulty:'normal'},
   logs:[1,2].map(setNumber=>({k:'curl',gym:'g',status:'complete',feel:'normal',reps:12,setNumber}))};
- return {rows,pool:rows.map(r=>r.k),allocate:ks=>ks.map(row),info,history:[witness],
+ const pool=rows.map(r=>r.k);
+ const replace=(from,to)=>pool.filter(k=>k!==to).map(k=>row(k===from?to:k));
+ return {rows,pool,allocate:replace,info,history:[witness],
   programId:'p',venue:'g',frequency:3,index:2,kind:'upperB',now,since:now-7*86400000,health:()=>false};
 }
 const cases=[
@@ -20,8 +22,8 @@ const cases=[
  ['candidate unavailable',x=>{x.info=k=>({allowed:k==='curl',confirmed:true,media:true,pattern:'curl',credits:{biceps:1}})},null],
  ['no visuals',x=>{x.info=k=>({allowed:true,confirmed:true,media:false,pattern:'curl',credits:{biceps:1}})},null],
  ['new target credit leak',x=>{x.info=k=>({allowed:true,confirmed:true,media:true,pattern:'curl',credits:{biceps:1,shoulders:k==='curl'?0:1}})},null],
- ['time changed by allocator',x=>{x.allocate=ks=>ks.map(k=>({...row(k),minutes:5}))},null],
- ['candidate introduced a different order',x=>{x.allocate=ks=>ks.map(row).reverse()},null],
+ ['time changed by allocator',x=>{const original=x.allocate;x.allocate=(a,b)=>original(a,b).map(r=>({...r,minutes:5}))},null],
+ ['candidate introduced a different order',x=>{const original=x.allocate;x.allocate=(a,b)=>original(a,b).reverse()},null],
  ['no past exposure',x=>{x.history=[]},null],
  ['redundant extra copy of a scheduled set',x=>{x.history[0].logs.push({...x.history[0].logs[0]})},null],
  ['invalid proof with duplicate series',x=>{x.history[0].logs[1].setNumber=1},null],

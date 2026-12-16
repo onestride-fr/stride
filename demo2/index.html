@@ -4360,7 +4360,11 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
   const station=k=>({allowed:!!E[k]&&safeAvailable(k),confirmed:exercisePresent(k),media:!!strideMannequinEntry(k)?.images?.length,
    pattern:movementPatterns[k],credits:muscleCredits(k),compound:strideCompound(k),timed:strideUsesEffortClock(k),
    perSide:strideKnownUnilateral(k)||/par c[oô]t[eé]/i.test(String(E[k]?.[2]||''))});
-  rankedAccessory=variationApi.select({rows:prescribedRows,pool,allocate:allocateStrideLower,info:station,history:d.history,
+  const mapSlot=(keys,from,to)=>keys.filter(k=>k!==to).map(k=>k===from?to:k);
+  const replaceAccessory=(from,to)=>strideSeriesBudget(p,mapSlot(pool,from,to),now,
+   {...strideLowerOptions,extraPool:mapSlot(extraPool,from,to)});
+  rankedAccessory=variationApi.select({rows:prescribedRows,pool:[...new Set([...pool,...extraPool])],
+   allocate:replaceAccessory,info:station,history:d.history,
    programId:p.id,venue:gymName(),frequency:p.frequency,index:p.completed,kind,now,
    since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal});
   if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+

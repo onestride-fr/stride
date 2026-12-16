@@ -63,7 +63,7 @@
     const last=lastMatches.length===1?lastMatches[0]:null;
     if(oldSlot.length&&(!retained||!local(last,index+1-frequency)||!completed(last,k,venue)))continue;
     if(!retained&&!earlier.some(h=>completed(h,old.k,venue)&&!h.originalPlan.includes(k)))continue;
-    const alternate=allocate(pool.filter(x=>x!==k).map(x=>x===old.k?k:x));
+    const alternate=allocate(old.k,k);
     const expected=stockKeys.map(x=>x===old.k?k:x);
     if(!Array.isArray(alternate)||!equal(alternate.map(x=>x.k),expected)||
        alternate.some((x,i)=>!equal(doseWithoutKey(x),doseWithoutKey(rows[i]))))continue;
