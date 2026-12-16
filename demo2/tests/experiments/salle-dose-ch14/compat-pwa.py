@@ -163,13 +163,14 @@ def disk(page):
  return page.evaluate("JSON.stringify(JSON.parse(localStorage.getItem(profileKey)).items)")
 try:
  with sync_playwright() as p:
-  browser=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server'])
+  browser=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'])
   ctx=browser.new_context(viewport={'width':390,'height':844},timezone_id='Europe/Paris')
   ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
   page=ctx.new_page();page.set_default_timeout(12000);prep(page);worker(page,OLD);check_cache(page,OLD,stock)
   page.evaluate("""()=>{d.strideSeriesPreference='two';profiles.items.neighbor={name:'Voisin fictif',data:{history:[],marker:'intact'}};save()}""")
   before=disk(page)
   switch_app(page,candidate,NEW,OLD)
+  print('Cold candidate: confirmed worker/hash, testing true offline navigation',flush=True)
   page=go_offline(ctx,page,NEW)
   assert disk(page)==before and page.evaluate("d.program.completed===0 && !d.active && d.strideSeriesPreference==='two'")
   reconnect(ctx,page)
@@ -188,6 +189,7 @@ try:
   before=disk(page)
   for dst,rev,prior in ((stock,OLD,NEW),(candidate,NEW,OLD)):
    switch_app(page,dst,rev,prior)
+   print('Cold resume '+rev,flush=True)
    page=go_offline(ctx,page,rev);date(page,7)
    assert disk(page)==before
    page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
