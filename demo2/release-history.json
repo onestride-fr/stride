@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.204",
+  "currentVersion": "1.0.205",
   "entries": [
+    {
+      "version": "1.0.205",
+      "displayVersion": "1.0.205",
+      "summary": [
+        "Une séance adulte compatible démarre normalement lorsque seule la fréquence récente ou le nombre de séries sur sept jours suggère une réduction.",
+        "Un conseil discret peut signaler un volume déjà élevé ; le choix séance habituelle/allégée reste présenté en cas de fatigue déclarée, récupération insuffisante ou activité exigeante.",
+        "Les restrictions de sécurité, le matériel et les séances de récupération prévues restent inchangés."
+      ]
+    },
     {
       "version": "1.0.204",
       "displayVersion": "1.0.204",

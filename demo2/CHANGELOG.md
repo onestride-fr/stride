@@ -4,6 +4,12 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.205
+
+- Une séance adulte compatible démarre normalement lorsque seule la fréquence récente ou le nombre de séries sur sept jours suggère une réduction.
+- Un conseil discret peut signaler un volume déjà élevé ; le choix séance habituelle/allégée reste présenté en cas de fatigue déclarée, récupération insuffisante ou activité exigeante.
+- Les restrictions de sécurité, le matériel et les séances de récupération prévues restent inchangés.
+
 ## V1.0.204
 
 - Conseil de récupération facultatif : accès à la séance habituelle dès qu’une réduction de séries ou de durée est détectée dans le programme adulte compatible, Salle et Maison.
