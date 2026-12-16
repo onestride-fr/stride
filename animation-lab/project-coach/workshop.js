@@ -46,6 +46,41 @@ function indicatorCard(key,title,entry){
  }
  return section;
 }
+const shortDate=new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'2-digit',timeZone:'Europe/Paris'});
+const exactDate=new Intl.DateTimeFormat('fr-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/Paris'});
+const mean=values=>Math.round(values.reduce((sum,value)=>sum+value,0)/values.length);
+const historyOf=s=>{
+ const usable=m=>Number.isFinite(Date.parse(m?.date))&&Array.isArray(m?.values)&&m.values.length===37&&m.values.every(v=>Number.isInteger(v)&&v>=0&&v<=100);
+ const day=m=>exactDate.format(new Date(m.date));
+ const past=[...new Map((Array.isArray(s.history?.daily)?s.history.daily:[]).filter(usable).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).filter(m=>day(m)<day(s)).map(m=>[day(m),m])).values()].slice(-6);
+ const morning=usable(s.history?.morning)&&day(s.history.morning)===day(s)&&Date.parse(s.history.morning.date)<Date.parse(s.date)?s.history.morning:null;
+ const prior=morning??past.at(-1)??null;
+ return {past,prior,morning};
+};
+const getScore=(m,id)=>id===null?mean(m.values):m.values[id-1];
+function trendGauge(bar,h,id){
+ const wrap=make('div',undefined,'project-coach-trend');
+ wrap.append(bar);
+ const label=make('span',undefined,'project-coach-sr');
+ const values=h.past.map(p=>[p,shortDate.format(new Date(p.date))]);
+ if(h.morning)values.push([h.morning,'Ce matin']);
+ label.textContent=values.length?'Repères : '+values.map(([p,d])=>d+' : '+getScore(p,id)+' %').join(' ; '):'Pas de relevé antérieur vérifié.';
+ wrap.append(label);
+ for(const [i,[p,d]] of values.entries()){
+  const tick=make('i',undefined,'project-coach-tick');
+  const value=getScore(p,id);
+  tick.style.setProperty('--pos',value+'%');tick.style.setProperty('--lane',String(i));
+  tick.title=d+' : '+value+' %';tick.setAttribute('aria-hidden','true');
+  if(d==='Ce matin')tick.dataset.morning='true';
+  wrap.append(tick);
+ }
+ return wrap;
+}
+function compareText(h,current,id){
+ if(!h.prior)return '';
+ const delta=current-getScore(h.prior,id), when=h.morning?'depuis ce matin':'depuis le '+shortDate.format(new Date(h.prior.date));
+ return delta===0?'Stable '+when:(delta>0?'+':'−')+Math.abs(delta)+(Math.abs(delta)===1?' point ':' points ')+when;
+}
 export async function mount(panel){
  const root=make('div',undefined,'project-coach');
  const h=make('h2','Projet Coach'),intro=make('p','Les chantiers Salle passent en premier. Les problèmes critiques de sécurité restent prioritaires à tout moment. Ouvre un chapitre pour suivre ce qui avance et ce qu’il reste à faire.');
@@ -56,13 +91,17 @@ export async function mount(panel){
   if(!response.ok)throw Error('Indisponible');
   const snapshot=await response.json();if(!valid(snapshot))throw Error('Données incomplètes');
   state.textContent='Instantané du '+stamp.format(new Date(snapshot.date))+' (Paris) · Démo '+snapshot.demo+' · Coach '+snapshot.coach+(snapshot.official?' · Officielle '+snapshot.official:'');
-  const overallPercent=Math.round(snapshot.rows.reduce((sum,row)=>sum+row.percent,0)/snapshot.rows.length);
+  const overallPercent=mean(snapshot.rows.map(row=>row.percent));const history=historyOf(snapshot);
   const overall=make('section',undefined,'project-coach-overall');overall.setAttribute('aria-labelledby','project-coach-overall-title');
   const label=make('h3','Estimation historique des chapitres');label.id='project-coach-overall-title';
   const display=make('strong',overallPercent+' %','project-coach-overall-value');
   const meter=make('progress');meter.value=overallPercent;meter.max=100;meter.setAttribute('aria-labelledby',label.id);
   const method=make('p','Moyenne des '+snapshot.rows.length+' estimations par chapitre, à parts égales. Ce chiffre ne mesure pas les nouveaux développements.','project-coach-count');
-  overall.append(label,display,meter,method);
+  overall.append(label,display,trendGauge(meter,history,null));
+  const delta=compareText(history,overallPercent,null);
+  if(delta)overall.append(make('p',delta,'project-coach-delta'));
+  if(history.past.length||history.morning)overall.append(make('p','Traits fins : derniers relevés quotidiens disponibles. Trait blanc : ce matin. La jauge verte indique le score actuel.','project-coach-count'));
+  overall.append(method);
   const caveat=make('p','Les pourcentages estiment l’avancement du travail. Ils ne mesurent ni la qualité sportive ni les résultats des utilisateurs.','project-coach-note');
   const controls=make('div',undefined,'project-coach-filters');controls.setAttribute('aria-label','Filtrer les chapitres');
   const all=make('button','Tous les chapitres');const priority=make('button','Priorité Salle');
@@ -82,8 +121,11 @@ export async function mount(panel){
    const card=make('details',undefined,'project-coach-card');
    const summary=make('summary'),label=make('strong',r.id+'. '+r.title),pct=make('span',r.percent+' %','project-coach-pct');
    const bar=make('progress');bar.max=100;bar.value=r.percent;bar.setAttribute('aria-label','Avancement estimé : '+r.title);
-   summary.append(label,pct,bar);
+   summary.append(label,pct,trendGauge(bar,history,r.id));
+   const delta=compareText(history,r.percent,r.id);if(delta)summary.append(make('span',delta,'project-coach-delta'));
+
    const detail=make('dl');
+   if(history.past.length||history.morning){const list=history.past.map(p=>shortDate.format(new Date(p.date))+' : '+getScore(p,r.id)+' %');if(history.morning)list.push('Ce matin : '+getScore(history.morning,r.id)+' %');detail.append(make('dt','Historique de la jauge'),make('dd',list.join(' · ')+' · Maintenant : '+r.percent+' %'));}
    for(const [caption,key] of (r.owner?trackingFields:fields))detail.append(make('dt',caption),make('dd',r[key]||'Non documenté'));
    if(r.owner&&r.live)detail.append(make('dt','Détail des versions'),make('dd',r.live));
     card.append(summary,detail);list.append(card);cards.push([index,card]);
