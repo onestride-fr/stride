@@ -61,6 +61,8 @@ with sync_playwright() as p:
     page.locator('#strideCardioAction').click()
     continue
    kg=page.locator('#kg')
+   if switch_venue and cycle_no==2 and exposures==0 and st['k']==key:
+    assert kg.input_value() in ('','0','0.0','0.00'),('charge transferred',key,kg.input_value())
    kg.fill('20')
    goal=page.evaluate("()=>{const a=d.active;return a.prescription[a.plan[a.i]].cycleTarget||null}")
    if goal and goal['action']=='reps' and goal['slot']==page.evaluate('d.active.s+1'):
@@ -167,6 +169,7 @@ with sync_playwright() as p:
       ['different venue', (h)=>{h.gym='Salle non comparable fictive';}],
       ['different movement', (h)=>{h.originalPlan=h.originalPlan.filter(z=>z!==k);}],
       ['different cycle', (h)=>{h.programId='autre cycle';}],
+      ['duplicate session number', (h)=>{h.sessionNumber=evidence[0].h.sessionNumber;}],
       ['different rest', (h)=>{h.originalPrescription[k].rest+=10;}],
       ['interrupted attempt', (h)=>{h.partial=true;}],
       ['later attempt was an addition', (h)=>{h.strideRestInserted=[k];}]
@@ -196,7 +199,8 @@ with sync_playwright() as p:
   page.evaluate("show('history');sessionDetail(d.history.length-1)")
   assert page.locator('.journal-target').count()>0
   clean={k:{field:v for field,v in row.items() if field not in ('cycleTarget','cycleIntent')} for k,row in seen['details'].items()}
-  print(json.dumps({'scenario':scenario,'cycle':cycle_no,'session':i+1,'kind':desired['kind'],'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
+  ledger=[[z.get(k) for k in ('k','kg','loadKind','reps','feel','setNumber','status','durationSeconds','gym')] for z in prior['logs']]
+  print(json.dumps({'scenario':scenario,'cycle':cycle_no,'session':i+1,'kind':desired['kind'],'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs']),'ledger':ledger}),flush=True)
  assert len(cases)==weeks*6
  counts=[sum(row.get(key,{}).get('action')=='reps' for row in cases[i*weeks*3:(i+1)*weeks*3]) for i in range(2)]
  print(json.dumps({'numbered_targets':counts,'key':key,'exposures':[sum(x['cycle']==i for x in trajectory) for i in (1,2)],'switch_venue':switch_venue}),flush=True)
