@@ -94,6 +94,7 @@ jobs:
              delete report.raw;
              console.log('FAILED_STOP_OBSERVED',JSON.stringify({scenario,report,dialogs:jsDialogs.slice(priorDialogs)}));
              assert(!report.continueVisible,'after a failed safety stop a workout continuation is still exposed');
+             assert((await ev("document.querySelector('[data-pair-message]')?.textContent")).includes('Arrêt non enregistré'));
              assert(report.pairActions.some(([k,disabled])=>!disabled&&['stop','pain'].includes(k)),'no usable retry following failed stop');
              await press(report.pairActions.some(([k,d])=>k==='stop'&&!d)?'[data-pair-action=stop]':action);
             }finally{await ev('window.qaRestoreStopWrites()');}
@@ -115,7 +116,10 @@ jobs:
              if(pending&&['stop','pain','unusual_symptom'].includes(event.type))event={...event,type:pending.type};
              if(['pain','unusual_symptom'].includes(event.type))pendingSafetyStop={identity:safetyIdentity(active),type:event.type};'''),
            ("   return {ok:true,action,view:describe(next,now)};",'''   if(action==='stop'&&pendingFor(active))pendingSafetyStop=null;
-             return {ok:true,action,view:describe(next,now)};''"))
+             return {ok:true,action,view:describe(next,now)};'''))
+          change('pair-screen',
+           ("    errors[r.reason]||'Action non appliquée. Vérifie la séance.';",
+            "    ['pain','unusual_symptom','stop'].includes(event.type)&&['storage_failed','storage_conflict'].includes(r.reason)?'Arrêt non enregistré. Ne poursuis pas. Réessaie sans quitter la séance.':errors[r.reason]||'Action non appliquée. Vérifie la séance.';"))
           """)
           PY
           python3 ops/qa/r253-biset-writer/run.py kit stock/demo2 "$(command -v google-chrome)" health
