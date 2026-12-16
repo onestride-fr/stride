@@ -1,0 +1,36 @@
+name: Salle priority calendar native r264
+on:
+  push:
+    branches: [coach/salle-strategy-ch13-r264]
+permissions: {}
+jobs:
+  preview-launch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Compare stock and candidate from Parcours through actual Journal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA}" -o snapshot.tgz
+          tar -xzf snapshot.tgz --strip-components=1 -C code
+          cd code
+          Z=demo2/tests/experiments/salle-priority-calendar-r264
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
+          test "$(git hash-object demo2/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
+          node "$Z/contract.cjs"
+          cp demo2/index.html candidate.html
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for focus in glutes chest; do
+            for case in stock candidate; do
+              if [ "$case" = stock ]; then cp coach-stock-original.html demo2/index.html; else cp candidate.html demo2/index.html; fi
+              .venv/bin/python "$Z/browser.py" demo2 "$focus" "$case" 45 >"$focus-$case.jsonl" 2>&1 || { cat "$focus-$case.jsonl"; exit 1; }
+              cat "$focus-$case.jsonl"
+            done
+          done
+          .venv/bin/python "$Z/compare.py"

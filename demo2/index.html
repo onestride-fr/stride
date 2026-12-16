@@ -2065,6 +2065,8 @@ function strideProgramDraft(weeks=5,frequency=3,layout,now=Date.now(),id=String(
  if(strideIntroCandidate(program))program.strideWeekStrategy=strideGymIntro.key;
  else if(strideRecommendBalancedFive(program))program.strideWeekStrategy='balanced-five';
  else if(strideRecommendFullPaired(program))program.strideWeekStrategy='full-paired';
+ const calendar=strideDraftPriorityCalendar(program);
+ if(calendar)program.stridePriorityCalendarV1=calendar;
  const roles=strideNewUpperRoles(program);
  if(roles)program.strideUpperRoles=roles;
  program.method=methodFor(program);return program}
@@ -2230,7 +2232,68 @@ function strideConcurrentOpposingPool(p){
  const relevant=new Set((p.secondary||[]).filter(g=>g!=='balanced').flatMap(g=>goalMuscles[g]||[]));
  return order.slice().sort((a,b)=>Number(relevant.has(muscleFor(b)))-Number(relevant.has(muscleFor(a))));
 }
-function weekKinds(p){if(p.onceKind)return [p.onceKind];if(p.trial===true&&!strideJunior())return ['combined'];const intro=strideIntroWeek(p);if(intro)return intro;let n=p.frequency,m=methodFor(p),adv=d.level==='advanced';if(m==='lowerfocus')return ['lowerA','lowerB','lowerFocus'];if(m==='ppl')return ['push','pull','lowerSplit'];if(m==='mobility')return Array.from({length:n},(_,i)=>i%2?'recovery':'mobility');if(m==='concurrent'){let region=priorityRegion(p.focus,p.secondary),targeted=!['sport','endurance'].includes(p.focus)&&region!=='balanced';if(targeted&&n>=3){let lo=region==='lower',a=lo?'lowerA':'upperA',b=lo?'lowerB':'upperB',other=lo?'upperA':'lowerA';return n===3?[a,strideConcurrentBalance(p)?'combined':'endurance',b]:n===4?[a,other,'endurance',b]:[a,other,'endurance',b,...Array(n-4).fill('recovery')]}if(sportRelevant(p)&&externalSportFrequency(p)>=2&&p.focus!=='endurance'&&!(p.secondary||[]).includes('endurance'))return n===1?['fullA']:n===2?['fullA','fullB']:n===3?['fullA','recovery','fullB']:Array.from({length:n},(_,i)=>i===0?'fullA':i===Math.floor(n/2)?'fullB':'recovery');let primary=['sport','endurance'].includes(p.focus);return (primary?{1:['combined'],2:['combined','fullB'],3:['endurance','fullA','combined'],4:['endurance','fullA','endurance','fullB'],5:['endurance','fullA','recovery','endurance','fullB'],6:['endurance','fullA','recovery','endurance','fullB','recovery'],7:['endurance','fullA','recovery','endurance','fullB','endurance','recovery']}:{1:['combined'],2:['combined','fullB'],3:['fullA','endurance','fullB'],4:['upperA','lowerA','endurance','fullB'],5:['upperA','lowerA','recovery','endurance','fullB'],6:['upperA','lowerA','recovery','endurance','fullB','recovery'],7:['upperA','lowerA','recovery','endurance','fullB','endurance','recovery']})[n]}
+// Weekly strategy only: fit the same complementary roles to declared days.
+// The dates order the roles, never authorize training or change prescription doses.
+function stridePriorityCalendarRegion(kind){
+ return kind.startsWith('lower')?'lower':kind.startsWith('upper')?'upper':'other';
+}
+function stridePriorityCalendarOrder(stock,days,startDay,region){
+ if(!Array.isArray(stock)||stock.length<3||stock.length>6||!['upper','lower'].includes(region)||
+    !Number.isInteger(startDay)||startDay<0||startDay>6||!Array.isArray(days)||days.length!==stock.length||
+    new Set(days).size!==days.length||days.some(day=>!Number.isInteger(day)||day<0||day>6)||
+    stock.some(kind=>!['lowerA','lowerB','upperA','upperB','recovery'].includes(kind)))return null;
+ const work={upper:stock.filter(x=>stridePriorityCalendarRegion(x)==='upper'),
+  lower:stock.filter(x=>stridePriorityCalendarRegion(x)==='lower'),
+  other:stock.filter(x=>stridePriorityCalendarRegion(x)==='other')};
+ if(work[region].length!==2||!work.upper.length||!work.lower.length)return null;
+ const offsets=days.map(day=>(day-startDay+7)%7).sort((a,b)=>a-b);
+ function spacing(roles,group){
+  const at=roles.flatMap((kind,i)=>stridePriorityCalendarRegion(kind)===group?[offsets[i]]:[]);
+  return at.length===2?Math.min(at[1]-at[0],7-at[1]+at[0]):null;
+ }
+ const other=region==='upper'?'lower':'upper', metric=spacing(stock,region), balance=spacing(stock,other);
+ let best=null, bestValue=-1;
+ function visit(roles,upper,lower,rest){
+  if(roles.length===stock.length){
+   const next=spacing(roles,region), complementary=spacing(roles,other);
+   if(next<=metric||(balance!==null&&complementary<balance))return;
+   const movement=stock.reduce((n,x,i)=>n+(x===roles[i]?0:1),0);
+   const value=100*next+10*(complementary??0)-movement;
+   if(value>bestValue){bestValue=value;best=roles;}
+   return;
+  }
+  if(upper<work.upper.length)visit([...roles,work.upper[upper]],upper+1,lower,rest);
+  if(lower<work.lower.length)visit([...roles,work.lower[lower]],upper,lower+1,rest);
+  if(rest<work.other.length)visit([...roles,work.other[rest]],upper,lower,rest+1);
+ }
+ visit([],0,0,0);
+ return best;
+}
+function stridePriorityCalendarKey(p){
+ const focus=priorityRegion(p.focus,[]);
+ if(!['lower','upper'].includes(focus)||!(p.secondary||[]).some(x=>priorityRegion(x,[])===(focus==='lower'?'upper':'lower')))return '';
+ return JSON.stringify([p.focus,p.secondary,p.started,p.frequency,p.strideWeekdays,d.level]);
+}
+function strideReadPriorityCalendar(p){
+ const v=p.stridePriorityCalendarV1;
+ if(!v||p.onceKind||p.trial||strideAtHome()||strideJunior()||strideProgramLayout(p)||p.stridePendingLayout||
+    !v.key||v.key!==stridePriorityCalendarKey(p)||!Array.isArray(v.stock)||!Array.isArray(v.order))return null;
+ const expected=stridePriorityCalendarOrder(v.stock,p.strideWeekdays,new Date(p.started).getDay(),priorityRegion(p.focus,[]));
+ return expected&&expected.length===v.order.length&&expected.every((x,i)=>x===v.order[i])?expected:null;
+}
+function strideDraftPriorityCalendar(p){
+ const key=stridePriorityCalendarKey(p);
+ if(!key||p.frequency<3||p.frequency>6||d.strideGymConfirmed!==true||d.active||p.trial||p.onceKind||strideAtHome()||strideJunior()||
+    strideProgramLayout(p)||p.strideWeekStrategy||p.stridePendingLayout||
+    !['regular','advanced'].includes(d.level)||!['lowerpriority','upperpriority'].includes(methodFor(p))||
+    (p.secondary||[]).some(g=>['sport','endurance','mobility'].includes(g))||
+    String(p.sports||'').trim()||p.sportFrequency>0||p.eventName||p.eventDate||p.sportPriority!=='auto'||
+    !coachScreenAllows(d.coachScreen)||(d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length||
+    !['press','row','leg','ham','hip'].every(k=>exercisePresent(k)&&safeAvailable(k)))return null;
+ const stock=weekKinds(p),order=stridePriorityCalendarOrder(stock,p.strideWeekdays,new Date(p.started).getDay(),priorityRegion(p.focus,[]));
+ return order?{key,stock,order}:null;
+}
+function weekKinds(p){const priorityCalendar=strideReadPriorityCalendar(p);if(priorityCalendar)return priorityCalendar;if(p.onceKind)return [p.onceKind];if(p.trial===true&&!strideJunior())return ['combined'];const intro=strideIntroWeek(p);if(intro)return intro;let n=p.frequency,m=methodFor(p),adv=d.level==='advanced';if(m==='lowerfocus')return ['lowerA','lowerB','lowerFocus'];if(m==='ppl')return ['push','pull','lowerSplit'];if(m==='mobility')return Array.from({length:n},(_,i)=>i%2?'recovery':'mobility');if(m==='concurrent'){let region=priorityRegion(p.focus,p.secondary),targeted=!['sport','endurance'].includes(p.focus)&&region!=='balanced';if(targeted&&n>=3){let lo=region==='lower',a=lo?'lowerA':'upperA',b=lo?'lowerB':'upperB',other=lo?'upperA':'lowerA';return n===3?[a,strideConcurrentBalance(p)?'combined':'endurance',b]:n===4?[a,other,'endurance',b]:[a,other,'endurance',b,...Array(n-4).fill('recovery')]}if(sportRelevant(p)&&externalSportFrequency(p)>=2&&p.focus!=='endurance'&&!(p.secondary||[]).includes('endurance'))return n===1?['fullA']:n===2?['fullA','fullB']:n===3?['fullA','recovery','fullB']:Array.from({length:n},(_,i)=>i===0?'fullA':i===Math.floor(n/2)?'fullB':'recovery');let primary=['sport','endurance'].includes(p.focus);return (primary?{1:['combined'],2:['combined','fullB'],3:['endurance','fullA','combined'],4:['endurance','fullA','endurance','fullB'],5:['endurance','fullA','recovery','endurance','fullB'],6:['endurance','fullA','recovery','endurance','fullB','recovery'],7:['endurance','fullA','recovery','endurance','fullB','endurance','recovery']}:{1:['combined'],2:['combined','fullB'],3:['fullA','endurance','fullB'],4:['upperA','lowerA','endurance','fullB'],5:['upperA','lowerA','recovery','endurance','fullB'],6:['upperA','lowerA','recovery','endurance','fullB','recovery'],7:['upperA','lowerA','recovery','endurance','fullB','endurance','recovery']})[n]}
 if(['lowerpriority','upperpriority'].includes(m)){let low=m==='lowerpriority',a=low?'lowerA':'upperA',b=low?'upperA':'lowerA',c=low?'lowerB':'upperB',e=low?'upperB':'lowerB';if(n===3)return [a,b,c];if(n===4)return adv?[a,b,c,e]:[a,b,'recovery',c];if(n===5)return adv?[a,b,'recovery',c,e]:[a,'recovery',b,'recovery',c];if(n===6)return adv?[a,b,'recovery',c,e,'recovery']:[a,'recovery',b,'recovery',c,'recovery'];return adv?[a,b,'recovery',c,e,'recovery','recovery']:[a,'recovery',b,'recovery',c,'recovery','recovery']}
 if(m==='balancedfive')return ['upperA','lowerA','recovery','upperB','lowerB'];if(m==='upperlower')return ['upperA','lowerA','upperB','lowerB'];if(m==='splitmixed')return n===5?['push','pull','recovery','lowerA','upperA']:n===6?['push','pull','lowerA','recovery','upperA','lowerB']:['push','pull','lowerA','recovery','upperA','lowerB','recovery'];if(m==='mixed')return n===4?['fullA','recovery','fullB','recovery']:Array.from({length:n},(_,i)=>i===0?'fullA':i===2?'fullB':i===4?'fullA':'recovery');return Array.from({length:n},(_,i)=>i%2?'fullB':'fullA')}
 function sessionKind(p,i){
