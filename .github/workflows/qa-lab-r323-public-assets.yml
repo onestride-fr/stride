@@ -1,0 +1,31 @@
+name: Vérifier les fichiers publics Lab 1.92.323
+on:
+  push:
+    branches: [qa/lab-r323-public-assets]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Vérifier trois fichiers publics et la version Démo
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=$(mktemp -d)
+          url=https://onestride-fr.github.io/stride
+          for attempt in 1 2 3 4 5 6 7 8; do
+            verified=true
+            curl -fsSL --connect-timeout 5 --max-time 12 "$url/animation-lab/index.html?lab-verif=r323-$attempt" -o "$d/0" && [ "$(git hash-object "$d/0")" = "4775c6ead0a49a5d1141fabedb0aa7835f4651b1" ] || verified=false
+            curl -fsSL --connect-timeout 5 --max-time 12 "$url/animation-lab/project-coach/progress.json?lab-verif=r323-$attempt" -o "$d/1" && [ "$(git hash-object "$d/1")" = "7da0de06f830e25e0abb7bbf8d8e060d7c52cc3d" ] || verified=false
+            curl -fsSL --connect-timeout 5 --max-time 12 "$url/animation-lab/personalisation-partage/progress-v2.json?lab-verif=r323-$attempt" -o "$d/2" && [ "$(git hash-object "$d/2")" = "f63e8204e6955aebae9f1415cffb9d950c6de27f" ] || verified=false
+            if $verified; then
+              echo '3/3 ressources Lab publiques identiques au candidat Chromium'
+              curl -fsSL --connect-timeout 5 --max-time 10 "$url/demo2/VERSION?lab-verif=r323" | tee "$d/demo"
+              grep -Fxq '1.0.212' "$d/demo"
+              exit 0
+            fi
+            sleep 7
+          done
+          exit 1
