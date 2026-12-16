@@ -1,0 +1,30 @@
+name: QA réglages machine en lecture seule
+on:
+  push:
+    branches: [qa/demo-r252-pure-machine-settings]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 10
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          mkdir stock candidate
+          git archive 42c32b19471301f8c1eae0dba62b503f687a38a8 demo2 animation-lab | tar -xf - -C stock
+          git archive HEAD demo2 animation-lab | tar -xf - -C candidate
+          for build in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$build/demo2"
+            python3 ops/build-stride-lab-cards.py "$build/demo2" "$build/animation-lab"
+          done
+          npm install --prefix /tmp/stride-qa --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          export NODE_PATH=/tmp/stride-qa/node_modules CHROME_BIN="$(command -v google-chrome)"
+          node demo2/tests/coach-machine-settings-read-browser.cjs stock/demo2 stock
+          node demo2/tests/coach-machine-settings-read-browser.cjs candidate/demo2
+          node demo2/tests/coach-cancel-unstarted-workout-browser.cjs candidate/demo2
+          sha256sum candidate/demo2/index.html
