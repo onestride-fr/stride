@@ -33,7 +33,7 @@ jobs:
           sha256sum demo2/index.html
           "$(command -v google-chrome)" --version
           failures=0
-          for gear in ok close early work-quota finish-quota reload venue pain; do
+          for gear in ok close early work-quota finish-quota reload venue pain adjust interrupt; do
             STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python guide-native.py demo2 chest "$gear" >"$gear.log" 2>&1 || { echo "Failed $gear"; tail -25 "$gear.log"; failures=$((failures+1)); continue; }
             grep -E '"mode"|naturalClosures' "$gear.log"
           done
