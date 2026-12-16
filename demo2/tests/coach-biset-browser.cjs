@@ -178,8 +178,9 @@ cases.push(...[
  "route('curl','tri');d.active.once={focus:'muscle'};d.strideResistanceExperience='new';localStorage.setItem(profileKey,JSON.stringify(profiles));render();assert(!el('strideBiset')&&!!el('strideMethodLabel'),'once tempo only');"
 ].map(x=>actions+setup+transfer+x));
 
+const movePartner="route('curl','tri');d.active.plan.splice(1,0,'lateral');d.active.originalPlan=[...d.active.plan];d.active.prescription.lateral={sets:3,reps:'8–12',rest:90,minutes:7};d.active.originalPrescription=structuredClone(d.active.prescription);localStorage.setItem(profileKey,JSON.stringify(profiles));render();choose('super');submit(false);assert(d.active.plan.join()==='tri,curl,lateral'&&strideRestartableSession(d.active),'non adjacent');";
 cases.push(...[
- "route('curl','tri');d.active.plan.splice(1,0,'lateral');d.active.originalPlan=[...d.active.plan];d.active.prescription.lateral={sets:3,reps:'8–12',rest:90,minutes:7};d.active.originalPrescription=structuredClone(d.active.prescription);localStorage.setItem(profileKey,JSON.stringify(profiles));render();choose('super');submit(false);assert(d.active.plan.join()==='tri,curl,lateral'&&strideRestartableSession(d.active),'non adjacent');await strideRestartSessionNow();assert(d.active.plan.join()==='curl,lateral,tri','original order');",
+ movePartner+"await strideRestartSessionNow();assert(d.active.plan.join()==='curl,lateral,tri','original order');",
  "route('curl','tri');d.active.plan.splice(1,0,'bike');d.active.prescription.bike={minutes:5};localStorage.setItem(profileKey,JSON.stringify(profiles));render();assert(!document.querySelector('[data-partner=tri]'),'fixed barrier');",
  "route('curl','tri');choose('super');const disk=structuredClone(profiles);disk.items.test.data.active.s=1;localStorage.setItem(profileKey,JSON.stringify(disk));window.alert=()=>{};el('kg').value=10;el('reps').value=10;el('strideWorkSetAction').click();assert(d.active.logs.length===0&&JSON.parse(localStorage.getItem(profileKey)).items.test.data.active.s===1,'stale tab');",
  "route('curl','tri');for(let i=0;i<5;i++){submit(false);strideFinishExerciseRest(d.active)}choose('drop');submit(false);el('methodKg').value=6;el('methodReps').value=5;el('methodSave').click();assert(volume(d.active)===630&&d.active.i===2,'last exercise');",
@@ -234,6 +235,15 @@ cases.push(...[
  "uneven(2,4);submit(true);strideFinishExerciseRest(d.active);submit(false);strideFinishExerciseRest(d.active);submit(true);strideFinishExerciseRest(d.active);submit(false);assert(d.active.s===2&&d.active.plan[d.active.i]==='tri','B continues');await strideRestartSessionNow(true);assert(d.active.logs.length===2&&d.active.logs.every(z=>z.k==='curl')&&d.active.s===0,'restart asymmetric B');",
  "uneven(2,3);submit(true);d.active.resumeEvents=[{fromGym:gym,toGym:gym}];localStorage.setItem(profileKey,JSON.stringify(profiles));window.alert=()=>{};await strideRestartSessionNow();assert(d.active.logs.length===1,'legacy reopened attempt');"
 ].map(x=>actions+setup+asym+x));
+cases.push(actions+setup+movePartner+transfer+`
+ const a=roundTrip(),row=a.logs[0];
+ assert(row.movedFrom===2&&row.afterIndex===0,'lost move');
+ assert(strideChosenOrder(a).join()==='curl,tri,lateral'&&stridePairRestart(a),'restored order');
+ d.active=a;save();reloadProfile();strideFinishExerciseRest(d.active);submit(false);
+ assert(d.active.logs[1].k==='tri'&&d.active.logs[1].setNumber===1,'B1 after restore');
+ await strideRestartSessionNow();
+ assert(d.active.plan.join()==='curl,lateral,tri'&&!d.active.logs.length,'reset after restore');
+`);
 const suite=cases.map((test,i)=>'{\n'+(i===1?fixture.replace('sets=3','sets=2'):fixture)+test+'\n}').join('\n');
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'stride-biset-'));
 const file=path.join(root,'tmp-biset-'+process.pid+'.html');

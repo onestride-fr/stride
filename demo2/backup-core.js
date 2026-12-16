@@ -26,6 +26,13 @@ function methodLog(row,fields){
  if(['A','B'].includes(row.biset)){
   out.biset=row.biset;
   if(typeof row.partner==='string'&&exerciseKey.test(row.partner))out.partner=row.partner;
+  // Chapter 16: only A can move its partner. Preserve both indices or neither.
+  const {afterIndex,movedFrom}=row;
+  if(row.biset==='A'&&out.partner&&Number.isSafeInteger(afterIndex)&&afterIndex>=0&&
+     Number.isSafeInteger(movedFrom)&&movedFrom>afterIndex+1&&movedFrom<80){
+   out.afterIndex=afterIndex;
+   out.movedFrom=movedFrom;
+  }
  }
  const s=row.segment;
  if(plain(s)&&Number.isFinite(s.kg)&&s.kg>0&&Number.isInteger(s.reps)&&s.reps>0&&s.reps<=50&&
