@@ -36,15 +36,16 @@ change("const strideLowerOptions={qaColdCeil,", "const strideLowerOptions={strid
 change(" const shortSummary=strideProgramShortTrainingLabel(spec,target);"," const shortSummary=strideProgramShortTrainingLabel(spec,target);\n const normalOption=!future&&strideQaOrdinaryChoice(spec,target,p);")
 change("+consolidationNote+(!future?strideNextProgression(p,spec):'')", "+(normalOption?'<p data-stride-normal-program-choice>Avant de démarrer, tu peux choisir la séance du programme · ≈ '+Math.round(strideEstimateTarget(normalOption,target).planned)+' min.</p>':'')+consolidationNote+(!future?strideNextProgression(p,spec):'')")
 change("const choice=spec.trainingChoice,rec=", "const ordinary=spec.strideNormalChoice,choice=spec.trainingChoice,rec=")
-change("+(spec.reason==='restriction'&&!strideJunior()", "+(ordinary?'<p data-stride-ordinary-option>Le volume récent ou la récupération donnent un conseil, pas un délai d’attente.</p><button type=\"button\" data-stride-ordinary-launch>Faire la séance du programme · ≈ '+ordinary.minutes+' min</button>':'')+(spec.reason==='restriction'&&!strideJunior()")
-change(" if(spec.confirmedRollingVolume&&d.program)strideRecheckVolumeBinding", " if(ordinary){const apply=dlg.querySelector('[data-stride-ordinary-launch]');apply.onclick=()=>{dlg.remove();start('ordinary',partialChoice,ordinary.stamp);};}\n if(spec.confirmedRollingVolume&&d.program)strideRecheckVolumeBinding")
+change("+(spec.reason==='restriction'&&!strideJunior()", "+(ordinary?.shortStamp?'<button type=\"button\" data-stride-ordinary-short>Faire la version courte · ≈ '+ordinary.shortMinutes+' min</button>':'')+(ordinary?'<p data-stride-ordinary-option>Le volume récent ou la récupération donnent un conseil, pas un délai d’attente.</p><button type=\"button\" data-stride-ordinary-launch>Faire la séance du programme · ≈ '+ordinary.minutes+' min</button>':'')+(spec.reason==='restriction'&&!strideJunior()")
+change(" if(spec.confirmedRollingVolume&&d.program)strideRecheckVolumeBinding", " if(ordinary){const apply=dlg.querySelector('[data-stride-ordinary-launch]');apply.onclick=()=>{dlg.remove();start('ordinary',partialChoice,ordinary.stamp);};const short=dlg.querySelector('[data-stride-ordinary-short]');if(short)short.onclick=()=>{dlg.remove();start('ordinary-short',partialChoice,ordinary.shortStamp);};}\n if(spec.confirmedRollingVolume&&d.program)strideRecheckVolumeBinding")
 change("const choice=allowRecovery==='priority_independent'?null:strideTrainingChoice(prescription,mins,planning);", """const ordinary=allowRecovery==='priority_independent'?null:strideQaOrdinaryChoice(prescription,mins,planning);
 const choice=allowRecovery==='priority_independent'?null:strideTrainingChoice(prescription,mins,planning);
-if(ordinary&&(!allowRecovery||allowRecovery==='ordinary')){
- const stamp=strideQaOrdinaryStamp(ordinary,planning,mins),menu={...prescription,trainingChoice:choice||(!prescription.supplemental&&prescription.valid?prescription:null),strideNormalChoice:{stamp,minutes:Math.round(strideEstimateTarget(ordinary,mins).planned)}};
- if(allowRecovery!=='ordinary'||priorityExpectation!==stamp)return showLaunchAdvice(menu,decision);
- prescription=ordinary;allowRecovery='ordinary-accepted';
-}else if(allowRecovery==='ordinary')return showLaunchAdvice(prescription,decision);
+if(ordinary&&(!allowRecovery||['ordinary','ordinary-short'].includes(allowRecovery))){
+ const stamp=strideQaOrdinaryStamp(ordinary,planning,mins),menu={...prescription,trainingChoice:choice,strideNormalChoice:{stamp,minutes:Math.round(strideEstimateTarget(ordinary,mins).planned),shortStamp:prescription.valid?strideQaOrdinaryStamp(prescription,planning,mins):null,shortMinutes:prescription.valid?Math.round(strideEstimateTarget(prescription,mins).planned):0}};
+ if(allowRecovery==='ordinary-short'&&menu.strideNormalChoice.shortStamp===priorityExpectation){allowRecovery='ordinary-accepted';}
+ else if(allowRecovery==='ordinary'&&priorityExpectation===stamp){prescription=ordinary;allowRecovery='ordinary-accepted';}
+ else return showLaunchAdvice(menu,decision);
+}else if(['ordinary','ordinary-short'].includes(allowRecovery))return showLaunchAdvice(prescription,decision);
 """)
 # The stock advice condition must not open the same modal again after acceptance.
 change("}else if(choice){showLaunchAdvice({...prescription,trainingChoice:choice},decision);return}","}else if(choice&&allowRecovery!=='ordinary-accepted'){showLaunchAdvice({...prescription,trainingChoice:choice},decision);return}")
