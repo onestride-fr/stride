@@ -31,7 +31,7 @@ try{for(const mode of ['between','within','unsafe','wide','subset','stale']){
   if(mode==='unsafe')d.active.logs.at(-1).feel='pain';
   localStorage.setItem(profileKey,JSON.stringify(profiles));localStorage.setItem(gymKey,JSON.stringify(gyms));
   show('train');let outcome={};const rows=strideRestProgramCandidates(d.active,Date.now(),outcome);
-  return {lumbar,legExt,anchor,m,cap,done,n,outcome,rows:rows.map(r=>({k:r.k,sets:r.sets,credits:muscleCredits(r.k)})),active:JSON.stringify(d.active),minutes:d.active.mins,rest:d.active.rest,history:JSON.stringify(d.history),plan:[...plan],program:JSON.stringify(d.program)};
+  return {lumbar,legExt,anchor,m,cap,done,n,outcome,rows:rows.map(r=>({k:r.k,sets:r.sets,reps:r.reps,rest:r.rest,minutes:r.minutes,credits:muscleCredits(r.k)})),active:JSON.stringify(d.active),minutes:d.active.mins,rest:d.active.rest,history:JSON.stringify(d.history),plan:[...plan],program:JSON.stringify(d.program)};
  },mode);
  console.log(JSON.stringify({fixture:mode,keys:seed.rows.map(r=>r.k),outcome:seed.outcome,anchor:seed.anchor,m:seed.m,n:seed.n}));
  const fixed=process.argv.includes('fixed'), button=pg.getByRole('button',{name:/Ajouter un exercice/}), dlg=pg.locator('#strideRestInsert');
@@ -64,9 +64,10 @@ try{for(const mode of ['between','within','unsafe','wide','subset','stale']){
    assert.equal(await pg.evaluate(()=>JSON.stringify(d.active)),seed.active);
   }else{
    await dlg.waitFor({state:'detached'});
-   const now=await pg.evaluate(()=>({plan:d.active.plan,rest:d.active.rest,history:JSON.stringify(d.history),program:JSON.stringify(d.program),minutes:d.active.mins,disk:JSON.parse(localStorage.getItem(profileKey)).items.fixture.data.active.plan}));
+   const now=await pg.evaluate(()=>({plan:d.active.plan,rest:d.active.rest,history:JSON.stringify(d.history),program:JSON.stringify(d.program),minutes:d.active.mins,doses:d.active.prescription,disk:JSON.parse(localStorage.getItem(profileKey)).items.fixture.data.active.plan}));
    const at=['within','wide','subset','stale'].includes(mode)?1:3;
    assert.deepEqual(now.plan,[...seed.plan.slice(0,at),...picked,...seed.plan.slice(at)]);
+   for(const k of picked){const expected=seed.rows.find(r=>r.k===k);for(const field of ['sets','rest','reps','minutes'])assert.deepEqual(now.doses[k][field],expected[field]);}
    assert.deepEqual([now.plan,now.rest,now.history,now.program,now.minutes],[now.disk,seed.rest,seed.history,seed.program,seed.minutes]);
   }
  }
