@@ -59,4 +59,26 @@ try{
  const relaunched=await page.evaluate(()=>({start:d.active.start,number:d.active.sessionNumber,logs:d.active.logs.length,completed:d.program.completed,history:JSON.stringify(d.history)}));
  assert(relaunched.start>=launchAfter);assert.equal(relaunched.number,2);assert.equal(relaunched.completed,1);assert.equal(relaunched.logs,0);assert.equal(relaunched.history,snap.history);
  console.log(JSON.stringify({nativeFlow:true,dismissalRollbackOnQuota:true,noWorkoutLost:true,staleSameProfileExportBlocked:true,completed:relaunched.completed,number:relaunched.number,historyUnchanged:true,freshStart:true}));
+
+ const original=await page.evaluate(()=>{const a=d.active,k=a.plan.find(key=>!strideUsesEffortClock(key))||a.plan[0];a.i=Math.min(1,a.plan.length-1);a.s=0;a.rest=0;a.logs=[{k,kg:20,reps:9,status:'complete',feel:'normal',date:Date.now()}];persistProfiles();show('train');return JSON.stringify(a);});
+ for(const [issue,opts] of Object.entries({shared:{shared:true},injury:{logs:[{k:snap.active.plan[0],kg:0,reps:0,status:'partial',feel:'pain'}]},timer:{cardioTimer:{start:Date.now()-60000,end:Date.now()-1000}}})){
+  await page.evaluate(({original,opts})=>{d.active={...JSON.parse(original),...opts};persistProfiles();show('train');},{original,opts});
+  await page.evaluate(()=>strideRestartSessionNow());assert.equal(await page.evaluate(()=>d.active.start),relaunched.start,issue);
+ }
+ const preRestart=await page.evaluate(original=>{d.active=JSON.parse(original);persistProfiles();show('train');return {program:JSON.stringify(d.program),history:JSON.stringify(d.history)};},original);
+ await page.getByRole('button',{name:'Options de la séance'}).click();
+ const restart=page.getByRole('button',{name:'Recommencer la séance'});
+ accept=false;await restart.click();assert.match(dialogs.at(-1),/1 série/);assert.equal(await page.evaluate(()=>JSON.stringify(d.active)),original);
+ accept=true;const t=Date.now();await restart.click();
+ const state=await page.evaluate(original=>{
+  const older=JSON.parse(original),data={...d,active:older},m={...data,active:{...older,logs:[...older.logs,{k:older.plan[0],status:'complete',reps:11}]}}
+  return {start:d.active.start,number:d.active.sessionNumber,i:d.active.i,s:d.active.s,logs:d.active.logs.length,
+   plan:JSON.stringify(d.active.plan),rx:JSON.stringify(d.active.prescription),program:JSON.stringify(d.program),history:JSON.stringify(d.history),
+   sameOld:strideFilterDismissedStarts(data,d).active,newerWork:strideFilterDismissedStarts(m,d).active?.logs.length};
+ },original);
+ assert(state.start>=t);assert.equal(state.number,2);assert.equal(state.i,0);assert.equal(state.s,0);assert.equal(state.logs,0);
+ assert.equal(state.plan,JSON.stringify(JSON.parse(original).plan));assert.equal(state.rx,JSON.stringify(JSON.parse(original).prescription));
+ assert.equal(state.program,preRestart.program);assert.equal(state.history,preRestart.history);assert.equal(state.sameOld,null);assert.equal(state.newerWork,2);
+ console.log(JSON.stringify({sameWorkoutRestart:true,actualWarningBeforeReset:true,painSharedTimerRefused:true,olderExactAttemptFiltered:true,newerWorkPreserved:true,newStart:true,planAndHistoryByteIdentical:true}));
+
 }finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
