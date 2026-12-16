@@ -12,10 +12,9 @@ const oldCache=workerCache(previous),newCache=workerCache(release);
 assert.notEqual(oldCache,newCache);
 assert.match(oldCache,/1\.0\.193-r246/);assert.match(newCache,/1\.0\.194-r247/);
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
-let serving=previous, originOffline=false, offlineNav=0;const attempts=[];
+let serving=previous;const attempts=[],sockets=new Set();
 const server=http.createServer((req,res)=>{
  let u=new URL(req.url,'http://127.0.0.1'),buf;
- if(originOffline){if(u.pathname==='/')offlineNav++;req.socket.destroy();return;}
  if(req.method!=='GET')return res.writeHead(405).end();
  const file=path.resolve(serving,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''));
  if(!file.startsWith(serving+path.sep))return res.writeHead(400).end();
@@ -23,11 +22,12 @@ const server=http.createServer((req,res)=>{
  if(u.pathname==='/sw.js')attempts.push(serving===release?'r247':'r246');
  res.setHeader('content-type',types[path.extname(file)]||'application/octet-stream');res.setHeader('cache-control','no-store');res.end(buf);
 });
+server.on('connection',socket=>{sockets.add(socket);socket.once('close',()=>sockets.delete(socket));});
 (async()=>{let b;await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';
 try{
  b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
  const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'fr-FR'});
- await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+ await ctx.route(url=>!url.href.startsWith(base),r=>r.abort());
  const p=await ctx.newPage();const cdp=await ctx.newCDPSession(p);await cdp.send('Network.enable');await cdp.send('Network.clearBrowserCache');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});await p.goto(base,{waitUntil:'domcontentloaded'});
  await p.evaluate(()=>navigator.serviceWorker.register('./sw.js'));
  await p.waitForFunction(async expected=>!!navigator.serviceWorker.controller&&(await caches.keys()).includes(expected),oldCache);
@@ -71,14 +71,17 @@ try{
  },newCache);
  assert(info.controlled&&info.cacheHasNewCss&&info.servedCss,JSON.stringify(info));assert(attempts.includes('r246')&&attempts.includes('r247'));
  const expectedHtml=crypto.createHash('sha256').update(fs.readFileSync(path.join(release,'index.html'))).digest('hex');for(const [k,sha] of Object.entries(info.cachedHtml))assert.equal(sha,expectedHtml,'precache '+k);
- originOffline=true;
- const nav=await p.reload({waitUntil:'domcontentloaded'});
- assert(nav?.fromServiceWorker(),'Offline reload must come from registered worker');assert(offlineNav>0,'Offline reload must physically hit the blocked origin socket');
+ await new Promise(resolve=>{server.close(resolve);for(const s of sockets)s.destroy();});
+ const failure=await new Promise((resolve,reject)=>{const check=http.get(base,res=>{res.resume();reject(Error('Origin is still reachable'));});check.on('error',e=>resolve(e.code));});
+ assert.equal(failure,'ECONNREFUSED','Loopback listener must be truly offline');
+ const trace=[];cdp.on('Network.loadingFailed',e=>trace.push(e.errorText));
+ let nav;try{nav=await p.reload({waitUntil:'commit',timeout:20000});}catch(e){throw Error('No offline navigation commit: '+JSON.stringify({trace,info}),{cause:e});}
+ assert(nav?.fromServiceWorker(),'Offline reload must come from registered worker');
  assert.equal(crypto.createHash('sha256').update(await nav.body()).digest('hex'),expectedHtml,'offline navigation HTML');
- assert.equal(await p.locator('meta[name=application-version]').getAttribute('content'),'1.0.194');
+ await p.waitForFunction(()=>document.querySelector('meta[name=application-version]')?.content==='1.0.194'&&typeof show==='function'&&typeof d==='object'&&!!d.active,undefined,{timeout:20000});
  const offline=await p.evaluate(()=>{show('train');return JSON.stringify({active:d.active,program:d.program,history:d.history});});
  assert.equal(offline,before);
  assert(await p.locator('.stride-rest-action-tiles').isVisible());
  for(const [name,actual] of Object.entries(info.hash))assert.equal(actual,crypto.createHash('sha256').update(fs.readFileSync(path.join(release,name.split('?')[0]))).digest('hex'),name);
- console.log(JSON.stringify({upgrade:'1.0.193 r246 -> 1.0.194 r247',activeAndDeadlineUnchanged:true,offlineReload:true,...info}));
+ console.log(JSON.stringify({upgrade:'1.0.193 r246 -> 1.0.194 r247',activeAndDeadlineUnchanged:true,offlineReload:true,loopbackProbe:failure,...info}));
 }finally{await b?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
