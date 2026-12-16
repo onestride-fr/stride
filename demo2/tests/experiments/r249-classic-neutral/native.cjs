@@ -42,7 +42,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const ev=async expression=>{const out=await ask('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(out.exceptionDetails)throw Error(out.exceptionDetails.exception?.description||out.exceptionDetails.text);return out.result.value;};
   await ask('Page.enable');await ask('Runtime.enable');await ask('Network.enable');
   await ask('Network.setBlockedURLs',{urls:['https://*','http://github*','http://localhost*']});
-  await ask('Page.addScriptToEvaluateOnNewDocument',{source:"navigator.serviceWorker?.register&&(window.qaNativeRegister=navigator.serviceWorker.register.bind(navigator.serviceWorker),navigator.serviceWorker.register=()=>Promise.resolve());window.alert=(message)=>{throw Error('Unexpected alert: '+message)};"});
+  await ask('Page.addScriptToEvaluateOnNewDocument',{source:"navigator.serviceWorker?.register&&(window.qaNativeRegister=navigator.serviceWorker.register.bind(navigator.serviceWorker),navigator.serviceWorker.register=()=>Promise.resolve());window.alert=(message)=>{window.qaAlert=String(message)};"});
   await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await ask('Page.navigate',{url:'http://127.0.0.1:'+server.address().port});
   let ready=false;
@@ -54,13 +54,19 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   servingRoot=runStock;
   await ask('Page.navigate',{url:origin+'?stock'});
   await wait("typeof strideCanResume==='function'");
-  const seed=async ({tag,ago=0}={})=>await ev('('+function(tag,ago){
+  const seed=async ({tag,ago=0,kind='exact'}={})=>await ev('('+function(tag,ago,kind){
    const gym='Salle fictive',now=Date.now(),end=now-ago*86400000-60000,start=end-900000,plan=['dbpress','dbrow'],dose={sets:3,reps:'8–12',rest:75,minutes:6},prescription={dbpress:dose,dbrow:{...dose}};
    const h={programId:'test-cycle',sessionNumber:1,sessionKind:'upperA',gym,start,end,partial:true,stoppedAt:end,closureKind:'interrupted',plan,originalPlan:[...plan],prescription,originalPrescription:structuredClone(prescription),i:0,s:1,mins:45,coachRevision:strideCoachRevision,skips:[],logs:[{k:'dbpress',gym,kg:15,reps:10,setNumber:1,status:'complete',feel:'normal',date:start+30000}],skipEvents:[{reason:tag==='pain'?'pain':'restriction',healthReview:tag,date:end}]};
+   if(kind==='classic')h.skipEvents=[];
+   if(kind==='extra')h.skipEvents[0].note='not a permitted field';
+   if(kind==='string-date')h.skipEvents[0].date=String(end);
+   if(kind==='wrong-time')h.skipEvents[0].date=end-1;
+   if(kind==='wrong-shape')h.skipEvents[0]=[h.skipEvents[0]];
+   if(kind==='mixed-pain')h.skipEvents=[{...h.skipEvents[0],date:'bad'},{reason:'pain',date:end}];
    d={...d,name:'QA fictif',history:[h],active:null,gym,coachScreen:'none',birthDate:'1990-01-01',level:'regular',strideGymConfirmed:true,strideGoalsConfirmed:true,health:[],readiness:[],settings:{},program:{id:h.programId,completed:0,weeks:4,total:8,frequency:2,focus:'upper',started:start,sessions:[],changes:[]}};
    profiles={current:'qa',items:{qa:{name:d.name,data:d}}};gyms={[gym]:{present:plan,absent:[]}};gymQueue=[];
    save();show('history');return JSON.stringify(h);
-  }.toString()+')('+JSON.stringify(tag||'')+','+ago+')');
+  }.toString()+')('+JSON.stringify(tag||'')+','+ago+','+JSON.stringify(kind)+')');
   async function journal(){
    await ev("show('history')");
    await ev("document.querySelector('[onclick=\"sessionDetail(0)\"]').click()");
@@ -82,7 +88,13 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   for(const [tag,ago,eligible] of [['health_review_required_v1',0,false],['',2,true],['invalid',2,true],['pain',2,false]]){
    await seed({tag,ago});assert.equal((await journal()).button,eligible,tag+' / '+ago);
   }
+  for(const kind of ['classic','extra','string-date','wrong-time','wrong-shape','mixed-pain']){
+   await seed({tag:'health_review_required_v1',ago:2,kind});
+   assert.equal((await journal()).button,kind!=='mixed-pain',kind);
+  }
   await seed({tag:'health_review_required_v1',ago:2});
+  const stale=await ev("(()=>{const before=JSON.stringify(profiles);reopenSession(0);return {same:before===JSON.stringify(profiles),notice:window.qaAlert,active:!!d.active}})()");
+  assert(stale.same&&!stale.active&&/sécurité/.test(stale.notice),JSON.stringify(stale));
   await swap(runStock,'r249-catalogue-5');
   assert((await journal()).button,'unsafe exact-stock rollback must be explicitly identified');
   await swap(root,'compat-r249-local-only');assert(!(await journal()).button);

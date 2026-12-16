@@ -1,7 +1,7 @@
 name: QA r249 lecteur classique
 on:
   push:
-    branches: ['coach/qa-r249-classic-neutral']
+    branches: ['coach/qa-r249-classic-strict']
 permissions:
   contents: read
 jobs:

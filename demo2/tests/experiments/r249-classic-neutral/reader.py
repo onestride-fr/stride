@@ -14,8 +14,13 @@ def compatible_source(s):
     anchor='function strideInterruptedForHealth(a){\n'
     s=replace(s,anchor,
       """function strideHasDurableReview(a){
- return (Array.isArray(a?.skipEvents)?a.skipEvents:[]).some(z=>z?.reason==='restriction'&&
-  z.healthReview==='health_review_required_v1'&&Number.isSafeInteger(z.date)&&z.date>0);
+ if(a?.partial!==true||!Number.isSafeInteger(a.start)||a.start<=0||
+    !Number.isSafeInteger(a.stoppedAt)||a.stoppedAt<a.start||
+    (a.end!=null&&(!Number.isSafeInteger(a.end)||a.end<a.stoppedAt)))return false;
+ return (Array.isArray(a.skipEvents)?a.skipEvents:[]).some(z=>
+  z!==null&&typeof z==='object'&&!Array.isArray(z)&&Object.keys(z).length===3&&
+  ['reason','healthReview','date'].every(k=>Object.hasOwn(z,k))&&z.reason==='restriction'&&
+  z.healthReview==='health_review_required_v1'&&z.date===a.stoppedAt);
 }
 function strideInterruptedForHealth(a){
  if(strideHasDurableReview(a))return true;
