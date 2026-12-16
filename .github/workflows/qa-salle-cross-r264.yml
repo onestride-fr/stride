@@ -34,13 +34,18 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           cp demo2/sw.js /tmp/sw-before-catalogue.js
+          cp demo2/index.html /tmp/index-before-catalogue.html
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           mv /tmp/sw-before-catalogue.js demo2/sw.js
+          mv /tmp/index-before-catalogue.html demo2/index.html
+          git hash-object demo2/index.html demo2/sw.js
+          test "$(git hash-object demo2/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
           test "$(git hash-object demo2/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
           .venv/bin/python "$A/native.py" demo2 "$FOCUS" 0 2 "$EQUIP" 90 | tee /tmp/stock.jsonl
           base64 -d "$A/composition.patch.gz.b64" | gzip -dc > /tmp/coach.patch
           git apply --check /tmp/coach.patch
           git apply /tmp/coach.patch
+          git hash-object demo2/index.html demo2/sw.js
           test "$(git hash-object demo2/index.html)" = 73a19b671c10c96f36548e01aab30aae6b22f84f
           test "$(git hash-object demo2/sw.js)" = a72562ddce773ec2f40efa1bafba61906f6bdf16
           curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/de8bdf055da6dce2f996e7ad7f1406dfef298cf1/demo2/stride-coach-resistance-experience.js" -o demo2/stride-coach-resistance-experience.js
