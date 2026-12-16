@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [box-press-presumed, box-short, box-presumed, box-knee-restricted]
+        case: [box-press-presumed, box-short, box-presumed, box-knee-restricted, glute3-advanced]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
@@ -17,6 +17,10 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          git fetch --no-tags --depth=1 origin "$BASE"
+          mkdir -p /tmp/fb-stock
+          git archive "$BASE" demo2 | tar -xf - -C /tmp/fb-stock
           cp demo2/index.html /tmp/exact.html
           cp demo2/sw.js /tmp/exact-sw.js
           python3 ops/build-stride-demo-catalogue.py demo2
@@ -30,4 +34,5 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/salle-ch15-family-balance-r265/matrix.py demo2 "$CASE" 2
+          .venv/bin/python ops/qa/salle-ch15-family-balance-r265/matrix.py /tmp/fb-stock/demo2 "$CASE" 2 | tee /tmp/fb-before.jsonl
+          .venv/bin/python ops/qa/salle-ch15-family-balance-r265/matrix.py demo2 "$CASE" 2 | tee /tmp/fb-after.jsonl

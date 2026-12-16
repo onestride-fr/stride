@@ -3331,6 +3331,30 @@ function doseCost(n,rest){return Math.ceil(1.5+n*.75+n*rest/60)}
 // Complementary movements are only chosen from the focus of the current
 // session and from the actual inventory; the series allocator still enforces
 // weekly and session limits using the existing muscle credits.
+function strideStepUpForPresumedLeg(p,kind,mins,now,opts,factor,tired,ext,ready,event,plan,details,remaining,allocate){
+ const gym=gymName(),inventory=gyms[gym],k='stepup',old=details.leg;
+ if(!p?.id||kind!=='lowerB'||p.focus!=='glutes'||p.frequency!==3||!p.secondary?.includes('upper')||
+    p.secondary.some(x=>!['upper','balanced','maintenance'].includes(x))||mins<75||
+    strideAtHome()||strideJunior()||!(strideAge()>=18)||d.level!=='advanced'||d.strideResistanceExperience!=='familiar'||
+    d.active||d.strideGymConfirmed!==true||!inventory||inventory.archived||p.gym&&p.gym!==gym||
+    p.onceKind||p.trial||p.stridePendingLayout||strideProgramLayout(p)||
+    opts.forceCheck||opts.chooseTraining||opts.curlShadow||factor!==1||tired||ext.hard||ext.muscles.size||
+    ready.factor!==1||event.stage!=='none'||hardFatigue(now)||strideRecentHealthSignal(now)||
+    !coachScreenAllows(d.coachScreen)||d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||
+    !old||old.sets<2||old.strideForceRole||old.strengthPhase||old.techniqueIntro||old.techniqueHandoff||
+    plan.includes(k)||!plan.includes('hip')||exercisePresent('leg')||!inventory.present?.includes('eq_box')||
+    !exercisePresent(k)||!safeAvailable(k)||!strideMannequinEntry(k)?.images?.length||
+    ['hack','belt','kbgoblet','smithsquat'].some(x=>exercisePresent(x)&&safeAvailable(x))||
+    (d.history||[]).some(h=>h?.gym===gym&&Array.isArray(h.logs)&&h.logs.some(z=>z?.k==='leg'&&
+      (z.gym||h.gym)===gym&&z.status==='complete'&&z.reps>0)))return null;
+ // Reuse the ordinary unilateral work/rest, with at most the source series.
+ // Same muscle credits and no increase in series, so no freed time is re-spent.
+ const row=allocate([k],{[k]:Math.min(2,old.sets)}).find(x=>x.k===k);
+ if(!row||row.sets!==2||!/par c[oô]t[eé]$/i.test(row.reps)||row.minutes>old.minutes+remaining||
+    JSON.stringify(muscleCredits(k))!==JSON.stringify(muscleCredits('leg')))return null;
+ return row;
+}
+
 function strideDurationComplements(kind){
  const upper=['incline','pullover','lateral','rear','pec','curl','tri','pal','dead'];
  const lower=['legext','lyingham','calf','abduct','adduct','kick','dead','pal'];
@@ -4652,6 +4676,15 @@ if(strideSportCoreSlot(p,kind,mins)&&factor===1&&event.stage==='none'&&ready.fac
   const finalCardio=plan.findLastIndex((k,i)=>i>0&&isTimed(k));
   if(finalCardio>0){plan.pop();plan.splice(finalCardio,0,key);}
  }
+}
+const boxComplement=strideStepUpForPresumedLeg(p,kind,mins,now,opts,factor,tired,ext,ready,event,plan,details,remaining,allocateStrideLower);
+if(boxComplement){
+ const old=details.leg,{k,sets,reps,rest,minutes}=boxComplement;
+ plan[plan.indexOf('leg')]=k;
+ delete details.leg;
+ details[k]={sets,reps,rest,minutes,intensity:'Commence sans charge, avec une box basse et stable.'};
+ remaining+=old.minutes-minutes;
+ warnings.push('La presse à cuisses n’est pas confirmée dans cette salle. La box basse confirmée permet de travailler une jambe à la fois ; le hip thrust et les autres exercices sont conservés.');
 }
 if(remaining>=8)warnings.push('La séance prévue est plus courte que le temps choisi.');
 if(protectRecent&&plan.some(k=>Object.keys(muscleCredits(k)).some(g=>recent.has(g))))warnings.push('Cette séance tient compte de l’activité extérieure ou de l’épreuve enregistrée.');if(chooseTraining)warnings.push('Tu as choisi le renforcement malgré le conseil de récupération. Volume supplémentaire limité ; garde une marge confortable et arrête si douleur, malaise ou fatigue inhabituelle.');
