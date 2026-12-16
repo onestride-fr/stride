@@ -139,7 +139,7 @@ try:
      page.locator('#kg').fill('18');page.locator('#reps').fill('9');page.locator('#strideWorkSetAction').click()
    assert page.evaluate("d.active.plan[d.active.i]")==key
    page.locator('button[onclick="strideOpenMovementGuide()"]').click()
-   guide=page.locator('#techdialog[open] .techcoach p').inner_text()
+   guide=page.locator('#techdialog[open] .techcoach p').first.inner_text()
    exact=page.evaluate('k=>strideNormalTechniqueCue(k)',key)
    assert (exact in guide)==evidence['guide'],(case,guide,exact)
    page.keyboard.press('Escape')
