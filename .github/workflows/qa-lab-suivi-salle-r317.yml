@@ -86,3 +86,5 @@ jobs:
           done
           sed -i "s|http://127.0.0.1:8765|https://onestride-fr.github.io/stride|" qa-lab.cjs
           LAB_CHROME="$(command -v google-chrome)" node qa-lab.cjs
+
+# Recette privée de branche ; ne pas intégrer ce workflow au produit.
