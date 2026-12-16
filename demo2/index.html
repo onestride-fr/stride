@@ -6445,6 +6445,43 @@ function strideHomeMuscleRole(p,i,mode){
  return {region,primary,opposite,variant:weekly.slice(0,slot).filter(k=>k===region).length%2,
    focus:region===primary?p.focus:secondaryGoal|| (region==='upper'?'upper':'legs'),secondaryGoal,both:p.frequency===1,core:secondary.includes('core')};
 }
+// New equipment alone is not proof that the athlete should lose an established wall-push reference.
+// The next horizontal-push pattern is independent and can remain on the second upper slot only.
+function strideHomeKeepWallPush(p,role,now,options){
+ if(!p||!role||p.id!==d.program?.id||p.trial||p.onceKind||p.stridePendingLayout||
+    ![2,3].includes(p.frequency)||p.focus!=='chest'||role.focus!=='chest'||role.region!=='upper'||
+    !(p.secondary||[]).length||(p.secondary||[]).some(k=>!['balanced','maintenance','legs','glutes'].includes(k))||
+    !['regular','beginner','advanced'].includes(d.level)||!strideHomeInventoryReady(d)||
+    d.active||p.closed||p.gym&&p.gym!==gymName()||!options.safe||
+    !strideGear('trx')||safeAvailable('dbpress')||!safeAvailable('strideWallPush')||!safeAvailable('trxpress')||
+    !strideMannequinEntry('strideWallPush')?.images?.length||!strideMannequinEntry('trxpress')?.images?.length)return false;
+ const venue=gymName(),after=Math.max(Number(p.started)||0, Number(p.strideVolumeGoalChangedAt)||0,now-42*86400000);
+ const recent=(d.history||[]).filter(h=>h?.gym===venue&&(!h.originalGym||h.originalGym===venue)&&
+    Number.isFinite(h.end)&&h.end>=after&&h.end<now&&
+    (h.originalPlan?.includes('strideWallPush')||h.originalPlan?.includes('trxpress')||
+     h.logs?.some(z=>['strideWallPush','trxpress'].includes(z?.k))));
+ const clean=(h,k)=>{
+  if(h.closureKind!=='finished'||h.partial||h.shortened||h.feedback?.stopReason||h.supplemental||h.isSharedWorkout||
+     h.strideRestInserted?.includes(k)||!h.originalPlan?.includes(k)||strideHistoryHealthSignal(h)||
+     h.resumeEvents?.some(e=>e.fromGym!==venue||e.toGym!==venue)||
+     !['easy','normal'].includes(h.feedback?.difficulty))return false;
+  const dose=h.originalPrescription?.[k],sets=dose?.sets,rows=h.logs?.filter(z=>z.k===k)||[];
+  const floor=Number(/^(\d+)/.exec(String(dose?.reps||''))?.[1])||0;
+  return Number.isInteger(sets)&&sets>=2&&floor>=6&&rows.length===sets&&
+    new Set(rows.map(z=>z.setNumber)).size===sets&&
+    rows.every(z=>z.gym===venue&&z.status==='complete'&&Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=sets&&
+      z.kg===0&&Number.isInteger(z.reps)&&z.reps>=floor&&['easy','normal'].includes(z.feel));
+ };
+ const used=(h,k)=>h.originalPlan?.includes(k)||h.logs?.some(z=>z.k===k);
+ const days=rows=>new Set(rows.map(h=>localDay(h.end))).size;
+ const planned=recent.filter(h=>h.programId===p.id&&!h.once);
+ // A previous TRX-first programme is not retrospectively made into a wall programme.
+ const primary=planned.filter(h=>Number.isInteger(h.sessionNumber)&&h.sessionNumber>0&&(h.sessionNumber-1)%p.frequency===0);
+ if(primary.some(h=>used(h,'trxpress'))||days(primary.filter(h=>clean(h,'strideWallPush')))<2)return false;
+ const attempts=recent.filter(h=>used(h,'trxpress')).sort((a,b)=>b.end-a.end).slice(0,2);
+ const trxKnown=days(attempts.filter(h=>clean(h,'trxpress')))===2;
+ return role.variant===0||!trxKnown;
+}
 function strideHomeMuscleRolePool(role,candidates){
  if(!role||role.region==='recovery')return candidates;
  const any=keys=>keys.find(k=>candidates.includes(k)&&safeAvailable(k));
@@ -6632,8 +6669,12 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
    Object.entries(muscleCredits(k)).every(([m,v])=>goalCap(p,m)-(homeStrengthCounts[m]||0)>=2*v)
   ):'';
  if(homeStrengthAnchor)pool=[...new Set([homeStrengthAnchor,...pool])];
+ let keepWallPush=false;
  if(homeRole&&homeRole.region!=='recovery'){
-  pool=strideHomeMuscleRolePool(homeRole,[...new Set([...pool,...pools.legs,...pools.glutes,...pools.upper,...pools.core])]);
+  const candidates=[...new Set([...pool,...pools.legs,...pools.glutes,...pools.upper,...pools.core])];
+  keepWallPush=mode==='classic'&&strideHomeKeepWallPush(p,homeRole,now,{safe:strengthContext&&!opts.classicOnly&&
+   !strideRecentHealthSignal(now)&&coachScreenAllows(d.coachScreen)&&target>=30});
+  pool=strideHomeMuscleRolePool(homeRole,candidates);
  }
  homeCompatible=pool.some(safeAvailable);
  const homeCardio=kind==='cardio'?pool.filter(k=>isTimed(k)&&safeAvailable(k)):[];
@@ -6669,6 +6710,13 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
   }
  }
  for(const row of strideSeriesBudget(p,pool,now,{strideOrdinaryVolume:ordinaryVolume?strideQaOrdinaryVolumeToken:null,home:true,homeFull:!!homeRole?.full,homeSpecialization:homeRole?.single?homeRole.exposures:0,counts:homeRole?weeklyCounts(now,true):undefined,recent:homeRecent,factor:homeFactor,protectRecent:external.hard||tired,chooseTraining,homeStrengthAnchor,budget:remaining-reserve,maxExercises:Math.max(0,8-plan.length)})){
+  if(keepWallPush&&row.k==='trxpress'&&row.reps===E.strideWallPush?.[2]&&
+     movementPatterns.strideWallPush===movementPatterns.trxpress&&
+     JSON.stringify(muscleCredits('strideWallPush'))===JSON.stringify(muscleCredits('trxpress'))&&
+     !row.homeStrengthAnchor&&!plan.includes('strideWallPush')&&
+     add('strideWallPush',row.minutes,row.sets,row.reps)){
+   continue;
+  }
   if(row.k==='plank'){
    const seconds=d.level==='beginner'?20:25;
    if(add(row.k,row.minutes,row.sets,'')&&details[row.k])details[row.k].holdSeconds=seconds;
