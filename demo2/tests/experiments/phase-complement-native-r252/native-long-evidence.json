@@ -1,0 +1,428 @@
+{
+  "run": 49712962778,
+  "baseCandidate": "b8918e00f5a32feb8410b3f4f16ac2c5b69585f5",
+  "scope": "Synthetic, separate browser state, matching stock with equipment removal; no real user",
+  "jobs": {
+    "8": 153137693195,
+    "12": 153137693727
+  },
+  "result": {
+    "8": {
+      "configuredWeeks": 8,
+      "completedWeeks": 8,
+      "closures": 96,
+      "decisions": [
+        {
+          "session": 8,
+          "week": 3,
+          "block": 3,
+          "from": "pec",
+          "to": "cablefly"
+        },
+        {
+          "session": 20,
+          "week": 7,
+          "block": 7,
+          "from": "pec",
+          "to": "cablefly"
+        },
+        {
+          "session": 23,
+          "week": 8,
+          "block": 7,
+          "from": "pec",
+          "to": "cablefly"
+        }
+      ],
+      "nonDecisionDivergenceSessions": [
+        14,
+        17
+      ],
+      "diffs": [
+        {
+          "n": 8,
+          "week": 3,
+          "phase": {
+            "from": "pec",
+            "to": "cablefly",
+            "block": 3
+          },
+          "minutes": [
+            66,
+            66
+          ],
+          "onlyStock": [
+            "pec"
+          ],
+          "onlyVariant": [
+            "cablefly"
+          ],
+          "sameExerciseDifferentDose": []
+        },
+        {
+          "n": 14,
+          "week": 5,
+          "phase": null,
+          "minutes": [
+            64,
+            62
+          ],
+          "onlyStock": [],
+          "onlyVariant": [],
+          "sameExerciseDifferentDose": [
+            [
+              "pec",
+              [
+                3,
+                "10–15",
+                75,
+                8
+              ],
+              [
+                2,
+                "10–15",
+                75,
+                6
+              ]
+            ]
+          ]
+        },
+        {
+          "n": 17,
+          "week": 6,
+          "phase": null,
+          "minutes": [
+            42,
+            48
+          ],
+          "onlyStock": [],
+          "onlyVariant": [
+            "pec"
+          ],
+          "sameExerciseDifferentDose": []
+        },
+        {
+          "n": 20,
+          "week": 7,
+          "phase": {
+            "from": "pec",
+            "to": "cablefly",
+            "block": 7
+          },
+          "minutes": [
+            60,
+            57
+          ],
+          "onlyStock": [
+            "pec"
+          ],
+          "onlyVariant": [
+            "cablefly"
+          ],
+          "sameExerciseDifferentDose": [
+            [
+              "press",
+              [
+                3,
+                "8–12",
+                90,
+                9
+              ],
+              [
+                2,
+                "8–12",
+                90,
+                6
+              ]
+            ]
+          ]
+        },
+        {
+          "n": 23,
+          "week": 8,
+          "phase": {
+            "from": "pec",
+            "to": "cablefly",
+            "block": 7
+          },
+          "minutes": [
+            36,
+            48
+          ],
+          "onlyStock": [],
+          "onlyVariant": [
+            "cablefly",
+            "tri"
+          ],
+          "sameExerciseDifferentDose": []
+        }
+      ]
+    },
+    "12": {
+      "configuredWeeks": 12,
+      "completedWeeks": 12,
+      "closures": 144,
+      "decisions": [
+        {
+          "session": 8,
+          "week": 3,
+          "block": 3,
+          "from": "pec",
+          "to": "cablefly"
+        },
+        {
+          "session": 20,
+          "week": 7,
+          "block": 7,
+          "from": "pec",
+          "to": "cablefly"
+        },
+        {
+          "session": 23,
+          "week": 8,
+          "block": 7,
+          "from": "pec",
+          "to": "cablefly"
+        },
+        {
+          "session": 32,
+          "week": 11,
+          "block": 11,
+          "from": "pec",
+          "to": "cablefly"
+        },
+        {
+          "session": 35,
+          "week": 12,
+          "block": 11,
+          "from": "pec",
+          "to": "cablefly"
+        }
+      ],
+      "nonDecisionDivergenceSessions": [
+        14,
+        17,
+        26,
+        29
+      ],
+      "diffs": [
+        {
+          "n": 8,
+          "week": 3,
+          "phase": {
+            "from": "pec",
+            "to": "cablefly",
+            "block": 3
+          },
+          "minutes": [
+            66,
+            66
+          ],
+          "onlyStock": [
+            "pec"
+          ],
+          "onlyVariant": [
+            "cablefly"
+          ],
+          "sameExerciseDifferentDose": []
+        },
+        {
+          "n": 14,
+          "week": 5,
+          "phase": null,
+          "minutes": [
+            64,
+            62
+          ],
+          "onlyStock": [],
+          "onlyVariant": [],
+          "sameExerciseDifferentDose": [
+            [
+              "pec",
+              [
+                3,
+                "10–15",
+                75,
+                8
+              ],
+              [
+                2,
+                "10–15",
+                75,
+                6
+              ]
+            ]
+          ]
+        },
+        {
+          "n": 17,
+          "week": 6,
+          "phase": null,
+          "minutes": [
+            42,
+            48
+          ],
+          "onlyStock": [],
+          "onlyVariant": [
+            "pec"
+          ],
+          "sameExerciseDifferentDose": []
+        },
+        {
+          "n": 20,
+          "week": 7,
+          "phase": {
+            "from": "pec",
+            "to": "cablefly",
+            "block": 7
+          },
+          "minutes": [
+            60,
+            57
+          ],
+          "onlyStock": [
+            "pec"
+          ],
+          "onlyVariant": [
+            "cablefly"
+          ],
+          "sameExerciseDifferentDose": [
+            [
+              "press",
+              [
+                3,
+                "8–12",
+                90,
+                9
+              ],
+              [
+                2,
+                "8–12",
+                90,
+                6
+              ]
+            ]
+          ]
+        },
+        {
+          "n": 23,
+          "week": 8,
+          "phase": {
+            "from": "pec",
+            "to": "cablefly",
+            "block": 7
+          },
+          "minutes": [
+            36,
+            48
+          ],
+          "onlyStock": [],
+          "onlyVariant": [
+            "cablefly",
+            "tri"
+          ],
+          "sameExerciseDifferentDose": []
+        },
+        {
+          "n": 26,
+          "week": 9,
+          "phase": null,
+          "minutes": [
+            71,
+            68
+          ],
+          "onlyStock": [],
+          "onlyVariant": [],
+          "sameExerciseDifferentDose": [
+            [
+              "shoulder",
+              [
+                3,
+                "8–12",
+                90,
+                9
+              ],
+              [
+                2,
+                "8–12",
+                90,
+                6
+              ]
+            ]
+          ]
+        },
+        {
+          "n": 29,
+          "week": 10,
+          "phase": null,
+          "minutes": [
+            42,
+            48
+          ],
+          "onlyStock": [],
+          "onlyVariant": [
+            "tri"
+          ],
+          "sameExerciseDifferentDose": []
+        },
+        {
+          "n": 32,
+          "week": 11,
+          "phase": {
+            "from": "pec",
+            "to": "cablefly",
+            "block": 11
+          },
+          "minutes": [
+            62,
+            60
+          ],
+          "onlyStock": [
+            "pec"
+          ],
+          "onlyVariant": [
+            "cablefly"
+          ],
+          "sameExerciseDifferentDose": [
+            [
+              "tri",
+              [
+                3,
+                "10–15",
+                75,
+                8
+              ],
+              [
+                2,
+                "10–15",
+                75,
+                6
+              ]
+            ]
+          ]
+        },
+        {
+          "n": 35,
+          "week": 12,
+          "phase": {
+            "from": "pec",
+            "to": "cablefly",
+            "block": 11
+          },
+          "minutes": [
+            48,
+            54
+          ],
+          "onlyStock": [
+            "pec"
+          ],
+          "onlyVariant": [
+            "cablefly",
+            "tri"
+          ],
+          "sameExerciseDifferentDose": []
+        }
+      ]
+    }
+  }
+}
