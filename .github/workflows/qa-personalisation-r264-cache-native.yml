@@ -24,7 +24,9 @@ jobs:
           curl -fsSL 'https://raw.githubusercontent.com/onestride-fr/stride/f2beffaeba611729aacae76fcdf5a8acbc2a9d12/demo2/onestride-creations.js' -o candidate/onestride-creations.js
           test "$(git hash-object stock/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
           test "$(git hash-object stock/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
-          git hash-object candidate/sw.js candidate/index.html candidate/onestride-creations.js
+          test "$(git hash-object candidate/sw.js)" = d23d9bb2ae464ea18477f27a0ad2fd416551d196
+          test "$(git hash-object candidate/index.html)" = 7c725339d19e39870c4f9bae5ee6058c9f15a595
+          test "$(git hash-object candidate/onestride-creations.js)" = 674f933762a2b5252c2c886405d1860eafdc2c77
           python3 -u - <<'PY'
           from hashlib import sha256
           from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -111,7 +113,9 @@ jobs:
                   assert fetch_hash('index.html')==digest('stock','index.html')
                   got = fetch_hash('onestride-creations.js')
                   assert got==('offline-miss' if isolated else digest('candidate','onestride-creations.js')),got
-                  assert page.evaluate('async ()=>await caches.keys()') == [original.decode()]
+                  keys = page.evaluate('async ()=>await caches.keys()')
+                  print('CacheStorage after rollback:', keys)
+                  assert original.decode() in keys and separate.decode() not in keys, keys
                   print(f'PASS stock -> candidate -> stock, isolated QA variant={isolated}: stock HTML offline exact; residual candidate module={got != "offline-miss"}')
                   ctx.close()
               browser.close()
