@@ -5485,6 +5485,44 @@ function strideCurrentGuideDifficultyHold(p,k,dose,step){
    ['hard','pain'].includes(z.feel));
 }
 
+// Stable advice uses a consecutive history suffix: a common twice-weekly
+// schedule cannot otherwise fit 14 days in the four most recent exposures.
+// This result is informational; the allocator never reads it.
+function strideHypertrophyCadenceConsolidates(p,k,dose,now,gym){
+ if(!p?.id||!d.strideGymConfirmed||!(strideAge()>=18)||
+    !['muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus)||
+    p.secondary?.includes('strength')||!['build','progress'].includes(cyclePhase(p).phase)||
+    dose?.techniqueGuidance||dose?.techniqueIntro||dose?.techniqueHandoff||
+    !Number.isInteger(dose?.sets)||dose.sets<2||dose.sets>4||
+    (d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length||
+    !exercisePresent(k)||strideRecentHealthSignal(now))return false;
+ const day=86400000,attempts=strideRecentAttemptDays(k,now,Infinity).slice(-8).reverse();
+ let latest=null,previous=null,signature='',normal=0,count=0;
+ const numbers=new Set();
+ for(const attempt of attempts){
+  const {h}=attempt;
+  if(!Number.isInteger(h.sessionNumber)||h.sessionNumber<1||h.sessionNumber>p.completed||
+     numbers.has(h.sessionNumber)||!Array.isArray(h.originalPlan)||h.originalPlan.filter(z=>z===k).length!==1||
+     (h.strideRestInserted!=null&&(!Array.isArray(h.strideRestInserted)||h.strideRestInserted.includes(k)))||
+     (h.resumeEvents!=null&&!Array.isArray(h.resumeEvents))||
+     previous&&(h.end>=previous.start||previous.end-h.end>14*day))break;
+  const rows=strideCycleSample(attempt,k,dose,gym,p,false,false);
+  if(!rows)break;
+  const key=rows.map(r=>r.kg+':'+r.reps).join('/');
+  if(!count){latest=h.end;if(now-latest>14*day)break;signature=key;}
+  if(signature!==key)break;
+  numbers.add(h.sessionNumber);
+  previous=h;
+  const normalAttempt=rows.some(z=>z.feel==='normal');
+  if(normalAttempt)normal++;
+  count++;
+  // Recent lower effort is progress even while repetitions are identical.
+  if(count===2&&normal===0)return false;
+  if(count>=4&&normal>=2&&dayNumber(localDay(latest))-dayNumber(localDay(h.end))>=14)return true;
+ }
+ return false;
+}
+
 function strideProgressionCue(p,k,dose){
  if(!p||p.onceKind||p.trial||strideJunior())return '';
  if(strideAtHome())return strideHomeProgressionCue(p,k,dose);
@@ -5507,6 +5545,8 @@ function strideProgressionCue(p,k,dose){
  }
  if(step.state==='stable_reps')return 'Tes quatre derniers passages comparables sont stables. Garde la même charge et des répétitions propres ; aucune hausse n’est imposée.';
  if(typeof strideCurrentGuideDifficultyHold==='function'&&strideCurrentGuideDifficultyHold(p,k,dose,step))return 'Pas de hausse aujourd’hui : garde une marge confortable.';
+ if(step.state==='reps'&&strideHypertrophyCadenceConsolidates(p,k,dose,now,gymName()))
+  return 'Tes passages comparables sont stables depuis au moins deux semaines. Garde des répétitions propres à la même charge ; aucune hausse n’est imposée.';
  if(step.state==='reps'&&step.afterPlateau)return 'Tes deux derniers passages comparables étaient faciles au même nombre de répétitions. Si ton geste reste maîtrisé, tu peux essayer '+strideRepsForDisplay(step.target,dose)+' avec la même charge. Rien n’est imposé.';
  if(step.state==='reps')return 'Si le mouvement reste propre, essaie '+strideRepsForDisplay(step.target,dose)+' avec la même charge. Rien n’est imposé.';
  if(step.state==='load'&&['progress','build'].includes(cyclePhase(p).phase)&&eventContext(p).factor===1)

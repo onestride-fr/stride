@@ -163,8 +163,9 @@ with sync_playwright() as p:
   if cycle_no==1 and i==9 and stagnant:
    proof = page.evaluate('''() => {
     const k='curl',p=d.program,dose=d.active.prescription[k],now=Date.now();
-    const attempt=d.history.find(h=>h.originalPlan?.includes(k));
-    const validSections=[['rest',d0=>d0.originalPrescription[k].rest+=10],['duplicate ordinal',d0=>{d0.sessionNumber=d.history.filter(h=>h.originalPlan?.includes(k))[1].sessionNumber}],['other room',d0=>{d0.gym='Salle B fictive'}]];
+    const samples=d.history.filter(h=>h.originalPlan?.includes(k));
+    const attempt=samples[1];
+    const validSections=[['rest',d0=>d0.originalPrescription[k].rest+=10],['duplicate ordinal',d0=>{d0.sessionNumber=samples[2].sessionNumber}],['other room',d0=>{d0.gym='Salle B fictive'}],['different reps',d0=>{d0.logs.find(z=>z.k===k).reps+=1}]];
     return validSections.map(([label,change])=>{
      const snapshot=structuredClone(d.history),before=strideProgressionCue(p,k,dose);
      change(attempt);
