@@ -5557,7 +5557,7 @@ function strideRenewalAnchor(p,k,dose,now=Date.now()){
     strideVolumeGoalKey(previous)!==strideVolumeGoalKey(p))return null;
  const attempts=strideRecentAttemptDays(k,now);
  if(attempts.length!==2||attempts.some(({h})=>h.programId!==previous.id||h.end>previous.closed||
-    !h.originalPlan?.includes(k)))return null; // stop after the first actual attempt in the new cycle
+    !Array.isArray(h.originalPlan)||!h.originalPlan.includes(k)))return null; // stop after the first actual attempt in the new cycle
  const [a,b]=attempts.map(x=>strideCycleSample(x,k,dose,gym,previous,false,false));
  if(!a||!b||a[0].kg!==b[0].kg)return null;
  const first=attempts[0].h,second=attempts[1].h;

@@ -33,6 +33,8 @@ const checks=[
  ['lower loads',f=>f.attempts[1].logs.forEach(l=>l.kg=15)],
  ['slot missing',f=>f.attempts[1].logs[2].setNumber=2],
  ['voluntary extra',f=>f.attempts[1].h.originalPlan=['pec']],
+ ['legacy invalid original plan',f=>f.attempts[1].h.originalPlan=7],
+ ['legacy plan encoded as string is not proof',f=>f.attempts[1].h.originalPlan=k],
  ['other shared workout',f=>f.ctx.recordedSessions=()=>[{end:f.now-3600000,isSharedWorkout:true,logs:[{k}]}]],
  ['ongoing workout',f=>f.ctx.d.active={gym}],
  ['return signal health',f=>f.ctx.strideRecentHealthSignal=()=>true],
