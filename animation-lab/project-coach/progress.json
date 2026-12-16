@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-16T09:09:14Z",
-  "demo": "1.0.201 r254",
+  "date": "2026-12-16T16:07:35.867Z",
+  "demo": "1.0.211 r264",
   "coach": "0.3.127",
   "rows": [
     {
@@ -10,7 +10,13 @@
       "built": "Plan personnalisé par règles : objectifs, inventaire, niveau et historique",
       "live": "Démo : moteur adaptatif par lots",
       "tests": "Matrices et cycles fictifs",
-      "next": "Mesurer la qualité sportive par profil, puis valider sur le terrain"
+      "next": "Mesurer la qualité sportive par profil, puis valider sur le terrain",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Matrices et cycles fictifs",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 2,
@@ -19,7 +25,13 @@
       "built": "Éditions et déploiements séparés, retours par commit",
       "live": "Démo uniquement ; Officielle intacte",
       "tests": "HEAD des deux dépôts, vérification après build",
-      "next": "Vérifier régulièrement l’isolation des services distants ; aucune écriture réelle"
+      "next": "Vérifier régulièrement l’isolation des services distants ; aucune écriture réelle",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "HEAD des deux dépôts, vérification après build",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 3,
@@ -28,7 +40,13 @@
       "built": "Critères fixés avant comparaison ; statuts et preuves distincts",
       "live": "Contrôles de livraison actifs",
       "tests": "Données fictives, témoins, avant/après",
-      "next": "Étendre les preuves sur appareil réel ; ni simulation ni test réussi ne valident la qualité terrain"
+      "next": "Étendre les preuves sur appareil réel ; ni simulation ni test réussi ne valident la qualité terrain",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Données fictives, témoins, avant/après",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 4,
@@ -37,7 +55,13 @@
       "built": "Reprise des défauts confirmés, corpus de régression et porte CI",
       "live": "Correctifs d’entrée et CI sur la Démo",
       "tests": "Contrastes de négation, tests de parcours et cache",
-      "next": "Contrôle indépendant régulier des nouvelles capacités"
+      "next": "Contrôle indépendant régulier des nouvelles capacités",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Contrastes de négation, tests de parcours et cache",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 5,
@@ -46,25 +70,43 @@
       "built": "Douleur, négation, antécédent, instabilité, postopératoire, chutes ; garde prioritaire",
       "live": "Démo : validation locale et à la reprise",
       "tests": "Dernier corpus : 43 textes, 21 écarts avant puis 0 ; 21 assertions UI",
-      "next": "Élargir cas composés et évaluer sur téléphone ; pas de diagnostic ni de rééducation"
+      "next": "Élargir cas composés et évaluer sur téléphone ; pas de diagnostic ni de rééducation",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Dernier corpus : 43 textes, 21 écarts avant puis 0 ; 21 assertions UI",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 6,
       "title": "Bugs et cohérence des parcours",
       "percent": 74,
       "built": "Le programme Maison classique ne répète plus la même liste lorsque priorité et rappel musculaire demandent deux zones",
-      "live": "Démo 1.0.153 uniquement ; programme et journal conservés",
+      "live": "Démo 1.0.153 uniquement ; programme et journal conservés Officielle 1.2.24 r84 : redémarrage exercice/séance, annulation et ajouts volontaires sur le périmètre de la parité des séances ; moteur sportif inchangé.",
       "tests": "Objectifs, Parcours, vrai lancement, reprise, récupération passée sans crédit ; non-régression sur r237 : après mise à jour du cache, une séance déjà commencée se reprend hors ligne sans perdre les séries puis se clôture une seule fois dans Chromium.",
-      "next": "Tester plus de transitions sur appareils physiques et en mode mixte Vérifier la remise à zéro exercice/séance puis annulation du départ (r258)."
+      "next": "Tester plus de transitions sur appareils physiques et en mode mixte Vérifier la remise à zéro exercice/séance puis annulation du départ (r258).",
+      "owner": "GPT et José · parité des séances",
+      "inProgress": "Suivi des retours de terrain.",
+      "validation": "Validation Chromium des parcours livrés ; téléphone physique non vérifié.",
+      "demoStatus": "Parité des séances intégrée (r264) et autres correctifs signalés plus haut.",
+      "officialStatus": "Parité r84 : redémarrage, annulation et ajouts volontaires. Moteur sportif inchangé.",
+      "blocker": "Aucun blocage confirmé pour le lot livré."
     },
     {
       "id": 7,
       "title": "Blocages inutiles",
       "percent": 70,
       "built": "Récupération facultative, explications d’indisponibilité, sortie vidéo en panne sans crédit",
-      "live": "Démo : parcours de secours",
+      "live": "Démo r264 et Officielle 1.2.24 r84 : récupération ordinaire facultative (REC-001), sous réserve de sécurité et matériel.",
       "tests": "Tests absence de réseau, créneaux sautés et refus expliqués",
-      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Recenser impasses rares de navigation et de synchronisation RESET-001 : aucune réorganisation ordinaire ne doit interdire le redémarrage ; valider sur iPhone et en synchronisation."
+      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Recenser impasses rares de navigation et de synchronisation RESET-001 : aucune réorganisation ordinaire ne doit interdire le redémarrage ; valider sur iPhone et en synchronisation.",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Tests absence de réseau, créneaux sautés et refus expliqués",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 8,
@@ -73,7 +115,13 @@
       "built": "Modules sécurité, cardio, calendrier, règles d’équipement et contrat de séance",
       "live": "Modules stables déployés",
       "tests": "Tests isolés et contrôle d’assemblage",
-      "next": "Séparer stratégie, prescription et validation sans réécriture brutale"
+      "next": "Séparer stratégie, prescription et validation sans réécriture brutale",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Tests isolés et contrôle d’assemblage",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 9,
@@ -82,7 +130,13 @@
       "built": "Décision sportive par règles ; IA cantonnée à l’interprétation",
       "live": "Démo : fonctionnement local et secours",
       "tests": "Même entrée reproduite, IA absente/retardée simulée",
-      "next": "Vérifier WebGPU et Qwen réels sur mobiles"
+      "next": "Vérifier WebGPU et Qwen réels sur mobiles",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Même entrée reproduite, IA absente/retardée simulée",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 10,
@@ -91,7 +145,13 @@
       "built": "Objectifs composés, disciplines, durées et dates proposées sans écraser un choix",
       "live": "Démo : interprétation déterministe et Qwen optionnel existant",
       "tests": "Corpus horaires, dates et objectifs ; tests de formulaire",
-      "next": "Plus de formulations mixtes et contradictions ; aucune mesure complète de Qwen réel"
+      "next": "Plus de formulations mixtes et contradictions ; aucune mesure complète de Qwen réel",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Corpus horaires, dates et objectifs ; tests de formulaire",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 11,
@@ -100,7 +160,13 @@
       "built": "À domicile : priorités et rappels haut/bas, corps entier et choix musculaire unique",
       "live": "Démo 1.0.157 : en mode mixte, les séances ciblées conservent leurs exercices même sans vidéo qualifiée",
       "tests": "Matrice de 18 144 créneaux mixtes comparée aux mêmes créneaux classiques",
-      "next": "Combinaisons maximales et mode vidéo seul à approfondir"
+      "next": "Combinaisons maximales et mode vidéo seul à approfondir",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Matrice de 18 144 créneaux mixtes comparée aux mêmes créneaux classiques",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 12,
@@ -109,7 +175,13 @@
       "built": "Comparaison des extraits de cinq programmes ; structure haut/bas et complémentarité reprises",
       "live": "Démo : certains principes, pas les programmes TSE",
       "tests": "Comparaisons ciblées de structure et de volume",
-      "next": "Exploiter davantage les méthodes avancées et analyser seulement les semaines observées"
+      "next": "Exploiter davantage les méthodes avancées et analyser seulement les semaines observées",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Comparaisons ciblées de structure et de volume",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 13,
@@ -118,7 +190,13 @@
       "built": "Planification Salle : récupération facultative pour certains nouveaux programmes, complémentarité de séances courtes fessiers ou haut/bas.",
       "live": "Démo 1.0.180 : la troisième séance peut intégrer les mollets si la première a déjà couvert le mouvement remplacé, sans ajouter de séries. Démo 1.0.184 : après certains changements de jours, l’aperçu et le Guide signalent qu’une priorité manque sans bloquer une séance sûre. Démo 1.0.187 : nouveau cycle Corps entier pour certains profils Réguliers déjà familiers de la musculation, à trois créneaux espacés de 45 ou 60 minutes, en salle équipée et avec le renforcement global comme seule priorité.",
       "tests": "168 situations fessiers, 3 améliorations ; 432 scénarios haut/bas, 30 améliorations ; quatre vrais lancements depuis les fichiers publics, en Chromium. Sur r237, reprise de l’aperçu avec priorité absente et démarrage possible ; les restrictions de sécurité restent bloquantes. Répartition des accessoires sur la semaine : travaux en cours, non validés.",
-      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Étendre la couverture et vérifier sur téléphone réel."
+      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Étendre la couverture et vérifier sur téléphone réel. Lot Salle repris en branche dédiée : stratégie salle et répartition hebdomadaire. Aucun nouveau résultat intégré à ce stade.",
+      "owner": "José · Stratégie Salle",
+      "inProgress": "Revue GPT du candidat d’espacement des jours prioritaires.",
+      "validation": "Branche testée en Chromium : 24 clôtures, 4 reprises, écart 2→3 jours sur deux profils et volume préservé. 1 176 comparaisons calendaires. CI 49840313498.",
+      "demoStatus": "Versions existantes inchangées ; nouveau candidat non intégré.",
+      "officialStatus": "Nouveau candidat non transféré.",
+      "blocker": "Fréquences 4–6 jours non rejouées en Chromium ; téléphone physique non vérifié."
     },
     {
       "id": 14,
@@ -127,7 +205,13 @@
       "built": "L’expérience en musculation est indépendante de la pratique d’autres sports. Préférence de séries facultative et travail technique sur les mouvements de force moins familiers.",
       "live": "Démo 1.0.162 : préférence de séries. Démo 1.0.172 : « Mon expérience en musculation » dans le profil ; retour expliqué à la plage habituelle, sans hausse de charge ni changement de séries. Démo 1.0.185 : préciser qu’on débute ou reprend la musculation reste facultatif et indépendant du niveau sportif. Le Guide peut proposer des repères techniques sur certaines presses et certains tirages, sans changer les doses.",
       "tests": "1 728 comparaisons fictives et 15 tests ciblés pour le lot 1.0.172. Aperçu et lancement concordants en Chromium ; séance ouverte intacte.",
-      "next": "Adapter davantage la dose au mouvement, au budget hebdomadaire et aux performances. L’activité du quotidien n’est pas encore intégrée à ce réglage."
+      "next": "Adapter davantage la dose au mouvement, au budget hebdomadaire et aux performances. L’activité du quotidien n’est pas encore intégrée à ce réglage. Lot Salle repris en branche dédiée : différenciation sport et expérience muscu. Aucun nouveau résultat intégré à ce stade.",
+      "owner": "José · Niveaux sportifs",
+      "inProgress": "Adaptation par mouvement : expertise musculation distincte de la pratique cardio.",
+      "validation": "27 tests de logique réussis ; aperçu/lancement/reprise Chromium, mêmes 11 exercices. CI 49841365796.",
+      "demoStatus": "Versions existantes inchangées ; candidat non intégré.",
+      "officialStatus": "Candidat non transféré.",
+      "blocker": "Ancien test RESET rouge sur stock r264 et candidat ; revue GPT requise."
     },
     {
       "id": 15,
@@ -136,16 +220,28 @@
       "built": "À domicile : sélection par région et famille de geste ; alternance si le matériel le permet",
       "live": "Démo 1.0.180 : une presse inclinée confirmée peut compléter certaines séances pectoraux si la presse habituelle est déclarée absente. Démo 1.0.184 : à la première séance Jambes B éligible, le curl allongé peut compléter la semaine si l’appareil est confirmé, sans transférer la charge d’un autre appareil.",
       "tests": "Les 8 772 prescriptions spécialisées réalisables travaillent la cible ; pas de substitution hors cible quand le matériel manque ; essais préparatoires sur séances fictives et changements de salle : variante allongée uniquement si le poste est confirmé, sans transfert de charge.",
-      "next": "Étendre les compléments utiles en Salle et à la Maison. Les pompes classiques, sur genoux et inclinées sur banc ne sont pas au catalogue actif. Vérifier les variantes sans activer de gestes non validés."
+      "next": "Étendre les compléments utiles en Salle et à la Maison. Les pompes classiques, sur genoux et inclinées sur banc ne sont pas au catalogue actif. Vérifier les variantes sans activer de gestes non validés. Lot Salle repris en branche dédiée : sélection et variété du catalogue salle. Aucun nouveau résultat intégré à ce stade.",
+      "owner": "José · Bibliothèque et variété",
+      "inProgress": "Variantes d’accessoires compatibles à dose constante, sans toucher aux exercices repères.",
+      "validation": "Premier candidat : 36 clôtures comparées et 12 reprises, dont une substitution triceps si matériel confirmé (CI 49840604599). Révision suivante encore en recette.",
+      "demoStatus": "Versions existantes inchangées ; candidat non intégré.",
+      "officialStatus": "Candidat non transféré.",
+      "blocker": "Variantes pectoraux encore en recette ; pas de preuve native poids du corps."
     },
     {
       "id": 16,
       "title": "Bisets, supersets et techniques avancées",
       "percent": 41,
       "built": "Biset en branche : le chrono se met en pause même si le second mouvement est bloqué ; reprise interdite tant que la restriction demeure.",
-      "live": "Aucun biset ni superset mis en ligne.",
-      "tests": "Sur r229 isolée : séance complète, scénario de remplacement et huit replis vers le parcours classique dans Chromium. Pas de téléphone réel. Sur le prototype r237 non publié : deux parcours dans Chromium, avec reprise du chrono et remplacement ; à quatre séries, le parcours reste classique. Repli vers les séries classiques testé en branche, sans biset activé.",
-      "next": "Tester sur téléphone et vérifier la synchronisation, les remplacements et la compatibilité de nouvelles paires sans bouleverser les exercices repères."
+      "live": "Techniques avancées non activées sur la Démo ni sur l’Officielle.",
+      "tests": "Sur r229 isolée : séance complète, scénario de remplacement et huit replis vers le parcours classique dans Chromium. Pas de téléphone réel. Sur le prototype r237 non publié : deux parcours dans Chromium, avec reprise du chrono et remplacement ; à quatre séries, le parcours reste classique. Repli vers les séries classiques testé en branche, sans biset activé. Phase 2 Codex isolée sur r255 : 20/25 critères dans sa grille, 45 parcours et 13/14 points d’entrée de non-régression selon son rapport.",
+      "next": "Phase 3 réservée à Codex sur r264. Reprise interversions, matériel, téléphone, deux appareils, parcours Maison/Ponctuelle et intégration à confirmer.",
+      "owner": "Codex 1 · Techniques avancées",
+      "inProgress": "Phase 3 sur coach/advanced-techniques-r264. Revue indépendante par GPT.",
+      "validation": "Phase 2 en branche : 20/25 critères du lot, 45 parcours rapportés ; 13/14 points d’entrée de non-régression. Pas de validation phase 3.",
+      "demoStatus": "Non activé.",
+      "officialStatus": "Non activé.",
+      "blocker": "Compatibilité interversions, matériel, Maison, séance ponctuelle et téléphone à valider."
     },
     {
       "id": 17,
@@ -154,7 +250,13 @@
       "built": "En salle, un même appareil peut alterner une séance Force (5 à 7 répétitions) et une séance technique (8 à 10), sans changer séries, repos ni charge automatiquement ; conseil facultatif de répétition à charge égale sur progression mesurée. Un prototype distinct prévoit le deuxième passage Force à la date estimée et contrôle à nouveau le budget de séries. Lot Codex : cibles par série sur sept mouvements Salle admissibles ; deux passages comparables, une hausse de repère en construction et deux au maximum en progression si une cible précédente a été atteinte ; consolidation en dernière semaine. Charge non calculée automatiquement.",
       "live": "Démo 1.0.180 : après deux passages comparables faciles, conseil facultatif d’essayer une répétition de plus à charge identique. Démo 1.0.184 : en phase de construction des programmes Salle à quatre jours, le conseil facultatif de progression du repère à charge égale est cohérent entre aperçu, Guide et séance. Ni série ni hausse de charge automatique. Sur ce cycle, les exercices repères conservent l’équilibre haut/bas. Le Coach ne réécrit ni l’historique ni les programmes déjà commencés. Démo 1.0.201 r254 : portage du lot Codex sur r253, sans réécriture des séances actives ni des historiques.",
       "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés. Sur r237 : 1 776 configurations fictives et 13 parcours Chromium par version ; désaccords aperçu/séance de 159 à 0. Prototype Salle : premiers cycles fictifs de 4, 8 et 12 semaines testés en branche non intégrée. Périodisation générale, cache et vérifications restent à poursuivre. Revue r254 : 96 clôtures Chromium (cycles 4/8/12 semaines + trajectoire 8 semaines suivant les cibles), tests Coach verts ; 17 280 positions par édition r253/r254, allocations identiques dans le banc déterministe. Aller-retour cache réel r253/r254/r253 : programme, actif et Journal inchangés. Deux anciens bancs récupération échouent à l’identique sur r253 et r254 (fonction non chargée par le banc) ; parcours Chromium de récupération, illustrations, redémarrage et stockage réussis. CI 49759870272.",
-      "next": "Tester la progression sur téléphone et les variantes sans modifier arbitrairement les exercices repères ni transférer de charge. Étendre à d’autres objectifs, niveaux et mouvements, notamment débutants et force ; valider sur iPhone et en salle. Périodisation générale et décharge globale non achevées."
+      "next": "Tester la progression sur téléphone et les variantes sans modifier arbitrairement les exercices repères ni transférer de charge. Étendre à d’autres objectifs, niveaux et mouvements, notamment débutants et force ; valider sur iPhone et en salle. Périodisation générale et décharge globale non achevées. Lot Salle repris en branche dédiée : généralisation progression et cycles salle. Aucun nouveau résultat intégré à ce stade.",
+      "owner": "José · Progression Salle ; socle r254 livré par Codex",
+      "inProgress": "Extension au-delà des sept mouvements r254, sans augmenter le nombre de cibles ni changer la dose.",
+      "validation": "Deux trajectoires Chromium de 4/8 semaines vertes sur le dernier candidat ; troisième trajectoire de 12 semaines en recette (CI 49841124473).",
+      "demoStatus": "Socle r254 intégré dans r264 ; nouvelle extension non intégrée.",
+      "officialStatus": "Extension et socle Coach 2.0 non transférés.",
+      "blocker": "Attendre la trajectoire de 12 semaines et la revue GPT."
     },
     {
       "id": 18,
@@ -163,16 +265,28 @@
       "built": "Repères par appareil, cycle et type de séance ; en Force, rappel de charge du même rôle seulement. L’indice Statistiques relit les séances terminées, y compris les ponctuelles et partagées",
       "live": "Démo 1.0.164 : reprise dans une autre salle sans transférer l’ancien réglage ni le rôle Force, séries réalisées conservées Démo 1.0.167 : sur les nouvelles séances Force concernées, rappel de la charge de la même série si le poste et la prescription correspondent. Il n’annule pas une baisse choisie en séance. Démo 1.0.170 : prochain entraînement en salle, conseil de reprendre ses repères plutôt que d’augmenter après une pause prolongée sur le même appareil. La séance reste inchangée. Démo r241 : lors d’une reprise dans une autre salle, les séries déjà faites restent attribuées au lieu précédent ; les charges des postes pris en charge restent séparées.",
       "tests": "Deux reprises fictives depuis le Journal dans Chromium : même salle et autre salle avec le même exercice logique Seize contrôles ciblés et chemin de saisie vérifié dans Chromium : rang exact, pas d’augmentation après une baisse choisie, séance ancienne et historique conservés. Neuf parcours Chromium et 63 contextes comparés : avant/après, aperçu, lancement et journal, sans modification de l’entraînement.",
-      "next": "Couvrir davantage de matériels, les historiques irréguliers et les interruptions prolongées"
+      "next": "Couvrir davantage de matériels, les historiques irréguliers et les interruptions prolongées",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Deux reprises fictives depuis le Journal dans Chromium : même salle et autre salle avec le même exercice logique Seize contrôles ciblés et chemin de saisie vérifié dans Chromium : rang exact, pas d’augmentation après une baisse choisie, séance ancienne et historique conservés. Neuf parcours Chromium et 63 contextes comparés : avant/après, aperçu, lancement et journal, sans modification de l’entraînement.",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 19,
       "title": "Récupération et adaptation",
       "percent": 62,
       "built": "Conseils après effort concurrent ; prototype distinct pour travail, marche, trajets vélo classiques ou assistés, sport et effort inhabituel",
-      "live": "Démo : cas ciblés de vélo, course ou marche ; habitudes liées au travail et déplacements encore hors application Démo 1.0.171 : en salle, une série en moins sur un exercice secondaire chez certains adultes expérimentés si plusieurs séries restent sous la cible et que la fatigue est forte lors de deux séances comparables. Pas de baisse pour fatigue seule. Démo 1.0.185 : lorsque le volume récent conduit à écarter la séance prévue, le Coach explique pourquoi et propose de revérifier la situation, sans lancer de séance ni modifier le programme ou le journal. Pour ce cycle, alléger un accessoire après une interruption exige une trace vérifiée de l’interruption réelle ; ni la séance déjà commencée ni les autres doses ne sont réécrites.",
+      "live": "Démo : cas ciblés de vélo, course ou marche ; habitudes liées au travail et déplacements encore hors application Démo 1.0.171 : en salle, une série en moins sur un exercice secondaire chez certains adultes expérimentés si plusieurs séries restent sous la cible et que la fatigue est forte lors de deux séances comparables. Pas de baisse pour fatigue seule. Démo 1.0.185 : lorsque le volume récent conduit à écarter la séance prévue, le Coach explique pourquoi et propose de revérifier la situation, sans lancer de séance ni modifier le programme ou le journal. Pour ce cycle, alléger un accessoire après une interruption exige une trace vérifiée de l’interruption réelle ; ni la séance déjà commencée ni les autres doses ne sont réécrites. REC-001 est en ligne sur la Démo et l’Officielle pour le périmètre valide ; ne pas confondre avec l’observation du temps de repos, restée en prototype.",
       "tests": "1 944 profils, 6 480 prescriptions, 81 séances du haut restaurées et 14 tests d’interface ; garde en prototype contre les réductions automatiques 21 tests de logique et mise en cache ; 1 320 comparaisons ciblées, dont 1 188 inchangées.",
-      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Relier la récupération à l’effort ressenti et à l’historique ; ne rien déduire du seul niveau d’assistance"
+      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Relier la récupération à l’effort ressenti et à l’historique ; ne rien déduire du seul niveau d’assistance",
+      "owner": "José · Récupération ; GPT · parité des séances",
+      "inProgress": "Préserver REC-001 ; observation du repos encore en prototype.",
+      "validation": "Conseil de récupération non bloquant livré. Pour le prototype d’observation : deux parcours r264 visibles ; vrai arrière-plan non validé.",
+      "demoStatus": "Récupération non bloquante intégrée ; observation en prototype non publié.",
+      "officialStatus": "Récupération non bloquante r84 ; observation non publiée.",
+      "blocker": "Arrière-plan réel à vérifier pour le prototype."
     },
     {
       "id": 20,
@@ -181,7 +295,13 @@
       "built": "Le mixte garde les exercices prévus ; une vidéo courte validée et ciblée n’est qu’un complément si le temps le permet",
       "live": "Démo 1.0.157 : le catalogue courant n’a pas de bloc ciblé validé pour ces créneaux ; repli classique expliqué dans Parcours",
       "tests": "4 536 profils, 18 144 créneaux ; test du complément avec catalogue fictif uniquement",
-      "next": "Élargir le catalogue vidéo vérifié, les alternatives et l’usage des élastiques ; dimensionner le travail principal : 16 paires fictives 60/90 min sans différence observée, correctif non livré."
+      "next": "Élargir le catalogue vidéo vérifié, les alternatives et l’usage des élastiques ; dimensionner le travail principal : 16 paires fictives 60/90 min sans différence observée, correctif non livré.",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "4 536 profils, 18 144 créneaux ; test du complément avec catalogue fictif uniquement",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 21,
@@ -190,7 +310,13 @@
       "built": "Contrat et isolation préparés hors production ; secours validé et mode mixte ciblé sans dépendre d’une recherche en ligne",
       "live": "Démo : aucune recherche YouTube dynamique rétablie",
       "tests": "Catalogue courant mesuré ; ajout de bloc ciblé exercé avec vidéos fictives, sans accès à un fournisseur",
-      "next": "Fonction et quota réellement isolés de l’Officielle à prouver ; fournisseur réel non vérifié"
+      "next": "Fonction et quota réellement isolés de l’Officielle à prouver ; fournisseur réel non vérifié",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Catalogue courant mesuré ; ajout de bloc ciblé exercé avec vidéos fictives, sans accès à un fournisseur",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 22,
@@ -199,7 +325,13 @@
       "built": "Dosage et retour au programme ; les ponctuelles terminées comptent dans l’indice global, sans avancer le programme ; le retour au calme passé ne rend plus incomplète une séance dont le travail principal est terminé.",
       "live": "Démo 1.0.155 et Officielle 1.2.15 : intégration dans Statistiques, aucun autre changement de l’Officielle ; retour au calme facultatif sur Démo 1.0.168.",
       "tests": "Partagée fictive à 1 sur 3, partielle écartée, indice affiché au troisième ; 11 parcours fictifs rejoués dans Chromium avec les fichiers publics, pas sur téléphone réel.",
-      "next": "Étendre combinaisons de disponibilité et reprise sur mobile"
+      "next": "Étendre combinaisons de disponibilité et reprise sur mobile",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Partagée fictive à 1 sur 3, partielle écartée, indice affiché au troisième ; 11 parcours fictifs rejoués dans Chromium avec les fichiers publics, pas sur téléphone réel.",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 23,
@@ -208,7 +340,13 @@
       "built": "Présumé distingué de confirmé, équivalences et temps recalculés, dose et charge non copiées",
       "live": "Démo : remplacement manuel, absent, occupé et reprise",
       "tests": "Fixtures d’inventaire, remplacement et chronos",
-      "next": "Améliorer correspondances difficiles et salles peu renseignées"
+      "next": "Améliorer correspondances difficiles et salles peu renseignées",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Fixtures d’inventaire, remplacement et chronos",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 24,
@@ -217,7 +355,13 @@
       "built": "Échauffement, repos et coût unilatéral ; seuils testés",
       "live": "Démo : budgets révisés de cas ciblés",
       "tests": "Durées 15–120 min selon parcours ; contrôle kickbacks",
-      "next": "Mesurer transitions, réglages et pauses réels ; techniques avancées non intégrées"
+      "next": "Mesurer transitions, réglages et pauses réels ; techniques avancées non intégrées",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Durées 15–120 min selon parcours ; contrôle kickbacks",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 25,
@@ -226,7 +370,13 @@
       "built": "Générateurs par âge, niveau et matériel ; premiers cas croisant travail assis, trajets actifs et pratique sportive",
       "live": "Aucun profil réel utilisé",
       "tests": "Grilles représentatives ; cas contrastés du prototype non intégré",
-      "next": "Étendre aux combinaisons métier, fréquence, durée, intensité, assistance et expérience muscu"
+      "next": "Étendre aux combinaisons métier, fréquence, durée, intensité, assistance et expérience muscu",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Grilles représentatives ; cas contrastés du prototype non intégré",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 26,
@@ -235,7 +385,13 @@
       "built": "Comparaison avant/après sur le même croisement de priorités, niveaux, durées, inventaires et fréquences",
       "live": "Tests rapides bloquants ; comparatifs et longues grilles séparés",
       "tests": "Pour le mode mixte ciblé, 4 536 profils et 18 144 créneaux ; comparaison aussi à chaque plan classique équivalent",
-      "next": "Étendre au mode vidéo seul, autres limitations et capacité physique"
+      "next": "Étendre au mode vidéo seul, autres limitations et capacité physique",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Pour le mode mixte ciblé, 4 536 profils et 18 144 créneaux ; comparaison aussi à chaque plan classique équivalent",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 27,
@@ -244,7 +400,13 @@
       "built": "Grille indépendante et banc Salle pour perte de masse grasse et pectoraux, fessiers, sport collectif et course, force et hypertrophie",
       "live": "Démo 1.0.158 : travail ciblé maintenu après un décalage d’horaire sur les profils concernés.",
       "tests": "Programmes fictifs en Salle et à la Maison sur les deux éditions. Comparaison des listes sur plusieurs semaines, de la stabilité des repères et du volume. Les listes se répètent encore souvent dans ce banc. Sur le périmètre r240, équilibre des repères haut/bas comparé sur des programmes fictifs ; cette vérification n’établit pas de résultat terrain.",
-      "next": "Corriger la pertinence des compléments et faire valider les programmes sur le terrain."
+      "next": "Corriger la pertinence des compléments et faire valider les programmes sur le terrain.",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Programmes fictifs en Salle et à la Maison sur les deux éditions. Comparaison des listes sur plusieurs semaines, de la stabilité des repères et du volume. Les listes se répètent encore souvent dans ce banc. Sur le périmètre r240, équilibre des repères haut/bas comparé sur des programmes fictifs ; cette vérification n’établit pas de résultat terrain.",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 28,
@@ -253,7 +415,13 @@
       "built": "Bancs Salle et Maison : performance fictive, fatigue ponctuelle, changement de matériel et d’horaires. Force testée sur les cinq durées proposées : 4, 5, 6, 8 et 12 semaines",
       "live": "Banc de validation, pas une mesure de progrès chez des personnes ; périmètre Force publié en Démo",
       "tests": "405 cycles et 10 080 créneaux avec et sans Force, autres prescriptions inchangées. Saisie d’une série, clôture, reprise et Journal vérifiés dans deux parcours fictifs. Banc Force calendrier : sur 20 trajectoires stables, 12 semaines comportaient les deux passages dans la Démo actuelle, contre 41 dans le prototype. À 90 min, 10 semaines du prototype ne les regroupent pas. Démo r240 : 168 cycles fictifs, 4 320 positions examinées et 3 480 positions témoins inchangées. Lot Codex portage r254 : 96 séances fictives clôturées dans Chromium, concordance de l’aperçu, du lancement, de la saisie et du Journal ; 17 280 positions par édition comparées sur r253/r254 sans écart d’allocation.",
-      "next": "Multiplier les trajectoires d’interruptions et vérifier le comportement sur téléphone. La projection du calendrier reste en branche, sans publication."
+      "next": "Multiplier les trajectoires d’interruptions et vérifier le comportement sur téléphone. La projection du calendrier reste en branche, sans publication.",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "405 cycles et 10 080 créneaux avec et sans Force, autres prescriptions inchangées. Saisie d’une série, clôture, reprise et Journal vérifiés dans deux parcours fictifs. Banc Force calendrier : sur 20 trajectoires stables, 12 semaines comportaient les deux passages dans la Démo actuelle, contre 41 dans le prototype. À 90 min, 10 semaines du prototype ne les regroupent pas. Démo r240 : 168 cycles fictifs, 4 320 positions examinées et 3 480 positions témoins inchangées. Lot Codex portage r254 : 96 séances fictives clôturées dans Chromium, concordance de l’aperçu, du lancement, de la saisie et du Journal ; 17 280 positions par édition comparées sur r253/r254 sans écart d’allocation.",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 29,
@@ -262,7 +430,13 @@
       "built": "PWA hors réseau, repli IA/vidéo, données et reprise préservées",
       "live": "Démo : cache et garde-fous vérifiés",
       "tests": "Chromium, cache sécurité v12 réellement hors ligne, témoins de stockage Reprise d’une séance et aller-retour du cache PWA r239 → r240 → r239 testés dans Chromium en local. Démo r241 : reprise multisalle vérifiée dans la PWA Chromium sur profil fictif.",
-      "next": "iOS et Android physiques ; pannes amont réelles et WebGPU"
+      "next": "iOS et Android physiques ; pannes amont réelles et WebGPU",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Chromium, cache sécurité v12 réellement hors ligne, témoins de stockage Reprise d’une séance et aller-retour du cache PWA r239 → r240 → r239 testés dans Chromium en local. Démo r241 : reprise multisalle vérifiée dans la PWA Chromium sur profil fictif.",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 30,
@@ -271,7 +445,13 @@
       "built": "Tests automatisés versionnés, scénarios stables et matrices extensibles",
       "live": "Porte CI et bancs réutilisables",
       "tests": "Unitaires, navigateur et non-régression, données fictives ; huit suites de CI réussies sur r237, parcours Chromium et reprise hors ligne de séance en cours.",
-      "next": "Rendre les tests longs systématiques sur les lots à risque ; appareils réels"
+      "next": "Rendre les tests longs systématiques sur les lots à risque ; appareils réels",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Unitaires, navigateur et non-régression, données fictives ; huit suites de CI réussies sur r237, parcours Chromium et reprise hors ligne de séance en cours.",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 31,
@@ -280,7 +460,13 @@
       "built": "Build et contrôles Coach avant Pages ; vérifications de l’alternance sur le module réellement chargé et de son cache",
       "live": "Démo : 65 assertions Force ajoutées à la porte existante",
       "tests": "Sur la Démo 1.0.177 : huit groupes avant publication et treize ressources publiques exactes ; cache et restauration vérifiés en local. Sur la Démo 1.0.185 : déploiement vérifié, 16 fichiers publics identiques aux fichiers attendus ; mise à jour du cache et reprise contrôlées dans Chromium. Démo r240 : neuf suites critiques sur la source et le build ; HTML, service worker et six modules vérifiés à l’identique sur le site public.",
-      "next": "Élargir les tests bloquants aux parcours complets"
+      "next": "Élargir les tests bloquants aux parcours complets",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Sur la Démo 1.0.177 : huit groupes avant publication et treize ressources publiques exactes ; cache et restauration vérifiés en local. Sur la Démo 1.0.185 : déploiement vérifié, 16 fichiers publics identiques aux fichiers attendus ; mise à jour du cache et reprise contrôlées dans Chromium. Démo r240 : neuf suites critiques sur la source et le build ; HTML, service worker et six modules vérifiés à l’identique sur le site public.",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 32,
@@ -289,7 +475,13 @@
       "built": "Grille sur 100 définie à l’avance et comparaisons par axe",
       "live": "Tableau de suivi ; aucune note sportive agrégée",
       "tests": "Avant/après sur des cas identiques",
-      "next": "Remplir les axes encore non couverts ; ne pas assimiler avancement et score sportif"
+      "next": "Remplir les axes encore non couverts ; ne pas assimiler avancement et score sportif",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Avant/après sur des cas identiques",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 33,
@@ -298,7 +490,13 @@
       "built": "Reproduction, correction, test, commit, preuve et reprise",
       "live": "Lots indépendants stables sur la Démo",
       "tests": "Historique des versions et preuves publiques",
-      "next": "Continuer par capacités complètes, pas par volume de correctifs"
+      "next": "Continuer par capacités complètes, pas par volume de correctifs",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Historique des versions et preuves publiques",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 34,
@@ -307,7 +505,13 @@
       "built": "Reprises planifiées, points de reprise et priorités révisables",
       "live": "Chantier actif ; ce suivi est durable",
       "tests": "Reprise après déconnexion vérifiée par reconstruction du paquet",
-      "next": "Pas d’exécution continue garantie ; disponibilité des outils et quotas"
+      "next": "Pas d’exécution continue garantie ; disponibilité des outils et quotas",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Reprise après déconnexion vérifiée par reconstruction du paquet",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 35,
@@ -316,16 +520,28 @@
       "built": "À la demande du 14 décembre : 80 % Coach Salle, 20 % corrections critiques, maintenance et autres chantiers",
       "live": "La Démo reste seule modifiée pour le projet Coach 2.0 ; Maison et YouTube secondaires",
       "tests": "Neuf profils Salle de référence et leurs variantes ont été rejoués dans le moteur existant",
-      "next": "Stratégie Salle et progression en premier, puis niveaux, choix d’exercices et méthodes avancées"
+      "next": "Stratégie Salle et progression en premier, puis niveaux, choix d’exercices et méthodes avancées",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Neuf profils Salle de référence et leurs variantes ont été rejoués dans le moteur existant",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     },
     {
       "id": 36,
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
-      "live": "Démo 1.0.188 r241, Coach 0.3.127 : reprise multisalle avec conservation des séries du lieu précédent et charges séparées pour les postes couverts. Officielle inchangée.",
+      "live": "Démo 1.0.211 r264 et Officielle 1.2.24 r84 : version Officielle limitée à la parité des séances, sans nouveau moteur sportif. Publication Officielle 49832344156, Démo 49820961438.",
       "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium. Démo r237 : huit suites CI, contrôle des fichiers publics et reprise hors ligne après mise à jour du cache r236 → r237, avec clôture unique dans Chromium. Démo r238 : 16 ressources publiques exactes, mise à jour du service worker et reprise de séance contrôlées dans Chromium. Démo r240 : déploiement public contrôlé ; la vérification avec profils fictifs dans Chromium ne remplace pas un essai sur téléphone réel. Démo r241 : publication Pages réussie et fichiers publics vérifiés ; test de reprise en Chromium sur profil fictif, pas sur téléphone réel.",
-      "next": "Valider sur téléphone réel. Toute publication Officielle nécessite une autorisation séparée."
+      "next": "Valider sur téléphone réel. Toute publication Officielle nécessite une autorisation séparée.",
+      "owner": "José · coordination ; GPT · intégration et revue",
+      "inProgress": "Consolider seulement les lots validés, chacun dans son édition.",
+      "validation": "Runs publics r264 : 49820961438 ; r84 : 49832344156.",
+      "demoStatus": "1.0.211 r264, Coach 0.3.127.",
+      "officialStatus": "1.2.24 r84, parité des séances ; pas de transfert global du Coach.",
+      "blocker": "Divergence des éditions ; transfert par lot et autorisation distincte."
     },
     {
       "id": 37,
@@ -334,7 +550,13 @@
       "built": "Bilan intermédiaire transmis, suivi permanent créé, preuves conservées",
       "live": "Suivi en cours ; rapport final non remis",
       "tests": "Statuts et chiffres par catégorie",
-      "next": "Compléter la mission et documenter les limites et preuves finales"
+      "next": "Compléter la mission et documenter les limites et preuves finales",
+      "owner": "José · Pilotage du chapitre",
+      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
+      "validation": "Statuts et chiffres par catégorie",
+      "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
+      "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
+      "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
     }
   ],
   "indicators": {
@@ -361,6 +583,11 @@
           "label": "Reprise d’une séance après changement de salle",
           "status": "demo",
           "evidence": "r241 : séries du lieu précédent conservées, charges séparées pour les postes couverts. Reprise testée dans la PWA Chromium sur profil fictif."
+        },
+        {
+          "label": "Récupération et ajouts volontaires en séance",
+          "status": "official",
+          "evidence": "Officielle r84 : REC-001, RESET-001 et BONUS-001 sur le périmètre du portage. Build et recette bloquante réussis ; moteur sportif inchangé."
         }
       ]
     },
@@ -376,12 +603,12 @@
         {
           "label": "Rotation raisonnée des compléments Salle",
           "status": "developing",
-          "evidence": "Les repères, le temps, le volume et les priorités doivent rester protégés."
+          "evidence": "Reprise du chapitre 15 en branche distincte. Prototype r264 : le banc natif n’a pas montré d’effet (49832141380) ; aucune mise en ligne du nouveau complément."
         },
         {
           "label": "Biset guidé : A → B → repos",
           "status": "prototype",
-          "evidence": "Six parcours Chromium isolés, aucune activation publique."
+          "evidence": "Phase 2 en branche r255 : 20/25 critères du rapport Codex, pas un taux de déploiement. Phase 3 exclusivement Codex sur r264, zéro activation publique."
         },
         {
           "label": "Niveaux : distinguer expérience muscu et niveau général",
@@ -395,5 +622,6 @@
         }
       ]
     }
-  }
+  },
+  "official": "1.2.24 r84"
 }
