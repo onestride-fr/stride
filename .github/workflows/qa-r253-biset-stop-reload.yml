@@ -120,9 +120,15 @@ jobs:
              }
              if(condition==='classic-before-retry'){
               await takeover(rollbackRoot,stock239,false);await ev('show("train")');
+              assert.equal(await ev('localStorage.getItem(profileKey)'),rawBefore);
+              const pendingRest=await ev('d.active.rest');
+              if(pendingRest){
+               await clk(await ev('Math.max(0,d.active.rest-Date.now())+200'));
+               await press('button[onclick="strideFinishExerciseRest(d.active)"]');
+              }
               await wait("!!document.querySelector('#strideWorkSetAction')");
               const unresolved=await ev(`({step:d.active.plan[d.active.i],partial:!!d.active.partial,receipt:Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).length,logs:d.active.logs.map(l=>[l.k,l.setNumber,l.kg,l.reps]),raw:localStorage.getItem(profileKey)})`);
-              assert.equal(unresolved.raw,rawBefore);assert.equal(unresolved.step,'dbpress');assert(!unresolved.partial&&unresolved.receipt===1);assert.deepEqual(unresolved.logs,[['dbpress',1,22,10]]);
+              if(!pendingRest)assert.equal(unresolved.raw,rawBefore);assert.equal(unresolved.step,'dbpress');assert(!unresolved.partial&&unresolved.receipt===1);assert.deepEqual(unresolved.logs,[['dbpress',1,22,10]]);
               delete unresolved.raw;console.log('STOP_UNSAFE_CLASSIC_FALLBACK',JSON.stringify(unresolved));return;
              }
              if(condition==='browser-tab-closed'){
