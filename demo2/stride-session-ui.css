@@ -726,7 +726,9 @@ body.training .routepause.stride-gym-pause.stride-rest-session-layout{
  justify-content:stretch;align-items:center;gap:6px;padding:4px 0 2px;
 }
 body.training .stride-rest-session-layout>.routeprogress{grid-area:progress;align-self:start;margin:0;}
-body.training .stride-rest-session-layout>.stride-rest-upcoming{grid-area:upcoming;}
+body.training .stride-rest-session-layout>.stride-rest-upcoming-slot{grid-area:upcoming;block-size:56px;min-width:0;align-self:start;}
+body.training .stride-rest-upcoming-slot>.stride-rest-upcoming{block-size:100%;}
+body.training .stride-rest-upcoming-slot>.stride-rest-upcoming b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
 body.training .stride-rest-session-layout>.stride-rest-action-tiles{
  grid-area:tiles;display:grid;grid-template-columns:repeat(2,var(--stride-rest-tile-size));
  justify-content:center;align-items:start;gap:clamp(8px,2.4vw,16px);min-width:0;
