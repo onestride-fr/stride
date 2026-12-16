@@ -1,0 +1,31 @@
+name: QA r265 fessiers rappel haut, salles et semaines
+on:
+  push:
+    branches: [coach/qa-r265-venue-week-preservation]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [intact, absent, move]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Exécuter le parcours natif fictif
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.212 r265'
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          test "$(git hash-object demo2/sw.js)" = 9ca83e1c8d47e848f433feaf4b3f853292e76529
+          node demo2/tests/coach-station-memory.cjs
+          node demo2/tests/coach-gym-target-week.cjs
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python demo2/tests/experiments/r265-venue-week/venue.py demo2 "$SCENARIO"
