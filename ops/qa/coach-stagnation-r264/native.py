@@ -60,7 +60,7 @@ with sync_playwright() as p:
     continue
    if st['k']==expected and st['s']==1 and scenario=='recovery' and session==10:
     page.locator('button[onclick="strideOpenExerciseOptions()"]').click()
-    page.get_by_role('button',name='Passer / abandonner',exact=True).click()
+    page.locator('#strideQuickModal[open]').get_by_role('button',name='Passer / abandonner',exact=False).click()
     page.wait_for_function("!d.active.plan.includes('shoulder')")
     if page.get_by_role('button',name='Reprendre →',exact=True).count():
      page.get_by_role('button',name='Reprendre →',exact=True).click()

@@ -13,6 +13,7 @@ const cases=[
  ['persist after one completed consolidation',[make(32),make(35),make(38,held)],true],
  ['expire old evidence',[make(29),make(32,held),make(35,held),make(38,held)],false],
  ['partial in middle breaks chain',[make(29),{...make(32),interrupted:true},make(35),make(38,held)],false],
+ ['older missed step before long absence',[make(19),make(36),make(38,held)],false],
  ['partial last attempt',[make(35),{...make(38),interrupted:true}],false],
  ['late attempt uses different machine',[make(35),{...make(38),h:{...make(38).h,gym:'Other'}}],false],
  ['rep improves', [make(35),make(38)],false,(a)=>a[1].logs[0].reps++],

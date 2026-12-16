@@ -6,3 +6,5 @@ Le nouveau contrôle ne porte que sur la même cible de répétitions encore env
 Le correctif se branche sur `strideCycleTargetForRow`, sans changer le lecteur, le stockage, l’exécution, la planification, le chapitre 16, les séries, la plage, le temps ni le Journal. Le guide existant affiche la raison du conseil. Aucun blocage ni hausse imposée (REC-001, RESET-001 et BONUS-001 restent intacts).
 
 Recette A/B prévue : vraie séance, même programme et même saisie dans chaque bras, avec reprise après rechargement. Un scénario retient une cible répétée dans le Guide, l’autre interrompt un exercice via son contrôle natif puis reprend des séances comparables. Pas de validation sur téléphone physique ni de publication.
+
+La chaîne s’arrête aussi sur une coupure de plus de 14 jours entre deux séances, même si les anciens reçus sont encore dans les 28 jours : il faut acquérir des preuves après la reprise. La première recette du parcours partiel, `49871438409` job `153682405848`, recherchait un libellé de bouton exact alors que le texte d’aide fait partie de son nom accessible. Le scénario utilise maintenant le vrai dialogue et un nom partiel, sans toucher à la séance.

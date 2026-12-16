@@ -4189,10 +4189,11 @@ function strideCycleRepeatNeedsConsolidation(target,attempts,k,dose,p,now,gym){
  const since=now-28*86400000;
  // An intervening incomparable day interrupts the chain. Earlier receipts
  // from another station, load, or dose cannot contribute.
- let misses=0;
+ let misses=0,next=now;
  for(let i=attempts.length-1;i>=0;i--){
   const a=attempts[i],at=a.h.end;
-  if(!Number.isFinite(at)||at<since||at>now)break;
+  if(!Number.isFinite(at)||at<since||at>next||next-at>14*86400000)break;
+  next=at;
   if(!Array.isArray(a.h.originalPlan)||!a.h.originalPlan.includes(k))break;
   const rows=strideCycleSample(a,k,dose,gym,p,false,false);
   if(!rows||!rows.every((r,j)=>r.kg===target.kg&&sameRow(r,newestRows[1][j])))break;
