@@ -24,7 +24,7 @@ jobs:
           for f in receipt.cjs receipt.test.cjs native-bridge.cjs native-bridge.test.cjs; do
             curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/a99c18c6eda01f3909701a85068f547b6ee04bc5/$F/anchor-evidence-r249/$f" -o "$W/$f"
           done
-          node --test "$W/receipt.test.cjs" "$W/native-bridge.test.cjs" | tail -10
+          node --test "$W/receipt.test.cjs" "$W/native-bridge.test.cjs" >unit.log || { grep -A 24 "^not ok" unit.log; }; tail -10 unit.log
           curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/d54c5096c6a8d47daaaa0131a50dbc1f3358be21/$F/coach-joint-week-r241/native.py" -o native.py
           python3 "$W/native-prep.py"
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
