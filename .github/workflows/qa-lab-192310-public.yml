@@ -1,0 +1,47 @@
+name: Lab 1.92.310 public verification
+on:
+  push:
+    branches: [qa/lab-192310-public]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - name: Verify the served build, workshop and pictures
+        env:
+          URL: https://onestride-fr.github.io/stride
+          EXPECTED: 10b5a6f1e180edb734178bf269ef718559159f9e
+        run: |
+          set -euo pipefail
+          for i in {1..28}; do
+            curl -fsSL --max-time 10 "$URL/BUILD.txt?qa=192310-$i" -o build.txt || true
+            if grep -Fq "$EXPECTED" build.txt 2>/dev/null; then break; fi
+            sleep 7
+          done
+          grep -F "$EXPECTED" build.txt
+          curl -fsSL --max-time 12 "$URL/BUILD.txt" -o canonical-build.txt
+          cmp canonical-build.txt build.txt
+          i=0
+          for path in index.html lab-shell.js exercise-images/review.js exercise-images/gold-h-bird-r1.webp exercise-images/gold-h-bird-opposite-r1.webp exercise-images/gold-h-strideCorePlay-2-opposite-r1.webp; do
+            served="$path"
+            [ "$path" != index.html ] || served=
+            git show "$EXPECTED:animation-lab/$path" > expected.bin
+            curl -fsSL --max-time 12 "$URL/animation-lab/$served" -o served.bin
+            cmp expected.bin served.bin
+            curl -fsSL --max-time 12 "$URL/animation-lab/$served?qa=$EXPECTED" -o fresh.bin
+            cmp expected.bin fresh.bin
+            i=$((i+1))
+          done
+          echo "Lab resources with and without cache query: $i/6"
+          curl -fsSL --max-time 12 "$URL/animation-lab/lab-shell.js?v=1.92.310" -o shell.js
+          grep -Fq 'exercise-images/review.js?v=1.92.310' shell.js
+          curl -fsSL --max-time 12 "$URL/demo2/?qa=$EXPECTED" -o demo.html
+          grep -Fq '1.0.200' demo.html
+          curl -fsSL --max-time 12 "$URL/demo2/sw.js?qa=$EXPECTED" -o demo-sw.js
+          grep -Fq 'r253' demo-sw.js
