@@ -38,9 +38,9 @@ jobs:
             python3 ops/build-stride-demo-catalogue.py "$package"
             mv /tmp/salle-exact-index.html "$package/index.html"
             mv /tmp/salle-exact-sw.js "$package/sw.js"
-            sed -i "s/coach-demo2-v1.0.212-r265/stride-demo-current-qa-stock-r265/" "$package/sw.js"
+            sed -i "s/coach-demo2-v1.0.212-r265/coach-demo2-qa-stock-r265/" "$package/sw.js"
           done
-          sed -i 's/stride-demo-current-qa-stock-r265/stride-demo-current-qa-compose-r265/' "$d/demo2/sw.js"
+          sed -i 's/coach-demo2-qa-stock-r265/coach-demo2-qa-compose-r265/' "$d/demo2/sw.js"
           cmp "$d/demo2/stride-coach-resistance-experience.js" /tmp/salle-stock/demo2/stride-coach-resistance-experience.js
           git show "$HARNESS:ops/qa/gpt-salle-addenda2-r264/offline-composed.py" >/tmp/salle-native-compose.py
       - name: Reprendre et clôturer hors ligne puis revenir au stock
