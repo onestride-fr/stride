@@ -4,6 +4,12 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.202
+
+- Recommencer la séance est accessible également pendant la récupération, depuis l’accueil et avant le bilan final pour une séance ordinaire compatible.
+- Recommencer l’exercice réinitialise uniquement le mouvement sélectionné et ses séries, sans changer l’heure initiale de la séance ni le Journal.
+- Après une remise à zéro complète, annuler le démarrage ramène à la prochaine séance sans créer d’entrée dans le Journal. Les arrêts de sécurité restent protégés.
+
 ## V1.0.201
 
 - Coach Salle : les objectifs de répétitions tiennent compte de la phase et de deux passages comparables ; aucune nouvelle charge n’est calculée automatiquement.
