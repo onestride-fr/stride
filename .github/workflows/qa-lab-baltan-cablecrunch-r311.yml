@@ -20,12 +20,12 @@ jobs:
           base=$host/animation-lab
           wanted=069fcac5d1ec7ed644df526f5bf11ab5e498b2a8
           for try in $(seq 1 36); do
-            curl -fsS --max-time 6 "$base/BUILD.txt?verify=$wanted-$try" -o /tmp/lab-build || true
+            curl -fsS --max-time 6 "$host/BUILD.txt?verify=$wanted-$try" -o /tmp/lab-build || true
             if grep -Fq "$wanted" /tmp/lab-build 2>/dev/null; then break; fi
             sleep 4
           done
           grep -Fq "$wanted" /tmp/lab-build
-          curl -fsS --max-time 12 "$base/BUILD.txt" | grep -F "$wanted"
+          curl -fsS --max-time 12 "$host/BUILD.txt" | grep -F "$wanted"
           for file in index.html lab-shell.js exercise-images/review.js exercise-images/amber-h-cablecrunch-r1.webp exercise-images/amber-h-cablecrunch-finish-r2.webp; do
             curl -fsS --max-time 12 "$base/$file" -o /tmp/lab-actual
             cmp "animation-lab/$file" /tmp/lab-actual
