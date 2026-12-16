@@ -62,22 +62,27 @@ try:
   ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
   page=ctx.new_page();page.set_default_timeout(12000);page.on('dialog',lambda x:x.accept())
   out=[]
-  for story in ('new','unknown','familiar','past-proof','restriction'):
-   page.goto(origin,wait_until='domcontentloaded');date(page,20)
-   key=page.evaluate(r"""story=>{
+  for case in [('cableone','new',2),('cableone','past-proof',3),('dbrow','new',3),('dbrow','past-proof',4),('stepup','new',2),('stepup','past-proof',3),('stepup','new',4),('stepup','unknown',4),('stepup','restriction',3),('dbrow','familiar',3)]:
+   wanted,story,week=case
+   page.goto(origin,wait_until='domcontentloaded');date(page,20+7*week)
+   key=page.evaluate(r"""([wanted,story,week])=>{
     localStorage.clear();
     const venue='Salle A fictive',now=Date.now(),day=86400000;
-    const p={id:'ch14',name:'Fictif',focus:'balanced',secondary:[],frequency:3,weeks:8,completed:6,total:24,started:now-20*day,sessions:[],changes:[]};
+    const p={id:'ch14',name:'Fictif',focus:wanted==='stepup'?'glutes':'balanced',secondary:[],frequency:3,weeks:8,completed:3*week,total:24,started:now-(20+7*week)*day,sessions:[],changes:[]};
+    if(wanted==='stepup')p.coachSplit='lowerfocus';
     d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings:{},active:null,focus:p.focus,secondary:[],level:story==='familiar'?'advanced':'regular',preferredFrequency:3,birthDate:'1990-01-01',gym:venue,coachScreen:'none',lastDuration:45,readiness:[],externalSports:[],sportFrequency:story==='familiar'?0:2,sports:story==='familiar'?'':'Padel et marche',strideGymConfirmed:true,strideGoalsConfirmed:true,program:p};
     if(story!=='unknown')d.strideResistanceExperience=story==='familiar'?'familiar':'new';
     const absent=['row','lowrow','highrow','lat','cablelat','cablelatbar','leg','ham','hip','hack','belt'];
     gyms={[venue]:{present:['bike','dbrow','cableone','dbpress','press','stepup','kbdead','kbgoblet','calf','curl','pec','tri','eq_singlepulley','eq_highpulley','eq_dumbbells','eq_bench','eq_kettlebell','eq_mat','eq_handle'],absent}};
+    const kit=gyms[venue];
+    if(wanted==='dbrow'){kit.present=kit.present.filter(k=>!['cableone','eq_singlepulley','eq_highpulley'].includes(k));kit.absent.push('cableone','trxrow');}
+    if(wanted==='stepup'){kit.present.push('box','hip','ham','row','pal');kit.absent=kit.absent.filter(k=>!['hip','ham','row'].includes(k));}
     if(story==='restriction')d.movementRestrictions=['overhead'];
     profiles={items:{fixture:{name:d.name,data:d},neighbor:{name:'Voisin',data:{marker:'unchanged',history:[]}}},current:'fixture'};
     let k;
     for(let j=0;j<3;j++){
-     p.completed=6+j;const spec=coachPrescription(45,p,now);
-     k=spec.plan.find(k=>['stepup','dbrow','cableone'].includes(k)&&spec.details[k]?.sets>=2);
+     p.completed=3*week+j;const spec=coachPrescription(45,p,now);
+     k=spec.plan.find(k=>k===wanted&&spec.details[k]?.sets>=2);
      if(k)break;
     }
     if(!k)throw Error('Route début du cycle sans mouvement unilatéral principal : '+JSON.stringify(coachPrescription(45,p,now).plan));
@@ -90,13 +95,13 @@ try:
     }
     document.querySelector('nav').style.visibility='';show('home');save();
     return k;
-   }""",story)
+   }""",case)
    prior=history(page)
    before_objectifs=page.evaluate("JSON.stringify([d.program,d.history,d.strideResistanceExperience,d.movementRestrictions])")
    page.locator('button[onclick="goalEditor()"]').first.click()
    g=page.locator('#goaldialog[open]')
    assert g.locator('#level').input_value()==('advanced' if story=='familiar' else 'regular')
-   assert g.locator('#focus').input_value()=='balanced'
+   assert g.locator('#focus').input_value()==('glutes' if wanted=='stepup' else 'balanced')
    assert g.locator('#movement_overhead').is_checked()==(story=='restriction')
    page.keyboard.press('Escape');g.wait_for(state='hidden')
    assert before_objectifs==page.evaluate("JSON.stringify([d.program,d.history,d.strideResistanceExperience,d.movementRestrictions])")
@@ -117,12 +122,12 @@ try:
    assert len(shown)==len(evidence['keys'])
    if story=='new':
     before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.program,d.history])")
-    page.reload(wait_until='domcontentloaded');date(page,20)
+    page.reload(wait_until='domcontentloaded');date(page,20+7*week)
     assert before==page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.program,d.history])")
     page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
    # Compare dose, time, role and list exactly between editions. Ignore only the
    # cue and its changed coaching wording on the one marked movement.
    entry={k:{f:d.get(f) for f in ('sets','reps','rest','minutes')} for k,d in evidence['dose'].items()}
-   out.append({'story':story,'key':key,'plan':evidence['keys'],'dose':entry,'guided':evidence['guide']})
+   out.append({'story':story,'week':week+1,'key':key,'plan':evidence['keys'],'dose':entry,'guided':evidence['guide']})
   print('CH14_GUIDANCE '+json.dumps(out,ensure_ascii=False),flush=True)
 finally:srv.shutdown()

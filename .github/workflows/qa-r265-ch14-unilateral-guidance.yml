@@ -1,7 +1,7 @@
-name: QA CH14 complexité unilatérale en cours de cycle
+name: QA CH14 trois gestes admissibles et témoins sur plusieurs semaines
 on:
   push:
-    branches: [coach/qa-r265-ch14-unilateral-guidance]
+    branches: [coach/qa-r265-ch14-all-admitted-learning]
 permissions:
   contents: read
 jobs:

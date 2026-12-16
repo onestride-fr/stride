@@ -6,4 +6,4 @@ a,b=map(read,sys.argv[1:3])
 for (x,j),(y,k) in zip(a,b):
  assert j==k,(j,k)
  assert not x and y==(j['story']=='new')
-print('No change to plan, series, repetitions, rest or duration in five native matched scenarios')
+print('No change to plan, series, repetitions, rest or duration in ten native matched scenarios')
