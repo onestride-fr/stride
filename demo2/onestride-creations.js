@@ -210,9 +210,9 @@ function inspect(registry,id){
  }
  return result;
 }
-function launch(owner,model){
+function launch(owner,model,context={}){
  check(owner);
- const active={sessionKind:'manual',programId:null,manualModelId:model.modelId,manualTitle:model.title,
+ const active={...context,sessionKind:'manual',programId:null,manualModelId:model.modelId,manualTitle:context.manualPlanName?context.manualPlanName+" · S"+context.manualWeek+" · "+model.title:model.title,
   manualOwner:owner,manualRevision:model.revision,gym:model.venueRef,start:Date.now(),
   manualSteps:structuredClone(model.steps),plan:[...model.plan],prescription:structuredClone(model.details),manualRules:structuredClone(model.manualRules),
   i:0,s:0,rest:0,logs:[],skips:[],deferred:[],originalPrescription:structuredClone(model.details)};
@@ -221,10 +221,48 @@ function launch(owner,model){
  localStorage.setItem(profileKey,JSON.stringify(next));
  profiles=next;d=data;
 }
+// Weeks reference immutable local snapshots. Only a completed journal entry
+// advances a slot, so an interrupted attempt can be retried without data loss.
+function validatePlans(plans,owner){
+ if(!Array.isArray(plans)||plans.length>12)fail('invalid');
+ const ids=new Set();
+ for(const p of plans){
+  if(!id(p?.id)||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>80||
+   !Array.isArray(p.weeks)||!integer(p.weeks.length,1,52))fail('invalid');
+  ids.add(p.id);
+  const registry=library(owner,{}).decode(JSON.stringify({...p.registry,owner}));
+  if(p.weeks.some(w=>!Array.isArray(w)||!integer(w.length,1,7)||w.some(k=>!registry.models.some(m=>m.id===k))))fail('invalid');
+  p.registry=registry;
+ }
+}
+function nextSlot(plan){
+ const done=new Set(d.history.filter(h=>h.manualPlanId===plan.id&&h.manualModelId&&
+  h.closureKind==='finished'&&sessionStatus(h)==='complete').map(h=>h.manualSlot));
+ let slot=0;
+ for(const [week,ids] of plan.weeks.entries()){
+  for(const key of ids){
+   if(!done.has(slot))return {slot,week,model:plan.registry.models.find(m=>m.id===key)};
+   slot++;
+  }
+ }
+ return null;
+}
+function plansMarkup(){
+ return (d.manualPlans||[]).map((plan,i)=>{
+  const pending=nextSlot(plan),count=plan.weeks.flat().length;
+  return '<section><small>Programme manuel · '+plan.weeks.length+' semaine(s)</small><h3>'+esc(plan.name)+'</h3>'+
+   '<progress max="'+count+'" value="'+(pending?.slot??count)+'"></progress>'+
+   (pending?'<p>Semaine '+(pending.week+1)+' · '+esc(pending.model.draft.title)+' · '+esc(pending.model.venueRef)+'</p>'+
+    '<button data-op="continue" data-i="'+i+'">Lancer l’étape '+(pending.slot+1)+' / '+count+'</button>':'<p>Programme terminé</p>')+
+   '<details><summary>Voir les semaines</summary>'+plan.weeks.map((week,n)=>'<p>S'+(n+1)+' · '+week.map(k=>{
+    const m=plan.registry.models.find(x=>x.id===k);return esc(m.draft.title)+' ('+esc(m.venueRef)+')';
+   }).join(' → ')+'</p>').join('')+'</details></section>';
+ }).join('');
+}
 function open(){guard(()=>{
  const owner=profiles.current;
  check(owner);
- const cat=catalogue(),db=library(owner,d);
+ const cat=catalogue();let db=library(owner,d);
  let registry=db.read(),draft,id,venue;
  const box=document.createElement('dialog');
  box.id='creations';
@@ -236,9 +274,32 @@ function open(){guard(()=>{
   box.remove();
   if(history.state?.creations===marker)history.back();
  };
+ function planEditor(){
+  box.innerHTML='<h2>Mon programme</h2><label>Nom<input id="planName" maxlength="80"></label>'+
+   '<p>Choisis les séances de chaque semaine dans l’ordre. Le programme conserve une copie de tes réglages.</p>'+
+   '<div id="weeks"></div><button data-op="week">Ajouter une semaine</button>'+
+   '<button class="primary" data-op="save-plan">Enregistrer le programme</button><button data-op="back">Retour sans enregistrer</button>';
+  addWeek();
+ }
+ function slotMarkup(){
+  return '<div><select aria-label="Séance de la semaine">'+registry.models.map(m=>
+   '<option value="'+m.id+'">'+esc(m.draft.title)+' · '+esc(m.venueRef)+'</option>').join('')+
+   '</select><button data-op="drop-slot">Retirer</button></div>';
+ }
+ function addWeek(){
+  const weeks=box.querySelector('#weeks'),n=weeks.children.length+1;
+  if(n>52)fail('capacity');
+  weeks.insertAdjacentHTML('beforeend','<section><b>Semaine '+n+'</b>'+slotMarkup()+
+   '<button data-op="slot">Ajouter une séance</button><button data-op="drop-week">Retirer la semaine</button></section>');
+ }
+ function start(model,context){
+  launch(owner,model,context);
+  box.close();document.getElementById('goaldialog')?.remove();show('train');
+ }
  function list(){
   draft=null;
   box.innerHTML='<h2>Mes créations</h2><p>'+esc(d.gym)+' · Sur cet appareil</p><button class="primary" data-op="new">Créer une séance</button>'+
+   (registry.models.length?'<button data-op="plan">Créer un programme</button>':'')+plansMarkup()+
    registry.models.map((m,i)=>'<section><h3>'+esc(m.draft.title)+'</h3><p>'+esc(m.venueRef)+' · '+m.draft.exercises.length+' exercice(s)</p>'+
    '<button data-op="edit" data-i="'+i+'">Modifier</button><button data-op="start" data-i="'+i+'">Lancer</button></section>').join('')+
    '<button data-op="close">Retour aux objectifs</button>';
@@ -292,11 +353,41 @@ function open(){guard(()=>{
   if(op==='close')return box.close();
   if(op==='back')return list();
   check(owner);
+  if(op==='plan')return planEditor();
+  if(op==='week')return addWeek();
+  if(op==='slot'){
+   if(t.parentElement.querySelectorAll('select').length>=7)fail('invalid');
+   return t.insertAdjacentHTML('beforebegin',slotMarkup());
+  }
+  if(op==='drop-slot'){
+   if(t.closest('section').querySelectorAll('select').length>1)t.parentElement.remove();
+   return;
+  }
+  if(op==='drop-week'){
+   const weeks=box.querySelector('#weeks');
+   if(weeks.children.length>1)t.closest('section').remove();
+   [...weeks.children].forEach((w,n)=>w.querySelector('b').textContent='Semaine '+(n+1));
+   return;
+  }
+  if(op==='save-plan'){
+   if(JSON.stringify(db.read())!==JSON.stringify(registry))fail('conflict');
+   const name=box.querySelector('#planName').value.trim();
+   const weeks=[...box.querySelectorAll('#weeks section')].map(w=>[...w.querySelectorAll('select')].map(s=>s.value));
+   const used=new Set(weeks.flat()),copy={...registry,models:registry.models.filter(m=>used.has(m.id))};
+   const plans=[...structuredClone(d.manualPlans||[]),{id:crypto.randomUUID(),name,weeks,registry:copy}];
+   validatePlans(plans,owner);
+   persist({...d,manualPlans:plans});db=library(owner,d);return list();
+  }
+  if(op==='continue'){
+   const plan=d.manualPlans[i],pending=nextSlot(plan);
+   if(!pending)fail('conflict');
+   return start(inspect(plan.registry,pending.model.id),{manualPlanId:plan.id,manualSlot:pending.slot,
+    manualWeek:pending.week+1,manualPlanName:plan.name});
+  }
   if(op==='start'){
    const fresh=db.read();
    if(JSON.stringify(fresh)!==JSON.stringify(registry))fail('conflict');
-   launch(owner,inspect(fresh,m.id));
-   box.close();document.getElementById('goaldialog')?.remove();show('train');return;
+   return start(inspect(fresh,m.id));
   }
   if(op==='new'||op==='edit'){
    venue=d.gym;
@@ -461,6 +552,7 @@ function snapshot(owner,data){
  return registry.models.length?{...data,manualLibrary:registry}:data;
 }
 function rebind(data,owner){
+ if(data.manualPlans)validatePlans(data.manualPlans,owner);
  if(data.manualLibrary){
   data.manualLibrary=library(owner,data).decode(JSON.stringify({...data.manualLibrary,owner}));
  }

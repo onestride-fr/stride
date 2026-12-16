@@ -5901,7 +5901,7 @@ async function restore(input){
   if(x.kind===strideAllBackupKind){await strideRestoreAll(x);return;}
   if(!profiles.current)return alert('Cette ancienne sauvegarde contient un seul profil. Crée un profil, puis restaure le fichier depuis le menu.');
   if(!strideBackupKindAllowed(x.kind))throw Error('Type de sauvegarde inconnu');
-  if(x.data?.manualLibrary||x.data?.active?.manualModelId||x.data?.history?.some(h=>h.manualModelId)){
+  if(x.data?.manualPlans||x.data?.manualLibrary||x.data?.active?.manualModelId||x.data?.history?.some(h=>h.manualModelId)){
    await strideRestoreAll({version:1,items:[{name:'Copie locale '+Date.now(),data:x.data}]});return;
   }
   const ownerData=d,ownerRevision=JSON.stringify(d);
