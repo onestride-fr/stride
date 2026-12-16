@@ -3,6 +3,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from datetime import datetime, timezone, timedelta
+from uuid import uuid4
+from urllib.request import urlopen
+from http.client import RemoteDisconnected
 import re
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -45,6 +49,9 @@ try:
         cdp.on('ServiceWorker.workerVersionUpdated',update)
         cdp.send('ServiceWorker.enable')
         page.goto(origin,wait_until='domcontentloaded')
+        page.clock.set_fixed_time(datetime(2026,1,5,18,tzinfo=timezone.utc))
+        def now_shift(ms):
+            page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
         previous=None
         snapshot=None
         read_profile="()=>JSON.stringify([d.program,d.active,d.history])"
@@ -83,6 +90,7 @@ try:
                   show('home');save();programDialog();programSetup();
                 }""")
                 page.get_by_role('button',name='Accepter mon programme').click()
+                now_shift(page.evaluate("Date.now()")+2*86400000)
                 page.evaluate("show('home')")
                 page.get_by_role('button',name='C’est parti',exact=False).first.click()
                 page.wait_for_function('!!d.active')
@@ -113,25 +121,35 @@ try:
                 activeProfileUnchanged=True,previousStatus=versions[previous]['status'] if previous else None,key=key,sha256=digest,url=response.url,fromServiceWorker=response.from_service_worker)),flush=True)
             assert page.evaluate("!!window.OneStrideCoachResistanceExperience && typeof window.OneStrideCoachResistanceExperience.needsTechnique==='function'")
             assert page.evaluate("!!window.OneStrideSalleExerciseVariation")== (index==1)
-            assert page.evaluate("navigator.onLine") is False
+            # Network loss is established by independent transport probes. Chromium's
+            # navigator.onLine may remain true after SW navigation despite transport loss.
+            probe=origin+'uncached-offline-probe-'+uuid4().hex
+            try:
+                urlopen(probe,timeout=5)
+            except (OSError,RemoteDisconnected) as exc:
+                print('SERVER_OFFLINE:',type(exc).__name__,flush=True)
+            else: raise AssertionError('The origin still responds')
+            assert page.evaluate("""async url=>{try{await fetch(url,{cache:'no-store'});return false}catch(e){return true}}""",probe)
+            print('BROWSER_OFFLINE: uncached fetch rejected; navigator.onLine=',page.evaluate('navigator.onLine'),flush=True)
             if index==1:
                 page.get_by_role('button',name='Reprendre →',exact=True).click()
                 assert page.evaluate(read_profile)==snapshot
                 for _ in range(120):
-                    state=page.evaluate("()=>({i:d.active.i,n:d.active.plan.length,rest:d.active.rest,timed:!!document.querySelector('#strideCardioAction')})")
+                    state=page.evaluate("()=>({i:d.active.i,n:d.active.plan.length,rest:d.active.rest,now:Date.now(),timed:!!document.querySelector('#strideCardioAction')})")
                     if state['i']>=state['n']:break
                     if state['rest']:
-                        # Skip the advisory pause through its native button.
+                        now_shift(max(state['rest'],state['now'])+1000)
+                        # Finish the pause through its native button.
                         page.locator('button[onclick="strideFinishExerciseRest(d.active)"]').click()
                         continue
                     if state['timed']:
                         page.locator('#strideCardioAction').click()
-                        page.evaluate("d.active.cardioTimer.end=Date.now()-1;strideUpdateCardioAction()")
+                        now_shift(page.evaluate("d.active.cardioTimer.end")+1000)
+                        page.evaluate("strideUpdateCardioAction()")
                         page.locator('#strideCardioAction').click()
                         continue
                     page.locator('#kg').fill('10')
                     page.locator('#reps').fill('10')
-                    page.locator('#feel').select_option('normal')
                     page.locator('#strideWorkSetAction').click()
                 assert page.evaluate('d.active.i>=d.active.plan.length')
                 page.locator('button[onclick="finish()"]').click()
