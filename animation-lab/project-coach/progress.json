@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T17:05:00Z",
+  "date": "2026-12-16T17:30:00Z",
   "demo": "1.0.211 r264",
   "coach": "0.3.127",
   "rows": [
@@ -192,11 +192,11 @@
       "tests": "168 situations fessiers, 3 améliorations ; 432 scénarios haut/bas, 30 améliorations ; quatre vrais lancements depuis les fichiers publics, en Chromium. Sur r237, reprise de l’aperçu avec priorité absente et démarrage possible ; les restrictions de sécurité restent bloquantes. Répartition des accessoires sur la semaine : travaux en cours, non validés.",
       "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Étendre la couverture et vérifier sur téléphone réel. Lot Salle repris en branche dédiée : stratégie salle et répartition hebdomadaire. Aucun nouveau résultat intégré à ce stade.",
       "owner": "José · Stratégie Salle",
-      "inProgress": "Quatre lots Salle testés ensemble. Revue indépendante et recette élargie avant intégration.",
-      "validation": "Branche testée en Chromium : 24 clôtures, 4 reprises, écart 2→3 jours sur deux profils et volume préservé. 1 176 comparaisons calendaires. CI 49840313498. Recette commune 49851918396 : sécurité et BONUS-001 réussis ; 36 séances fictives comparées (18 par version), trois scénarios Salle Régulier, deux semaines, aucune modification de l’Officielle.",
+      "inProgress": "Nouveau lot : validé fonctionnellement en revue indépendante. Test du cache PWA hors ligne avant intégration.",
+      "validation": "Branche testée en Chromium : 24 clôtures, 4 reprises, écart 2→3 jours sur deux profils et volume préservé. 1 176 comparaisons calendaires. CI 49840313498. Recette commune 49851918396 : sécurité et BONUS-001 réussis ; 36 séances fictives comparées (18 par version), trois scénarios Salle Régulier, deux semaines, aucune modification de l’Officielle. Revue indépendante 49858866613 : 12/12 sur le candidat commun 11fd699. Le calendrier courant est conservé jusqu’à la semaine suivante. Annulation et changement à la frontière vérifiés.",
       "demoStatus": "Versions existantes inchangées ; nouveau candidat non intégré.",
       "officialStatus": "Nouveau candidat non transféré.",
-      "blocker": "Fréquences 4–6 jours non rejouées en Chromium ; téléphone physique non vérifié."
+      "blocker": "Transition hors ligne à vérifier sur la composition ; autres fréquences et téléphone réel non couverts par cette recette."
     },
     {
       "id": 14,
@@ -207,11 +207,11 @@
       "tests": "1 728 comparaisons fictives et 15 tests ciblés pour le lot 1.0.172. Aperçu et lancement concordants en Chromium ; séance ouverte intacte.",
       "next": "Adapter davantage la dose au mouvement, au budget hebdomadaire et aux performances. L’activité du quotidien n’est pas encore intégrée à ce réglage. Lot Salle repris en branche dédiée : différenciation sport et expérience muscu. Aucun nouveau résultat intégré à ce stade.",
       "owner": "José · Niveaux sportifs",
-      "inProgress": "Quatre lots Salle testés ensemble. Revue indépendante et recette élargie avant intégration.",
-      "validation": "27 tests de logique réussis ; aperçu/lancement/reprise Chromium, mêmes 11 exercices. CI 49841365796. Recette commune 49851918396 : sécurité et BONUS-001 réussis ; 36 séances fictives comparées (18 par version), trois scénarios Salle Régulier, deux semaines, aucune modification de l’Officielle.",
+      "inProgress": "Nouveau lot : validé fonctionnellement en revue indépendante. Test du cache PWA hors ligne avant intégration.",
+      "validation": "27 tests de logique réussis ; aperçu/lancement/reprise Chromium, mêmes 11 exercices. CI 49841365796. Recette commune 49851918396 : sécurité et BONUS-001 réussis ; 36 séances fictives comparées (18 par version), trois scénarios Salle Régulier, deux semaines, aucune modification de l’Officielle. Revue indépendante 49858866613 : 12/12 sur le candidat commun 11fd699. Le profil sportif régulier novice en musculation reçoit une dose adaptée au mouvement ; aperçu, lancement et reprise contrôlés sur profil fictif.",
       "demoStatus": "Versions existantes inchangées ; candidat non intégré.",
       "officialStatus": "Candidat non transféré.",
-      "blocker": "Ancien test RESET rouge sur stock r264 et candidat ; revue GPT requise. Sportifs débutants en musculation à couvrir dans la recette commune."
+      "blocker": "Cache hors ligne et téléphone réel à vérifier ; activité quotidienne et couverture plus large des profils restent à développer."
     },
     {
       "id": 15,
@@ -222,11 +222,11 @@
       "tests": "Les 8 772 prescriptions spécialisées réalisables travaillent la cible ; pas de substitution hors cible quand le matériel manque ; essais préparatoires sur séances fictives et changements de salle : variante allongée uniquement si le poste est confirmé, sans transfert de charge.",
       "next": "Étendre les compléments utiles en Salle et à la Maison. Les pompes classiques, sur genoux et inclinées sur banc ne sont pas au catalogue actif. Vérifier les variantes sans activer de gestes non validés. Lot Salle repris en branche dédiée : sélection et variété du catalogue salle. Aucun nouveau résultat intégré à ce stade.",
       "owner": "José · Bibliothèque et variété",
-      "inProgress": "Quatre lots Salle testés ensemble. Revue indépendante et recette élargie avant intégration.",
-      "validation": "CI 49841594770 verte : 60 clôtures fictives A/B et 20 reprises. Trois substitutions ciblées (poulies, haltères, triceps), zéro écart si matériel présumé ou absent. Recette commune 49851918396 : sécurité et BONUS-001 réussis ; 36 séances fictives comparées (18 par version), trois scénarios Salle Régulier, deux semaines, aucune modification de l’Officielle. Quatre substitutions d’accessoires à dose constante, aucune avec le matériel seulement présumé.",
+      "inProgress": "Nouveau lot : validé fonctionnellement en revue indépendante. Test du cache PWA hors ligne avant intégration.",
+      "validation": "CI 49841594770 verte : 60 clôtures fictives A/B et 20 reprises. Trois substitutions ciblées (poulies, haltères, triceps), zéro écart si matériel présumé ou absent. Recette commune 49851918396 : sécurité et BONUS-001 réussis ; 36 séances fictives comparées (18 par version), trois scénarios Salle Régulier, deux semaines, aucune modification de l’Officielle. Quatre substitutions d’accessoires à dose constante, aucune avec le matériel seulement présumé. Revue indépendante 49858866613 : 12/12 sur le candidat commun 11fd699. La variété Salle est contrôlée sur quatre semaines, selon le matériel confirmé, présumé et disponible uniquement en poulie.",
       "demoStatus": "Versions existantes inchangées ; candidat non intégré.",
       "officialStatus": "Candidat non transféré.",
-      "blocker": "Poids du corps, autres fréquences/niveaux et téléphone physique non vérifiés."
+      "blocker": "Cache hors ligne et téléphone réel à vérifier ; autres familles du catalogue, fréquences et niveaux restent à couvrir."
     },
     {
       "id": 16,
@@ -252,11 +252,11 @@
       "tests": "Sur r230 isolée : 33 comparaisons Chromium, dont 27 jalons sur trois trajectoires fictives. Prescriptions et historique inchangés. Sur r237 : 1 776 configurations fictives et 13 parcours Chromium par version ; désaccords aperçu/séance de 159 à 0. Prototype Salle : premiers cycles fictifs de 4, 8 et 12 semaines testés en branche non intégrée. Périodisation générale, cache et vérifications restent à poursuivre. Revue r254 : 96 clôtures Chromium (cycles 4/8/12 semaines + trajectoire 8 semaines suivant les cibles), tests Coach verts ; 17 280 positions par édition r253/r254, allocations identiques dans le banc déterministe. Aller-retour cache réel r253/r254/r253 : programme, actif et Journal inchangés. Deux anciens bancs récupération échouent à l’identique sur r253 et r254 (fonction non chargée par le banc) ; parcours Chromium de récupération, illustrations, redémarrage et stockage réussis. CI 49759870272.",
       "next": "Tester la progression sur téléphone et les variantes sans modifier arbitrairement les exercices repères ni transférer de charge. Étendre à d’autres objectifs, niveaux et mouvements, notamment débutants et force ; valider sur iPhone et en salle. Périodisation générale et décharge globale non achevées. Lot Salle repris en branche dédiée : généralisation progression et cycles salle. Aucun nouveau résultat intégré à ce stade.",
       "owner": "José · Progression Salle ; socle r254 livré par Codex",
-      "inProgress": "Quatre lots Salle testés ensemble. Revue indépendante et recette élargie avant intégration.",
-      "validation": "CI 49841124473 verte : 144 clôtures fictives A/B, 72 paires identiques hors conseils ; 12 nouvelles cibles observées sur trois machines, cycles 4/8/12 semaines. Recette commune 49851918396 : sécurité et BONUS-001 réussis ; 36 séances fictives comparées (18 par version), trois scénarios Salle Régulier, deux semaines, aucune modification de l’Officielle.",
+      "inProgress": "Nouveau lot : validé fonctionnellement en revue indépendante. Test du cache PWA hors ligne avant intégration.",
+      "validation": "CI 49841124473 verte : 144 clôtures fictives A/B, 72 paires identiques hors conseils ; 12 nouvelles cibles observées sur trois machines, cycles 4/8/12 semaines. Recette commune 49851918396 : sécurité et BONUS-001 réussis ; 36 séances fictives comparées (18 par version), trois scénarios Salle Régulier, deux semaines, aucune modification de l’Officielle. Revue indépendante 49858866613 : 12/12 sur le candidat commun 11fd699. Trajectoires pectoraux et jambes réussies, dont jambes sur 12 semaines ; le socle r254 reste disponible séparément.",
       "demoStatus": "Socle r254 intégré dans r264 ; nouvelle extension non intégrée.",
       "officialStatus": "Extension et socle Coach 2.0 non transférés.",
-      "blocker": "Cinq des huit machines candidates sans effet natif attesté ; cycles successifs, autre fréquence et téléphone non vérifiés. Plusieurs cycles restent à tester après regroupement des quatre lots."
+      "blocker": "Cache hors ligne et téléphone réel à vérifier ; pas de preuve générale sur les cycles successifs, tous les niveaux et toutes les machines."
     },
     {
       "id": 18,
