@@ -1,0 +1,35 @@
+function strideOpenDailyActivity(){
+ if(!(strideAge()>=18)||d.active||!window.StrideSalleDailyContext)return;
+ const owner=profiles.current,original=d,item=profiles.items[owner],api=window.StrideSalleDailyContext;
+ if(!item||item.data!==original)return;
+ if(original.strideDailyActivity!=null&&original.strideDailyActivity.version!==1){
+  alert('Une version plus récente de ces réglages est déjà présente. Elle n’a pas été modifiée.');return;
+ }
+ const saved=JSON.stringify(original.strideDailyActivity??null),prior=api.read(original.strideDailyActivity);
+ document.getElementById('strideDailyActivityDialog')?.remove();
+ const dlg=document.createElement('dialog');dlg.id='strideDailyActivityDialog';dlg.setAttribute('aria-labelledby','strideDailyContextTitle');
+ dlg.innerHTML=api.fields(prior);
+ const cancel=()=>dlg.close();
+ api.wire(dlg,prior,{cancel,commit:next=>{
+  if(!dlg.isConnected||!dlg.open||d.active||profiles.current!==owner||d!==original||profiles.items[owner]!==item||JSON.stringify(d.strideDailyActivity??null)!==saved)
+   return 'Le profil ou la séance a changé. Aucun réglage n’a été enregistré.';
+  const data={...original};
+  if(Object.keys(next.habits).length||next.event)data.strideDailyActivity=next;
+  else delete data.strideDailyActivity;
+  const updated={...profiles,items:{...profiles.items,[owner]:{...item,data}}};
+  try{localStorage.setItem(profileKey,JSON.stringify(updated))}
+  catch{return 'Stockage indisponible : aucun réglage n’a été enregistré.';}
+  profiles=updated;d=data;
+  try{window.StrideBackupPilot?.queue()}catch{}
+  try{window.StrideGooglePilot?.queue()}catch{}
+  dlg.close();return '';
+ }});
+ dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);dlg.showModal();
+}
+function strideDailyActivityPreviewNote(spec,future){
+ if(future||!spec?.valid||spec.supplemental||d.active||strideAtHome()||!(strideAge()>=18)||
+  !coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||strideRecentHealthSignal(Date.now()))return '';
+ const muscles=(spec.plan||[]).filter(k=>!isTimed(k)).map(muscleFor);
+ const advice=window.StrideSalleDailyContext?.advice(d.strideDailyActivity,muscles);
+ return advice?'<p data-stride-daily-advice>'+esc(advice)+'</p>':'';
+}
