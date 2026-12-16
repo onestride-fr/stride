@@ -71,7 +71,7 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
   if(scenario==='stale-resume'){
    assert.equal(before.a.logs.length,2);
    const close=stale.dialog.getByRole('button',{name:'Retour au chrono',exact:true});await close.focus();await pg.keyboard.press('Enter');await stale.dialog.waitFor({state:'detached'});
-   const focus=await pg.evaluate(()=>document.activeElement?.matches('[data-stride-reload-rest]'));assert(focus,'focus after close must guide to safe reload');
+   const focus=await pg.waitForFunction(()=>document.activeElement?.matches('[data-stride-reload-rest]'),null,{timeout:2500}).then(()=>true).catch(async()=>{throw Error(JSON.stringify(await pg.evaluate(()=>({focused:document.activeElement?.outerHTML?.slice(0,180),reloader:document.querySelector('[data-stride-reload-rest]')?.outerHTML,hidden:document.querySelector('.stride-rest-write-notice')?.hidden}))))});
    const pause=pg.getByRole('button',{name:'Reprendre maintenant',exact:true});
    await pause.tap();
    assert.equal((await newState(pg)).raw,before.raw);
