@@ -857,7 +857,7 @@ const variants={
  'rose-h:pal':{"file":"rose-h-pal-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
  'rose-h:seatedcalf':{"file":"rose-h-seatedcalf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
  'rose-h:standingham':{"file":"rose-h-standingham-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
- 'rose-h:stepup':{"file":"rose-h-stepup-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude.","oppositeFile":"rose-h-stepup-opposite-r2.webp","labels":["Côté A","Centre","Côté B"],"centreSource":1},
+ 'rose-h:stepup':{"file":"rose-h-stepup-r1.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Pars face au step, les deux pieds au sol. Monte puis redescends du même côté avant d’alterner le pied d’appel.","oppositeFile":"rose-h-stepup-opposite-r2.webp","labels":["Appui côté A","Debout sur la marche","Appui côté B","Départ au sol"],"centreFile":"rose-h-stepup-floor-r3.webp","playSequence":[3,0,1,0,3,2,1,2]},
  'rose-h:straightpull':{"file":"rose-h-straightpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
  'rose-h:strideCoord-2':{"file":"rose-h-strideCoord-2-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
  'rose-h:trxpress':{"file":"rose-h-trxpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Astor : poses et matériel contrôlés sur le gabarit Émeraude."},
