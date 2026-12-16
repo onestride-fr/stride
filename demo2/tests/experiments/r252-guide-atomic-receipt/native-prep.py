@@ -11,13 +11,14 @@ s=s.replace(a, a+"""
   def tripQuota():
    page.evaluate('''()=>{const set=Storage.prototype.setItem;window.guideQAFault=true;Storage.prototype.setItem=function(k,v){if(k===profileKey&&window.guideQAFault)throw new DOMException('QA quota','QuotaExceededError');return set.call(this,k,v)}}''')
 """)
-a="    now_shift(max(st['rest'],st['now'])+(6500 if gear=='delayed' else 1000))"
+a="    now_shift(max(st['rest'],st['now'])+1000)"
+assert s.count(a)==1
 s=s.replace(a,"""    if gear=='adjust' and attested and st['k']=='press' and not perturbed:
      page.get_by_role('button',name=__import__('re').compile('Ajouter une série à')).click()
      assert page.locator('.stride-rest-extra-set').get_attribute('aria-pressed')=='true'
      perturbed=True
     if not(gear=='early' and attested and st['k']=='press' and not perturbed):
-     now_shift(max(st['rest'],st['now'])+1000)
+     now_shift(max(st['rest'],st['now'])+(6500 if gear=='delayed' else 1000))
     else:perturbed=True
 """)
 a="   kg=page.locator('#kg')"
