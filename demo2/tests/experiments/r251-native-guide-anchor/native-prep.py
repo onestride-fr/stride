@@ -12,7 +12,11 @@ s=s.replace(a, a+"""
    page.evaluate('''()=>{const set=Storage.prototype.setItem;window.guideQAFault=true;Storage.prototype.setItem=function(k,v){if(k===profileKey&&window.guideQAFault)throw new DOMException('QA quota','QuotaExceededError');return set.call(this,k,v)}}''')
 """)
 a="    now_shift(max(st['rest'],st['now'])+1000)"
-s=s.replace(a,"""    if not(gear=='early' and attested and st['k']=='press' and not perturbed):
+s=s.replace(a,"""    if gear=='adjust' and attested and st['k']=='press' and not perturbed:
+     page.get_by_role('button',name=__import__('re').compile('Ajouter une série à')).click()
+     assert page.locator('.stride-rest-extra-set').get_attribute('aria-pressed')=='true'
+     perturbed=True
+    if not(gear=='early' and attested and st['k']=='press' and not perturbed):
      now_shift(max(st['rest'],st['now'])+1000)
     else:perturbed=True
 """)
@@ -46,6 +50,11 @@ s=s.replace(a,"""   if st['k']=='press' and not attested:
    kg=page.locator('#kg')""")
 a="   page.locator('#strideWorkSetAction').click()"
 s=s.replace(a,a+"""
+   if gear=='interrupt' and attested:
+    page.get_by_role('button',name='Terminer',exact=True).click()
+    page.get_by_role('button',name='Continuer ma séance',exact=True).click()
+    assert page.evaluate("window.qaGuideReceipt===null && window.qaGuideTrace.some(x=>x.reason==='stop-requested')")
+    print(json.dumps({'mode':gear,'trace':page.evaluate('window.qaGuideTrace'),'receipt':None}),flush=True);return 'stop'
    if gear=='work-quota' and attested:
     assert page.evaluate("window.qaGuideReceipt===null && window.qaGuideTrace.some(x=>x.reason==='work-persistence-or-context')")
     print(json.dumps({'mode':gear,'trace':page.evaluate('window.qaGuideTrace'),'receipt':None}),flush=True);return 'stop'
