@@ -1,0 +1,40 @@
+name: Vérifier Démo r249 publique
+on:
+  push:
+    branches: ['qa/verify-demo-r249-public']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          mkdir expected actual
+          git archive 579e04416de001b3c3502242945b136ffa95ed53 demo2 | tar -xf - -C expected
+          rm -rf expected/demo2/tests
+          python3 ops/build-stride-demo-catalogue.py expected/demo2
+          sed -i 's|coach-demo2-|stride-demo-current-|g' expected/demo2/sw.js
+          base=https://onestride-fr.github.io/stride/demo2
+          for i in $(seq 1 24); do
+            ver=$(curl -fsS --max-time 4 "$base/VERSION?verify-r249=1" || true)
+            rev=$(curl -fsS --max-time 4 "$base/BUILD_REVISION?verify-r249=1" || true)
+            if [[ "$ver/$rev" == "1.0.196/r249" ]]; then break; fi
+            sleep 4
+          done
+          test "$ver/$rev" = "1.0.196/r249"
+          printf 'HTTPS %s %s\n' "$ver" "$rev"
+          for f in index.html stride-session-ui.css stride-session-ui.js sw.js; do
+            curl -fsS --max-time 10 "$base/$f?verify-r249=1" -o "actual/$f"
+            cmp "expected/demo2/$f" "actual/$f"
+            sha256sum "actual/$f"
+          done
+          grep -F 'stride-demo-current-v1.0.196-r249-catalogue-5' actual/sw.js
+          for f in stride-session-ui.css stride-session-ui.js; do
+            grep -F "$f?v=1.0.196-r249" actual/index.html >/dev/null
+            grep -F "$f?v=1.0.196-r249" actual/sw.js >/dev/null
+          done
