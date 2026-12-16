@@ -1,0 +1,103 @@
+'use strict';
+// Run with Node 22+ and CHROME_BIN pointing to a local Chrome/Chromium executable.
+// Only loopback and an empty disposable Chromium profile are used.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),assert=require('node:assert/strict');
+const {spawn}=require('node:child_process');
+const root=path.resolve(process.argv[2]||path.join(__dirname,'..'));
+if(!process.env.CHROME_BIN)throw Error('Set CHROME_BIN to a locally installed Chromium executable.');
+const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
+let artHits=0,artOriginDisabled=false,simulatedOriginOffline=false,servingRoot=root;
+const server=http.createServer((req,res)=>{
+ if(simulatedOriginOffline){req.socket.destroy();return;}
+ let file=path.resolve(servingRoot,'.'+new URL(req.url,'http://127.0.0.1').pathname);
+ if(file===servingRoot)file=path.join(servingRoot,'index.html');
+ if(file.endsWith('.webp')||file.endsWith('/index.html'))res.setHeader('Cache-Control','no-store');
+ if(file.endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
+ if(!file.startsWith(servingRoot+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
+ res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
+});
+const sleep=n=>new Promise(r=>setTimeout(r,n));
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ let chrome,ws;
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'onestride-rest-fixture-'));
+ try{
+  chrome=spawn(process.env.CHROME_BIN,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:['ignore','ignore','pipe']});
+  let port, spawnFailure, browserError='';
+  chrome.on('error',error=>{spawnFailure=error.message;});
+  chrome.stderr.on('data',data=>{browserError=(browserError+String(data)).slice(-3000);});
+  for(let i=0;i<300&&!port&&!spawnFailure&&chrome.exitCode===null;i++){try{port=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\n')[0]);}catch{}if(!port)await sleep(100);}
+  assert(port,'Chrome did not start or expose its isolated debugger; exit '+chrome.exitCode+' '+(spawnFailure||'')+'\n'+browserError);
+  const tab=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page');
+  ws=new WebSocket(tab.webSocketDebuggerUrl);
+  await new Promise((ok,no)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',no,{once:true});});
+  let id=0;
+  const pending=new Map(),failures=[];
+  ws.addEventListener('message',e=>{
+   const m=JSON.parse(e.data);
+   if(m.id&&pending.has(m.id)){const [ok,no]=pending.get(m.id);pending.delete(m.id);m.error?no(Error(JSON.stringify(m.error))):ok(m.result);}
+   if(m.method==='Runtime.exceptionThrown')failures.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);
+  });
+  const ask=(method,params={})=>new Promise((ok,no)=>{const ticket=++id;pending.set(ticket,[ok,no]);ws.send(JSON.stringify({id:ticket,method,params}));});
+  const ev=async expression=>{const out=await ask('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(out.exceptionDetails)throw Error(out.exceptionDetails.exception?.description||out.exceptionDetails.text);return out.result.value;};
+  await ask('Page.enable');await ask('Runtime.enable');await ask('Network.enable');
+  await ask('Network.setBlockedURLs',{urls:['https://*','http://github*','http://localhost*']});
+  await ask('Page.addScriptToEvaluateOnNewDocument',{source:"navigator.serviceWorker?.register&&(window.qaNativeRegister=navigator.serviceWorker.register.bind(navigator.serviceWorker),navigator.serviceWorker.register=()=>Promise.resolve());window.alert=(message)=>{throw Error('Unexpected alert: '+message)};"});
+  await ask('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await ask('Page.navigate',{url:'http://127.0.0.1:'+server.address().port});
+  let ready=false;
+  for(let i=0;i<80;i++){if(await ev("typeof strideOpenRestInsert==='function' && typeof strideWorkoutProgress==='function'")){ready=true;break;}await sleep(100);}
+  assert(ready,'candidate did not initialize');
+  const origin='http://127.0.0.1:'+server.address().port+'/';
+  const wait=async exp=>{for(let i=0;i<100;i++){if(await ev(exp))return;await sleep(100)}throw Error(exp)};
+  const runStock=path.resolve(process.argv[3]);
+  servingRoot=runStock;
+  await ask('Page.navigate',{url:origin+'?stock'});
+  await wait("typeof strideCanResume==='function'");
+  const seed=async ({tag,ago=0}={})=>await ev('('+function(tag,ago){
+   const gym='Salle fictive',now=Date.now(),end=now-ago*86400000-60000,start=end-900000,plan=['dbpress','dbrow'],dose={sets:3,reps:'8–12',rest:75,minutes:6},prescription={dbpress:dose,dbrow:{...dose}};
+   const h={programId:'test-cycle',sessionNumber:1,sessionKind:'upperA',gym,start,end,partial:true,stoppedAt:end,closureKind:'interrupted',plan,originalPlan:[...plan],prescription,originalPrescription:structuredClone(prescription),i:0,s:1,mins:45,coachRevision:strideCoachRevision,skips:[],logs:[{k:'dbpress',gym,kg:15,reps:10,setNumber:1,status:'complete',feel:'normal',date:start+30000}],skipEvents:[{reason:tag==='pain'?'pain':'restriction',healthReview:tag,date:end}]};
+   d={...d,name:'QA fictif',history:[h],active:null,gym,coachScreen:'none',birthDate:'1990-01-01',level:'regular',strideGymConfirmed:true,strideGoalsConfirmed:true,health:[],readiness:[],settings:{},program:{id:h.programId,completed:0,weeks:4,total:8,frequency:2,focus:'upper',started:start,sessions:[],changes:[]}};
+   profiles={current:'qa',items:{qa:{name:d.name,data:d}}};gyms={[gym]:{present:plan,absent:[]}};gymQueue=[];
+   save();show('history');return JSON.stringify(h);
+  }.toString()+')('+JSON.stringify(tag||'')+','+ago+')');
+  async function journal(){
+   await ev("show('history')");
+   await ev("document.querySelector('[onclick=\"sessionDetail(0)\"]').click()");
+   return await ev("({button:!!document.querySelector('[onclick=\"reopenSession(0)\"]'),shown:document.querySelector('.sessiondetail').textContent.includes('15'),credit:d.program.completed,logs:d.history[0]?.logs.length,active:!!d.active})");
+  }
+  const frozen=await seed({tag:'health_review_required_v1',ago:2});const before=await journal();
+  assert(before.button&&before.shown&&before.credit===0&&before.logs===1&&!before.active,before);
+  await ev('qaNativeRegister("./sw.js")');
+  await wait("(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).some(x=>x.includes('r249-catalogue-5')))()");
+  async function swap(dir,key){
+   servingRoot=dir;await ev("(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()})()");
+   await wait("(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).some(x=>x.includes("+JSON.stringify(key)+")))()");
+   await ask('Page.reload',{ignoreCache:false});await wait("typeof strideCanResume==='function'&&d?.history?.length===1");
+  }
+  await swap(root,'compat-r249-local-only');
+  const after=await journal();
+  assert(!after.button&&after.shown&&after.credit===0&&after.logs===1&&!after.active,after);
+  assert.equal(await ev('JSON.stringify(d.history[0])'),frozen);
+  for(const [tag,ago,eligible] of [['health_review_required_v1',0,false],['',2,true],['invalid',2,true],['pain',2,false]]){
+   await seed({tag,ago});assert.equal((await journal()).button,eligible,tag+' / '+ago);
+  }
+  await seed({tag:'health_review_required_v1',ago:2});
+  await swap(runStock,'r249-catalogue-5');
+  assert((await journal()).button,'unsafe exact-stock rollback must be explicitly identified');
+  await swap(root,'compat-r249-local-only');assert(!(await journal()).button);
+  assert.deepEqual(failures,[]);
+  console.log(JSON.stringify({before,after,rollback:'exact untreated stock offers recovery again; compatible reader blocks',archiveUnchanged:true,realServiceWorker:true,loopback:true}));
+ }finally{
+  if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:-1,method:'Browser.close'}));
+  if(chrome&&chrome.exitCode===null&&chrome.signalCode===null){
+   const exited=new Promise(resolve=>chrome.once('exit',resolve));
+   await Promise.race([exited,sleep(750)]);
+   if(chrome.exitCode===null&&chrome.signalCode===null){chrome.kill();await Promise.race([exited,sleep(2000)]);}
+   if(chrome.exitCode===null&&chrome.signalCode===null){chrome.kill('SIGKILL');await Promise.race([exited,sleep(1000)]);}
+  }
+  ws?.close();server.close();server.closeAllConnections?.();
+  try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:10,retryDelay:100});}
+  catch(error){if(!['EBUSY','ENOTEMPTY'].includes(error?.code))throw error;console.warn('Disposable Chrome profile cleanup deferred to the isolated runner:',error.code);}
+ }
+})().catch(err=>{console.error(err);process.exitCode=1;});

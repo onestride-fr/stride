@@ -1,0 +1,23 @@
+name: QA r249 lecteur classique
+on:
+  push:
+    branches: ['coach/qa-r249-classic-neutral']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          mkdir site
+          git archive HEAD demo2 | tar -xf - -C site
+          python3 ops/build-stride-demo-catalogue.py site/demo2
+          sed -i 's|coach-demo2-|stride-demo-current-|g' site/demo2/sw.js
+          cp -a site compat
+          python3 demo2/tests/experiments/r249-classic-neutral/reader.py compat/demo2
+          CHROME_BIN="$(command -v google-chrome)" node demo2/tests/experiments/r249-classic-neutral/native.cjs compat/demo2 site/demo2
