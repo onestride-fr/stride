@@ -83,6 +83,8 @@ with sync_playwright() as p:
    const usual=strideQaOrdinaryChoice(advised,minutes,p);
    return usual?strideRouteOrdered(usual,strideRouteProgramKey(p,minutes),strideRouteFull(usual)):advised;
    }""")
+  names=page.evaluate("plan=>plan.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
+  assert dlg.locator('.stride-route-preview-row .journey-step b').all_inner_texts()==names,(i+1, names, dlg.inner_text())
   intents={v['cycleIntent'] for v in desired['details'].values() if v.get('cycleIntent')}
   if intents:
    assert len(intents)==1 and next(iter(intents)) in dlg.inner_text(),(i+1,intents,dlg.inner_text())

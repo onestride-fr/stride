@@ -4242,9 +4242,38 @@ function strideCycleSessionStrategy(phase,anchors,earned){
  }
  return {selected,restoring};
 }
+// A forecast is not a recorded attempt. Only two safely completed, comparable
+// doses can show that the same proposed step has twice remained unattained.
+// This changes which suggestion is shown, never the programmed dose.
+function strideCycleRepeatedTargetUnmet(k,dose,p,now,gym){
+ const expected=dose.cycleTarget;
+ if(expected?.action!=='reps')return false;
+ const attempts=strideRecentAttemptDays(k,now);
+ return attempts.length===2&&attempts.every(attempt=>{
+  const prior=attempt.h.originalPrescription?.[k]?.cycleTarget;
+  const rows=strideCycleSample(attempt,k,dose,gym,p,false,false);
+  const completed=rows?.[expected.slot-1];
+  return prior?.action==='reps'&&prior.slot===expected.slot&&
+   prior.target===expected.target&&prior.kg===expected.kg&&
+   !!completed&&completed.kg===expected.kg&&completed.reps<expected.target;
+ });
+}
+function strideCycleOfferOrder(anchors,missed){
+ const first=anchors.findIndex(x=>['reps','load'].includes(x.action));
+ if(first<0||anchors[first].action!=='reps'||strideCycleAdditionalFixedStations.has(anchors[first].k))return anchors;
+ const alternative=anchors.findIndex((x,i)=>i>first&&x.action==='reps'&&strideCycleAdditionalFixedStations.has(x.k));
+ if(alternative<0||!missed(anchors[first].k))return anchors;
+ // Move only within the internal shortlist of suggestions. The user's
+ // exercises, workload, and maximum number of suggestions are untouched.
+ const order=[...anchors];
+ const [ready]=order.splice(alternative,1);
+ order.splice(first,0,ready);
+ return order;
+}
 function strideApplyCycleStrategy(plan,details,p,phase,now){
  const anchors=plan.filter(k=>details[k]?.cycleTarget).map(k=>({k,action:details[k].cycleTarget.action}));
- const strategy=strideCycleSessionStrategy(phase,anchors,k=>strideCycleEarnedTarget(k,details[k],p,now,gymName()));
+ const gym=gymName(), order=strideCycleOfferOrder(anchors,k=>strideCycleRepeatedTargetUnmet(k,details[k],p,now,gym));
+ const strategy=strideCycleSessionStrategy(phase,order,k=>strideCycleEarnedTarget(k,details[k],p,now,gym));
  for(const {k,action} of anchors){
   if(['load','reps'].includes(action)&&!strategy.selected.has(k))
    details[k].cycleTarget={action:'hold',reason:strategy.restoring?'cycle_recovery':'cycle_consolidate'};

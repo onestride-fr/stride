@@ -44,3 +44,28 @@ for(const [phase,count] of [['base',0],['build',1],['progress',1],['review',0]])
 ctx.cyclePhase=()=>({phase:'build'}); assert.equal(result({ ...program,id:'new'})?.action,undefined);ok++;
 assert.equal(result(program,{...dose,reps:'8 par côté'}),null);ok++;
 console.log(`${ok} chapter 17 station/evidence tests; fixtures, not a native browser.`);
+
+const orderSource=html.slice(html.indexOf('function strideCycleRepeatedTargetUnmet('),html.indexOf('function strideApplyCycleStrategy('));
+ctx.strideCycleSample=vm.runInNewContext(source+'\nstrideCycleSample',ctx);
+ctx.strideCycleAdditionalFixedStations=new Set(['incline','legext']);
+const order=vm.runInNewContext(orderSource+'\nstrideCycleOfferOrder',ctx);
+const missed=vm.runInNewContext(orderSource+'\nstrideCycleRepeatedTargetUnmet',ctx);
+const pair=[{k:'press',action:'reps'},{k:'incline',action:'reps'},{k:'legext',action:'reps'}];
+assert.equal(order(pair,()=>false)[0].k,'press');
+assert.equal(order(pair,()=>true)[0].k,'incline');
+assert.equal(pair[0].k,'press');
+assert.equal(order([{k:'press',action:'load'},pair[1]],()=>true)[0].k,'press');
+assert.equal(order([pair[0],{k:'incline',action:'hold'}],()=>true)[0].k,'press');
+const expected={action:'reps',slot:1,target:11,kg:20};
+function paired(edit){return structuredClone(history).map((a,i)=>{
+ a.h.originalPrescription[k]={...dose,cycleTarget:{...expected}};
+ if(edit)edit(a,i);
+ return a;
+});}
+ctx.strideRecentAttemptDays=()=>paired();
+assert.equal(missed(k,{...dose,cycleTarget:expected},program,now,gym),true);
+for(const edit of [(a,i)=>{if(i)a.logs[0].reps=11},(a,i)=>{if(i)a.h.originalPrescription[k].cycleTarget.slot=2},(a,i)=>{if(i)a.h.originalPrescription[k].cycleTarget.action='hold'},(a,i)=>{if(i)a.h.gym='Other'},(a,i)=>{if(i)a.h.closureKind='partial'}]){
+ ctx.strideRecentAttemptDays=()=>paired(edit);
+ assert.equal(missed(k,{...dose,cycleTarget:expected},program,now,gym),false);
+}
+console.log('11 separate tests for credit ordering and actually unattained targets.');
