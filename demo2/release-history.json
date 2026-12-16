@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.202",
+  "currentVersion": "1.0.203",
   "entries": [
+    {
+      "version": "1.0.203",
+      "displayVersion": "1.0.203",
+      "summary": [
+        "Les deux actions Recommencer sont visibles dans les options de l’exercice, même avant la première série.",
+        "Une première série non encore validée ou un chronomètre d’effort valide peuvent être remis à zéro après confirmation. Les métadonnées des exercices ne bloquent plus le redémarrage.",
+        "Les séances complexes réorganisées et les arrêts de sécurité restent protégés."
+      ]
+    },
     {
       "version": "1.0.202",
       "displayVersion": "1.0.202",

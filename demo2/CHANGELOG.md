@@ -4,6 +4,12 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.203
+
+- Les deux actions Recommencer sont visibles dans les options de l’exercice, même avant la première série.
+- Une première série non encore validée ou un chronomètre d’effort valide peuvent être remis à zéro après confirmation. Les métadonnées des exercices ne bloquent plus le redémarrage.
+- Les séances complexes réorganisées et les arrêts de sécurité restent protégés.
+
 ## V1.0.202
 
 - Recommencer la séance est accessible également pendant la récupération, depuis l’accueil et avant le bilan final pour une séance ordinaire compatible.
