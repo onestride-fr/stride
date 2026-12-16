@@ -2275,8 +2275,11 @@ function stridePriorityCalendarKey(p){
  return JSON.stringify([p.focus,p.secondary,p.started,p.frequency,p.strideWeekdays,d.level]);
 }
 function strideReadPriorityCalendar(p){
- const v=p.stridePriorityCalendarV1;
- if(!v||p.onceKind||p.trial||strideAtHome()||strideJunior()||strideProgramLayout(p)||p.stridePendingLayout||
+ const v=p.stridePriorityCalendarV1,pending=p.stridePendingLayout;
+ // The current week keeps its persisted roles until the scheduled split takes effect.
+ const pendingNow=pending&&(!Number.isSafeInteger(pending.at)||!Number.isSafeInteger(p.completed)||
+  pending.at%p.frequency!==0||pending.at<=p.completed);
+ if(!v||p.onceKind||p.trial||strideAtHome()||strideJunior()||strideProgramLayout(p)||pendingNow||
     !v.key||v.key!==stridePriorityCalendarKey(p)||!Array.isArray(v.stock)||!Array.isArray(v.order))return null;
  const expected=stridePriorityCalendarOrder(v.stock,p.strideWeekdays,new Date(p.started).getDay(),priorityRegion(p.focus,[]));
  return expected&&expected.length===v.order.length&&expected.every((x,i)=>x===v.order[i])?expected:null;

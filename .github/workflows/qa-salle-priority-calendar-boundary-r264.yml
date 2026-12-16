@@ -1,0 +1,34 @@
+name: Salle priority calendar boundary r264
+on:
+  push:
+    branches: [coach/salle-strategy-ch13-r264-calendar-boundary]
+permissions: {}
+jobs:
+  preview-launch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Reproduce GPT finding then exercise the fix in Objectifs and Parcours
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA}" -o snapshot.tgz
+          tar -xzf snapshot.tgz --strip-components=1 -C code
+          cd code
+          Z=demo2/tests/experiments/salle-priority-calendar-r264
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/0f4464cf45aa569aabd25ec6414fe26559c7bc40/demo2/index.html -o chapter13-before.html
+          test "$(sha256sum chapter13-before.html | cut -d' ' -f1)" = f8f62282cfff070fce4a0a7846bd752cf5ad9649df7f4a3baa25a6bb139c4bfd
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
+          test "$(git hash-object demo2/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
+          cp demo2/index.html chapter13-after.html
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for case in broken fixed cancel boundary; do
+            if [ "$case" = broken ]; then cp chapter13-before.html demo2/index.html; else cp chapter13-after.html demo2/index.html; fi
+            .venv/bin/python "$Z/calendar-transition.py" demo2 glutes "$case" 45 >"$case.jsonl" 2>&1 || { cat "$case.jsonl"; exit 1; }
+            cat "$case.jsonl"
+          done
