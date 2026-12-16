@@ -26,6 +26,7 @@ def prep(page,freq,level,experience,sport):
  page.evaluate("""({A,B,lt,freq,level,experience,sport})=>{
  const present=['bike','hip','abduct','leg','ham','row','press','incline','shoulder','rear','calf','pec','curl','eq_latbar','lat','eq_handle','eq_highpulley','eq_rope','eq_singlepulley','eq_mat','pal','dead','tri','eq_dumbbells','eq_bench'];
  d={gym:A,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus:'glutes',secondary:['upper'],preferredFrequency:freq,stridePreferredWeekdays:Array.from({length:freq},(_,i)=>i+1),lastDuration:lt,level,strideResistanceExperience:experience,sports:sport?'Padel et vélo':'',sportFrequency:sport,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+ if(!experience)delete d.strideResistanceExperience;
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};gyms={
   [A]:{present:[...present],absent:[]},
   [B]:{present:present.filter(k=>k!=='hip'),absent:['hip']}
@@ -105,7 +106,8 @@ try:
  with sync_playwright() as p:
   b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
   all_rows=[]
-  for freq,level,exp,sport in [(5,'beginner','new',0),(5,'regular','new',3),(5,'regular','new',0),(5,'advanced','new',3),(5,'advanced','familiar',0),(6,'beginner','new',0),(6,'regular','new',3),(6,'advanced','familiar',3)]:
+  cohort=[(5,'regular','returning',0),(6,'regular','returning',3),(6,'regular','',3)] if os.environ.get('CH14_COHORT')=='guard' else [(5,'beginner','new',0),(5,'regular','new',3),(5,'regular','new',0),(5,'advanced','new',3),(5,'advanced','familiar',0),(6,'beginner','new',0),(6,'regular','new',3),(6,'advanced','familiar',3)]
+  for freq,level,exp,sport in cohort:
    lt=45 if freq==5 else 60
    ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
    ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())

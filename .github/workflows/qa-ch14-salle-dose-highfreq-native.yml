@@ -12,6 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         mode: [stock,candidate]
+        cohort: [main,guard]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -19,7 +20,7 @@ jobs:
       - run: |
           set -euo pipefail
           P="$PWD/demo2/tests/experiments/salle-dose-ch14"
-          test "$(git rev-parse HEAD^)" = 187555e03b1b138294154c13549a698eeeff416a
+          git merge-base --is-ancestor 187555e03b1b138294154c13549a698eeeff416a HEAD
           test "$(git hash-object demo2/index.html)" = "$(git rev-parse 187555e03b1b138294154c13549a698eeeff416a:demo2/index.html)"
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
@@ -33,4 +34,4 @@ jobs:
           sha256sum "$tmp/expected/index.html" "$tmp/demo2/index.html"
           if test "${{ matrix.mode }}" = stock; then cp "$tmp/reference.html" "$tmp/demo2/index.html"; fi
           python3 ops/build-stride-demo-catalogue.py "$tmp/demo2"
-          STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/highfreq-long.py" "$tmp/demo2" "${{ matrix.mode }}"
+          CH14_COHORT="${{ matrix.cohort }}" STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/highfreq-long.py" "$tmp/demo2" "${{ matrix.mode }}"
