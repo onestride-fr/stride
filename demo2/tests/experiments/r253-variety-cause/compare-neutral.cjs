@@ -4,8 +4,9 @@ const fs=require('node:fs'), A=require('node:assert/strict');
 function read(path){
  const r={};
  for(const line of fs.readFileSync(path,'utf8').split('\n')){
-  const start=line.indexOf('{"n":');if(start<0)continue;
-  const a=JSON.parse(line.slice(start));r[a.n]=a;
+  const clean=line.replace(/^\d{4}-\d\d-\d\dT[\d:.]+Z /,'');
+  if(!clean.startsWith('{"n":'))continue;
+  const a=JSON.parse(clean);r[a.n]=a;
  }
  A.equal(Object.keys(r).length,15);
  return r;
