@@ -94,8 +94,26 @@ assert(await final.locator('.stride-final-tile-series').isDisabled());
 const [head,tiles,fStop]=await Promise.all([final.locator('.stride-final-heading').boundingBox(),final.locator('.stride-final-tiles').boundingBox(),final.getByRole('button',{name:'Terminer la séance'}).boundingBox()]);
 assert(head&&tiles&&fStop&&head.y<tiles.y&&tiles.y+tiles.height+8<fStop.y&&fStop.y+fStop.height<=h+1);
 const bonus=pg.locator('#strideEndBonusDialog');
+
+// A declared restriction can leave both pickers empty; the user must have a way out, not an empty confirmation.
+await pg.evaluate(()=>{d.coachRestrictions=['lower'];});
 await pg.getByRole('button',{name:'Compléments pour cette séance',exact:true}).tap();await bonus.waitFor();
+assert.equal(await bonus.locator('[data-end-bonus-choice]').count(),0);
+assert.equal(await bonus.locator('[data-end-bonus-keep]').count(),0);
+assert.match(await bonus.locator('[data-end-bonus-empty]').textContent(),/restriction|matériel|volume/);
+await bonus.getByRole('button',{name:'Retour au bilan',exact:true}).last().tap();await bonus.waitFor({state:'detached'});
+await pg.getByRole('button',{name:'Ajouter des exos hors programme',exact:true}).tap();
+await bonus.locator('[data-end-bonus-group="legs"]').tap();await bonus.waitFor();
+assert.equal(await bonus.locator('[data-end-bonus-choice]').count(),0);
+assert.equal(await bonus.locator('[data-end-bonus-keep]').count(),0);
+assert.match(await bonus.locator('[data-end-bonus-empty]').textContent(),/restriction|matériel|volume/);
+await bonus.getByRole('button',{name:'Retour au bilan',exact:true}).last().tap();await bonus.waitFor({state:'detached'});
+assert.equal(await pg.evaluate(()=>strideBonusDraft(d.active).length),0);
+await pg.evaluate(()=>{d.coachRestrictions=[];});
+await pg.getByRole('button',{name:'Compléments pour cette séance',exact:true}).tap();await bonus.waitFor();
+assert(await bonus.locator('[data-end-bonus-keep]').isDisabled());
 const same=await zoomProcess(bonus,'fin programme',false);
+assert(await bonus.locator('[data-end-bonus-keep]').isEnabled());
 await bonus.locator('[data-end-bonus-keep]').tap();await bonus.waitFor({state:'detached'});
 assert.equal((await pg.evaluate(()=>strideBonusDraft(d.active))).length,1);
 await pg.getByRole('button',{name:'Ajouter des exos hors programme',exact:true}).tap();

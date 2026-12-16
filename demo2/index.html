@@ -4246,14 +4246,15 @@ function strideBonusSlots(a){
  return Math.max(0,Math.min(3-(a.strideRestInserted?.length||0)-usedAtEnd,80-a.plan.length));
 }
 let strideEndBonusProbe=null;
-function strideBonusPlan(a,group='program',preceding=[],wanted=null){
+function strideBonusPlan(a,group='program',preceding=[],wanted=null,outcome={}){
  const prior=strideEndBonusProbe;
  if(a===d.active&&a?.once&&Object.hasOwn(strideBonusGroups,group))strideEndBonusProbe=a;
- try{return strideEndBonusCandidates(a,group,preceding,wanted);}
+ try{return strideEndBonusCandidates(a,group,preceding,wanted,outcome);}
  finally{strideEndBonusProbe=prior;}
 }
-function strideEndBonusCandidates(a,group,preceding,wanted){
- if(!strideBonusEligible(a)||!strideBonusSlots(a)||preceding.length>=strideBonusSlots(a))return [];
+function strideEndBonusCandidates(a,group,preceding,wanted,outcome={}){
+ if(!strideBonusEligible(a)){outcome.reason='context';return [];}
+ if(preceding.length>=strideBonusSlots(a)){outcome.reason='slots';return [];}
  const now=Date.now(),same=group==='program',home=strideAtHome();
  if(!same&&!Object.hasOwn(strideBonusGroups,group))return [];
  const own=d.program?.id&&a.programId===d.program.id&&!a.once&&!a.supplemental&&!a.shared&&!a.sharedInviteId&&!a.sharedPeer?d.program:null;
@@ -4266,11 +4267,16 @@ function strideEndBonusCandidates(a,group,preceding,wanted){
  const families=new Set([...preceding.map(row=>row.k),...a.plan,...plan,...a.logs.map(z=>z.k),...(a.skips||[]),...(a.skipEvents||[]).flatMap(z=>[z.k,z.replacement]),
   ...(a.deferred||[]),...Object.keys(a.pendingSets||{}),...(a.temporaryUnavailable||[]),...(a.busyAlternativeExclusions||[]),...(a.strideRestInserted||[]),
   ...(!same&&own?strideRestKnownProgramKeys(own):[])].filter(Boolean).map(strideRestComplementFamily));
- const candidates=(wanted?[wanted]:Object.keys(E)).filter(k=>Object.hasOwn(E,k)&&!families.has(strideRestComplementFamily(k))&&
-  !strideUsesEffortClock(k)&&safeAvailable(k)&&(home||exercisePresent(k)||!(equipmentDeps[k]||[]).length)&&
-  (same?score(k)>0:(goalMuscles[group]||[]).includes(muscleFor(k))))
+ const aligned=(wanted?[wanted]:Object.keys(E)).filter(k=>Object.hasOwn(E,k)&&!strideUsesEffortClock(k)&&
+  (same?score(k)>0:(group==='legs'?[...(goalMuscles.legs||[]),'adductors']:(goalMuscles[group]||[])).includes(muscleFor(k))));
+ const fresh=aligned.filter(k=>!families.has(strideRestComplementFamily(k)));
+ const equipped=fresh.filter(k=>home||exercisePresent(k)||!(equipmentDeps[k]||[]).length);
+ const candidates=equipped.filter(k=>safeAvailable(k))
   .sort((x,y)=>score(y)-score(x)||Number(strideCompound(x))-Number(strideCompound(y))||x.localeCompare(y));
- if(!candidates.length)return [];
+ if(!candidates.length){
+  outcome.reason=!aligned.length?'goals':!fresh.length?'duplicate':!equipped.length?'equipment':'unavailable';
+  return [];
+ }
  const external=externalExposure(now),recent=recentMuscles(now);for(const m of external.muscles)recent.add(m);
  const counts={...weeklyCounts(now)};
  for(const z of a.logs)if(strideSeriesLogged(z)&&z.feel!=='pain')for(const [m,v] of Object.entries(muscleCredits(z.k)))counts[m]=(counts[m]||0)+v;
@@ -4288,6 +4294,7 @@ function strideEndBonusCandidates(a,group,preceding,wanted){
   families.add(family);
   if(rows.length===(same?3:6))break;
  }
+ if(!rows.length)outcome.reason='dose';
  return rows;
 }
 function strideBonusDraftKey(a){
@@ -4351,27 +4358,41 @@ function strideOpenBonusPicker(trigger,group){
  const reserved=strideResolveBonusDraft(a,others);
  const selected=draft.filter(x=>x.group===group);
  const current=selected.flatMap(({k})=>strideBonusPlan(a,group,reserved,k));
- const rows=[...current,...strideBonusPlan(a,group,reserved)].filter((row,i,all)=>all.findIndex(x=>x.k===row.k)===i);
+ const outcome={};
+ const rows=[...current,...strideBonusPlan(a,group,reserved,null,outcome)].filter((row,i,all)=>all.findIndex(x=>x.k===row.k)===i);
  // Other selected movements keep their place. Switching groups never silently drops a choice.
  const cap=strideBonusSlots(a)-reserved.length;
+ const emptyMessage=({
+  slots:'Tu as déjà choisi le nombre maximal d’exercices à ajouter à cette séance.',
+  goals:group==='program'?'Aucun autre exercice ne correspond à cette séance.':'Aucun exercice correspondant à ce groupe n’est proposé.',
+  duplicate:group==='program'?'Les exercices adaptés figurent déjà dans ta séance.':'Les exercices adaptés figurent déjà dans la séance ou dans le programme.',
+  equipment:'Aucun autre exercice adapté avec le matériel confirmé.',
+  unavailable:'Les autres exercices adaptés sont indisponibles ou exclus par tes restrictions.',
+  dose:'Aucun complément adapté au volume déjà réalisé et à ta récupération.',
+  context:'Les compléments ne sont pas disponibles pour cette séance.'
+ })[outcome.reason]||'Aucun autre exercice compatible pour ce choix.';
  const dialog=strideEndBonusDialog(a,trigger,group==='program'?'Compléments pour cette séance':strideBonusGroups[group],
   (rows.length?rows.map((row,i)=>'<section class="stride-exercise-picker-row">'+stridePickerArtwork(row.k)+'<label class="stride-exercise-picker-label">'+
    '<span><b>'+esc(strideExerciseTitle(row.k))+'</b>'+strideMuscleBadge(row.k)+'</span><input type="checkbox" data-end-bonus-choice="'+i+'"'+
    (selected.some(x=>x.k===row.k)?' checked':'')+'></label></section>').join(''):
-   '<p>Aucun exercice compatible à ajouter pour ce choix.</p>')+
-  '<p role="status" data-end-picker-status></p><button class="primary stride-exercise-picker-confirm" type="button" data-end-bonus-keep>Garder mes choix</button>');
+   '<p role="status" data-end-bonus-empty>'+esc(emptyMessage)+'</p>')+
+  (rows.length?'<p role="status" data-end-picker-status></p><button class="primary stride-exercise-picker-confirm" type="button" data-end-bonus-keep disabled>Garder mes choix</button>':''));
  if(!dialog)return;
  const {dlg,valid}=dialog;
+ const keep=dlg.querySelector('[data-end-bonus-keep]');
+ if(!keep)return;
  const inputs=[...dlg.querySelectorAll('[data-end-bonus-choice]')],status=dlg.querySelector('[data-end-picker-status]');
+ const hasChanges=()=>inputs.some(b=>b.checked!==b.defaultChecked);
  const update=()=>{
   const marked=inputs.filter(x=>x.checked).length;
   inputs.forEach(x=>x.disabled=!x.checked&&marked>=cap);
+  keep.disabled=!hasChanges();
   status.textContent=marked>=cap?'Limite de '+strideBonusSlots(a)+' exercices ajoutés pour cette séance.':'';
  };
  inputs.forEach(x=>x.onchange=update);update();
  strideBindPickerArtwork(dlg,valid);
- dlg.querySelector('[data-end-bonus-keep]').onclick=()=>{
-  if(!valid())return;
+ keep.onclick=()=>{
+  if(!valid()||!hasChanges())return;
   const draftNext=[...others,...inputs.filter(x=>x.checked).map(x=>({k:rows[Number(x.dataset.endBonusChoice)].k,group}))];
   if(draftNext.length>strideBonusSlots(a)||strideResolveBonusDraft(a,draftNext).length!==draftNext.length){
    status.textContent='Ces choix ne sont plus compatibles ensemble. Décoche un exercice puis réessaie.';return;

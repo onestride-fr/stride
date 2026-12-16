@@ -1,0 +1,23 @@
+name: QA Démo motifs des compléments de fin
+on:
+  push:
+    branches: ['qa/r248-end-picker-empty']
+permissions:
+  contents: read
+jobs:
+  end-picker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          mkdir site
+          git archive HEAD demo2 | tar -xf - -C site
+          python3 ops/build-stride-demo-catalogue.py site/demo2
+          npm install --prefix "$RUNNER_TEMP/stride-qa" --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/stride-qa/node_modules" CHROME_BIN="$(command -v google-chrome)"
+          node demo2/tests/coach-rest-complements-browser.cjs site/demo2
