@@ -1,0 +1,28 @@
+name: QA actions de repos et onglets
+on:
+  push:
+    branches: [quality/qa-rest-canonical-actions-final]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 12
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          mkdir stock candidate
+          git archive 9cf84390df2a42a1e9ab80ab80556c3ffa96fee3 demo2 animation-lab | tar -xf - -C stock
+          git archive HEAD demo2 animation-lab | tar -xf - -C candidate
+          for root in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$root/demo2"
+            python3 ops/build-stride-lab-cards.py "$root/demo2" "$root/animation-lab"
+          done
+          npm install --prefix /tmp/stride-qa --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+          export NODE_PATH=/tmp/stride-qa/node_modules CHROME_BIN="$(command -v google-chrome)"
+          node demo2/tests/coach-rest-canonical-browser.cjs stock/demo2 stock "$(sha256sum stock/demo2/index.html | cut -d' ' -f1)"
+          node demo2/tests/coach-rest-canonical-browser.cjs candidate/demo2 candidate "$(sha256sum candidate/demo2/index.html | cut -d' ' -f1)"
