@@ -137,6 +137,28 @@ def complete(page,idx,venue):
  page.wait_for_function('!d.active')
  assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
  return recalls,resumed
+def bonus(page):
+ before=page.evaluate("({plan:d.active.plan, history:JSON.stringify(d.history)})")
+ trigger=page.locator('button[onclick="strideOpenBonusGroups(this)"]')
+ for group in ('arms','core','shoulders','back','chest','legs','glutes'):
+  trigger.click()
+  page.locator('[data-end-bonus-group="'+group+'"]').click()
+  picks=page.locator('[data-end-bonus-choice]')
+  if picks.count()>=2:break
+  page.locator('[data-end-bonus-close]').first.click()
+  page.locator('#strideEndBonusDialog').wait_for(state='detached')
+ assert 2<=picks.count()<=5, group
+ picks.nth(0).check();picks.nth(1).check()
+ assert page.locator('[data-end-bonus-choice]:checked').count()==2
+ page.locator('[data-end-bonus-keep]').click()
+ page.locator('#strideEndBonusDialog').wait_for(state='detached')
+ assert page.evaluate("d.active.plan")==before['plan']
+ page.get_by_role('button',name='Continuer la séance',exact=True).click()
+ plan=page.evaluate("d.active.plan")
+ assert plan[:len(before['plan'])]==before['plan']
+ assert len(set(plan))==len(plan)==len(before['plan'])+2
+ assert page.evaluate("JSON.stringify(d.history)")==before['history']
+ return plan[-2:]
 def disk(page):
  return page.evaluate("JSON.stringify(JSON.parse(localStorage.getItem(profileKey)).items)")
 try:
@@ -171,6 +193,22 @@ try:
    page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
    assert disk(page)==before
    reconnect(ctx,page)
-  print("EVIDENCE dormant+active preserved, rollback PWA and cold offline resume, 3 prior Journal closures",flush=True)
+  date(page,7)
+  for _ in range(100):
+   st=page.evaluate("""()=>({i:d.active.i,n:d.active.plan.length,rest:d.active.rest,now:Date.now(),timed:!!document.querySelector('#strideCardioAction')})""")
+   if st['i']>=st['n']:break
+   if st['rest']:
+    advance(page,max(st['rest'],st['now'])+1000)
+    if page.evaluate('!!d.active.rest'): page.locator(rest).click()
+   elif st['timed']:
+    btn=page.locator('#strideCardioAction');btn.click()
+    advance(page,page.evaluate('d.active.cardioTimer.end')+1000);page.evaluate('strideUpdateCardioAction()');btn.click()
+   else:
+    page.locator('#kg').fill('18');page.locator('#reps').fill('9');page.locator('#strideWorkSetAction').click()
+  assert page.evaluate("d.active.i===d.active.plan.length")
+  added=bonus(page)
+  complete(page,4,A)
+  assert set(added).issubset(page.evaluate("d.history.at(-1).logs.filter(z=>z.status==='complete').map(z=>z.k)"))
+  print("EVIDENCE dormant+active preserved, rollback PWA and cold offline resume, 4 Journal closures, bonus="+str(added),flush=True)
   browser.close()
 finally:srv.shutdown()
