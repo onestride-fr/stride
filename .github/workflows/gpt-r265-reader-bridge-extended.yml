@@ -1,0 +1,73 @@
+name: GPT CH13 reader bridge extended (review only)
+on:
+  push:
+    branches: [qa/gpt-r265-reader-bridge-extended]
+permissions:
+  contents: read
+jobs:
+  extended:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [full2, full-new, upper-new, split5]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pin stock, reader and producer and extend missing native cases
+        run: |
+          set -euo pipefail
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          READER=456cbe1b0590a753d94f31f35775fe8309a5dd57
+          PROD=3f6bdd050179adff2b72416f62553ee05c4ee8c5
+          git fetch --no-tags --depth=1 origin "$BASE" "$READER" "$PROD"
+          git diff --exit-code "$BASE" HEAD -- demo2 animation-lab
+          for kind in stock reader producer; do mkdir -p "/tmp/ch13-$kind"; done
+          git archive "$BASE" demo2 | tar -xf - -C /tmp/ch13-stock
+          git archive "$READER" demo2 | tar -xf - -C /tmp/ch13-reader
+          git archive "$PROD" demo2 | tar -xf - -C /tmp/ch13-producer
+          git show "$READER:ops/qa/salle-strategy-reader-bridge-r265/pwa.py" > /tmp/bridge.py
+          test "$(git hash-object /tmp/ch13-reader/demo2/index.html)" = 7a927be0125173ead6d1c25d22831a556b74cf32
+          test "$(git hash-object /tmp/ch13-stock/demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          for kind in stock reader producer; do
+            dir="/tmp/ch13-$kind/demo2"
+            cp "$dir/index.html" /tmp/exact.html
+            cp "$dir/sw.js" /tmp/exact-sw.js
+            python3 ops/build-stride-demo-catalogue.py "$dir"
+            mv /tmp/exact.html "$dir/index.html"
+            mv /tmp/exact-sw.js "$dir/sw.js"
+            sed -i "s/coach-demo2-v1.0.212-r265/coach-demo2-qa-gpt-$kind/" "$dir/sw.js"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          f=Path('/tmp/bridge.py')
+          s=f.read_text()
+          old="choice='ppl6' if variant=='ppl6' else 'prioritysplit'"
+          assert s.count(old)==1
+          s=s.replace(old,"choice={'full2':'fullbody','full-new':'fullbody','upper-new':'upperlower','split5':'prioritysplit'}[variant]")
+          old=" original=week()"
+          assert s.count(old)==1
+          s=s.replace(old,old+"""
+           roles=[x['k'] for x in original[:freq]]
+           assert all(x['valid'] for x in original)
+           if variant in ('full2','full-new'): assert roles==['fullA','fullB','fullA'][:freq],roles
+           if variant=='upper-new': assert roles==['upperA','lowerA','upperB','lowerB'],roles
+           if variant=='split5': assert roles.count('lowerA')==2 and roles.count('lowerB')==1 and roles.count('upperA')==1 and roles.count('upperB')==1,roles
+           print('GPT_EXPECTED_ROLES',variant,roles,flush=True)
+          """.rstrip())
+          f.write_text(s)
+          PY
+      - name: Safety and session contracts on reader
+        run: |
+          set -euo pipefail
+          cd /tmp/ch13-reader
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-weekdays; do node "demo2/tests/$s.cjs"; done
+      - name: Native offline transitions and prescriptions on previously uncovered formats
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python /tmp/bridge.py /tmp/ch13-stock/demo2 /tmp/ch13-reader/demo2 /tmp/ch13-producer/demo2 "${{ matrix.case }}"
