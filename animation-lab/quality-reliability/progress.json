@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15T09:35:00Z",
+  "date": "2026-12-16T02:35:00Z",
   "rows": [
     {
       "id": 1,
@@ -15,9 +15,9 @@
       "id": 2,
       "title": "Protection contre les pertes de données",
       "percent": null,
-      "built": "La restauration conserve les données précédentes si l’enregistrement échoue. Une séance reprise peut se terminer même si une ancienne séance n’a pas de bilan. Les anciens bilans manquants ne bloquent plus le lancement après restauration.",
-      "live": "Démo 1.0.179 : une sauvegarde JSON avec un journal ou une séance incompatibles est refusée avant écriture. Correctif conservé en 1.0.180. Officielle inchangée.",
-      "tests": "Neuf cas d’import dans Chromium : six sauvegardes incompatibles refusées et trois valides chargées, sur données fictives.",
+      "built": "La restauration conserve les données précédentes si l’enregistrement échoue. Une séance reprise peut se terminer même si une ancienne séance n’a pas de bilan. Les anciens bilans manquants ne bloquent plus le lancement après restauration. Une série ordinaire ne lance le repos qu’une fois enregistrée ; en cas d’échec, la saisie est conservée.",
+      "live": "Démo 1.0.199 : protections des séries ordinaires et de la reprise du Journal. Les refus d’import de sauvegardes incompatibles restent en place. Officielle inchangée.",
+      "tests": "Neuf cas d’import dans Chromium : six sauvegardes incompatibles refusées et trois valides chargées, sur données fictives. Nouveau test Chromium avec stockage plein et réessai sans doublon.",
       "next": "Tester les autres interruptions, puis la restauration lors d’un changement d’appareil.",
       "blocker": "Aucun blocage confirmé pour ce correctif."
     },
@@ -46,8 +46,8 @@
       "title": "Journal d’entraînement",
       "percent": null,
       "built": "Correction de la clôture d’une séance reprise avec un ancien historique.",
-      "live": "Vérifié en Démo 1.0.173 r226.",
-      "tests": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement. Clôture et rechargement rejoués sur la Démo 1.0.176, sans doublon ni perte de séries.",
+      "live": "Démo 1.0.199 : si le stockage est plein, l’archive reste au Journal. La reprise n’est ouverte qu’après l’enregistrement.",
+      "tests": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement. Clôture et rechargement rejoués sur la Démo 1.0.176, sans doublon ni perte de séries. Reprise dans une autre salle, réessai et rechargement vérifiés en Chromium à partir de profils fictifs.",
       "next": "Vérifier davantage de statuts, les séances ponctuelles et partagées ainsi que les filtres.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
@@ -85,9 +85,9 @@
       "id": 9,
       "title": "Fonctionnement hors ligne",
       "percent": null,
-      "built": "Parcours de restauration locale vérifié sans réseau après mise à jour.",
-      "live": "Restauration locale corrigée sur la Démo 1.0.165 r218.",
-      "tests": "Redémarrage hors ligne et retour à la version précédente vérifiés en navigateur isolé.",
+      "built": "Parcours de restauration locale vérifié sans réseau après mise à jour. Vérification du maintien d’une séance reprise pendant une mise à jour et un retour arrière.",
+      "live": "Les garde-fous du Journal et des séries ordinaires sont publiés sur la Démo 1.0.199.",
+      "tests": "Chromium hors ligne : reprise active conservée au retour arrière, clôture et rechargement. Un seul Journal et un seul avancement dans le scénario fictif.",
       "next": "Tester la séance complète, la resynchronisation et les appareils physiques.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
     },
@@ -135,7 +135,7 @@
       "id": 14,
       "title": "Tests et non-régressions",
       "percent": null,
-      "built": "Tests ciblés de restauration, reprise et clôture ajoutés au dépôt.",
+      "built": "Tests ciblés de restauration, reprise et clôture ajoutés au dépôt. Un parcours navigateur de non-régression couvre aussi les échecs d’enregistrement au Journal et sur les séries.",
       "live": "La correction de reprise est vérifiée sur la Démo 1.0.173 ; les tests ne sont pas un mode visible dans l’application.",
       "tests": "Correctifs de restauration et de reprise rejoués sur les fichiers publics avec profils fictifs. Aucun verdict sur la synchronisation multiappareil.",
       "next": "Étendre ces vérifications aux autres interactions et aux appareils physiques.",
@@ -146,7 +146,7 @@
       "title": "Organisation et livraison",
       "percent": null,
       "built": "Tableau distinct de 15 chapitres et premier lot de fiabilité vérifié.",
-      "live": "Les correctifs récents de restauration sont publiés uniquement sur la Démo.",
+      "live": "Le lot de protection des séries et du Journal est publié et vérifié sur la Démo 1.0.199 uniquement.",
       "tests": "Build et ressources publiques comparés. Retour en arrière vérifié en environnement isolé.",
       "next": "Maintenir ce suivi séparé du Coach et distinguer tests navigateur et appareils physiques.",
       "blocker": "Aucun blocage confirmé dans ce suivi."
