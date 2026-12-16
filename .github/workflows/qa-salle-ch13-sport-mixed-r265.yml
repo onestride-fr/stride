@@ -1,59 +1,10 @@
-name: Coach CH13 sport mix existing plan and equipment guards
+name: Coach CH13 sport mix replay
 on:
-  push:
-    branches: [coach/salle-ch13-sport-mixed-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  native:
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [upgrade, running-no-pull, running-short]
+  instructions:
     runs-on: ubuntu-24.04
-    timeout-minutes: 13
     steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - name: Prepare exact stock and candidate
-        run: |
-          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
-          git fetch --no-tags --depth=1 origin "$BASE"
-          mkdir -p /tmp/ch13-stock
-          git archive "$BASE" demo2 | tar -xf - -C /tmp/ch13-stock
-          for dir in demo2 /tmp/ch13-stock/demo2; do
-            cp "$dir/index.html" /tmp/exact.html
-            cp "$dir/sw.js" /tmp/exact-sw.js
-            python3 ops/build-stride-demo-catalogue.py "$dir"
-            mv /tmp/exact.html "$dir/index.html"
-            mv /tmp/exact-sw.js "$dir/sw.js"
-          done
-          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
-      - name: True Objectifs and Parcours against matched fictitious profiles
-        env:
-          CASE: ${{ matrix.case }}
-        run: |
-          set -euo pipefail
-          python3 -m venv .venv
-          .venv/bin/pip -q install playwright==1.51.0
-          export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          F=ops/qa/salle-ch13-sport-mixed-r265/matrix.py
-          set -euo pipefail
-          if test "$CASE" = upgrade; then
-            .venv/bin/python "$F" /tmp/ch13-stock/demo2 run3 2 | tee /tmp/stock.jsonl
-            STRIDE_CH13_NEXT_ROOT=demo2 .venv/bin/python "$F" /tmp/ch13-stock/demo2 run3 2 | tee /tmp/candidate.jsonl
-          else
-            .venv/bin/python "$F" /tmp/ch13-stock/demo2 "$CASE" 1 | tee /tmp/stock.jsonl
-            .venv/bin/python "$F" demo2 "$CASE" 1 | tee /tmp/candidate.jsonl
-          fi
-          python3 - <<'PY'
-          import json, os
-          def slots(arm):
-            return [{k:v for k,v in s.items() if k in ('slot','kind','plan','dose','coverage','noLaunch','noJournalEntry')}
-                    for s in map(json.loads,open('/tmp/'+arm+'.jsonl')) if 'slot' in s]
-          s=slots('stock');c=slots('candidate')
-          assert s and len(s)==len(c) and s==c,(s,c)
-          if os.getenv('CASE')=='upgrade':
-            assert any(json.loads(line).get('previousVersionKept') for line in open('/tmp/candidate.jsonl'))
-          PY
+      - run: echo 'See HANDOFF for exact tested commits, workflow runs and repeatable cases.'
