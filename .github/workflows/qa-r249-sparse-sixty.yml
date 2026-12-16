@@ -42,11 +42,12 @@ jobs:
             const end=Date.now()-20*3600000;
             d.history=[{programId:'fiction-other',closureKind:'finished',gym,start:end-900000,end,feedback:{fatigue:'high',difficulty:'extreme'},logs:[{k:'press',reps:8,sets:2,setNumber:1,kg:20,gym,date:end-60000,status:'complete'}]}];
            }
+           if(gear==='same-day')p.strideWeekdays=[1,3,5];
            if(gear==='stop')d.readiness=[{day:localDay(Date.now()),sleep:7,sleepQuality:'normal',energy:'normal',stress:'normal',soreness:'none',symptoms:'yes'}];
            if(gear==='cold')d.strideResistanceExperience='new';
            if(gear==='moved')p.strideWeekdays=[2,4,6];
           }''',gear)
-           for i in range(2 if gear in ('early','on48') else 1):""")
+           for i in range(2 if gear in ('early','on48','same-day') else 1):""")
           s=s.replace("  proof=page.evaluate(\"\"\"()=>({mark:", "  proof=page.evaluate(\"\"\"()=>({mark:")
           s=s.replace("  cancelled=complete()","""  assert desired['plan']==seen['plan']
             print(json.dumps({'sparse':gear,'kind':desired['kind'],'plan':seen['plan'],'details':seen['details'],'minutes':lt-desired['remaining'],'warnings':desired.get('warnings'),'remaining':desired['remaining'],'dialogs':dialogs,'active':page.evaluate('({mins:d.active.mins, planned:d.active.plannedMinutes})')},ensure_ascii=False),flush=True)
@@ -57,7 +58,7 @@ jobs:
             except Exception:
              print(json.dumps({'sparse':gear,'blocked':True,'preview':desired,'dialogs':dialogs,'text':page.locator('#app').inner_text()[:500]},ensure_ascii=False),flush=True)
              continue""")
-          s=s.replace("  day=i//3*7+[0,2,4][i%3]-(1 if i==4 and gear=='advance' else 0)","  day=1 if gear=='early' and i==1 else i//3*7+[0,2,4][i%3]")
+          s=s.replace("  day=i//3*7+[0,2,4][i%3]-(1 if i==4 and gear=='advance' else 0)","  day=0 if gear=='same-day' and i==1 else 1 if gear=='early' and i==1 else i//3*7+[0,2,4][i%3]")
           s=s.replace("  dlg.evaluate('(x)=>x.close()')","  preview_text=dlg.inner_text()\n  dlg.evaluate('(x)=>x.close()')")
           a="  page.get_by_role('button',name='C’est parti',exact=False).first.click()"
           s=s.replace(a,"""  home=page.locator('#strideDurationPreview').text_content()
@@ -66,6 +67,19 @@ jobs:
             launch=page.locator('#launchadvice[open]')
             intro=launch.inner_text(timeout=3000) if (not page.evaluate('!!d.active') and launch.count()) else None
             print(json.dumps({'entry':gear,'n':i+1,'home':home,'parcours':preview_text[:430],'launchAdvice':intro,'readiness':page.evaluate('readinessState()'),'hard':page.evaluate('hardFatigue()'),'external':page.evaluate('()=>({hard:externalExposure().hard,muscles:[...externalExposure().muscles]})')},ensure_ascii=False),flush=True)
+            if intro and launch.locator('[data-stride-ordinary-launch]').count() and gear!='recovery-follow':
+             frozen=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+             assert 'tu peux choisir la séance du programme' in preview_text
+             launch.get_by_role('button',name='Fermer',exact=True).click()
+             assert frozen==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+             page.get_by_role('button',name='C’est parti',exact=False).first.click()
+             launch.locator('[data-stride-ordinary-launch]').click()
+             page.wait_for_function('!!d.active')
+             value=page.evaluate('''()=>({plan:d.active.plan,details:d.active.prescription,minutes:d.active.plannedMinutes,supplemental:d.active.supplemental,kind:d.active.sessionKind,n:d.active.sessionNumber})''')
+             assert not value['supplemental']
+             complete()
+             print(json.dumps({'chosenProgram':gear,'value':value},ensure_ascii=False),flush=True)
+             continue
             if gear=='recovery-follow' and intro:
              frozen=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
              launch.get_by_role('button',name='Fermer',exact=True).click()
@@ -92,10 +106,11 @@ jobs:
           sha256sum demo2/index.html demo2/sw.js
           cp -a demo2 candidate
           python3 demo2/tests/experiments/r249-sparse-sixty/stage.py candidate/index.html
+          python3 demo2/tests/experiments/r249-sparse-sixty/ordinary.py candidate/index.html
           sha256sum candidate/index.html
-          for build in demo2; do
-          for gear in normal prior-hard padel cycling stop; do
+          for build in candidate; do
+          for gear in normal low same-day early prior-hard cycling thin saturated recovery-choice padel stop recovery-follow; do
            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py "$build" chest "$gear" >"$gear.log" 2>&1 || { tail -20 "$gear.log"; exit 1; }
-           grep -E 'entry|sparse|naturalClosures|afterContinue|activeWarning|afterFollow' "$gear.log"
+           grep -E 'entry|sparse|naturalClosures|afterContinue|activeWarning|afterFollow|chosenProgram' "$gear.log"
           done
           done
