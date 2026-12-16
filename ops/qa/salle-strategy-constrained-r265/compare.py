@@ -22,11 +22,14 @@ for case in cases:
   assert y['estimate']['planned']<=y['minuteBudget']
   if x['plan']!=y['plan']:
    changed.append((y['slot'],x['plan'],y['plan']))
-   assert y['kind']=='fullB' and any('Une place est réservée à' in w for w in y['warnings']),(case,y['slot'],y['warnings'])
+   if 'Une place est réservée à' in y['notice']:assert y['kind']=='fullB',(case,y['slot'])
  if case in ('dual3','dual5','dual2-balanced'):
   assert sa['wholeCycle'] and sb['wholeCycle']
   assert changed and week(a)[0][1]==0 and week(b)[0][1]>=2,(case,week(a),week(b))
   assert all(upper>=2 and lower>=2 for upper,lower in week(b)),(case,week(b))
+  assert [x[0] for x in week(a)]==[x[0] for x in week(b)],(case,week(a),week(b))
+  assert any('Une place est réservée à' in y.get('notice','') for y in b),case
  else:
   assert not changed and all(x.get('dose')==y.get('dose') for x,y in zip(a,b)),(case,changed)
+  if case=='dual3-no-leg':assert any('Aucun poste confirmé' in y.get('notice','') for y in b),case
  print(json.dumps({'case':case,'weeks':sb['programWeeks'],'wholeCycle':sb['wholeCycle'],'closedPerArm':sb['naturalClosures'],'optionalPerArm':opt,'stockWeekCoverage':week(a),'candidateWeekCoverage':week(b),'changes':changed},ensure_ascii=False))

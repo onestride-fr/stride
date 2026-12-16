@@ -143,6 +143,8 @@ with sync_playwright() as p:
    const usual=strideQaOrdinaryChoice(advised,target,p);
    return usual ? strideRouteOrdered(usual,strideRouteProgramKey(p,target),strideRouteFull(usual)):advised;
    }''')
+  if desired.get('strideShortWeekMessage'):
+   assert dlg.locator('[data-stride-short-week-message]').inner_text()==desired['strideShortWeekMessage']
   labels=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
   shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()
   assert desired['kind']==kind,(i,desired['kind'],kind)
@@ -187,7 +189,7 @@ with sync_playwright() as p:
    page.get_by_role('button',name='Annuler',exact=True).click()
    assert held==page.evaluate("JSON.stringify([d.program,d.history,d.active])")
    print(json.dumps({'draftCancelled':True,'programJournalExact':True}),flush=True)
-  print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'dose':seen['details'],'warnings':desired.get('warnings',[]),'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface},ensure_ascii=False),flush=True)
+  print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'dose':seen['details'],'warnings':desired.get('warnings',[]),'notice':desired.get('strideShortWeekMessage',''),'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface},ensure_ascii=False),flush=True)
  assert resumed==1 and closed+skipped==freq*waves
  print(json.dumps({'level':level,'variant':variant,'naturalClosures':closed,'optionalSkipped':skipped,'reloadedActive':resumed,'wholeCycle':freq*waves==total,'programWeeks':total//freq,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()}),flush=True)
 

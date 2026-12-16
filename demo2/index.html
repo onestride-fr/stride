@@ -2104,14 +2104,20 @@ function strideShortWeekPair(p,kind,mins,now,pool,stock,allocate){
  const anchor=stock.find(r=>r.sets>=2&&direct(r.k,protectedGoal)&&exercisePresent(r.k)&&safeAvailable(r.k));
  if(!anchor)return null;
  const possible=pool.filter(k=>direct(k,missing)&&exercisePresent(k)&&safeAvailable(k));
+ if(!possible.length)return {missing,reason:'equipment'};
  const total=(rows)=>rows.reduce((v,r)=>v+r.sets,0);
- for(const k of possible){
-  const next=allocate([anchor.k,k,...pool.filter(x=>x!==anchor.k&&x!==k)]);
-  const preserved=next.find(r=>r.k===anchor.k),added=next.find(r=>r.k===k);
-  if(added?.sets>=2&&JSON.stringify(preserved)===JSON.stringify(anchor)&&total(next)===total(stock))
+ // Give the complementary region the allowance of a single non-priority slot,
+ // rather than accepting a bonus series or dropping it because of that bonus.
+ for(const k of possible)for(const replaced of stock.filter(r=>r.k!==anchor.k&&!direct(r.k,protectedGoal)&&r.sets>=2)){
+  const keep=stock.filter(r=>r.k!==replaced.k);
+  const order=[anchor.k,k,...pool.filter(x=>x!==anchor.k&&x!==k&&x!==replaced.k)];
+  const next=allocate(order,{[k]:replaced.sets});
+  const added=next.find(r=>r.k===k);
+  if(added?.sets===replaced.sets&&next.length===stock.length&&total(next)===total(stock)&&
+     keep.every(r=>JSON.stringify(next.find(q=>q.k===r.k))===JSON.stringify(r)))
    return {rows:next,missing,protectedGoal};
  }
- return null;
+ return {missing,reason:'budget'};
 }
 function strideCompactOppositeRows(p,kind,mins,pool,stock,allocate){
  const target=strideCompactOppositeGoal(p),marker=p.strideCompactOppositeV1;
@@ -4579,17 +4585,23 @@ const qaColdVolume=!opts.forceCheck&&!opts.curlShadow&&!opts.chooseTraining&&fac
 const qaColdCeil=qaColdVolume?(kind==='fullA'?{press:2,row:2,leg:2,ham:2,curl:2,pal:2,calf:2}:{leg:2,shoulder:2,tri:2,pal:2,dead:2,hip:2}):null;
 const strideLowerOptions={strideOrdinaryVolume:ordinaryVolume?strideQaOrdinaryVolumeToken:null,qaColdCeil,counts,recent,factor,protectRecent,strength,chooseTraining,hikingSpecific,futurePreview:!!opts.futurePreview,eventNow:opts.eventNow,forceCheck:opts.forceCheck,forceDuration:mins,budget:remaining-reserve,maxExercises:factor<1?Math.max(1,Math.ceil(pool.length*factor)):pool.length,extraPool,optionalMax:mins>=105?3:2};
 const allocateStrideLower=(order,limits)=>strideSeriesBudget(p,order,now,limits?{...strideLowerOptions,qaColdCeil:{...(qaColdCeil||{}),...limits}}:strideLowerOptions);
-let strideLowerRows=allocateStrideLower(pool);
+let strideLowerRows=allocateStrideLower(pool),strideShortWeekMessage='';
 if(!d.active&&!opts.curlShadow&&!opts.forceCheck&&!chooseTraining&&!tired&&!ext.hard&&!ext.muscles.size&&factor===1&&ready.factor===1&&event.stage==='none'&&!hardFatigue(now)&&!strideRecentHealthSignal(now)){
  const extra=strideCompactOppositeRows(p,kind,mins,pool,strideLowerRows,allocateStrideLower);
  if(extra){strideLowerRows=extra;warnings.push("Créneau court : ta priorité est conservée et ton objectif complémentaire a une place aujourd’hui.");}
  if(!extra&&!opts.futurePreview&&!opts.chooseTraining&&!protectRecent){
   const pair=strideShortWeekPair(p,kind,mins,now,pool,strideLowerRows,allocateStrideLower);
-  if(pair){
+  if(pair?.rows){
    strideLowerRows=pair.rows;
-   warnings.push('Créneau court : le travail « '+(goalNames[pair.protectedGoal]||pair.protectedGoal)
-    +' » est conservé. Une place est réservée à « '+(goalNames[pair.missing]||pair.missing)+' », encore peu travaillé directement cette semaine.');
+   strideShortWeekMessage='Créneau court : le travail « '+(goalNames[pair.protectedGoal]||pair.protectedGoal)
+    +' » est conservé. Une place est réservée à « '+(goalNames[pair.missing]||pair.missing)+' », encore peu travaillé directement cette semaine.';
+  }else if(pair){
+   const goal=goalNames[pair.missing]||pair.missing;
+   strideShortWeekMessage=pair.reason==='equipment'
+    ?'« '+goal+' » est encore peu travaillé cette semaine. Aucun poste confirmé parmi les mouvements compatibles de cette séance : vérifie le matériel si tu souhaites compléter cet objectif.'
+    :'« '+goal+' » est encore peu travaillé cette semaine. Ce créneau ne permet pas de le travailler sans changer les repères prévus. Tu peux vérifier un créneau plus long.';
   }
+  if(strideShortWeekMessage)warnings.push(strideShortWeekMessage);
  }
 }
 let strideAutoLyingCurl=false;
@@ -4719,7 +4731,8 @@ if(heldAnchor){
  }
 }
 strideApplyCycleStrategy(plan,details,p,phase.phase,now);
-return strideNoticeWithoutDirectTarget(p,{plan,details,kind,remaining,warnings,valid:true,...(qaColdVolume?{qaColdVolume}:{})},mins,now,opts,factor,ready,event,tired,ext)}
+return strideNoticeWithoutDirectTarget(p,{plan,details,kind,remaining,warnings,valid:true,
+ ...(strideShortWeekMessage?{strideShortWeekMessage}:{}),...(qaColdVolume?{qaColdVolume}:{})},mins,now,opts,factor,ready,event,tired,ext)}
 function recoveryAlternative(mins,p,now=Date.now(),eventNow=now){if(!coachScreenAllows(d.coachScreen)||readinessState(now).level==='stop'||eventContext(p,eventNow).stage==='event')return null;let k=coachCardio([],p,false);if(!k)return null;let duration=Math.min(10,Math.max(5,Math.floor(mins*.25)));return {plan:[k],details:{[k]:{sets:1,rest:0,reps:'',minutes:duration,intensity:'Récupération très douce, respiration confortable. Arrête si douleur, malaise ou fatigue inhabituelle.'}},kind:'recovery',remaining:mins-duration,warnings:['Récupération complémentaire : cette activité ne valide pas la séance de renforcement prévue.'],valid:true,supplemental:true}}
 function programPlan(mins,p){return coachPrescription(mins,p).plan}
 function exerciseDose(k){return d.active?.prescription?.[k]||{sets:d.active?.sets||2,rest:90,reps:null,minutes:timedMinutes[k]||0}}
@@ -5954,7 +5967,7 @@ function strideUpcomingSession(i=d.program?.completed){
  const shortSummary=strideProgramShortTrainingLabel(spec,target);
  const reduced=spec.valid&&spec.plan.find(k=>spec.details[k]?.strideLocalConsolidation);
  const consolidationNote=reduced?'<p data-stride-local-consolidation>Une série de moins sur '+esc(strideExerciseTitle(reduced))+' : tu as signalé une forte fatigue lors des deux dernières séances comparables, et plusieurs séries sont restées sous la cible. Tes autres exercices restent inchangés.</p>':'';
- dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(shortSummary?'<p data-stride-short-program>'+esc(shortSummary)+'</p>':'')+(normalOption?'<p data-stride-normal-program-choice>Séance habituelle · ≈ '+Math.round(strideEstimateTarget(normalOption,target).planned)+' min.</p>':'')+consolidationNote+(!future?strideNextProgression(p,spec):'')+(spec.plan?.some(k=>(spec.details[k]?.techniqueIntro||spec.details[k]?.techniqueGuidance))?'<p data-stride-technique-intro>Technique d’abord sur les mouvements moins familiers. La dose est ajustée par mouvement, pas selon ton niveau sportif seul.</p>':'')+
+ dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(spec.strideShortWeekMessage?'<p data-stride-short-week-message>'+esc(spec.strideShortWeekMessage)+'</p>':'')+(shortSummary?'<p data-stride-short-program>'+esc(shortSummary)+'</p>':'')+(normalOption?'<p data-stride-normal-program-choice>Séance habituelle · ≈ '+Math.round(strideEstimateTarget(normalOption,target).planned)+' min.</p>':'')+consolidationNote+(!future?strideNextProgression(p,spec):'')+(spec.plan?.some(k=>(spec.details[k]?.techniqueIntro||spec.details[k]?.techniqueGuidance))?'<p data-stride-technique-intro>Technique d’abord sur les mouvements moins familiers. La dose est ajustée par mouvement, pas selon ton niveau sportif seul.</p>':'')+
  (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
  (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+

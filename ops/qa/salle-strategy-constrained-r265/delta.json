@@ -10,5 +10,25 @@
   [
     "   warnings.push('Créneau court : '+(goalNames[pair.protectedGoal]||pair.protectedGoal).toLowerCase()\n    +' reste prévu. Une place est réservée à '+(goalNames[pair.missing]||pair.missing).toLowerCase()+', pas encore assez travaillé directement cette semaine.');",
     "   warnings.push('Créneau court : le travail « '+(goalNames[pair.protectedGoal]||pair.protectedGoal)\n    +' » est conservé. Une place est réservée à « '+(goalNames[pair.missing]||pair.missing)+' », encore peu travaillé directement cette semaine.');"
+  ],
+  [
+    " const possible=pool.filter(k=>direct(k,missing)&&exercisePresent(k)&&safeAvailable(k));\n const total=(rows)=>rows.reduce((v,r)=>v+r.sets,0);\n for(const k of possible){\n  const next=allocate([anchor.k,k,...pool.filter(x=>x!==anchor.k&&x!==k)]);\n  const preserved=next.find(r=>r.k===anchor.k),added=next.find(r=>r.k===k);\n  if(added?.sets>=2&&JSON.stringify(preserved)===JSON.stringify(anchor)&&total(next)===total(stock))\n   return {rows:next,missing,protectedGoal};\n }\n return null;",
+    " const possible=pool.filter(k=>direct(k,missing)&&exercisePresent(k)&&safeAvailable(k));\n if(!possible.length)return {missing,reason:'equipment'};\n const total=(rows)=>rows.reduce((v,r)=>v+r.sets,0);\n // Give the complementary region the allowance of a single non-priority slot,\n // rather than accepting a bonus series or dropping it because of that bonus.\n for(const k of possible)for(const replaced of stock.filter(r=>r.k!==anchor.k&&!direct(r.k,protectedGoal)&&r.sets>=2)){\n  const keep=stock.filter(r=>r.k!==replaced.k);\n  const order=[anchor.k,k,...pool.filter(x=>x!==anchor.k&&x!==k&&x!==replaced.k)];\n  const next=allocate(order,{[k]:replaced.sets});\n  const added=next.find(r=>r.k===k);\n  if(added?.sets===replaced.sets&&next.length===stock.length&&total(next)===total(stock)&&\n     keep.every(r=>JSON.stringify(next.find(q=>q.k===r.k))===JSON.stringify(r)))\n   return {rows:next,missing,protectedGoal};\n }\n return {missing,reason:'budget'};"
+  ],
+  [
+    "let strideLowerRows=allocateStrideLower(pool);",
+    "let strideLowerRows=allocateStrideLower(pool),strideShortWeekMessage='';"
+  ],
+  [
+    "  if(pair){\n   strideLowerRows=pair.rows;\n   warnings.push('Créneau court : le travail « '+(goalNames[pair.protectedGoal]||pair.protectedGoal)\n    +' » est conservé. Une place est réservée à « '+(goalNames[pair.missing]||pair.missing)+' », encore peu travaillé directement cette semaine.');\n  }",
+    "  if(pair?.rows){\n   strideLowerRows=pair.rows;\n   strideShortWeekMessage='Créneau court : le travail « '+(goalNames[pair.protectedGoal]||pair.protectedGoal)\n    +' » est conservé. Une place est réservée à « '+(goalNames[pair.missing]||pair.missing)+' », encore peu travaillé directement cette semaine.';\n  }else if(pair){\n   const goal=goalNames[pair.missing]||pair.missing;\n   strideShortWeekMessage=pair.reason==='equipment'\n    ?'« '+goal+' » est encore peu travaillé cette semaine. Aucun poste confirmé parmi les mouvements compatibles de cette séance : vérifie le matériel si tu souhaites compléter cet objectif.'\n    :'« '+goal+' » est encore peu travaillé cette semaine. Ce créneau ne permet pas de le travailler sans changer les repères prévus. Tu peux vérifier un créneau plus long.';\n  }\n  if(strideShortWeekMessage)warnings.push(strideShortWeekMessage);"
+  ],
+  [
+    "return strideNoticeWithoutDirectTarget(p,{plan,details,kind,remaining,warnings,valid:true,...(qaColdVolume?{qaColdVolume}:{})}",
+    "return strideNoticeWithoutDirectTarget(p,{plan,details,kind,remaining,warnings,valid:true,\n ...(strideShortWeekMessage?{strideShortWeekMessage}:{}),...(qaColdVolume?{qaColdVolume}:{})}"
+  ],
+  [
+    "+strideSessionIntent(p,spec)+(shortSummary?",
+    "+strideSessionIntent(p,spec)+(spec.strideShortWeekMessage?'<p data-stride-short-week-message>'+esc(spec.strideShortWeekMessage)+'</p>':'')+(shortSummary?"
   ]
 ]
