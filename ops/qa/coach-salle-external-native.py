@@ -99,10 +99,10 @@ with sync_playwright() as p:
   page.locator('button[onclick="finish()"]').click()
   page.get_by_role('button',name='Enregistrer mon bilan').click()
   page.wait_for_function('!d.active')
- for i in range(2):
+ for i in range(3):
   day=i//3*7+[0,2,4][i%3]
   page.clock.set_fixed_time(t0+timedelta(days=day))
-  if i==1:
+  if i==2:
    page.evaluate("show('home')")
    page.locator('button[onclick="programDialog()"]').first.click()
    page.get_by_role('button',name='Sport hors OneStride',exact=True).click()
@@ -140,7 +140,7 @@ with sync_playwright() as p:
   page.wait_for_function('!!d.active || !!document.querySelector("#launchadvice[open]")')
   if dialog.is_visible():
    advice=dialog.inner_text()
-   assert i==1 and trace=='hard',advice
+   assert i==2 and trace=='hard',advice
    assert not page.evaluate('d.active')
    assert 'activité sportive exigeante' in advice,advice
    dialog.get_by_role('button',name='Retour à l’accueil',exact=True).click()
@@ -148,7 +148,7 @@ with sync_playwright() as p:
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
    page.locator('[data-stride-ordinary-launch]').click()
   page.wait_for_function('!!d.active')
-  if i==1 and trace=='easy': assert not advice
+  if i==2 and trace=='easy': assert not advice
   print(json.dumps({'case':trace,'step':i+1,'advice':advice,'exposure': page.evaluate("()=>[externalExposure().hard, [...externalExposure().muscles]]"),'coachNotes':page.evaluate("d.active.coachNotes")},ensure_ascii=False),flush=True)
   seen=page.evaluate("()=>({plan:d.active.plan,details:d.active.prescription})")
   assert desired['plan']==seen['plan'] and desired['details']==seen['details'],(i+1,desired['plan'],seen['plan'])
