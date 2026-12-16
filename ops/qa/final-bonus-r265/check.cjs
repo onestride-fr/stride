@@ -2,7 +2,7 @@
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{chromium}=require('playwright-core');
 const root=path.resolve(process.argv[2]),mode=process.argv[3];
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'2b5ecd98cf51b7fefcb53152f783cde53284d72a5466866564745a4e2151ba6a');
+assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'545a5745e07eddf6997c84c11f811e6539e9d48b200bea4330adfcf77ab5b9fe');
 const pathKey='function strideAddFinalExtraSet(approved=null){';
 const marker=' if(!strideCommitRecoveryEdit(a,draft=>{\n  draft.i=c.i;draft.s=c.completed;draft.rest=0;delete draft.restSetChoice;';
 assert.equal(html.split(marker).length,2);
