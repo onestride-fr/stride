@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.201",
+  "currentVersion": "1.0.202",
   "entries": [
+    {
+      "version": "1.0.202",
+      "displayVersion": "1.0.202",
+      "summary": [
+        "Recommencer la séance est accessible également pendant la récupération, depuis l’accueil et avant le bilan final pour une séance ordinaire compatible.",
+        "Recommencer l’exercice réinitialise uniquement le mouvement sélectionné et ses séries, sans changer l’heure initiale de la séance ni le Journal.",
+        "Après une remise à zéro complète, annuler le démarrage ramène à la prochaine séance sans créer d’entrée dans le Journal. Les arrêts de sécurité restent protégés."
+      ]
+    },
     {
       "version": "1.0.201",
       "displayVersion": "1.0.201",
