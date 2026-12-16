@@ -3,7 +3,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from datetime import datetime,timezone,timedelta
-import threading,sys,json,os
+import threading,sys,json,os,re
 root=Path(sys.argv[1]);variant=sys.argv[2];orientation=sys.argv[3]
 t0=datetime(2026,1,5,18,tzinfo=timezone.utc)
 class Handler(SimpleHTTPRequestHandler):
@@ -50,12 +50,13 @@ try:
    page.get_by_role('button',name='Accepter mon programme').click()
    base_rows,base_advice=preview(page)
    assert base_rows and not base_advice
-   planned=page.evaluate("""()=>{const p=d.program,t=Date.now();return coachPrescription(p.duration||d.lastDuration,p,t)}""")
+   target=page.evaluate('strideRouteTarget()')
+   planned=page.evaluate("""n=>{const p=d.program;const raw=strideRouteProgramAt(p,p.completed,n);const ordinary=strideQaOrdinaryChoice(raw,n,p);return ordinary?strideRouteOrdered(ordinary,strideRouteProgramKey(p,n),strideRouteFull(ordinary)):raw}""",target)
    assert planned['valid'],planned
-   weekly=page.evaluate("""()=>{const p=d.program,t=Date.now();return Array.from({length:p.frequency},(_,i)=>{
-    const z=coachPrescription(p.duration||d.lastDuration,{...p,completed:i},t,{futurePreview:i>0,eventNow:t});
+   weekly=page.evaluate("""n=>{const p=d.program;return Array.from({length:p.frequency},(_,i)=>{
+    const z=strideRouteProgramAt(p,i,n);
     return {kind:z.kind,valid:z.valid,remaining:z.remaining,details:z.details,plan:z.plan}
-   });}""")
+   });}""",target)
    page.evaluate("show('home')")
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
    page.wait_for_function('!!d.active')
@@ -65,6 +66,7 @@ try:
     for field in ('sets','reps','rest'):
      assert launched['details'][k].get(field)==planned['details'][k].get(field),(ident,k,field,launched,planned)
    assert page.evaluate("d.program.completed===0 && !d.history.length")
+   resumed=False
    for step in range(120):
     st=page.evaluate("""()=>({i:d.active.i,n:d.active.plan.length,rest:d.active.rest,now:Date.now(),timed:!!document.querySelector('#strideCardioAction')})""")
     if st['i']>=st['n']:break
@@ -76,6 +78,26 @@ try:
      btn=page.locator('#strideCardioAction');btn.click();end=page.evaluate('d.active.cardioTimer.end')
      clock(page,end+1000);page.evaluate('strideUpdateCardioAction()');btn.click();continue
     page.locator('#kg').fill('18');page.locator('#reps').fill('9');page.locator('#strideWorkSetAction').click()
+    if ident in (3,8) and not resumed:
+     before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.history,d.program.id])")
+     now=page.evaluate('Date.now()')
+     page.reload(wait_until='domcontentloaded');clock(page,now)
+     assert before==page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.history,d.program.id])")
+     page.get_by_role('button',name=re.compile(r'^Reprendre\s*→
+   page.locator('button[onclick="finish()"]').click()
+   page.get_by_role('button',name='Enregistrer mon bilan').click();page.wait_for_function('!d.active')
+   page.locator('nav [data-route="history"]').click()
+   assert page.locator('#sessionpage .journalstatus').first.inner_text()=='Terminée'
+   h=page.evaluate("""()=>{const h=d.history.at(-1);return {done:d.program.completed,sets:h.logs.filter(x=>x.kg>0).map(x=>[x.k,x.kg,x.reps]),plan:h.originalPlan,other:profiles.items.other.data.marker,program:d.program.id,historyID:h.programId};}""")
+   assert h['done']==1 and h['sets'] and h['other']=='intact' and h['program']==h['historyID']
+   out.append({'case':case,'preview':base_rows,'weekly':weekly,'launch':launched,'journal':h})
+   print('CASE '+str(ident)+' '+str(case),flush=True)
+  print('EVIDENCE '+json.dumps(out,ensure_ascii=False),flush=True)
+  ctx.close();b.close()
+finally:srv.shutdown()
+)).click()
+     resumed=True
+   assert ident not in (3,8) or resumed
    assert page.evaluate('d.active.i===d.active.plan.length')
    page.locator('button[onclick="finish()"]').click()
    page.get_by_role('button',name='Enregistrer mon bilan').click();page.wait_for_function('!d.active')
