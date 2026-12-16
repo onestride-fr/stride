@@ -11,7 +11,7 @@ helper="""function strideProgramShortTrainingLabel(spec,target){
  const notes=spec.warnings||[];
  if(!est.planned||est.short<8||!count)return '';
  const adapted=notes.some(x=>x.startsWith('Tu as choisi le renforcement malgré')||x.includes('récupération prioritaire'));
- const basis=adapted?'Renforcement adapté · volume limité.':'Séance raccourcie : le volume recent et le matériel compatible priment.'.replace('recent','récent');
+ const basis=adapted?'Renforcement adapté · volume limité.':'Séance raccourcie : le volume récent et le matériel compatible priment.';
  return basis+' '+count+' exercice'+(count===1?'':'s')+' de renforcement.';
 }
 function strideActiveProgrammeNote(a){
@@ -21,7 +21,7 @@ function strideActiveProgrammeNote(a){
  if(a.sessionKind==='recovery')return 'Récupération prévue dans ton programme.';
  if(notes.some(x=>x.startsWith('Tu as choisi le renforcement malgré')))return 'Renforcement adapté · ≈ '+Math.round(a.plannedMinutes||0)+' min prévues.';
  if(notes.some(x=>x.startsWith('Séance plus courte que le créneau choisi')))return 'Séance raccourcie · ≈ '+Math.round(a.plannedMinutes||0)+' min prévues.';
- return warm||notes[0]||'Consignes du Coach.';
+ return warm||'Voir les consignes du Coach.';
 }
 """
 anchor='function strideBindDurationPreview(){'
