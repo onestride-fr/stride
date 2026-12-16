@@ -22,7 +22,7 @@ try{
   await p.locator('#strideCardioAction').tap();
   await p.evaluate(()=>{const t=d.active.cardioTimer,duration=t.end-t.start;t.start=Date.now()-duration-1500;t.end=t.start+duration;updateCardio()});
   await p.locator('#strideCardioAction').tap();
-  await p.getByRole('button',{name:'Reprendre maintenant',exact:true}).tap();
+  // Continuous cardio has no inter-set rest; the first strength screen opens directly.
   await p.locator('#strideWorkSetAction').waitFor();
   const read=await p.evaluate(()=>{const disk=JSON.parse(localStorage.getItem(profileKey)).items.fixture.data;return {active:d.active,readExact:JSON.stringify(d)===JSON.stringify(disk),isolated:d.gymSettings['Salle B fictive'].press.note==='Autre lieu',entries:Object.keys(d.gymSettings['Salle A fictive']||{}),diskEntries:Object.keys(disk.gymSettings['Salle A fictive']||{})}});
   assert.equal(read.active.i,1);assert.equal(read.active.s,0);assert.equal(read.active.logs.length,1);assert.equal(read.active.logs[0].k,'bike');assert(read.isolated);
