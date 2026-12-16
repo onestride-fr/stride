@@ -64,7 +64,7 @@ log=function(...args){
  if(!candidate)return result;
  if(d.active!==a&&d.active?.start===a.start&&d.active?.programId===a.programId&&d.active?.sessionNumber===a.sessionNumber&&
     profiles.current===c.owner&&d.active.logs.length===n+1&&norm(saved(c.owner)?.active)===norm(d.active))c.a=d.active;
- if(tracks&&d.active?.logs?.length===n){discard('work-not-committed');return result;}
+ if(d.active?.logs?.length===n){discard('work-not-committed');return result;}
  if(!sameLive()||norm(saved(c.owner)?.active)!==norm(d.active)){discard('work-persistence-or-context');return result;}
  if(tracks&&d.active.logs.length!==n){
   if(!c.bridge.log(d.active,c.owner)){discard('work');return result;}
