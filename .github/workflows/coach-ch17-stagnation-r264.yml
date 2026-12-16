@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          fetch-depth: 5
+          fetch-depth: 20
       - run: |
           git cat-file -e 2ceaec81371b31f7b72d1723ccc8402298e7d180^{commit}
           git worktree add --detach /tmp/ch17-stable-stock 2ceaec81371b31f7b72d1723ccc8402298e7d180
