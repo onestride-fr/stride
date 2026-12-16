@@ -1,0 +1,31 @@
+{
+  "base": "579e04416de001b3c3502242945b136ffa95ed53",
+  "replacement": {
+    "file": "sapphire-h-stepup-r1.webp",
+    "rev": 3,
+    "width": 1536,
+    "height": 768,
+    "columns": 2,
+    "note": "Pars face au step, les deux pieds au sol. Monte puis redescends du même côté avant d’alterner le pied d’appel.",
+    "oppositeFile": "sapphire-h-stepup-opposite-r2.webp",
+    "labels": [
+      "Appui côté A",
+      "Debout sur la marche",
+      "Appui côté B",
+      "Départ au sol"
+    ],
+    "centreFile": "sapphire-h-stepup-floor-r3.webp",
+    "playSequence": [
+      3,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      2
+    ]
+  },
+  "shaA": "da5dcb1802f3eb00a659e36bd191a962f5f868fe",
+  "shaB": "2716f86256cffdba33def403b6ac0d3cae6f46de"
+}
