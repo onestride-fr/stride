@@ -1,0 +1,27 @@
+name: QA Coach CH15 confirmed horizontal and vertical pulling
+on:
+  push:
+    branches: [qa/salle-ch15-pull-stations-r265]
+permissions:
+  contents: read
+jobs:
+  stock:
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [pull-highrow, pull-presumed, pull-vertical-cable, pull-both-confirmed, pull-restricted, pull-old]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.fixture }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/salle-ch15-pull-stations-r265/matrix.py demo2 "$CASE" 2
