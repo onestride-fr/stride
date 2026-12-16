@@ -5,3 +5,5 @@ Candidat livré uniquement sur branche, stock 1.0.211 r264. Proposé pour nouvea
 Seams : strideProgramDraft + weekKinds, aucune fonction d'exécution de séance modifiée. Les programmes stock existants ne sont pas recalculés d'office. Changement de stratégie explicitement posé, lieu Maison, mineurs, séances ponctuelles et anciens programmes : repli historique. Les contrôles de santé et de matériel du Coach en aval ne sont pas remplacés. REC-001 / RESET-001 / BONUS-001 restent intacts. Le chapitre 16 est réservé à Codex.
 
 Recette : test exhaustif des ensembles de jours pour six familles de rôles ; stock r264 reconstruit avec SHA Git exact ; vrais aperçus et lancements, six séances par variante pour deux profils fictifs / 45 min, contrôles de continuité du Journal et de rechargement. Matrices, seuils et résultat natif doivent être lus sur le workflow avant toute admission. Les sorties ne constituent aucune validation terrain.
+
+La branche ne déclenche aucun workflow Pages. Tests hébergés sans environnement ni donnée de production.
