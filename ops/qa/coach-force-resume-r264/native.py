@@ -120,7 +120,8 @@ with sync_playwright() as p:
      restore_snapshot(snap)
      now_shift(clock)
      if problem=='gap':
-      now_shift(clock+15*86400000)
+      last=page.evaluate('k=>d.history.filter(h=>h.originalPrescription?.[k]?.strengthPhase).at(-1).end',k)
+      now_shift(last+17*86400000)
      else:
       page.evaluate("""({key,problem})=>{
        const series=d.history.filter(h=>h.originalPrescription?.[key]?.strengthPhase).at(-1);
@@ -132,8 +133,26 @@ with sync_playwright() as p:
      proof_options[problem]=dose
      print(json.dumps({'probe':problem,'key':k,'dose':dose}),flush=True)
      probe.evaluate('(x)=>x.close()')
-    assert all(x.get('strengthPhase')!='continue' if candidate else x.get('strengthPhase')=='continue' for x in proof_options.values()),proof_options
+    for name in ['reprise autre salle','duplicate']:
+     assert (proof_options[name].get('strengthPhase')=='continue') is (not candidate),proof_options
+    if candidate: assert proof_options['gap'].get('strengthPhase')!='continue',proof_options
+    # The last probe remains in the synthetic history: launch it and reload for real.
+    original=page.evaluate('JSON.stringify(d.history)')
+    page.evaluate("show('home')")
+    page.get_by_role('button',name='C’est parti',exact=False).first.click()
+    if page.locator('[data-stride-ordinary-launch]').count():page.locator('[data-stride-ordinary-launch]').click()
+    page.wait_for_function('!!d.active')
+    observed=page.evaluate('k=>d.active.prescription[k]',k)
+    assert observed==proof_options['duplicate'],(observed,proof_options)
+    state=page.evaluate('JSON.stringify(d.active)')
+    page.reload(wait_until='domcontentloaded')
+    page.wait_for_function('!!d.active')
+    assert state==page.evaluate('JSON.stringify(d.active)')
+    assert original==page.evaluate('JSON.stringify(d.history)')
+    print(json.dumps({'native_probe_launch_and_reload':k,'dose':observed}),flush=True)
+    # Restore the fictitious sandbox so normal long-run histories stay paired.
     restore_snapshot(snap)
+    page.evaluate('save()')
     now_shift(clock)
     assert page.evaluate('JSON.stringify(d.history)')==prior
     dlg,desired=preview()
