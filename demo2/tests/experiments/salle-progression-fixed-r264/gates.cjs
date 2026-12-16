@@ -46,10 +46,7 @@ assert.equal(result(program,{...dose,reps:'8 par côté'}),null);ok++;
 console.log(`${ok} chapter 17 station/evidence tests; fixtures, not a native browser.`);
 
 const orderSource=html.slice(html.indexOf('function strideCycleRepeatedTargetUnmet('),html.indexOf('function strideApplyCycleStrategy('));
-ctx.strideCycleSample=vm.runInNewContext(source+'\nstrideCycleSample',ctx);
-ctx.strideCycleAdditionalFixedStations=new Set(['incline','legext']);
-const order=vm.runInNewContext(orderSource+'\nstrideCycleOfferOrder',ctx);
-const missed=vm.runInNewContext(orderSource+'\nstrideCycleRepeatedTargetUnmet',ctx);
+const {order,missed}=vm.runInNewContext(orderSource+'\n({order:strideCycleOfferOrder,missed:strideCycleRepeatedTargetUnmet})',ctx);
 const pair=[{k:'press',action:'reps'},{k:'incline',action:'reps'},{k:'legext',action:'reps'}];
 assert.equal(order(pair,()=>false)[0].k,'press');
 assert.equal(order(pair,()=>true)[0].k,'incline');
