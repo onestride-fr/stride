@@ -99,7 +99,12 @@ s=s.replace(a,"""  now_shift(page.evaluate('Date.now()')+2000)
    assert receipt and receipt['station']=='Presse A-01',trace
    assert stored==[receipt], stored
    assert [x['event'] for x in trace if x['event']!='discard']==['guide-station','native-set','native-rest','native-set','native-rest','native-set','guide-technique','native-journal'],trace
+   probe=page.evaluate('window.qaGuideReaderProbe()')
+   assert probe.pop('readOnly')
+   assert probe.pop('match')['kind']=='same-context-technique' and all(x is None for x in probe.values()),probe
+   print(json.dumps({'matchedActualArchive':True,'syntheticFutureProposal':True,'refusals':list(probe)}),flush=True)
    page.reload(wait_until='domcontentloaded')
+   assert page.evaluate('!window.qaGuideReaderProbe')
    assert page.evaluate('window.qaGuideReceipt===null && d.history.at(-1).strideQaGuideEvidenceV1?.v===1')
   else:assert not receipt and stored==[None],(trace,stored)
   if gear=='station':assert any(x['reason']=='station-or-load-changed' for x in trace),trace
