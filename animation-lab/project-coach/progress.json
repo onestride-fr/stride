@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T16:07:35.867Z",
+  "date": "2026-12-16T16:35:00Z",
   "demo": "1.0.211 r264",
   "coach": "0.3.127",
   "rows": [
@@ -232,16 +232,16 @@
       "id": 16,
       "title": "Bisets, supersets et techniques avancées",
       "percent": 41,
-      "built": "Biset en branche : le chrono se met en pause même si le second mouvement est bloqué ; reprise interdite tant que la restriction demeure.",
+      "built": "Bisets, supersets, drop sets, rest-pause, pyramides et tempo : 22 des 25 critères du lot couverts en branche, selon le rapport du lot.",
       "live": "Techniques avancées non activées sur la Démo ni sur l’Officielle.",
-      "tests": "Sur r229 isolée : séance complète, scénario de remplacement et huit replis vers le parcours classique dans Chromium. Pas de téléphone réel. Sur le prototype r237 non publié : deux parcours dans Chromium, avec reprise du chrono et remplacement ; à quatre séries, le parcours reste classique. Repli vers les séries classiques testé en branche, sans biset activé. Phase 2 Codex isolée sur r255 : 20/25 critères dans sa grille, 45 parcours et 13/14 points d’entrée de non-régression selon son rapport.",
-      "next": "Phase 3 réservée à Codex sur r264. Reprise interversions, matériel, téléphone, deux appareils, parcours Maison/Ponctuelle et intégration à confirmer.",
+      "tests": "Rapport du lot : 58 parcours navigateur, 101/104 tests hors navigateur. La revue a reproduit la perte de l’ordre d’un bloc déplacé lors d’une simulation de sauvegarde.",
+      "next": "Valider le retour vers la version précédente, corriger la conservation de l’ordre des blocs, puis couvrir Maison, séance ponctuelle et appareils réels.",
       "owner": "Codex 1 · Techniques avancées",
-      "inProgress": "Phase 3 sur coach/advanced-techniques-r264. Revue indépendante par GPT.",
-      "validation": "Phase 2 en branche : 20/25 critères du lot, 45 parcours rapportés ; 13/14 points d’entrée de non-régression. Pas de validation phase 3.",
+      "inProgress": "Phase 3 livrée en branche r264 ; revue indépendante en cours, sans fusion.",
+      "validation": "Testé en branche ; contrôles indépendants incomplets, pas de validation de livraison.",
       "demoStatus": "Non activé.",
       "officialStatus": "Non activé.",
-      "blocker": "Compatibilité interversions, matériel, Maison, séance ponctuelle et téléphone à valider."
+      "blocker": "Ordre des blocs déplacés non conservé sur un aller-retour de sauvegarde simulé. Pas d’intégration."
     },
     {
       "id": 17,

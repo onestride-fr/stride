@@ -1,7 +1,7 @@
-const { chromium } = require('playwright');
+const { chromium } = require('playwright-core');
 const assert=require('node:assert/strict');
 (async()=>{
- const n=await chromium.launch();
+ const n=await chromium.launch({executablePath:process.env.LAB_CHROME});
  const origin='http://127.0.0.1:8765';
  let cards=0;
  for(const viewport of [{width:390,height:844},{width:844,height:390}]){

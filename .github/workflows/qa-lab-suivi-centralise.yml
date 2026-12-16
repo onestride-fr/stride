@@ -12,8 +12,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm install --no-save --no-audit playwright-core@1.51.1
+      - run: command -v google-chrome
       - run: |
           python3 -m http.server 8765 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/animation-lab/ >/dev/null && break; sleep 1; done
-          node ops/qa/lab-suivi-centralise.cjs
+          LAB_CHROME="$(command -v google-chrome)" node ops/qa/lab-suivi-centralise.cjs

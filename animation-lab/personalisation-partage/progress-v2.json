@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T16:07:35.867Z",
+  "date": "2026-12-16T16:35:00Z",
   "rows": [
     {
       "id": 1,
@@ -65,16 +65,16 @@
       "id": 5,
       "title": "Séance personnalisée",
       "percent": null,
-      "built": "Modèle préchargé lancé via le lecteur commun, en Maison et en Salle.",
+      "built": "Séance manuelle locale : lieu, sélection filtrée, séries, répétitions, charges, minuteur et repos, via Objectifs → Mes créations.",
       "live": "Pas de séance personnalisée disponible dans la Démo.",
       "tests": "Quatre parcours Chromium avec annulation, double clic, sauvegarde refusée et reprise du Journal.",
       "next": "Créer, enregistrer puis lancer le modèle dans le même parcours ; circuits et doublons hors lancement.",
-      "blocker": "Dépôt et branche de la nouvelle tâche à confirmer ; les prototypes existants restent isolés.",
+      "blocker": "Cache à isoler par version ; prescriptions manuelles et sauvegarde cloud non validées.",
       "owner": "Codex 2 · revue GPT, suivi José",
-      "inProgress": "Premier lot Codex : créer, enregistrer, retrouver, lancer et clôturer une séance.",
-      "validation": "Quatre parcours Chromium avec annulation, double clic, sauvegarde refusée et reprise du Journal.",
-      "demoStatus": "Pas de séance personnalisée disponible dans la Démo.",
-      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
+      "inProgress": "Première version livrée en branche ; vérification indépendante des doses, de la reprise et du retour de version.",
+      "validation": "Recette navigateur et 6 contrôles ciblés rapportés par le lot. Un module résiduel au retour hors ligne a été reproduit en simulation ; correction simulée à confirmer au navigateur.",
+      "demoStatus": "Prototype en branche seulement. Ni fusion ni publication.",
+      "officialStatus": "Non disponible."
     },
     {
       "id": 6,
@@ -110,31 +110,31 @@
       "id": 8,
       "title": "Mes créations",
       "percent": null,
-      "built": "Liste locale, aperçu et choix de lancer testés.",
+      "built": "Première bibliothèque locale de séances personnelles, accessible via Objectifs → Mes créations.",
       "live": "Non publié.",
       "tests": "Un modèle devenu obsolète est refusé sans écritures.",
-      "next": "Relier la sauvegarde de l’éditeur ; modifier, dupliquer, supprimer et gérer les favoris.",
+      "next": "Bibliothèque de programmes, favoris, créations reçues, restauration cloud et recette plus large.",
       "blocker": "Dépôt et branche de la nouvelle tâche à confirmer ; les prototypes existants restent isolés.",
       "owner": "Codex 2 · revue GPT, suivi José",
       "inProgress": "Dans le premier lot : raccorder la sauvegarde et la réutilisation de séances.",
       "validation": "Un modèle devenu obsolète est refusé sans écritures.",
-      "demoStatus": "Non publié.",
-      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
+      "demoStatus": "Prototype en branche seulement. Ni fusion ni publication.",
+      "officialStatus": "Non disponible."
     },
     {
       "id": 9,
       "title": "Partage par copie",
       "percent": null,
-      "built": "Architecture étudiée",
+      "built": "Contrat de copie anonymisée testé localement ; aucun envoi à un autre compte.",
       "live": "Partage actuel de la Démo limité aux profils locaux du navigateur.",
       "tests": "Pas d’essai entre téléphones.",
-      "next": "Prévisualiser puis importer une copie indépendante, sans données personnelles ni écrasement.",
+      "next": "Invitation, acceptation et refus, import sans écrasement et test entre comptes fictifs.",
       "blocker": "Aucun blocage confirmé dans ce suivi.",
       "owner": "Codex 2 · revue GPT, suivi José",
       "inProgress": "Après l’éditeur : partage par copie indépendante, sans données personnelles.",
       "validation": "Pas d’essai entre téléphones.",
-      "demoStatus": "Partage actuel de la Démo limité aux profils locaux du navigateur.",
-      "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
+      "demoStatus": "Test local en branche seulement ; partage non disponible.",
+      "officialStatus": "Non disponible."
     },
     {
       "id": 10,
