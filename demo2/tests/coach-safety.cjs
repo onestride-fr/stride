@@ -106,8 +106,8 @@ assert.match(html,/function strideProgressionCue[\s\S]*?if\(strideAtHome\(\)\)re
 
 require('./coach-revision.cjs');
 
-assert.match(html,/stride-coach-weekdays\.js\?v=1/);
-assert.match(sw,/stride-coach-weekdays\.js\?v=1/);
+assert.match(html,/stride-coach-weekdays\.js\?v=2/);
+assert.match(sw,/stride-coach-weekdays\.js\?v=2/);
 require('./coach-weekdays.cjs');
 require('./coach-health-contrast.cjs');
 require('./coach-deadline.cjs');
