@@ -1,0 +1,28 @@
+name: Coach Salle — provenance de la double progression
+on:
+  push:
+    branches: ['coach/qa-r249-anchor-evidence']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -euo pipefail
+          mkdir stock
+          git archive 579e04416de001b3c3502242945b136ffa95ed53 demo2 | tar -xf - -C stock
+          rm -rf stock/demo2/tests
+          python3 ops/build-stride-demo-catalogue.py stock/demo2
+          node --test demo2/tests/experiments/anchor-evidence-r249/native-anchor-evidence.test.cjs
+          node demo2/tests/coach-safety.cjs stock/demo2
+          node demo2/tests/coach-progression.cjs stock/demo2
+          npm install --prefix "$RUNNER_TEMP/stride-qa" --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          NODE_PATH="$RUNNER_TEMP/stride-qa/node_modules" CHROME_BIN="$(command -v google-chrome)" node demo2/tests/experiments/anchor-evidence-r249/guide-browser.cjs stock/demo2
