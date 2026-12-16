@@ -1,0 +1,38 @@
+name: Vérifier Lab 1.92.308 public
+on:
+  push:
+    branches: [qa/verify-lab-r308-public]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 6b9c4105335dcebd029133f4505055f3fd91504f
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          root=https://onestride-fr.github.io/stride
+          q=lab308-${GITHUB_RUN_ID}
+          for n in {1..27}; do
+            v=$(curl -fsS --max-time 8 "$root/BUILD.txt?$q-$n" || true)
+            if [[ "$v" == "6b9c4105335dcebd029133f4505055f3fd91504f" ]]; then break; fi
+            sleep 7
+          done
+          test "$v" = "6b9c4105335dcebd029133f4505055f3fd91504f"
+          mkdir -p /tmp/lab-pub
+          for f in index.html lab-shell.js exercise-images/review.js exercise-images/gold-h-stepup-floor-r3.webp exercise-images/gold-h-stepup-r2.webp exercise-images/gold-h-stepup-opposite-r2.webp; do
+            curl -fsS --max-time 12 "$root/animation-lab/$f?$q" -o /tmp/lab-pub/resource
+            cmp "animation-lab/$f" /tmp/lab-pub/resource
+            curl -fsS --max-time 12 "$root/animation-lab/$f" -o /tmp/lab-pub/resource
+            cmp "animation-lab/$f" /tmp/lab-pub/resource
+            sha256sum "animation-lab/$f"
+          done
+          grep -Fq 'application-version" content="1.92.308"' animation-lab/index.html
+          grep -F '"gold-h:stepup"' animation-lab/exercise-images/review.js | grep -F '"playSequence":[3,0,1,0,3,2,1,2]' >/dev/null
+          test "$(curl -fsS --max-time 12 "$root/demo2/VERSION?$q")" = 1.0.200
+          test "$(curl -fsS --max-time 12 "$root/demo2/BUILD_REVISION?$q")" = r253
+          test "$(curl -fsS --max-time 12 "$root/BUILD.txt")" = "6b9c4105335dcebd029133f4505055f3fd91504f"
