@@ -2,8 +2,8 @@ function strideOpenDailyActivity(){
  if(!(strideAge()>=18)||d.active||!window.StrideSalleDailyContext)return;
  const owner=profiles.current,original=d,item=profiles.items[owner],api=window.StrideSalleDailyContext;
  if(!item||item.data!==original)return;
- if(original.strideDailyActivity!=null&&original.strideDailyActivity.version!==1){
-  alert('Une version plus récente de ces réglages est déjà présente. Elle n’a pas été modifiée.');return;
+ if(!api.compatible(original.strideDailyActivity)){
+  alert('Ce format d’activité n’est pas reconnu par cette version. Tes données sont conservées sans modification.');return;
  }
  const saved=JSON.stringify(original.strideDailyActivity??null),prior=api.read(original.strideDailyActivity);
  document.getElementById('strideDailyActivityDialog')?.remove();

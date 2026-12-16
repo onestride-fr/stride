@@ -25,7 +25,24 @@
    out.event={context,affected,effort:'hard',usualComparison:'more-than-usual',endedAt:x.endedAt};
   return out;
  }
+ // A newer or unrecognized record is preserved, not silently normalized on edit.
+ function compatible(value){
+  if(value==null)return true;
+  const known=(o,allowed)=>object(o)&&Object.keys(o).every(k=>allowed.includes(k));
+  if(!known(value,['version','habits','event'])||value.version!==1||!known(value.habits,Object.keys(contextChoices)))return false;
+  for(const [key,x] of Object.entries(value.habits)){
+   if(!known(x,['context','daysPerWeek','minutes','effort',...(key==='ebike'?['assistance']:[])])||
+     !contextChoices[key].includes(x.context)||
+     x.daysPerWeek!=null&&number(x.daysPerWeek,1,7)==null||x.minutes!=null&&number(x.minutes,1,960)==null||
+     x.effort!=null&&!efforts.includes(x.effort)||x.assistance!=null&&!assists.includes(x.assistance))return false;
+  }
+  if(value.event==null)return true;
+  return known(value.event,['context','affected','effort','usualComparison','endedAt'])&&
+   contexts.includes(value.event.context)&&regions.includes(value.event.affected)&&value.event.effort==='hard'&&
+   value.event.usualComparison==='more-than-usual'&&Number.isFinite(value.event.endedAt)&&value.event.endedAt>0;
+ }
  function advice(value,targets,now=Date.now()){
+  if(!compatible(value))return null;
   const {event}=read(value);
   if(!event||!Array.isArray(targets)||!Number.isFinite(now)||event.endedAt>now||now-event.endedAt>DAY)return null;
   if(!targets.some(m=>event.affected==='legs'?lower.has(m):event.affected==='upper'?upper.has(m):lower.has(m)||upper.has(m)||m==='core'))return null;
@@ -49,7 +66,7 @@
     '<label>Effort physique habituel<select data-effort="'+k+'">'+options(effort,x.effort)+'</select></label>'+
     (k==='ebike'?'<label>Assistance habituelle<select data-assistance="ebike">'+options(assistance,x.assistance)+'</select></label>':'')+'</div></fieldset>';
   }).join('');
-  return '<h2 id="strideDailyContextTitle">Mon activité quotidienne</h2><p>Facultatif. Travail et déplacements sont distincts de tes sports et de ton expérience en musculation. Tes habitudes ne réduisent pas automatiquement tes séances.</p>'+
+  return '<h2 id="strideDailyContextTitle">Mon activité quotidienne</h2><p>Facultatif. Travail et déplacements sont distincts de tes sports et de ton expérience en musculation. Tes habitudes ne réduisent pas automatiquement tes séances. Ces réglages sont conservés sur cet appareil ; ne compte pas sur une sauvegarde en ligne pour les retrouver.</p>'+
    '<form data-activity-form>'+habit+
    '<details><summary>Effort exceptionnel aujourd’hui</summary><p>À renseigner seulement si un effort quotidien a été nettement plus difficile que d’habitude. Ne le compte pas de nouveau s’il est déjà déclaré dans tes sports.</p>'+
    (event?'<p data-activity-event-current>'+(newEnough?'Un effort inhabituel est déjà signalé.':'Le dernier signalement n’est plus affiché dans l’aperçu.')+'</p><label><input type="checkbox" data-activity-clear> Retirer ce signalement</label>':'')+
@@ -85,6 +102,6 @@
    err.textContent=commit(read({version:1,habits,event}))||'';
   });
  }
- const api={read,advice,fields,wire};
+ const api={read,advice,fields,wire,compatible};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.StrideSalleDailyContext=api;
 })(typeof globalThis==='undefined'?this:globalThis);

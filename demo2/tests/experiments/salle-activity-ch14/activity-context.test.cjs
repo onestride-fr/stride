@@ -26,3 +26,12 @@ test('unknown fields do not leak into profile and are never rendered',()=>{
  a.deepEqual(read(bad).habits,{bike:{context:'bike',minutes:null,daysPerWeek:null,effort:null}});
  a.doesNotMatch(fields(bad),/<x>/);a.deepEqual(read(bad).event,event);
 });
+
+test('unknown fields or newer records are read-only, not silently rewritten',()=>{
+ const {compatible}=require('./activity-context.cjs'),clean=read({version:1,habits:{ebike:bike},event});
+ a.equal(compatible(undefined),true);a.equal(compatible(clean),true);
+ for(const x of [{...clean,version:2},{...clean,extra:true},{...clean,habits:{...clean.habits,car:{context:'car'} }},
+  {...clean,habits:{ebike:{...bike,origin:'other'}}},{...clean,habits:{ebike:{...bike,daysPerWeek:'5'}}},{...clean,event:{...event,source:'import'}}]){
+  const before=JSON.stringify(x);a.equal(compatible(x),false);a.equal(advice(x,['quads'],now),null);a.equal(JSON.stringify(x),before);
+ }
+});
