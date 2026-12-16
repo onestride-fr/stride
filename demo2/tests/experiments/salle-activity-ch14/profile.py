@@ -36,14 +36,14 @@ try:
   vp={'width':390,'height':844} if orientation=='portrait' else {'width':844,'height':390}
   ctx=b.new_context(timezone_id='Europe/Paris',viewport=vp,service_workers='block')
   ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
-  page=ctx.new_page();dialogs=[];page.on('dialog',lambda d:(dialogs.append(d.message),d.accept()))
+  page=ctx.new_page();page.set_default_timeout(12000);dialogs=[];page.on('dialog',lambda d:(dialogs.append(d.message),d.accept()))
   page.goto(origin,wait_until='domcontentloaded');page.clock.set_fixed_time(t0)
   page.evaluate("""()=>{
    const venue='Salle fictive';
    d={gym:venue,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus:'legs',secondary:['upper'],preferredFrequency:3,stridePreferredWeekdays:[1,3,5],lastDuration:45,level:'regular',strideResistanceExperience:'new',strideSeriesPreference:'two',sports:'Vélo et padel',sportFrequency:2,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
    profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d},other:{name:'Autre profil fictif',data:{history:[],marker:'intact'}}}};
    gyms={[venue]:{present:['bike','leg','ham','hip','abduct','press','row','lowrow','lat','shoulder','calf','dbrow','dbpress','eq_handle','eq_latbar','eq_singlepulley','eq_highpulley','eq_dumbbells','eq_bench'],absent:[]}};
-   show('home');save();programDialog();programSetup();
+   document.querySelector('nav').style.visibility='';show('home');save();programDialog();programSetup();
   }""")
   page.locator('#pfreq').select_option('3')
   page.get_by_role('button',name='Accepter mon programme').click()

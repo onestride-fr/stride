@@ -30,7 +30,7 @@
   if(!event||!Array.isArray(targets)||!Number.isFinite(now)||event.endedAt>now||now-event.endedAt>DAY)return null;
   if(!targets.some(m=>event.affected==='legs'?lower.has(m):event.affected==='upper'?upper.has(m):lower.has(m)||upper.has(m)||m==='core'))return null;
   const area={legs:'les jambes',upper:'le haut du corps',whole:'le corps'}[event.affected];
-  return 'Ton effort inhabituellement difficile ('+itemName[event.context]+') a sollicité '+area+'. Si tu te sens fatigué, garde une marge. Ce signal ne modifie pas ta séance.';
+  return 'Tu as signalé un effort inhabituellement difficile ('+itemName[event.context]+') a sollicité '+area+'. Si tu te sens fatigué, garde une marge. Ce signal ne modifie pas ta séance.';
  }
  const options=(values,current)=>values.map(([key,text])=>'<option value="'+key+'"'+(key===(current??'')?' selected':'')+'>'+text+'</option>').join('');
  const effort=[['','Ne pas préciser'],['easy','Facile'],['moderate','Modéré'],['hard','Soutenu']];
