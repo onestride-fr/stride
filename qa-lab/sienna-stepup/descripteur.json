@@ -1,0 +1,26 @@
+{
+  "file": "amber-f-stepup-r2.webp",
+  "rev": 3,
+  "width": 1448,
+  "height": 724,
+  "columns": 2,
+  "note": "Pars face au step, les deux pieds au sol. Monte puis redescends du même côté avant d’alterner le pied d’appel.",
+  "oppositeFile": "amber-f-stepup-opposite-r2.webp",
+  "labels": [
+    "Debout sur la marche",
+    "Appui côté A",
+    "Appui côté B",
+    "Départ au sol"
+  ],
+  "centreFile": "amber-f-stepup-floor-r3.webp",
+  "playSequence": [
+    3,
+    1,
+    0,
+    1,
+    3,
+    2,
+    0,
+    2
+  ]
+}
