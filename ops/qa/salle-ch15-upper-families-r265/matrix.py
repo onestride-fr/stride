@@ -67,6 +67,45 @@ with sync_playwright() as p:
  }
  show('home');save();goalEditor(true);
  }""",{'focus':focus,'secondary':secondary,'lt':lt,'days':days,'freq':freq,'level':level,'variant':variant})
+ page.evaluate("""()=>{window.__why=[];strideBackShoulderExtension=(function strideBackShoulderExtension({rows,replace,station,p,now,mins}){
+ if(p.focus!=='back'||p.frequency!==3||p.completed%3!==2||methodFor(p)!=='upperpriority'||
+    !p.secondary?.includes('legs')||p.secondary.some(k=>!['legs','balanced'].includes(k))||
+    mins<55||strideProgramLayout(p)||p.stridePendingLayout)return (window.__why?.push(1),null);
+ const source=rows.find(r=>r.k==='row'),venue=gymName(),index=p.completed;
+ if(!source||source.sets<2||source.strideForceRole||source.strengthPhase||source.techniqueIntro||
+    source.techniqueGuidance||source.techniqueHandoff||!rows.some(r=>r.k==='lat'&&r.sets>=2)||
+    rows.some(r=>movementPatterns[r.k]==='pullover'))return (window.__why?.push(2),null);
+ const since=Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0,now-7*86400000);
+ const records=(d.history||[]).filter(h=>h?.programId===p.id&&!h.once&&!h.supplemental&&!h.isSharedWorkout);
+ if(records.some(h=>h.sessionNumber===index+1))return (window.__why?.push(3),null);
+ const weekA=records.filter(h=>h.sessionNumber===index-1);
+ function real(h,key){
+  const n=h?.originalPrescription?.[key]?.sets;
+  if(!Number.isInteger(n)||n<2||!h.originalPlan?.includes(key)||!strideComparableProgramSample(h)||
+     h.closureKind!=='finished'||h.gym!==venue||h.originalGym&&h.originalGym!==venue||
+     h.resumeEvents?.some(x=>x?.fromGym!==venue||x?.toGym!==venue)||
+     !Number.isFinite(h.end)||h.end>now||h.end<since||
+     !['normal','easy'].includes(h.feedback?.difficulty)||h.feedback?.fatigue==='high')return false;
+  const sets=(h.logs||[]).filter(z=>z?.k===key);
+  return sets.length===n&&sets.every(z=>z.status==='complete'&&z.gym===venue&&
+    ['normal','easy'].includes(z.feel)&&Number.isInteger(z.reps)&&z.reps>0&&
+    Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=n)&&
+    new Set(sets.map(z=>z.setNumber)).size===n;
+ }
+ if(weekA.length!==1||weekA[0].sessionKind!=='upperA'||!real(weekA[0],'row'))return (window.__why?.push(4),null);
+ const previous=records.filter(h=>Number.isInteger(h.sessionNumber)&&h.sessionNumber>0&&
+   h.sessionNumber<index+1&&(h.sessionNumber-1)%3===2);
+ const choices=['pullover','straightpull'];
+ const k=choices.find(k=>{const s=station(k);return s.allowed&&s.confirmed&&s.media&&s.pattern==='pullover'&&
+    !s.timed&&!s.perSide&&(!previous.length||previous.every(h=>h.originalPlan?.includes(k)&&!h.originalPlan.includes('row')));});
+ if(!k)return (window.__why?.push(5),null);
+ const other=replace('row',k),expected=rows.map(r=>r.k==='row'?k:r.k);
+ window.__why?.push({before:rows,after:other,expected});
+ if(!Array.isArray(other)||other.length!==rows.length||other.some((r,i)=>r.k!==expected[i]||
+   (rows[i].k==='row'?(r.sets!==source.sets||r.minutes>source.minutes):JSON.stringify(r)!==JSON.stringify(rows[i]))))return (window.__why?.push(6),null);
+ return (window.__why?.push('applied'),{key:k,rows:other});
+}
+);}""")
  day_names={1:'lundi',2:'mardi',3:'mercredi',4:'jeudi',5:'vendredi',6:'samedi',0:'dimanche'}
  intent='Je veux développer mes pectoraux et renforcer mes jambes.'
  day_list=', '.join(day_names[d] for d in days[:-1])+' et '+day_names[days[-1]]
@@ -201,6 +240,9 @@ with sync_playwright() as p:
    page.get_by_role('button',name='Reprendre →',exact=True).click()
    resumed+=1
   coverage=page.evaluate('()=>Object.fromEntries(d.active.plan.map(k=>[k,muscleFor(k)]))')
+  if kind=='upperB':
+   print(json.dumps({'mechanism':page.evaluate('window.__why||[]'),'s':i+1},ensure_ascii=False),flush=True)
+   page.evaluate('window.__why=[]')
   complete()
   closed+=1
   assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed
