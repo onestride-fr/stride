@@ -1,0 +1,25 @@
+name: Vérification publique Démo r265 après transformation Pages
+on:
+  push:
+    branches: [qa/verify-demo-r265-served]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparer les six fichiers au build Pages attendu
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/expected
+          git archive --format=tar HEAD demo2 animation-lab | tar -xf - -C /tmp/expected
+          python3 ops/build-stride-demo-catalogue.py /tmp/expected/demo2
+          python3 ops/build-stride-lab-cards.py /tmp/expected/demo2 /tmp/expected/animation-lab
+          sed -i 's|coach-demo2-|stride-demo-current-|g' /tmp/expected/demo2/sw.js
+          for file in VERSION BUILD_REVISION index.html sw.js coach-salle-exercise-variation.js stride-coach-resistance-experience.js; do
+            curl -fsSL "https://onestride-fr.github.io/stride/demo2/$file?check=${GITHUB_RUN_ID}" -o /tmp/demo-pub
+            cmp /tmp/demo-pub "/tmp/expected/demo2/$file"
+            printf '%s: ' "$file"; sha256sum /tmp/demo-pub
+          done
