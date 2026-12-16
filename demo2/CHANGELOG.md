@@ -4,6 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.207
+
+- Fin de séance : message de série supplémentaire simplifié, cinq propositions d’exercices au maximum, priorité aux muscles travaillés puis aux objectifs du programme.
+- Le volume et la récupération sont consultatifs pour les ajouts volontaires ; les restrictions de santé et de matériel restent actives. Les listes vides expliquent la raison et permettent de choisir un autre groupe.
+
 ## V1.0.206
 
 - Recommencer un exercice ou une séance réorganisée ne dépend plus des conditions d’importation des anciennes sauvegardes. Une remise à zéro complète restaure les exercices et les doses de référence.

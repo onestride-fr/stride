@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.206",
+  "currentVersion": "1.0.207",
   "entries": [
+    {
+      "version": "1.0.207",
+      "displayVersion": "1.0.207",
+      "summary": [
+        "Fin de séance : message de série supplémentaire simplifié, cinq propositions d’exercices au maximum, priorité aux muscles travaillés puis aux objectifs du programme.",
+        "Le volume et la récupération sont consultatifs pour les ajouts volontaires ; les restrictions de santé et de matériel restent actives. Les listes vides expliquent la raison et permettent de choisir un autre groupe."
+      ]
+    },
     {
       "version": "1.0.206",
       "displayVersion": "1.0.206",
