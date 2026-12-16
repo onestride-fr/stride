@@ -36,19 +36,34 @@ jobs:
           export CHROME_BIN="$(command -v google-chrome)"
           "$CHROME_BIN" --version
           sha256sum demo2/index.html demo2/stride-session-ui.js demo2/stride-session-ui.css
+          cp -a demo2 candidate
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('combined.cjs')
+          s=p.read_text()
+          a='logs:d.active.logs.map(l=>[l.kg,l.setNumber]),program:d.active.programId'
+          assert s.count(a)==1
+          s=s.replace(a,a+",venues:d.active.logs.map(l=>l.gym)")
+          a="logs:[[27.5,1],[28,2]],program:'test-program'"
+          assert s.count(a)==1
+          s=s.replace(a,a+",venues:['Salle fictive',cross?'Autre salle fictive':'Salle fictive']")
+          p.write_text(s)
+          PY
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
           sha256sum demo2/index.html demo2/sw.js
           H=$(sha256sum demo2/index.html | cut -d' ' -f1)
           node combined.cjs "$PWD/demo2" "$H" stock cross
-          # The transform is done from raw pinned source; assets and service worker stay stock.
-          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/01c3a32362e1ec37c3f541de10bf3c0c54dfff82/demo2/index.html" -o source.html
-          node draft.cjs source.html --emit-index > draft.html
+          # Stage the candidate independently from the fresh raw tree.
+          node draft.cjs candidate/index.html --emit-index > draft.html
           python3 stage.py draft.html > staged.html
-          python3 owner.py staged.html > demo2/index.html
-          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
-          H=$(sha256sum demo2/index.html | cut -d' ' -f1)
-          sha256sum demo2/index.html demo2/sw.js demo2/stride-session-ui.js demo2/stride-session-ui.css
-          node combined.cjs "$PWD/demo2" "$H" fixed cross
-          node demo2/tests/experiments/r245-active-rest-touch-drag.cjs "$PWD/demo2"
+          python3 owner.py staged.html > candidate/index.html
+          python3 ops/build-stride-demo-catalogue.py "$PWD/candidate"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' candidate/sw.js
+          H=$(sha256sum candidate/index.html | cut -d' ' -f1)
+          sha256sum candidate/index.html candidate/sw.js candidate/stride-session-ui.js candidate/stride-session-ui.css
+          { diff -qr demo2 candidate || test "$?" -eq 1; } | tee tree-diff.log
+          test "$(wc -l < tree-diff.log)" = 1
+          grep -F 'Files demo2/index.html and candidate/index.html differ' tree-diff.log
+          node combined.cjs "$PWD/candidate" "$H" fixed cross
+          node demo2/tests/experiments/r245-active-rest-touch-drag.cjs "$PWD/candidate"
