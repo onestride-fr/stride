@@ -1,0 +1,157 @@
+name: QA r253 biset safety receipt across reload
+on:
+  push:
+    branches: ['coach/qa-r253-biset-stop-reload']
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: direct-pain
+            condition: memory-only
+          - case: direct-pain
+            condition: canonical-only
+          - case: direct-malaise
+            condition: canonical-only
+          - case: direct-pain
+            condition: all-local-storage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - env:
+          CASE: ${{ matrix.case }}
+          CONDITION: ${{ matrix.condition }}
+        run: |
+          set -eu -o pipefail
+          stock=83cf5fa25f8ee17d2749db8a1d8ac7fcc85d311f
+          base=af16be87f61580b8b76e198eac5611716db27264
+          safe=96309b74faf998feab7f6a891594e17299d41747
+          writer=f8124a5d8b1e647bff61d330d93af44ec5cc0aef
+          integrated=ff24569d1011373afffe6501efa6ca3f25231ddd
+          git fetch --no-tags --depth=1 origin "$stock" "$base" "$safe" "$writer" "$integrated"
+          mkdir stock kit
+          git archive "$stock" demo2 | tar -xf - -C stock
+          test "$(git hash-object stock/demo2/index.html)" = 6385dad4a49df86b965204da76610f79c33f8fd7
+          python3 ops/build-stride-demo-catalogue.py stock/demo2
+          sed -i 's/coach-demo2-/stride-demo-current-/g' stock/demo2/sw.js
+          sha256sum stock/demo2/{index.html,sw.js}
+          p=https://onestride-fr.github.io/stride/demo2
+          for f in index.html sw.js BUILD_REVISION VERSION; do
+            curl -fsS --retry 1 --max-time 12 "$p/$f?audit=$GITHUB_RUN_ID" -o "public-$f"
+            cmp "public-$f" "stock/demo2/$f"
+          done
+          d=demo2/tests/experiments/paired-series
+          git archive "$base" "$d" | tar -xf - -C kit --strip-components=4
+          for f in r239-replay.py r239-safety-transform.py native-safety-r239.txt; do git show "$safe:$d/$f" > "kit/$f"; done
+          for f in r240-classic-health-compat.py native-health-rollback-r240.txt; do git show "$writer:$d/$f" > "kit/$f"; done
+          git show "$integrated:$d/r240-integrated-bench.py" > kit/r240-integrated-bench.py
+          export STRIDE_PAIR_CDP_PORT=19995
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,json
+          p=Path('kit/native-health-rollback-r240.txt')
+          s=p.read_text()
+          case=os.environ['CASE']
+          assert case in ['direct-pain','direct-malaise']
+          marker=" for(const scenario of ['direct-pain','active-readiness','legacy-readiness-aged']){"
+          assert s.count(marker)==1
+          s=s.replace(marker," for(const scenario of ["+json.dumps(case)+"]){")
+          marker="  if(scenario==='direct-pain'){\n   await press('[data-pair-action=pain]');"
+          assert s.count(marker)==1
+          start=s.index(marker)
+          end=s.index("  await wait('d.active.partial && !d.active.coachPair');",start)
+          s=s[:start]+'''  if(scenario==='active-readiness'){
+             await ev("d.readiness=[{day:localDay(),symptoms:'yes',sleep:null,sleepQuality:'unknown',stress:'unknown',energy:'unknown',soreness:'unknown'}];persistProfiles()");
+             await clk(31000);await head('Séance à interrompre');
+            }
+            const action=scenario==='direct-pain'?'[data-pair-action=pain]':'[data-pair-action=symptom]';
+            const rawBefore=await ev('localStorage.getItem(profileKey)');
+            const priorDialogs=jsDialogs.length;
+            await ev(`(()=>{const original=Storage.prototype.setItem,key=profileKey;
+             window.qaFailedStopWrites=0;
+             Storage.prototype.setItem=function(k,v){
+              if(this===localStorage&&(k===key||"QA_CONDITION_TO_INJECT"==='all-local-storage')){
+               if(k===key)window.qaFailedStopWrites++;throw new DOMException('QA full','QuotaExceededError');
+              }
+              return original.call(this,k,v);
+             };
+             window.qaRestoreStopWrites=()=>Storage.prototype.setItem=original;
+            })()`);
+            try{
+             await press(action);
+             await wait('window.qaFailedStopWrites===1');
+             await clk(31000);
+             const report=await ev(`({raw:localStorage.getItem(profileKey),
+              gate:readinessState().level,
+              current:d.active?.logs?.map(l=>[l.k,l.setNumber,l.kg,l.reps]),
+              continueVisible:!!document.querySelector('[data-pair-action=continue],[data-pair-action=replace],[data-pair-action=validate],#strideWorkSetAction'),
+              pairActions:[...document.querySelectorAll('[data-pair-action]')].map(e=>[e.dataset.pairAction,e.disabled]),
+              body:document.querySelector('[data-pair-heading]')?.textContent,
+              history:d.history.length})`);
+             assert.equal(report.raw,rawBefore,'failed write changed durable storage');
+             assert.deepEqual(report.current,[['dbpress',1,22,10]],'failed write changed logged work');
+             assert.equal(report.history,prior.history.length);
+             delete report.raw;
+             console.log('FAILED_STOP_OBSERVED',JSON.stringify({scenario,report,dialogs:jsDialogs.slice(priorDialogs)}));
+             assert(!report.continueVisible,'after a failed safety stop a workout continuation is still exposed');
+             assert((await ev("document.querySelector('[data-pair-message]')?.textContent")).includes('Arrêt non enregistré'));
+             assert(report.pairActions.some(([k,disabled])=>!disabled&&['stop','pain'].includes(k)),'no usable retry following failed stop');
+             const condition="QA_CONDITION_TO_INJECT";
+             const cell=await ev("Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).map(k=>localStorage.getItem(k))");
+             assert.equal(cell.length,condition==='canonical-only'?1:0);
+             if(cell.length){
+              const obj=JSON.parse(cell[0]);assert.equal(obj.type,scenario==='direct-pain'?'pain':'unusual_symptom');assert.equal(Object.keys(obj).length,1);
+             }
+             // Real network-offline new document, before any retry. A full page
+             // reload discards the old callback and its in-memory stop state.
+             offline=true;
+             await ask('Page.navigate',{url:'about:blank'});await wait("location.href==='about:blank'");
+             await realNavigate(fixture240,true,true);
+             offline=false;await ev('show("train")');await clk(31000);
+             await wait("document.querySelector('[data-pair-heading]')");
+             const afterLoad=await ev(`(()=>({heading:document.querySelector('[data-pair-heading]').textContent,unsafe:!!document.querySelector('[data-pair-action=continue],[data-pair-action=replace],[data-pair-action=validate],#strideWorkSetAction'),block:!!document.querySelector('[data-pair-action=stop]'),logs:d.active.logs.map(l=>[l.k,l.setNumber,l.kg,l.reps]),history:d.history.length,raw:localStorage.getItem(profileKey)}))()`);
+             assert.equal(afterLoad.raw,rawBefore);assert.deepEqual(afterLoad.logs,[['dbpress',1,22,10]]);assert.equal(afterLoad.history,prior.history.length);
+             delete afterLoad.raw;
+             console.log('STOP_RELOAD',JSON.stringify({scenario,condition,cell,afterLoad,offline:true}));
+             if(condition!=='canonical-only'){
+              assert(afterLoad.unsafe,'negative witness: no independently durable receipt means fresh document loses the stop');
+              return;
+             }
+             assert(!afterLoad.unsafe&&afterLoad.block&&afterLoad.heading.includes('interrompre'));
+             await press('[data-pair-action=stop]');
+            }finally{await ev('window.qaRestoreStopWrites?.()');}
+          '''.replace('\\'+chr(96),chr(96)).replace('QA_CONDITION_TO_INJECT',os.environ['CONDITION'])+s[end:]
+          p.write_text(s)
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('kit/r239-safety-transform.py')
+          p.open('a').write("""
+          change('pair-controller',
+           (" let changePending=false;",''' let changePending=false,pendingSafetyStop=null;
+           const reportedHealthHold=healthHold;
+           const safetyIdentity=a=>a&&JSON.stringify([a.start,a.programId,a.sessionNumber,a.coachPair?.state?.workoutId||String(a.coachPairReview?.id||'').replace(/:[0-9]+:review$/,'')]);
+           const pendingFor=a=>pendingSafetyStop&&pendingSafetyStop.identity===safetyIdentity(a)?pendingSafetyStop:null;
+           healthHold=a=>!!pendingFor(a)||reportedHealthHold(a);'''),
+           ("   if(!screen?.ticket||screen.ticket!==ticket)return rejected('stale_view');",'''   if(!screen?.ticket||screen.ticket!==ticket)return rejected('stale_view');
+             const pending=pendingFor(active);
+             if(pending&&['stop','pain','unusual_symptom'].includes(event.type))event={...event,type:pending.type};
+             if(['pain','unusual_symptom'].includes(event.type))pendingSafetyStop={identity:safetyIdentity(active),type:event.type};'''),
+           ("   return {ok:true,action,view:describe(next,now)};",'''   if(action==='stop'&&pendingFor(active))pendingSafetyStop=null;
+             return {ok:true,action,view:describe(next,now)};'''))
+          change('pair-screen',
+           ("    errors[r.reason]||'Action non appliquée. Vérifie la séance.';",
+            "    ['pain','unusual_symptom','stop'].includes(event.type)&&['storage_failed','storage_conflict'].includes(r.reason)?'Arrêt non enregistré. Ne poursuis pas. Réessaie sans quitter la séance.':errors[r.reason]||'Action non appliquée. Vérifie la séance.';"))
+          """)
+          PY
+          python3 ops/qa/r253-biset-stop-reload/receipt.py kit
+          python3 ops/qa/r253-biset-writer/run.py kit stock/demo2 "$(command -v google-chrome)" health
