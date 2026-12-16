@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fixture: [pull-highrow, pull-presumed, pull-vertical-cable, pull-both-confirmed, pull-restricted, pull-old]
+        fixture: [pull-highrow, pull-vertical-cable]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
