@@ -4035,6 +4035,31 @@ function strideThirdAComplement(p,kind,mins,now,opts,factor,tired,ext,ready,even
 
 // Only changes the sole direct pectoral movement in this prescription.
 const STRIDE_CHEST_GYM_FALLBACK='chest-gym-confirmed-incline';
+function strideConfirmedTrxChestFallback(p,kind,mins,now,opts,factor,tired,ext,ready,event,baseline,pool,allocate){
+ const venue=gymName(),inventory=gyms[venue];
+ if(!inventory||inventory.archived||strideAtHome()||strideJunior()||!(strideAge()>=18)||
+    !p||p.focus!=='chest'||p.frequency!==2||(p.secondary||[]).some(k=>!['balanced','muscle','maintenance'].includes(k))||
+    !['fullA','fullB'].includes(kind)||mins<30||mins>60||p.onceKind||p.trial||p.stridePendingLayout||strideProgramLayout(p)||
+    p.gym&&p.gym!==venue||d.active||d.level!=='regular'||d.strideResistanceExperience!=='familiar'||d.strideGymConfirmed!==true||
+    opts.forceCheck||opts.curlShadow||opts.chooseTraining||factor!==1||tired||ext.hard||ext.muscles.size||
+    ready.factor!==1||event.stage!=='none'||hardFatigue(now)||strideRecentHealthSignal(now)||
+    !coachScreenAllows(d.coachScreen)||d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||
+    exercisePresent('press')||!inventory.present?.includes('eq_trx')||!exercisePresent('trxpress')||!safeAvailable('trxpress')||
+    !strideMannequinEntry('trxpress')?.images?.length||
+    ['incline','dbpress','barbench','cablepress','decline','smithbench'].some(k=>exercisePresent(k)&&safeAvailable(k)))return null;
+ const source=baseline.find(r=>r.k==='press');
+ if(!source||source.sets<2||source.strideForceRole||source.strengthPhase||source.techniqueIntro||source.techniqueGuidance||
+    source.techniqueHandoff||!pool.includes('press')||baseline.some(r=>r.k==='trxpress')||
+    (d.history||[]).some(h=>(h?.gym||'Pessac')===venue&&h.logs?.some(z=>z?.k==='press'&&
+    (z.gym||h.gym||'Pessac')===venue&&z.status==='complete'&&Number.isInteger(z.reps)&&z.reps>0)))return null;
+ const order=pool.filter(k=>k!=='trxpress').map(k=>k==='press'?'trxpress':k);
+ const ceilings=Object.fromEntries(baseline.map(r=>[r.k==='press'?'trxpress':r.k,r.sets]));
+ const proposed=allocate(order,ceilings);
+ const sameStationBudget=(r,i)=>baseline[i].k==='press'?r.k==='trxpress'&&r.sets>=2&&r.sets<=source.sets&&r.minutes<=source.minutes:
+    JSON.stringify(r)===JSON.stringify(baseline[i]);
+ return proposed.length===baseline.length&&proposed.every(sameStationBudget)?proposed:null;
+}
+
 function strideConfirmedChestGymContext(p,now){
  const g=gyms[gymName()];
  return !!p&&[2,3].includes(p.frequency)&&p.focus==='chest'&&
@@ -4570,6 +4595,8 @@ if(strideGlutesAlternative)warnings.push("Le hip thrust reste ton repère. Sur c
 const strideBeginnerComplement=strideThirdAComplement(p,kind,mins,now,opts,factor,tired,ext,ready,event,strideLowerRows,pool,allocateStrideLower);
 if(strideBeginnerComplement)warnings.push(opts.futurePreview?"Le travail des mollets est prévu si tes deux premières séances sont terminées et que le curl de la première a bien été fait. Le Coach vérifiera avant le lancement.":"Cette séance ajoute un mouvement pour les mollets à la place du curl déjà prévu sur la première, sans changer tes exercices repères ni ajouter de séries.");
 const strideChestConfirmed=strideConfirmedInclineFallback(p,kind,mins,now,opts,factor,tired,ext,ready,event,strideLowerRows,pool,allocateStrideLower);
+const strideTrxChestConfirmed=strideConfirmedTrxChestFallback(p,kind,mins,now,opts,factor,tired,ext,ready,event,strideLowerRows,pool,allocateStrideLower);
+if(strideTrxChestConfirmed)warnings.push('La presse horizontale n’est pas confirmée dans cette salle. Les pompes sur sangles confirmées gardent le travail des pectoraux sans ajouter de séries. Vérifie l’ancrage et choisis une inclinaison maîtrisée ; aucune charge machine n’est transférée.');
 if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée absente ici. Pour garder le travail des pectoraux, le Coach prévoit le développé incliné guidé confirmé dans cette salle, sans ajout de séries ni reprise de charge d’un autre poste.");
  // A logged gap opens rolling credit but does not add a catch-up
  // accessory to the next comparable Full Body B. Leave core doses,
@@ -4578,7 +4605,7 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
     strideLowerRows.some(r=>r.k==='press'&&r.sets>=2)&&
     strideLowerRows.some(r=>r.k==='tri')&&strideQaColdFullBodyGap(p,now))
   strideLowerRows=strideLowerRows.filter(r=>r.k!=='tri');
- const prescribedRows=strideBeginnerComplement||strideChestConfirmed||strideGlutesAlternative||strideLowerRows;
+ const prescribedRows=strideBeginnerComplement||strideChestConfirmed||strideTrxChestConfirmed||strideGlutesAlternative||strideLowerRows;
  const variationApi=window.OneStrideSalleExerciseVariation;
  let rankedAccessory=null;
  if(variationApi&&!strideAutoLyingCurl&&!intro&&p?.id&&p.id===d.program?.id&&!p.trial&&!p.onceKind&&
