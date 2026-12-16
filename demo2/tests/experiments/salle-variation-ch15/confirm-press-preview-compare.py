@@ -16,6 +16,7 @@ if mode=='confirmed':
  assert pa[-2:]==pb[-2:]
  assert pb[-1]['load'] not in ('9','9.0','20','20.0') and pb[-1]['venue']=='Salle neuve'
 else:
- assert len(pa)==len(pb)==2 and pa==pb
+ assert len(pa)==len(pb)==(4 if mode=='legacy-anchor' else 2) and pa==pb
+ if mode=='legacy-anchor': assert pb[-1]['load'] not in ('20','20.0') and pb[-1]['venue']=='Salle neuve'
 print(json.dumps({'mode':mode,'nativeClosures':12,'previewReads':sum(len(r.get('weeks',[])) for r in pa+pb),
- 'unchangedLaunchedPrescriptions':True,'newVenueFirstSetUnwritten':mode=='confirmed'}))
+ 'unchangedLaunchedPrescriptions':True,'newVenueFirstSetUnwritten':mode in ('confirmed','legacy-anchor')}))

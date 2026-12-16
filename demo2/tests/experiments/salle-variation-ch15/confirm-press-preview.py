@@ -177,15 +177,16 @@ with sync_playwright() as p:
   print(json.dumps({'session':i+1,'kind':desired['kind'],'plan':seen['plan'],'dose':seen['details'],
      'work':{k:len([z for z in prior['logs'] if z['k']==k and z.get('reps',0)>0]) for k in seen['plan']},
      'gym':prior['gym'],'closure':prior['closureKind'],'feedback':prior['feedback']},ensure_ascii=False),flush=True)
- if material=='confirmed':
+ if material in ('confirmed','legacy-anchor'):
+  page.clock.set_fixed_time(t0+timedelta(days=14))
   page.evaluate("""() => {
    const current=gyms[d.gym];
    gyms['Salle neuve']={present:[...new Set([...current.present,'press'])],absent:[...current.absent]};
    save();dashboardSettings();
   }""")
-  page.locator('#dashsettings button').filter(has_text='Salle neuve').first.click()
-  page.wait_for_function("d.gym==='Salle neuve'")
-  page.locator('#dashsettings').evaluate('(x)=>x.close()')
+  page.locator('#dashsettings select').select_option('Salle neuve')
+  page.wait_for_function("d.gym==='Salle neuve' && document.querySelector('#dashsettings select').value==='Salle neuve'")
+  page.locator('#dashsettings').get_by_role('button',name='Retour',exact=True).click()
   observe_weeks('new-venue','press')
   page.evaluate("show('journey')")
   page.locator('button[onclick="strideUpcomingSession()"]').click()
@@ -195,6 +196,7 @@ with sync_playwright() as p:
   next.evaluate('(x)=>x.close()')
   page.evaluate("show('home')")
   page.get_by_role('button',name='C’est parti',exact=False).first.click()
+  if page.locator('[data-stride-ordinary-launch]').count(): page.locator('[data-stride-ordinary-launch]').click()
   page.wait_for_function("!!d.active")
   new_plan=page.evaluate("()=>[d.active.gym,d.active.plan]")
   assert new_plan[0]=='Salle neuve' and 'press' in new_plan[1] and 'dbpress' not in new_plan[1]
