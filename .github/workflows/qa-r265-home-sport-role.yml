@@ -1,4 +1,4 @@
-name: QA r265 matrice des stratégies Maison
+name: QA r265 Maison : preuve native du signal de tirage manquant
 on:
   push:
     branches: [coach/qa-r265-home-strategy-matrix]
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [upper-body-short, upper-light-normal, global-body-short, global-light-normal]
+        scenario: [global-body-short, global-light-normal]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -29,4 +29,11 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python demo2/tests/experiments/r265-home-sport-role/home.py demo2 "$SCENARIO"
+          P="demo2/tests/experiments/r265-home-sport-role"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python "$P/home.py" demo2 "$SCENARIO" > stock.log || { tail -30 stock.log; exit 1; }
+          .venv/bin/python "$P/candidate-dos-gap.py" demo2/index.html
+          .venv/bin/python "$P/home.py" demo2 "$SCENARIO" > candidate.log || { tail -30 candidate.log; exit 1; }
+          .venv/bin/python "$P/compare-dos-gap.py" stock.log candidate.log
+          tail -1 stock.log
+          tail -1 candidate.log
