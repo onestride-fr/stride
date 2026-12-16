@@ -49,7 +49,7 @@ jobs:
         run: |
           npm install --no-package-lock --no-save playwright-core@1.51.0
           export LAB_CHROME="$(command -v google-chrome)"
-          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/f9518ebede2e496e90475871ab324e55c6744341/ops/qa/lab-suivi-centralise.cjs" -o ./qa-lab.cjs
+          cp ops/qa/lab-suivi-centralise.cjs ./qa-lab.cjs
           python3 - <<'PY'
           from pathlib import Path
           p=Path('qa-lab.cjs')
