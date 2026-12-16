@@ -4349,7 +4349,7 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
  const prescribedRows=strideBeginnerComplement||strideChestConfirmed||strideGlutesAlternative||strideLowerRows;
  const variationApi=window.OneStrideSalleExerciseVariation;
  let rankedAccessory=null;
- const referenceForecast=opts.futurePreview===true&&p?.id===d.program?.id&&p.completed>d.program.completed;
+ const referenceForecast=opts.futurePreview===true&&!!p?.id&&p.id===d.program?.id&&p.completed>d.program.completed;
  if(variationApi&&!strideAutoLyingCurl&&!intro&&p?.id&&p.id===d.program?.id&&!p.trial&&!p.onceKind&&
     (p.completed===d.program.completed||referenceForecast)&&!p.closed&&!d.active&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&
     d.strideGymConfirmed&&!gyms[gymName()]?.archived&&(!p.gym||p.gym===gymName())&&

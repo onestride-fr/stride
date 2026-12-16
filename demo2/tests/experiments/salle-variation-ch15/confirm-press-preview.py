@@ -79,7 +79,7 @@ with sync_playwright() as p:
    week.select_option(mark)
    dialog.locator('[data-stride-deep-show]').click()
    results=dialog.locator('[data-stride-deep-result]')
-   label=results.locator('h4').inner_text()
+   label=results.locator('h4').first.inner_text()
    entries=results.locator('details ul li').all_text_contents()
    if version=='before' and expected=='dbpress':
     if mark=='last': assert any(s.startswith(reject+' ·') for s in entries),(moment,mark,label,entries)
