@@ -2639,7 +2639,7 @@ function strideBackShoulderExtension({rows,replace,station,p,now,mins}){
   const n=h?.originalPrescription?.[key]?.sets;
   if(!Number.isInteger(n)||n<2||!h.originalPlan?.includes(key)||!strideComparableProgramSample(h)||
      h.closureKind!=='finished'||h.gym!==venue||h.originalGym&&h.originalGym!==venue||
-     h.resumeEvents?.some(x=>x?.fromGym!==venue||x?.toGym!==venue)||
+     h.resumeEvents!=null&&(!Array.isArray(h.resumeEvents)||h.resumeEvents.some(x=>x?.fromGym!==venue||x?.toGym!==venue))||
      !Number.isFinite(h.end)||h.end>now||h.end<since||
      !['normal','easy'].includes(h.feedback?.difficulty)||h.feedback?.fatigue==='high')return false;
   const sets=(h.logs||[]).filter(z=>z?.k===key);
@@ -4643,9 +4643,15 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
    const first=rankedAccessory;
    const rankedPool=first?mapSlot(pool,first.replaces,first.key):pool;
    const rankedExtra=first?mapSlot(extraPool,first.replaces,first.key):extraPool;
-   shoulderExtension=strideBackShoulderExtension({rows:first?.rows||prescribedRows,station,p,now,mins,
-     replace:(from,to)=>strideSeriesBudget(p,mapSlot(rankedPool,from,to),now,
-       {...strideLowerOptions,extraPool:mapSlot(rankedExtra,from,to)})});
+   const currentRows=first?.rows||prescribedRows;
+   shoulderExtension=strideBackShoulderExtension({rows:currentRows,station,p,now,mins,
+     replace:(from,to)=>{
+       // The simple complement may take less time. Do not spend the margin on another series.
+       const ceilings=Object.fromEntries(currentRows.map(r=>[r.k===from?to:r.k,r.sets]));
+       return strideSeriesBudget(p,mapSlot(rankedPool,from,to),now,
+         {...strideLowerOptions,qaColdCeil:{...(strideLowerOptions.qaColdCeil||{}),...ceilings},
+          extraPool:mapSlot(rankedExtra,from,to)});
+     }});
    if(shoulderExtension)warnings.push('Ton rowing a été fait dans la première séance haut de cette semaine. Aujourd’hui, tu gardes ton tirage vertical et complètes le dos par une extension d’épaule. Choisis la charge sur ce poste, sans reprendre celle du rowing.');
   }
  }
