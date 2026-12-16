@@ -142,6 +142,15 @@ with sync_playwright() as p:
  total=page.evaluate('d.program.total')
  skipped=0;closed=0;resumed=0
  for i in range(freq*waves):
+  next_path=os.environ.get('STRIDE_CH15_NEXT_ROOT')
+  if next_path and i==freq:
+   before_version=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   root=Path(next_path).resolve()
+   page.reload(wait_until='domcontentloaded')
+   page.wait_for_function('!!d.program')
+   assert page.evaluate("typeof strideBackShoulderExtension==='function'")
+   assert before_version==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   print(json.dumps({'previousVersionKept':True}),flush=True)
   day=i//freq*7+offsets[i%freq]
   page.clock.set_fixed_time(t0+timedelta(days=day))
   before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
