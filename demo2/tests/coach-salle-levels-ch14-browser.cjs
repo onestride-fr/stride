@@ -37,7 +37,7 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
  d=data;
  profiles={current:'fixture',items:{fixture:{name:'Profil fictif',data},other:{name:'Autre profil fictif',data:{history:[],active:{test:'intact'}}}}};
  const present=material?keys.filter(k=>k!=='dbpress'):keys;
- gyms={[gym]:{present:[...present,'eq_dumbbell','eq_bench'],absent:material?['press','dbpress','barbench','cablepress','decline']:['press']}};gymQueue=[];
+ gyms={[gym]:{present:[...present,'eq_dumbbells','eq_bench'],absent:material?['press','dbpress','barbench','cablepress','decline']:['press']}};gymQueue=[];
  persistProfiles();show('home');
 }
 (async()=>{
@@ -45,9 +45,9 @@ function seed({exp,sports,duration,restricted,ambiguous,activeSnapshot,material,
  const origin='http://127.0.0.1:'+server.address().port;let browser;
  try{
   browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
-  const contexts=[];
+  
   async function visit(side,config,viewport={width:390,height:844},launch=true){
-   const context=await browser.newContext({viewport,isMobile:true,hasTouch:true,serviceWorkers:'block'});contexts.push(context);
+   const context=await browser.newContext({viewport,isMobile:true,hasTouch:true,serviceWorkers:'block'});
    await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
    const page=await context.newPage();page.on('dialog',q=>q.accept());
    try {

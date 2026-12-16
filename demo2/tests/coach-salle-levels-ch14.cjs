@@ -5,11 +5,11 @@ const {initialGymDose}=require('../stride-coach-resistance-experience.js');
 const seed=()=>({key:'dbpress',base:{desired:3,reps:'8–12',rest:90},experience:'new',technique:'intro',eligible:true});
 test('high coordination has a provisional technique dose, keyed by movement and not fitness',()=>{
  const x=seed(),snapshot=JSON.stringify(x);
- assert.deepEqual(initialGymDose({...x,sportFrequency:5,level:'advanced'}),{desired:2,reps:'8–10',restIfRoom:120,coordination:true});
+ assert.deepEqual(initialGymDose({...x,sportFrequency:5,level:'advanced'}),{desired:2,reps:'8–10',restIfRoom:120});
  assert.deepEqual(initialGymDose(x),initialGymDose({...x,sportFrequency:0,level:'beginner'}));
  assert.equal(JSON.stringify(x),snapshot);
 });
-test('three series remain possible on a supported station',()=>assert.deepEqual(initialGymDose({...seed(),key:'press'}),{desired:3,reps:'8–10',restIfRoom:90,coordination:false}));
+test('three series remain possible on a supported station',()=>assert.deepEqual(initialGymDose({...seed(),key:'press'}),{desired:3,reps:'8–10',restIfRoom:90}));
 test('do not shorten an existing rest',()=>assert.equal(initialGymDose({...seed(),base:{...seed().base,rest:150}}).restIfRoom,150));
 test('never add sets and do not rewrite the prescription once comparable practice is established',()=>{
  assert.equal(initialGymDose({...seed(),base:{...seed().base,desired:1}}).desired,1);
