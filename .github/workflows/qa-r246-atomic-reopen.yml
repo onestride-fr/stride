@@ -1,0 +1,54 @@
+name: Isolated r246 atomic resume QA
+on:
+  push:
+    branches: [quality/qa-r246-atomic-reopen]
+permissions: {}
+jobs:
+  local-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify older atomic storage fix on exact r246 source and shipped build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/01c3a32362e1ec37c3f541de10bf3c0c54dfff82" -o snapshot.tgz
+          tar -xzf snapshot.tgz --strip-components=1 -C code
+          cd code
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.193 r246'
+          npm install --no-save playwright@1.51.0
+          F=demo2/tests/experiments
+          fetch() { curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$1/$F/$2" -o "$3"; }
+          fetch 3909c3f9b9ee0b4b988018efd042d3021516c547 r233-work-set-storage/r238/draft.cjs draft.cjs
+          fetch cbc3dee4c73f30d74fd5898dc6d45b0f6dc80ba8 r241-journal-resume-atomic/stage.py stage.py
+          fetch 86643fa639c78c7c5ad78a680e0869b3737092c5 r241-storage-combined/owner.py owner.py
+          fetch a6a7d243465a6b9b31acdc73975b96982c3cbee5 r241-storage-combined/combined.cjs combined.cjs
+          node - "01c3a32362e1ec37c3f541de10bf3c0c54dfff82" <<'JS'
+          const fs=require('fs'),assert=require('assert/strict'),h=fs.readFileSync('demo2/index.html'),crypto=require('crypto');
+          const raw=crypto.createHash('sha256').update(h).digest('hex');
+          let d=fs.readFileSync('draft.cjs','utf8');
+          assert(d.includes('7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8'));
+          d=d.replace('7fdcd67d16a8ad262456ff495445fa35fb74fd727c368fb7377f374b7ddfefb8',raw);
+          fs.writeFileSync('draft.cjs',d);
+          console.log({raw});
+          JS
+          export CHROME_BIN="$(command -v google-chrome)"
+          "$CHROME_BIN" --version
+          sha256sum demo2/index.html demo2/stride-session-ui.js demo2/stride-session-ui.css
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          sha256sum demo2/index.html demo2/sw.js
+          H=$(sha256sum demo2/index.html | cut -d' ' -f1)
+          node combined.cjs "$PWD/demo2" "$H" stock cross
+          # The transform is done from raw pinned source; assets and service worker stay stock.
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/01c3a32362e1ec37c3f541de10bf3c0c54dfff82/demo2/index.html" -o source.html
+          node draft.cjs source.html --emit-index > draft.html
+          python3 stage.py draft.html > staged.html
+          python3 owner.py staged.html > demo2/index.html
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          H=$(sha256sum demo2/index.html | cut -d' ' -f1)
+          sha256sum demo2/index.html demo2/sw.js demo2/stride-session-ui.js demo2/stride-session-ui.css
+          node combined.cjs "$PWD/demo2" "$H" fixed cross
+          node demo2/tests/experiments/r245-active-rest-touch-drag.cjs "$PWD/demo2"
