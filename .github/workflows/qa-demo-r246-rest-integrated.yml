@@ -1,7 +1,7 @@
 name: QA Démo repos et fin
 on:
   push:
-    branches: [qa/run-demo-r246-rest-integrated]
+    branches: [qa/run-demo-r246-offline-origin]
 permissions:
   contents: read
 jobs:
