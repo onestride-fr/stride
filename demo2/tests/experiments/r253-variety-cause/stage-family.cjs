@@ -27,8 +27,8 @@ function coachPrescription(mins,p,now=Date.now(),opts={}){
  if(stock.plan.includes('press')&&stock.plan.includes('row')&&stock.plan.includes('shoulder')){
  const anchors=new Set(['press','row','lat','hip','leg','shoulder']);
  const families=new Set(stock.plan.map(k=>movementPatterns[k]).filter(Boolean));
- const windowLogs=recordedSessions().filter(h=>h.programId===p.id&&h.gym===gymName()&&h.closureKind==='finished'&&!h.once&&!h.supplemental&&!h.isSharedWorkout&&h.end<now&&h.end>=now-7*864e5&&!h.resumeEvents?.length);
- const prior=new Set(windowLogs.flatMap(h=>h.logs.filter(z=>z.gym===gymName()&&h.originalPlan?.includes(z.k)&&strideSeriesLogged(z)&&z.feel!=='pain').map(z=>movementPatterns[z.k])));
+ const windowLogs=recordedSessions().filter(h=>h.programId===p.id&&h.gym===gymName()&&h.closureKind==='finished'&&!h.once&&!h.supplemental&&!h.isSharedWorkout&&h.end<now&&h.end>=now-28*864e5&&!h.resumeEvents?.length);
+ const prior=new Set(windowLogs.filter(h=>h.end>=now-7*864e5).flatMap(h=>h.logs.filter(z=>z.gym===gymName()&&h.originalPlan?.includes(z.k)&&strideSeriesLogged(z)&&z.feel!=='pain').map(z=>movementPatterns[z.k])));
  const rows=[];
  for(const from of stock.plan.filter(k=>!isTimed(k)&&!anchors.has(k)))for(const to of Object.keys(movementPatterns)){
   if(!E[to]||isTimed(to)||stock.plan.includes(to)||muscleFor(from)!==muscleFor(to))continue;
