@@ -72,6 +72,11 @@ const server=http.createServer((req,res)=>{
    await p.evaluate(()=>{gyms[d.gym].present=['press','plank','eq_mat'];gyms[d.gym].absent=['press'];});
    await choose.click();A.equal(await conf.count(),0);A.match(await status.innerText(),/matériel/);A.equal(await storage(),untouched);
    await p.evaluate(()=>{gyms[d.gym].absent=[];});
+  }else{
+   await choose.click();
+   await p.evaluate(()=>{d.strideHomeGear={items:[],details:{}};});
+   await conf.click();A.match(await status.innerText(),/matériel n’est pas disponible/);A.equal(await storage(),untouched);
+   await p.evaluate(()=>{d.strideHomeGear={items:['mat'],details:{}};});await cancelPreview.click();
   }
   await p.evaluate(()=>{d.active={manualId:'active-sentinel'};});await choose.click();A.equal(await conf.count(),0);A.match(await status.innerText(),/séance en cours/);A.equal(await p.evaluate(()=>d.active.manualId),'active-sentinel');A.equal(await storage(),untouched);
   await p.evaluate(()=>{d.active=null;});
@@ -145,7 +150,7 @@ const server=http.createServer((req,res)=>{
   A.deepEqual(end.history[1].logs.map(z=>[z.k,z.kg,z.reps,z.durationSeconds||0]),[['plank',0,0,42],['plank',0,0,42],[lift,0,9,0],[lift,0,8,0]]);
   for(const v of [end.program,end.saved.program])A.equal(v.completed,4);
   A.equal(end.coachLevel,setup.proof.coachLevel);A.deepEqual(end.program,end.saved.program);A.deepEqual(end.program,setup.proof.program);A.deepEqual(end.history[0],setup.proof.old);A.deepEqual(errors,[]);
-  console.log(JSON.stringify({width,height,salle,creationPreviewAndCancel:true,modelRevisionDenied:true,inventoryRechecked:salle,nativeRestAndGuide:true,manualZeroLoad:true,oldHistoryPreserved:true,journalResumeReload:true,wrongVenueDenied:true,healthRestrictionDenied:true,quotaAndCancelAtomic:true,noProgramAdvance:true,noDuplicate:true}));
+  console.log(JSON.stringify({width,height,salle,creationPreviewAndCancel:true,modelRevisionDenied:true,inventoryRechecked:true,nativeRestAndGuide:true,manualZeroLoad:true,oldHistoryPreserved:true,journalResumeReload:true,wrongVenueDenied:true,healthRestrictionDenied:true,quotaAndCancelAtomic:true,noProgramAdvance:true,noDuplicate:true}));
   await ctx.close();
  }
  }finally{await browser?.close();server.close();}
