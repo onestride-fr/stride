@@ -57,7 +57,14 @@ const server=http.createServer((req,res)=>{
   await choose.click();await p.evaluate(()=>{const r=strideManualCreationData();r.revision++;localStorage.setItem(strideManualCreationKey(),JSON.stringify(r));});
   await conf.click();A.match(await status.innerText(),/a changé/);A.equal(await storage(),untouched);
   await cancelPreview.click();
+  await choose.click();
+  await p.evaluate(()=>{window.qaManualBeforeProfile=localStorage.getItem(profileKey);const x=JSON.parse(qaManualBeforeProfile);x.current='other-fake-person';localStorage.setItem(profileKey,JSON.stringify(x));});
+  const external=await storage();await conf.click();A.match(await status.innerText(),/Ton profil ou le matériel/);A.equal(await storage(),external);
+  await p.evaluate(()=>localStorage.setItem(profileKey,qaManualBeforeProfile));await cancelPreview.click();
   if(salle){
+   await choose.click();await p.evaluate(()=>{window.qaManualBeforeGym=localStorage.getItem(gymKey);const g=JSON.parse(qaManualBeforeGym);g[d.gym].present=['eq_mat'];localStorage.setItem(gymKey,JSON.stringify(g));});
+   await conf.click();A.match(await status.innerText(),/Ton profil ou le matériel/);A.equal(await storage(),untouched);
+   await p.evaluate(()=>localStorage.setItem(gymKey,qaManualBeforeGym));await cancelPreview.click();
    await choose.click();
    await p.evaluate(()=>{gyms[d.gym].present=['plank','eq_mat'];});
    await conf.click();A.match(await status.innerText(),/matériel n’est pas disponible/);A.equal(await storage(),untouched);
@@ -66,6 +73,8 @@ const server=http.createServer((req,res)=>{
    await choose.click();A.equal(await conf.count(),0);A.match(await status.innerText(),/matériel/);A.equal(await storage(),untouched);
    await p.evaluate(()=>{gyms[d.gym].absent=[];});
   }
+  await p.evaluate(()=>{d.active={manualId:'active-sentinel'};});await choose.click();A.equal(await conf.count(),0);A.match(await status.innerText(),/séance en cours/);A.equal(await p.evaluate(()=>d.active.manualId),'active-sentinel');A.equal(await storage(),untouched);
+  await p.evaluate(()=>{d.active=null;});
   await choose.click();
   await p.evaluate(()=>{d.coachRestrictions=['upper'];});await conf.click();A.match(await status.innerText(),/restrictions/);A.equal(await storage(),untouched);
   await p.evaluate(()=>{d.coachRestrictions=[];});await cancelPreview.click();
