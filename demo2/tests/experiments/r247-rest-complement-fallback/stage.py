@@ -72,4 +72,14 @@ s=s.replace(anchor,'''
    b.title=allowed?'':'Cette sélection atteint la dose ou le nombre de compléments disponibles.';
   }
 '''.rstrip())
+a=s.index('function strideRestProgramContext(')
+b=s.index('function strideActiveRestSlots(',a)
+block=s[a:b].replace('strideBonusSlots(a)','strideRestInsertSlots(a)')
+s=s[:a]+'''function strideRestInsertSlots(a){
+ const base=Number.isSafeInteger(a.strideBonusBase)?a.strideBonusBase:a.plan.length;
+ const legacy=Math.max(0,a.plan.length-base);
+ const usedAtEnd=Number.isSafeInteger(a.strideBonusAddedCount)?a.strideBonusAddedCount:legacy;
+ return Math.max(0,Math.min(5-(a.strideRestInserted?.length||0)-usedAtEnd,80-a.plan.length));
+}
+'''+block+s[b:]
 p.write_text(s)
