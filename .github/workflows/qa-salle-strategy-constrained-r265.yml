@@ -1,4 +1,4 @@
-name: Coach Salle CH13 constrained cycle strategies
+name: Coach CH13 constrained cycle before and after
 on:
   push:
     branches: [coach/salle-ch13-short-cycle-priorities-r265]
@@ -6,24 +6,45 @@ permissions:
   contents: read
 jobs:
   native:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [dual2-balanced, dual3, dual5, controls]
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 13
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Restore exact app and run native fixtures
+      - name: Prepare exact stock and candidate
         run: |
-          cp demo2/index.html /tmp/exact.html
-          cp demo2/sw.js /tmp/exact-sw.js
-          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          mv /tmp/exact.html demo2/index.html
-          mv /tmp/exact-sw.js demo2/sw.js
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          git fetch --no-tags --depth=1 origin "$BASE"
+          mkdir -p /tmp/ch13-stock
+          git archive "$BASE" demo2 | tar -xf - -C /tmp/ch13-stock
+          for dir in demo2 /tmp/ch13-stock/demo2; do
+            cp "$dir/index.html" /tmp/exact.html
+            cp "$dir/sw.js" /tmp/exact-sw.js
+            python3 ops/build-stride-demo-catalogue.py "$dir"
+            mv /tmp/exact.html "$dir/index.html"
+            mv /tmp/exact-sw.js "$dir/sw.js"
+          done
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
+      - name: True Objectifs and Parcours against matched fictitious profiles
+        env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           F=ops/qa/salle-strategy-constrained-r265/matrix.py
-          for case in dual5 dual5-long dual3 dual2 dual2-anchors glute3 glute3-lowerfocus; do
-            .venv/bin/python "$F" demo2 "$case" 2
+          W=0; cases="$CASE"
+          if test "$CASE" = controls; then
+            W=1; cases="dual3-short dual3-no-leg dual3-same dual4 dual5-long dual2 glute3-lowerfocus"
+          fi
+          for fixture in $cases; do
+            .venv/bin/python "$F" /tmp/ch13-stock/demo2 "$fixture" "$W" | tee "/tmp/$fixture-stock.jsonl"
+            .venv/bin/python "$F" demo2 "$fixture" "$W" | tee "/tmp/$fixture-candidate.jsonl"
           done
+          python3 ops/qa/salle-strategy-constrained-r265/compare.py $cases

@@ -2072,6 +2072,47 @@ function strideCompactOppositeContext(p){
   !(p.secondary||[]).some(g=>['sport','endurance','mobility'].includes(g))&&coachScreenAllows(d.coachScreen)&&
   !(d.painExcluded||[]).length&&!(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length;
 }
+// With two explicitly named complementary priorities, do not let a short
+// Full Body B repeat the only region already covered earlier in this week.
+function strideShortWeekPair(p,kind,mins,now,pool,stock,allocate){
+ if(kind!=='fullB'||mins<25||mins>35||p.focus!=='balanced'||p.frequency<2||p.frequency>5||
+    p.trial||p.onceKind||p.closed||p.stridePendingLayout||strideProgramLayout(p)||p.strideWeekStrategy||
+    !p.id||p.id!==d.program?.id||p.completed!==d.program.completed||d.active||strideAtHome()||strideJunior()||
+    strideAge()<18||d.level!=='regular'||d.strideResistanceExperience!=='familiar'||
+    !d.strideGymConfirmed||gyms[gymName()]?.archived||(p.gym&&p.gym!==gymName())||
+    String(p.sports||'').trim()||p.sportFrequency>0||p.eventName||p.eventDate||
+    !coachScreenAllows(d.coachScreen)||(d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||
+    (d.painExcluded||[]).length||strideCheckedWeekdays(p.strideWeekdays,p.frequency).length!==p.frequency)return null;
+ const ss=p.secondary||[];
+ if(ss.length!==2)return null;
+ const top=ss.find(g=>priorityRegion(g,[])==='upper'),bottom=ss.find(g=>priorityRegion(g,[])==='lower');
+ if(!top||!bottom)return null;
+ const first=p.completed-p.completed%p.frequency,venue=gymName();
+ const compatible=(h)=>h?.programId===p.id&&h.sessionNumber>first&&h.sessionNumber<=p.completed&&
+  h.gym===venue&&h.closureKind==='finished'&&!h.partial&&!h.once&&!h.supplemental&&!h.isSharedWorkout&&
+  Number.isFinite(h.end)&&h.end<now&&h.end>=now-7*86400000&&!strideHistoryHealthSignal(h);
+ const logs=(d.history||[]).filter(compatible).flatMap(h=>h.logs||[]).filter(z=>strideSeriesLogged(z)&&
+  z.feel!=='pain'&&(!z.gym||z.gym===venue));
+ const direct=(k,g)=>goalMuscles[g]?.includes(muscleFor(k));
+ const historical=g=>logs.filter(z=>direct(z.k,g)).length;
+ const topDone=historical(top)>=2,bottomDone=historical(bottom)>=2;
+ // No redistribution before evidence, after both goals were reached, or
+ // when existing work already covers the region that is still missing.
+ if(topDone===bottomDone)return null;
+ const missing=topDone?bottom:top,protectedGoal=topDone?top:bottom;
+ if(stock.some(r=>direct(r.k,missing)))return null;
+ const anchor=stock.find(r=>r.sets>=2&&direct(r.k,protectedGoal)&&exercisePresent(r.k)&&safeAvailable(r.k));
+ if(!anchor)return null;
+ const possible=pool.filter(k=>direct(k,missing)&&exercisePresent(k)&&safeAvailable(k));
+ const total=(rows)=>rows.reduce((v,r)=>v+r.sets,0);
+ for(const k of possible){
+  const next=allocate([anchor.k,k,...pool.filter(x=>x!==anchor.k&&x!==k)]);
+  const preserved=next.find(r=>r.k===anchor.k),added=next.find(r=>r.k===k);
+  if(added?.sets>=2&&JSON.stringify(preserved)===JSON.stringify(anchor)&&total(next)===total(stock))
+   return {rows:next,missing,protectedGoal};
+ }
+ return null;
+}
 function strideCompactOppositeRows(p,kind,mins,pool,stock,allocate){
  const target=strideCompactOppositeGoal(p),marker=p.strideCompactOppositeV1;
  if(kind!=='fullB'||mins<20||mins>25||!target||marker?.main!==p.focus||marker?.complement!==target||!strideCompactOppositeContext(p))return null;
@@ -4542,6 +4583,14 @@ let strideLowerRows=allocateStrideLower(pool);
 if(!d.active&&!opts.curlShadow&&!opts.forceCheck&&!chooseTraining&&!tired&&!ext.hard&&!ext.muscles.size&&factor===1&&ready.factor===1&&event.stage==='none'&&!hardFatigue(now)&&!strideRecentHealthSignal(now)){
  const extra=strideCompactOppositeRows(p,kind,mins,pool,strideLowerRows,allocateStrideLower);
  if(extra){strideLowerRows=extra;warnings.push("Créneau court : ta priorité est conservée et ton objectif complémentaire a une place aujourd’hui.");}
+ if(!extra&&!opts.futurePreview&&!opts.chooseTraining&&!protectRecent){
+  const pair=strideShortWeekPair(p,kind,mins,now,pool,strideLowerRows,allocateStrideLower);
+  if(pair){
+   strideLowerRows=pair.rows;
+   warnings.push('Créneau court : le travail « '+(goalNames[pair.protectedGoal]||pair.protectedGoal)
+    +' » est conservé. Une place est réservée à « '+(goalNames[pair.missing]||pair.missing)+' », encore peu travaillé directement cette semaine.');
+  }
+ }
 }
 let strideAutoLyingCurl=false;
 if(kind==='lowerB'&&p.frequency===4&&['muscle','balanced'].includes(p.focus)&&p.completed===3&&d.level==='regular'&&

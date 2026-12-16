@@ -7,6 +7,11 @@ root=Path(sys.argv[1]).resolve()
 variant=sys.argv[2]
 waves=int(sys.argv[3])
 keys={
+ 'dual2-balanced':('regular','balanced',['chest','legs'],2,[1,4],25,''),
+ 'dual3-no-leg':('regular','balanced',['chest','legs'],3,[1,3,5],25,''),
+ 'dual3-short':('regular','balanced',['chest','legs'],3,[1,3,5],20,''),
+ 'dual3-same':('regular','balanced',['chest','back'],3,[1,3,5],25,''),
+ 'dual4':('regular','balanced',['chest','legs'],4,[1,2,4,6],25,''),
  'dual5':('regular','balanced',['chest','legs'],5,[1,2,3,5,6],25,''),
  'dual5-long':('regular','balanced',['chest','legs'],5,[1,2,3,5,6],45,''),
  'dual3':('regular','balanced',['chest','legs'],3,[1,3,5],25,''),
@@ -35,14 +40,18 @@ with sync_playwright() as p:
  page.goto(origin,wait_until='domcontentloaded')
  t0=datetime(2026,1,5,18,tzinfo=timezone.utc)
  page.clock.set_fixed_time(t0)
- page.evaluate("""({focus,secondary,lt,days,freq,level})=>{
+ page.evaluate("""({focus,secondary,lt,days,freq,level,variant})=>{
  localStorage.setItem('onestride-goal-pilot:synthetic','on');
  const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,preferredFrequency:0,lastDuration:lt,level,strideResistanceExperience:level==='beginner'?'new':'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box'],absent:[]}};
 
+ if(variant==='dual3-no-leg'){
+   const missing=['leg','ham','hip','abduct','kick','kbdead','stepup','legext','hack','belt','kbgoblet','lyingham','standingham','glutebridge','calf','seatedcalf','dbsquat'];
+   gyms[gym].absent=missing;gyms[gym].present=gyms[gym].present.filter(k=>!missing.includes(k));
+ }
  show('home');save();goalEditor(true);
- }""",{'focus':focus,'secondary':secondary,'lt':lt,'days':days,'freq':freq,'level':level})
+ }""",{'focus':focus,'secondary':secondary,'lt':lt,'days':days,'freq':freq,'level':level,'variant':variant})
  day_names={1:'lundi',2:'mardi',3:'mercredi',4:'jeudi',5:'vendredi',6:'samedi',0:'dimanche'}
  intent='Je veux développer mes pectoraux et renforcer mes jambes.'
  day_list=', '.join(day_names[d] for d in days[:-1])+' et '+day_names[days[-1]]
@@ -106,6 +115,8 @@ with sync_playwright() as p:
    method:methodFor(d.program),days:d.program.strideWeekdays})""")
  print(json.dumps({'draft':mark,'level':level,'variant':variant},ensure_ascii=False),flush=True)
  d_id=page.evaluate('d.program.id')
+ if waves==0:waves=page.evaluate('d.program.weeks')
+ total=page.evaluate('d.program.total')
  skipped=0;closed=0;resumed=0
  for i in range(freq*waves):
   day=i//freq*7+offsets[i%freq]
@@ -169,9 +180,16 @@ with sync_playwright() as p:
   closed+=1
   assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed
   assert page.evaluate("d.program.id")==d_id and page.evaluate("d.program.completed")==i+1
-  print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'dose':seen['details'],'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface},ensure_ascii=False),flush=True)
+  if i==0:
+   held=page.evaluate("JSON.stringify([d.program,d.history,d.active])")
+   page.evaluate("goalEditor(false)")
+   page.locator('#focus').select_option('strength')
+   page.get_by_role('button',name='Annuler',exact=True).click()
+   assert held==page.evaluate("JSON.stringify([d.program,d.history,d.active])")
+   print(json.dumps({'draftCancelled':True,'programJournalExact':True}),flush=True)
+  print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'dose':seen['details'],'warnings':desired.get('warnings',[]),'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface},ensure_ascii=False),flush=True)
  assert resumed==1 and closed+skipped==freq*waves
- print(json.dumps({'level':level,'variant':variant,'naturalClosures':closed,'optionalSkipped':skipped,'reloadedActive':resumed,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()}),flush=True)
+ print(json.dumps({'level':level,'variant':variant,'naturalClosures':closed,'optionalSkipped':skipped,'reloadedActive':resumed,'wholeCycle':freq*waves==total,'programWeeks':total//freq,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()}),flush=True)
 
  b.close()
 srv.shutdown()
