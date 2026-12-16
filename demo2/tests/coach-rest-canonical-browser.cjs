@@ -55,7 +55,7 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
    const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===profileKey)window.qaCanonicalWrites++;return set.call(this,k,v);};
    return {rest:d.active.rest,timer:!!document.querySelector('.stride-pause-timer'),selection:document.querySelectorAll('input[data-rest-pick]:checked').length};});
   assert(browserBefore.timer&&browserBefore.selection===2);
-  await stale.confirm.tap();
+  if(!await stale.confirm.isDisabled())await stale.confirm.tap();
   const after=await newState(pg);
   const ui=await pg.evaluate(()=>({writes:window.qaCanonicalWrites,ref:d.active===window.qaActive,rest:d.active.rest,dialog:!!document.querySelector('#strideRestInsert[open]'),selected:document.querySelectorAll('input[data-rest-pick]:checked').length,status:document.querySelector('#strideRestInsert .stride-rest-write-notice')?.textContent||document.querySelector('[data-rest-insert-status]')?.textContent,halt:document.querySelector('[data-rest-confirm]')?.disabled}));
   if(scenario==='normal'){assert(ui.writes===1&&!ui.dialog&&ui.ref&&ui.rest===orig.rest);assert.deepEqual(after.a.strideRestInserted,orig.keys.slice(0,2));}
