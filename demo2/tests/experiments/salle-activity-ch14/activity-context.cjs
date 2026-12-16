@@ -46,13 +46,13 @@
    return '<fieldset>'+control+'<div data-activity-fields="'+k+'"'+(x.context?'':' hidden')+'>'+
     '<label>Jours habituels par semaine<input data-days="'+k+'" type="number" inputmode="numeric" min="1" max="7" step="1" value="'+esc(x.daysPerWeek)+'"></label>'+
     '<label>Minutes par jour d’activité<input data-mins="'+k+'" type="number" inputmode="numeric" min="1" max="960" step="1" value="'+esc(x.minutes)+'"></label>'+
-    '<label>Effort habituel<select data-effort="'+k+'">'+options(effort,x.effort)+'</select></label>'+
+    '<label>Effort physique habituel<select data-effort="'+k+'">'+options(effort,x.effort)+'</select></label>'+
     (k==='ebike'?'<label>Assistance habituelle<select data-assistance="ebike">'+options(assistance,x.assistance)+'</select></label>':'')+'</div></fieldset>';
   }).join('');
   return '<h2 id="strideDailyContextTitle">Mon activité quotidienne</h2><p>Facultatif. Travail et déplacements sont distincts de tes sports et de ton expérience en musculation. Tes habitudes ne réduisent pas automatiquement tes séances.</p>'+
    '<form data-activity-form>'+habit+
    '<details><summary>Effort exceptionnel aujourd’hui</summary><p>À renseigner seulement si un effort quotidien a été nettement plus difficile que d’habitude. Ne le compte pas de nouveau s’il est déjà déclaré dans tes sports.</p>'+
-   (newEnough?'<p data-activity-event-current>Un effort inhabituel est déjà signalé.</p><label><input type="checkbox" data-activity-clear> Retirer ce signalement</label>':'')+
+   (event?'<p data-activity-event-current>'+(newEnough?'Un effort inhabituel est déjà signalé.':'Le dernier signalement n’est plus affiché dans l’aperçu.')+'</p><label><input type="checkbox" data-activity-clear> Retirer ce signalement</label>':'')+
    '<label><input type="checkbox" data-activity-new> Je viens de terminer un effort inhabituellement difficile</label>'+
    '<div data-activity-event hidden><label>Activité<select data-activity-event-type>'+options([['','Choisir l’activité'],...contexts.map(x=>[x,itemName[x]])])+'</select></label>'+
    '<label>Zone sollicitée<select data-activity-event-region>'+options([['','Choisir la zone'],['legs','Jambes'],['upper','Haut du corps'],['whole','Corps entier']])+'</select></label></div></details>'+

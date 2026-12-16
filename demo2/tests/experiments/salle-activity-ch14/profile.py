@@ -68,7 +68,7 @@ try:
    daily.get_by_role('button',name='Enregistrer mon activité').click()
    assert 'aucun réglage' in daily.locator('[data-activity-status]').inner_text()
    assert canonical(page)==before and page.evaluate("!Object.hasOwn(d,'strideDailyActivity')")
-   page.evaluate('Storage.prototype.setItem=window.qaStore')
+   page.evaluate('()=>{Storage.prototype.setItem=window.qaStore;delete window.qaStore}')
    daily.get_by_role('button',name='Enregistrer mon activité').click();daily.wait_for(state='hidden')
    assert page.evaluate("Object.keys(d.strideDailyActivity.habits).join(',')==='work,walk,bike,ebike'")
    assert page.evaluate("d.strideDailyActivity.habits.ebike.assistance==='high' && d.strideDailyActivity.habits.walk.minutes===20")
@@ -121,6 +121,18 @@ try:
   assert page.locator('#sessionpage .journalstatus').first.inner_text()=='Terminée'
   recorded=page.evaluate("""()=>{const h=d.history.at(-1);return {done:d.program.completed,sets:h.logs.filter(x=>x.kg>0).map(x=>[x.k,x.kg,x.reps]),plan:h.originalPlan,activity:Object.hasOwn(h,'strideDailyActivity')};}""")
   assert recorded['done']==1 and recorded['sets'] and not recorded['activity']
+  if variant=='candidate':
+   page.clock.set_fixed_time(t0+timedelta(days=2))
+   page.evaluate("show('home')")
+   originalJournal=canonical(page)
+   dlg=profile(page);dlg.get_by_role('button',name='Mon activité quotidienne',exact=True).click()
+   daily=page.locator('#strideDailyActivityDialog[open]')
+   daily.get_by_text('Effort exceptionnel aujourd’hui',exact=True).click()
+   assert 'plus affiché' in daily.locator('[data-activity-event-current]').inner_text()
+   daily.locator('[data-activity-clear]').check()
+   daily.get_by_role('button',name='Enregistrer mon activité').click();daily.wait_for(state='hidden')
+   assert page.evaluate("!d.strideDailyActivity.event && d.strideDailyActivity.habits.ebike.assistance==='high'")
+   assert canonical(page)==originalJournal
   print('EVIDENCE '+json.dumps({'variant':variant,'orientation':orientation,'profileIsolation':True,'rows':base_rows,'launch':launched,'journal':recorded},ensure_ascii=False),flush=True)
   ctx.close();b.close()
 finally:srv.shutdown()
