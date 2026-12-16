@@ -1,0 +1,89 @@
+name: CH17 natif composé Salle r265 à empreinte exacte
+on:
+  push:
+    branches: [qa/salle-r265-ch17-combined-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: accessory, focus: arms, key: curl, case: switch, expect: 1}
+          - {kind: accessory, focus: shoulders, key: rear, case: switch, expect: 1}
+          - {kind: accessory, focus: shoulders, key: lateral, case: same, expect: 0}
+          - {kind: kb, focus: sport, key: kbdead, case: venue, expect: 1}
+          - {kind: kb, focus: legs, key: kbgoblet, case: standard-long, expect: 1}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Construire les relevés natifs sans aucune modification produit
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          REVIEW=d0f4d997580efefc77729410f699080b1b9c9299
+          COMPOSE=324532867a2129a8effe4cc44809b05ba8344403
+          REBASE=e76d4533ca806d7fdaacc3364d28265b2763bab0
+          ACCESSORY=2525995c1156eb01bb3dd270da04ec17baf685b0
+          KB=0d8a85c0437bdb528a00cd4f743c6c11928799ee
+          git fetch --no-tags --depth=1 origin "$BASE" "$REVIEW" "$COMPOSE" "$REBASE" "$ACCESSORY" "$KB"
+          git diff --exit-code "$BASE" HEAD -- demo2 animation-lab ops/stride-official-source.txt ops/stride-official-version.txt
+          mkdir -p /tmp/ch17-combo /tmp/ch17-kb-off /tmp/ch17-accessory-off
+          git archive "$BASE" demo2 | tar -xf - -C /tmp/ch17-kb-off
+          test "$(git hash-object /tmp/ch17-kb-off/demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          git show "$COMPOSE:ops/qa/salle-r265-compose-cache/composed-exact.patch" | patch --directory=/tmp/ch17-kb-off --fuzz=0 -p1
+          test "$(git hash-object /tmp/ch17-kb-off/demo2/index.html)" = bc978e36258ada016afa4a46495558edc1ded88e
+          git show "$REVIEW:demo2/coach-salle-exercise-variation.js" > /tmp/ch17-kb-off/demo2/coach-salle-exercise-variation.js
+          git show "$REVIEW:demo2/sw.js" > /tmp/ch17-kb-off/demo2/sw.js
+          test "$(git hash-object /tmp/ch17-kb-off/demo2/coach-salle-exercise-variation.js)" = 81c080b893d45f59c0559feb9769d03e8d36cd29
+          test "$(git hash-object /tmp/ch17-kb-off/demo2/sw.js)" = 31b473f99b972630106fe17ba60e441f1f041047
+          for package in /tmp/ch17-kb-off/demo2; do
+            cp "$package/index.html" /tmp/ch17-exact-index.html
+            cp "$package/sw.js" /tmp/ch17-exact-sw.js
+            python3 ops/build-stride-demo-catalogue.py "$package"
+            mv /tmp/ch17-exact-index.html "$package/index.html"
+            mv /tmp/ch17-exact-sw.js "$package/sw.js"
+          done
+          cp -a /tmp/ch17-kb-off/demo2 /tmp/ch17-combo/demo2
+          git show "$REBASE:ops/qa/salle-r265-compose-cache/kettlebell-rebased.patch" | patch --directory=/tmp/ch17-combo --fuzz=0 -p1
+          test "$(git hash-object /tmp/ch17-combo/demo2/index.html)" = f16bf7c6aeb6fd07dd034cb9d4f65b60598ab18c
+          cp -a /tmp/ch17-combo/demo2 /tmp/ch17-accessory-off/demo2
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/ch17-accessory-off/demo2/index.html')
+          b=p.read_bytes()
+          src=b"const strideCycleFixedAccessoryStations=new Set(['curl','rear']);"
+          assert b.count(src)==1
+          p.write_bytes(b.replace(src,b"const strideCycleFixedAccessoryStations=new Set();"))
+          PY
+          printf '%s\n' "candidate $(git hash-object /tmp/ch17-combo/demo2/index.html)" "without-kb $(git hash-object /tmp/ch17-kb-off/demo2/index.html)" "without-accessories $(git hash-object /tmp/ch17-accessory-off/demo2/index.html)"
+          git show "$ACCESSORY:ops/qa/coach-ch17-fixed-accessories-r265/native.py" > /tmp/ch17-accessories.py
+          git show "$KB:ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" > /tmp/ch17-kb.py
+          for package in /tmp/ch17-combo/demo2 /tmp/ch17-kb-off/demo2 /tmp/ch17-accessory-off/demo2; do
+            for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$package/tests/$s.cjs"; done
+          done
+      - name: A/B Chromium : aperçu, série, reprise, changement de cycle, Journal
+        env:
+          KIND: ${{ matrix.kind }}
+          FOCUS: ${{ matrix.focus }}
+          KEY: ${{ matrix.key }}
+          SCENARIO: ${{ matrix.case }}
+          EXPECT: ${{ matrix.expect }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          if test "$KIND" = accessory; then
+            .venv/bin/python -u /tmp/ch17-accessories.py /tmp/ch17-accessory-off/demo2 "$FOCUS" 0 4 "$KEY" "$SCENARIO" | tee /tmp/control.jsonl
+            .venv/bin/python -u /tmp/ch17-accessories.py /tmp/ch17-combo/demo2 "$FOCUS" "$EXPECT" 4 "$KEY" "$SCENARIO" | tee /tmp/combined.jsonl
+          else
+            .venv/bin/python -u /tmp/ch17-kb.py /tmp/ch17-kb-off/demo2 "$FOCUS" 0 4 "$SCENARIO" "$KEY" | tee /tmp/control.jsonl
+            .venv/bin/python -u /tmp/ch17-kb.py /tmp/ch17-combo/demo2 "$FOCUS" "$EXPECT" 4 "$SCENARIO" "$KEY" | tee /tmp/combined.jsonl
+          fi
+          python3 "ops/qa/salle-r265-ch17-combined-native/compare.py" "$KIND" "$KEY" "$EXPECT" "$SCENARIO" /tmp/control.jsonl /tmp/combined.jsonl
