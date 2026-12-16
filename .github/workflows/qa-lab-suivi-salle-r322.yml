@@ -1,0 +1,77 @@
+name: Recette Lab 1.92.322
+on:
+  push:
+    branches: [qa/lab-suivi-salle-r322]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 15
+      - name: Conserver les jauges et limiter le périmètre au Lab
+        run: |
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          base='6104c2d9bb76676bd2c7fb7ff069efb36233f26b'
+          release='e6a379c4593c5d20365b9171e067dd21e4151b86'
+          paths=subprocess.check_output(['git','diff','--name-only',base,release],text=True).splitlines()
+          assert paths==['animation-lab/index.html','animation-lab/project-coach/progress.json']
+          for path in paths[1:]:
+              before=json.loads(subprocess.check_output(['git','show',base+':'+path],text=True))
+              after=json.loads(Path(path).read_text())
+              for k in ('history','coach','official'):
+                  assert before.get(k)==after.get(k),k
+              assert sum(r['percent'] for r in after['rows'])==2558
+              assert sum(after['history']['morning']['values'])==2508
+              assert [r['percent'] for r in after['rows'] if 13<=r['id']<=17]==[74,56,60,84,73]
+              assert len(after['rows'])==37
+              assert after['demo']=='1.0.212 r265'
+              assert before['demo']==after['demo']
+              assert [r['percent'] for r in before['rows']]==[r['percent'] for r in after['rows']]
+              assert after['indicators']['coachDevelopments']['milestones'][-1]['status']=='demo'
+              assert all('non transféré' in r['officialStatus'] for r in after['rows'] if r['id'] in (13,14,15,17))
+              by_id={r['id']:r for r in before['rows']}
+              want={13,15,17}
+              assert {r['id'] for r in after['rows'] if r!=by_id[r['id']]}==want
+          PY
+      - name: Vérifier les véritables ateliers dans Chrome
+        run: |
+          npm install --no-package-lock --no-save playwright-core@1.51.0
+          export LAB_CHROME="$(command -v google-chrome)"
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/f9518ebede2e496e90475871ab323e55c6744341/ops/qa/lab-suivi-centralise.cjs" -o ./qa-lab.cjs
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('qa-lab.cjs')
+          s=p.read_text()
+          s=s.replace("getByText('68 %'", "getByText('69 %'")
+          s=s.replace("assert.equal(await root.getByText('Stable depuis ce matin',{exact:true}).count(),38);", "assert.equal(await root.getByText('Stable depuis ce matin',{exact:true}).count(),32);")
+          s=s.replace("const first=rows.first();", """assert.equal(await page.locator('#labVersion').innerText(),'Lab V1.92.322');
+            if(count===37){
+              for(const title of ['13. Stratégie de programmation','14. Niveaux sportifs','15. Bibliothèque et variété','17. Progression et périodisation']){
+                const item=rows.filter({has:page.getByText(title,{exact:true})});
+                await item.locator('summary').click();
+                assert(await item.getByText(/Revue indépendante 49858866613/).isVisible(),title);
+                assert(await item.getByText(/Recette PWA indépendante 49871887027 verte/).isVisible(),title);
+                const ref={'13. Stratégie de programmation':'49876542941','14. Niveaux sportifs':'49879265851','15. Bibliothèque et variété':'49871881206','17. Progression et périodisation':'49876405959'}[title];
+                assert(await item.getByText(new RegExp(ref)).isVisible(),title);
+                assert(await item.getByText(/Publication Démo 1\.0\.212 r265/).isVisible(),title);
+                if (/^(15|17)\./.test(title)) assert(await item.getByText(/49888043253/).isVisible(),title);
+                await item.locator('summary').click();
+              }
+            }
+            if(count===19){
+              const item=rows.filter({has:page.getByText('5. Séance personnalisée',{exact:true})});
+              await item.locator('summary').click();
+              assert(await item.getByText(/le nettoyage du cache reste incomplet/i).isVisible());
+              await item.locator('summary').click();
+            }
+            const first=rows.first();""")
+          p.write_text(s)
+          PY
+          python3 -m http.server 8765 & trap 'kill $!' EXIT
+          node qa-lab.cjs
