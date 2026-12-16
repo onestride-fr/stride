@@ -105,7 +105,7 @@ try:
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
    offered=not page.evaluate('!!d.active')
    if offered:
-    visible=page.get_by_role('button',name=re.compile('habituelle|prévue|initiale',re.I))
+    visible=page.get_by_role('button',name=re.compile('Maintenir ma séance',re.I))
     assert visible.count(),page.locator('dialog[open]').all_inner_texts()
     visible.first.click()
    page.wait_for_function('!!d.active')
