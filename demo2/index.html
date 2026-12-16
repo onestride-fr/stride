@@ -7104,7 +7104,7 @@ function strideRecoveryDialog(id,title,trigger,a,content){
  const valid=()=>dlg.isConnected&&dlg.open&&page==='train'&&profiles.current===owner&&a===d.active&&a.rest===until&&!a.partial;
  let changed=false;
  dlg.querySelectorAll('[data-rest-close]').forEach(b=>b.onclick=()=>dlg.close());
- dlg.addEventListener('close',()=>{dlg.remove();if(strideRecoveryBlocked){const reload=app.querySelector('.stride-rest-write-notice [data-stride-reload-rest]');if(reload){reload.focus({preventScroll:true});return;}}if(changed&&page==='train'&&a===d.active&&a.rest===until)render();else if(trigger?.isConnected)trigger.focus({preventScroll:true});},{once:true});
+ dlg.addEventListener('close',()=>{dlg.remove();if(strideRecoveryBlocked){const reload=app.querySelector('.stride-rest-write-notice [data-stride-reload-rest]');if(reload){requestAnimationFrame(()=>{if(reload.isConnected)reload.focus({preventScroll:true});});return;}}if(changed&&page==='train'&&a===d.active&&a.rest===until)render();else if(trigger?.isConnected)trigger.focus({preventScroll:true});},{once:true});
  app.append(dlg);dlg.showModal();dlg.querySelector('h2').focus({preventScroll:true});
  return {dlg,valid,changed:()=>{changed=true}};
 }
