@@ -150,7 +150,7 @@ with sync_playwright() as p:
    before=page.evaluate("JSON.stringify([d.program,d.history,d.stridePreferredWeekdays,d.active])")
    page.evaluate("goalEditor()")
    dlg=page.locator('#goaldialog[open]');dlg.wait_for()
-   for ambiguous in ("Du vendredi au lundi.", "Je peux m’entraîner du lundi au samedi. Mardi je suis indisponible.", "Je peux m’entraîner du lundi au samedi. Je peux m’entraîner du mardi au vendredi."):
+   for ambiguous in ("Du vendredi au lundi.", "Je peux m’entraîner du lundi au samedi. Mardi je ne peux pas.", "Je peux m’entraîner du lundi au samedi. Du mardi au jeudi.", "Je peux m’entraîner du lundi au samedi. Mardi je suis indisponible.", "Je peux m’entraîner du lundi au samedi. Je peux m’entraîner du mardi au vendredi."):
     dlg.locator('#goaltext').fill(ambiguous)
     dlg.locator('#aibutton').click()
     clue=dlg.locator('[data-stride-days-draft]')
@@ -163,7 +163,7 @@ with sync_playwright() as p:
    assert page.evaluate("JSON.stringify([d.program,d.history,d.stridePreferredWeekdays,d.active])")==before
    dlg.get_by_role('button',name='Annuler',exact=True).click()
    assert page.evaluate("JSON.stringify([d.program,d.history,d.stridePreferredWeekdays,d.active])")==before
-   print(json.dumps({'clarifications':3,'proposalCancelled':True,'programAndJournalUnchanged':True}),flush=True)
+   print(json.dumps({'clarifications':5,'proposalCancelled':True,'programAndJournalUnchanged':True}),flush=True)
   assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed
   assert page.evaluate("d.program.id")==d_id and page.evaluate("d.program.completed")==i+1
   print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'dose':seen['details'],'minuteBudget':lt},ensure_ascii=False),flush=True)

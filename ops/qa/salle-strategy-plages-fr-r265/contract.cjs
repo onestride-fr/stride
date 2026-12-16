@@ -11,6 +11,8 @@ const tests=[
  ['Je peux m’entraîner du lundi au mercredi. Je peux m’entraîner lundi, mardi et mercredi.','explicit',[1,2,3]],
  ['Je peux m’entraîner du lundi au vendredi. Je ne peux pas m’entraîner le mardi.','clarify',[]],
  ['Je peux m’entraîner du lundi au vendredi. Mardi je suis indisponible.','clarify',[]],
+ ['Je peux m’entraîner du lundi au vendredi. Mardi je ne peux pas.','clarify',[]],
+ ['Je peux m’entraîner du lundi au vendredi. Du mardi au jeudi.','clarify',[]],
  ['Je peux m’entraîner du lundi au vendredi, sauf mercredi.','clarify',[]],
  ['Je peux m’entraîner lundi ou jeudi.','clarify',[]],
  ['Je peux m’entraîner lundi, mardi et mercredi une semaine sur deux.','clarify',[]],
@@ -30,4 +32,4 @@ assert.equal(estimateLocalDay(new Date(2026,0,9),1,[1,2,3,4,5]).getDay(),1);
 const a=fs.readFileSync('demo2/index.html','utf8'),b=fs.readFileSync('demo2/sw.js','utf8');
 assert(a.includes('stride-coach-weekdays.js?v=2')&&b.includes('stride-coach-weekdays.js?v=2'));
 assert(!a.includes('stride-coach-weekdays.js?v=1')&&!b.includes('stride-coach-weekdays.js?v=1'));
-console.log('69 assertions : 18 formulations, 49 plages, 1 date suivante, 1 contrôle de versions.');
+console.log('71 assertions : 20 formulations, 49 plages, 1 date suivante, 1 contrôle de versions.');

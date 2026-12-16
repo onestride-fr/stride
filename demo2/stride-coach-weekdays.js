@@ -8,7 +8,7 @@ const anchor=String.raw`(?:je\s+(?:peux\s+m'entrainer|m'entraine|veux\s+m'entrai
 const prefix=new RegExp(String.raw`^\s*${anchor}\s+(?:(?:en salle|a la maison|a domicile)\s+)?(?:uniquement\s+|seulement\s+|plutot\s+)?`);
 const exact=new RegExp(String.raw`^(?:(?:les?|tous\s+les)\s+)?${day}(?:(?:\s*[,]\s*(?:et\s+)?|\s+et\s+|\s*\/\s*)(?:(?:les?)\s+)?${day})*(?:\s+(?:en salle|a la maison|a domicile))?\s*$`);
 const range=/^du\s+(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\s+au\s+(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)(?:\s+(?:en salle|a la maison|a domicile))?\s*$/;
-const unsure=/^\s*(?:je\s+(?:(?:ne\s+|n')?[\w']+\s+pas\b|peux\b)|pas\s+(?:le|les|disponible)\b|ni\b)|\b(?:sauf|indisponible)\b/;
+const unsure=/^\s*(?:je\s+(?:(?:ne\s+|n')?[\w']+\s+pas\b|peux\b)|pas\s+(?:le|les|disponible)\b|ni\b)|\b(?:sauf|indisponible|je\s+(?:ne\s+|n')[\w']+\s+pas|pas\s+(?:le|les)|ni\s+(?:le|les))\b/;
 function forwardRange(text){
  const m=range.exec(text);
  if(!m)return null;
@@ -25,8 +25,8 @@ function parseWorkoutDays(input){
  for(const raw of sections){
   const m=prefix.exec(raw);
   if(!m){
-   const days=sections.length===1?forwardRange(raw):null;
-   if(days)return {status:days.length?'explicit':'clarify',days};
+   const days=forwardRange(raw);
+   if(days)return sections.length===1&&days.length?{status:'explicit',days}:{status:'clarify',days:[]};
    if(new RegExp(day).test(raw)&&unsure.test(raw))return {status:'clarify',days:[]};
    continue;
   }

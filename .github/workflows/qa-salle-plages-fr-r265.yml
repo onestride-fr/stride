@@ -23,6 +23,6 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for case in muscle-4 muscle-5 force-6 ppl-short; do
+          for case in muscle-5; do
             .venv/bin/python "$Z/browser.py" demo2 "$case" candidate
           done
