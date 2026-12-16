@@ -82,6 +82,7 @@ with sync_playwright() as p:
  for i in range(weeks*3):
   day=i//3*7+[0,2,4][i%3]
   page.clock.set_fixed_time(t0+timedelta(days=day))
+  previous_history=page.evaluate('JSON.stringify(d.history)')
   before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
   page.evaluate("show('journey')")
   page.locator('button[onclick="strideUpcomingSession()"]').click()
@@ -114,10 +115,12 @@ with sync_playwright() as p:
    assert held==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
   complete()
   assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
+  assert page.evaluate('JSON.stringify(d.history.slice(0,-1))')==previous_history,('historical records changed',i+1)
+  assert page.evaluate("d.program.completed") == i+1,('progress incremented twice or not at all',i+1)
   prior=page.evaluate("d.history.at(-1)")
   original={k:prior['originalPrescription'][k] for k in seen['plan']}
   assert original==seen['details']
-  print(json.dumps({'session':i+1,'kind':desired['kind'],'plan':seen['plan'],'dose':seen['details'],
+  print(json.dumps({'session':i+1,'week':1+i//3,'kind':desired['kind'],'plan':seen['plan'],'dose':seen['details'],
      'work':{k:len([z for z in prior['logs'] if z['k']==k and z.get('reps',0)>0]) for k in seen['plan']},
      'gym':prior['gym'],'closure':prior['closureKind'],'feedback':prior['feedback']},ensure_ascii=False),flush=True)
  b.close()
