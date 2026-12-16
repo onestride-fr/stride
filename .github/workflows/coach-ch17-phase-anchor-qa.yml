@@ -1,0 +1,28 @@
+name: Coach 17 · phases Force/Hypertrophie · QA
+on:
+  push:
+    branches: [coach/qa-r264-phase-anchor-provenance]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        focus: [strength, muscle]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 20
+      - run: |
+          command -v google-chrome
+          python3 -m pip install --disable-pip-version-check playwright==1.53.0
+      - env:
+          FOCUS: ${{ matrix.focus }}
+        run: |
+          set -o pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 ops/qa/coach-phase-anchor-r264/native.py demo2 "$FOCUS" 0 8

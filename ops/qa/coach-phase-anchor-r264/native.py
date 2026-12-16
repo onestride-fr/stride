@@ -1,0 +1,163 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from datetime import datetime,timezone,timedelta
+import threading,sys,json,os
+root=Path(sys.argv[1]).resolve()
+focus=sys.argv[2]
+candidate=sys.argv[3]=='1'
+weeks=int(sys.argv[4])
+follow_targets='--follow' in sys.argv[5:]
+proof_options={}
+base_name='station comparée'
+dialogs=[]
+class Handler(SimpleHTTPRequestHandler):
+ def __init__(self,*a,**kw):super().__init__(*a,directory=str(root),**kw)
+ def log_message(self,*a):pass
+srv=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+threading.Thread(target=srv.serve_forever,daemon=True).start()
+origin=f'http://127.0.0.1:{srv.server_port}/'
+cases=[]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage'])
+ ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
+ ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
+ page=ctx.new_page()
+ page.on('dialog',lambda d:(dialogs.append(d.message),d.accept()))
+ page.goto(origin,wait_until='domcontentloaded')
+ t0=datetime(2026,1,5,18,tzinfo=timezone.utc)
+ page.clock.set_fixed_time(t0)
+ page.evaluate("""focus=>{
+ const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary:[],preferredFrequency:3,lastDuration:60,level:focus==='strength'?'advanced':'regular',strideResistanceExperience:focus==='glutes'?'new':'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+ profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
+ gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','seatedcalf','overheadtri','abduct','kick','highrow','lowrow','legext','lyingham'],absent:[]}};
+ show('home');save();programDialog();programSetup();
+ }""",focus)
+ page.evaluate('manualProgram()')
+ page.locator('#pweeks').select_option(str(weeks))
+ page.locator('#pfreq').select_option('3')
+ page.get_by_role('button',name='Valider',exact=True).click()
+ assert page.evaluate("d.program.frequency===3 && d.program.completed===0 && !d.history.length")
+ def now_shift(ms):
+  page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
+ def scenario_snapshot():
+  return page.evaluate("()=>structuredClone({d,gyms})")
+ def restore_snapshot(snapshot):
+  page.evaluate("""x=>{d=x.d;gyms=x.gyms;profiles.items[profiles.current].data=d}""",snapshot)
+ def preview():
+  before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+  page.evaluate("show('journey')")
+  page.locator('button[onclick="strideUpcomingSession()"]').click()
+  dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for()
+  assert before==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+  desired=page.evaluate("""()=>{
+   const p=d.program, minutes=strideRouteTarget(), advised=strideRouteProgramAt(p,p.completed,minutes);
+   const usual=strideQaOrdinaryChoice(advised,minutes,p);
+   return usual?strideRouteOrdered(usual,strideRouteProgramKey(p,minutes),strideRouteFull(usual)):advised;
+   }""")
+  titles=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
+  assert dlg.locator('.stride-route-preview-row .journey-step b').all_inner_texts()==titles
+  return dlg,desired
+ def complete():
+  for n in range(110):
+   st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timer:d.active.cardioTimer?.end,kind:d.active.sessionKind,timed:!!document.querySelector('#strideCardioAction')})""")
+   if st['i']>=st['n']:break
+   if st['rest']:
+    now_shift(max(st['rest'],st['now'])+1000)
+    page.locator('button[onclick="strideFinishExerciseRest(d.active)"]').click()
+    continue
+   if st['timed']:
+    page.locator('#strideCardioAction').click()
+    end=page.evaluate('d.active.cardioTimer.end')
+    now_shift(end+1000)
+    page.evaluate("strideUpdateCardioAction()")
+    page.locator('#strideCardioAction').click()
+    continue
+   kg=page.locator('#kg')
+   kg.fill('20')
+   goal=page.evaluate("()=>{const a=d.active;return a.prescription[a.plan[a.i]].cycleTarget||null}")
+   if goal and goal['action']=='reps' and goal['slot']==page.evaluate('d.active.s+1'):
+    assert int(page.locator('#reps').input_value())==goal['target'],(goal,st)
+   page.locator('#feel').select_option('easy')
+   if follow_targets:
+    reps=page.locator('#reps')
+    reps.fill(str(max(10,int(reps.input_value() or 0))))
+   else:
+    lower=page.evaluate("""()=>{const a=d.active, r=a.prescription[a.plan[a.i]]?.reps||'';return Number(String(r).match(/^\\d+/)?.[0]||10)}""")
+    page.locator('#reps').fill(str(lower))
+   page.locator('#strideWorkSetAction').click()
+  assert page.evaluate('d.active.i>=d.active.plan.length')
+  page.locator('button[onclick="finish()"]').click()
+  page.get_by_role('button',name='Enregistrer mon bilan').click()
+  page.wait_for_function('!d.active')
+ for i in range(weeks*3):
+  day=i//3*7+[0,2,4][i%3]
+  page.clock.set_fixed_time(t0+timedelta(days=day))
+  dlg,desired=preview()
+  positive=lambda t:bool(t and t.get('action') in ('reps','load'))
+  if not proof_options and i>=3:
+   control=next(((k,row['cycleTarget']) for k,row in desired['details'].items()
+                if positive(row.get('cycleTarget'))),None)
+   if control:
+    k,base_goal=control
+    snap=scenario_snapshot()
+    baseline_soon=page.evaluate('Date.now()')
+    dlg.evaluate('(x)=>x.close()')
+    for problem in ['gap','gym','added','missing']:
+     restore_snapshot(snap)
+     now_shift(baseline_soon)
+     if problem=='gap':
+      now_shift(baseline_soon+17*86400000)
+     elif problem=='gym':
+      page.evaluate("""()=>{const old=gyms[d.gym];d.gym='Autre salle fictive';gyms[d.gym]=structuredClone(old)}""")
+     else:
+      page.evaluate("""({key,problem})=>{
+       const series=d.history.filter(h=>h.logs?.some(z=>z.k===key)).at(-1);
+       if(problem==='added'){series.originalPlan=series.originalPlan.filter(k=>k!==key);series.strideRestInserted=[key];}
+       else delete series.originalPlan;
+      }""",{'key':k,'problem':problem})
+     dlg,desired=preview()
+     goal=desired.get('details',{}).get(k,{}).get('cycleTarget')
+     proof_options[problem]=goal
+     print(json.dumps({'scenario':problem,'profile':focus,'session':i+1,'key':k,'control':base_goal,'goal':goal}),flush=True)
+     if problem not in ('added','missing'): assert not positive(goal),(problem,goal)
+     if problem not in ('missing',):dlg.evaluate('(x)=>x.close()')
+    # Finish this actual session with the incomplete source data still in the fictitious Journal.
+    assert page.evaluate('Date.now()')==baseline_soon
+    if candidate: assert not any(positive(proof_options[p]) for p in ('added','missing')),proof_options
+    else: assert all(positive(proof_options[p]) for p in ('added','missing')),proof_options
+  intents={v['cycleIntent'] for v in desired['details'].values() if v.get('cycleIntent')}
+  if intents:
+   assert len(intents)==1 and next(iter(intents)) in dlg.inner_text(),(i+1,intents,dlg.inner_text())
+  dlg.evaluate('(x)=>x.close()')
+  page.evaluate("show('home')")
+  page.get_by_role('button',name='C’est parti',exact=False).first.click()
+  if page.locator('[data-stride-ordinary-launch]').count():page.locator('[data-stride-ordinary-launch]').click()
+  page.wait_for_function('!!d.active')
+  seen=page.evaluate("()=>({plan:d.active.plan,details:d.active.prescription})")
+  assert desired['plan']==seen['plan'] and desired['details']==seen['details'],(i+1,desired['plan'],seen['plan'])
+  if i==12:
+   state=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   page.reload(wait_until='domcontentloaded')
+   page.wait_for_function('!!d.active')
+   assert state==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   page.get_by_role('button',name='Reprendre →',exact=True).click()
+  complete()
+  assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
+  prior=page.evaluate("d.history.at(-1)")
+  targets={k:v['cycleTarget'] for k,v in seen['details'].items() if 'cycleTarget' in v}
+  progressions=sum(t['action'] in ('load','reps') for t in targets.values())
+  if intents:
+   assert progressions<=2
+   if 'Construction sur un repère' in intents: assert progressions<=1
+   if intents.intersection({'Repères de départ','Consolidation du cycle'}): assert progressions==0
+  cases.append(targets)
+  page.evaluate("show('history');sessionDetail(d.history.length-1)")
+  assert page.locator('.journal-target').count()>0
+  clean={k:{field:v for field,v in row.items() if field not in ('cycleTarget','cycleIntent')} for k,row in seen['details'].items()}
+  print(json.dumps({'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
+ assert len(cases)==weeks*3 and proof_options, (focus,len(cases),proof_options)
+ assert not any(positive(t) for ses in (cases[:3]+cases[-3:]) for t in ses.values())
+ assert any(positive(t) for ses in cases[3:-3] for t in ses.values()),cases
+ b.close()
+srv.shutdown()
