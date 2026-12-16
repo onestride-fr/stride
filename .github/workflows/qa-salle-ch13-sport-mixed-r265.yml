@@ -1,4 +1,4 @@
-name: Coach CH13 sport mix baseline
+name: Coach CH13 sport mix native comparison
 on:
   push:
     branches: [coach/salle-ch13-sport-mixed-r265]
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [run2, run3, run5, run5-zero, team3, team5]
+        case: [run2, run3, run5, controls]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
@@ -39,4 +39,12 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           F=ops/qa/salle-ch13-sport-mixed-r265/matrix.py
-          .venv/bin/python "$F" /tmp/ch13-stock/demo2 "$CASE" 1
+          set -euo pipefail
+          W=0; cases="$CASE"
+          if test "$CASE" = controls; then
+            W=1; cases="run5-zero team3 team5"
+          fi
+          for fixture in $cases; do
+            .venv/bin/python "$F" /tmp/ch13-stock/demo2 "$fixture" "$W" | tee "/tmp/$fixture-stock.jsonl"
+            .venv/bin/python "$F" demo2 "$fixture" "$W" | tee "/tmp/$fixture-candidate.jsonl"
+          done

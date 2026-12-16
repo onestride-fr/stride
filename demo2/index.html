@@ -2637,7 +2637,22 @@ function strideHikingStrength(p,b){
  const knee=b&&exercisePresent('stepup')&&safeAvailable('stepup')?'stepup':'leg';
  return b?[knee,'ham','calf','hip','dead']:[knee,'calf','ham','hip','dead'];
 }
-function sportTemplate(p,i,base,hikingSpecific=false){if(!sportRelevant(p))return base;let kind=sessionKind(p,i),type=sportType(p);if(!['fullA','fullB','combined','lowerA','lowerB'].includes(kind))return base;let low=kind.startsWith('lower'),b=kind==='fullB'||kind==='lowerB',extras=type==='running'?(b?['stepup','calf','ham','hip','pal']:['leg','calf','kbdead','dead','stepup']):type==='cycling'?(b?['stepup','hip','ham','pal','calf']:['leg','ham','kbdead','calf','dead']):type==='racket'?(b?['stepup','row','rear','pal','calf','adduct']:['leg','pal','row','rear','abduct','calf']):type==='team'?(b?['stepup','ham','adduct','pal','calf']:['leg','hip','ham','calf','dead']):type==='ski'?(b?['stepup','ham','adduct','pal','calf']:['leg','hip','calf','dead','stepup']):hikingSpecific?strideHikingStrength(p,b||kind==='combined'):[];if(low)extras=extras.filter(k=>['quads','hamstrings','glutes','calves','adductors'].includes(muscleFor(k)));if(p.focus!=='sport')return [...new Set([...base.slice(0,3),...extras.slice(0,2),...base.slice(3)])];if(!extras.length)return base;let balance=low?[]:b?['press','lat']:['press','row'];return [...new Set([...extras.slice(0,3),...balance,...extras.slice(3),...base])]}
+function sportTemplate(p,i,base,hikingSpecific=false){if(!sportRelevant(p))return base;let kind=sessionKind(p,i),type=sportType(p);if(!['fullA','fullB','combined','lowerA','lowerB'].includes(kind))return base;let low=kind.startsWith('lower'),b=kind==='fullB'||kind==='lowerB',extras=type==='running'?(b?['stepup','calf','ham','hip','pal']:['leg','calf','kbdead','dead','stepup']):type==='cycling'?(b?['stepup','hip','ham','pal','calf']:['leg','ham','kbdead','calf','dead']):type==='racket'?(b?['stepup','row','rear','pal','calf','adduct']:['leg','pal','row','rear','abduct','calf']):type==='team'?(b?['stepup','ham','adduct','pal','calf']:['leg','hip','ham','calf','dead']):type==='ski'?(b?['stepup','ham','adduct','pal','calf']:['leg','hip','calf','dead','stepup']):hikingSpecific?strideHikingStrength(p,b||kind==='combined'):[];if(low)extras=extras.filter(k=>['quads','hamstrings','glutes','calves','adductors'].includes(muscleFor(k)));if(p.focus!=='sport')return [...new Set([...base.slice(0,3),...extras.slice(0,2),...base.slice(3)])];if(!extras.length)return base;let balance=low?[]:b?['press','lat']:['press','row'];
+ // Two complementary strength exposures, without inventing a day for running.
+ // Keep existing weekly roles, lower-body priorities and already established anchors.
+ if(kind==='fullB'&&type==='running'&&p.sportPriority==='running'&&Number.isInteger(p.sportFrequency)&&p.sportFrequency>=2&&
+    [2,3,5].includes(p.frequency)&&p.secondary?.includes('strength')&&p.secondary.includes('legs')&&
+    !p.secondary.some(k=>!['strength','legs','balanced','maintenance'].includes(k))&&
+    !p.onceKind&&!p.trial&&!p.stridePendingLayout&&!strideProgramLayout(p)&&!strideJunior()&&!strideAtHome()&&
+    d.strideGymConfirmed===true&&['regular','advanced'].includes(d.level)&&d.strideResistanceExperience==='familiar'&&
+    coachScreenAllows(d.coachScreen)&&!d.coachRestrictions?.length&&!d.movementRestrictions?.length&&!d.painExcluded?.length){
+   const pull=['lat','row'].find(k=>exercisePresent(k)&&safeAvailable(k));
+   const existingAnchor=p.id&&(d.history||[]).some(row=>row?.programId===p.id&&row.closureKind==='finished'&&
+      row.sessionKind==='fullB'&&!row.supplemental&&!row.partial&&row.logs?.some(z=>z?.k==='press'&&z.reps>0)&&
+      !row.logs.some(z=>['lat','row'].includes(z?.k)&&z.reps>0));
+   if(pull&&!existingAnchor)balance=[pull,'press',...balance];
+ }
+ return [...new Set([...extras.slice(0,3),...balance,...extras.slice(3),...base])]}
 function strideAerobicDecision(p,k,now,phase,basis='gym'){
  const rule=window.OneStrideCoachAerobic,level=d.level;
  if(!rule)return {minutes:level==='beginner'?15:20,state:'reference'};
