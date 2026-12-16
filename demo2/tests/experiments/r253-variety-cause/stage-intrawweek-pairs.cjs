@@ -7,18 +7,18 @@ function coachPrescription(mins,p,now=Date.now(),opts={}){
  const stock=strideQaOriginalNeutralPrescription(mins,p,now,opts);
 
  if(location.hostname!=='127.0.0.1'||window.qaNeutralEnabled!==true||d.active||strideAtHome()||
- !d.strideGymConfirmed||opts.futurePreview||opts.chooseTraining||opts.eventNow&&opts.eventNow!==now||
- p?.id!==d.program?.id||p.completed!==d.program.completed||p.frequency!==3||p.completed<3||
+ !d.strideGymConfirmed||opts.futurePreview||opts.chooseTraining||opts.strideOrdinaryVolume||opts.eventNow&&opts.eventNow!==now||
+ p?.id!==d.program?.id||p.completed!==d.program.completed||![2,3].includes(p.frequency)||p.completed<p.frequency||
  !stock.valid||stock.supplemental||strideJunior()||!(strideAge()>=18)||!coachScreenAllows(d.coachScreen)||
  d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||
  strideRecentHealthSignal(now)||readinessState(now).factor!==1||hardFatigue(now)||externalExposure(now).muscles.size||eventContext(p,now).stage!=='none')return stock;
- const mode=p.focus==='glutes'&&d.level==='regular'&&JSON.stringify(p.secondary)==='["upper"]'&&stock.kind==='lowerB'&&p.completed%3===2
+ const mode=p.focus==='glutes'&&d.level==='regular'&&p.frequency===3&&JSON.stringify(p.secondary)==='["upper"]'&&stock.kind==='lowerB'&&p.completed%3===2
  ?{from:'calf',to:'seatedcalf',anchors:['hip','leg','ham'],marker:'same-week-knee-position',hint:'Mollets en complément : assis, genoux fléchis, après le travail debout du début de semaine.'}
- :p.focus==='chest'&&d.level==='beginner'&&d.strideResistanceExperience==='new'&&/^upper/.test(stock.kind)&&p.completed%3===2
+ :p.focus==='chest'&&d.level==='beginner'&&d.strideResistanceExperience==='new'&&/^(upper|full)/.test(stock.kind)&&p.completed%p.frequency===p.frequency-1
  ?{from:'pec',to:'cableflylow',anchors:['press'],marker:'same-week-line-of-pull',hint:'Écartés complémentaires : les poignées basses guident les mains vers le haut, après le travail en machine du début de semaine.'}:null;
  if(!mode)return stock;
  const {from,to,anchors,marker,hint}=mode,dose=stock.details[from];
- const prior=recordedSessions().find(x=>x.programId===p.id&&x.gym===gymName()&&x.sessionNumber===p.completed-1&&
+ const prior=recordedSessions().find(x=>x.programId===p.id&&x.gym===gymName()&&x.sessionNumber===p.completed-(p.frequency-2)&&
  x.closureKind==='finished'&&x.end<now&&x.end>=now-6*864e5&&!x.supplemental&&!x.once&&!x.isSharedWorkout&&
  !x.resumeEvents?.length&&!strideHistoryHealthSignal(x)&&x.originalPlan?.includes(from)&&
  x.logs.some(z=>z.k===from&&z.gym===gymName()&&strideSeriesLogged(z)&&['normal','easy'].includes(z.feel)));
@@ -31,8 +31,9 @@ function coachPrescription(mins,p,now=Date.now(),opts={}){
    dose.techniqueIntro||dose.techniqueGuidance||dose.strengthPhase||dose.strideForceRole||dose.doubleProgressionPriority||
    strideKnownUnilateral(to)||String(dose.reps).includes('par côté')||
    !Number.isFinite(dose.minutes)||Math.abs(dose.minutes-strideSeriesMinutes(dose.sets,dose.rest,dose.reps))>.01)return stock;
- const top=Number(String(dose.reps).match(/\d+$/)?.[0]);
- if(!top||['increase','reduce','plateau'].includes(progressionAdvice(from,top,dose.sets,now,gymName(),dose).state))return stock;
+ const top=Number(String(dose.reps).match(/[0-9]+$/)?.[0]);
+ report.progress=top?progressionAdvice(from,top,dose.sets,now,gymName(),dose).state:'reps-unproven';
+ if(!top||['increase','reduce','plateau'].includes(report.progress))return stock;
  const details={...stock.details};delete details[from];
  details[to]={k:to,sets:dose.sets,reps:dose.reps,rest:dose.rest,minutes:dose.minutes,intensity:'Garde une charge maîtrisée. Ne reprends pas la charge d’un autre appareil.'};
  report.accepted=marker;
