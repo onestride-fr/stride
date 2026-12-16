@@ -1,0 +1,26 @@
+name: Coach Salle — qualification chap14 isolated
+on:
+  push:
+    branches: [coach/salle-levels-ch14-r264]
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          node --test demo2/tests/coach-resistance-experience.cjs demo2/tests/coach-salle-levels-ch14.cjs
+          node demo2/tests/coach-series-target.cjs
+          node demo2/tests/coach-extra-series.cjs
+      - run: npm install --prefix "$RUNNER_TEMP/level-qa" --no-audit --no-fund --no-save playwright@1.53.0
+      - run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          export NODE_PATH="$RUNNER_TEMP/level-qa/node_modules"
+          test -x "$CHROME_BIN"
+          node demo2/tests/coach-salle-levels-ch14-browser.cjs
+          node demo2/tests/coach-cancel-unstarted-workout-browser.cjs demo2

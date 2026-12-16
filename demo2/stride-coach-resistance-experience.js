@@ -17,7 +17,27 @@ function needsTechnique({declaration,attempts,station}) {
    Number.isFinite(z.kg)&&z.kg>=0);
  });
 }
-const api={needsTechnique};
+// Initial dose only. General fitness, sports frequency and sex are deliberately
+// not inputs. Verified material, baseline technique evidence and session intent
+// are resolved by the caller before it enters this pure policy.
+const supportedRepere=new Set(['press','row','leg','lat','shoulder','hip']);
+const coordinationRepere=new Set(['dbpress','barbench','dbshoulder','kbgoblet','kbdead']);
+function initialGymDose({key,base,experience,technique,eligible=false}) {
+ if(!eligible||technique!=='intro'||!['new','returning'].includes(experience)||
+    !Number.isInteger(base?.desired)||base.desired<1||!Number.isFinite(base.rest)||base.rest<0||
+    !['6–8','8–10','8–12'].includes(base.reps))return null;
+ const coordination=coordinationRepere.has(key);
+ if(!coordination&&!supportedRepere.has(key))return null;
+ // Familiarizing with a supported station doesn't alone force two sets.
+ // The existing time/volume checks and explicit series preference still rule.
+ const desired=coordination?Math.min(base.desired,2):base.desired;
+ const reps='8–10';
+ // Never pay for the learning pause by dropping another exercise or shortening
+ // the prescribed recovery. Only spend unallocated minutes after allocation.
+ const restIfRoom=coordination&&base.rest<120?120:base.rest;
+ return {desired,reps,restIfRoom};
+}
+const api={needsTechnique,initialGymDose};
 if(typeof module==="object"&&module.exports)module.exports=api;
 else root.OneStrideCoachResistanceExperience=api;
 
