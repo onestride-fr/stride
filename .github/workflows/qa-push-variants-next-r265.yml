@@ -1,0 +1,34 @@
+name: QA r265 wall push anchors and independent TRX variants
+on:
+  push:
+    branches: [coach/salle-ch15-push-anchors-r265]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [home-transition, home-transition-beginner, home-transition-three, home-transition-known, home-transition-partial, gym-push-restricted]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          FIXTURE: ${{ matrix.fixture }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          mkdir -p /tmp/stock
+          git archive aa755d1f867e1552e5397082cbdd9b6f91a4ae11 demo2 | tar -xf - -C /tmp/stock
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          COUNT=0
+          case "$FIXTURE" in home-wall|home-trx|gym-trx-only|gym-push-restricted) COUNT=2 ;; esac
+          .venv/bin/python ops/qa/push-variants-next-r265/matrix.py /tmp/stock/demo2 "$FIXTURE" "$COUNT" | tee /tmp/stock.jsonl
+          .venv/bin/python ops/qa/push-variants-next-r265/matrix.py demo2 "$FIXTURE" "$COUNT" | tee /tmp/candidate.jsonl
+          python3 ops/qa/push-variants-next-r265/compare.py "$FIXTURE"
