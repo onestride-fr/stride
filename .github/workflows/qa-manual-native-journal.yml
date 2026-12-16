@@ -1,7 +1,7 @@
-name: Demo QA manual reader and Journal
+name: Demo QA saved creation to native reader
 on:
   push:
-    branches: ['qa/run-demo-manual-native-resume']
+    branches: ['qa/run-demo-manual-creations']
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
           git show af235cff65c4ede24b1a5302103b99d21fe26baf:demo2/tests/experiments/custom-workout-blueprint/preview-manual.cjs > /tmp/preview-manual.cjs
           mkdir staged-manual
           git archive 579e04416de001b3c3502242945b136ffa95ed53 demo2 animation-lab | tar -xf - -C staged-manual
-          node demo2/tests/experiments/manual-reader-live/materialize.cjs staged-manual/demo2/index.html > /tmp/manual-stage.html
+          node demo2/tests/experiments/manual-reader-live/materialize.cjs staged-manual/demo2/index.html /tmp/preview-manual.cjs > /tmp/manual-stage.html
           mv /tmp/manual-stage.html staged-manual/demo2/index.html
           python3 ops/build-stride-demo-catalogue.py staged-manual/demo2
           python3 ops/build-stride-lab-cards.py staged-manual/demo2 staged-manual/animation-lab
