@@ -55,6 +55,8 @@ jobs:
               global s
               assert s.count(old)==1, old
               s=s.replace(old,new)
+          edit("        page=browser.new_page(viewport=", "        ctx=browser.new_context(viewport=")
+          edit("        cdp=page.context.new_cdp_session(page)", "        page=ctx.new_page()\n        cdp=page.context.new_cdp_session(page)")
           edit("        cdp=page.context.new_cdp_session(page)",
                "        witness=page.context.new_page()\n        cdp=page.context.new_cdp_session(page)")
           edit("            # Verify cache contains the exact required JS, not just the shell.",
