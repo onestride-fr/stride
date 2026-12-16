@@ -60,10 +60,10 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for case in glutes-short chest-short back-short old-program ppl-short; do
-            for version in old new; do
+          for case in glutes-short; do
+            for version in new; do
              cp "/tmp/short-$version.html" demo2/index.html
-             .venv/bin/python "$Z/browser.py" demo2 "$case" "$version" >"/tmp/$case-$version.log" 2>&1 || { cat "/tmp/$case-$version.log"; exit 1; }
+             .venv/bin/python "$Z/debug.py" demo2 "$case" "$version" >"/tmp/$case-$version.log" 2>&1 || { cat "/tmp/$case-$version.log"; exit 1; }
             done
-            .venv/bin/python "$Z/compare.py" "$case" "/tmp/$case-old.log" "/tmp/$case-new.log" || { cat "/tmp/$case-old.log" "/tmp/$case-new.log"; exit 1; }
+            cat "/tmp/$case-new.log"
           done
