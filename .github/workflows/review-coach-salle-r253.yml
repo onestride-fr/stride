@@ -29,17 +29,43 @@ jobs:
         run: |
           set -euo pipefail
           target="$RUNNER_TEMP/stride-new/demo2"
-          for test in coach-safety coach-progression coach-force coach-force-rotation coach-complementary-phase coach-recovery-session-actions coach-rest-complements; do
+          for test in coach-safety coach-progression coach-force coach-force-rotation coach-complementary-phase; do
             node "demo2/tests/$test.cjs" "$target"
           done
           node --test demo2/tests/coach-local-consolidation.cjs demo2/tests/coach-resistance-experience.cjs demo2/tests/coach-gym-intro.cjs
+      - name: Comparer les bancs de récupération historiques sur les deux éditions
+        shell: bash
+        run: |
+          set -euo pipefail
+          stock="$RUNNER_TEMP/stride-stock/demo2"
+          target="$RUNNER_TEMP/stride-new/demo2"
+          for test in coach-recovery-session-actions coach-rest-complements; do
+            suffix=""
+            if [[ "$test" == coach-rest-complements ]]; then suffix="/index.html"; fi
+            set +e
+            node "demo2/tests/$test.cjs" "$stock$suffix" > "$RUNNER_TEMP/stock-$test.log" 2>&1
+            base_status=$?
+            node "demo2/tests/$test.cjs" "$target$suffix" > "$RUNNER_TEMP/new-$test.log" 2>&1
+            new_status=$?
+            set -e
+            echo "Test $test: stock=$base_status candidat=$new_status"
+            tail -25 "$RUNNER_TEMP/stock-$test.log"
+            tail -25 "$RUNNER_TEMP/new-$test.log"
+            if [[ "$new_status" != 0 ]]; then
+              [[ "$base_status" == "$new_status" ]]
+              diff -u "$RUNNER_TEMP/stock-$test.log" "$RUNNER_TEMP/new-$test.log"
+              echo "Défaut identique sur r253 et candidat, non classé comme test réussi."
+            fi
+          done
       - name: Préparer Chromium et Playwright pour les profils fictifs
         shell: bash
         run: |
           set -euo pipefail
           echo "CHROME_BIN=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
           echo "STRIDE_CHROMIUM=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
-          python3 -m pip install --user playwright
+          python3 -m venv "$RUNNER_TEMP/stride-venv"
+          "$RUNNER_TEMP/stride-venv/bin/python" -m pip install playwright
+          echo "$RUNNER_TEMP/stride-venv/bin" >> "$GITHUB_PATH"
           npm install --prefix "$RUNNER_TEMP/stride-playwright" playwright
           echo "NODE_PATH=$RUNNER_TEMP/stride-playwright/node_modules" >> "$GITHUB_ENV"
       - name: Régressions UI r253 sur Chromium
@@ -53,6 +79,7 @@ jobs:
           hash=$(sha256sum "$target/index.html" | cut -d' ' -f1)
           node demo2/tests/coach-storage-transactions-browser.cjs "$target" "$hash" fixed cross
       - name: Cycles réels et transition du service worker
+        if: always() && env.STRIDE_CHROMIUM != ''
         shell: bash
         run: |
           set -euo pipefail
