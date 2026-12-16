@@ -1,0 +1,29 @@
+name: Coach Salle CH13 constrained cycle strategies
+on:
+  push:
+    branches: [coach/salle-ch13-short-cycle-priorities-r265]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Restore exact app and run native fixtures
+        run: |
+          cp demo2/index.html /tmp/exact.html
+          cp demo2/sw.js /tmp/exact-sw.js
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          mv /tmp/exact.html demo2/index.html
+          mv /tmp/exact-sw.js demo2/sw.js
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          F=ops/qa/salle-strategy-constrained-r265/matrix.py
+          for case in dual5 dual5-long dual3 dual2 dual2-anchors glute3 glute3-lowerfocus; do
+            .venv/bin/python "$F" demo2 "$case" 2
+          done
