@@ -98,7 +98,10 @@ try:
       page.get_by_role('button',name='Recommencer la séance',exact=True).click()
       page.wait_for_function("d.active && !d.active.logs.length && d.active.i===0 && d.program.completed===0 && !d.history.length")
       assert page.evaluate("d.active.plan")==launched['plan']
-      page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
+      if page.evaluate("page")=="home":
+       page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
+      else:
+       assert page.evaluate("page")=="train"
    assert ident not in (3,8) or resumed
    assert page.evaluate('d.active.i===d.active.plan.length')
    page.locator('button[onclick="finish()"]').click()
