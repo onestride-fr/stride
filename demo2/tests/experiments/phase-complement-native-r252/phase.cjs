@@ -28,7 +28,14 @@ function phaseComplement({week,cycleWeeks,slot,venue,baseline,anchors,history,el
  for(let i=1;i<baseline.length;i++){
    const old=baseline[i],m=old&&meta(old.k),choices=m&&families[m.family];
    if(!validRow(old)||!choices?.includes(old.k)||!variationFamilies.includes(m.family)||anchors.includes(old.k)||!eligible(old.k)||baseline.some((r,j)=>i!==j&&choices.includes(r?.k)))continue;
-   const before=prior[0].rows.find(r=>choices.includes(r?.k)&&r.prescribed===true);
+   const witnessFor=e=>e.rows.find(r=>choices.includes(r?.k)&&r.prescribed===true);
+   let before=witnessFor(prior[0]);
+   // One genuinely completed session can omit an accessory. Keep that fact
+   // separate from an incomplete attempt, and look back by at most one slot.
+   if(!before){
+     const earlier=history.filter(h=>h?.week===block-2&&h.slot===slot&&h.venue===venue);
+     if(earlier.length===1&&witnessed(earlier[0]))before=witnessFor(earlier[0]);
+   }
    if(!before||before.complete!==true||!Number.isInteger(before.actualSets)||!Number.isInteger(before.expectedSets)||before.actualSets!==before.expectedSets||before.expectedSets<2||before.expectedSets>4)continue;
    const inBlock=continued[0]?.rows.find(r=>choices.includes(r?.k)&&r.prescribed===true)?.k;
    const ordered=week===block?choices.filter(k=>k!==before.k):[inBlock];

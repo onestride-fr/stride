@@ -17,5 +17,8 @@ for base,test in zip(a,b):
  assert [y if k==x else k for k in base['plan']]==test['plan']
  assert {(y if k==x else k):v for k,v in base['details'].items()}==test['details']
  affected.append(test['n'])
+c=read('missing')
+assert all((x['plan'],x['details'])==(z['plan'],z['details']) for x,z in zip(a,c))
+assert affected==[8],(affected,b[7])
 assert b[7]['phase'] and b[7]['phase']['week']==3 and b[7]['phase']['kind']=='upperA', b[7]
-print(json.dumps({'closures':len(a)+len(b),'affected':affected,'week3':b[7]['phase']}))
+print(json.dumps({'closures':len(a)+len(b)+len(c),'affected':affected,'week3':b[7]['phase']}))

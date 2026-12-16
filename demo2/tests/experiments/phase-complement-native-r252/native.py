@@ -67,9 +67,11 @@ with sync_playwright() as p:
   page.wait_for_function('!d.active')
   return empty_value
  for i in range(8):
-  page.evaluate('opt=>{window.qaPhaseVariant=opt;window.qaPhaseProof=null}',gear=='variant')
+  page.evaluate('opt=>{window.qaPhaseVariant=opt;window.qaPhaseProof=null}',gear in ('variant','missing'))
   day=i//3*7+[0,2,4][i%3]-(1 if i==4 and gear=='advance' else 0)
   page.clock.set_fixed_time(t0+timedelta(days=day))
+  if gear=='missing' and i==7:
+   page.evaluate("()=>{const g=gyms[d.gym];g.present=g.present.filter(k=>k!=='cablefly');g.absent.push('cablefly')}")
   before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
   page.evaluate("show('journey')")
   page.locator('button[onclick="strideUpcomingSession()"]').click()
@@ -85,6 +87,8 @@ with sync_playwright() as p:
   page.wait_for_function('!!d.active')
   seen=page.evaluate("()=>({plan:d.active.plan,details:d.active.prescription})")
   assert desired['plan']==seen['plan'] and desired['details']==seen['details'],(i+1,desired['plan'],seen['plan'])
+  if gear=='missing' and i==5:
+   assert 'cablefly' not in seen['plan']
   if phase and phase['decision'] and phase['week']==3:
    assert phase['decision']['to']=='cablefly' and 'cablefly' in seen['plan'] and 'pec' not in seen['plan']
    persisted=page.evaluate('JSON.stringify([d.program,d.history,d.active])')

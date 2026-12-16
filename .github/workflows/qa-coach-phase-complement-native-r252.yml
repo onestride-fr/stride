@@ -24,7 +24,7 @@ jobs:
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
           python3 -m pip install --disable-pip-version-check playwright==1.53.0
-          for mode in stock variant; do
+          for mode in stock variant missing; do
             STRIDE_CHROMIUM="$(command -v google-chrome)" python3 "$D/native.py" demo2 glutes "$mode" "${{ matrix.duration }}" >"$mode.log" 2>&1 || { tail -30 "$mode.log"; exit 1; }
             cat "$mode.log"
           done
