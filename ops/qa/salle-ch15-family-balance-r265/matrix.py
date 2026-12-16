@@ -17,7 +17,7 @@ keys={
  'leg2':('beginner','legs',['balanced'],2,[1,4],35,''),
  'balanced4':('regular','balanced',[],4,[1,2,4,6],60,''),
  'arms3':('regular','arms',['legs'],3,[1,3,5],60,''),
- 'push3':('advanced','upper',[],3,[1,3,5],90,'ppl'),
+ 'push3':('advanced','muscle',[],3,[1,3,5],90,'ppl'),
 }
 level,focus,secondary,freq,days,lt,layout=keys[variant]
 offsets=sorted((d+6)%7 for d in days)
