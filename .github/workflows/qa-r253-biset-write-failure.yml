@@ -100,4 +100,22 @@ jobs:
           '''.replace('\\'+chr(96),chr(96))+s[end:]
           p.write_text(s)
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('kit/r239-safety-transform.py')
+          p.open('a').write("""
+          change('pair-controller',
+           (" let changePending=false;",''' let changePending=false,pendingSafetyStop=null;
+           const reportedHealthHold=healthHold;
+           const safetyIdentity=a=>a&&JSON.stringify([a.start,a.programId,a.sessionNumber,a.coachPair?.state?.workoutId||String(a.coachPairReview?.id||'').replace(/:[0-9]+:review$/,'')]);
+           const pendingFor=a=>pendingSafetyStop&&pendingSafetyStop.identity===safetyIdentity(a)?pendingSafetyStop:null;
+           healthHold=a=>!!pendingFor(a)||reportedHealthHold(a);'''),
+           ("   if(!screen?.ticket||screen.ticket!==ticket)return rejected('stale_view');",'''   if(!screen?.ticket||screen.ticket!==ticket)return rejected('stale_view');
+             const pending=pendingFor(active);
+             if(pending&&['stop','pain','unusual_symptom'].includes(event.type))event={...event,type:pending.type};
+             if(['pain','unusual_symptom'].includes(event.type))pendingSafetyStop={identity:safetyIdentity(active),type:event.type};'''),
+           ("   return {ok:true,action,view:describe(next,now)};",'''   if(action==='stop'&&pendingFor(active))pendingSafetyStop=null;
+             return {ok:true,action,view:describe(next,now)};''"))
+          """)
+          PY
           python3 ops/qa/r253-biset-writer/run.py kit stock/demo2 "$(command -v google-chrome)" health
