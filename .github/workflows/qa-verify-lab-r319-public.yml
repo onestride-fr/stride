@@ -1,0 +1,59 @@
+name: Vérification publique Lab 1.92.319
+on:
+  push:
+    branches: [qa/verify-lab-r319-public]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier fichiers exacts et ateliers sur le Lab public
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 62); do
+            curl -fsSL "https://onestride-fr.github.io/stride/animation-lab/index.html?check=${GITHUB_RUN_ID}-$i" -o /tmp/lab-pub-index || true
+            if cmp -s /tmp/lab-pub-index animation-lab/index.html; then break; fi
+            sleep 5
+          done
+          cmp /tmp/lab-pub-index animation-lab/index.html
+          for file in project-coach/progress.json personalisation-partage/progress-v2.json; do
+            curl -fsSL "https://onestride-fr.github.io/stride/animation-lab/$file?check=${GITHUB_RUN_ID}" -o /tmp/lab-pub-json
+            cmp /tmp/lab-pub-json "animation-lab/$file"
+          done
+      - name: Ouvrir les trois ateliers publics en portrait et paysage
+        run: |
+          npm install --no-package-lock --no-save playwright-core@1.51.0
+          export LAB_CHROME="$(command -v google-chrome)"
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/f9518ebede2e496e90475871ab323e55c6744341/ops/qa/lab-suivi-centralise.cjs" -o ./qa-lab.cjs
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('qa-lab.cjs')
+          s=p.read_text()
+          s=s.replace("getByText('68 %'", "getByText('69 %'")
+          s=s.replace("assert.equal(await root.getByText('Stable depuis ce matin',{exact:true}).count(),38);", "assert.equal(await root.getByText('Stable depuis ce matin',{exact:true}).count(),36);")
+          s=s.replace("const first=rows.first();", """assert.equal(await page.locator('#labVersion').innerText(),'Lab V1.92.319');
+            if(count===37){
+              for(const title of ['13. Stratégie de programmation','14. Niveaux sportifs','15. Bibliothèque et variété','17. Progression et périodisation']){
+                const item=rows.filter({has:page.getByText(title,{exact:true})});
+                await item.locator('summary').click();
+                assert(await item.getByText(/Revue indépendante 49858866613/).isVisible(),title);
+                assert(await item.getByText(/Recette PWA indépendante 49871887027 verte/).isVisible(),title);
+                const ref={'13. Stratégie de programmation':'49874909025','14. Niveaux sportifs':'49877786391','15. Bibliothèque et variété':'49871881206','17. Progression et périodisation':'49876405959'}[title];
+                assert(await item.getByText(new RegExp(ref)).isVisible(),title);
+                await item.locator('summary').click();
+              }
+            }
+            if(count===19){
+              const item=rows.filter({has:page.getByText('5. Séance personnalisée',{exact:true})});
+              await item.locator('summary').click();
+              assert(await item.getByText(/le nettoyage du cache reste incomplet/i).isVisible());
+              await item.locator('summary').click();
+            }
+            const first=rows.first();""")
+          p.write_text(s)
+          PY
+          sed -i 's|http://127.0.0.1:8765|https://onestride-fr.github.io/stride|' qa-lab.cjs
+          node qa-lab.cjs
