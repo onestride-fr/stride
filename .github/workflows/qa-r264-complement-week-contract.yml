@@ -51,8 +51,9 @@ jobs:
           s=s.replace(" page=ctx.new_page()", " ctx.add_init_script(\"window.THIN='\"+os.environ.get('THIN','stock')+\"'\")\n page=ctx.new_page()")
           s=s.replace("  if i in (4,7,10):print", "  if i in (4,7,10):print(json.dumps({'nextReserve':page.evaluate('window.qaFutureReserve||null'),'at':i+1},ensure_ascii=False),flush=True)\n  if i in (4,7,10):print")
           old="  desired=page.evaluate('n=>strideRouteProgramAt(d.program,d.program.completed,n)',lt)"
-          assert s.count(old)==1
-          s=s.replace(old,"""  desired=page.evaluate('''() => {
+          assert s.count("\n"+old+"\n")==1
+          s=s.replace("\n"+old+"\n","""
+            desired=page.evaluate('''() => {
              const { program:p }=d, target=strideRouteTarget();
              const advised=strideRouteProgramAt(p,p.completed,target);
              const usual=strideQaOrdinaryChoice(advised,target,p);
@@ -60,11 +61,12 @@ jobs:
             }''')
             labels=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
             shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()
-            assert labels==shown,(i+1,'unexpected displayed preview',labels,shown)""")
+            assert labels==shown,(i+1,'unexpected displayed preview',labels,shown)"""+"\n",1)
           compile(s,'neutral.py','exec');Path('neutral.py').write_text(s)
           PY
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          node "$Z/contract-r264.cjs"
           node "$Z/stage-intrawweek-pairs.cjs" demo2/index.html
           sha256sum demo2/index.html demo2/sw.js
           test -s demo2/exercise-art/viren-v1/emerald-seatedcalf-r3.webp

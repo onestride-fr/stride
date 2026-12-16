@@ -20,7 +20,7 @@ function coachPrescription(mins,p,now=Date.now(),opts={}){
  const prior=recordedSessions().find(x=>x.programId===p.id&&x.gym===gymName()&&x.sessionNumber===p.completed-(p.frequency-2)&&
  x.closureKind==='finished'&&x.end<now&&x.end>=now-6*864e5&&!x.supplemental&&!x.once&&!x.isSharedWorkout&&
  !x.resumeEvents?.length&&!strideHistoryHealthSignal(x)&&x.originalPlan?.includes(from)&&
- Array.isArray(x.logs)&&x.logs.filter(z=>z.k===from&&z.gym===gymName()&&strideSeriesLogged(z)&&['normal','easy'].includes(z.feel)).length>=dose?.sets&&
+ Array.isArray(x.logs)&&new Set(x.logs.filter(z=>z.k===from&&z.gym===gymName()&&z.status==='complete'&&strideSeriesLogged(z)&&['normal','easy'].includes(z.feel)&&Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=dose?.sets).map(z=>z.setNumber)).size===dose?.sets&&
  anchors.every(key=>x.originalPlan.includes(key)&&x.logs.some(z=>z.k===key&&z.gym===gymName()&&strideSeriesLogged(z))));
  const avatarArt=strideTheme(d.theme)==='green'&&stridePowerCharacter()==='male'&&window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290?.['emerald-h']?.entries?.[to];
  const report={n:p.completed+1,from,to,prior:!!prior,material:!!(exercisePresent(from)&&exercisePresent(to)&&safeAvailable(from)&&safeAvailable(to)),
