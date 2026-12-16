@@ -51,6 +51,12 @@ with tempfile.TemporaryDirectory() as tmp:
     for edition,status in [('original','Validé'),('revised','À vérifier')]:
      url=f'{uri}/{edition}/animation-lab/?atelier=images'
      pg.goto(url,wait_until='domcontentloaded')
+     expect(pg.locator('#lab-tab-images')).to_have_attribute('aria-selected','true')
+     pg.get_by_role('button',name='Choisir',exact=True).click()
+     pg.locator('[data-pick=avatar]').select_option('sapphire-h')
+     pg.locator('[data-pick=move]').select_option('stepup')
+     pg.get_by_role('button',name='Voir l’exercice',exact=True).click()
+
      expect(pg.locator('[data-part=detail] h3')).to_contain_text(re.compile('step',re.I))
      expect(pg.locator('[data-pick=avatar]')).to_have_value('sapphire-h')
      expect(pg.locator('[data-part=detail] small[data-action]')).to_have_text(status)
