@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [glute3, glute3-advanced, leg2, balanced4, arms3, push3]
+        case: [box-press-presumed, box-short, box-presumed, box-knee-restricted]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:

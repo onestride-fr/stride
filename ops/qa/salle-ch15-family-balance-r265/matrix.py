@@ -7,6 +7,11 @@ root=Path(sys.argv[1]).resolve()
 variant=sys.argv[2]
 waves=int(sys.argv[3])
 keys={
+ 'box-press-presumed':('advanced','glutes',['upper'],3,[1,3,5],90,''),
+ 'box-short':('advanced','glutes',['upper'],3,[1,3,5],45,''),
+ 'box-presumed':('advanced','glutes',['upper'],3,[1,3,5],90,''),
+ 'box-knee-restricted':('advanced','glutes',['upper'],3,[1,3,5],90,''),
+
  'glute3':('regular','glutes',['upper'],3,[1,3,5],60,''),
  'glute3-advanced':('advanced','glutes',['upper'],3,[1,3,5],90,''),
  'leg2':('beginner','legs',['balanced'],2,[1,4],35,''),
@@ -40,6 +45,12 @@ with sync_playwright() as p:
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box','eq_bench','eq_dumbbells','facepull','rear','lowrow','highrow','dbrow','pullover','straightpull','dblateral','rear','cablecurl','hammercurl','neutralpulldown'],absent:[]}};
 
  gyms[gym].present.push('assisted','assistpull','assistdip','eq_box','box','stepup','standingham','seatedcalf','cablekick','wallpress','dbshoulder','eq_highpulley','eq_straightbar','overheadtri','facepull','trxpress','eq_trx','backext','kbgoblet','eq_doublepulley','eq_lowpulley','eq_handle');
+ if(variant.startsWith('box-')){
+  const inv=gyms[gym];
+  inv.absent=['hack','belt','smithsquat','kbgoblet','dbsquat','strideSquat'];
+  inv.present=inv.present.filter(k=>k!=='leg'&&!inv.absent.includes(k));
+  if(variant==='box-presumed')inv.present=inv.present.filter(k=>!['eq_box','box','stepup'].includes(k));
+ }
  show('home');save();goalEditor(true);
  }""",{'focus':focus,'secondary':secondary,'lt':lt,'days':days,'freq':freq,'level':level,'variant':variant})
  day_names={1:'lundi',2:'mardi',3:'mercredi',4:'jeudi',5:'vendredi',6:'samedi',0:'dimanche'}
@@ -55,8 +66,8 @@ with sync_playwright() as p:
  remove=page.get_by_role('button',name='Retirer cet objectif')
  while remove.count():remove.first.click()
  for goal in secondary:page.locator('#secondaryPicker').select_option(goal)
- if variant=='gym-push-restricted':
-  restriction=page.locator('#movement_push')
+ if variant=='box-knee-restricted':
+  restriction=page.locator('#movement_knee')
   restriction.evaluate("""e=>{for(let x=e.parentElement;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;}""")
   restriction.check()
  def choose_layout(value):
