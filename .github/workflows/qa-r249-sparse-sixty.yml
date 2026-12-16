@@ -1,0 +1,60 @@
+name: Programme Salle r249 sparse sixty QA
+on:
+  push:
+    branches: [coach/qa-r249-sparse-sixty-program]
+permissions: {}
+jobs:
+  local-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Reproduce one-exercise programmes on exact source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA}" -o snapshot.tgz
+          tar -xzf snapshot.tgz --strip-components=1 -C code
+          cd code
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/d54c5096c6a8d47daaaa0131a50dbc1f3358be21/demo2/tests/experiments/coach-joint-week-r241/native.py" -o native.py
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('native.py').read_text()
+          s=s.replace("lt=30 if focus in ('glutes','balanced') else 45","lt=60")
+          a=" for i in range(3 if focus=='glutes' else 6):"
+          s=s.replace(a,""" page.evaluate('''gear=>{
+           const gym=gymName(),p=d.program,at=Date.now()-3*86400000;
+           if(gear==='thin')gyms[gym]={present:['bike','press'],absent:Object.keys(E).filter(k=>!['bike','press'].includes(k))};
+           if(gear==='restriction')d.painExcluded=Object.keys(E).filter(k=>!['bike','press'].includes(k));
+           if(gear==='saturated'){
+            const logs=[];
+            for(const k of ['lat','row','shoulder','curl','tri','leg','hip','ham','pal','calf']){
+             const m=muscleFor(k),n=Math.max(0,goalCap(p,m));
+             for(let i=0;i<n;i++)logs.push({k,status:'complete',reps:10,setNumber:i+1,kg:20,gym,date:at+1000});
+            }
+            d.history=[{programId:'fiction-other',closureKind:'finished',start:at,end:at+2000,logs,gym}];
+           }
+           if(gear==='cold')d.strideResistanceExperience='new';
+           if(gear==='moved')p.strideWeekdays=[2,4,6];
+          }''',gear)
+          for i in range(1):""")
+          s=s.replace("  proof=page.evaluate(\"\"\"()=>({mark:", "  proof=page.evaluate(\"\"\"()=>({mark:")
+          s=s.replace("  cancelled=complete()","""  assert desired['plan']==seen['plan']
+             print(json.dumps({'sparse':gear,'kind':desired['kind'],'plan':seen['plan'],'details':seen['details'],'minutes':lt-desired['remaining'],'warnings':desired.get('warnings'),'remaining':desired['remaining'],'dialogs':dialogs,'active':page.evaluate('({mins:d.active.mins, planned:d.active.plannedMinutes})')},ensure_ascii=False),flush=True)
+             cancelled=complete()""")
+          s=s.replace("d.program.completed===d.history.length && d.history.at(-1).closureKind", "d.program.completed===1 && d.history.at(-1).closureKind")
+          s=s.replace("  page.wait_for_function('!!d.active')","""  try:page.wait_for_function('!!d.active',timeout=4000)
+             except Exception:
+              print(json.dumps({'sparse':gear,'blocked':True,'preview':desired,'dialogs':dialogs,'text':page.locator('#app').inner_text()[:500]},ensure_ascii=False),flush=True)
+              continue""")
+          compile(s,'sparse.py','exec');Path('sparse.py').write_text(s)
+          PY
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          sha256sum demo2/index.html demo2/sw.js
+          for gear in normal cold thin restriction saturated moved; do
+           STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py demo2 chest "$gear" >"$gear.log" 2>&1 || { tail -20 "$gear.log"; continue; }
+           grep -E 'sparse|naturalClosures' "$gear.log"
+          done
