@@ -44,13 +44,13 @@ jobs:
           s=s.replace("assert.equal(await root.getByText('Stable depuis ce matin',{exact:true}).count(),38);", "assert.equal(await root.getByText('Stable depuis ce matin',{exact:true}).count(),36);")
           s=s.replace("const first=rows.first();", """assert.equal(await page.locator('#labVersion').innerText(),'Lab V1.92.315');
             if(count===37){
-              const item=rows.filter({has:page.getByText('Bibliothèque et variété',{exact:true})});
+              const item=rows.filter({has:page.getByText('15. Bibliothèque et variété',{exact:true})});
               await item.locator('summary').click();
               assert(await item.getByText(/quatre substitutions d.accessoires à dose constante/i).isVisible());
               await item.locator('summary').click();
             }
             if(count===19){
-              const item=rows.filter({has:page.getByText('Séance personnalisée',{exact:true})});
+              const item=rows.filter({has:page.getByText('5. Séance personnalisée',{exact:true})});
               await item.locator('summary').click();
               assert(await item.getByText(/le nettoyage du cache reste incomplet/i).isVisible());
               await item.locator('summary').click();
