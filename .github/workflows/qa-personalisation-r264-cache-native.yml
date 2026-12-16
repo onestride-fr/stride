@@ -1,0 +1,106 @@
+name: QA Personalisation r264 offline rollback
+on:
+  push:
+    branches: [qa/personalisation-r264-cache-native]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install browser driver
+        run: python3 -m pip install playwright==1.51.0
+      - name: Check two offline rollbacks using real Chrome and exact service workers
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pair in stock:2ceaec81371b31f7b72d1723ccc8402298e7d180 candidate:f2beffaeba611729aacae76fcdf5a8acbc2a9d12; do
+            stage=${pair%:*}; sha=${pair#*:}; mkdir "$stage"
+            for file in sw.js index.html; do
+              curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$sha/demo2/$file" -o "$stage/$file"
+            done
+          done
+          curl -fsSL 'https://raw.githubusercontent.com/onestride-fr/stride/f2beffaeba611729aacae76fcdf5a8acbc2a9d12/demo2/onestride-creations.js' -o candidate/onestride-creations.js
+          test "$(git hash-object stock/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
+          test "$(git hash-object stock/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
+          git hash-object candidate/sw.js candidate/index.html candidate/onestride-creations.js
+          python3 -u - <<'PY'
+          from hashlib import sha256
+          from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+          from threading import Thread
+          from urllib.parse import urlsplit
+          from shutil import which
+          from playwright.sync_api import sync_playwright
+          mode = 'stock'
+          isolated = False
+          original = b'coach-demo2-v1.0.211-r264'
+          separate = original + b'-personalisation-qa'
+          stages = {tag:{p.name:p.read_bytes() for p in Path(tag).iterdir()} for tag in ('stock','candidate')}
+          assert stages['stock']['sw.js'] != stages['candidate']['sw.js']
+          for tag in stages:
+              assert b"const C='" + original + b"'" in stages[tag]['sw.js']
+          intro = b'<meta charset=utf-8><title>Local cache probe</title><script>window.changes=0;navigator.serviceWorker.addEventListener("controllerchange",()=>++window.changes);</script>'
+          class Local(BaseHTTPRequestHandler):
+              def log_message(self, *args): pass
+              def do_GET(self):
+                  file = urlsplit(self.path).path.removeprefix('/demo2/')
+                  if file == 'probe':
+                      content, kind, status = intro, 'text/html', 200
+                  elif file == 'onestride-creations.js' and mode == 'stock':
+                      content, kind, status = b'not on stock', 'text/plain', 404
+                  elif file in ('sw.js','index.html','onestride-creations.js'):
+                      content = stages[mode][file]
+                      kind, status = ('text/html' if file.endswith('.html') else 'application/javascript'), 200
+                      if file == 'sw.js' and mode == 'candidate' and isolated:
+                          content = content.replace(original,separate,1)
+                  else:
+                      # Deterministic fixtures only for unrelated install dependencies.
+                      content, kind, status = b'fixture', 'text/plain', 200
+                  self.send_response(status)
+                  self.send_header('Cache-Control','no-store')
+                  self.send_header('Content-Type', kind)
+                  self.send_header('Content-Length',str(len(content)))
+                  self.end_headers()
+                  self.wfile.write(content)
+          http = ThreadingHTTPServer(('127.0.0.1',0),Local)
+          Thread(target=http.serve_forever,daemon=True).start()
+          def digest(tag, file):
+              return sha256(stages[tag][file]).hexdigest()
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(executable_path=which('google-chrome'), args=['--no-sandbox'])
+              for isolated in (False,True):
+                  mode = 'stock'
+                  ctx = browser.new_context()
+                  page = ctx.new_page()
+                  page.goto(f'http://127.0.0.1:{http.server_port}/demo2/probe')
+                  page.evaluate("async ()=>{window.reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
+                  page.wait_for_function("navigator.serviceWorker.controller && window.changes === 1")
+                  def update(to, count):
+                      global mode
+                      mode = to
+                      page.evaluate("async ()=>{window.previous=navigator.serviceWorker.controller;await window.reg.update()}")
+                      page.wait_for_function("([n])=>window.changes===n&&navigator.serviceWorker.controller!==window.previous&&window.previous.state==='redundant'",arg=[count],timeout=15000)
+                  def fetch_hash(resource):
+                      return page.evaluate("""async r=>{try {const x=await fetch(r);if (!x.ok) return 'HTTP '+x.status;return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await x.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');} catch(e){return 'offline-miss'}}""",resource)
+                  ctx.set_offline(True)
+                  assert fetch_hash('index.html')==digest('stock','index.html')
+                  assert fetch_hash('onestride-creations.js')=='offline-miss'
+                  ctx.set_offline(False)
+                  update('candidate', 2)
+                  ctx.set_offline(True)
+                  assert fetch_hash('index.html')==digest('candidate','index.html')
+                  assert fetch_hash('onestride-creations.js')==digest('candidate','onestride-creations.js')
+                  ctx.set_offline(False)
+                  update('stock',3)
+                  assert fetch_hash('onestride-creations.js')=='HTTP 404'
+                  ctx.set_offline(True)
+                  assert fetch_hash('index.html')==digest('stock','index.html')
+                  got = fetch_hash('onestride-creations.js')
+                  assert got==('offline-miss' if isolated else digest('candidate','onestride-creations.js')),got
+                  assert page.evaluate('async ()=>await caches.keys()') == [original.decode()]
+                  print(f'PASS stock -> candidate -> stock, isolated QA variant={isolated}: stock HTML offline exact; residual candidate module={got != "offline-miss"}')
+                  ctx.close()
+              browser.close()
+          PY
