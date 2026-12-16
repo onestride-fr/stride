@@ -2465,6 +2465,22 @@ function equivalents(k,exclude=[]){
  .sort((a,b)=>Number(exercisePresent(b))-Number(exercisePresent(a)));
 }
 const strideConfirmedStationChoices={lat:['cablelatbar'],ham:['lyingham'],row:['lowrow'],curl:['preacher']};
+// The High Row is a supported, bilateral horizontal pull in the active catalogue.
+// It can stand in for an unconfirmed Seated Row, not for a vertical pull or a known anchor.
+function strideConfirmedHighRowAlternative(template,out){
+ const venue=gymName(),inventory=gyms[venue],key='highrow';
+ if(!d.strideGymConfirmed||d.active||inventory?.archived||strideJunior()||!(strideAge()>=18)||
+    !['regular','advanced'].includes(d.level)||d.strideResistanceExperience!=='familiar'||
+    !coachScreenAllows(d.coachScreen)||strideRecentHealthSignal(Date.now())||
+    !inventory?.present?.includes(key)||inventory.absent?.includes(key)||!safeAvailable(key)||
+    !strideMannequinEntry(key)?.images?.length||
+    template.some(k=>k!=='row'&&movementPatterns[k]==='pullH')||
+    out.some(k=>movementPatterns[k]==='pullH')||
+    !((template.includes('lat')&&['lat','cablelatbar'].some(k=>exercisePresent(k)&&safeAvailable(k)))||
+      template.includes('cablelatbar')&&exercisePresent('cablelatbar')&&safeAvailable('cablelatbar'))||
+    movementPatterns[key]!==movementPatterns.row||JSON.stringify(muscleCredits(key))!==JSON.stringify(muscleCredits('row')))return '';
+ return key;
+}
 function strideConfirmedStationAlternative(k,template,out){
  const alternatives=strideConfirmedStationChoices[k];
  if(!alternatives||strideAtHome()||strideJunior()||exercisePresent(k))return '';
@@ -2473,7 +2489,8 @@ function strideConfirmedStationAlternative(k,template,out){
  // Do not borrow the recorded load across two stations or change a stable repère on a presumption.
  if(logs)return '';
  return alternatives.find(x=>!template.includes(x)&&!out.includes(x)&&exercisePresent(x)&&safeAvailable(x)&&
-  movementPatterns[x]===movementPatterns[k]&&muscleFor(x)===muscleFor(k))||'';
+  movementPatterns[x]===movementPatterns[k]&&muscleFor(x)===muscleFor(k))||
+  (k==='row'?strideConfirmedHighRowAlternative(template,out):'');
 }
 function resolveGymTemplate(template){
  const out=[];
