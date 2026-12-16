@@ -27,7 +27,7 @@ const server=http.createServer((req,res)=>{
    d={name:'Profil fictif',active:null,history:[old],health:[],photos:[],settings:{},lastDuration:35,goal:95,theme:'green',powerCharacter:'male',level:'regular',
     birthDate:'1990-01-01',gym,strideGymConfirmed:true,strideGoalsConfirmed:true,coachScreen:'none',coachLevel:2,
     strideHomeGear:{items:['mat'],details:{}},program:{id:'main',name:'Programme témoin',focus:'balanced',secondary:[],frequency:3,weeks:5,completed:4,total:15,started:now-86400000*9,sessions:[],changes:[],gym}};
-   profiles={current:owner,items:{[owner]:{name:d.name,data:d}}};gyms=salle?{[gym]:{present:['press'],absent:[]}}:{};gymQueue=[];
+   profiles={current:owner,items:{[owner]:{name:d.name,data:d}}};gyms=salle?{[gym]:{present:['press','plank','eq_mat'],absent:[]}}:{};gymQueue=[];
    localStorage.setItem(profileKey,JSON.stringify(profiles));localStorage.setItem(gymKey,JSON.stringify(gyms));
    const args={owner,revision:1,modelId:'modele',venue:{id:salle?'gym':'home',ref:gym,selectable:true},active:null,adult:true,safetyClear:true,
     catalogue:{plank:{native:'hold'},[lift]:{native:'reps'}},eligible:strideManualQaSafe,
@@ -42,7 +42,7 @@ const server=http.createServer((req,res)=>{
    const writer=Storage.prototype.setItem;window.qaManualQuota=false;
    Storage.prototype.setItem=function(k,v){if(window.qaManualQuota&&this===localStorage&&k===profileKey)throw new DOMException('Quota fictif','QuotaExceededError');return writer.call(this,k,v);};
    window.qaManualBaseline={old,program:structuredClone(d.program),coachLevel:d.coachLevel};
-   return {...preview,proof:{old,program:structuredClone(d.program),coachLevel:d.coachLevel}};
+   return {...preview,eligible:[lift,'plank'].map(k=>[k,safeAvailable(k),strideManualQaSafe(k,gym),equipmentDeps[k],exercisePresent(k)]),proof:{old,program:structuredClone(d.program),coachLevel:d.coachLevel}};
   },{source:sources,salle,lift});
   A(setup.admissible,JSON.stringify(setup));A.equal(setup.launchEnabled,false);
 
@@ -59,10 +59,10 @@ const server=http.createServer((req,res)=>{
   await cancelPreview.click();
   if(salle){
    await choose.click();
-   await p.evaluate(()=>{gyms[d.gym].present=[];});
+   await p.evaluate(()=>{gyms[d.gym].present=['plank','eq_mat'];});
    await conf.click();A.match(await status.innerText(),/matériel n’est pas disponible/);A.equal(await storage(),untouched);
    await cancelPreview.click();await choose.click();A.equal(await conf.count(),0);
-   await p.evaluate(()=>{gyms[d.gym].present=['press'];gyms[d.gym].absent=['press'];});
+   await p.evaluate(()=>{gyms[d.gym].present=['press','plank','eq_mat'];gyms[d.gym].absent=['press'];});
    await choose.click();A.equal(await conf.count(),0);A.match(await status.innerText(),/matériel/);A.equal(await storage(),untouched);
    await p.evaluate(()=>{gyms[d.gym].absent=[];});
   }
