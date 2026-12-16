@@ -10,7 +10,8 @@
   rear:['facepull'],
   curl:['hammercurl','cablecurl'],
   tri:['cablebartri'],
-  cablecrunch:['crunch']
+  cablecrunch:['crunch'],
+  calf:['seatedcalf']
  });
  const related=Object.freeze({
   fullA:['fullB'],fullB:['fullA'],upperA:['upperB'],upperB:['upperA'],
@@ -50,6 +51,8 @@
   for(const old of rows.slice(1)){
    if(!pairs[old.k]||old.sets<2||old.strideForceRole||old.strengthPhase||old.techniqueIntro||
       old.techniqueGuidance||old.techniqueHandoff||!pool.includes(old.k))continue;
+   const lowerAccessory=old.k==='calf';
+   if(lowerAccessory&&(kind!=='lowerB'||records.some(h=>h.sessionKind==='lowerB'&&h.sessionNumber>week&&h.sessionNumber<=index)))continue;
    const source=info(old.k);
    if(!source?.allowed||source.compound||source.timed||source.perSide)continue;
    // Either prove that the identical loading was performed in another slot
@@ -58,11 +61,13 @@
     const target=info(k);
     if(stockKeys.includes(k)||!target?.allowed||target.compound||target.timed||target.perSide||
       !target.media||!target.confirmed||source.pattern!==target.pattern||!equal(sorted(source.credits),sorted(target.credits)))continue;
-    const retained=oldSlot.length>0&&oldSlot.every(h=>h.originalPlan?.includes(k)&&!h.originalPlan.includes(old.k));
-    const lastMatches=oldSlot.filter(h=>h.sessionNumber===index+1-frequency);
+    const established=lowerAccessory?
+     records.filter(h=>h.sessionKind==='lowerB'&&Number.isInteger(h.sessionNumber)&&h.sessionNumber>0&&h.sessionNumber<=week):oldSlot;
+    const retained=established.length>0&&established.every(h=>h.originalPlan?.includes(k)&&!h.originalPlan.includes(old.k));
+    const lastMatches=established.filter(h=>lowerAccessory?h.sessionNumber>week-frequency:h.sessionNumber===index+1-frequency);
     const last=lastMatches.length===1?lastMatches[0]:null;
-    if(oldSlot.length&&(!retained||!local(last,index+1-frequency)||!completed(last,k,venue)))continue;
-    if(!retained&&!earlier.some(h=>completed(h,old.k,venue)&&!h.originalPlan.includes(k)))continue;
+    if(established.length&&(!retained||!local(last,last?.sessionNumber)||!completed(last,k,venue)))continue;
+    if((lowerAccessory||!retained)&&!earlier.some(h=>completed(h,old.k,venue)&&!h.originalPlan.includes(k)))continue;
     const alternate=allocate(old.k,k);
     const expected=stockKeys.map(x=>x===old.k?k:x);
     if(!Array.isArray(alternate)||!equal(alternate.map(x=>x.k),expected)||

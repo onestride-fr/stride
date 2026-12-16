@@ -1,4 +1,4 @@
-name: Ch15 Salle — lower coverage probe
+name: Ch15 Salle — lower accessory native QA
 on:
   push:
     branches: [coach/salle-library-ch15-lower-r264]
@@ -26,6 +26,8 @@ jobs:
         include:
           - {focus: legs, minutes: 90, equipment: confirmed}
           - {focus: glutes, minutes: 90, equipment: confirmed}
+          - {focus: glutes, minutes: 90, equipment: calf-absent}
+          - {focus: glutes, minutes: 90, equipment: calf-presumed}
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:
@@ -47,5 +49,10 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           F=demo2/tests/experiments/salle-variation-ch15
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          .venv/bin/python "$F/lower-native.py" demo2 "$FOCUS" 0 2 "$EQUIP" "$MINUTES" 4 | tee /tmp/lower.jsonl
-          python3 -c 'import json; d=[json.loads(l) for l in open("/tmp/lower.jsonl") if l.startswith("{\"session\":")]; print([(x["session"],x["kind"],{k:x["work"][k] for k in ("calf","seatedcalf","hip","ham","leg") if k in x["work"]}) for x in d]); assert len(d)==8'
+          git show ${GITHUB_SHA}:demo2/coach-salle-exercise-variation.js > /tmp/coach-new.js
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/f382ec426ad79aa8c50fcc0415ce90c76c415952/demo2/coach-salle-exercise-variation.js" -o demo2/coach-salle-exercise-variation.js
+          test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 99d8415ae6b20d1de39124f8b13709d6ac448247
+          .venv/bin/python "$F/lower-native.py" demo2 "$FOCUS" 0 2 "$EQUIP" "$MINUTES" 4 | tee /tmp/lower-stock.jsonl
+          cp /tmp/coach-new.js demo2/coach-salle-exercise-variation.js
+          .venv/bin/python "$F/lower-native.py" demo2 "$FOCUS" 1 2 "$EQUIP" "$MINUTES" 4 | tee /tmp/lower-candidate.jsonl
+          python3 "$F/lower-compare.py" /tmp/lower-stock.jsonl /tmp/lower-candidate.jsonl "$EQUIP"

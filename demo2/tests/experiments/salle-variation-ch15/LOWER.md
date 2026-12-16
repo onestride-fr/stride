@@ -1,0 +1,6 @@
+# Chapitre 15, deuxième lot : mollets, variante complémentaire Salle
+
+L’avant natif 49863701048 est distinct du précédent pilote sans effet à trois créneaux. En Régulier, Fessiers, 4 créneaux/90 minutes, les quatre séances jambes de deux semaines ont utilisé exclusivement mollets debout, trois séries à chaque fois, malgré un poste assis déclaré présent. La presse, le hip thrust et le leg curl y sont des repères actifs.
+Le changement dépend de cette exécution de mollets debout sur la première séance jambes de la même semaine, vérifiée poste, historique et séries, et ne peut concerner que la seconde séance jambes. L’assis reste en place sur son créneau au cycle suivant si l’exposition précédente était valable. Aucun transfert de charge, aucune modification de durée, de dose, de calendrier, des autres exercices ou d’une séance active. L'app utilise les deux entrées déjà actives de son catalogue, pas de nouveau visuel. Les autres plages de fréquence et de durée ne sont pas déclarées couvertes.
+
+Comparer le premier lot exact f382ec42 (pas r264 dépouillé d’autres variantes) à ce lot isolé. Comparaison réelle de deux semaines par variante avec reprise, absence et matériel présumé. N’interprète pas cette variation mécanique comme une preuve de gain sportif. Aucun effet public : branche seulement.

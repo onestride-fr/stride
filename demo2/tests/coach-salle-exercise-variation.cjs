@@ -57,4 +57,25 @@ for(const [name,mutate,wanted] of cases){
  if(decision){assert.notEqual(decision.rows,x.rows);assert.deepEqual(decision.rows.map(r=>({...r,k:r.k===wanted?'curl':r.k})),x.rows);}
  assert.equal(JSON.stringify(x),before,'immutable '+name);
 }
-console.log('PASS '+cases.length+' conservative exercise variety contracts');
+// The first lower slot keeps standing calf work; only a witnessed second
+// slot can use the seated variant. Never disturb the knee and hip stations.
+function lower(){
+ const x=fixture();x.kind='lowerB';x.index=3;x.frequency=4;
+ x.rows=['leg','hip','ham','calf'].map(row);x.pool=x.rows.map(r=>r.k);
+ x.allocate=(a,b)=>x.pool.map(k=>row(k===a?b:k));
+ const h=x.history[0];h.sessionKind='lowerA';h.originalPlan=['leg','hip','ham','calf'];
+ h.originalPrescription={calf:{sets:2}};h.logs=h.logs.map(z=>({...z,k:'calf'}));
+ x.info=k=>({allowed:true,confirmed:true,media:true,pattern:'calf',credits:{calves:1}});
+ return x;
+}
+assert.equal(select(lower()).key,'seatedcalf');
+const first=lower();first.kind='lowerA';first.history[0].sessionKind='lowerB';assert.equal(select(first),null);
+const skipped=lower();skipped.history[0].logs.pop();assert.equal(select(skipped),null);
+const rearranged=lower();rearranged.index=6;
+const h=rearranged.history[0], k='seatedcalf';
+rearranged.history.push({...h,sessionNumber:4,sessionKind:'lowerB',originalPlan:['leg','hip',k],originalPrescription:{[k]:{sets:2}},logs:h.logs.map(z=>({...z,k}))});
+rearranged.history.push({...h,sessionNumber:6});
+assert.equal(select(rearranged).key,k,'Retain by real role after a schedule change, not by position');
+rearranged.history.pop();
+assert.equal(select(rearranged),null,'No calf variation if standing work is not confirmed this week');
+console.log('PASS '+(cases.length+5)+' conservative exercise variety contracts');
