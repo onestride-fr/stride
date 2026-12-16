@@ -1,0 +1,47 @@
+name: QA r253 local biset writer
+on:
+  push:
+    branches: ['coach/qa-r253-biset-writer']
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [health, ordinary, mixed, busy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -eu -o pipefail
+          stock=83cf5fa25f8ee17d2749db8a1d8ac7fcc85d311f
+          base=af16be87f61580b8b76e198eac5611716db27264
+          safe=96309b74faf998feab7f6a891594e17299d41747
+          writer=f8124a5d8b1e647bff61d330d93af44ec5cc0aef
+          integrated=ff24569d1011373afffe6501efa6ca3f25231ddd
+          git fetch --no-tags --depth=1 origin "$stock" "$base" "$safe" "$writer" "$integrated"
+          mkdir stock kit
+          git archive "$stock" demo2 | tar -xf - -C stock
+          test "$(git hash-object stock/demo2/index.html)" = 6385dad4a49df86b965204da76610f79c33f8fd7
+          python3 ops/build-stride-demo-catalogue.py stock/demo2
+          sed -i 's/coach-demo2-/stride-demo-current-/g' stock/demo2/sw.js
+          sha256sum stock/demo2/{index.html,sw.js}
+          p=https://onestride-fr.github.io/stride/demo2
+          for f in index.html sw.js BUILD_REVISION VERSION; do
+            curl -fsS --retry 1 --max-time 12 "$p/$f?audit=$GITHUB_RUN_ID" -o "public-$f"
+            cmp "public-$f" "stock/demo2/$f"
+          done
+          d=demo2/tests/experiments/paired-series
+          git archive "$base" "$d" | tar -xf - -C kit --strip-components=4
+          for f in r239-replay.py r239-safety-transform.py native-safety-r239.txt; do git show "$safe:$d/$f" > "kit/$f"; done
+          for f in r240-classic-health-compat.py native-health-rollback-r240.txt; do git show "$writer:$d/$f" > "kit/$f"; done
+          git show "$integrated:$d/r240-integrated-bench.py" > kit/r240-integrated-bench.py
+          export STRIDE_PAIR_CDP_PORT=19995
+          python3 ops/qa/r253-biset-writer/run.py kit stock/demo2 "$(command -v google-chrome)" "${{ matrix.mode }}"
