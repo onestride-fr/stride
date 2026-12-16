@@ -75,14 +75,15 @@ s.setHeader('content-type',p.endsWith('.html')?'text/html':p.endsWith('.js')?'ap
  const protectedAttempt=await pg.evaluate(async()=>{const b=localStorage.getItem(profileKey);await strideRestartSessionNow();return b===localStorage.getItem(profileKey)&&d.active.logs.length===3});
  assert(protectedAttempt);
  // Follow the genuine fresh-start action on a separate disposable fixture.
- await pg.evaluate(()=>{
-  const a=d.active,start=Date.now();
+ const fresh=()=>pg.evaluate(()=>{
+  const start=Date.now();
   const plan=['press','row'],dose={sets:2,reps:'8–12',rest:75,minutes:6},prescription={press:dose,row:{...dose}};
   d.active={start,programId:d.program.id,sessionNumber:1,sessionKind:'fullA',gym:d.gym,mins:45,targetMinutes:45,
    i:0,s:0,rest:0,logs:[],plan,originalPlan:[...plan],prescription,originalPrescription:structuredClone(prescription)};
   save();show('train');
  });
- await pg.evaluate(()=>document.getElementById('optionsdialog').showModal());
+ await fresh();
+ await pg.getByRole('button',{name:'Options de la séance',exact:true}).click();
  const cancel=pg.getByRole('button',{name:'Annuler le démarrage de la séance',exact:true});
  const beforeCancel=await pg.evaluate(()=>localStorage.getItem(profileKey));
  await pg.evaluate(()=>window.qaFault=true);await cancel.click();
@@ -92,8 +93,29 @@ s.setHeader('content-type',p.endsWith('.html')?'text/html':p.endsWith('.js')?'ap
  await cancel.click();
  await nav();await pg.waitForFunction(()=>d.active===null);
  assert(await pg.evaluate(()=>d.history.length===0&&d.program.completed===0&&JSON.parse(localStorage.getItem(profileKey)).items.peer.data.marker==='unchanged'));
+ await fresh();
+ await pg.locator('#kg').fill('30');
+ await pg.locator('#reps').fill('8');
+ await pg.locator('#strideWorkSetAction').click();
+ await pg.getByRole('button',{name:'Reprendre maintenant',exact:true}).click();
+ const qBefore=await pg.evaluate(()=>{const set=Storage.prototype.setItem;
+ Storage.prototype.setItem=function(k,v){if(window.qaFault&&k===profileKey)throw new DOMException('QA quota','QuotaExceededError');return set.call(this,k,v);};
+ window.qaFault=true;return {raw:localStorage.getItem(profileKey),start:d.active.start};
+ });
+ await pg.getByRole('button',{name:'Options de la séance',exact:true}).click();
+ const restart=pg.getByRole('button',{name:'Recommencer la séance',exact:true});
+ await restart.click();
+ for(let i=0;i<50&&!dialogs.some(x=>x.text.includes('Redémarrage non enregistré'));i++)await pg.waitForTimeout(50);
+ assert(dialogs.some(x=>x.text.includes('Redémarrage non enregistré')));
+ assert(await pg.evaluate(raw=>localStorage.getItem(profileKey)===raw&&d.active.logs.length===1,qBefore.raw));
+ await pg.evaluate(()=>window.qaFault=false);
+ if(!await restart.isVisible())await pg.getByRole('button',{name:'Options de la séance',exact:true}).click();
+ await restart.click();
+ await pg.waitForFunction(start=>d.active.start>start&&d.active.logs.length===0,qBefore.start);
+ await nav();await pg.waitForFunction(()=>!!d.active);
+ assert(await pg.evaluate(start=>d.active.start>start&&d.active.logs.length===0&&d.history.length===0&&d.program.completed===0&&d.strideRestartedAttempts.length===1&&JSON.parse(localStorage.getItem(profileKey)).items.peer.data.marker==='unchanged',qBefore.start));
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({after,cross,result,restExtra:'27.5/28/29 exactly once after retry',resumedRestartBlocked:protectedAttempt,freshCancellation:true}));
+ console.log(JSON.stringify({after,cross,result,restExtra:'27.5/28/29 exactly once after retry',resumedRestartBlocked:protectedAttempt,freshCancellation:true,eligibleRestart:'quota protects one logged set, retry resets once'}));
  }
  console.log(JSON.stringify({quota,fault:{...fault,diskUnchanged:fault.disk===fixture.disk,disk:undefined},restored,dialogs},null,2));
  }finally{await browser.close();srv.close();}
