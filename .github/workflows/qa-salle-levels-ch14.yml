@@ -23,4 +23,26 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/level-qa/node_modules"
           test -x "$CHROME_BIN"
           node demo2/tests/coach-salle-levels-ch14-browser.cjs
+      - name: Replay inherited RESET regression on stock r264
+        id: stockReset
+        shell: bash
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          export NODE_PATH="$RUNNER_TEMP/level-qa/node_modules"
+          stock="$RUNNER_TEMP/level-stock"
+          mkdir "$stock"
+          shopt -s dotglob
+          for f in demo2/*; do
+            name="${f##*/}"
+            case "$name" in
+              index.html|stride-coach-resistance-experience.js|sw.js) git show "2ceaec81371b31f7b72d1723ccc8402298e7d180:demo2/$name" >"$stock/$name" ;;
+              *) ln -s "$PWD/$f" "$stock/$name" ;;
+            esac
+          done
+          node demo2/tests/coach-cancel-unstarted-workout-browser.cjs "$stock"
+      - name: Replay inherited RESET regression on candidate
+        if: always() && (steps.stockReset.outcome == 'success' || steps.stockReset.outcome == 'failure')
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          export NODE_PATH="$RUNNER_TEMP/level-qa/node_modules"
           node demo2/tests/coach-cancel-unstarted-workout-browser.cjs demo2
