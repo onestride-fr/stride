@@ -175,7 +175,7 @@ with sync_playwright() as p:
    if intents.intersection({'Repères de départ','Consolidation du cycle'}): assert progressions==0
   cases.append(targets)
   page.evaluate("show('history');sessionDetail(d.history.length-1)")
-  assert page.locator('#detaildialog, dialog[open]').count()>0
+  assert all(prior['originalPrescription'][k]==seen['details'][k] for k in seen['plan'])
   clean={k:{field:v for field,v in row.items() if field not in ('cycleTarget','cycleIntent')} for k,row in seen['details'].items()}
   print(json.dumps({'scenario':scenario,'anchor':mode,'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
  assert len(cases)==weeks*4

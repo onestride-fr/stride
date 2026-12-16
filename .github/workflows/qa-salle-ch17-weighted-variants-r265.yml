@@ -1,4 +1,4 @@
-name: Coach CH17 free-weight variant baseline
+name: Coach CH17 free-weight variant A/B
 on:
   push:
     branches: [coach/salle-ch17-weighted-variants-r265]
@@ -17,6 +17,10 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          git fetch --no-tags --depth=1 origin "$BASE"
+          mkdir -p /tmp/ch17-before
+          git archive "$BASE" demo2 | tar -xf - -C /tmp/ch17-before
           cp demo2/index.html /tmp/exact.html
           cp demo2/sw.js /tmp/exact-sw.js
           python3 ops/build-stride-demo-catalogue.py demo2
@@ -31,4 +35,5 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           FOCUS=legs; if test "$KEY" = kbdead; then FOCUS=sport; fi
-          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" demo2 "$FOCUS" 0 4 recent "$KEY"
+          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" /tmp/ch17-before/demo2 "$FOCUS" 0 4 recent "$KEY" | tee /tmp/before.jsonl
+          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" demo2 "$FOCUS" 1 4 recent "$KEY" | tee /tmp/after.jsonl
