@@ -4349,11 +4349,12 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
  const prescribedRows=strideBeginnerComplement||strideChestConfirmed||strideGlutesAlternative||strideLowerRows;
  const variationApi=window.OneStrideSalleExerciseVariation;
  let rankedAccessory=null;
+ const referenceForecast=opts.futurePreview===true&&p?.id===d.program?.id&&p.completed>d.program.completed;
  if(variationApi&&!strideAutoLyingCurl&&!intro&&p?.id&&p.id===d.program?.id&&!p.trial&&!p.onceKind&&
-    p.completed===d.program.completed&&!p.closed&&!d.active&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&
+    (p.completed===d.program.completed||referenceForecast)&&!p.closed&&!d.active&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&
     d.strideGymConfirmed&&!gyms[gymName()]?.archived&&(!p.gym||p.gym===gymName())&&
     ['regular','advanced'].includes(d.level)&&d.strideResistanceExperience==='familiar'&&
-    !opts.futurePreview&&!opts.forceCheck&&!opts.curlShadow&&!opts.chooseTraining&&!tired&&!protectRecent&&
+    (!opts.futurePreview||referenceForecast)&&!opts.forceCheck&&!opts.curlShadow&&!opts.chooseTraining&&!tired&&!protectRecent&&
     factor===1&&ready.factor===1&&event.stage==='none'&&!ext.hard&&!ext.muscles.size&&
     !(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length&&
     !strideRecentHealthSignal(now)&&!hardFatigue(now)){
@@ -4365,16 +4366,16 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
    {...strideLowerOptions,extraPool:mapSlot(extraPool,from,to)});
   const referenceChoice=typeof variationApi.selectConfirmedPress==='function'?
    variationApi.selectConfirmedPress({rows:prescribedRows,pool,allocate:replaceAccessory,info:station,history:d.history,
-    programId:p.id,venue:gymName(),index:p.completed,kind,focus:p.focus,now,dayKey:localDay,health:strideHistoryHealthSignal}):null;
+    programId:p.id,venue:gymName(),index:referenceForecast?d.program.completed:p.completed,kind,focus:p.focus,now,dayKey:localDay,health:strideHistoryHealthSignal}):null;
   const workoutPool=referenceChoice?mapSlot(pool,'press','dbpress'):pool;
   const workoutExtras=referenceChoice?mapSlot(extraPool,'press','dbpress'):extraPool;
   const afterReference=referenceChoice?.rows||prescribedRows;
   const varyAccessory=(from,to)=>strideSeriesBudget(p,mapSlot(workoutPool,from,to),now,
    {...strideLowerOptions,extraPool:mapSlot(workoutExtras,from,to)});
-  rankedAccessory=variationApi.select({rows:afterReference,pool:[...new Set([...workoutPool,...workoutExtras])],
+  rankedAccessory=!referenceForecast?variationApi.select({rows:afterReference,pool:[...new Set([...workoutPool,...workoutExtras])],
    allocate:varyAccessory,info:station,history:d.history,
    programId:p.id,venue:gymName(),frequency:p.frequency,index:p.completed,kind,now,dayKey:localDay,
-   since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal});
+   since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal}):null;
   if(referenceChoice)warnings.push('Développé haltères : le banc et les haltères sont confirmés et tu as déjà pratiqué ce mouvement ici. Utilise seulement une charge adaptée aux haltères.');
   if(rankedAccessory?.key==='overheadtri')warnings.push('Après les extensions vers le sol, tu retrouves l’extension au-dessus de la tête déjà pratiquée ici. Garde une position confortable, sans cambrer, et utilise la charge propre à ce mouvement.');
   else if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+

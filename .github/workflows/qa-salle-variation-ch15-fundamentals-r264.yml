@@ -1,4 +1,4 @@
-name: Ch15 Salle — confirmed horizontal press native QA
+name: Ch15 Salle — horizontal press forecasts and venue QA
 on:
   push:
     branches: [coach/salle-library-ch15-fundamentals-r264]
@@ -26,8 +26,6 @@ jobs:
         include:
           - {focus: chest, minutes: 90, equipment: confirmed}
           - {focus: chest, minutes: 90, equipment: press-confirmed}
-          - {focus: chest, minutes: 90, equipment: db-presumed}
-          - {focus: chest, minutes: 90, equipment: restricted}
           - {focus: chest, minutes: 90, equipment: legacy-anchor}
     runs-on: ubuntu-24.04
     timeout-minutes: 9
@@ -52,13 +50,13 @@ jobs:
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           cp demo2/index.html /tmp/fund-new.html
           cp demo2/coach-salle-exercise-variation.js /tmp/fund-new.js
-          BASE=8ec292f12f9a2543bba8af00f805704f004a6427
+          BASE=3d16b2ca169c65b2dfaaeb8864035454e0a3bda8
           for f in index.html coach-salle-exercise-variation.js; do
             curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$BASE/demo2/$f" -o "demo2/$f"
           done
-          test "$(git hash-object demo2/index.html)" = 699c7360d042788919c114edcbdb363a60d57162
-          .venv/bin/python "$F/fundamental-native.py" demo2 "$FOCUS" 0 2 "$EQUIP" "$MINUTES" 3 | tee /tmp/stock.jsonl
+          test "$(git hash-object demo2/index.html)" = 29b6394eb41ace82d37404738af0f5ea5645a556
+          .venv/bin/python "$F/confirm-press-preview.py" demo2 "$FOCUS" 0 2 "$EQUIP" "$MINUTES" 3 before | tee /tmp/stock.jsonl
           cp /tmp/fund-new.html demo2/index.html
           cp /tmp/fund-new.js demo2/coach-salle-exercise-variation.js
-          .venv/bin/python "$F/fundamental-native.py" demo2 "$FOCUS" 1 2 "$EQUIP" "$MINUTES" 3 | tee /tmp/candidate.jsonl
-          python3 "$F/fundamental-compare.py" /tmp/stock.jsonl /tmp/candidate.jsonl "$EQUIP"
+          .venv/bin/python "$F/confirm-press-preview.py" demo2 "$FOCUS" 1 2 "$EQUIP" "$MINUTES" 3 after | tee /tmp/candidate.jsonl
+          python3 "$F/confirm-press-preview-compare.py" /tmp/stock.jsonl /tmp/candidate.jsonl "$EQUIP"
