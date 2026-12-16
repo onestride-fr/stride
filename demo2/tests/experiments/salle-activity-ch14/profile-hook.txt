@@ -6,6 +6,13 @@ function strideOpenDailyActivity(){
   alert('Ce format d’activité n’est pas reconnu par cette version. Tes données sont conservées sans modification.');return;
  }
  const saved=JSON.stringify(original.strideDailyActivity??null),prior=api.read(original.strideDailyActivity);
+ const changed='Le profil a changé dans une autre fenêtre. Aucun réglage n’a été enregistré ; rouvre cette page et réessaie.';
+ let diskAtOpen,diskProfiles;
+ try{
+  diskAtOpen=localStorage.getItem(profileKey);
+  diskProfiles=JSON.parse(diskAtOpen||'null');
+  if(!diskProfiles||diskProfiles.current!==owner||JSON.stringify(diskProfiles)!==JSON.stringify(profiles)){alert(changed);return;}
+ }catch{alert('Stockage indisponible : aucun réglage n’a été modifié.');return;}
  document.getElementById('strideDailyActivityDialog')?.remove();
  const dlg=document.createElement('dialog');dlg.id='strideDailyActivityDialog';dlg.setAttribute('aria-labelledby','strideDailyContextTitle');
  dlg.innerHTML=api.fields(prior);
@@ -13,12 +20,14 @@ function strideOpenDailyActivity(){
  api.wire(dlg,prior,{cancel,commit:next=>{
   if(!dlg.isConnected||!dlg.open||d.active||profiles.current!==owner||d!==original||profiles.items[owner]!==item||JSON.stringify(d.strideDailyActivity??null)!==saved)
    return 'Le profil ou la séance a changé. Aucun réglage n’a été enregistré.';
-  const data={...original};
+  const data={...diskProfiles.items[owner].data};
   if(Object.keys(next.habits).length||next.event)data.strideDailyActivity=next;
   else delete data.strideDailyActivity;
-  const updated={...profiles,items:{...profiles.items,[owner]:{...item,data}}};
-  try{localStorage.setItem(profileKey,JSON.stringify(updated))}
-  catch{return 'Stockage indisponible : aucun réglage n’a été enregistré.';}
+  const updated={...diskProfiles,items:{...diskProfiles.items,[owner]:{...diskProfiles.items[owner],data}}};
+  try{
+   if(localStorage.getItem(profileKey)!==diskAtOpen||JSON.stringify(profiles)!==JSON.stringify(diskProfiles))return changed;
+   localStorage.setItem(profileKey,JSON.stringify(updated));
+  }catch{return 'Stockage indisponible : aucun réglage n’a été enregistré.';}
   profiles=updated;d=data;
   try{window.StrideBackupPilot?.queue()}catch{}
   try{window.StrideGooglePilot?.queue()}catch{}

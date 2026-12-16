@@ -1,4 +1,4 @@
-name: QA CH14 r265 activité Salle et profil
+name: QA CH14 r265 activité en PWA et retour ancien build
 on:
   push:
     branches: [coach/qa-r265-ch14-salle-activity]
@@ -6,31 +6,25 @@ permissions:
   contents: read
 jobs:
   verify:
-    strategy:
-      fail-fast: false
-      matrix:
-        orientation: [portrait, landscape]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Profil, recommandations et non-régression Salle
-        env:
-          ORIENTATION: ${{ matrix.orientation }}
+      - name: Test local à deux éditions et un seul origin isolé
         shell: bash
         run: |
           set -euo pipefail
+          P="$PWD/demo2/tests/experiments/salle-activity-ch14"
           test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.212 r265'
           test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
           test "$(git hash-object demo2/sw.js)" = 9ca83e1c8d47e848f433feaf4b3f853292e76529
-          P="demo2/tests/experiments/salle-activity-ch14"
           node --test "$P/activity-context.test.cjs"
-          for qa in coach-resistance-experience coach-salle-movement-guidance coach-dose-preference coach-series-target; do node "demo2/tests/$qa.cjs"; done
+          node "$P/backup-mock.cjs"
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
-          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python "$P/profile.py" demo2 stock "$ORIENTATION" > stock.log || { tail -30 stock.log; exit 1; }
-          python3 "$P/instrument.py" demo2/index.html
-          .venv/bin/python "$P/profile.py" demo2 candidate "$ORIENTATION" > candidate.log || { tail -35 candidate.log; exit 1; }
-          python3 "$P/compare.py" stock.log candidate.log
+          tmp=$(mktemp -d)
+          cp -a demo2 "$tmp/stock"
+          cp -a demo2 "$tmp/candidate"
+          for build in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$build"; done
+          python3 "$P/package-pwa.py" "$tmp/candidate"
+          STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/pwa.py" "$tmp/stock" "$tmp/candidate"
