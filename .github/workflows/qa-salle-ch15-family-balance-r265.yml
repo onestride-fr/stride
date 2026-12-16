@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [push3]
+        case: [box-press-presumed, box-short, box-presumed, box-knee-restricted, glute3-advanced, push3]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
@@ -34,5 +34,6 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/salle-ch15-family-balance-r265/matrix.py /tmp/fb-stock/demo2 "$CASE" 2 | tee /tmp/fb-before.jsonl
-          .venv/bin/python ops/qa/salle-ch15-family-balance-r265/matrix.py demo2 "$CASE" 2 | tee /tmp/fb-after.jsonl
+          W=1; if test "$CASE" = box-press-presumed; then W=0; fi
+          .venv/bin/python ops/qa/salle-ch15-family-balance-r265/matrix.py /tmp/fb-stock/demo2 "$CASE" "$W" | tee /tmp/fb-before.jsonl
+          .venv/bin/python ops/qa/salle-ch15-family-balance-r265/matrix.py demo2 "$CASE" "$W" | tee /tmp/fb-after.jsonl

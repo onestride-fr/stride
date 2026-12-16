@@ -3333,7 +3333,7 @@ function doseCost(n,rest){return Math.ceil(1.5+n*.75+n*rest/60)}
 // weekly and session limits using the existing muscle credits.
 function strideStepUpForPresumedLeg(p,kind,mins,now,opts,factor,tired,ext,ready,event,plan,details,remaining,allocate){
  const gym=gymName(),inventory=gyms[gym],k='stepup',old=details.leg;
- if(!p?.id||kind!=='lowerB'||p.focus!=='glutes'||p.frequency!==3||!p.secondary?.includes('upper')||
+ if(!p?.id||!['lowerA','lowerB'].includes(kind)||p.focus!=='glutes'||p.frequency!==3||!p.secondary?.includes('upper')||
     p.secondary.some(x=>!['upper','balanced','maintenance'].includes(x))||mins<75||
     strideAtHome()||strideJunior()||!(strideAge()>=18)||d.level!=='advanced'||d.strideResistanceExperience!=='familiar'||
     d.active||d.strideGymConfirmed!==true||!inventory||inventory.archived||p.gym&&p.gym!==gym||
