@@ -1,0 +1,26 @@
+name: Salle r264 — unilateral level qualification QA
+on:
+  push:
+    branches: [coach/salle-levels-unilateral-ch14-r264]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/level-qa" --no-audit --no-fund --no-save playwright@1.53.0
+      - name: Verify dose and persistent resume using native interface
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome)"
+          export NODE_PATH="$RUNNER_TEMP/level-qa/node_modules"
+          test -x "$CHROME_BIN"
+          "$CHROME_BIN" --version
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
+          node demo2/tests/coach-salle-levels-unilateral-browser.cjs
