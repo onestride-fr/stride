@@ -495,6 +495,7 @@ function strideChooseBusyReturn(){
 function strideReturnBusy(a,k,returnNow=false,originalUndo=null){
  if(d.active!==a||!strideBusyReturnOptions(a).includes(k)||document.getElementById('feel')?.value==='pain')return;
  const u=a.busyUndo,undo=returnNow&&u===originalUndo&&strideCanUndoBusy(a,k);
+ const apply=a=>{
  if(undo){
   a.plan.splice(u.i,2,k);a.plan.splice(u.j,0,u.next);
   if(u.nextPending!==undefined){a.pendingSets??={};a.pendingSets[u.next]=u.nextPending;}
@@ -506,7 +507,9 @@ function strideReturnBusy(a,k,returnNow=false,originalUndo=null){
  if(undo&&u.attemptBefore!==undefined)a.occupiedAttemptAt[k]=u.attemptBefore;
  else delete a.occupiedAttemptAt[k];
  if(u?.k===k)delete a.busyUndo;
- save();
+ };
+ if(a.rest>0){if(!strideCommitRecoveryEdit(a,apply))return;}
+ else{if(strideRecoveryBlocked){strideRecoveryReject('conflict');return;}apply(a);save();}
  // Don't repaint a workout in progress: leave typed values, focus and timers alone.
  if(undo)render();
  else if(!strideBusyReturnOptions(a).length)document.querySelectorAll('.stride-busy-return').forEach(button=>button.remove());

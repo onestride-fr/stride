@@ -965,3 +965,12 @@ body.training .stride-final-tile-other{color:#c6d5fa!important;}
  min-width:48px;min-height:48px;width:48px;
 }
 body.training dialog#strideActiveRestSession[open]{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;}
+
+/* Keep the existing Back affordance reachable after a keyboard reordering on short screens. */
+@media (max-height:540px) and (orientation:landscape){
+ body.training dialog#strideActiveRestSession[open]{justify-content:flex-start!important;}
+ body.training dialog#strideActiveRestSession[open]>*{flex-shrink:0;}
+ body.training dialog#strideActiveRestSession[open]>.stride-exercise-info-header{
+  position:sticky;inset-block-start:0;z-index:2;background:var(--stride-card,#192923);
+ }
+}
