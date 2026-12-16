@@ -8,6 +8,7 @@ const read = (a,b) => {
   assert.ok(i>=0 && j>i); return src.slice(i,j);
 };
 const code=read('function strideBackupData','function strideRestoreMarkup')
+  + '\n' + read('function strideUnstartedProgramSession','function strideUnstartedSessionHasInput') + read('function strideRestartMarks','async function strideRestartedExportMatches')
   + '\n' + read('function save()','function esc(')
   + '\n' + src.split('\n').find(x=>x.startsWith('function persistProfiles()'));
 function setup({fail=false, active=false, switchDuringRead=false, inputData}={}){

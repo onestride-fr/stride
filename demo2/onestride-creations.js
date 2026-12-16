@@ -2,27 +2,29 @@
 const StrideCreations=(()=>{
 'use strict';
 // Local draft only. A copy becomes an independent blueprint, never live state.
+// Highest whole-second interval representable by a JavaScript Date.
+const MAX_REST=Math.floor((8640000000000000-Date.now())/1000);
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const integer=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,60}$/.test(x);
 function validateDraft(d,catalog,eligible){
- if(!plain(d)||d.version!==1||typeof d.title!=='string'||!d.title.trim()||d.title.length>80||!id(d.venueId)||
+ if(!plain(d)||!integer(d.rounds??1,1,20)||d.version!==1||typeof d.title!=='string'||!d.title.trim()||d.title.length>80||!id(d.venueId)||
     !Array.isArray(d.exercises)||d.exercises.length<1||d.exercises.length>24||typeof eligible!=='function')throw Error('Séance non valide');
  const used=new Set();
  const exercises=d.exercises.map(x=>{
   if(!plain(x)||!id(x.occurrence)||used.has(x.occurrence)||!id(x.exercise)||!Object.hasOwn(catalog,x.exercise)||
      !eligible(x.exercise,d.venueId)||!Array.isArray(x.series)||!integer(x.series.length,1,10)||
-     !integer(x.restAfter,0,600))throw Error('Exercice ou occurrence non valide');
+     !integer(x.restAfter,0,MAX_REST))throw Error('Exercice ou occurrence non valide');
   const mode=catalog[x.exercise]?.mode;used.add(x.occurrence);
   if(!['reps','timed'].includes(mode))throw Error('Type de mouvement non pris en charge');
   const series=x.series.map(s=>{
-   if(!plain(s)||!integer(s.rest,0,600)||!integer(mode==='reps'?s.reps:s.seconds,1,mode==='reps'?80:1800)||
+   if(!plain(s)||!integer(s.rest,0,MAX_REST)||!integer(mode==='reps'?s.reps:s.seconds,1,mode==='reps'?80:1800)||
       (s.kg!=null&&(!Number.isFinite(s.kg)||s.kg<0||s.kg>400)))throw Error('Série non valide');
    return {rest:s.rest,...mode==='reps'?{reps:s.reps}:{seconds:s.seconds},...(s.kg==null?{}:{kg:s.kg})};
   });
   return {occurrence:x.occurrence,exercise:x.exercise,mode,restAfter:x.restAfter,series};
  });
- return {version:1,title:d.title.trim(),venueId:d.venueId,exercises};
+ return {version:1,title:d.title.trim(),venueId:d.venueId,exercises,...(d.rounds!=null?{rounds:d.rounds}:{})};
 }
 const usable=new Set(['body','confirmed','assumed']);
 const norm=s=>String(s??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
@@ -40,7 +42,7 @@ const ID=/^[A-Za-z0-9_-]{1,60}$/;
 const KEY_PREFIX='onestride.manual.templates.v1:';
 const keys=(x,allow)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>allow.includes(k));
 function knownBlueprint(d){
- return keys(d,['version','title','venueId','exercises'])&&Array.isArray(d.exercises)&&d.exercises.every(x=>
+ return keys(d,['version','title','venueId','exercises','rounds'])&&Array.isArray(d.exercises)&&d.exercises.every(x=>
   keys(x,['occurrence','exercise','mode','restAfter','series'])&&Array.isArray(x.series)&&
   x.series.every(z=>keys(z,['rest','seconds','reps','kg'])&&!(Object.hasOwn(z,'reps')&&Object.hasOwn(z,'seconds'))));
 }
@@ -107,7 +109,7 @@ function store({storage,owner,current,catalogue}){
   try{storage.setItem(key,raw);}catch{fail('quota');}
   return next;
  }
- return {key,read,save};
+ return {key,read,save,decode};
 }
 function admit(args){
 const ID=/^[A-Za-z0-9_-]{1,60}$/;
@@ -127,40 +129,46 @@ function previewManual({registry,owner,revision,modelId,venue,catalogue,eligible
  const found=registry.models.filter(x=>x?.id===modelId);
  if(found.length!==1)return stop('model');
  const [{draft,venueRef}]=found;
- if(!exactKeys(draft,['version','title','venueId','exercises'])||draft.version!==1)return stop('shape_or_version');
+ if(!integer(draft?.rounds??1,1,20)||!exactKeys(draft,['version','title','venueId','exercises',...(draft?.rounds!=null?['rounds']:[])])||draft.version!==1)return stop('shape_or_version');
  if(!venue||typeof venue.ref!=='string'||!venue.ref.trim()||venue.ref!==venueRef||
     typeof draft.venueId!=='string'||!ID.test(draft.venueId)||venue.id!==draft.venueId||
     venue.selectable!==true)return stop('venue');
  if(typeof draft.title!=='string'||!draft.title.trim()||draft.title.length>80||
     !Array.isArray(draft.exercises)||draft.exercises.length<1||draft.exercises.length>24)return stop('shape');
  if(!catalogue||typeof catalogue!=='object'||typeof eligible!=='function')return stop('catalogue');
- const occurrences=new Set(),seen=new Set(),plan=[],details=Object.create(null),manualRules=Object.create(null);
+ const occurrences=new Set(),steps=[],plan=[],details=Object.create(null),manualRules=Object.create(null);
  for(let i=0;i<draft.exercises.length;i++){
   const x=draft.exercises[i];
   if(!exactKeys(x,['exercise','occurrence','mode','series','restAfter'])||typeof x.occurrence!=='string'||
      !ID.test(x.occurrence)||occurrences.has(x.occurrence)||typeof x.exercise!=='string'||!ID.test(x.exercise))return stop('shape');
   const k=x.exercise;
-  if(seen.has(k))return stop('occurrence_ids_required');
+
   if(!has(catalogue,k))return stop('removed_exercise');
   const native=catalogue[k]?.native;
   if(!['reps','hold','cardio'].includes(native)||x.mode!==(native==='reps'?'reps':'timed'))return stop('exercise_mode');
   try{if(eligible(k,venue.ref)!==true)return stop('unavailable');}catch{return stop('unavailable');}
   const integer=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
-  if(!Array.isArray(x.series)||!integer(x.series.length,1,10)||!integer(x.restAfter,0,600))return stop('dose');
+  if(!Array.isArray(x.series)||!integer(x.series.length,1,10)||!integer(x.restAfter,0,MAX_REST))return stop('dose');
   const durationKey=native==='reps'?'reps':'seconds',s=x.series[0],allowed=(v)=>exactKeys(v,has(v??{},'kg')?['rest',durationKey,'kg']:['rest',durationKey]);
   for(const z of x.series){
-   if(!allowed(z)||!integer(z.rest,0,600)||!integer(z[durationKey],1,native==='reps'?50:1800)||
+   if(!allowed(z)||!integer(z.rest,0,MAX_REST)||!integer(z[durationKey],1,native==='reps'?50:1800)||
       (has(z,'kg')&&(native!=='reps'||!Number.isFinite(z.kg)||z.kg<0||z.kg>400)))return stop('dose');
    if(z.rest!==s.rest||z[durationKey]!==s[durationKey]||has(z,'kg')!==has(s,'kg')||z.kg!==s.kg)return stop('per_set_dose_required');
   }
   if(native==='cardio'&&x.series.length!==1)return stop('cardio_series_unsupported');
-  occurrences.add(x.occurrence);seen.add(k);plan.push(k);
+  occurrences.add(x.occurrence);
   details[k]={sets:x.series.length,rest:s.rest,...(native==='reps'?{reps:String(s.reps)}:
      native==='hold'?{holdSeconds:s.seconds}:{minutes:s.seconds/60})};
-  // Separate explicit intent until shared player supports exact manual targets.
   manualRules[k]={restBetween:s.rest,restAfter:x.restAfter,...(has(s,'kg')?{plannedKg:s.kg}:{})};
+  steps.push({k,occurrence:x.occurrence,dose:details[k],rule:manualRules[k]});
  }
- return freeze({admissible:true,owner,revision,modelId,venueRef,title:draft.title,plan,details,manualRules});
+ const sequence=[];
+ for(let round=1;round<=(draft.rounds??1);round++){
+  for(const step of steps){plan.push(step.k);sequence.push({...step,round});}
+ }
+ // The native reader indexes by exercise. Project the first pending occurrence.
+ for(const step of [...steps].reverse()){details[step.k]=step.dose;manualRules[step.k]=step.rule;}
+ return freeze({admissible:true,steps:sequence,owner,revision,modelId,venueRef,title:draft.title,plan,details,manualRules});
 }
 
 return previewManual(args);
@@ -181,13 +189,13 @@ const messages={
 function guard(fn){
  try{return fn()}catch(e){alert(messages[e.code]||messages.quota)}
 }
-function check(owner){
+function check(owner,active=false){
  if(!owner||owner!==profiles.current||profiles.items[owner]?.data!==d)fail('profile');
- if(d.active!=null)fail('active');
+ if(!active&&d.active!=null)fail('active');
  const raw=localStorage.getItem(profileKey);
  let disk;
  try{disk=JSON.parse(raw)}catch{fail('unreadable')}
- if(disk?.current!==owner||JSON.stringify(disk.items?.[owner]?.data)!==JSON.stringify(d))fail('conflict');
+ if(disk?.current!==owner||JSON.stringify(disk.items)!==JSON.stringify(profiles.items))fail('conflict');
 }
 function inspect(registry,id){
  const venue=d.gym;
@@ -196,21 +204,17 @@ function inspect(registry,id){
   catalogue:catalogue(),eligible,active:d.active??null,adult:strideAge()>=18,
   safetyClear:coachScreenAllows(d.coachScreen)&&readinessState().level!=='stop'&&!strideRecentDistress()});
  if(!result.admissible)fail(messages[result.reason]?result.reason:'invalid');
- // r264 requires at least one strength log for completion and may extend short rests.
- if(!result.plan.some(k=>result.details[k].reps))fail('strength');
- for(const k of result.plan){
-  const r=result.manualRules[k],loads=strideHomeLoadOptions(k);
-  if(r.restBetween<120||r.restBetween!==r.restAfter||result.details[k].reps&&
-    (!Number.isInteger(r.plannedKg*2)||loads.length&&!loads.includes(r.plannedKg)))fail('invalid');
+ for(const {k,dose,rule} of result.steps){
+  const loads=strideHomeLoadOptions(k);
+  if(dose.reps&&(!integer(rule.plannedKg*2,0,800)||loads.length&&!loads.includes(rule.plannedKg)))fail('invalid');
  }
  return result;
 }
-messages.strength='Ajoute au moins un exercice en répétitions pour pouvoir clôturer la séance.';
 function launch(owner,model){
  check(owner);
  const active={sessionKind:'manual',programId:null,manualModelId:model.modelId,manualTitle:model.title,
   manualOwner:owner,manualRevision:model.revision,gym:model.venueRef,start:Date.now(),
-  plan:[...model.plan],prescription:structuredClone(model.details),manualRules:structuredClone(model.manualRules),
+  manualSteps:structuredClone(model.steps),plan:[...model.plan],prescription:structuredClone(model.details),manualRules:structuredClone(model.manualRules),
   i:0,s:0,rest:0,logs:[],skips:[],deferred:[],originalPrescription:structuredClone(model.details)};
  // Same canonical profile transaction as strideCommitLoggedWorkSet.
  const data={...d,active},next={...profiles,items:{...profiles.items,[owner]:{...profiles.items[owner],data}}};
@@ -220,7 +224,7 @@ function launch(owner,model){
 function open(){guard(()=>{
  const owner=profiles.current;
  check(owner);
- const cat=catalogue(),db=store({storage:localStorage,owner,current:()=>profiles.current,catalogue:cat});
+ const cat=catalogue(),db=library(owner,d);
  let registry=db.read(),draft,id,venue;
  const box=document.createElement('dialog');
  box.id='creations';
@@ -241,16 +245,17 @@ function open(){guard(()=>{
  }
  function options(){
   box.querySelector('select').innerHTML=findExercises(cat,k=>eligible(k)?'confirmed':'absent',{text:box.querySelector('#lookup').value})
-   .filter(x=>!draft.exercises.some(y=>y.exercise===x.key)).map(x=>'<option value="'+esc(x.key)+'">'+esc(x.title)+'</option>').join('');
+   .map(x=>'<option value="'+esc(x.key)+'">'+esc(x.title)+'</option>').join('');
  }
  function edit(){
   box.innerHTML='<h2>Ma séance · '+esc(venue)+'</h2><form><label>Nom<input required maxlength="80" id="manualName" value="'+esc(draft.title)+'"></label>'+
-   '<p>Séries identiques · repos de 120 à 600 s. Garde au moins un exercice en répétitions.</p>'+
+   '<label>Tours du circuit<input id="rounds" type="number" min="1" max="20" required value="'+(draft.rounds??1)+'"></label>'+
+   '<p>Chaque tour reprend la liste dans l’ordre. Repos en secondes, 0 pour enchaîner.</p>'+
    draft.exercises.map((x,i)=>{
     const s=x.series[0],field=(label,key,value,min,max,step=1)=>'<label>'+label+'<input type="number" required data-key="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+esc(value)+'"></label>';
     return '<section data-i="'+i+'"><b>'+(i+1)+'. '+esc(cat[x.exercise]?.title||x.exercise)+'</b>'+(!eligible(x.exercise)?' · Indisponible':'')+
      '<div class="doses">'+field('Séries','count',x.series.length,1,10)+(x.mode==='timed'?field('Secondes','seconds',s.seconds,1,1800):
-     field('Répétitions','reps',s.reps,1,50)+field('Charge (kg)','kg',s.kg,0,400,.5)+(strideHomeLoadOptions(x.exercise).length?'<small>Charges disponibles (kg) · '+esc(strideHomeLoadOptions(x.exercise).join(', '))+'</small>':''))+field('Repos (s)','rest',s.rest,120,600)+'</div>'+
+     field('Répétitions','reps',s.reps,1,50)+field('Charge (kg)','kg',s.kg,0,400,.5)+(strideHomeLoadOptions(x.exercise).length?'<small>Charges disponibles (kg) · '+esc(strideHomeLoadOptions(x.exercise).join(', '))+'</small>':''))+field('Entre séries (s)','rest',s.rest,0,MAX_REST)+field('Après (s)','restAfter',x.restAfter,0,MAX_REST)+'</div>'+
      (i?'<button type="button" data-op="up">Monter</button>':'')+'<button type="button" data-op="remove">Retirer</button></section>';
    }).join('')+'<input id="lookup" type="search" placeholder="Rechercher un exercice"><select aria-label="Catalogue"></select>'+
    '<button type="button" data-op="add">Ajouter</button><button type="submit" class="primary">Enregistrer</button></form><button data-op="back">Retour sans enregistrer</button>';
@@ -259,13 +264,14 @@ function open(){guard(()=>{
  box.oninput=e=>{
   const t=e.target;
   if(t.id==='lookup')return options();
+  if(t.id==='rounds')draft.rounds=t.valueAsNumber;
   if(t.id==='manualName')draft.title=t.value;
   if(!t.dataset.key)return;
   const x=draft.exercises[t.closest('section').dataset.i],v=t.valueAsNumber;
   if(t.dataset.key==='count'){
    if(t.validity.valid)x.series=Array.from({length:v},()=>({...x.series[0]}));
   }else{
-   if(t.dataset.key==='rest')x.restAfter=v;
+   if(t.dataset.key==='restAfter'){x.restAfter=v;return}
    for(const s of x.series)s[t.dataset.key]=v;
   }
  };
@@ -305,7 +311,7 @@ function open(){guard(()=>{
    if(op==='add'){
     const k=box.querySelector('select').value;
     if(!k||!eligible(k))fail('unavailable');
-    if(rows.length>=24||rows.some(x=>x.exercise===k))fail('invalid');
+    if(rows.length>=24)fail('invalid');
     const mode=cat[k].mode;
     rows.push({exercise:k,occurrence:crypto.randomUUID(),mode,restAfter:120,
      series:[{rest:120,...mode==='timed'?{seconds:30}:{kg:0,reps:10}}]});
@@ -328,10 +334,14 @@ function verify(a){
   // Explicit end-of-session additions keep the native BONUS-001 contract.
   if(Number.isInteger(a.strideBonusBase)&&i>=a.strideBonusBase)continue;
   if(!eligible(k))fail('unavailable');
-  const dose=a.prescription?.[k],rule=a.manualRules?.[k],original=a.originalPrescription?.[k];
+  const step=a.manualSteps?.[i];
+  if(a.manualSteps&&step?.k!==k)fail('invalid');
+  const current=i===a.i||!step;
+  const dose=current?a.prescription?.[k]:step.dose,rule=current?a.manualRules?.[k]:step.rule;
+  const original=step?.dose||a.originalPrescription?.[k];
   if(!rule||!dose||!original||dose.reps!==original.reps||dose.holdSeconds!==original.holdSeconds||
-    dose.sets!==(a.setAdjustments?.[k]?.sets??original.sets)||
-    !integer(dose.sets,1,10)||!integer(dose.rest,120,600)||dose.rest!==rule.restBetween||
+    dose.sets!==((current&&a.setAdjustments?.[k]?.sets)||original.sets)||
+    !integer(dose.sets,1,10)||!integer(dose.rest,0,MAX_REST)||dose.rest!==rule.restBetween||
     (strideTimedSeries(k)?!integer(dose.holdSeconds,1,1800):
      !integer(Number(dose.reps),1,50)||!integer(rule.plannedKg*2,0,800)))fail('invalid');
   const loads=strideHomeLoadOptions(k);
@@ -339,19 +349,6 @@ function verify(a){
  }
 }
 function resume(){guard(()=>{verify(d.active);show('train')})}
-// Apply the saved defaults once per new reader form. Leave user edits intact.
-new MutationObserver(()=>{
- const a=d.active;
- if(!a?.manualModelId)return;
- const reps=app.querySelector('#reps'),kg=app.querySelector('#kg');
- if(!reps||!kg||reps.dataset.manual)return;
- const k=a.plan[a.i];
- if(!a.manualRules?.[k]||!a.prescription?.[k]||Number.isInteger(a.strideBonusBase)&&a.i>=a.strideBonusBase)return;
- reps.dataset.manual='1';
- reps.value=a.prescription[k].reps;
- kg.value=a.manualRules[k].plannedKg;
- app.querySelector('[data-stride-reps-memory]')?.remove();
-}).observe(app,{childList:true,subtree:true});
 document.addEventListener('click',e=>{
  if(!d.active?.manualModelId||!e.target.closest(`[onclick*="show('train')"],[onclick^="start("],#strideWorkSetAction,[data-route="train"],[onclick*="resumeStopped"],[onclick*="strideCardioPrimary"]`))return;
  try{verify(d.active)}catch(err){e.preventDefault();e.stopImmediatePropagation();alert(messages[err.code]||messages.invalid)}
@@ -359,10 +356,125 @@ document.addEventListener('click',e=>{
 // Local export boundary only. No free text, venue, identity, loads or execution data.
 function independentCopy(draft){
  const clean=validateDraft(draft,catalogue(),()=>true);
- return {version:1,exercises:clean.exercises.map(({exercise,mode,restAfter,series})=>({
+ return {version:1,rounds:clean.rounds??1,exercises:clean.exercises.map(({exercise,mode,restAfter,series})=>({
   exercise,mode,restAfter,occurrence:crypto.randomUUID(),
   series:series.map(({rest,reps,seconds})=>({rest,...mode==='reps'?{reps}:{seconds}}))
  }))};
 }
-return {open,resume,independentCopy};
+// Canonical storage is committed before the in-memory pointer changes.
+function persist(data){
+ const owner=profiles.current;
+ check(owner,true);
+ const next={...profiles,items:{...profiles.items,[owner]:{...profiles.items[owner],data}}};
+ localStorage.setItem(profileKey,JSON.stringify(next));
+ profiles=next;d=data;
+ return true;
+}
+function timer(a,cardioTimer){
+ return guard(()=>{verify(a);return persist({...d,active:{...a,cardioTimer}})});
+}
+function advance(previous,a,k,row){
+ return guard(()=>{
+  check(profiles.current,true);
+  verify(previous);
+  const step=previous.manualSteps?.[previous.i];
+  if(step&&step.k!==k)fail('invalid');
+  const rule=previous.manualRules[k];
+  const rest=a.i===previous.i?rule.restBetween:a.i<a.plan.length?rule.restAfter:0;
+  a.rest=rest?Date.now()+rest*1000:0;
+  if(a.i!==previous.i)project(a);
+  return true;
+ });
+}
+function project(a){
+  const next=a.manualSteps?.[a.i];
+  if(next){
+   a.prescription[next.k]={...next.dose};
+   a.manualRules[next.k]={...next.rule};
+  }
+}
+function ready(a){return guard(()=>{verify(a);check(profiles.current,true);return true})}
+function endRest(a){
+ return guard(()=>{
+  // The reader keeps its current reference during a synchronous repaint.
+  const owner=profiles.current;
+  check(owner,true);
+  const items={...profiles.items,[owner]:{...profiles.items[owner],data:{...d,active:{...a,rest:0}}}};
+  localStorage.setItem(profileKey,JSON.stringify({...profiles,items}));
+  a.rest=0;
+  return true;
+ });
+}
+function options(){
+ const a=d.active,k=a.plan[a.i];
+ strideQuickModal('Séance personnalisée',strideExerciseTitle(k),[
+  ['Passer ce passage','Conserver les autres tours et les séries réalisées.',()=>guard(()=>{
+   if(a!==d.active||a.partial||a.cardioTimer)fail('invalid');
+   const b=structuredClone(a);
+   b.skips.push(k);b.skipEvents??=[];
+   b.skipEvents.push({k,manualIndex:b.i,completed:b.s,date:Date.now(),reason:'abandon'});
+   b.i++;b.s=0;b.rest=0;project(b);
+   persist({...d,active:b});render();
+  })],
+  ['Douleur ou inconfort','Arrêter et conserver les protections de sécurité.',()=>strideQuickPain(a,k)]
+ ]);
+}
+function finish(a,complete){
+ return guard(()=>{
+  if(a.manualOwner!==profiles.current||a.start!==d.active?.start)fail('profile');
+  const archived={...a,end:a.stoppedAt||Date.now()};
+  persist({...d,active:null,history:[...d.history,archived]});
+  document.getElementById('feedbackdialog')?.remove();
+  show('history');
+ });
+}
+function journal(a){
+ // Project one native journal row per occurrence, including repeated movements.
+ const rows=a.manualSteps.flatMap(({k,dose},index)=>journalExercises({
+  plan:[k],prescription:{[k]:dose},skipEvents:a.skipEvents?.filter(z=>z.manualIndex===index),partial:a.partial,feedback:a.feedback,
+  logs:a.logs.filter(z=>z.manualIndex===index)
+ }));
+ if(a.strideBonusBase!=null){
+  const plan=a.plan.slice(a.strideBonusBase);
+  rows.push(...journalExercises({plan,logs:a.logs.filter(z=>z.manualIndex==null),
+   prescription:Object.fromEntries(plan.map(k=>[k,a.prescription[k]]))}));
+ }
+ return rows;
+}
+// Legacy standalone registries remain readable. Restored copies are embedded
+// so restoring all profiles needs just one atomic write and no secondary index.
+function library(owner,data){
+ const storage=data.manualLibrary?{
+  getItem:()=>JSON.stringify(data.manualLibrary),
+  setItem:(_,raw)=>{
+   if(profiles.current!==owner||data!==d)fail('profile');
+   const value=JSON.parse(raw);
+   persist({...d,manualLibrary:value});
+   data=d;
+  }
+ }:localStorage;
+ return store({storage,owner,current:()=>profiles.current,catalogue:catalogue()});
+}
+function snapshot(owner,data){
+ const db=library(owner,data);
+ const registry=db.decode(data.manualLibrary?JSON.stringify(data.manualLibrary):localStorage.getItem(db.key));
+ return registry.models.length?{...data,manualLibrary:registry}:data;
+}
+function rebind(data,owner){
+ if(data.manualLibrary){
+  data.manualLibrary=library(owner,data).decode(JSON.stringify({...data.manualLibrary,owner}));
+ }
+ for(const a of [...data.history,data.active].filter(x=>x?.manualModelId)){
+  if(a.programId!==null||a.sessionKind!=='manual'||!Array.isArray(a.plan)||!a.manualRules)fail('invalid');
+  if(a.manualSteps&&(!Array.isArray(a.manualSteps)||a.manualSteps.length!==(a.strideBonusBase??a.plan.length)||a.manualSteps.some((s,i)=>
+    !s||!id(s.occurrence)||s.k!==a.plan[i]||!Object.hasOwn(E,s.k)||!s.rule||!s.dose||
+    !integer(s.round,1,20)||!integer(s.dose.sets,1,10)||!integer(s.rule.restAfter,0,MAX_REST)||
+    !integer(s.dose.rest,0,MAX_REST)||s.dose.rest!==s.rule.restBetween||
+    (strideTimedSeries(s.k)?!integer(s.dose.holdSeconds,1,1800):
+     !integer(Number(s.dose.reps),1,50)||!integer(s.rule.plannedKg*2,0,800)))))fail('invalid');
+  a.manualOwner=owner;
+ }
+}
+
+return {open,resume,options,ready,endRest,independentCopy,advance,finish,timer,journal,snapshot,rebind};
 })();
