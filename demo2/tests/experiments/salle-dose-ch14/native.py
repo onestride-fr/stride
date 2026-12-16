@@ -83,19 +83,7 @@ try:
      now=page.evaluate('Date.now()')
      page.reload(wait_until='domcontentloaded');clock(page,now)
      assert before==page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.history,d.program.id])")
-     page.get_by_role('button',name=re.compile(r'^Reprendre\s*→
-   page.locator('button[onclick="finish()"]').click()
-   page.get_by_role('button',name='Enregistrer mon bilan').click();page.wait_for_function('!d.active')
-   page.locator('nav [data-route="history"]').click()
-   assert page.locator('#sessionpage .journalstatus').first.inner_text()=='Terminée'
-   h=page.evaluate("""()=>{const h=d.history.at(-1);return {done:d.program.completed,sets:h.logs.filter(x=>x.kg>0).map(x=>[x.k,x.kg,x.reps]),plan:h.originalPlan,other:profiles.items.other.data.marker,program:d.program.id,historyID:h.programId};}""")
-   assert h['done']==1 and h['sets'] and h['other']=='intact' and h['program']==h['historyID']
-   out.append({'case':case,'preview':base_rows,'weekly':weekly,'launch':launched,'journal':h})
-   print('CASE '+str(ident)+' '+str(case),flush=True)
-  print('EVIDENCE '+json.dumps(out,ensure_ascii=False),flush=True)
-  ctx.close();b.close()
-finally:srv.shutdown()
-)).click()
+     page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
      resumed=True
    assert ident not in (3,8) or resumed
    assert page.evaluate('d.active.i===d.active.plan.length')
