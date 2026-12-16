@@ -3349,8 +3349,8 @@ function strideStepUpForPresumedLeg(p,kind,mins,now,opts,factor,tired,ext,ready,
       (z.gym||h.gym)===gym&&z.status==='complete'&&z.reps>0)))return null;
  // Reuse the ordinary unilateral work/rest, with at most the source series.
  // Same muscle credits and no increase in series, so no freed time is re-spent.
- const row=allocate([k],{[k]:Math.min(2,old.sets)}).find(x=>x.k===k);
- if(!row||row.sets!==2||!/par c[oô]t[eé]$/i.test(row.reps)||row.minutes>old.minutes+remaining||
+ const row=allocate([k],{[k]:old.sets}).find(x=>x.k===k);
+ if(!row||row.sets!==old.sets||!/par c[oô]t[eé]$/i.test(row.reps)||row.minutes>old.minutes+remaining||
     JSON.stringify(muscleCredits(k))!==JSON.stringify(muscleCredits('leg')))return null;
  return row;
 }
