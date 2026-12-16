@@ -1,0 +1,598 @@
+[
+  {
+    "case": "stock.log",
+    "closed": 15,
+    "allActualSameProfilePrescription": true,
+    "trends": [
+      {
+        "session": 2,
+        "edge": null,
+        "raw": {
+          "chest": 0,
+          "back": 0
+        },
+        "current": {
+          "chest": 6,
+          "back": 6
+        },
+        "overRawCap": {},
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "session": 5,
+        "edge": {
+          "session": 2,
+          "debit": {
+            "chest": 6,
+            "back": 6,
+            "shoulders": 2,
+            "biceps": 2,
+            "triceps": 2
+          }
+        },
+        "raw": {
+          "chest": 6,
+          "back": 6
+        },
+        "current": {
+          "chest": 2,
+          "back": 2
+        },
+        "overRawCap": {},
+        "minutes": 36,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "shoulder",
+          "curl",
+          "pal"
+        ]
+      },
+      {
+        "session": 8,
+        "edge": {
+          "session": 5,
+          "debit": {
+            "chest": 2,
+            "back": 2,
+            "shoulders": 2,
+            "biceps": 2
+          }
+        },
+        "raw": {
+          "chest": 2,
+          "back": 2
+        },
+        "current": {
+          "chest": 5,
+          "back": 5
+        },
+        "overRawCap": {},
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal",
+          "dead"
+        ]
+      },
+      {
+        "session": 11,
+        "edge": {
+          "session": 8,
+          "debit": {
+            "chest": 5,
+            "back": 5,
+            "shoulders": 2,
+            "biceps": 2,
+            "triceps": 2
+          }
+        },
+        "raw": {
+          "chest": 5,
+          "back": 5
+        },
+        "current": {
+          "chest": 2,
+          "back": 2
+        },
+        "overRawCap": {},
+        "minutes": 36,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "shoulder",
+          "curl",
+          "pal"
+        ]
+      },
+      {
+        "session": 14,
+        "edge": {
+          "session": 11,
+          "debit": {
+            "chest": 2,
+            "back": 2,
+            "shoulders": 2,
+            "biceps": 2
+          }
+        },
+        "raw": {
+          "chest": 2,
+          "back": 2
+        },
+        "current": {
+          "chest": 6,
+          "back": 6
+        },
+        "overRawCap": {},
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "edge.log",
+    "closed": 15,
+    "allActualSameProfilePrescription": true,
+    "trends": [
+      {
+        "session": 2,
+        "edge": null,
+        "raw": {
+          "chest": 0,
+          "back": 0
+        },
+        "current": {
+          "chest": 6,
+          "back": 6
+        },
+        "overRawCap": {},
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "session": 5,
+        "edge": {
+          "session": 2,
+          "debit": {
+            "chest": 6,
+            "back": 6,
+            "shoulders": 2,
+            "biceps": 2,
+            "triceps": 2
+          }
+        },
+        "raw": {
+          "chest": 6,
+          "back": 6
+        },
+        "current": {
+          "chest": 6,
+          "back": 6
+        },
+        "overRawCap": {
+          "chest": 4,
+          "back": 4
+        },
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "session": 8,
+        "edge": {
+          "session": 5,
+          "debit": {
+            "chest": 6,
+            "back": 6,
+            "shoulders": 2,
+            "biceps": 2,
+            "triceps": 2
+          }
+        },
+        "raw": {
+          "chest": 6,
+          "back": 6
+        },
+        "current": {
+          "chest": 6,
+          "back": 6
+        },
+        "overRawCap": {
+          "chest": 4,
+          "back": 4
+        },
+        "minutes": 70,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "session": 11,
+        "edge": {
+          "session": 8,
+          "debit": {
+            "chest": 6,
+            "back": 6,
+            "shoulders": 3,
+            "biceps": 3,
+            "triceps": 2
+          }
+        },
+        "raw": {
+          "chest": 6,
+          "back": 6
+        },
+        "current": {
+          "chest": 4,
+          "back": 6
+        },
+        "overRawCap": {
+          "chest": 2,
+          "back": 4,
+          "shoulders": 1.25
+        },
+        "minutes": 68,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "lateral",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "session": 14,
+        "edge": {
+          "session": 11,
+          "debit": {
+            "chest": 4,
+            "back": 6,
+            "shoulders": 4,
+            "biceps": 2,
+            "triceps": 3
+          }
+        },
+        "raw": {
+          "chest": 4,
+          "back": 6
+        },
+        "current": {
+          "chest": 6,
+          "back": 6
+        },
+        "overRawCap": {
+          "chest": 2,
+          "back": 4
+        },
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "edge-move.log",
+    "closed": 6,
+    "allActualSameProfilePrescription": true,
+    "trends": [
+      {
+        "session": 2,
+        "edge": null,
+        "raw": {
+          "chest": 0,
+          "back": 0
+        },
+        "current": {
+          "chest": 6,
+          "back": 6
+        },
+        "overRawCap": {},
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "session": 5,
+        "edge": null,
+        "raw": {
+          "chest": 6,
+          "back": 6
+        },
+        "current": {
+          "chest": 2,
+          "back": 2
+        },
+        "overRawCap": {},
+        "minutes": 36,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "shoulder",
+          "curl",
+          "pal"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "early.log",
+    "closed": 6,
+    "allActualSameProfilePrescription": true,
+    "trends": [
+      {
+        "session": 2,
+        "edge": null,
+        "raw": {
+          "chest": 0,
+          "back": 0
+        },
+        "current": {
+          "chest": 6,
+          "back": 6
+        },
+        "overRawCap": {},
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "session": 5,
+        "edge": null,
+        "raw": {
+          "chest": 6,
+          "back": 6
+        },
+        "current": {
+          "chest": 2,
+          "back": 2
+        },
+        "overRawCap": {},
+        "minutes": 36,
+        "plan": [
+          "bike",
+          "press",
+          "row",
+          "shoulder",
+          "curl",
+          "pal"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "pain.log",
+    "closed": 6,
+    "allActualSameProfilePrescription": true,
+    "trends": [
+      {
+        "session": 2,
+        "edge": null,
+        "raw": {
+          "chest": 0,
+          "back": 0
+        },
+        "current": {
+          "chest": 6,
+          "back": 6
+        },
+        "overRawCap": {},
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "session": 5,
+        "edge": null,
+        "raw": {
+          "chest": 0,
+          "back": 0
+        },
+        "current": {
+          "chest": 0,
+          "back": 2
+        },
+        "overRawCap": {},
+        "minutes": 36,
+        "plan": [
+          "bike",
+          "row",
+          "curl",
+          "tri",
+          "pal",
+          "lateral"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "missing.log",
+    "closed": 6,
+    "allActualSameProfilePrescription": true,
+    "trends": [
+      {
+        "session": 2,
+        "edge": null,
+        "raw": {
+          "chest": 0,
+          "back": 0
+        },
+        "current": {
+          "chest": 6,
+          "back": 6
+        },
+        "overRawCap": {},
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "incline",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      },
+      {
+        "session": 5,
+        "edge": {
+          "session": 2,
+          "debit": {
+            "chest": 4,
+            "back": 6,
+            "shoulders": 2,
+            "biceps": 2,
+            "triceps": 2
+          }
+        },
+        "raw": {
+          "chest": 6,
+          "back": 6
+        },
+        "current": {
+          "chest": 4,
+          "back": 6
+        },
+        "overRawCap": {
+          "chest": 2,
+          "back": 4,
+          "shoulders": 0.5
+        },
+        "minutes": 66,
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "pullover",
+          "shoulder",
+          "lateral",
+          "curl",
+          "tri",
+          "pal"
+        ]
+      }
+    ]
+  }
+]
