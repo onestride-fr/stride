@@ -28,33 +28,49 @@ jobs:
            const gym=gymName(),p=d.program,at=Date.now()-3*86400000;
            if(gear==='thin')gyms[gym]={present:['bike','press'],absent:Object.keys(E).filter(k=>!['bike','press'].includes(k))};
            if(gear==='restriction')d.painExcluded=Object.keys(E).filter(k=>!['bike','press'].includes(k));
-           if(gear==='saturated'){
+           if(['saturated','recovery-choice'].includes(gear)){
             const logs=[];
-            for(const k of ['lat','row','shoulder','curl','tri','leg','hip','ham','pal','calf']){
+            for(const k of ['lat','row','shoulder','curl','tri','leg','hip','ham','pal','calf',...(gear==='recovery-choice'?['pec']:[])]){
              const m=muscleFor(k),n=Math.max(0,goalCap(p,m));
              for(let i=0;i<n;i++)logs.push({k,status:'complete',reps:10,setNumber:i+1,kg:20,gym,date:at+1000});
             }
             d.history=[{programId:'fiction-other',closureKind:'finished',start:at,end:at+2000,logs,gym}];
            }
+           if(gear==='low')d.readiness=[{day:localDay(Date.now()),sleep:4,sleepQuality:'poor',energy:'low',stress:'normal',soreness:'none',symptoms:'no'}];
            if(gear==='cold')d.strideResistanceExperience='new';
            if(gear==='moved')p.strideWeekdays=[2,4,6];
           }''',gear)
-           for i in range(1):""")
+           for i in range(2 if gear in ('early','on48') else 1):""")
           s=s.replace("  proof=page.evaluate(\"\"\"()=>({mark:", "  proof=page.evaluate(\"\"\"()=>({mark:")
           s=s.replace("  cancelled=complete()","""  assert desired['plan']==seen['plan']
             print(json.dumps({'sparse':gear,'kind':desired['kind'],'plan':seen['plan'],'details':seen['details'],'minutes':lt-desired['remaining'],'warnings':desired.get('warnings'),'remaining':desired['remaining'],'dialogs':dialogs,'active':page.evaluate('({mins:d.active.mins, planned:d.active.plannedMinutes})')},ensure_ascii=False),flush=True)
             cancelled=complete()""")
-          s=s.replace("d.program.completed===d.history.length && d.history.at(-1).closureKind", "d.program.completed===1 && d.history.at(-1).closureKind")
+          s=s.replace("d.program.completed===d.history.length && d.history.at(-1).closureKind", "d.program.completed>=1 && d.history.at(-1).closureKind")
           s=s.replace("  page.wait_for_function('!!d.active')","""  try:page.wait_for_function('!!d.active',timeout=4000)
             except Exception:
              print(json.dumps({'sparse':gear,'blocked':True,'preview':desired,'dialogs':dialogs,'text':page.locator('#app').inner_text()[:500]},ensure_ascii=False),flush=True)
              continue""")
+          s=s.replace("  day=i//3*7+[0,2,4][i%3]-(1 if i==4 and gear=='advance' else 0)","  day=1 if gear=='early' and i==1 else i//3*7+[0,2,4][i%3]")
+          s=s.replace("  dlg.evaluate('(x)=>x.close()')","  preview_text=dlg.inner_text()\n  dlg.evaluate('(x)=>x.close()')")
+          a="  page.get_by_role('button',name='C’est parti',exact=False).first.click()"
+          s=s.replace(a,"""  home=page.locator('#strideDurationPreview').text_content()
+            page.get_by_role('button',name='C’est parti',exact=False).first.click()
+            launch=page.locator('#launchadvice[open]')
+            intro=launch.inner_text(timeout=3000) if (not page.evaluate('!!d.active') and launch.count()) else None
+            print(json.dumps({'entry':gear,'n':i+1,'home':home,'parcours':preview_text[:430],'launchAdvice':intro,'readiness':page.evaluate('readinessState()')},ensure_ascii=False),flush=True)
+            if intro and 'Continuer ma séance' in intro:
+             predicted=page.evaluate('''n=>{const p=d.program,x=coachPrescription(n,p);return strideTrainingChoice(x,n,p)}''',lt)
+             launch.get_by_role('button',name='Je me sens bien · Continuer ma séance').click()
+             page.wait_for_function('!!d.active')
+             print(json.dumps({'afterContinue':gear,'actual':page.evaluate('''()=>({plan:d.active.plan,supplemental:d.active.supplemental,notes:d.active.coachNotes,minutes:d.active.plannedMinutes})'''),'predicted':predicted},ensure_ascii=False),flush=True)
+             continue
+          """)
           compile(s,'sparse.py','exec');Path('sparse.py').write_text(s)
           PY
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
           sha256sum demo2/index.html demo2/sw.js
-          for gear in normal cold thin restriction saturated moved; do
+          for gear in low early on48 recovery-choice; do
            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py demo2 chest "$gear" >"$gear.log" 2>&1 || { tail -20 "$gear.log"; continue; }
-           grep -E 'sparse|naturalClosures' "$gear.log"
+           grep -E 'entry|sparse|naturalClosures|afterContinue' "$gear.log"
           done
