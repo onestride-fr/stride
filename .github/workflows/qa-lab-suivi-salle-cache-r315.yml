@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 5
+          fetch-depth: 15
       - name: Conserver les jauges et limiter le périmètre au Lab
         run: |
           python3 - <<'PY'
