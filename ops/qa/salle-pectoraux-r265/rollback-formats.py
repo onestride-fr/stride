@@ -202,6 +202,8 @@ with sync_playwright() as p:
    if scenario in ('rollback','split-rollback'):
     root=stock
    page.reload(wait_until='domcontentloaded');page.wait_for_function('!!d.active')
+   if scenario in ('rollback','split-rollback'):
+    assert page.evaluate("Array.from(document.scripts).some(s=>s.src.endsWith('stride-coach-weekdays.js?v=1'))")
    page.evaluate("data=>{globalThis.lt_for_test=()=>data;}",lt)
    assert started==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    page.get_by_role('button',name='Reprendre →',exact=True).click()
@@ -223,6 +225,7 @@ with sync_playwright() as p:
    assert oldPreview and state==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    root=candidate
    page.reload(wait_until='domcontentloaded')
+   assert page.evaluate("Array.from(document.scripts).some(s=>s.src.endsWith('stride-coach-weekdays.js?v=3'))")
    assert state==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    page.evaluate("data=>{globalThis.lt_for_test=()=>data;}",lt)
    restored=signature()
@@ -243,6 +246,7 @@ with sync_playwright() as p:
    assert snapshot==page.evaluate("JSON.stringify([d.program,d.history,d.active])")
    page.locator('#strideUpcomingSession[open]').evaluate('(x)=>x.close()')
    page.evaluate("goalEditor(false)")
+   page.get_by_text('Autres sports ou épreuve (facultatif)',exact=True).click()
    page.locator('#sports').fill('Course à pied')
    page.locator('#sportfreq').select_option('2')
    assert page.locator('#strideLayoutOption').input_value()=='__stride_ineligible__'
