@@ -1,0 +1,57 @@
+name: Isolated neutral upper rotation longitudinal QA
+on:
+  push:
+    branches: [coach/qa-r253-variation-cause]
+permissions: {}
+jobs:
+  local-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 11
+    steps:
+      - name: Compare r253 real preview, launch and done on fictional schedules
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA}" -o snapshot.tgz
+          tar -xzf snapshot.tgz --strip-components=1 -C code
+          cd code
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.200 r253'
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          F=demo2/tests/experiments
+          Z="$F/r253-variety-cause"
+          QA=d54c5096c6a8d47daaaa0131a50dbc1f3358be21
+          PRE=c7bc0247d5fcbed4e100ee76920c8e8fa864cbd2
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$QA/$F/coach-joint-week-r241/native.py" -o native.py
+          for f in glute-native-prep.py glute-protected-prep.py native-fifteen-prep.py; do
+           curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$PRE/$F/coach-joint-r242-rebase/$f" -o "$f"
+           python3 "$f"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('run-fifteen.py').read_text()
+          s=s.replace("if i==0 and gear in ('apply','durable'):page.evaluate('window.qaGluteNativeOptIn=true')","if i==0 and gear=='neutral':page.evaluate('window.qaNeutralEnabled=true')")
+          s=s.replace("'dbpress','dbrow','barbench'","'dbpress','dbrow','barbench','cablefly','highpulley','lowpulley'")
+          s=s.replace("  offered=page.evaluate('window.qaGluteProtectedProof||null')", "  offered=page.evaluate('window.qaNeutralDecision||null')")
+          s=s.replace("'why':offered.get('why') if offered else None","'decision':offered")
+          s=s.replace("  if focus=='glutes' and i==2:assert 'hip' in actual['plan'] and 'dbpress' not in actual['plan']","  if focus=='glutes' and i==2:assert 'hip' in actual['plan']")
+          s=s.replace("  offered=page.evaluate('window.qaNeutralDecision||null')", "  offered=page.evaluate('window.qaNeutralDecision||null')\n  if i in (4,7,10):print(json.dumps({'traceSession':i+1,'trace':page.evaluate('window.qaTrace||[]').pop() if page.evaluate('window.qaTrace?.length||0') else None},ensure_ascii=False),flush=True)") 
+          compile(s,'neutral.py','exec');Path('neutral.py').write_text(s)
+          PY
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' demo2/sw.js
+          node "$Z/stage.cjs" demo2/index.html
+          sha256sum demo2/index.html demo2/sw.js
+          for mode in stock neutral; do
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python neutral.py demo2 glutes "$mode" >"$mode.log" 2>&1 || { tail -32 "$mode.log"; exit 1; }
+            grep -E 'naturalClosures|decision|setRepsRest|traceSession' "$mode.log"
+          done
+          python3 - <<'PY'
+          import json
+          def trajectory(f):
+           return {x['n']:x for r in open(f) if r.startswith('{"n"') for x in [json.loads(r)]}
+          a,b=map(trajectory,['stock.log','neutral.log'])
+          assert len(a)==len(b)==15
+          print(json.dumps({'changed':[i for i in a if a[i]['plan']!=b[i]['plan'] or a[i]['setRepsRest']!=b[i]['setRepsRest']], 'compared':15}))
+          PY
