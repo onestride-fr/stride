@@ -94,5 +94,51 @@ const newState=p=>p.evaluate(()=>{const all=JSON.parse(localStorage.getItem(prof
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({mode,scenario,viewport:[w,h],after:after.a.logs.length,before:before.a.logs.length,insertedBefore:before.a.strideRestInserted,insertedAfter:after.a.strideRestInserted,ui,persisted:afterReload.a.logs.length}));
   await ctx.close();
- }}finally{await browser.close();srv.close();}
+ }
+ if(mode==='candidate')for(const [w,h] of [[390,844],[844,390]]){
+  const ctx=await browser.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true,locale:'fr-FR',serviceWorkers:'block'});
+  await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+  const pg=await ctx.newPage();
+  const errors=[];pg.on('pageerror',e=>errors.push(String(e)));
+  pg.on('dialog',async d=>d.message().startsWith('Terminer')?d.accept():d.dismiss());
+  await pg.goto(base);await pg.waitForFunction(()=>typeof strideOpenRestInsert==='function');await seed(pg);
+  const orig=await newState(pg),series=pg.locator('.stride-rest-extra-set'),resume=pg.getByRole('button',{name:'Reprendre maintenant',exact:true});
+  const beginQuota=()=>pg.evaluate(()=>{
+   const f=Storage.prototype.setItem;
+   window.qaOriginalSet=f;window.qaFailedWrites=0;
+   Storage.prototype.setItem=function(k,v){if(k===profileKey){window.qaFailedWrites++;throw new DOMException('quota fixture','QuotaExceededError');}return f.call(this,k,v);};
+  });
+  const endQuota=()=>pg.evaluate(()=>{Storage.prototype.setItem=window.qaOriginalSet;});
+  await beginQuota();await series.tap();
+  assert.equal(await series.getAttribute('aria-pressed'),'false');
+  assert.equal((await newState(pg)).raw,orig.raw);
+  await resume.tap();assert(await resume.isVisible());assert.equal((await newState(pg)).raw,orig.raw);
+  await pg.getByRole('button',{name:'Terminer',exact:true}).tap();assert.equal(await pg.locator('#feedbackdialog').count(),0);
+  assert.equal((await newState(pg)).raw,orig.raw);assert.match(await pg.locator('.stride-rest-write-notice').first().textContent(),/impossible.*intacte/i);
+  await endQuota();await series.tap();assert.equal(await series.getAttribute('aria-pressed'),'true');
+  const selected=await newState(pg);assert(selected.a.restSetChoice);assert.equal(selected.a.rest,orig.a.rest);
+  await pg.reload();await pg.waitForFunction(()=>!!d.active?.restSetChoice);await pg.evaluate(()=>show('train'));
+  assert.equal(await series.getAttribute('aria-pressed'),'true');await series.tap();assert.equal(await series.getAttribute('aria-pressed'),'false');
+  assert.equal((await newState(pg)).a.restSetChoice,undefined);
+  const view=pg.getByRole('button',{name:'Voir la séance',exact:true});await view.tap();
+  const dlg=pg.locator('#strideActiveRestSession[open]'),handle=dlg.locator('[data-route-handle]').first();
+  assert(await handle.isVisible());await handle.focus();await handle.press('ArrowDown');
+  const moved=await newState(pg);assert.deepEqual(moved.a.plan,['hip','ham','leg']);assert.equal(moved.a.rest,orig.a.rest);
+  await dlg.getByRole('button',{name:'Retour au chrono',exact:true}).tap();await dlg.waitFor({state:'detached'});assert(await view.isVisible());
+  // An old on-disk record can lack the optional Coach revision; the global Coach revision is unchanged.
+  await pg.evaluate(()=>{delete d.active.coachRevision;d.active.rest=Date.now()-50;persistProfiles();});
+  await beginQuota();
+  const old=await newState(pg);await pg.evaluate(()=>show('train'));
+  assert(await resume.isVisible());await pg.waitForTimeout(550);
+  assert.equal(await pg.evaluate(()=>window.qaFailedWrites),1,'automatic expiration must not retry on a timer loop');
+  assert.equal((await newState(pg)).raw,old.raw);
+  assert.equal(await pg.locator('#clock').textContent(),'00:00');
+  await endQuota();await resume.tap();await pg.locator('#strideWorkSetAction').waitFor();
+  const final=await newState(pg);assert.equal(final.a.rest,0);assert.deepEqual(final.a.logs,orig.a.logs);
+  assert.deepEqual(final.program,orig.program);assert.deepEqual(final.history,orig.history);assert.deepEqual(final.other,orig.other);
+  await pg.evaluate(()=>strideFinishExerciseRest(d.active));assert.equal((await newState(pg)).raw,final.raw);
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({viewport:[w,h],quotaRetry:true,stopNeverOpenedFalseBilan:true,choiceDurableAndReversible:true,reorderedByKeyboard:true,legacyExpirationOneAttempt:true,replayNoWrite:true,oldHistoryAndNeighborPreserved:true}));
+  await ctx.close();
+ }
+ }finally{await browser.close();srv.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
