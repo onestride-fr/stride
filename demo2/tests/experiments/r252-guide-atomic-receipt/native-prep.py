@@ -32,23 +32,24 @@ s=s.replace(a,"""   if st['k']=='press' and not attested:
      dlg.get_by_label('J’utilise une charge externe, pas une assistance.').check()
      dlg.get_by_role('button',name='Attester ce poste').click()
     dlg.wait_for(state='hidden');attested=True
-    if gear=='restart':
-     old=page.evaluate('d.active.start')
-     now_shift(page.evaluate('Date.now()')+2000)
-     page.locator('button[onclick*="optionsdialog"]').first.click()
-     page.get_by_role('button',name='Recommencer la séance',exact=True).click()
-     try:page.wait_for_function('old=>d.active?.start>old',arg=old,timeout=3500)
-     except Exception:
-      print(json.dumps({'restartFailure':dialogs,'facts':page.evaluate("()=>({secure:isSecureContext,crypto:!!crypto.subtle,input:strideUnstartedSessionHasInput(),current:Date.now(),previous:d.active?.start,mismatch:(()=>{const x=JSON.parse(localStorage.getItem(profileKey)),other=x.items[profiles.current].data;return {ownerMatches:x.current===profiles.current,diff:Object.keys({...d,...other}).filter(k=>JSON.stringify(d[k])!==JSON.stringify(other[k]))}})(),history:d.history.length})")}),flush=True)
-      raise
-     assert page.evaluate('d.active.logs.length===0 && window.qaGuideReceipt===null')
-     continue
     if gear=='reload':
      page.reload(wait_until='domcontentloaded')
      page.get_by_role('button',name='Reprendre →',exact=True).click()
     if gear=='work-quota':tripQuota()
     if gear=='venue':page.evaluate("d.gym='Autre salle fictive';gyms[d.gym]={present:['press','row','bike','leg','lat','pec','shoulder','curl'],absent:[]}")
     if gear=='pain':page.locator('#feel').select_option('pain')
+   if gear=='restart' and attested and st['k']=='press' and not perturbed:
+    perturbed=True
+    old=page.evaluate('d.active.start')
+    now_shift(page.evaluate('Date.now()')+2000)
+    page.locator('button[onclick*="optionsdialog"]').first.click()
+    page.get_by_role('button',name='Recommencer la séance',exact=True).click()
+    try:page.wait_for_function('old=>d.active?.start>old',arg=old,timeout=3500)
+    except Exception:
+     print(json.dumps({'restartFailure':dialogs,'facts':page.evaluate("()=>({secure:isSecureContext,crypto:!!crypto.subtle,input:strideUnstartedSessionHasInput(),current:Date.now(),previous:d.active?.start,mismatch:(()=>{const x=JSON.parse(localStorage.getItem(profileKey)),other=x.items[profiles.current].data;return {ownerMatches:x.current===profiles.current,diff:Object.keys({...d,...other}).filter(k=>JSON.stringify(d[k])!==JSON.stringify(other[k]))}})(),history:d.history.length})")}),flush=True)
+     raise
+    assert page.evaluate('d.active.logs.length===0 && window.qaGuideReceipt===null')
+    continue
    if attested and st['k']!='press' and not post:
     dlg=guide();confirm=dlg.get_by_role('button',name='Confirmer la technique')
     if gear in ('ok','delayed','double','finish-quota'):
