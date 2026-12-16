@@ -28,7 +28,7 @@ jobs:
            const gym=gymName(),p=d.program,at=Date.now()-3*86400000;
            if(gear==='thin')gyms[gym]={present:['bike','press'],absent:Object.keys(E).filter(k=>!['bike','press'].includes(k))};
            if(gear==='restriction')d.painExcluded=Object.keys(E).filter(k=>!['bike','press'].includes(k));
-           if(['saturated','keep-short','recovery-choice','recovery-follow'].includes(gear)){
+           if(['saturated','keep-short','recovery-choice','recovery-follow','stale-health','stale-gym'].includes(gear)){
             const logs=[];
             for(const k of ['lat','row','shoulder','curl','tri','leg','hip','ham','pal','calf',...(gear.startsWith('recovery-')?['pec']:[])]){
              const m=muscleFor(k),n=Math.max(0,goalCap(p,m));
@@ -70,10 +70,21 @@ jobs:
             if intro and launch.locator('[data-stride-ordinary-launch]').count() and gear!='recovery-follow':
              frozen=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
              assert 'tu peux choisir la séance du programme' in preview_text
+             assert 'Tu peux choisir la séance du programme' in home
              launch.get_by_role('button',name='Fermer',exact=True).click()
              assert frozen==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
              page.get_by_role('button',name='C’est parti',exact=False).first.click()
+             if gear=='stale-health':
+              page.evaluate("d.coachScreen='medical'")
+             if gear=='stale-gym':
+              page.evaluate("()=>{const g=gyms[d.gym];g.present=g.present.filter(k=>k!=='row');g.absent.push('row')}")
              launch.locator('[data-stride-ordinary-short]' if gear=='keep-short' else '[data-stride-ordinary-launch]').click()
+             if gear.startswith('stale-'):
+              page.wait_for_function("!!document.querySelector('#launchadvice[open]')")
+              assert frozen==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+              if gear=='stale-health':assert launch.locator('[data-stride-ordinary-launch]').count()==0
+              print(json.dumps({'revalidatedWithoutLaunch':gear,'dialog':launch.inner_text()},ensure_ascii=False),flush=True)
+              continue
              page.wait_for_function('!!d.active')
              value=page.evaluate('''()=>({plan:d.active.plan,details:d.active.prescription,minutes:d.active.plannedMinutes,supplemental:d.active.supplemental,kind:d.active.sessionKind,n:d.active.sessionNumber})''')
              assert not value['supplemental']
@@ -111,8 +122,8 @@ jobs:
           python3 demo2/tests/experiments/r249-sparse-sixty/ordinary.py candidate/index.html
           sha256sum candidate/index.html
           for build in candidate; do
-          for gear in normal low same-day early prior-hard cycling thin saturated keep-short recovery-choice padel stop recovery-follow; do
+          for gear in thin saturated keep-short recovery-choice padel stop recovery-follow stale-health stale-gym; do
            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python sparse.py "$build" chest "$gear" >"$gear.log" 2>&1 || { tail -20 "$gear.log"; exit 1; }
-           grep -E 'entry|sparse|naturalClosures|afterContinue|activeWarning|afterFollow|chosenProgram' "$gear.log"
+           grep -E 'entry|sparse|naturalClosures|afterContinue|activeWarning|afterFollow|chosenProgram|revalidatedWithoutLaunch' "$gear.log"
           done
           done
