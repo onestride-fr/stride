@@ -4363,13 +4363,23 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
   const mapSlot=(keys,from,to)=>keys.filter(k=>k!==to).map(k=>k===from?to:k);
   const replaceAccessory=(from,to)=>strideSeriesBudget(p,mapSlot(pool,from,to),now,
    {...strideLowerOptions,extraPool:mapSlot(extraPool,from,to)});
-  rankedAccessory=variationApi.select({rows:prescribedRows,pool:[...new Set([...pool,...extraPool])],
-   allocate:replaceAccessory,info:station,history:d.history,
+  const referenceChoice=typeof variationApi.selectConfirmedPress==='function'?
+   variationApi.selectConfirmedPress({rows:prescribedRows,pool,allocate:replaceAccessory,info:station,history:d.history,
+    programId:p.id,venue:gymName(),index:p.completed,kind,focus:p.focus,now,dayKey:localDay,health:strideHistoryHealthSignal}):null;
+  const workoutPool=referenceChoice?mapSlot(pool,'press','dbpress'):pool;
+  const workoutExtras=referenceChoice?mapSlot(extraPool,'press','dbpress'):extraPool;
+  const afterReference=referenceChoice?.rows||prescribedRows;
+  const varyAccessory=(from,to)=>strideSeriesBudget(p,mapSlot(workoutPool,from,to),now,
+   {...strideLowerOptions,extraPool:mapSlot(workoutExtras,from,to)});
+  rankedAccessory=variationApi.select({rows:afterReference,pool:[...new Set([...workoutPool,...workoutExtras])],
+   allocate:varyAccessory,info:station,history:d.history,
    programId:p.id,venue:gymName(),frequency:p.frequency,index:p.completed,kind,now,dayKey:localDay,
    since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal});
+  if(referenceChoice)warnings.push('Développé haltères : le banc et les haltères sont confirmés et tu as déjà pratiqué ce mouvement ici. Utilise seulement une charge adaptée aux haltères.');
   if(rankedAccessory?.key==='overheadtri')warnings.push('Après les extensions vers le sol, tu retrouves l’extension au-dessus de la tête déjà pratiquée ici. Garde une position confortable, sans cambrer, et utilise la charge propre à ce mouvement.');
   else if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
    ' varie le travail accessoire de la semaine. Tes repères, la dose et le repos restent identiques. Utilise une charge adaptée à ce mouvement.');
+  rankedAccessory=rankedAccessory||referenceChoice;
  }
 for(const row of rankedAccessory?.rows||prescribedRows){
  const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?'Bloc force : séries plus courtes sur ce mouvement déjà maîtrisé. Garde une marge de 2–3 répétitions ; la charge n’est pas changée.':tired||factor<1?'Très facile, garde 4–5 répétitions en réserve.':row.techniqueHandoff?'Tu retrouves la plage de force sur cet exercice. Garde une charge maîtrisée ; aucune hausse n’est imposée.':row.techniqueGuidance?strideNormalTechniqueCue(row.k):row.techniqueIntro?'Technique d’abord : choisis une résistance maîtrisée et garde une marge. Les séries restent celles du programme.':phase.phase==='base'?'Apprends le mouvement : garde 3–4 répétitions en réserve.':'Garde 2–3 répétitions en réserve, sans dégrader la technique.';

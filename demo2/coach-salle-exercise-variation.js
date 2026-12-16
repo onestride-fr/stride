@@ -29,13 +29,13 @@
    !z.durationSeconds&&Number.isInteger(z.reps)&&z.reps>0&&Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=n);
   return qualified.length===n&&new Set(qualified.map(z=>z.setNumber)).size===n;
  }
- function practicedOverhead(history,venue,now,health,dayKey){
+ function practicedAtVenue(history,key,venue,now,health,dayKey){
   if(typeof dayKey!=='function')return false;
   const valid=history.filter(h=>h&&h.gym===venue&&(!h.originalGym||h.originalGym===venue)&&
    h.closureKind==='finished'&&!h.partial&&!h.shortened&&!h.supplemental&&!h.isSharedWorkout&&
    (h.resumeEvents||[]).every(f=>station(f)&&f.toGym===venue)&&!h.feedback?.stopReason&&
    h.feedback?.fatigue!=='high'&&['normal','easy'].includes(h.feedback?.difficulty)&&health(h)===false&&
-   Number.isFinite(h.end)&&h.end<=now&&h.end>=now-28*86400000&&completed(h,'overheadtri',venue));
+   Number.isFinite(h.end)&&h.end<=now&&h.end>=now-28*86400000&&completed(h,key,venue));
   return new Set(valid.map(h=>dayKey(h.end))).size>=2;
  }
  function select({rows,pool,allocate,info,history,programId,venue,frequency,index,kind,now,since,health,dayKey}){
@@ -67,7 +67,7 @@
    // Either prove that the identical loading was performed in another slot
    // of the current week, or keep the same already established variant.
    for(const k of pairs[old.k]){
-    if(k==='overheadtri'&&(!['upperB','fullB'].includes(kind)||!practicedOverhead(history,venue,now,health,dayKey)))continue;
+    if(k==='overheadtri'&&(!['upperB','fullB'].includes(kind)||!practicedAtVenue(history,'overheadtri',venue,now,health,dayKey)))continue;
     const target=info(k);
     if(stockKeys.includes(k)||!target?.allowed||target.compound||target.timed||target.perSide||
       !target.media||!target.confirmed||source.pattern!==target.pattern||!equal(sorted(source.credits),sorted(target.credits)))continue;
@@ -87,5 +87,30 @@
   }
   return null;
  }
- return {select};
+ function selectConfirmedPress({rows,pool,allocate,info,history,programId,venue,index,kind,focus,now,health,dayKey}){
+  if(focus!=='chest'||!['upperA','upperB','fullA','fullB'].includes(kind)||!programId||!venue||
+     !Array.isArray(rows)||!Array.isArray(pool)||!Array.isArray(history)||!Number.isInteger(index)||index<0||
+     rows.some(r=>r.k==='dbpress')||!pool.includes('press'))return null;
+  const old=rows.find(r=>r.k==='press');
+  const source=info('press'),target=info('dbpress');
+  if(!old||old.sets<2||old.strideForceRole||old.strengthPhase||old.techniqueIntro||old.techniqueGuidance||old.techniqueHandoff||
+     !source?.allowed||!target?.allowed||!target.confirmed||!target.media||source.perSide||target.perSide||
+     target.timed||source.pattern!==target.pattern||!equal(sorted(source.credits),sorted(target.credits)))return null;
+  const atVenue=h=>h?.gym===venue&&(!h.originalGym||h.originalGym===venue)&&
+   (h.resumeEvents||[]).every(f=>station(f)&&f.toGym===venue)&&Number.isFinite(h.end)&&h.end<=now;
+  const current=history.filter(h=>h?.programId===programId&&!h.once&&!h.supplemental&&!h.isSharedWorkout);
+  if(current.some(h=>h.sessionNumber===index+1))return null;
+  const useCurrent=current.some(h=>atVenue(h)&&h.closureKind==='finished'&&!h.partial&&health(h)===false&&completed(h,'dbpress',venue));
+  // Never demote an established machine reference, even if its status is
+  // presently unconfirmed. Keep an already chosen dumbbell reference stable.
+  if(history.some(h=>atVenue(h)&&h.originalPlan?.includes('press')&&h.logs?.some(z=>
+      z.k==='press'&&z.gym===venue&&z.status==='complete'&&z.reps>0)))return null;
+  if(!useCurrent&&(source.confirmed||current.some(h=>['upperA','upperB','fullA','fullB'].includes(h.sessionKind))||
+      !practicedAtVenue(history,'dbpress',venue,now,health,dayKey)))return null;
+  const next=allocate('press','dbpress'), keys=rows.map(r=>r.k==='press'?'dbpress':r.k);
+  if(!Array.isArray(next)||!equal(next.map(r=>r.k),keys)||
+     next.some((r,i)=>!equal(doseWithoutKey(r),doseWithoutKey(rows[i]))))return null;
+  return {rows:next,key:'dbpress',replaces:'press'};
+ }
+ return {select,selectConfirmedPress};
 });

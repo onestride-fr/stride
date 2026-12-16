@@ -1,4 +1,4 @@
-name: Ch15 Salle — fundamental patterns native probe
+name: Ch15 Salle — confirmed horizontal press native QA
 on:
   push:
     branches: [coach/salle-library-ch15-fundamentals-r264]
@@ -24,8 +24,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {focus: balanced, minutes: 90, equipment: confirmed}
           - {focus: chest, minutes: 90, equipment: confirmed}
+          - {focus: chest, minutes: 90, equipment: press-confirmed}
+          - {focus: chest, minutes: 90, equipment: db-presumed}
+          - {focus: chest, minutes: 90, equipment: restricted}
+          - {focus: chest, minutes: 90, equipment: legacy-anchor}
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:
@@ -47,6 +50,15 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           F=demo2/tests/experiments/salle-variation-ch15
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          N=4; if [ "$FOCUS" = chest ]; then N=3; fi
-          .venv/bin/python "$F/fundamental-native.py" demo2 "$FOCUS" 0 2 "$EQUIP" "$MINUTES" "$N" | tee /tmp/lower.jsonl
-          python3 -c 'import json; d=[json.loads(l) for l in open("/tmp/lower.jsonl") if l.startswith("{\"session\":")]; print([(x["session"],x["kind"],{k:x["work"][k] for k in ("press","barbench","dbpress","trxpress","strideWallPush","hip","ham","leg","kbdead","strideHinge","backext","rdl") if k in x["work"]}) for x in d]); assert len(d) in (6,8)'
+          cp demo2/index.html /tmp/fund-new.html
+          cp demo2/coach-salle-exercise-variation.js /tmp/fund-new.js
+          BASE=8ec292f12f9a2543bba8af00f805704f004a6427
+          for f in index.html coach-salle-exercise-variation.js; do
+            curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$BASE/demo2/$f" -o "demo2/$f"
+          done
+          test "$(git hash-object demo2/index.html)" = 699c7360d042788919c114edcbdb363a60d57162
+          .venv/bin/python "$F/fundamental-native.py" demo2 "$FOCUS" 0 2 "$EQUIP" "$MINUTES" 3 | tee /tmp/stock.jsonl
+          cp /tmp/fund-new.html demo2/index.html
+          cp /tmp/fund-new.js demo2/coach-salle-exercise-variation.js
+          .venv/bin/python "$F/fundamental-native.py" demo2 "$FOCUS" 1 2 "$EQUIP" "$MINUTES" 3 | tee /tmp/candidate.jsonl
+          python3 "$F/fundamental-compare.py" /tmp/stock.jsonl /tmp/candidate.jsonl "$EQUIP"

@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {select}=require('../coach-salle-exercise-variation.js');
+const {select,selectConfirmedPress}=require('../coach-salle-exercise-variation.js');
 const now=1700000000000;
 const row=k=>({k,sets:2,reps:'10–15',rest:90,minutes:4});
 function fixture(){
@@ -94,4 +94,21 @@ const untried=arms();untried.history.pop();assert.equal(select(untried).key,'cab
 const sameDay=arms();sameDay.dayKey=()=>1;assert.equal(select(sameDay).key,'cablebartri');
 const different=arms();different.history[2].gym='different';assert.equal(select(different).key,'cablebartri');
 const stopped=arms();stopped.history[2].feedback={difficulty:'normal',stopReason:'pain'};assert.equal(select(stopped).key,'cablebartri');
-console.log('PASS '+(cases.length+10)+' conservative exercise variety contracts');
+function pressing(){
+ const x=fixture();x.index=0;x.focus='chest';x.kind='upperA';x.dayKey=at=>Math.floor(at/86400000);
+ x.rows=['press','row','leg'].map(row);x.pool=x.rows.map(r=>r.k);
+ x.allocate=(a,b)=>x.pool.map(k=>row(k===a?b:k));
+ const h=x.history.shift();
+ for(const days of [8,12])
+  x.history.push({...h,programId:'previous',end:x.now-days*86400000,
+   originalPlan:['dbpress'],originalPrescription:{dbpress:{sets:2}},logs:h.logs.map(z=>({...z,k:'dbpress',kg:7}))});
+ x.info=k=>({allowed:true,confirmed:k==='dbpress',media:true,pattern:'pushH',credits:{chest:1,triceps:.5,shoulders:.5}});
+ return x;
+}
+assert.equal(selectConfirmedPress(pressing()).key,'dbpress');
+const untriedPress=pressing();untriedPress.history.pop();assert.equal(selectConfirmedPress(untriedPress),null);
+const machineConfirmed=pressing(),oldInfo=machineConfirmed.info;machineConfirmed.info=k=>({...oldInfo(k),confirmed:true});assert.equal(selectConfirmedPress(machineConfirmed),null);
+const existingMachine=pressing(),witness=existingMachine.history[0];existingMachine.history.push({...witness,originalPlan:['press'],logs:witness.logs.map(z=>({...z,k:'press'}))});assert.equal(selectConfirmedPress(existingMachine),null);
+const differentDose=pressing(),allocatePress=differentDose.allocate;differentDose.allocate=(a,b)=>allocatePress(a,b).map(r=>r.k===b?{...r,rest:75}:r);assert.equal(selectConfirmedPress(differentDose),null);
+const continuation=pressing();continuation.index=4;const historyPress=continuation.history[0];continuation.history.push({...historyPress,programId:'p',sessionNumber:3,end:continuation.now-86400000});continuation.info=k=>({...oldInfo(k),confirmed:true});assert.equal(selectConfirmedPress(continuation).key,'dbpress');
+console.log('PASS '+(cases.length+16)+' conservative exercise variety contracts');
