@@ -111,4 +111,9 @@ const machineConfirmed=pressing(),oldInfo=machineConfirmed.info;machineConfirmed
 const existingMachine=pressing(),witness=existingMachine.history[0];existingMachine.history.push({...witness,originalPlan:['press'],logs:witness.logs.map(z=>({...z,k:'press'}))});assert.equal(selectConfirmedPress(existingMachine),null);
 const differentDose=pressing(),allocatePress=differentDose.allocate;differentDose.allocate=(a,b)=>allocatePress(a,b).map(r=>r.k===b?{...r,rest:75}:r);assert.equal(selectConfirmedPress(differentDose),null);
 const continuation=pressing();continuation.index=4;const historyPress=continuation.history[0];continuation.history.push({...historyPress,programId:'p',sessionNumber:3,end:continuation.now-86400000});continuation.info=k=>({...oldInfo(k),confirmed:true});assert.equal(selectConfirmedPress(continuation).key,'dbpress');
-console.log('PASS '+(cases.length+16)+' conservative exercise variety contracts');
+const progressionOnReference=continuation.allocate;
+continuation.allocate=(a,b)=>progressionOnReference(a,b).map(r=>r.k===b?{...r,sets:r.sets+1,minutes:r.minutes+2}:r);
+assert.equal(selectConfirmedPress(continuation).rows.find(r=>r.k==='dbpress').sets,3);
+continuation.allocate=(a,b)=>progressionOnReference(a,b).map(r=>r.k===b?{...r,sets:1}:r);
+assert.equal(selectConfirmedPress(continuation),null);
+console.log('PASS '+(cases.length+18)+' conservative exercise variety contracts');

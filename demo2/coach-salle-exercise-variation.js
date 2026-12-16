@@ -108,9 +108,17 @@
   if(!useCurrent&&(source.confirmed||current.some(h=>['upperA','upperB','fullA','fullB'].includes(h.sessionKind))||
       !practicedAtVenue(history,'dbpress',venue,now,health,dayKey)))return null;
   const next=allocate('press','dbpress'), keys=rows.map(r=>r.k==='press'?'dbpress':r.k);
-  if(!Array.isArray(next)||!equal(next.map(r=>r.k),keys)||
-     next.some((r,i)=>!equal(doseWithoutKey(r),doseWithoutKey(rows[i]))))return null;
-  return {rows:next,key:'dbpress',replaces:'press'};
+  if(!Array.isArray(next)||!equal(next.map(r=>r.k),keys))return null;
+  const valid=next.every((r,i)=>{
+   const previous=rows[i];
+   if(r.k!=='dbpress'||!useCurrent)return equal(doseWithoutKey(r),doseWithoutKey(previous));
+   // An approved, already trained repère gets its own history-based dose.
+   // Preserve the other rows, repetition format and rest; do not score
+   // the branch against imaginary logged work on the unconfirmed machine.
+   const steady=({k,sets,minutes,...dose})=>dose;
+   return equal(steady(r),steady(previous))&&Number.isInteger(r.sets)&&r.sets>=previous.sets&&r.sets<=previous.sets+1;
+  });
+  return valid?{rows:next,key:'dbpress',replaces:'press'}:null;
  }
  return {select,selectConfirmedPress};
 });
