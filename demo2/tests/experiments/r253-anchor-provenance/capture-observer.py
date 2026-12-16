@@ -20,7 +20,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage'])
  ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
  ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
- ctx.add_init_script("Object.defineProperty(performance,'now',{value:()=>Date.now()}); window.qaRestTrace=[];")
+ ctx.add_init_script("Object.defineProperty(performance,'now',{value:()=>window.qaFixtureTime}); window.qaRestTrace=[]; window.qaFixtureTime=0;")
  page=ctx.new_page()
  page.on('dialog',lambda d:(dialogs.append(d.message),d.accept()))
  page.goto(origin,wait_until='domcontentloaded')
@@ -42,6 +42,7 @@ with sync_playwright() as p:
  assert page.evaluate("d.program.frequency===3 && d.program.completed===0 && !d.history.length && !Object.hasOwn(d.program,'gym')")
  def now_shift(ms):
   page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
+  page.evaluate('ms=>window.qaFixtureTime=ms',ms)
  def complete():
   empty_value=None;seen_alt=False
   for n in range(110):
@@ -76,7 +77,7 @@ with sync_playwright() as p:
   return empty_value
  for i in range(1):
   day=i//3*7+[0,2,4][i%3]-(1 if i==4 and gear=='advance' else 0)
-  page.clock.set_fixed_time(t0+timedelta(days=day))
+  now_shift(int((t0+timedelta(days=day)).timestamp()*1000))
   if i==3:
    original=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    dates=[int((t0+timedelta(days=d)).timestamp()*1000) for d in [7,9,11,14,16,18]]
