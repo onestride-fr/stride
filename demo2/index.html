@@ -2565,7 +2565,7 @@ function strideSalleHingeComplement(p,kind,now,opts,conditions,plan,details,rema
     plan.some(x=>movementPatterns[x]==='hinge')||!plan.some(x=>movementPatterns[x]==='kneeFlex')||
     !plan.some(x=>movementPatterns[x]==='squat')||!plan.some(x=>movementPatterns[x]==='hipExt'))return null;
  const history=d.history||[];
- const clean=h=>h?.closureKind==='finished'&&!h.supplemental&&!h.isSharedWorkout&&h.gym===venue&&
+ const clean=h=>h?.closureKind==='finished'&&!h.partial&&!h.shortened&&!h.feedback?.stopReason&&!h.supplemental&&!h.isSharedWorkout&&h.gym===venue&&
     Number.isFinite(h.end)&&h.end<now&&!strideHistoryHealthSignal(h)&&
     !h.logs?.some(z=>['pain','hard'].includes(z?.feel));
  const valid=(z,key)=>z?.k===key&&(z.gym===venue||!z.gym)&&z.status==='complete'&&strideSeriesLogged(z);
@@ -4712,6 +4712,10 @@ const hinge=strideSalleHingeComplement(p,kind,now,opts,{tired,chooseTraining,pro
 if(hinge&&add(hinge.k,hinge.sets,hinge.rest,hinge.reps,hinge.minutes,'Charnière complémentaire : garde une charge maîtrisée et de la marge.')){
  const final=plan.findLastIndex((x,i)=>i>0&&isTimed(x));
  if(final>0){plan.pop();plan.splice(final,0,hinge.k);}
+ if(remaining<8){
+  const short=warnings.indexOf('La séance prévue est plus courte que le temps choisi.');
+  if(short>=0)warnings.splice(short,1);
+ }
  warnings.push('La flexion de genou reste prévue. Le soulevé de terre kettlebell ajoute une charnière complémentaire déjà pratiquée dans cette salle, sans modifier tes repères.');
 }
 strideApplyCycleStrategy(plan,details,p,phase.phase,now);

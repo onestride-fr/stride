@@ -6,5 +6,13 @@
   [
     "strideApplyCycleStrategy(plan,details,p,phase.phase,now);\nreturn strideNoticeWithoutDirectTarget",
     "const hinge=strideSalleHingeComplement(p,kind,now,opts,{tired,chooseTraining,protectRecent,factor,\n ready:ready.factor,event:event.stage,hardExternal:ext.hard||ext.muscles.size,recoveryAltered:!!recoveryProbe||!!heldAnchor},plan,details,remaining,counts);\nif(hinge&&add(hinge.k,hinge.sets,hinge.rest,hinge.reps,hinge.minutes,'Charnière complémentaire : garde une charge maîtrisée et de la marge.')){\n const final=plan.findLastIndex((x,i)=>i>0&&isTimed(x));\n if(final>0){plan.pop();plan.splice(final,0,hinge.k);}\n warnings.push('La flexion de genou reste prévue. Le soulevé de terre kettlebell ajoute une charnière complémentaire déjà pratiquée dans cette salle, sans modifier tes repères.');\n}\nstrideApplyCycleStrategy(plan,details,p,phase.phase,now);\nreturn strideNoticeWithoutDirectTarget"
+  ],
+  [
+    "const clean=h=>h?.closureKind==='finished'&&!h.supplemental&&!h.isSharedWorkout&&h.gym===venue&&",
+    "const clean=h=>h?.closureKind==='finished'&&!h.partial&&!h.shortened&&!h.feedback?.stopReason&&!h.supplemental&&!h.isSharedWorkout&&h.gym===venue&&"
+  ],
+  [
+    " if(final>0){plan.pop();plan.splice(final,0,hinge.k);}\n warnings.push('La flexion",
+    " if(final>0){plan.pop();plan.splice(final,0,hinge.k);}\n if(remaining<8){\n  const short=warnings.indexOf('La séance prévue est plus courte que le temps choisi.');\n  if(short>=0)warnings.splice(short,1);\n }\n warnings.push('La flexion"
   ]
 ]

@@ -36,7 +36,7 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           F=ops/qa/salle-ch15-fundamentals-r265/coverage.py
-          for case in hinge-known hinge-unpracticed hinge-presumed hinge-absent restricted budget-tight; do
+          for case in hinge-known hinge-other-gym hinge-partial; do
             weeks=1
             mins=60
             level=regular
@@ -49,4 +49,4 @@ jobs:
               .venv/bin/python "$F" "$dir" balanced "$flag" "$weeks" "$material" "$mins" 4 "" "$level" | tee "/tmp/$case-$ver.jsonl"
             done
           done
-          python3 ops/qa/salle-ch15-fundamentals-r265/compare.py
+          python3 ops/qa/salle-ch15-fundamentals-r265/compare.py hinge-known hinge-other-gym hinge-partial

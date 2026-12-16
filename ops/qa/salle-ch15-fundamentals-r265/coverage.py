@@ -54,17 +54,17 @@ with sync_playwright() as p:
  assert page.evaluate("f=>d.program.frequency===f && d.program.completed===0 && !d.history.length",frequency)
  matrix=page.evaluate("""()=>Object.fromEntries(['press','dbpress','cablepress','strideWallPush','pushup','pushupknee','pushupincline','rdl','kbdead','backext','strideHinge','ham','lyingham','row','trxrow','lat','leg','kbgoblet','stepup','hip','calf','seatedcalf','pal','plank'].map(k=>[k,{active:!!E[k],eligible:safeAvailable(k),confirmed:exercisePresent(k),pattern:movementPatterns[k]||null,media:strideMannequinEntry(k)?.images?.length||0,gear:equipmentDeps[k]||[],credits:muscleCredits(k)}]))""")
  print(json.dumps({'matrix':matrix,'focus':focus,'level':level,'material':material,'frequency':frequency},ensure_ascii=False),flush=True)
- if material in ('hinge-known','hinge-absent','hinge-presumed','restricted'):
-  page.evaluate("""()=>{
-   const gym=d.gym,k='kbdead';
+ if material in ('hinge-known','hinge-absent','hinge-presumed','restricted','hinge-other-gym','hinge-partial'):
+  page.evaluate("""material=>{
+   const gym=material==='hinge-other-gym'?'Autre salle fictive':d.gym,k='kbdead';
    for(const day of [12,9]){
     const end=Date.now()-day*86400000;
-    d.history.push({programId:'previous-fictitious',start:end-1800000,end,gym,originalGym:gym,once:true,closureKind:'finished',
+    d.history.push({programId:'previous-fictitious',start:end-1800000,end,gym,originalGym:gym,once:true,partial:material==='hinge-partial',closureKind:'finished',
      originalPlan:[k],originalPrescription:{[k]:{sets:2}},feedback:{difficulty:'normal',fatigue:'normal'},
      logs:[1,2].map(setNumber=>({k,kg:10,reps:10,feel:'normal',setNumber,gym,date:end-setNumber*60000,status:'complete'}))});
    }
    save();
-  }""")
+  }""",material)
  seed_count=page.evaluate("d.history.length")
  def now_shift(ms):
   page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
@@ -126,6 +126,8 @@ with sync_playwright() as p:
     counts:strideGymTargetWeeklyCounts(d.program,Date.now()),caps:['hamstrings','glutes'].map(m=>goalCap(d.program,m)),intro:d.program.strideWeekStrategy,fatigue:hardFatigue(Date.now()),health:strideRecentHealthSignal(Date.now()),ready:readinessState(Date.now()).factor})""")
    print(json.dumps({'probe':gate,'case':material,'variant':candidate},ensure_ascii=False),flush=True)
   estimate=page.evaluate("([s,t])=>strideEstimateTarget(s,t)",[desired,minutes])
+  if 'kbdead' in desired['plan'] and estimate['short']<8:
+   assert not any(w.startswith('La séance prévue est plus courte que le temps choisi.') for w in desired.get('warnings',[])),desired
   labels=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
   shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()
   assert labels==shown,(i+1,labels,shown)
