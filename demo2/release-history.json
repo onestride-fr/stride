@@ -1,6 +1,7 @@
 {
-  "currentVersion": "1.0.197",
+  "currentVersion": "1.0.198",
   "entries": [
+    {"version":"1.0.198","displayVersion":"1.0.198","summary":["Accueil et Parcours annoncent la durée réellement estimée et les choix disponibles avant le départ.","En Salle, une recommandation de récupération ou de volume récent ne bloque pas la séance du programme quand elle reste compatible avec le matériel et les restrictions. La récupération indépendante ne fait pas avancer le programme.","Si le contexte change ou que l’enregistrement échoue, la séance ne démarre pas et le programme comme le journal restent intacts."]},
     {"version":"1.0.197","displayVersion":"1.0.197","summary":["Dans les trois points d’un exercice, « Annuler le démarrage de la séance » revient à l’accueil sans rien inscrire au Journal si aucun travail n’a commencé.","« Recommencer la séance » repart de zéro avec une nouvelle heure de début après confirmation. Le plan et les séances précédentes ne changent pas."]},
     {"version":"1.0.196","displayVersion":"1.0.196","summary":["En récupération, jusqu’à cinq exercices compatibles peuvent être cochés ensemble, sans doublons.","En fin de séance, un message explique pourquoi aucune option n’apparaît ; le bouton de confirmation ne s’affiche pas à vide."]},
     {"version":"1.0.195","displayVersion":"1.0.195","summary":["Corrige le cadrage des exercices : une seule pose s’affiche à la fois sur la séance et dans le Guide.","Le défilement peut être mis en pause. Le vélo et l’elliptique gardent une illustration fixe."]},

@@ -4,6 +4,12 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.198
+
+- Accueil et Parcours annoncent la durée réellement estimée et les choix disponibles avant le départ.
+- En Salle, une recommandation de récupération ou de volume récent ne bloque pas la séance du programme quand elle reste compatible avec le matériel et les restrictions. La récupération indépendante ne fait pas avancer le programme.
+- Si le contexte change ou que l’enregistrement échoue, la séance ne démarre pas et le programme comme le journal restent intacts.
+
 ## V1.0.197
 
 - Dans les trois points d’un exercice, « Annuler le démarrage de la séance » revient à l’accueil sans rien inscrire au Journal si aucun travail n’a commencé.
