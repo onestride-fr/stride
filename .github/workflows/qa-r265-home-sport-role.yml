@@ -1,7 +1,7 @@
-name: QA r265 Maison sportif novice, objectifs et récupération
+name: QA r265 matrice des stratégies Maison
 on:
   push:
-    branches: [coach/qa-r265-home-sport-role]
+    branches: [coach/qa-r265-home-strategy-matrix]
 permissions:
   contents: read
 jobs:
@@ -9,9 +9,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [body, light]
+        scenario: [upper-body-short, upper-light-normal, global-body-short, global-light-normal]
     runs-on: ubuntu-24.04
-    timeout-minutes: 9
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Tester les parcours Maison r265 à partir des Objectifs
