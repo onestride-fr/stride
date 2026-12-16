@@ -36,8 +36,9 @@ def visit(page,expected):
  page.wait_for_function("e=>Boolean(window.strideDoseContext)===e",arg=expected)
 
 def worker(page,expected,previous=None):
+ page.evaluate("()=>{window.qaPriorController=navigator.serviceWorker.controller}")
  page.evaluate("""async()=>{const r=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await r.update()}""")
- page.wait_for_function("""async({expected,previous})=>{const k=await caches.keys();return !!navigator.serviceWorker.controller&&k.includes(expected)&&(!previous||!k.includes(previous));}""",arg={'expected':expected,'previous':previous})
+ page.wait_for_function("""async({expected,previous})=>{const k=await caches.keys();return !!navigator.serviceWorker.controller&&k.includes(expected)&&(!previous||!k.includes(previous)&&navigator.serviceWorker.controller!==window.qaPriorController);}""",arg={'expected':expected,'previous':previous})
  assert page.evaluate("document.querySelector('meta[name=application-version]').content")== '1.0.212'
 def check_cache(page,name,root,asset=False):
  async_hash="""async ({name,file})=>{const cache=await caches.open(name),r=await cache.match(file);if(!r)return null;const a=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());return Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join('');}"""
