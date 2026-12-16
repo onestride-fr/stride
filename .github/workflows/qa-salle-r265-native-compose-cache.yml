@@ -1,7 +1,7 @@
-name: Recette Chromium du composé Salle r265 (sans publication)
+name: Recette Chromium du composé Salle r265 avec progression kettlebell (sans publication)
 on:
   push:
-    branches: [qa/salle-r265-native-compose-cache]
+    branches: [qa/salle-r265-native-compose-kb-cache]
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,8 @@ jobs:
           BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
           REVIEW=d0f4d997580efefc77729410f699080b1b9c9299
           HARNESS=8cc8b7373a71b45780a07f6ceec4d4beb4c1a1a4
-          git fetch --no-tags --depth=1 origin "$BASE" "$REVIEW" "$HARNESS"
+          KB=e76d4533ca806d7fdaacc3364d28265b2763bab0
+          git fetch --no-tags --depth=1 origin "$BASE" "$REVIEW" "$HARNESS" "$KB"
           test "$(git diff --name-only "$BASE" HEAD -- demo2 animation-lab)" = ""
           mkdir -p /tmp/salle-stock /tmp/salle-composed
           git archive "$BASE" demo2 | tar -xf - -C /tmp/salle-stock
@@ -28,6 +29,9 @@ jobs:
           test "$(git hash-object "$d/demo2/index.html")" = c0946665f3904760cc4aaa23e335083954ecc64b
           patch --directory="$d" --fuzz=0 -p1 < ops/qa/salle-r265-compose-cache/composed-exact.patch
           test "$(git hash-object "$d/demo2/index.html")" = bc978e36258ada016afa4a46495558edc1ded88e
+          git show "$KB:ops/qa/salle-r265-compose-cache/kettlebell-rebased.patch" > /tmp/qa-kettlebell.patch
+          patch --directory="$d" --fuzz=0 -p1 < /tmp/qa-kettlebell.patch
+          test "$(git hash-object "$d/demo2/index.html")" = f16bf7c6aeb6fd07dd034cb9d4f65b60598ab18c
           git show "$REVIEW:demo2/coach-salle-exercise-variation.js" > "$d/demo2/coach-salle-exercise-variation.js"
           git show "$REVIEW:demo2/sw.js" > "$d/demo2/sw.js"
           test "$(git hash-object "$d/demo2/coach-salle-exercise-variation.js")" = 81c080b893d45f59c0559feb9769d03e8d36cd29
@@ -40,7 +44,7 @@ jobs:
             mv /tmp/salle-exact-sw.js "$package/sw.js"
             sed -i "s/coach-demo2-v1.0.212-r265/coach-demo2-qa-stock-r265/" "$package/sw.js"
           done
-          sed -i 's/coach-demo2-qa-stock-r265/coach-demo2-qa-compose-r265/' "$d/demo2/sw.js"
+          sed -i 's/coach-demo2-qa-stock-r265/coach-demo2-qa-compose-kb-r265/' "$d/demo2/sw.js"
           cmp "$d/demo2/stride-coach-resistance-experience.js" /tmp/salle-stock/demo2/stride-coach-resistance-experience.js
           git show "$HARNESS:ops/qa/gpt-salle-addenda2-r264/offline-composed.py" >/tmp/salle-native-compose.py
       - name: Reprendre et clôturer hors ligne puis revenir au stock
