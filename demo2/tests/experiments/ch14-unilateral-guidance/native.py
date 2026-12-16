@@ -125,6 +125,25 @@ try:
     page.reload(wait_until='domcontentloaded');date(page,20+7*week)
     assert before==page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.program,d.history])")
     page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
+   # Use the existing player and view the exercise's actual coaching copy.
+   for i in range(70):
+    st=page.evaluate("""()=>({k:d.active.plan[d.active.i],rest:d.active.rest,now:Date.now(),timed:!!document.querySelector('#strideCardioAction')})""")
+    if st['k']==key and not st['rest']:break
+    if st['rest']:
+     advance(page,max(st['rest'],st['now'])+1000)
+     if page.evaluate('!!d.active.rest'):page.locator(rest).click()
+    elif st['timed']:
+     btn=page.locator('#strideCardioAction');btn.click()
+     advance(page,page.evaluate('d.active.cardioTimer.end')+1000);page.evaluate('strideUpdateCardioAction()');btn.click()
+    else:
+     page.locator('#kg').fill('18');page.locator('#reps').fill('9');page.locator('#strideWorkSetAction').click()
+   assert page.evaluate("d.active.plan[d.active.i]")==key
+   page.locator('button[onclick="strideOpenMovementGuide()"]').click()
+   guide=page.locator('#techdialog[open] .techcoach p').inner_text()
+   exact=page.evaluate('k=>strideNormalTechniqueCue(k)',key)
+   assert (guide==exact)==evidence['guide'],(case,guide,exact)
+   page.keyboard.press('Escape')
+   assert history(page)==prior
    # Compare dose, time, role and list exactly between editions. Ignore only the
    # cue and its changed coaching wording on the one marked movement.
    entry={k:{f:d.get(f) for f in ('sets','reps','rest','minutes')} for k,d in evidence['dose'].items()}
