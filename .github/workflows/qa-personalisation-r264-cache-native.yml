@@ -29,12 +29,14 @@ jobs:
           from hashlib import sha256
           from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
           from pathlib import Path
+          from socket import SHUT_RDWR
           from threading import Thread
           from urllib.parse import urlsplit
           from shutil import which
           from playwright.sync_api import sync_playwright
           mode = 'stock'
           isolated = False
+          disconnected = False
           original = b'coach-demo2-v1.0.211-r264'
           separate = original + b'-personalisation-qa'
           stages = {tag:{p.name:p.read_bytes() for p in Path(tag).iterdir()} for tag in ('stock','candidate')}
@@ -45,6 +47,10 @@ jobs:
           class Local(BaseHTTPRequestHandler):
               def log_message(self, *args): pass
               def do_GET(self):
+                  if disconnected:
+                      self.close_connection = True
+                      self.connection.shutdown(SHUT_RDWR)
+                      return
                   file = urlsplit(self.path).path.removeprefix('/demo2/')
                   if file == 'probe':
                       content, kind, status = intro, 'text/html', 200
@@ -72,6 +78,7 @@ jobs:
               browser = pw.chromium.launch(executable_path=which('google-chrome'), args=['--no-sandbox'])
               for isolated in (False,True):
                   mode = 'stock'
+                  disconnected = False
                   ctx = browser.new_context()
                   page = ctx.new_page()
                   page.goto(f'http://127.0.0.1:{http.server_port}/demo2/probe')
@@ -84,17 +91,22 @@ jobs:
                       page.wait_for_function("([n])=>window.changes===n&&navigator.serviceWorker.controller!==window.previous&&window.previous.state==='redundant'",arg=[count],timeout=15000)
                   def fetch_hash(resource):
                       return page.evaluate("""async r=>{try {const x=await fetch(r);if (!x.ok) return 'HTTP '+x.status;return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await x.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');} catch(e){return 'offline-miss'}}""",resource)
+                  disconnected = True
                   ctx.set_offline(True)
                   assert fetch_hash('index.html')==digest('stock','index.html')
-                  assert fetch_hash('onestride-creations.js')=='offline-miss'
+                  assert (initial:=fetch_hash('onestride-creations.js'))=='offline-miss', initial
+                  disconnected = False
                   ctx.set_offline(False)
                   update('candidate', 2)
+                  disconnected = True
                   ctx.set_offline(True)
                   assert fetch_hash('index.html')==digest('candidate','index.html')
                   assert fetch_hash('onestride-creations.js')==digest('candidate','onestride-creations.js')
+                  disconnected = False
                   ctx.set_offline(False)
                   update('stock',3)
                   assert fetch_hash('onestride-creations.js')=='HTTP 404'
+                  disconnected = True
                   ctx.set_offline(True)
                   assert fetch_hash('index.html')==digest('stock','index.html')
                   got = fetch_hash('onestride-creations.js')
