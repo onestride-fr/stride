@@ -1,0 +1,325 @@
+name: GPT — Démo r265 — recette avant intégration
+on:
+  push:
+    branches: [qa/gpt-salle-demo-r265-integration]
+permissions:
+  contents: read
+jobs:
+  pages-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Lire la source STRIDE
+        uses: actions/checkout@v6
+        with:
+          path: source
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Vérifier la version du catalogue d’animations
+        env:
+          BEFORE: e7a028bd64ecf780eacd93f4a150575e12e45114
+        run: |
+          set -euo pipefail
+          cd source
+          if [[ -z "${BEFORE}" ]]; then BEFORE="$(git rev-parse HEAD^)"; fi
+          if [[ ! "${BEFORE}" =~ ^0+$ ]] && ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "${BEFORE}"
+          fi
+          python3 .github/check-lab-animation-version.py "${BEFORE}"
+      - name: Copier uniquement les fichiers du site en production
+        run: |
+          set -euo pipefail
+          ref="$(git -C source rev-parse HEAD)"
+          mkdir site
+          git -C source archive --format=tar HEAD index.html STRIDE_Transformations.html demo2 animation-lab | tar -xf - -C site
+          rm -rf site/demo2/tests
+          python3 source/ops/build-stride-demo-catalogue.py site/demo2
+          python3 source/ops/build-stride-lab-cards.py site/demo2 site/animation-lab
+          if [[ -f source/ops/stride-official-source.txt ]]; then
+            official="$(tr -d '[:space:]' < source/ops/stride-official-source.txt)"
+            [[ "${official}" =~ ^[0-9a-f]{40}$ ]]
+            if ! git -C source cat-file -e "${official}^{commit}" 2>/dev/null; then
+              git -C source fetch --no-tags --depth=1 origin "${official}"
+            fi
+            mkdir official-source
+            git -C source archive --format=tar "${official}" demo2 | tar -xf - -C official-source
+            python3 source/ops/build-stride-official.py official-source/demo2 site/app --icon source/ops/official-icons
+            printf '%s\n' "${official}" > site/app/BUILD.txt
+          fi
+          sed -i 's|coach-demo2-|stride-demo-current-|g' site/demo2/sw.js
+          sed -i 's|stride-lab-offline-|stride-lab-current-offline-|g' site/animation-lab/sw.js
+          printf '%s\n' "$ref" > site/BUILD.txt
+          touch site/.nojekyll
+          PYTHONPATH=source/ops python3 - <<'PY'
+          from pathlib import Path
+          from stride_catalogue_build import catalogue_script
+          demo=Path("site/demo2")
+          official=Path("site/app")
+          for path,edition,gyms,equipment,reviews in [
+              (demo,"demo","demo_gyms","demo_equipment","stride_demo_catalogue_reviews"),
+              (official,"official","stride_v1_gyms","stride_v1_equipment","stride_v1_catalogue_reviews"),
+          ]:
+              if not path.is_dir():
+                  continue
+              html=(path/"index.html").read_text()
+              assert (path/"stride-gym-reports.js").read_text()==catalogue_script(edition), edition
+              assert all(f"gymAPI('{route}" in html for route in [gyms+"?",equipment+"?","rpc/"+reviews]),edition
+              assert "strideReportAbsenceDialog(gym,equipment,a);" in html, edition
+              wrong="stride_v1_catalogue" if edition=="demo" else "stride_demo_catalogue"
+              assert wrong not in html, edition
+          if official.is_dir():
+              script_demo=(demo/"stride-gym-reports.js").read_text().replace("stride_demo_catalogue_change","stride_v1_catalogue_change").replace("stride-demo-catalogue-contribution-v1","stride-officiel-catalogue-contribution-v1")
+              assert script_demo==(official/"stride-gym-reports.js").read_text(),"Diverging catalogue implementations"
+          PY
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          lab=Path("site/animation-lab")
+          manifest=json.loads((lab/"assets/manifest.json").read_text())
+          assert manifest["schema"]=="stride-animation-lab-manifest-1"
+          ids=set()
+          for c in manifest["clips"]:
+              assert c["id"] not in ids
+              ids.add(c["id"])
+              p=lab/c["href"]
+              assert p.parent == lab/"assets"
+              v=json.loads(p.read_bytes())
+              assert (c["id"],c["revision"])==(v["id"],v["revision"])
+              assert hashlib.sha256(v["src"].encode()).hexdigest()==c["hash"]
+          for name in ("demo2","animation-lab","app"):
+              if name=="app" and not Path("site/app").is_dir():
+                  continue
+              p=Path("site")/name
+              w=json.loads((p/"manifest.webmanifest").read_text())
+              assert w["start_url"]==w["scope"]=="./"
+              for i in w["icons"]:
+                  assert (p/i["src"]).is_file()
+          d=Path("site/demo2")
+          assert 'content="'+(d/"VERSION").read_text().strip()+'"' in (d/"index.html").read_text()
+          print(len(ids), "candidats, intégrité du manifeste et fichiers installables vérifiés")
+          PY
+      - name: Tests rapides du Coach Démo
+        env:
+          BEFORE: e7a028bd64ecf780eacd93f4a150575e12e45114
+        run: |
+          set -euo pipefail
+          if [[ -n "${BEFORE}" && ! "${BEFORE}" =~ ^0+$ ]] && git -C source cat-file -e "${BEFORE}^{commit}" 2>/dev/null && git -C source diff --quiet "${BEFORE}" HEAD -- demo2/ .github/workflows/pages.yml; then
+            echo "Pas de changement Démo."
+            exit 0
+          fi
+          node source/demo2/tests/coach-recovery-advisory.cjs site/demo2
+          node source/demo2/tests/coach-reset-options.cjs site/demo2
+          node source/demo2/tests/coach-end-bonus-advisory.cjs site/demo2
+          node source/demo2/tests/coach-safety.cjs site/demo2
+          node source/demo2/tests/coach-progression.cjs site/demo2
+          node source/demo2/tests/coach-force.cjs site/demo2
+          node source/demo2/tests/coach-force-rotation.cjs site/demo2
+          node source/demo2/tests/coach-complementary-phase.cjs site/demo2
+          node --test source/demo2/tests/coach-local-consolidation.cjs
+          node --test source/demo2/tests/coach-resistance-experience.cjs
+          node --test source/demo2/tests/coach-gym-intro.cjs
+      - name: Vérifier les fichiers applicatifs et l'Officielle inchangée
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd source
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          test "$(git hash-object demo2/sw.js)" = 9ca83e1c8d47e848f433feaf4b3f853292e76529
+          test "$(git hash-object demo2/stride-coach-resistance-experience.js)" = f82b2f6b6a827cf3c9dc1a78db30575b91650c96
+          test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 99d8415ae6b20d1de39124f8b13709d6ac448247
+          test "$(cat ops/stride-official-source.txt)" = 51b90a3cbf847a6ca0a1a994b59227abde82c906
+          git diff --exit-code e7a028bd64ecf780eacd93f4a150575e12e45114 HEAD -- ops index.html STRIDE_Transformations.html animation-lab .github/workflows/pages.yml
+          printf '%s\n' "Inputs Officielle identiques et source épinglée conservée."
+          cd ..
+          python3 source/ops/build-stride-official.py official-source/demo2 /tmp/official-copy --icon source/ops/official-icons
+          cp site/app/BUILD.txt /tmp/official-copy/BUILD.txt
+          diff -qr site/app /tmp/official-copy
+          echo "Officielle : contenu généré identique."
+          mkdir -p /tmp/stock /tmp/harness
+          git -C source archive e7a028bd64ecf780eacd93f4a150575e12e45114 demo2 | tar -xf - -C /tmp/stock
+          git -C source fetch --no-tags --depth=1 origin 8cc8b7373a71b45780a07f6ceec4d4beb4c1a1a4
+          git -C source archive 8cc8b7373a71b45780a07f6ceec4d4beb4c1a1a4 ops/qa/gpt-salle-addenda2-r264 | tar -xf - -C /tmp/harness
+          python3 source/ops/build-stride-demo-catalogue.py /tmp/stock/demo2
+          sed -i 's|coach-demo2-|stride-demo-current-|g' /tmp/stock/demo2/sw.js
+          test "$(cat site/demo2/VERSION)" = 1.0.212
+          test "$(cat site/demo2/BUILD_REVISION)" = r265
+          sha256sum site/demo2/index.html site/demo2/sw.js
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python /tmp/harness/ops/qa/gpt-salle-addenda2-r264/offline-composed.py /tmp/stock/demo2 site/demo2
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [calendar-four, calendar-five, calendar-six, lowrow, highrow, return, unilateral, regression]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Préparer les témoins r264 et le candidat réellement commité
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 8cc8b7373a71b45780a07f6ceec4d4beb4c1a1a4
+          mkdir /tmp/replay
+          git archive e7a028bd64ecf780eacd93f4a150575e12e45114 demo2 | tar -xf - -C /tmp/replay
+          git archive 8cc8b7373a71b45780a07f6ceec4d4beb4c1a1a4 ops/qa/coach-salle-cross-r264 ops/qa/gpt-salle-review-r264 ops/qa/gpt-salle-addenda-r264 ops/qa/gpt-salle-addenda2-r264 ops/qa/gpt-salle-addenda3-r264 | tar -xf - -C /tmp/replay
+      - name: Rebuild exact accepted composition and apply only guided rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/replay
+          A=ops/qa/coach-salle-cross-r264
+          test "$(git hash-object demo2/index.html)" = 45bedd2e762fb5feffd56366c62dc63d5e730bfc
+          test "$(git hash-object demo2/sw.js)" = 6f2ab0593ef9b9df59a0d7d631cce3efb8ca92ac
+          mkdir /tmp/gpt-stock
+          cp -a demo2/. /tmp/gpt-stock/
+          base64 -d "$A/composition.patch.gz.b64" | gzip -dc > /tmp/coach.patch
+          git apply --check /tmp/coach.patch
+          git apply /tmp/coach.patch
+          git hash-object demo2/index.html demo2/sw.js
+          test "$(git hash-object demo2/index.html)" = 73a19b671c10c96f36548e01aab30aae6b22f84f
+          test "$(git hash-object demo2/sw.js)" = a72562ddce773ec2f40efa1bafba61906f6bdf16
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/de8bdf055da6dce2f996e7ad7f1406dfef298cf1/demo2/stride-coach-resistance-experience.js" -o demo2/stride-coach-resistance-experience.js
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/f382ec426ad79aa8c50fcc0415ce90c76c415952/demo2/coach-salle-exercise-variation.js" -o demo2/coach-salle-exercise-variation.js
+          test "$(git hash-object demo2/stride-coach-resistance-experience.js)" = a378df044aa5fe3ff0c65f9df792db2c2be822e4
+          test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 99d8415ae6b20d1de39124f8b13709d6ac448247
+          cp demo2/index.html /tmp/composed-before-fix.html
+          python3 ops/qa/gpt-salle-review-r264/apply-cbe88f4.py demo2/index.html
+          git hash-object demo2/index.html demo2/sw.js demo2/stride-coach-resistance-experience.js demo2/coach-salle-exercise-variation.js
+          test "$(git hash-object demo2/index.html)" = 8ffb6b42525dbdc2fa9f5d243bd134d76f5cd6d1
+          cp -a demo2 /tmp/gpt-initial
+          test "$(git hash-object ops/qa/gpt-salle-addenda-r264/apply-review.py)" = 7c68fbffd5d965aec471e9795d627343dd74ffb8
+          python3 ops/qa/gpt-salle-addenda-r264/apply-review.py demo2/index.html
+          test "$(git hash-object demo2/index.html)" = 93c101c498bf62a19e2231552707a9d65dbcb867
+          echo "00a2f125d534c838ca44c06635a5165d14f88cd956b39d3181bb7f6fae68157f  demo2/index.html" | sha256sum -c
+          diff -u /tmp/gpt-initial/index.html demo2/index.html || test "$?" = 1
+          cmp /tmp/gpt-initial/sw.js demo2/sw.js
+          cp -a demo2 /tmp/gpt-before-levels
+          test "$(git hash-object demo2/stride-coach-resistance-experience.js)" = a378df044aa5fe3ff0c65f9df792db2c2be822e4
+          git apply --check ops/qa/gpt-salle-addenda-r264/levels.patch
+          git apply ops/qa/gpt-salle-addenda-r264/levels.patch
+          test "$(git hash-object demo2/stride-coach-resistance-experience.js)" = f82b2f6b6a827cf3c9dc1a78db30575b91650c96
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('demo2/sw.js')
+          s=p.read_text()
+          old='stride-coach-resistance-experience.js?v=2'
+          assert s.count(old)==1 and 'coach-salle-exercise-variation.js?v=1' in s
+          p.write_text(s.replace(old,old[:-1]+'3',1))
+          PY
+          diff -u /tmp/gpt-before-levels/index.html demo2/index.html || test "$?" = 1
+          diff -u /tmp/gpt-before-levels/sw.js demo2/sw.js || test "$?" = 1
+          git hash-object demo2/index.html demo2/sw.js demo2/stride-coach-resistance-experience.js demo2/coach-salle-exercise-variation.js
+          test "$(git hash-object demo2/coach-salle-exercise-variation.js)" = 99d8415ae6b20d1de39124f8b13709d6ac448247
+          test "$(git hash-object demo2/index.html)" = 3204639d14cfd339b6895fca5a884841f34bc07e
+          test "$(git hash-object demo2/sw.js)" = 7d72b003f92c790ef62a51f9d40a5071bffbaa11
+          cp -a demo2 /tmp/gpt-previous
+          test "$(git hash-object ops/qa/gpt-salle-addenda2-r264/apply-short.py)" = 5d3b12ae4019cc100aef7371abb1d32963d7333e
+          python3 ops/qa/gpt-salle-addenda2-r264/apply-short.py demo2/index.html
+          diff -u /tmp/gpt-previous/index.html demo2/index.html || test "$?" = 1
+          cp -a demo2 /tmp/gpt-before-return
+          python3 ops/qa/gpt-salle-addenda2-r264/apply-return.py demo2/index.html
+          diff -u /tmp/gpt-before-return/index.html demo2/index.html || test "$?" = 1
+          cp -a demo2 /tmp/gpt-before-phase
+          git apply --check ops/qa/gpt-salle-addenda2-r264/phase.patch
+          git apply ops/qa/gpt-salle-addenda2-r264/phase.patch
+          diff -u /tmp/gpt-before-phase/index.html demo2/index.html || test "$?" = 1
+          cmp /tmp/gpt-previous/sw.js demo2/sw.js
+          cmp /tmp/gpt-previous/stride-coach-resistance-experience.js demo2/stride-coach-resistance-experience.js
+          cmp /tmp/gpt-previous/coach-salle-exercise-variation.js demo2/coach-salle-exercise-variation.js
+          git hash-object demo2/index.html demo2/sw.js demo2/stride-coach-resistance-experience.js demo2/coach-salle-exercise-variation.js
+          test "$(git hash-object demo2/index.html)" = db9d13dc59f7de376c5d4fc33dbcf9b9c7d4744e
+          test "$(git hash-object demo2/sw.js)" = 7d72b003f92c790ef62a51f9d40a5071bffbaa11
+          cp -a demo2 /tmp/gpt-guided-before
+          python3 ops/qa/gpt-salle-addenda3-r264/apply-guided.py demo2/index.html
+          diff -u /tmp/gpt-guided-before/index.html demo2/index.html || test "$?" = 1
+          cmp /tmp/gpt-guided-before/sw.js demo2/sw.js
+          cmp /tmp/gpt-guided-before/stride-coach-resistance-experience.js demo2/stride-coach-resistance-experience.js
+          cmp /tmp/gpt-guided-before/coach-salle-exercise-variation.js demo2/coach-salle-exercise-variation.js
+          git hash-object demo2/index.html demo2/sw.js demo2/stride-coach-resistance-experience.js demo2/coach-salle-exercise-variation.js
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+      - name: Comparer la composition validée et la version réellement livrée
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/replay
+          test "$(git hash-object demo2/index.html)" = fa3f834c0b33cd64b9c7974b97c68e49b048e3a8
+          test "$(git hash-object demo2/sw.js)" = 7d72b003f92c790ef62a51f9d40a5071bffbaa11
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          a=Path('demo2'); b=Path(os.environ['GITHUB_WORKSPACE'])/'demo2'
+          assert a.joinpath('index.html').read_text().replace('content="1.0.211"','content="1.0.212"',1)==b.joinpath('index.html').read_text()
+          assert a.joinpath('sw.js').read_text().replace('coach-demo2-v1.0.211-r264','coach-demo2-v1.0.212-r265',1)==b.joinpath('sw.js').read_text()
+          for f in ('stride-coach-resistance-experience.js','coach-salle-exercise-variation.js'):
+              assert a.joinpath(f).read_bytes()==b.joinpath(f).read_bytes()
+          print('Version et cache seuls changés depuis la composition validée.')
+          PY
+          cp -a "$GITHUB_WORKSPACE/demo2/." demo2/
+      - name: Native review and offline acceptance
+        env:
+          CASE: ${{ matrix.case }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/replay
+          A=ops/qa/gpt-salle-addenda3-r264
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export CHROME_BIN="$STRIDE_CHROMIUM"
+          PY=.venv/bin/python
+          case "$CASE" in
+            calendar-*)
+              mode="${CASE#calendar-}"
+              A=ops/qa/gpt-salle-addenda-r264
+              "$PY" "$A/calendar-browser.py" /tmp/gpt-initial "$mode" before > /tmp/calendar-before.jsonl
+              "$PY" "$A/calendar-browser.py" demo2 "$mode" after > /tmp/calendar-after.jsonl
+              "$PY" "$A/calendar-compare.py" "$mode" /tmp/calendar-before.jsonl /tmp/calendar-after.jsonl
+              ;;
+            lowrow|highrow)
+              "$PY" "$A/native.py" /tmp/gpt-guided-before back new 2 confirmed 90 "$CASE" under-target three | tee /tmp/stock
+              "$PY" "$A/native.py" demo2 back new 2 confirmed 90 "$CASE" under-target three | tee /tmp/candidate
+              "$PY" "$A/native.py" demo2 back new 2 confirmed 90 "$CASE" good three | tee /tmp/qualified
+              "$PY" "$A/native.py" demo2 back new 1 presumed 90 "$CASE" under-target two | tee /tmp/presumed
+              "$PY" "$A/native.py" demo2 back familiar 1 confirmed 90 "$CASE" under-target three | tee /tmp/familiar
+              "$PY" "$A/compare.py" /tmp/stock /tmp/candidate /tmp/qualified /tmp/presumed /tmp/familiar "$CASE"
+              "$PY" "$A/native.py" demo2 back returning 3 confirmed 90 "$CASE" under-target three | tee /tmp/returning
+              "$PY" "$A/check-third-week.py" /tmp/returning "$CASE"
+              ;;
+            return|unilateral)
+              npm install --prefix "$RUNNER_TEMP/level-qa" --no-audit --no-fund --no-save playwright@1.53.0
+              export NODE_PATH="$RUNNER_TEMP/level-qa/node_modules"
+              if [ "$CASE" = return ]; then
+                cp ops/qa/gpt-salle-addenda2-r264/return-unit.cjs demo2/tests/gpt-return-unit.cjs
+                cp ops/qa/gpt-salle-addenda2-r264/return-browser.cjs demo2/tests/gpt-return-browser.cjs
+                node --test demo2/tests/gpt-return-unit.cjs
+                node demo2/tests/gpt-return-browser.cjs
+              else
+                cp ops/qa/gpt-salle-addenda-r264/levels-browser.cjs demo2/tests/gpt-salle-unilateral-browser.cjs
+                cp ops/qa/gpt-salle-addenda-r264/levels-unit.cjs demo2/tests/gpt-salle-unilateral.cjs
+                node --test demo2/tests/gpt-salle-unilateral.cjs
+                node demo2/tests/gpt-salle-unilateral-browser.cjs
+              fi
+              ;;
+            offline)
+              for folder in /tmp/gpt-stock /tmp/gpt-initial /tmp/gpt-guided-before demo2; do
+                python3 ops/build-stride-demo-catalogue.py "$folder"
+                sed -i 's|coach-demo2-|stride-demo-current-|g' "$folder/sw.js"
+                sha256sum "$folder/index.html" "$folder/sw.js"
+              done
+              T=ops/qa/gpt-salle-addenda2-r264/offline-composed.py
+              "$PY" "$T" /tmp/gpt-guided-before demo2
+              "$PY" "$T" /tmp/gpt-initial demo2 --legacy-four
+              "$PY" "$T" /tmp/gpt-stock demo2
+              ;;
+            regression)
+              for test in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-safety coach-extra-series coach-series-target; do node "demo2/tests/$test.cjs"; done
+              node ops/qa/gpt-salle-addenda2-r264/phase-gates.cjs
+              node demo2/tests/experiments/salle-progression-cycles/live-targets.cjs
+              ;;
+          esac

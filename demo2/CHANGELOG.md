@@ -4,6 +4,14 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.212
+
+- Coach Salle : calendrier de 4 à 6 jours avec première séance active, conservation des programmes déjà engagés et priorité secondaire sur les créneaux courts lorsqu’elle est réalisable.
+- Niveaux : adaptation selon l’expérience en musculation, familiarité avec les mouvements, exercices unilatéraux et tirages guidés ; préférence de séries respectée.
+- Variété des exercices selon le matériel confirmé, les objectifs et le parcours ; aucun changement d’une séance déjà démarrée.
+- Progression : conseils fondés sur des passages comparables et un plan initial attesté ; les ajouts manuels ne déclenchent pas à eux seuls de hausse.
+- Fonctionnement hors ligne et protections REC-001, RESET-001 et BONUS-001 conservés.
+
 ## V1.0.211
 
 - Les exercices ajoutés en fin de séance reprennent le nombre typique de séries réellement effectuées dans la séance, même après modification du programme initial.

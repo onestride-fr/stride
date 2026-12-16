@@ -1,6 +1,17 @@
 {
-  "currentVersion": "1.0.211",
+  "currentVersion": "1.0.212",
   "entries": [
+    {
+      "version": "1.0.212",
+      "displayVersion": "1.0.212",
+      "summary": [
+        "Coach Salle : calendrier de 4 à 6 jours avec première séance active, conservation des programmes déjà engagés et priorité secondaire sur les créneaux courts lorsqu’elle est réalisable.",
+        "Niveaux : adaptation selon l’expérience en musculation, familiarité avec les mouvements, exercices unilatéraux et tirages guidés ; préférence de séries respectée.",
+        "Variété des exercices selon le matériel confirmé, les objectifs et le parcours ; aucun changement d’une séance déjà démarrée.",
+        "Progression : conseils fondés sur des passages comparables et un plan initial attesté ; les ajouts manuels ne déclenchent pas à eux seuls de hausse.",
+        "Fonctionnement hors ligne et protections REC-001, RESET-001 et BONUS-001 conservés."
+      ]
+    },
     {
       "version": "1.0.211",
       "displayVersion": "1.0.211",
