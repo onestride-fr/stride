@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T16:35:00Z",
+  "date": "2026-12-16T17:05:00Z",
   "rows": [
     {
       "id": 1,
@@ -39,7 +39,7 @@
       "live": "Aucun changement publié.",
       "tests": "Navigation, aperçu, annulation et confirmation en Chromium.",
       "next": "Raccorder l’éditeur sans publier de faux accès aux programmes personnalisés.",
-      "blocker": "Dépôt et branche de la nouvelle tâche à confirmer ; les prototypes existants restent isolés.",
+      "blocker": "Branche Codex 2 confirmée ; pas d’intégration avant revue et essais de compatibilité.",
       "owner": "Codex 2 · revue GPT, suivi José",
       "inProgress": "Raccorder l’accès « Mes créations » à l’éditeur existant.",
       "validation": "Navigation, aperçu, annulation et confirmation en Chromium.",
@@ -54,7 +54,7 @@
       "live": "Non raccordé à l’éditeur dans la Démo.",
       "tests": "Salle : refus si la machine n’est plus confirmée ; Maison : refus si le tapis n’est plus présent.",
       "next": "Rejouer les changements de lieu et d’inventaire sur la Démo actuelle.",
-      "blocker": "Dépôt et branche de la nouvelle tâche à confirmer ; les prototypes existants restent isolés.",
+      "blocker": "Branche Codex 2 confirmée ; pas d’intégration avant revue et essais de compatibilité.",
       "owner": "Codex 2 · revue GPT, suivi José",
       "inProgress": "Réutiliser le catalogue filtré par lieu et recontrôler l’inventaire au lancement.",
       "validation": "Salle : refus si la machine n’est plus confirmée ; Maison : refus si le tapis n’est plus présent.",
@@ -69,10 +69,10 @@
       "live": "Pas de séance personnalisée disponible dans la Démo.",
       "tests": "Quatre parcours Chromium avec annulation, double clic, sauvegarde refusée et reprise du Journal.",
       "next": "Créer, enregistrer puis lancer le modèle dans le même parcours ; circuits et doublons hors lancement.",
-      "blocker": "Cache à isoler par version ; prescriptions manuelles et sauvegarde cloud non validées.",
+      "blocker": "Nettoyage lors du retour de version, raccordement natif des doses et restauration des créations non validés.",
       "owner": "Codex 2 · revue GPT, suivi José",
       "inProgress": "Première version livrée en branche ; vérification indépendante des doses, de la reprise et du retour de version.",
-      "validation": "Recette navigateur et 6 contrôles ciblés rapportés par le lot. Un module résiduel au retour hors ligne a été reproduit en simulation ; correction simulée à confirmer au navigateur.",
+      "validation": "Rapport Codex : recette navigateur et six contrôles ciblés. Recette indépendante Chrome 49852565381 : après retour à la Démo r264, le module du candidat reste servi hors ligne si la clé de cache est commune. Avec une clé distincte, l’ancien écran est servi et le module n’est plus accessible, mais le nettoyage du cache reste incomplet.",
       "demoStatus": "Prototype en branche seulement. Ni fusion ni publication.",
       "officialStatus": "Non disponible."
     },
