@@ -1,0 +1,22 @@
+name: Coach 17 · deux cycles Salle · QA isolée
+on:
+  push:
+    branches: [coach/qa-r264-cycle-renewal-comparable]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - run: |
+          command -v google-chrome
+          python3 -m pip install --disable-pip-version-check playwright==1.53.0
+      - run: |
+          set -o pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 demo2/tests/experiments/salle-cycle-renewal-r264/native.py demo2 chest 0 4 recent
