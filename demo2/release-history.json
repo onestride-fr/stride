@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.205",
+  "currentVersion": "1.0.206",
   "entries": [
+    {
+      "version": "1.0.206",
+      "displayVersion": "1.0.206",
+      "summary": [
+        "Recommencer un exercice ou une séance réorganisée ne dépend plus des conditions d’importation des anciennes sauvegardes. Une remise à zéro complète restaure les exercices et les doses de référence.",
+        "Les refus distinguent la santé, la reprise du Journal, la séance partagée et une autre sauvegarde en attente. L’historique clôturé et les autres profils restent intacts.",
+        "Conserve les corrections de récupération r257/r258 et la règle REC-001."
+      ]
+    },
     {
       "version": "1.0.205",
       "displayVersion": "1.0.205",

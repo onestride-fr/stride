@@ -55,7 +55,7 @@
       "built": "Le programme Maison classique ne répète plus la même liste lorsque priorité et rappel musculaire demandent deux zones",
       "live": "Démo 1.0.153 uniquement ; programme et journal conservés",
       "tests": "Objectifs, Parcours, vrai lancement, reprise, récupération passée sans crédit ; non-régression sur r237 : après mise à jour du cache, une séance déjà commencée se reprend hors ligne sans perdre les séries puis se clôture une seule fois dans Chromium.",
-      "next": "Tester plus de transitions sur appareils physiques et en mode mixte"
+      "next": "Tester plus de transitions sur appareils physiques et en mode mixte Vérifier la remise à zéro exercice/séance puis annulation du départ (r258)."
     },
     {
       "id": 7,
@@ -64,7 +64,7 @@
       "built": "Récupération facultative, explications d’indisponibilité, sortie vidéo en panne sans crédit",
       "live": "Démo : parcours de secours",
       "tests": "Tests absence de réseau, créneaux sautés et refus expliqués",
-      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Recenser impasses rares de navigation et de synchronisation"
+      "next": "RÈGLE REC-001 (16/12/2026) : calendrier et volume récents consultatifs, jamais une réduction imposée. Garder la séance habituelle accessible ; sécurité médicale et matériel réellement disponible préservés. Recenser impasses rares de navigation et de synchronisation RESET-001 : aucune réorganisation ordinaire ne doit interdire le redémarrage ; valider sur iPhone et en synchronisation."
     },
     {
       "id": 8,

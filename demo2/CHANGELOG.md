@@ -4,6 +4,12 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.206
+
+- Recommencer un exercice ou une séance réorganisée ne dépend plus des conditions d’importation des anciennes sauvegardes. Une remise à zéro complète restaure les exercices et les doses de référence.
+- Les refus distinguent la santé, la reprise du Journal, la séance partagée et une autre sauvegarde en attente. L’historique clôturé et les autres profils restent intacts.
+- Conserve les corrections de récupération r257/r258 et la règle REC-001.
+
 ## V1.0.205
 
 - Une séance adulte compatible démarre normalement lorsque seule la fréquence récente ou le nombre de séries sur sept jours suggère une réduction.
