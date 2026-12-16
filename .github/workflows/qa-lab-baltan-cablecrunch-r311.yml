@@ -1,26 +1,38 @@
-name: QA Lab Baltan crunch r311
+name: Vérifier publiquement Lab Baltan r311
 on:
   push:
     branches: [qa/lab-baltan-cablecrunch-r311]
 permissions:
   contents: read
 jobs:
-  lab:
+  verify-http:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 3
           persist-credentials: false
-      - run: python -m pip install playwright==1.51.0
-      - name: Tester le véritable atelier Images sans appels externes
+      - name: Comparer les ressources publiques
         shell: bash
         run: |
           set -euo pipefail
-          tmp=$(mktemp -d)
-          mkdir -p "$tmp/original" "$tmp/revised"
-          git archive 2ceaec81371b31f7b72d1723ccc8402298e7d180 animation-lab | tar -x -C "$tmp/original"
-          git archive 069fcac5d1ec7ed644df526f5bf11ab5e498b2a8 animation-lab | tar -x -C "$tmp/revised"
-          cp qa-lab/baltan-cablecrunch/check.py "$tmp"
-          python "$tmp/check.py"
+          host=https://onestride-fr.github.io/stride
+          base=$host/animation-lab
+          wanted=069fcac5d1ec7ed644df526f5bf11ab5e498b2a8
+          for try in $(seq 1 36); do
+            curl -fsS --max-time 6 "$base/BUILD.txt?verify=$wanted-$try" -o /tmp/lab-build || true
+            if grep -Fq "$wanted" /tmp/lab-build 2>/dev/null; then break; fi
+            sleep 4
+          done
+          grep -Fq "$wanted" /tmp/lab-build
+          curl -fsS --max-time 12 "$base/BUILD.txt" | grep -F "$wanted"
+          for file in index.html lab-shell.js exercise-images/review.js exercise-images/amber-h-cablecrunch-r1.webp exercise-images/amber-h-cablecrunch-finish-r2.webp; do
+            curl -fsS --max-time 12 "$base/$file" -o /tmp/lab-actual
+            cmp "animation-lab/$file" /tmp/lab-actual
+            curl -fsS --max-time 12 "$base/$file?verify=$wanted" -o /tmp/lab-busted
+            cmp "animation-lab/$file" /tmp/lab-busted
+            echo "OK $file"
+          done
+          curl -fsS --max-time 12 "$host/demo2/index.html?verify=$wanted" -o /tmp/stride-demo
+          grep -Fq "1.0.211" /tmp/stride-demo
+          echo "Démo 1.0.211 inchangée"
