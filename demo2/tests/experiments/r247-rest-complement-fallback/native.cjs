@@ -50,7 +50,7 @@ try{for(const mode of ['between','within','unsafe','wide']){
   const picked=[];
   for(const [idx,c] of (await check.all()).entries())if(await c.isEnabled()){await c.check();picked.push(seed.rows[idx].k);}
   if(fixed&&mode==='within')assert.equal(picked.length,1);
-  if(fixed&&mode==='wide')assert(picked.length>1&&picked.length<=3);
+  if(fixed&&mode==='wide')assert.equal(picked.length,5,JSON.stringify({seed,picked}));
   await dlg.locator('[data-rest-confirm]').tap();
   if(!fixed&&mode==='within'){
    assert(await dlg.isVisible());assert.match(await dlg.locator('[data-rest-insert-status]').textContent(),/n’a pas été ajouté/);
