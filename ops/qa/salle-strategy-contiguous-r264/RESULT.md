@@ -1,0 +1,13 @@
+# Cinq ou six jours disponibles d'affilée, choix explicite : pas de correctif admis
+
+[Recette Chromium 49882640356 / 153722093330](https://github.com/onestride-fr/stride/actions/runs/49882640356/job/153722093330), code du banc `9f641c99153e0f90dc2d18c4205ab5c119aab237`, HTML candidat exact `b4a3a1d084f888d68965b7bb25120351e0b1aa36`. Trois profils fictifs Expérimenté en Salle. Automatique sauf témoin PPL. La recette saisit « Je peux m’entraîner uniquement le lundi, mardi… » dans Objectifs, clique sur le bouton de proposition, confirme la liste, sélectionne la durée et crée le programme. Ni les jours ni le programme n'existent avant la confirmation. Seuls les jours réellement énumérés sont ensuite enregistrés. Aperçu Parcours, vrai lancement, chronos, reprise, bilan et Journal testés sur deux semaines.
+
+| Priorité et durée | Disponibilité déclarée | Rôles effectifs | Couverture observée |
+| --- | --- | --- | --- |
+| Hypertrophie + jambes, 40 min | 5 jours contigus, lundi à vendredi, énumérés | Bas A, Haut A, récupération, Bas B, Haut B | Quads 9 → 6, ischios 6 → 6, fessiers 6 → 6 séries directes ; pecs, dos et épaules présents sur les deux semaines ; ≤40 min |
+| Force + haut, 45 min | 6 jours contigus, lundi à samedi, énumérés | Haut A, Bas A, récupération, Haut B, Bas B, récupération | Pecs 6, dos 12, épaules 6 chaque semaine ; quads 9, ischios 6, fessiers 6, mollets 3 chaque semaine ; ≤44 min |
+| Force + jambes, 35 min, PPL choisi | Lundi, mardi, samedi | Poussées, tirages, jambes | Exercices directs des groupes attendus, rôle PPL inchangé ; ≤32 min |
+
+22 séances clôturées, 6 récupérations facultatives passées sans entrée de Journal, 3 reprises actives. Les jours sont des préférences validées, pas des conditions pour autoriser l’entraînement. Les trois parcours ne révèlent ni date ajoutée, ni disparition durable des objectifs, ni écrasement du split. **HOLD produit** : pas de correctif supplémentaire au-delà des lots déjà en revue. Les premiers logs d'arrêt `49882292677` venaient d'un bouton renommé (« Proposer mes objectifs ») que le harnais cherchait sous un ancien libellé ; aucun défaut applicatif.
+
+Piste adjacente, vérifiée isolément contre le parser r264 (pas une preuve de l’interface des plages) : « du lundi au vendredi » retourne `clarify` sans inventer des jours. « lundi ou jeudi » et « lundi, mardi et mercredi une semaine sur deux » font de même. Un message de clarification dédié ou l’acceptation d’une plage non ambiguë pourrait faire l’objet d’un lot séparé. Ne rien modifier tant que le besoin d’interface n’est pas étudié. Aucun appareil réel, test de stockage hors ligne, CH16, code de progression/variété ou édition publique modifié.
