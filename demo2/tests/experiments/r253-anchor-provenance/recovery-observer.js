@@ -5,7 +5,7 @@
  const create=({wall,mono,visible})=>{
   const states=new WeakMap();
   let epoch=0;
-  const invalidate=()=>{epoch++;};
+  const invalidate=()=>{epoch++;root.qaRestTrace?.push(['invalidate']);};
   const samples=(a,key)=>states.get(a)?.rows.filter(r=>r.key===key).map(r=>({...r}))??[];
   const validClock=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0;
   const accepted=(a,key,row,previous=a)=>{
@@ -17,6 +17,7 @@
    if(previous!==a)states.delete(previous);
    states.set(a,s);
    const {opened}=s;
+   root.qaRestTrace?.push(['accepted',key,row.setNumber,now,m,inView,a.rest,a.i,a.s,opened?.slot,opened?.resumedAt]);
    s.opened=s.pending=null;
    if(opened&&inView&&opened.epoch===epoch&&key===opened.key&&row.setNumber===opened.slot&&
       now>=opened.resumedAt&&m>=opened.resumedMono&&row.date>=opened.resumedAt&&
@@ -29,7 +30,7 @@
    }
   };
   const reopened=(a,deadline)=>{
-   const s=states.get(a);if(!s?.pending)return;
+   const s=states.get(a);root.qaRestTrace?.push(['reopened',wall(),mono(),visible(),deadline,a.rest,a.i,a.s,s?.pending?.key,s?.pending?.deadline]);if(!s?.pending)return;
    const {pending}=s;
    s.opened=s.pending=null;
    const now=wall(),m=mono(),elapsed=now-pending.beganAt,elapsedMono=m-pending.beganMono;

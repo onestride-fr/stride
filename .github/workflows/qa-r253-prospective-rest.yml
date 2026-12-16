@@ -1,7 +1,7 @@
 name: QA native r253 recovery observer
 on:
   push:
-    branches: [coach/qa-r253-prospective-rest]
+    branches: [coach/qa-r253-prospective-rest-replay]
 permissions:
   contents: read
 jobs:
