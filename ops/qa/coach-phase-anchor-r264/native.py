@@ -9,6 +9,7 @@ candidate=sys.argv[3]=='1'
 weeks=int(sys.argv[4])
 follow_targets='--follow' in sys.argv[5:]
 proof_options={}
+proof_view=[]
 base_name='station comparée'
 dialogs=[]
 class Handler(SimpleHTTPRequestHandler):
@@ -58,7 +59,7 @@ with sync_playwright() as p:
   titles=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
   assert dlg.locator('.stride-route-preview-row .journey-step b').all_inner_texts()==titles
   return dlg,desired
- def complete():
+ def complete(proof_key=None, proof_action=None):
   for n in range(110):
    st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timer:d.active.cardioTimer?.end,kind:d.active.sessionKind,timed:!!document.querySelector('#strideCardioAction')})""")
    if st['i']>=st['n']:break
@@ -76,6 +77,16 @@ with sync_playwright() as p:
    kg=page.locator('#kg')
    kg.fill('20')
    goal=page.evaluate("()=>{const a=d.active;return a.prescription[a.plan[a.i]].cycleTarget||null}")
+   if st['k']==proof_key and page.evaluate('d.active.s===0'):
+    page.get_by_role('button',name='Guide',exact=False).click()
+    guide=page.locator('#techdialog[open]')
+    tip=guide.locator('.techcoach p').first.inner_text()
+    if proof_action=='hold':
+     assert 'données disponibles ne justifient pas de hausse' in tip,tip
+    else:
+     assert 'vise' in tip,tip
+    proof_view.append([proof_key,proof_action,tip])
+    guide.get_by_role('button',name='Retour à la série',exact=True).click()
    if goal and goal['action']=='reps' and goal['slot']==page.evaluate('d.active.s+1'):
     assert int(page.locator('#reps').input_value())==goal['target'],(goal,st)
    page.locator('#feel').select_option('easy')
@@ -94,6 +105,7 @@ with sync_playwright() as p:
   day=i//3*7+[0,2,4][i%3]
   page.clock.set_fixed_time(t0+timedelta(days=day))
   dlg,desired=preview()
+  witness=None
   positive=lambda t:bool(t and t.get('action') in ('reps','load'))
   if not proof_options and i>=3:
    control=next(((k,row['cycleTarget']) for k,row in desired['details'].items()
@@ -122,6 +134,7 @@ with sync_playwright() as p:
      print(json.dumps({'scenario':problem,'profile':focus,'session':i+1,'key':k,'control':base_goal,'goal':goal}),flush=True)
      if problem not in ('added','missing'): assert not positive(goal),(problem,goal)
      if problem not in ('missing',):dlg.evaluate('(x)=>x.close()')
+    witness=(k,proof_options['missing']['action'])
     # Finish this actual session with the incomplete source data still in the fictitious Journal.
     assert page.evaluate('Date.now()')==baseline_soon
     if candidate: assert not any(positive(proof_options[p]) for p in ('added','missing')),proof_options
@@ -136,13 +149,13 @@ with sync_playwright() as p:
   page.wait_for_function('!!d.active')
   seen=page.evaluate("()=>({plan:d.active.plan,details:d.active.prescription})")
   assert desired['plan']==seen['plan'] and desired['details']==seen['details'],(i+1,desired['plan'],seen['plan'])
-  if i==12:
+  if i==12 or witness:
    state=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    page.reload(wait_until='domcontentloaded')
    page.wait_for_function('!!d.active')
    assert state==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    page.get_by_role('button',name='Reprendre →',exact=True).click()
-  complete()
+  complete(*(witness or (None,None)))
   assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
   prior=page.evaluate("d.history.at(-1)")
   targets={k:v['cycleTarget'] for k,v in seen['details'].items() if 'cycleTarget' in v}
@@ -156,6 +169,8 @@ with sync_playwright() as p:
   assert page.locator('.journal-target').count()>0
   clean={k:{field:v for field,v in row.items() if field not in ('cycleTarget','cycleIntent')} for k,row in seen['details'].items()}
   print(json.dumps({'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
+ assert len(proof_view)==1,proof_view
+ print(json.dumps({'actual_guide':proof_view,'profile':focus}),flush=True)
  assert len(cases)==weeks*3 and proof_options, (focus,len(cases),proof_options)
  assert not any(positive(t) for ses in (cases[:3]+cases[-3:]) for t in ses.values())
  assert any(positive(t) for ses in cases[3:-3] for t in ses.values()),cases
