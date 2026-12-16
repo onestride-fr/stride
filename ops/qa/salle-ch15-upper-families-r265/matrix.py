@@ -67,7 +67,8 @@ with sync_playwright() as p:
  }
  show('home');save();goalEditor(true);
  }""",{'focus':focus,'secondary':secondary,'lt':lt,'days':days,'freq':freq,'level':level,'variant':variant})
- page.evaluate("""()=>{window.__why=[];strideBackShoulderExtension=(function strideBackShoulderExtension({rows,replace,station,p,now,mins}){
+ def install_probe():
+  page.evaluate("""()=>{window.__why=[];strideBackShoulderExtension=(function strideBackShoulderExtension({rows,replace,station,p,now,mins}){
  if(p.focus!=='back'||p.frequency!==3||p.completed%3!==2||methodFor(p)!=='upperpriority'||
     !p.secondary?.includes('legs')||p.secondary.some(k=>!['legs','balanced'].includes(k))||
     mins<55||strideProgramLayout(p)||p.stridePendingLayout)return (window.__why?.push(1),null);
@@ -106,6 +107,7 @@ with sync_playwright() as p:
  return (window.__why?.push('applied'),{key:k,rows:other});
 }
 );}""")
+ install_probe()
  day_names={1:'lundi',2:'mardi',3:'mercredi',4:'jeudi',5:'vendredi',6:'samedi',0:'dimanche'}
  intent='Je veux développer mes pectoraux et renforcer mes jambes.'
  day_list=', '.join(day_names[d] for d in days[:-1])+' et '+day_names[days[-1]]
@@ -236,6 +238,7 @@ with sync_playwright() as p:
   if resumed==0:
    started=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    page.reload(wait_until='domcontentloaded');page.wait_for_function('!!d.active')
+   install_probe()
    assert started==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    page.get_by_role('button',name='Reprendre →',exact=True).click()
    resumed+=1
