@@ -146,6 +146,10 @@ with sync_playwright() as p:
   page.evaluate("show('history')")
   assert page.locator('body').get_attribute('data-page')=='history'
   assert page.get_by_text('Journal',exact=False).count()>0
+  entry=page.locator(f'#sessionpage [onclick="sessionDetail({i})"]')
+  assert entry.count()==1,(i+1,page.locator('#sessionpage').inner_text())
+  entry.click()
+  assert page.locator('#sessionpage .sessionhero').count()==1
   assert page.evaluate("d.program.completed===d.history.length && d.history.at(-1).closureKind==='finished'")
   prior=page.evaluate("d.history.at(-1)")
   assert all(x.get('kg')==20 for x in prior['logs'] if x['k']==target_key and x.get('reps',0)>0)
