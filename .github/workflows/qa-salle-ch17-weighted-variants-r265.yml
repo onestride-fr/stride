@@ -1,7 +1,6 @@
 name: Coach CH17 free-weight variant A/B
 on:
-  push:
-    branches: [coach/salle-ch17-weighted-variants-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -9,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [venue]
+        case: [kbdead, kbgoblet]
     runs-on: ubuntu-24.04
     timeout-minutes: 19
     steps:
@@ -34,6 +33,7 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          FOCUS=sport; VARIANT=kbdead
-          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" /tmp/ch17-before/demo2 "$FOCUS" 0 4 "$KEY" "$VARIANT" --follow | tee /tmp/before.jsonl
-          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" demo2 "$FOCUS" 1 4 "$KEY" "$VARIANT" --follow | tee /tmp/after.jsonl
+          FOCUS=legs; if test "$KEY" = kbdead; then FOCUS=sport; fi
+          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" /tmp/ch17-before/demo2 "$FOCUS" 0 4 recent "$KEY" | tee /tmp/before.jsonl
+          .venv/bin/python "ops/qa/salle-ch17-weighted-variants-r265/trajectory.py" demo2 "$FOCUS" 1 4 recent "$KEY" | tee /tmp/after.jsonl
+          python3 ops/qa/salle-ch17-weighted-variants-r265/compare.py /tmp/before.jsonl /tmp/after.jsonl
