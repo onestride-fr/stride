@@ -70,9 +70,10 @@ with sync_playwright() as p:
   page.locator('button[onclick="finish()"]').click()
   page.get_by_role('button',name='Enregistrer mon bilan').click()
   page.wait_for_function('!d.active')
+ states=[]
  prior_id=None
  initial_history=None
- for i in range(weeks*3+6):
+ for i in range(weeks*3+12):
   if i==weeks*3:
    prior_id=page.evaluate("d.program.id")
    initial_history=page.evaluate("JSON.stringify(d.history)")
@@ -84,7 +85,7 @@ with sync_playwright() as p:
    if scenario=='venue':
     page.evaluate("""()=>{const p=gyms[d.gym];d.gym='Autre salle fictive';gyms[d.gym]={present:[...p.present],absent:[]};save()}""")
    page.evaluate("show('journey');programDialog()")
-   page.locator('button[onclick="programReview()"]').click()
+   page.get_by_role('heading',name='Bilan du programme',exact=True).wait_for()
    page.get_by_role('button',name='Actualiser ou confirmer mes objectifs',exact=False).click()
    page.get_by_role('button',name='Valider mes objectifs et voir le prochain programme',exact=False).click()
    page.locator('button[onclick="manualProgram()"]').click()
@@ -109,6 +110,15 @@ with sync_playwright() as p:
    const usual=strideQaOrdinaryChoice(advised,minutes,p);
    return usual?strideRouteOrdered(usual,strideRouteProgramKey(p,minutes),strideRouteFull(usual)):advised;
    }""")
+  titles=page.evaluate("plan=>plan.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
+  assert dlg.locator('.stride-route-preview-row .journey-step b').all_inner_texts()==titles
+  hint=dlg.locator('[data-stride-renewal-anchor]')
+  mode=hint.get_attribute('data-stride-renewal-anchor') if hint.count() else None
+  if mode:
+   assert i>=weeks*3 and page.evaluate("d.program.completed<d.program.frequency")
+   assert 'REPÈRE DU CYCLE PRÉCÉDENT' in hint.inner_text()
+   assert 'charge' in hint.inner_text() and 'kg' not in hint.inner_text()
+   states.append(mode)
   intents={v['cycleIntent'] for v in desired['details'].values() if v.get('cycleIntent')}
   if intents:
    assert len(intents)==1 and next(iter(intents)) in dlg.inner_text(),(i+1,intents,dlg.inner_text())
@@ -118,6 +128,12 @@ with sync_playwright() as p:
   page.wait_for_function('!!d.active')
   seen=page.evaluate("()=>({plan:d.active.plan,details:d.active.prescription})")
   assert desired['plan']==seen['plan'] and desired['details']==seen['details'],(i+1,desired['plan'],seen['plan'])
+  if i==weeks*3:
+   # The new forecast is not written into the active workout, or restored from it.
+   page.reload(wait_until='domcontentloaded')
+   page.wait_for_function('!!d.active')
+   page.get_by_role('button',name='Reprendre',exact=False).first.click()
+   assert seen==page.evaluate("()=>({plan:d.active.plan,details:d.active.prescription})"),'session active changed on reload'
   complete()
   assert page.evaluate("d.program.completed===d.history.filter(h=>h.programId===d.program.id).length && d.history.at(-1).closureKind==='finished'")
   if i>=weeks*3:
@@ -133,7 +149,12 @@ with sync_playwright() as p:
   page.evaluate("show('history');sessionDetail(d.history.length-1)")
   assert page.locator('.journal-target').count()>0
   clean={k:{field:v for field,v in row.items() if field not in ('cycleTarget','cycleIntent')} for k,row in seen['details'].items()}
-  print(json.dumps({'scenario':scenario,'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
- assert len(cases)==weeks*3+6
+  print(json.dumps({'scenario':scenario,'anchor':mode,'session':i+1,'kind':desired['kind'],'intent':sorted(intents),'plan':seen['plan'],'dose':clean,'targets':targets,'sets':len(prior['logs'])}),flush=True)
+ assert len(cases)==weeks*3+12
+ if candidate and scenario!='venue':
+  wanted='return' if scenario=='return' else 'stable'
+  assert wanted in states,(wanted,states)
+ else:
+  assert not states,states
  b.close()
 srv.shutdown()

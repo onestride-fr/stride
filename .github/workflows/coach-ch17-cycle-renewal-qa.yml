@@ -5,18 +5,30 @@ on:
 permissions:
   contents: read
 jobs:
-  preview:
+  compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [recent, return, venue]
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
           fetch-depth: 5
       - run: |
+          git cat-file -e 2ceaec81371b31f7b72d1723ccc8402298e7d180^{commit}
+          git worktree add --detach /tmp/coach17-renewal-stock 2ceaec81371b31f7b72d1723ccc8402298e7d180
           command -v google-chrome
           python3 -m pip install --disable-pip-version-check playwright==1.53.0
-      - run: |
+      - run: node demo2/tests/experiments/salle-cycle-renewal-r264/gates.cjs
+      - env:
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
           set -o pipefail
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          python3 demo2/tests/experiments/salle-cycle-renewal-r264/native.py demo2 chest 0 4 recent
+          bench=demo2/tests/experiments/salle-cycle-renewal-r264/native.py
+          python3 "$bench" /tmp/coach17-renewal-stock/demo2 chest 0 4 "$SCENARIO" | tee /tmp/renewal-stock.ndjson
+          python3 "$bench" demo2 chest 1 4 "$SCENARIO" | tee /tmp/renewal-candidate.ndjson
+          python3 demo2/tests/experiments/salle-cycle-renewal-r264/compare.py /tmp/renewal-stock.ndjson /tmp/renewal-candidate.ndjson

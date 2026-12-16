@@ -5534,6 +5534,51 @@ function strideForceUpcomingCue(p,spec){
   '</small><p>Sur ce même appareil, tu as déjà gagné une répétition à charge égale. Si le geste reste maîtrisé, tu peux viser '+
   strideRepsForDisplay(step.target,dose)+' à la même charge. Rien n’est imposé.</p></section>';
 }
+// Read-only handoff for a deliberately completed/confirmed gym cycle.
+function strideRenewalAnchor(p,k,dose,now=Date.now()){
+ const day=86400000, gym=gymName();
+ if(!p||p!==d.program||d.active||p.onceKind||p.trial||cyclePhase(p).phase!=='base'||
+    !Number.isInteger(p.completed)||p.completed<0||!Number.isFinite(p.started)||p.started>now||
+    strideAtHome()||strideJunior()||!(strideAge()>=18)||!d.strideGymConfirmed||d.gym!==gym||
+    !['press','row','leg','lat','ham','shoulder','hip'].includes(k)||
+    !gyms[gym]?.present?.includes(k)||!safeAvailable(k)||
+    !coachScreenAllows(d.coachScreen)||(d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||
+    (d.painExcluded||[]).length||strideRecentHealthSignal(now)||hardFatigue(now)||
+    readinessState(now).factor!==1||eventContext(p,now).stage!=='none'||
+    strideExternalLocallyLoaded(Object.keys(muscleCredits(k)),now,externalSportEvents(now))||
+    !dose||dose.strideForceRole||dose.strengthPhase||dose.techniqueIntro||dose.techniqueGuidance||dose.techniqueHandoff||
+    !Number.isInteger(dose.sets)||dose.sets<2||!Number.isInteger(dose.rest)||dose.rest<1)return null;
+ const range=/^(\d+)\s*[-–]\s*(\d+)$/.exec(dose.reps);
+ if(!range)return null;
+ const previous=Array.isArray(d.programHistory)?d.programHistory.at(-1):null;
+ if(!previous?.id||previous.id===p.id||previous.id!==d.strideReviewedCycleId||
+    !Number.isInteger(previous.total)||previous.total<1||previous.completed!==previous.total||
+    !Number.isFinite(previous.closed)||previous.closed>p.started||
+    strideVolumeGoalKey(previous)!==strideVolumeGoalKey(p))return null;
+ const attempts=strideRecentAttemptDays(k,now);
+ if(attempts.length!==2||attempts.some(({h})=>h.programId!==previous.id||h.end>previous.closed||
+    !h.originalPlan?.includes(k)))return null; // stop after the first actual attempt in the new cycle
+ const [a,b]=attempts.map(x=>strideCycleSample(x,k,dose,gym,previous,false,false));
+ if(!a||!b||a[0].kg!==b[0].kg)return null;
+ const first=attempts[0].h,second=attempts[1].h;
+ if(first.end>=second.start||second.end-first.end>14*day||now-second.end>28*day)return null;
+ if(recordedSessions(true).some(h=>{
+   const at=h.end||h.start;
+   return h.programId!==previous.id&&Number.isFinite(at)&&at>=first.end&&at<=now&&
+     ((h.logs||[]).some(z=>z?.k===k)||h.skips?.includes(k)||h.skipEvents?.some(z=>z?.k===k||z?.replacement===k));
+ }))return null;
+ const reps=b.map(x=>x.reps),low=Number(range[1]),high=Number(range[2]);
+ if(low<1||low>high||high>50||[...a,...b].some(r=>r.reps<low||r.reps>high))return null;
+ if(now-second.end>14*day)return {state:'return'};
+ if(reps.every((r,i)=>r===a[i].reps))return {state:'stable',reps:Math.min(...reps)};
+ if(reps.every((r,i)=>r>=a[i].reps))return {state:'recent'};
+ return null;
+}
+function strideRenewalAnchorCopy(anchor){
+ if(anchor.state==='return')return 'Plus de deux semaines depuis ton dernier passage comparable sur ce poste. Retrouve une charge que tu maîtrises ; aucun objectif de hausse ne vient de l’ancien cycle.';
+ if(anchor.state==='stable')return 'Deux passages comparables étaient stables (au moins '+anchor.reps+' répétitions par série). Retrouve ce repère dans la plage prévue, sans chercher à augmenter la charge dès la reprise.';
+ return 'Deux passages comparables sur ce poste restent un repère de départ. Reprends une charge maîtrisée dans la plage prévue ; le coach réévaluera sur ce nouveau cycle.';
+}
 function strideNextProgression(p,spec){
  if(!spec?.valid||spec.supplemental)return '';
  const handoff=spec.plan.find(k=>spec.details[k]?.techniqueHandoff);
@@ -5559,6 +5604,8 @@ function strideNextProgression(p,spec){
   }
  }
  const lead=spec.plan.find(k=>spec.details[k]?.homeStrengthAnchor)||spec.plan.find(k=>spec.details[k]?.doubleProgressionPriority)||spec.plan.find(k=>!isTimed(k)&&strideCompound(k));
+ const handoffAnchor=lead&&strideRenewalAnchor(p,lead,spec.details[lead]);
+ if(handoffAnchor)return '<section data-stride-renewal-anchor="'+handoffAnchor.state+'"><small>REPÈRE DU CYCLE PRÉCÉDENT · '+esc(strideExerciseTitle(lead))+'</small><p>'+esc(strideRenewalAnchorCopy(handoffAnchor))+'</p></section>';
  const cue=lead&&strideProgressionCue(p,lead,spec.details[lead]);
  if(lead&&spec.details[lead]?.homeStrengthAnchor){
   const summary='Séries plus courtes et récupération plus longue pour travailler la force. Utilise une charge que tu maîtrises, en gardant de la marge.';
