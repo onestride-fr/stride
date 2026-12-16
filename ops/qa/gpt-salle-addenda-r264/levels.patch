@@ -1,0 +1,125 @@
+diff --git a/demo2/index.html b/demo2/index.html
+--- a/demo2/index.html
++++ b/demo2/index.html
+@@ -330,7 +330,7 @@
+ body.training dialog.stride-quick-modal[open]{inset:0!important;margin:auto!important;width:calc(100% - 32px)!important;max-width:380px!important;height:fit-content!important;max-height:calc(100dvh - 48px)!important;overflow:auto!important;padding:16px!important;border:1px solid var(--stride-border,#405451)!important;border-radius:22px!important;gap:7px!important;justify-content:flex-start!important;background:var(--stride-surface,#211b2a)!important}
+ .stride-quick-modal h2,.stride-quick-modal p{margin:0 0 5px!important}.stride-quick-modal button{width:100%;min-height:44px;text-align:left!important;padding:9px 12px!important;margin:0!important}.stride-quick-modal button small{display:block;font-weight:400;white-space:normal;margin-top:3px}.stride-quick-modal button:last-child{text-align:center!important}
+ </style>
+-<link rel="stylesheet" href="./release-history.css"><script src="./stride-coach-force.js?v=3"></script><script src="./stride-coach-consolidation.js?v=1"></script><script src="./stride-coach-resistance-experience.js?v=2"></script>
++<link rel="stylesheet" href="./release-history.css"><script src="./stride-coach-force.js?v=3"></script><script src="./stride-coach-consolidation.js?v=1"></script><script src="./stride-coach-resistance-experience.js?v=3"></script>
+ <script src="./stride-coach-gym-intro.js?v=1"></script><script src="./release-history.js" defer></script>
+ <style id="stride-v0439">
+ body.training .stride-target-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:7px;margin:0 0 7px;flex-shrink:0}
+@@ -2923,7 +2923,10 @@
+ function strideNormalTechniqueCue(k){
+  const specific={
+   row:'garde la poitrine stable et ramène les coudes le long du corps, sans élan.',
+-  lat:'ramène les coudes vers les côtes, puis laisse la barre remonter sous contrôle.'
++  lat:'ramène les coudes vers les côtes, puis laisse la barre remonter sous contrôle.',
++  dbrow:'avec une charge facile à contrôler, travaille chaque côté sans faire pivoter le buste.',
++  cableone:'travaille chaque côté sans à-coup ni rotation du buste et garde une marge.',
++  stepup:'prends une box stable et basse. Monte sans élan, puis contrôle la descente de chaque côté.'
+  };
+  return 'Technique d’abord : '+(specific[k]||'choisis une charge facile à contrôler. Arrête la série si le geste se dégrade.');
+ }
+@@ -2956,12 +2959,13 @@
+     ['replacement','venue_adaptation','not_found','absent','still_occupied'].includes(z.reason)
+   ));
+ }
+-function strideLiftTechniqueState(p,k,now,opts){
++function strideLiftTechniqueState(p,k,now,opts,perSide=false){
+  if(opts.home||p.trial||p.onceKind||strideAtHome()||!(strideAge()>=18)||
+     !['new','returning'].includes(d.strideResistanceExperience))return '';
+  const gym=gymName(),declaration=d.strideResistanceExperience;
+- const needsTechnique=window.OneStrideCoachResistanceExperience?.needsTechnique;
+- if(!needsTechnique)return '';
++ const checkTechnique=window.OneStrideCoachResistanceExperience?.needsTechnique;
++ if(!checkTechnique)return '';
++ const needsTechnique=sample=>checkTechnique({...sample,perSide});
+  const station=exercisePresent(k)?gym:null;
+  if(!opts.strength&&(!station||d.strideGymConfirmed!==true||!strideResistanceGuidanceSafe(k,now)))return '';
+  const attempts=(opts.strength?(opts.futurePreview?[]:strideRecentAttemptDays(k,now)):strideRecentAttemptDays(k,now,Infinity,{windowDays:Infinity,station})).map(({h,logs,interrupted,hard})=>({
+@@ -3049,17 +3053,23 @@
+   const optional=!basePool.has(k);if(optional)desired=Math.min(desired,preferThree?3:2);
+   const homeStrengthAnchor=opts.home&&k===opts.homeStrengthAnchor&&desired>=2;
+   if(homeStrengthAnchor){rest=120;desired=Math.min(3,desired);}
+-  const technical=!perSide&&compound?strideLiftTechniqueState(p,k,now,opts):'';
+-  const techniqueIntro=!!opts.strength&&technical==='intro',techniqueHandoff=technical==='handoff';
+-  const techniqueGuidance=!opts.strength&&technical==='intro';
++  const bilateralState=!perSide&&compound?strideLiftTechniqueState(p,k,now,opts):'';
++  const unilateralScope=perSide&&firstWeekGymLearning&&!optional&&exercisePresent(k)&&
++   window.OneStrideCoachResistanceExperience?.unilateralLearningKey?.(k);
++  // Keep the side-coded dose and read actual comparable side-coded records.
++  // Never run the bilateral short strength window on an exercise per side.
++  const unilateralState=unilateralScope?strideLiftTechniqueState(p,k,now,{...opts,strength:false},true):'';
++  const technical=unilateralScope?unilateralState:bilateralState;
++  const techniqueIntro=!perSide&&!!opts.strength&&technical==='intro',techniqueHandoff=!perSide&&technical==='handoff';
++  const techniqueGuidance=(!opts.strength||unilateralScope)&&technical==='intro';
+   const reps=perSide?guideReps:homeStrengthAnchor?'6–8':opts.home?'8–10':opts.strength&&compound?(techniqueIntro?'8–10':'6–8'):['core','antiRotate'].includes(movementPatterns[k])?guideReps:compound?'8–12':'10–15';
+-  const learning=firstWeekGymLearning&&!optional&&!perSide&&exercisePresent(k)&&
++  const learning=firstWeekGymLearning&&!optional&&(!perSide||unilateralScope)&&exercisePresent(k)&&
+    window.OneStrideCoachResistanceExperience?.initialGymDose?.({
+     key:k,base:{reps,desired,rest},experience:d.strideResistanceExperience,
+     // Use the ordinary history reader to reject legacy ambiguity and preserve
+     // previously validated station technique, including for a Force goal.
+-    technique:opts.strength&&technical==='intro'?strideLiftTechniqueState(p,k,now,{...opts,strength:false}):technical,
+-    eligible:true
++    technique:!perSide&&opts.strength&&technical==='intro'?strideLiftTechniqueState(p,k,now,{...opts,strength:false}):technical,
++    seriesPreference:d.strideSeriesPreference,eligible:true
+    });
+   rows.push({k,n:0,desired,credits,rest,optional,seriesPreference,homeStrengthAnchor,techniqueIntro,techniqueHandoff,techniqueGuidance,reps,learning,score:strideSetPriority(p,primary)*10+(compound?3:0)});
+  }
+diff --git a/demo2/stride-coach-resistance-experience.js b/demo2/stride-coach-resistance-experience.js
+--- a/demo2/stride-coach-resistance-experience.js
++++ b/demo2/stride-coach-resistance-experience.js
+@@ -1,12 +1,13 @@
+ (function(root){
+ 'use strict';
+ // Eligibility is a confidence signal for a movement, not a medical assessment.
+-function needsTechnique({declaration,attempts,station}) {
++function needsTechnique({declaration,attempts,station,perSide=false}) {
+  if(!['new','returning'].includes(declaration))return false;
+  if(!station||!Array.isArray(attempts)||attempts.length!==2)return true;
+  return !attempts.every(a=>{
+   const target=a?.target;
+-  const g=typeof target?.reps==='string'&&/^(\d+)\s*[-–]\s*(\d+)$/.exec(target.reps);
++  const g=typeof target?.reps==='string'&&/^(\d+)\s*[-–]\s*(\d+)(\s+par c[oô]t[eé])?$/.exec(target.reps);
++  if(!g||!!g[3]!==perSide)return false;
+   if(!a||a.gym!==station||a.interrupted||a.hard||a.replaced||
+    !['easy','normal'].includes(a.difficulty)||!g||Number(g[1])<5||Number(g[2])>15||
+    !Number.isInteger(target.sets)||target.sets<2||target.sets>4||
+@@ -22,22 +23,28 @@ function needsTechnique({declaration,attempts,station}) {
+ // are resolved by the caller before it enters this pure policy.
+ const supportedRepere=new Set(['press','row','leg','lat','shoulder','hip']);
+ const coordinationRepere=new Set(['dbpress','barbench','dbshoulder','kbgoblet','kbdead']);
+-function initialGymDose({key,base,experience,technique,eligible=false}) {
++const unilateralRepere=new Set(['dbrow','cableone','stepup']);
++function unilateralLearningKey(key){return unilateralRepere.has(key)}
++function initialGymDose({key,base,experience,technique,eligible=false,seriesPreference=''}) {
+  if(!eligible||technique!=='intro'||!['new','returning'].includes(experience)||
+     !Number.isInteger(base?.desired)||base.desired<1||!Number.isFinite(base.rest)||base.rest<0||
+-    !['6–8','8–10','8–12'].includes(base.reps))return null;
+- const coordination=coordinationRepere.has(key);
++    !['6–8','8–10','8–12','8–10 par côté'].includes(base.reps))return null;
++ const unilateral=unilateralLearningKey(key);
++ if(unilateral!==(base.reps==='8–10 par côté'))return null;
++ const coordination=coordinationRepere.has(key)||unilateral;
+  if(!coordination&&!supportedRepere.has(key))return null;
+  // Familiarizing with a supported station doesn't alone force two sets.
+  // The existing time/volume checks and explicit series preference still rule.
+- const desired=coordination?Math.min(base.desired,2):base.desired;
+- const reps='8–10';
++ // A preference for three preserves the allocated work; it never creates
++ // a series, raises the dose cap, or overrides a part of the safety check.
++ const desired=coordination&&!(unilateral&&seriesPreference==='three')?Math.min(base.desired,2):base.desired;
++ const reps=unilateral?base.reps:'8–10';
+  // Never pay for the learning pause by dropping another exercise or shortening
+  // the prescribed recovery. Only spend unallocated minutes after allocation.
+  const restIfRoom=coordination&&base.rest<120?120:base.rest;
+  return {desired,reps,restIfRoom};
+ }
+-const api={needsTechnique,initialGymDose};
++const api={needsTechnique,initialGymDose,unilateralLearningKey};
+ if(typeof module==="object"&&module.exports)module.exports=api;
+ else root.OneStrideCoachResistanceExperience=api;
+ 
