@@ -91,12 +91,26 @@ with sync_playwright() as p:
         if(kind==='another-room')h.gym='Autre salle fictive';
         if(kind==='same-day-conflict'){const copy=structuredClone(h);copy.logs=copy.logs.map(x=>x.k===k?{...x,feel:'pain'}:x);d.history.push(copy);}
         if(kind==='missing-gear')gyms[d.gym].present=gyms[d.gym].present.filter(x=>x!=='eq_kettlebell');
+        save();
        }""",[mutation,key])
+       clock=page.evaluate('Date.now()')
+       live=page.evaluate("(k)=>strideProgressionCue(d.program,k,d.active.prescription[k])",key)
+       assert not any(w in live.lower() for w in ['essaie','vise','incrément']),[mutation,live]
+       held=page.evaluate('JSON.stringify(d.active)')
+       page.reload(wait_until='domcontentloaded')
+       now_shift(clock)
+       page.wait_for_function('!!d.active')
+       page.get_by_role('button',name='Reprendre',exact=False).first.click()
+       assert held==page.evaluate('JSON.stringify(d.active)')
        page.get_by_role('button',name='Guide',exact=False).click()
        mutated=page.locator('#techdialog[open] .techcoach p').first.inner_text()
        page.locator('#techdialog[open]').get_by_role('button',name='Retour à la série',exact=True).click()
        assert not any(w in mutated.lower() for w in ['essaie','vise','incrément']),[mutation,mutated]
-       page.evaluate("""payload=>{const [history,gear]=JSON.parse(payload);d.history=history;gyms[d.gym]=gear;}""",original)
+       page.evaluate("""payload=>{const [history,gear]=JSON.parse(payload);d.history=history;gyms[d.gym]=gear;save();}""",original)
+       page.reload(wait_until='domcontentloaded')
+       now_shift(clock)
+       page.wait_for_function('!!d.active')
+       page.get_by_role('button',name='Reprendre',exact=False).first.click()
        print(json.dumps({'nativeIneligible':mutation,'tip':mutated}),flush=True)
       negative_done=True
      trajectory.append({'cycle':cycle_no,'exposure':exposures,'index':i+1,'key':key,'dose':row,'tip':tip})
