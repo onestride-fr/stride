@@ -5,7 +5,8 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from datetime import datetime,timezone
 import hashlib,threading,os,sys,socket,json,re
 stock,candidate=map(lambda x:Path(x).resolve(),sys.argv[1:3])
-version=stock; network_off=False; hits=[]; rejected=0
+BONUS_ONLY=os.environ.get('CH14_TEST')=='bonus'
+version=candidate if BONUS_ONLY else stock; network_off=False; hits=[]; rejected=0
 def actual_cache(root):return re.search(r"const C='([^']+)'",(root/'sw.js').read_text())[1]
 OLD=actual_cache(stock);NEW=actual_cache(candidate)
 assert re.fullmatch(r'coach-demo2-v1\.0\.212-r265-catalogue-5-[a-f0-9]{16}',OLD),OLD
@@ -166,14 +167,15 @@ try:
   browser=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'])
   ctx=browser.new_context(viewport={'width':390,'height':844},timezone_id='Europe/Paris')
   ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
-  page=ctx.new_page();page.set_default_timeout(12000);prep(page);worker(page,OLD);check_cache(page,OLD,stock)
+  page=ctx.new_page();page.set_default_timeout(12000);prep(page);worker(page,NEW if BONUS_ONLY else OLD);check_cache(page,NEW if BONUS_ONLY else OLD,version)
   page.evaluate("""()=>{d.strideSeriesPreference='two';profiles.items.neighbor={name:'Voisin fictif',data:{history:[],marker:'intact'}};save()}""")
   before=disk(page)
-  switch_app(page,candidate,NEW,OLD)
-  print('Cold candidate: confirmed worker/hash, testing true offline navigation',flush=True)
-  page=go_offline(ctx,page,NEW)
-  assert disk(page)==before and page.evaluate("d.program.completed===0 && !d.active && d.strideSeriesPreference==='two'")
-  reconnect(ctx,page)
+  if not BONUS_ONLY:
+   switch_app(page,candidate,NEW,OLD)
+   print('Cold candidate: confirmed worker/hash, testing true offline navigation',flush=True)
+   page=go_offline(ctx,page,NEW)
+   assert disk(page)==before and page.evaluate("d.program.completed===0 && !d.active && d.strideSeriesPreference==='two'")
+   reconnect(ctx,page)
   for i,day in enumerate((0,2,4)):
    date(page,day);planned(page);complete(page,i,A)
   date(page,7);planned(page)
@@ -187,7 +189,7 @@ try:
   page.locator('#kg').fill('18');page.locator('#reps').fill('9');page.locator('#strideWorkSetAction').click()
   assert page.evaluate("d.program.completed===3&&d.history.length===3&&d.active.logs.some(z=>z.kg===18)")
   before=disk(page)
-  for dst,rev,prior in ((stock,OLD,NEW),(candidate,NEW,OLD)):
+  for dst,rev,prior in (() if BONUS_ONLY else ((stock,OLD,NEW),(candidate,NEW,OLD))):
    switch_app(page,dst,rev,prior)
    print('Cold resume '+rev,flush=True)
    page=go_offline(ctx,page,rev);date(page,7)
@@ -211,6 +213,6 @@ try:
   added=bonus(page)
   complete(page,4,A)
   assert set(added).issubset(page.evaluate("d.history.at(-1).logs.filter(z=>z.status==='complete').map(z=>z.k)"))
-  print("EVIDENCE dormant+active preserved, rollback PWA and cold offline resume, 4 Journal closures, bonus="+str(added),flush=True)
+  print("EVIDENCE mode="+("BONUS only" if BONUS_ONLY else "PWA cycle")+"; 4 Journal closures; bonus="+str(added),flush=True)
   browser.close()
 finally:srv.shutdown()

@@ -8,6 +8,10 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [pwa, bonus]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: |
@@ -22,4 +26,4 @@ jobs:
           python3 "$P/stage.py" "$tmp/candidate"
           for build in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$build"; done
           python3 "$P/compat-cache.py" "$tmp/candidate"
-          STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/compat-pwa.py" "$tmp/stock" "$tmp/candidate"
+          CH14_TEST="${{ matrix.mode }}" STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/compat-pwa.py" "$tmp/stock" "$tmp/candidate"
