@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T16:41:06Z",
+  "date": "2026-12-16T16:45:16Z",
   "demo": "1.0.211 r264",
   "coach": "0.3.127",
   "rows": [
@@ -231,17 +231,17 @@
     {
       "id": 16,
       "title": "Bisets, supersets et techniques avancées",
-      "percent": 41,
-      "built": "Bisets, supersets, drop sets, rest-pause, pyramides et tempo : 22 des 25 critères du lot couverts en branche, selon le rapport du lot.",
+      "percent": 84,
+      "built": "Six techniques avancées, 58 parcours navigateur et prescriptions asymétriques en branche r264. Codex propose 88 % (22/25) ; estimation technique provisoire GPT : 84 % (21/25), un point suspendu pour la sauvegarde des permutations. Ancienne jauge : 41 %.",
       "live": "Techniques avancées non activées sur la Démo ni sur l’Officielle.",
-      "tests": "Rapport du lot : 58 parcours navigateur, 101/104 tests hors navigateur. La revue a reproduit la perte de l’ordre d’un bloc déplacé lors d’une simulation de sauvegarde.",
-      "next": "Valider le retour vers la version précédente, corriger la conservation de l’ordre des blocs, puis couvrir Maison, séance ponctuelle et appareils réels.",
+      "tests": "Rapport Codex : 58/58 parcours, 9/9 suites navigateur, 101/104 suites hors navigateur ; non rejoués intégralement par GPT. GPT a reproduit la perte de movedFrom et afterIndex dans backup-core.js. Le critère 17 est suspendu en attendant correction et recette.",
+      "next": "Corriger la sauvegarde de l’ordre des blocs, vérifier restauration et redémarrage, terminer les parcours Maison et Ponctuel, puis recette sur téléphone et deux appareils.",
       "owner": "Codex 1 · Techniques avancées",
       "inProgress": "Phase 3 livrée en branche r264 ; revue indépendante en cours, sans fusion.",
-      "validation": "Testé en branche ; contrôles indépendants incomplets, pas de validation de livraison.",
+      "validation": "84 % = estimation d’avancement technique en branche, non validation indépendante complète. 88 % annoncés par Codex ; aucune activation publique. Trois critères déjà ouverts et un point suspendu par la revue.",
       "demoStatus": "Non activé.",
       "officialStatus": "Non activé.",
-      "blocker": "Ordre des blocs déplacés non conservé sur un aller-retour de sauvegarde simulé. Pas d’intégration."
+      "blocker": "La sauvegarde supprime movedFrom et afterIndex. Reproduit indépendamment sur le code livré ; intégration suspendue. Téléphone et synchronisation réelle restent à valider."
     },
     {
       "id": 17,
@@ -606,9 +606,9 @@
           "evidence": "Reprise du chapitre 15 en branche distincte. Prototype r264 : le banc natif n’a pas montré d’effet (49832141380) ; aucune mise en ligne du nouveau complément."
         },
         {
-          "label": "Biset guidé : A → B → repos",
+          "label": "Techniques avancées : six méthodes",
           "status": "prototype",
-          "evidence": "Phase 2 en branche r255 : 20/25 critères du rapport Codex, pas un taux de déploiement. Phase 3 exclusivement Codex sur r264, zéro activation publique."
+          "evidence": "Phase 3 r264 (03a5e25) : 88 % proposés, 84 % d’avancement technique provisoire après suspension d’un critère de sauvegarde. Aucun déploiement."
         },
         {
           "label": "Niveaux : distinguer expérience muscu et niveau général",
