@@ -70,8 +70,8 @@ jobs:
             "$PY" "$A/calendar-transition.py" demo2 glutes candidate 45
           elif [[ "$CASE" == calendar-* ]]; then
             focus="${CASE#calendar-}"
-            "$PY" "$A/calendar.py" /tmp/gpt-stock "$focus" stock 45 | tee "$focus-stock.jsonl"
-            "$PY" "$A/calendar.py" demo2 "$focus" candidate 45 | tee "$focus-candidate.jsonl"
+            "$PY" "$A/calendar-native.py" /tmp/gpt-stock "$focus" stock 45 | tee "$focus-stock.jsonl"
+            "$PY" "$A/calendar-native.py" demo2 "$focus" candidate 45 | tee "$focus-candidate.jsonl"
             "$PY" "$A/calendar-compare.py" "$focus"
           else
             focus="${CASE#progression-}"
