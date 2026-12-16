@@ -1,0 +1,40 @@
+name: Vérifier Démo r247 publique
+on:
+  push:
+    branches: ['qa/verify-demo-r247-public']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -euo pipefail
+          base=https://onestride-fr.github.io/stride/demo2
+          for i in $(seq 1 12); do
+            ver=$(curl -fsS --max-time 3 "$base/VERSION?r247=1" || true)
+            rev=$(curl -fsS --max-time 3 "$base/BUILD_REVISION?r247=1" || true)
+            if [[ "$ver/$rev" == "1.0.194/r247" ]]; then break; fi
+            sleep 4
+          done
+          test "$ver/$rev" = "1.0.194/r247"
+          printf 'HTTPS %s %s\n' "$ver" "$rev"
+          for f in index.html stride-session-ui.css stride-session-ui.js sw.js; do
+            curl -fsS --max-time 10 "$base/$f?r247=1" -o "$f"
+          done
+          sha256sum -c <<'EOF'
+          065b96e09d47db9e92bc04821d173930fe5c1aa7d1ddc999add68520d33dca30  index.html
+          d1c746589464b106eed2639b1e15c525f471f7b47f1567c1e81d34c10c06bc29  stride-session-ui.css
+          4dd6f4f1afefc78fc012dc7525d4a48c4d23da572fdb302a0145f82c78587879  stride-session-ui.js
+          e6f35f8b087ab2c3e39587343f7aafa28c0c9a64e5e594b9a3eeed6f17d36f89  sw.js
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          html,sw=(Path(p).read_text() for p in ('index.html','sw.js'))
+          assert 'stride-demo-current-v1.0.194-r247-catalogue-5' in sw
+          import re
+          for f in ('stride-session-ui.css','stride-session-ui.js'):
+              href=re.search(r'[.]?/?'+re.escape(f)+r'\?v=[^"\']+',html).group()
+              assert href in sw
+              print(href)
+          PY
