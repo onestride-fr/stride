@@ -61,8 +61,8 @@ with sync_playwright() as p:
  if variant in ('full-new','upper-new'):
   choice='fullbody' if variant=='full-new' else 'upperlower'
   pr=choose_layout(choice)
-  assert 'Semaine 1' in pr.inner_text() and pr.locator('details').count()==freq
-  print(json.dumps({'variant':variant,'creationPreview':pr.locator('details > summary').all_text_contents()},ensure_ascii=False),flush=True)
+  assert 'Semaine 1' in pr.inner_text() and pr.locator(':scope > details').count()==freq
+  print(json.dumps({'variant':variant,'creationPreview':pr.locator(':scope > details > summary').all_text_contents()},ensure_ascii=False),flush=True)
  page.get_by_role('button',name='Créer mon programme personnalisé').click()
  page.wait_for_function('!!d.program')
  assert page.evaluate("d.program.frequency")==freq and page.evaluate("d.program.completed===0 && !d.history.length")

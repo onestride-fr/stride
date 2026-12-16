@@ -29,6 +29,6 @@ jobs:
           for level in beginner advanced; do
             .venv/bin/python "$T" demo2 "$level" minimum
           done
-          for variant in full-new full-boundary upper-new; do
+          for variant in full-new full-boundary upper-new stock-upper; do
             .venv/bin/python "$T" demo2 regular "$variant"
           done
