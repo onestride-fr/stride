@@ -83,7 +83,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await ev("d.strideHomeGear.items=['mat'];save()");
  await click('Lancer');await p.click('#strideCardioAction');
  assert.equal(await ev('d.active.cardioTimer.end-d.active.cardioTimer.start'),5000);
- console.log('Maison, tapis retiré puis rétabli, chrono planche 5 s OK');
+ await p.waitForFunction('Date.now()>=d.active.cardioTimer.end',null,{timeout:8000});
+ await p.click('#strideCardioAction');await click('Reprendre maintenant');
+ await p.click('#strideWorkSetAction');await click('Terminer la séance');await click('Enregistrer mon bilan');
+ assert.deepEqual(await ev('[d.history[0].logs[0].plannedSeconds,d.history[0].logs[0].durationSeconds>=5,d.history[0].logs[1].reps,d.history[0].closureKind]'),[5,true,10,'finished']);
+ assert.equal(await ev('profiles.items.qa.data.history[0].logs.length'),2);
+ console.log('Maison, tapis retiré puis rétabli, chrono planche 5 s, durée réelle et bilan mixte OK');
  assert.deepEqual(errors,[]);
  console.log('Double clic, recharge, reprise, bilan, programme inchangé et second profil OK');
  }catch(e){await dump();throw e}

@@ -19,7 +19,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'stride-restore-'));
- const child=spawn(browser,['--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost','--remote-debugging-port=0','--user-data-dir='+tmp,'about:blank'],{stdio:'ignore'});
+ const child=spawn(browser,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost','--remote-debugging-port=0','--user-data-dir='+tmp,'about:blank'],{stdio:'ignore'});
  try{
   for(let i=0;i<100&&!fs.existsSync(path.join(tmp,'DevToolsActivePort'));i++)await wait(60);
   const cdp=fs.readFileSync(path.join(tmp,'DevToolsActivePort'),'utf8').split('\n')[0];
@@ -34,7 +34,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const visit=async()=>{await ask('Page.navigate',{url});await until(ready);};
   async function worker(name,previous){
    await ev('(async()=>{const r=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});await r.update()})().catch(()=>null)');
-   await until(`(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).includes(${JSON.stringify(name)})&&(!${!!previous}||!(await caches.keys()).includes(${JSON.stringify(previous||'')})))()`);
+   await until(`(async()=>navigator.serviceWorker.controller?.state==='activated'&&(await navigator.serviceWorker.getRegistration())?.active?.state==='activated'&&(await caches.keys()).includes(${JSON.stringify(name)})&&(!${!!previous}||!(await caches.keys()).includes(${JSON.stringify(previous||'')})))()`);
   }
   await visit();await worker(oldCache);
   const initial=await ev(`(()=>{const data=(tag)=>({history:[],health:[],photos:[{date:'test',data:'local-'+tag}],settings:{},active:null,marker:tag});profiles={current:'a',items:{a:{name:'A',data:data('old')},b:{name:'B',data:data('other')}}};d=profiles.items.a.data;localStorage.setItem(profileKey,JSON.stringify(profiles));localStorage.setItem(gymKey,'{"fixture":{"present":[]}}');return localStorage.getItem(profileKey)})()`);

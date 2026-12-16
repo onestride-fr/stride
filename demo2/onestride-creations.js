@@ -520,6 +520,7 @@ function open(){guard(()=>{
 function verify(a){
  if(a.manualOwner!==profiles.current)fail('profile');
  if(!Array.isArray(a.plan)||!Number.isInteger(a.i)||a.i<0||a.i>a.plan.length||!Array.isArray(a.logs))fail('invalid');
+ if(a.manualSteps&&(!Array.isArray(a.manualSteps)||a.manualSteps.length!==(a.strideBonusBase??a.plan.length)))fail('invalid');
  if(a.gym!==d.gym||a.gym!==strideHome&&(!gyms[a.gym]||gyms[a.gym].archived))fail('venue');
  if(!(strideAge()>=18)||!coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||strideRecentDistress())fail('safety');
  for(let i=a.i;i<a.plan.length;i++){
@@ -533,7 +534,9 @@ function verify(a){
   const current=i===a.i||!step;
   const dose=current?a.prescription?.[k]:step.dose,rule=current?a.manualRules?.[k]:step.rule;
   const original=step?.dose||a.originalPrescription?.[k];
-  if(!rule||!dose||!original||dose.reps!==original.reps||dose.holdSeconds!==original.holdSeconds||
+  if(!rule||!dose||!original||!integer(rule.restAfter,0,MAX_REST)||
+    (step&&(step.rule?.plannedKg!==rule.plannedKg||step.rule?.restAfter!==rule.restAfter||step.dose?.rest!==dose.rest))||
+    dose.reps!==original.reps||dose.holdSeconds!==original.holdSeconds||
     dose.sets!==((current&&a.setAdjustments?.[k]?.sets)||original.sets)||
     !integer(dose.sets,1,10)||!integer(dose.rest,0,MAX_REST)||dose.rest!==rule.restBetween||
     (strideTimedSeries(k)?!integer(dose.holdSeconds,1,1800):
@@ -542,11 +545,7 @@ function verify(a){
   if(loads.length&&!loads.includes(rule.plannedKg))fail('unavailable');
  }
 }
-function resume(){guard(()=>{verify(d.active);show('train')})}
-document.addEventListener('click',e=>{
- if(!d.active?.manualModelId||!e.target.closest(`[onclick*="show('train')"],[onclick^="start("],#strideWorkSetAction,[data-route="train"],[onclick*="resumeStopped"],[onclick*="strideCardioPrimary"]`))return;
- try{verify(d.active)}catch(err){e.preventDefault();e.stopImmediatePropagation();alert(messages[err.code]||messages.invalid)}
-},true);
+function resume(){show('train')}
 // Local export boundary only. No free text, venue, identity, loads or execution data.
 function independentCopy(draft){
  const clean=validateDraft(draft,catalogue(),()=>true);
@@ -616,7 +615,7 @@ function persist(data){
 function timer(a,cardioTimer){
  return guard(()=>{verify(a);return persist({...d,active:{...a,cardioTimer}})});
 }
-function advance(previous,a,k,row){
+function advance(previous,a,k){
  return guard(()=>{
   check(profiles.current,true);
   verify(previous);
@@ -625,7 +624,13 @@ function advance(previous,a,k,row){
   const rule=previous.manualRules[k];
   const rest=a.i===previous.i?rule.restBetween:a.i<a.plan.length?rule.restAfter:0;
   a.rest=rest?Date.now()+rest*1000:0;
-  if(a.i!==previous.i)project(a);
+  if(a.i!==previous.i){
+   if(a.setAdjustments?.[k]&&step){
+    a.manualSteps[previous.i].dose={...a.prescription[k]};
+    delete a.setAdjustments[k];
+   }
+   project(a);
+  }
   return true;
  });
 }
@@ -662,7 +667,7 @@ function options(){
   ['Douleur ou inconfort','Arrêter et conserver les protections de sécurité.',()=>strideQuickPain(a,k)]
  ]);
 }
-function finish(a,complete){
+function finish(a){
  return guard(()=>{
   if(a.manualOwner!==profiles.current||a.start!==d.active?.start)fail('profile');
   const archived={...a,end:a.stoppedAt||Date.now()};
@@ -710,13 +715,21 @@ function rebind(data,owner){
   data.manualLibrary=library(owner,data).decode(JSON.stringify({...data.manualLibrary,owner}));
  }
  for(const a of [...data.history,data.active].filter(x=>x?.manualModelId)){
-  if(a.programId!==null||a.sessionKind!=='manual'||!Array.isArray(a.plan)||!a.manualRules)fail('invalid');
+  if(a.programId!==null||a.sessionKind!=='manual'||!Array.isArray(a.plan)||!a.manualRules||
+   !id(a.manualModelId)||typeof a.manualTitle!=='string'||a.plan.some(k=>!Object.hasOwn(E,k))||
+   !a.prescription||!a.originalPrescription)fail('invalid');
   if(a.manualSteps&&(!Array.isArray(a.manualSteps)||a.manualSteps.length!==(a.strideBonusBase??a.plan.length)||a.manualSteps.some((s,i)=>
     !s||!id(s.occurrence)||s.k!==a.plan[i]||!Object.hasOwn(E,s.k)||!s.rule||!s.dose||
     !integer(s.round,1,20)||!integer(s.dose.sets,1,10)||!integer(s.rule.restAfter,0,MAX_REST)||
     !integer(s.dose.rest,0,MAX_REST)||s.dose.rest!==s.rule.restBetween||
     (strideTimedSeries(s.k)?!integer(s.dose.holdSeconds,1,1800):
      !integer(Number(s.dose.reps),1,50)||!integer(s.rule.plannedKg*2,0,800)))))fail('invalid');
+  if(a===data.active&&a.manualSteps?.[a.i]){
+   const step=a.manualSteps[a.i],rule=a.manualRules[step.k],dose=a.prescription[step.k];
+   if(!rule||!dose||rule.plannedKg!==step.rule.plannedKg||rule.restAfter!==step.rule.restAfter||
+    dose.rest!==step.dose.rest||dose.reps!==step.dose.reps||dose.holdSeconds!==step.dose.holdSeconds||
+    dose.sets!==(a.setAdjustments?.[step.k]?.sets??step.dose.sets)||!integer(a.s,0,dose.sets-1))fail('invalid');
+  }
   a.manualOwner=owner;
  }
 }

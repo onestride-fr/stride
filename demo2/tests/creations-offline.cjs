@@ -30,7 +30,7 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  try{
  await listen(0);
  const port=server.address().port,url='http://127.0.0.1:'+port+'/';
- const base='coach-demo2-v1.0.211-r264',native=base+'-personalisation-native-1';
+ const base='coach-demo2-v1.0.211-r264',native=base+'-personalisation-native-2';
  let p=await ctx.newPage();
  const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
  const activate=async key=>{
@@ -72,6 +72,7 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  await p.locator('#creations [type=submit]').click();await click('Lancer');
  const block="window.realWrite=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw new DOMException('QA','QuotaExceededError')};void 0";
  const unblock="Storage.prototype.setItem=realWrite;void 0";
+ let inProgress;
  for(let i=0;i<6;i++){
   const [kg,reps]=[[0,9],[17.5,8],[12,6]][i%3];
   assert.equal(await p.inputValue('#kg'),String(kg));assert.equal(await p.inputValue('#reps'),String(reps));
@@ -79,6 +80,9 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
   await p.click('#strideWorkSetAction');
   assert.equal(await ev('d.active.logs.length'),i+1);
   if(i===1){
+   await ev('routeBackup()');
+   const saved=p.waitForEvent('download');await click('Exporter le profil actif');
+   inProgress=fs.readFileSync(await (await saved).path());
    await reopen();await ev("show('history')");await click('Reprendre · Circuit QA');
    console.log('offline tab closed and reopened at step 3');
   }
@@ -105,10 +109,25 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  assert.equal(await ev('Object.values(profiles.items)[2].data.manualLibrary.models[0].draft.rounds'),2);
  assert.equal(await ev(protectedData),before);
  console.log('backup download, failed restore, non-destructive restore OK');
+ await ev('routeBackup()');
+ await p.setInputFiles('#restorefile',{name:'active.json',mimeType:'application/json',buffer:inProgress});
+ await p.waitForFunction('Object.keys(profiles.items).length===4');
+ const restoredId=await ev('Object.keys(profiles.items)[3]');
+ await ev("switchProfile("+JSON.stringify(restoredId)+")");
+ await ev("show('history')");await click('Reprendre · Circuit QA');
+ assert.equal(await p.inputValue('#kg'),'12');assert.equal(await p.inputValue('#reps'),'6');
+ assert.equal(await ev('d.active.logs.length'),2);
+ await ev("switchProfile('qa')");
+ assert.equal(await ev(protectedData),before);
+ console.log('active backup restored to a new profile and resumed at step 3');
  const disk=await ev('localStorage.getItem(profileKey)');
+ const other=await ctx.newPage();await other.goto(url);
+ assert.equal(await other.evaluate('localStorage.getItem(profileKey)'),disk);
  old=true;await listen(port);await ctx.setOffline(false);
  await ev('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)');await activate(base);
- await cut();await reopen();
+ await cut();
+ await other.reload();assert.equal(await other.evaluate('localStorage.getItem(profileKey)'),disk);
+ await other.close();await reopen();
  assert.equal(await ev('localStorage.getItem(profileKey)'),disk);
  assert.equal(await ev('JSON.stringify(d.history)'),original);
  assert.deepEqual(errors,[]);
