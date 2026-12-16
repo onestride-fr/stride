@@ -5,7 +5,7 @@ const trace=(event,reason='')=>window.qaGuideTrace.push({event,reason,at:Date.no
 const discard=reason=>{if(candidate){candidate.bridge.invalidate();candidate=null;}trace('discard',reason);};
 const norm=x=>JSON.stringify(x);
 const saved=owner=>{try{return JSON.parse(localStorage.getItem(profileKey)).items[owner].data;}catch{return null;}};
-const guards=(a,k)=>!!a&&a.gym===gymName()&&d.strideGymConfirmed===true&&!strideAtHome()&&!strideJunior()&&
+const guards=(a,k)=>!!a&&a.gym===gymName()&&d.gym===a.gym&&d.strideGymConfirmed===true&&!strideAtHome()&&!strideJunior()&&
  coachScreenAllows(d.coachScreen)&&!strideRecentHealthSignal(Date.now())&&strideResistanceGuidanceSafe(k)&&
  exercisePresent(k)&&!d.painExcluded?.length&&!d.coachRestrictions?.length&&!d.movementRestrictions?.length;
 function sameLive(){
@@ -35,6 +35,7 @@ strideOpenMovementGuide=function(){
  const box=document.createElement('label'),external=document.createElement('input');external.type='checkbox';
  if(first){box.append(external,' J’utilise une charge externe, pas une assistance.');f.append(box);}
  const b=document.createElement('button');b.type='button';b.textContent=first?'Attester ce poste':'Confirmer la technique';f.append(b);
+ if(previous){const changed=document.createElement('button');changed.type='button';changed.textContent='Poste ou type de charge changé';changed.onclick=e=>{if(e.isTrusted&&dlg.open){discard('station-or-load-changed');dlg.close();}};f.append(changed);}
  dlg.lastElementChild.before(f);
  let accepted=false;const owner=profiles.current;
  dlg.addEventListener('close',()=>{if(!accepted)discard('guide-closed');},{once:true});
