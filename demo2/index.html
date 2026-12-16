@@ -4174,14 +4174,25 @@ function strideCycleSample(attempt,key,dose,gym,program,recovering,extra){
      !(recovering?['easy','normal','hard']:['easy','normal']).includes(r.feel)))return null;
  return rows;
 }
+// These additional supports are fixed bilateral machines. A generic equipment
+// match is not evidence that the athlete trained on the same station.
+const strideCycleAdditionalFixedStations=new Set(['incline','highrow','lowrow','pec','legext','lyingham','seatedcalf','abduct']);
 function strideCycleTargetForRow(p,row,now){
- const k=row.k,gym=gymName();
+ const k=row.k,gym=gymName(),expanded=strideCycleAdditionalFixedStations.has(k);
  if(!p.id||p.onceKind||p.trial||!['strength','muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus)||
-    !['press','row','leg','lat','ham','shoulder','hip'].includes(k)||!d.strideGymConfirmed||!exercisePresent(k)||
+    (!['press','row','leg','lat','ham','shoulder','hip'].includes(k)&&!expanded)||!d.strideGymConfirmed||!exercisePresent(k)||
     strideJunior()||strideAtHome()||!(strideAge()>=18)||row.strideForceRole||row.strengthPhase||
     row.techniqueIntro||row.techniqueGuidance||row.techniqueHandoff)return null;
+ if(expanded&&(!gyms[gym]?.present?.includes(k)||gyms[gym]?.absent?.includes(k)||!safeAvailable(k)||
+   !Number.isInteger(row.sets)||row.sets<2||!Number.isInteger(row.rest)||row.rest<1||
+   !/^\d+\s*[-–]\s*\d+$/.test(row.reps)))return null;
  const decision=strideProgressionDecision(k,row,now,gym,p,externalSportEvents(now));
  const attempts=strideRecentAttemptDays(k,now);
+ // Do not turn manual additions, substitutions or old/new-cycle histories
+ // into evidence for a new progression station. Compare the last two actual
+ // attempts so an intervening unmatched attempt cannot silently be ignored.
+ if(expanded&&(attempts.length!==2||attempts.some(({h})=>
+   h.programId!==p.id||!Array.isArray(h.originalPlan)||!h.originalPlan.includes(k))))return null;
  const extras=[];
  if(attempts.length)for(const h of recordedSessions(true)){
   if(!(h.once||h.supplemental||h.isSharedWorkout)||(h.end||h.start)<attempts[0].h.end||(h.end||h.start)>now)continue;

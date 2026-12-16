@@ -1,0 +1,40 @@
+name: Coach 17 · progression machines · QA isolée
+on:
+  push:
+    branches: [coach/salle-progression-ch17-r264]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {focus: chest, weeks: 4}
+          - {focus: upper, weeks: 8}
+          - {focus: legs, weeks: 12}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - run: |
+          git cat-file -e 2ceaec81371b31f7b72d1723ccc8402298e7d180^{commit}
+          git worktree add --detach /tmp/coach17-stock 2ceaec81371b31f7b72d1723ccc8402298e7d180
+          command -v google-chrome
+          python3 -m pip install --disable-pip-version-check playwright==1.53.0
+      - run: |
+          node demo2/tests/experiments/salle-progression-fixed-r264/gates.cjs
+          node demo2/tests/experiments/salle-progression-cycles/live-targets.cjs
+      - env:
+          FOCUS: ${{ matrix.focus }}
+          WEEKS: ${{ matrix.weeks }}
+        run: |
+          set -o pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          bench=demo2/tests/experiments/salle-progression-fixed-r264/native.py
+          python3 "$bench" /tmp/coach17-stock/demo2 "$FOCUS" 0 "$WEEKS" | tee /tmp/coach17-stock.ndjson
+          python3 "$bench" demo2 "$FOCUS" 1 "$WEEKS" | tee /tmp/coach17-new.ndjson
+          python3 demo2/tests/experiments/salle-progression-fixed-r264/compare.py /tmp/coach17-stock.ndjson /tmp/coach17-new.ndjson
