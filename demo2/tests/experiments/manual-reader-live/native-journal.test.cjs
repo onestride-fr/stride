@@ -10,7 +10,8 @@ const server=http.createServer((req,res)=>{
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/';let browser;
  try{browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox']});
- for(const [width,height] of [[390,844],[844,390]]){
+ for(const [width,height,salle] of [[320,568,false],[390,844,true],[844,390,true],[640,360,false]]){
+ const lift=salle?'press':'strideWallPush';
   const ctx=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,locale:'fr-FR',serviceWorkers:'block'}),p=await ctx.newPage();
   await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   const errors=[],dialogs=[];let cancel=false;
@@ -18,35 +19,62 @@ const server=http.createServer((req,res)=>{
   p.on('dialog',async dlg=>{dialogs.push(dlg.message());if(cancel&&dlg.type()==='confirm')await dlg.dismiss();else await dlg.accept();});
   await p.clock.install({time:new Date('2026-12-16T02:00:00+01:00')});
   await p.goto(base,{waitUntil:'domcontentloaded'});
-  const setup=await p.evaluate(source=>{
-   const owner='manual-reader-fixture-v2',gym=strideHome,now=Date.now();
+  const setup=await p.evaluate(({source,salle,lift})=>{
+   const owner='manual-reader-fixture-v2',gym=salle?'Salle fictive QA':strideHome,now=Date.now();
    const {previewManual,recheckManual}=Function('module',source+';return module.exports;')({exports:{}});
    const old={start:now-86400000-60000,end:now-86400000,programId:'archived',plan:['strideWallPush'],i:1,s:0,gym,
     logs:[{k:'strideWallPush',kg:25,reps:12,gym,date:now-86400000,setNumber:1,status:'complete',feel:'normal'}]};
    d={name:'Profil fictif',active:null,history:[old],health:[],photos:[],settings:{},lastDuration:35,goal:95,theme:'green',powerCharacter:'male',level:'regular',
     birthDate:'1990-01-01',gym,strideGymConfirmed:true,strideGoalsConfirmed:true,coachScreen:'none',coachLevel:2,
     strideHomeGear:{items:['mat'],details:{}},program:{id:'main',name:'Programme témoin',focus:'balanced',secondary:[],frequency:3,weeks:5,completed:4,total:15,started:now-86400000*9,sessions:[],changes:[],gym}};
-   profiles={current:owner,items:{[owner]:{name:d.name,data:d}}};gyms={};gymQueue=[];
+   profiles={current:owner,items:{[owner]:{name:d.name,data:d}}};gyms=salle?{[gym]:{present:['press'],absent:[]}}:{};gymQueue=[];
    localStorage.setItem(profileKey,JSON.stringify(profiles));localStorage.setItem(gymKey,JSON.stringify(gyms));
-   const args={owner,revision:1,modelId:'modele',venue:{id:'home',ref:gym,selectable:true},active:null,adult:true,safetyClear:true,
-    catalogue:{plank:{native:'hold'},strideWallPush:{native:'reps'}},eligible:strideManualQaSafe,
-    registry:{owner,version:1,revision:1,models:[{id:'modele',venueRef:gym,draft:{version:1,title:'Séance manuelle fictive',venueId:'home',exercises:[
+   const args={owner,revision:1,modelId:'modele',venue:{id:salle?'gym':'home',ref:gym,selectable:true},active:null,adult:true,safetyClear:true,
+    catalogue:{plank:{native:'hold'},[lift]:{native:'reps'}},eligible:strideManualQaSafe,
+    registry:{owner,version:1,revision:1,models:[{id:'modele',venueRef:gym,draft:{version:1,title:'Séance manuelle fictive',venueId:salle?'gym':'home',exercises:[
       {exercise:'plank',occurrence:'a',mode:'timed',series:[{seconds:42,rest:0},{seconds:42,rest:0}],restAfter:19},
-      {exercise:'strideWallPush',occurrence:'b',mode:'reps',series:[{reps:8,kg:0,rest:17},{reps:8,kg:0,rest:17}],restAfter:31},
+      {exercise:lift,occurrence:'b',mode:'reps',series:[{reps:8,kg:0,rest:17},{reps:8,kg:0,rest:17}],restAfter:31},
     ]}}]}};
    const preview=previewManual(args);
-   window.qaManualStart=()=>strideManualQaLaunch(()=>recheckManual(preview,{...args,active:d.active}));
+   localStorage.setItem(strideManualCreationKey(),JSON.stringify(args.registry));
+   window.qaManualPlace=gym;show('home');
    window.qaManualDisk=()=>JSON.parse(localStorage.getItem(profileKey)).items[owner].data;
    const writer=Storage.prototype.setItem;window.qaManualQuota=false;
    Storage.prototype.setItem=function(k,v){if(window.qaManualQuota&&this===localStorage&&k===profileKey)throw new DOMException('Quota fictif','QuotaExceededError');return writer.call(this,k,v);};
    window.qaManualBaseline={old,program:structuredClone(d.program),coachLevel:d.coachLevel};
    return {...preview,proof:{old,program:structuredClone(d.program),coachLevel:d.coachLevel}};
-  },sources);
+  },{source:sources,salle,lift});
   A(setup.admissible,JSON.stringify(setup));A.equal(setup.launchEnabled,false);
-  A.equal(await p.evaluate(()=>{qaManualQuota=true;return qaManualStart()}),false);
-  A.equal(await p.evaluate(()=>qaManualDisk().active??null),null);
-  A.equal(await p.evaluate(()=>{qaManualQuota=false;return qaManualStart()}),true);
-  A.equal(await p.evaluate(()=>qaManualStart()),false);
+
+  await p.locator('.routequick button[onclick="goalEditor()"]').click();
+  const library=p.getByRole('region',{name:'Mes créations'}),status=library.getByRole('status');
+  const choose=library.getByRole('button',{name:/Voir Séance manuelle/});
+  const conf=library.getByRole('button',{name:'Confirmer et lancer'});
+  const cancelPreview=library.getByRole('button',{name:'Annuler l’aperçu'});
+  const storage=()=>p.evaluate(()=>localStorage.getItem(profileKey));
+  const untouched=await storage();
+  await choose.click();await cancelPreview.click();A.equal(await conf.count(),0);A.equal(await storage(),untouched);
+  await choose.click();await p.evaluate(()=>{const r=strideManualCreationData();r.revision++;localStorage.setItem(strideManualCreationKey(),JSON.stringify(r));});
+  await conf.click();A.match(await status.innerText(),/a changé/);A.equal(await storage(),untouched);
+  await cancelPreview.click();
+  if(salle){
+   await choose.click();
+   await p.evaluate(()=>{gyms[d.gym].present=[];});
+   await conf.click();A.match(await status.innerText(),/matériel n’est pas disponible/);A.equal(await storage(),untouched);
+   await cancelPreview.click();await choose.click();A.equal(await conf.count(),0);
+   await p.evaluate(()=>{gyms[d.gym].present=['press'];gyms[d.gym].absent=['press'];});
+   await choose.click();A.equal(await conf.count(),0);A.match(await status.innerText(),/matériel/);A.equal(await storage(),untouched);
+   await p.evaluate(()=>{gyms[d.gym].absent=[];});
+  }
+  await choose.click();
+  await p.evaluate(()=>{d.coachRestrictions=['upper'];});await conf.click();A.match(await status.innerText(),/restrictions/);A.equal(await storage(),untouched);
+  await p.evaluate(()=>{d.coachRestrictions=[];});await cancelPreview.click();
+  await choose.click();await p.evaluate(()=>{qaManualQuota=true;});await conf.click();
+  A.match(await status.innerText(),/Rien n’a été enregistré/);A.equal(await storage(),untouched);
+  await p.evaluate(()=>{qaManualQuota=false;});
+  await conf.evaluate(b=>{b.click();b.click();});
+  A.equal(await p.evaluate(()=>qaManualDisk().active.sessionKind),'manual');
+  A.equal(await p.evaluate(()=>qaManualDisk().history.length),1);
   const identity=await p.evaluate(()=>d.active.manualId);
   const timer=p.locator('#strideCardioAction');
   for(let n=1;n<=2;n++){
@@ -72,7 +100,7 @@ const server=http.createServer((req,res)=>{
   const partial=await p.evaluate(()=>qaManualDisk().history[1]);A.equal(partial.manualId,identity);A.equal(partial.logs.length,3);
   await p.evaluate(()=>{d.gym='Salle différente';persistProfiles();sessionDetail(1);});
   A.equal(await resumeActual.count(),0);
-  await p.evaluate(()=>{d.gym=strideHome;d.movementRestrictions=['overhead'];d.coachRestrictions=['upper'];persistProfiles();sessionDetail(1);});
+  await p.evaluate(()=>{d.gym=qaManualPlace;d.movementRestrictions=['overhead'];d.coachRestrictions=['upper'];persistProfiles();sessionDetail(1);});
   A.equal(await resumeActual.count(),0);
   await p.evaluate(()=>{d.movementRestrictions=[];d.coachRestrictions=[];persistProfiles();sessionDetail(1);});
   cancel=true;await resumeActual.click();cancel=false;
@@ -105,10 +133,10 @@ const server=http.createServer((req,res)=>{
   A.equal(end.active,null);A.equal(end.saved.active,null);A.equal(end.history.length,2);
   A.deepEqual(end.history,end.saved.history);
   A.equal(end.history[1].manualId,identity);A(!end.history[1].partial);
-  A.deepEqual(end.history[1].logs.map(z=>[z.k,z.kg,z.reps,z.durationSeconds||0]),[['plank',0,0,42],['plank',0,0,42],['strideWallPush',0,9,0],['strideWallPush',0,8,0]]);
+  A.deepEqual(end.history[1].logs.map(z=>[z.k,z.kg,z.reps,z.durationSeconds||0]),[['plank',0,0,42],['plank',0,0,42],[lift,0,9,0],[lift,0,8,0]]);
   for(const v of [end.program,end.saved.program])A.equal(v.completed,4);
   A.equal(end.coachLevel,setup.proof.coachLevel);A.deepEqual(end.program,end.saved.program);A.deepEqual(end.program,setup.proof.program);A.deepEqual(end.history[0],setup.proof.old);A.deepEqual(errors,[]);
-  console.log(JSON.stringify({width,height,nativeRestAndGuide:true,manualZeroLoad:true,oldHistoryPreserved:true,journalResumeReload:true,wrongVenueDenied:true,healthRestrictionDenied:true,quotaAndCancelAtomic:true,noProgramAdvance:true,noDuplicate:true}));
+  console.log(JSON.stringify({width,height,salle,creationPreviewAndCancel:true,modelRevisionDenied:true,inventoryRechecked:salle,nativeRestAndGuide:true,manualZeroLoad:true,oldHistoryPreserved:true,journalResumeReload:true,wrongVenueDenied:true,healthRestrictionDenied:true,quotaAndCancelAtomic:true,noProgramAdvance:true,noDuplicate:true}));
   await ctx.close();
  }
  }finally{await browser?.close();server.close();}
