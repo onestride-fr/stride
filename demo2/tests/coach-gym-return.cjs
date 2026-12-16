@@ -4,15 +4,15 @@ const path=require('node:path');
 const src=fs.readFileSync(path.join(process.argv[2]||path.resolve(__dirname,'..'),'index.html'),'utf8'),expected=true;
 function read(a,b){const x=src.indexOf('function '+a+'('),y=src.indexOf('function '+b+'(',x);assert(x>0&&y>x);return src.slice(x,y);}
 const now=Date.UTC(2026,11,15,15),day=86400000,gym='Salle fictive',k='press';
-const d={program:{id:'reprise',focus:'muscle',completed:8},history:[],active:null};
-const context={d,Date:class extends Date{static now(){return now;}},strideAtHome:()=>false,strideJunior:()=>false,
+const d={strideGymConfirmed:true,program:{id:'reprise',focus:'muscle',completed:8},history:[],active:null};
+const context={d,Date:class extends Date{static now(){return now;}},strideAtHome:()=>false,strideJunior:()=>false,strideAge:()=>42,exercisePresent:()=>true,strideRecentHealthSignal:()=>false,
  gymName:()=>gym,externalSportEvents:()=>[],strideHasModernCoachRules:()=>true,isTimed:()=>false,safeAvailable:()=>true,
  recentPainPatterns:()=>new Set(),movementPatterns:{press:'horizontal'},hardFatigue:()=>false,readinessState:()=>({factor:1}),
  recordedSessions:()=>d.history,localDay:t=>new Date(t).toISOString().slice(0,10),strideHistoryHealthSignal:()=>false,
  strideDosePerSide:()=>false,cyclePhase:()=>({phase:'progress'}),eventContext:()=>({factor:1}),
  strideStableRepEvidence:()=>null,strideRepsForDisplay:n=>n+' répétitions'};
 const f=vm.runInNewContext(read('strideRecentAttemptDays','strideVolumeEvidence')+
- read('strideProgressionDecision','strideAssistanceCue')+read('strideProgressionCue','strideForceUpcomingCue').split('const strideHomeStrengthLimitText')[0]+
+ read('strideProgressionDecision','strideAssistanceCue')+read('strideHypertrophyCadenceConsolidates','strideProgressionCue')+read('strideProgressionCue','strideForceUpcomingCue').split('const strideHomeStrengthLimitText')[0]+
  '\n;({strideProgressionCue,strideProgressionDecision})',context);
 const h=(back,reps,kg=30)=>({gym,programId:d.program.id,end:now-back*day,
  feedback:{fatigue:'normal',difficulty:'easy'},originalPrescription:{press:{sets:3,reps:'8–12'}},

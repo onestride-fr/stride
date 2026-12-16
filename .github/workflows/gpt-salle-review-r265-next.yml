@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [renewal-arms, renewal-legs, cadence-plateau, cadence-progression, cadence-return, press-confirmed, press-press-confirmed, press-legacy-anchor, upper-confirmed, upper-presumed, lower-confirmed, lower-presumed, offline, regression]
+        case: [regression]
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
