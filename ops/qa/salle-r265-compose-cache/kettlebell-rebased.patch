@@ -1,0 +1,40 @@
+--- a/demo2/index.html
++++ b/demo2/index.html
+@@ -4393,22 +4393,31 @@
+ const strideCycleFixedAccessoryStations=new Set(['curl','rear']);
+ function strideCycleTargetForRow(p,row,now){
+  const k=row.k,gym=gymName(),accessory=strideCycleFixedAccessoryStations.has(k),
+-  expanded=accessory||strideCycleAdditionalFixedStations.has(k);
+- if(!p.id||p.onceKind||p.trial||!['strength','muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus)||
+-    (!['press','row','leg','lat','ham','shoulder','hip'].includes(k)&&!expanded)||!d.strideGymConfirmed||!exercisePresent(k)||
++  expanded=accessory||strideCycleAdditionalFixedStations.has(k),free=['kbdead','kbgoblet'].includes(k);
++ const ordinary=['strength','muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus);
++ const runningStrength=free&&p.focus==='sport'&&p.sportPriority==='running'&&p.secondary?.includes('strength')&&p.secondary.includes('legs');
++ if(!p.id||p.onceKind||p.trial||!(ordinary||runningStrength)||
++    (!['press','row','leg','lat','ham','shoulder','hip'].includes(k)&&!expanded&&!free)||!d.strideGymConfirmed||!exercisePresent(k)&&!free||
+     strideJunior()||strideAtHome()||!(strideAge()>=18)||row.strideForceRole||row.strengthPhase||
+     row.techniqueIntro||row.techniqueGuidance||row.techniqueHandoff)return null;
++ if(free&&(!gyms[gym]?.present?.includes('eq_kettlebell')||!exercisePresent(k)||!safeAvailable(k)||gyms[gym]?.archived||
++   !['regular','advanced'].includes(d.level)||d.strideResistanceExperience!=='familiar'||
++   !Number.isInteger(row.sets)||row.sets<2||!Number.isInteger(row.rest)||row.rest<1||
++   !/^\d+\s*[-–]\s*\d+$/.test(row.reps)))return {action:'hold',reason:'reference'};
+  if(accessory&&(!strideStationVenueBound(k)||p.focus==='strength'||p.secondary?.includes('strength')))return null;
+  if(expanded&&(!gyms[gym]?.present?.includes(k)||gyms[gym]?.absent?.includes(k)||!safeAvailable(k)||
+    !Number.isInteger(row.sets)||row.sets<2||!Number.isInteger(row.rest)||row.rest<1||
+    !/^\d+\s*[-–]\s*\d+$/.test(row.reps)))return null;
+- const decision=strideProgressionDecision(k,row,now,gym,p,externalSportEvents(now));
++ let decision=strideProgressionDecision(k,row,now,gym,p,externalSportEvents(now));
++ // One repetition at the same weight is meaningful; a larger kettlebell
++ // is not assumed to exist. Ceiling performance does not prescribe kg.
++ if(free&&decision.state==='load')decision={state:'maintain'};
+  const attempts=strideRecentAttemptDays(k,now);
+  // Do not turn manual additions, substitutions or old/new-cycle histories
+  // into evidence for a new progression station. Compare the last two actual
+  // attempts so an intervening unmatched attempt cannot silently be ignored.
+- if(expanded&&(attempts.length!==2||attempts.some(({h})=>
+-   h.programId!==p.id||!Array.isArray(h.originalPlan)||!h.originalPlan.includes(k))))return null;
++ if((expanded||free)&&(attempts.length!==2||attempts.some(({h})=>
++   h.programId!==p.id||!Array.isArray(h.originalPlan)||!h.originalPlan.includes(k))))return free?{action:'hold',reason:'reference'}:null;
+  if(accessory&&(!attempts.every(({h})=>Number.isSafeInteger(h.sessionNumber)&&h.sessionNumber>0&&h.sessionNumber<=p.completed)||
+   attempts[0].h.sessionNumber>=attempts[1].h.sessionNumber))return null;
+  const extras=[];
