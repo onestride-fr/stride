@@ -1,0 +1,48 @@
+name: Coach CH13 reader bridge no deployment
+on:
+  push:
+    branches: [coach/salle-strategy-ch13-reader-bridge-r265]
+permissions:
+  contents: read
+jobs:
+  pwa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build independent stock, reader and producer
+        run: |
+          set -euo pipefail
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          PROD=3f6bdd050179adff2b72416f62553ee05c4ee8c5
+          git fetch --no-tags --depth=1 origin "$BASE" "$PROD"
+          mkdir -p /tmp/ch13-stock /tmp/ch13-producer
+          git archive "$BASE" demo2 | tar -xf - -C /tmp/ch13-stock
+          git archive "$PROD" demo2 | tar -xf - -C /tmp/ch13-producer
+          git diff --exit-code "$BASE" -- demo2 ':!demo2/index.html'
+          test "$(git hash-object demo2/index.html)" = 7a927be0125173ead6d1c25d22831a556b74cf32
+          S=/tmp/ch13-stock/demo2
+          P=/tmp/ch13-producer/demo2
+          for dir in "$S" demo2 "$P"; do
+            cp "$dir/index.html" /tmp/exact.html
+            cp "$dir/sw.js" /tmp/exact-sw.js
+            python3 ops/build-stride-demo-catalogue.py "$dir"
+            mv /tmp/exact.html "$dir/index.html"
+            mv /tmp/exact-sw.js "$dir/sw.js"
+          done
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-weekdays; do node "demo2/tests/$s.cjs"; done
+          # Give the local builds distinct cache names; the version stamps are not part of the candidate.
+          sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-ch13-reader/' demo2/sw.js
+          sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-ch13-producer/' "$P/sw.js"
+          sha256sum "$S/index.html" demo2/index.html "$P/index.html"
+      - name: Native PWA transitions and no-create contract
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for case in ppl6 split6; do
+            .venv/bin/python ops/qa/salle-strategy-reader-bridge-r265/pwa.py /tmp/ch13-stock/demo2 demo2 /tmp/ch13-producer/demo2 "$case"
+          done
