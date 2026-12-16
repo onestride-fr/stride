@@ -202,7 +202,7 @@ jobs:
             if(phase==='rest'){await clk(31000);await head('Tirage');await log(9,18);await head('Récupération du bloc');}
             const expected=phase==='rest'?[['dbpress',1,22,10],['dbrow',1,18,9]]:[['dbpress',1,22,10]];
             const first=JSON.parse(await record());
-            assert.equal(await ev("document.querySelector('[data-pair-view] [data-pair-phase]')?.dataset.pairPhase"),phase);
+            assert.equal(await ev("document.querySelector('[data-pair-view][data-pair-phase]')?.dataset.pairPhase"),phase);
             '''.replace('QA_PAIR_PHASE',phase).rstrip())
           s=s.replace(",[['dbpress',1,22,10]]",",expected")
           s=s.replace("assert(baselineOld.noB);assert(!baselineOld.blockedMoves.includes('dbrow'));",
