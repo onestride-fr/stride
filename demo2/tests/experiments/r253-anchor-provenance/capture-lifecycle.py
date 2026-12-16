@@ -66,9 +66,9 @@ def native_clock_check(page):
  assert page.evaluate("""async()=>{const a=Date.now(),b=performance.now();await new Promise(r=>setTimeout(r,80));const w=Date.now()-a,m=performance.now()-b;return w>=65&&m>=65&&Math.abs(w-m)<20;}""")
 try:
  with sync_playwright() as p:
-  b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],headless=False,args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--disable-backgrounding-occluded-windows','--disable-background-timer-throttling'])
+  b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],headless=False,ignore_default_args=['--disable-backgrounding-occluded-windows','--disable-background-timer-throttling','--disable-renderer-backgrounding'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage'])
   print('Chromium',b.version,flush=True)
-  for mode in ('visible','hidden','reload'):
+  for mode in ('visible','reload','hidden'):
    ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
    ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
    ctx.route(origin+'blank',lambda route:route.fulfill(body='<!doctype html><title>Tab témoin</title>',content_type='text/html'))
@@ -82,7 +82,13 @@ try:
    assert page.evaluate("d.active.logs.at(-1).k==='press' && d.active.logs.at(-1).setNumber===1")
    assert page.evaluate('d.active.rest>Date.now()')
    if mode=='hidden':
-    other=ctx.new_page();other.goto(origin+'blank');other.bring_to_front()
+    with ctx.expect_page() as opened:
+     page.evaluate("url=>{window.open(url,'_blank')}", origin+'blank')
+    other=opened.value;other.wait_for_load_state('domcontentloaded');other.bring_to_front()
+    cdp1=ctx.new_cdp_session(page);cdp2=ctx.new_cdp_session(other)
+    wid1=cdp1.send('Browser.getWindowForTarget')['windowId'];wid2=cdp2.send('Browser.getWindowForTarget')['windowId']
+    print('browser windows',wid1,wid2, 'visibility',page.evaluate('document.visibilityState'),other.evaluate('document.visibilityState'),flush=True)
+    assert wid1==wid2,(wid1,wid2)
     visible(other,'visible');visible(page,'hidden')
     time.sleep(2.2)
     page.bring_to_front();visible(page,'visible')
