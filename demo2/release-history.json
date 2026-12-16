@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.209",
+  "currentVersion": "1.0.210",
   "entries": [
+    {
+      "version": "1.0.210",
+      "displayVersion": "1.0.210",
+      "summary": [
+        "Les deux sélecteurs de fin de séance réutilisent le badge musculaire arrondi de Parcours, de l’exercice et du Journal, sans modifier la disposition compacte ni la sélection."
+      ]
+    },
     {
       "version": "1.0.209",
       "displayVersion": "1.0.209",

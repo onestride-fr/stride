@@ -4,6 +4,10 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.210
+
+- Les deux sélecteurs de fin de séance réutilisent le badge musculaire arrondi de Parcours, de l’exercice et du Journal, sans modifier la disposition compacte ni la sélection.
+
 ## V1.0.209
 
 - Sélecteurs de fin de séance : cinq exercices sur un écran, vignettes et cases conservées, bouton Valider en bas.

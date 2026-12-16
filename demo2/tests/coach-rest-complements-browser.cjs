@@ -105,6 +105,11 @@ const bonus=pg.locator('#strideEndBonusDialog');
  });
  await bonus.waitFor();
  assert.equal(await bonus.locator('[data-end-bonus-choice]').count(),5);
+ assert.equal(await bonus.locator('.stride-muscle-label').count(),5);
+ const badgeStyles=await bonus.locator('.stride-muscle-label').evaluateAll(nodes=>nodes.map(el=>{
+  const st=getComputedStyle(el);return {border:parseFloat(st.borderTopWidth),radius:parseFloat(st.borderTopLeftRadius),label:el.textContent};
+ }));
+ assert(badgeStyles.every(x=>x.border>=1&&x.radius>=15&&x.label),JSON.stringify(badgeStyles));
  const geometry=await bonus.evaluate(el=>{
   const rect=x=>x.getBoundingClientRect();
   const button=rect(el.querySelector('[data-end-bonus-keep]'));
