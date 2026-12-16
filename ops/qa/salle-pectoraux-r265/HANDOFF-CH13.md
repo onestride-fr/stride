@@ -1,8 +1,31 @@
-# Coach Salle • Chapitre 13 — Candidat cumulatif pour revue
+## Révision après contre-test GPT — HOLD interversion confirmé
+
+**Ne pas intégrer le lot CH13 comme livrable publiable.** Correctif calendrier validé sur cette branche ; incompatibilité de lecture au retour vers le r265 exact démontrée pour les nouveaux formats. Candidat produit révisé `793be9a3e902150d9d70c09eda15340fe33cb016` (code) ; recette `113d22bb6aa1b86058561114cb959dbe2e68c51d`. Source HTML Git `f4021add13bb5283dcdb8ecfb1fabd63b3377fb6`, SHA-256 `2e0be575e143c79d14bd28c4442f67e11795de10ad4a02d9573af2d8e40496b6`. Le parseur est précaché en **v3**, pas v2. Les **39 remplacements** séquentiels de l’HTML restent uniques sur la composition Guide/Variété/Progression `e6d1f8953b8d7f085f79104eff005de4756d526b` lors du contrôle à blanc, sans écrire sur la branche GPT. Ce contrôle de composition ne vaut pas une recette hors ligne du candidat révisé.
+
+**[Logs de la recette révisée](https://github.com/onestride-fr/stride/actions/runs/49893813557/job/153761594052).** Les 4 phrases de la [revue GPT](https://github.com/onestride-fr/stride/actions/runs/49892212431/job/153755928719), chacune après « Je peux m’entraîner du lundi au vendredi. », passent de `explicit [1,2,3,4,5]` sur l’ancien candidat à `clarify []` : « Mercredi pas dispo. », « Pas mercredi. », « Mercredi non. », « Mercredi ou jeudi. ». Cause : les clauses autonomes étaient ignorées si elles n'avaient pas de verbe de disponibilité reconnu. La grammaire reconnaît maintenant par formes : négation avant/après la date, plusieurs dates refusées, alternatives, formes familières, avec clarification plutôt que soustraction présumée. Elle distingue « Je ne travaille pas mercredi » et les sports hors déclaration d’entraînement, qui ne neutralisent pas une vraie plage positive. Corpus : **104 assertions + 4 comparaisons exactes** avant/après, **30 clarifications natives** dans Objectifs ; propositions positives avec autres activités, annulation et absence d’écriture vérifiées. Safety / REC-001 / RESET-001 / BONUS-001 verts.
+
+| Retour vers le vrai r265 | Candidat | Ce que r265 propose ensuite |
+|---|---|---|
+| PPL6 | Poussées, Tirages, Jambes, Poussées, Tirages, Jambes | Bas A, Haut A, récupération, Bas B, Haut B, récupération |
+| Split fessiers 6 | Bas A, Haut A, Bas B, Haut B, Bas A, récupération | Bas A, Haut A, récupération, Bas B, Haut B, récupération |
+
+Deux profils fictifs, même origine, HTML stock vérifié, parseur v1 puis v3 attesté dans Chromium. La séance créée par le candidat est reprise avec état exact dans r265, puis enregistrée une seule fois. Programme, ID, progression et Journal sont identiques au retour au candidat. **Le défaut n’est pas une perte de données : r265 ne comprend pas les nouveaux formats et les remplace silencieusement dans les séances futures.** Le Job vert signifie que le témoin du blocage a reproduit ce défaut selon son assertion, pas que le rollback est acceptable. Test natif d’anciens et nouveaux lecteurs, sans service worker, en complément du précédent hors-ligne GPT qui concernait des programmes initialement créés avec r265. Aucun changement d’état persisté pour masquer la divergence.
+
+**Matériel et sport.** Après retrait simulé du face pull dans l’inventaire fictif, le vrai aperçu Parcours affiche Reverse Fly à la place ; rowing et tirage vertical restent, programme et Journal inchangés. Ce cas vérifie le calcul et le rendu, pas la navigation de l’atelier inventaire. Ajout par le panneau Sports d’une pratique de course deux fois par semaine : sélectionner « Mettre à jour » sans choisir d’alternative ne modifie rien ; choisir explicitement la recommandation du Coach enregistre le sport, applique le changement de répartition à la frontière `completed=6`, conserve l’ID et le Journal. **14 clôtures** dans la recette révisée (11 parcours calendrier/frontière, 2 clôtures sur r265, 1 sur le témoin matériel/sport), **5 reprises**, **1 récupération facultative passée**. Ces chiffres ne s’ajoutent pas aux recettes antérieures pour gonfler la mesure du chapitre.
+
+### Trajectoire recommandée à la revue
+
+1. **Lecteur d’abord**, sur une future branche de compatibilité et sans exposer la création de PPL6/split. Rendre les deux formats compréhensibles et versionnés, reconnaître leur orientation, leurs rôles A/B et la frontière d’application. Garder l’état d’une séance ouverte, le Journal et l’ID ; un format réellement inconnu ne doit pas déclencher une nouvelle séance de repli sous le même programme sans explication.
+2. Tester dans les deux sens les formats **déjà enregistrés**, avant départ, séance ouverte, après clôture et hors ligne avec service worker réel ; comparer le contenu visible et la prescription, pas seulement le stockage. Définir cette version pont comme **plus ancienne cible de rollback compatible**. Le r265 déjà publié n’est pas ce pont : ne pas l’altérer et ne pas le présenter comme compatible.
+3. N’ouvrir la création des nouveaux formats qu’après revue indépendante du pont et du chemin d’activation. Si un retour au r265 strict doit demeurer possible après activation, maintenir ces formats désactivés tant qu’un encodage conservant **exactement** calendrier et prescriptions sur le r265 n’est pas démontré. Rien ne prouve actuellement cet encodage.
+
+Le moteur sportif testé précédemment n’a pas été modifié par cette révision. Les preuves historiques ci-dessous restent distinctes. Aucune intégration, publication, modification de données réelles, ni changement de la branche GPT.
+
+## Premier candidat : dossier et méthode (historique, parseur v2)
 
 Base **Démo 1.0.212 r265 / moteur 0.3.127** `aa755d1f867e1552e5397082cbdd9b6f91a4ae11`. Moteur candidat en branche `coach/salle-strategy-ch13-r265-pectoraux-window`, code final `1bb1fb4edea8aeb6960ef13b841fb9803db3c92f`. HTML Git `80c1e70946145ac7a28b98e4e579df88aebe0c1a`, SHA-256 `a600b6865ab8b51560df931518468fa537818a632913db352c18d0c0a97a4dc9`. Ne pas intégrer l'ancien calendrier français séparément : le candidat contient déjà son portage depuis 7689f267 et les trois négations elliptiques du contre-test GPT.
 
-**Revue indépendante avant fusion.** Trois fichiers produit : `demo2/index.html` (choix Objectifs, priorités, déclaration de jours et durées), `demo2/stride-coach-weekdays.js` (langage contraint), `demo2/sw.js` (clé de précache du parseur v2 uniquement, pas de logique service worker). `delta.json` contient les remplacements exacts cumulés de l’HTML. Les 38 préimages séquentielles de `delta.json` ont été rejouées depuis le r265 exact, toutes uniques, résultat identique à l’HTML candidat. Les fichiers de recette seuls ne sont pas à publier. Ni moteur de séance, ni Guide, ni chapitre 16, ni Lab ou édition publique modifiés. Version r265 conservée volontairement pour recette, publication non faite.
+**Historique du premier candidat, remplacé ci-dessus.** Trois fichiers produit : `demo2/index.html` (choix Objectifs, priorités, déclaration de jours et durées), `demo2/stride-coach-weekdays.js` (langage contraint), `demo2/sw.js` (clé de précache du parseur v2 uniquement, pas de logique service worker). `delta.json` contient les remplacements exacts cumulés de l’HTML. Les fichiers de recette seuls ne sont pas à publier. Ni moteur de séance, ni Guide, ni chapitre 16, ni Lab ou édition publique modifiés. Version r265 conservée volontairement pour recette, publication non faite.
 
 | Critère CH13 | Résultat contrôlé |
 |---|---|
@@ -14,36 +37,12 @@ Base **Démo 1.0.212 r265 / moteur 0.3.127** `aa755d1f867e1552e5397082cbdd9b6f91
 | Calendrier texte | Plages croissantes inclusives (lundi→vendredi), sans extrapoler les jours ; plages inversées, négations, alternatives et contradictions affichent une clarification. « mercredi pas possible », « mercredi impossible », « pas possible mercredi » clarifient seules et après une disponibilité positive, sans présélection ni écriture. Une proposition positive doit être explicitement sélectionnée puis enregistrée. |
 | Programme déjà engagé | Une nouvelle organisation compatible attend la semaine suivante, aucun saut de séance ni mutation du Journal. Si objectif et rythme rendent le format incompatible, l’éditeur conserve le contexte et exige une alternative : le PPL six jours n’est ni remplacé par défaut, ni modifié par l’aperçu. Le scénario realiste aboutit à un nouveau Haut/Bas quatre jours, uniquement après choix explicite, avec l’ancien programme archivé et son Journal intact. |
 
-## Preuves et limites
+## Preuves historiques du premier candidat
 
 - [Candidat cumulatif](https://github.com/onestride-fr/stride/actions/runs/49889761239), Chromium isolé, profils fictifs : **42 clôtures**, **6 reprises**, **3 récupérations facultatives passées sans Journal**. Dont 5 clôtures sur le parcours calendrier et 11 phrases refusant toute interprétation automatique, 4 sur Full Body 2, 12 sur PPL6 et 10 chacune sur les spécialisations 5 et 6. Le parcours 6→4 compte une seule clôture (ancien programme), et vérifie à part le refus et la création de l’alternative.
 - [Avant : 60 et 35 minutes](https://github.com/onestride-fr/stride/actions/runs/49886905106) et [avant : 15 minutes](https://github.com/onestride-fr/stride/actions/runs/49887212842) ; **36 clôtures** distinctes de celles du candidat.
 - [Première tranche Full Body 3/Haut-Bas 4](https://github.com/onestride-fr/stride/actions/runs/49887927918) : **38 clôtures**, 6 reprises, 2 récupérations facultatives passées sans Journal, sur l’ancienne empreinte de cette même branche. Ce sont des preuves complémentaires, pas un total du dernier commit.
 - Suites existantes : Safety, REC-001, RESET-001, BONUS-001, ainsi que corpus calendrier historique (18 formulations, 455 dates) et extension (77 assertions : 26 formulations, 49 plages, date et version). Le verbe négatif seul connu a volontairement changé de « non dit » vers « clarification, aucun jour ». Le contrôle de précache suit strictement v2.
-- Recettes complémentaires ciblées : [même empreinte cumulée](https://github.com/onestride-fr/stride/actions/runs/49890214520) : **22 clôtures et 3 reprises**, six à la frontière Full Body, six à 15 min, dix en spécialisation Pectoraux à cinq jours (trois séances avec pectoraux et deux avec jambes en direct dans chaque semaine).
+- Recettes complémentaires ciblées : [même empreinte cumulée v2](https://github.com/onestride-fr/stride/actions/runs/49890214520) : 22 clôtures et 3 reprises.
 
 À faire en revue avant décision de chapitre : vérifier intégration avec autres lots r265, disponibilité sur navigateur réel et mise à jour de cache, plus prudence si le matériel change ou que l’utilisateur déclare un nouveau sport. Pas de preuve d’efficacité sur personnes réelles, pas de validation téléphone, pas de budget distinct enregistré par jour, pas de transfert automatique de volume ou de split expert générique. Les garde-fous médicaux, techniques et de récupération existants restent prioritaires ; augmenter une fréquence ou un nombre de séries n’est pas par lui-même un signe de meilleure qualité sportive.
-
-### Rejouer
-
-```sh
-# Dans le checkout isolé du candidat. La recette de l'action préserve exactement index.html et sw.js
-# après génération du catalogue ; les programmes fictifs restent en navigateur local.
-node ops/qa/salle-strategy-plages-fr-r265/contract.cjs
-for suite in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do
-  node "demo2/tests/$suite.cjs"
-done
-export STRIDE_CHROMIUM="$(command -v google-chrome)"
-python ops/qa/salle-strategy-plages-fr-r265/browser.py demo2 muscle-5 candidate
-B=ops/qa/salle-pectoraux-r265/browser.py
-python "$B" demo2 regular full2
-python "$B" demo2 advanced ppl6
-python "$B" demo2 regular split5
-python "$B" demo2 advanced split6
-python "$B" demo2 advanced conflict
-python "$B" demo2 regular full-boundary
-python "$B" demo2 beginner minimum
-python "$B" demo2 regular split5-upper
-```
-
-Les vérifications nécessitent Playwright Python (version de recette 1.51.0), Chromium et le catalogue construit selon le workflow branch-only. La branche est un candidat de revue : aucune publication ni validation hiérarchique n’est sous-entendue.
