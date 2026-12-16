@@ -9,7 +9,7 @@ const inputs=[
  ["Je suis disponible uniquement le dimanche",'explicit',[0]],
  ["Mes jours d'entraînement sont lundi et mercredi.",'explicit',[1,3]],
  ["Je joue au foot le mardi et le jeudi",'not_stated',[]],
- ["Je ne peux pas m'entraîner le mardi",'not_stated',[]],
+ ["Je ne peux pas m'entraîner le mardi",'clarify',[]],
  ["Mardi ou jeudi selon les semaines",'not_stated',[]],
  ["Je peux m’entraîner le mardi ou le jeudi",'clarify',[]],
  ["Je peux m’entraîner mardi et jeudi, pas le mercredi",'clarify',[]],

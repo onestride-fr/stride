@@ -36,7 +36,7 @@ with sync_playwright() as p:
  localStorage.setItem('onestride-goal-pilot:synthetic','on');
  const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,preferredFrequency:0,lastDuration:lt,level,strideResistanceExperience:level==='advanced'?'familiar':'new',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
- gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','pushup','pushupknee','legext','lateral','rear','abduct','pullover','kick'],absent:[]}};
+ gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','pushup','pushupknee','legext','lateral','rear','abduct','pullover','kick','overheadtri','facepull','preacher','lyingham'],absent:[]}};
 
  show('home');save();goalEditor(true);
  }""",{'focus':focus,'secondary':secondary,'lt':lt,'days':days,'freq':freq,'level':level})

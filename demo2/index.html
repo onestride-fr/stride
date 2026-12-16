@@ -2662,8 +2662,10 @@ function sessionTemplate(p,i){const paired=strideFullPairedTemplate(p,sessionKin
  const base=stridePPLTemplate(kind,p.secondary,d.level,p.focus);
  if(i%6<3)return base;
  // Keep the compound anchor. Change the emphasis, then apply normal equipment/safety/budget.
- const second={push:['press','incline','lateral','tri','shoulder','pec'],
-  pull:['row','lat','rear','pullover','curl'],lowerSplit:['leg','hip','ham','legext','calf','dead']}[kind];
+ const confirmed=(extra,ordinary)=>exercisePresent(extra)&&safeAvailable(extra)?extra:ordinary;
+ const second={push:['press','incline',confirmed('overheadtri','tri'),'lateral','shoulder'],
+  pull:['row','lat',confirmed('facepull','rear'),confirmed('preacher','curl'),'pullover'],
+  lowerSplit:['leg','hip',confirmed('lyingham','ham'),'legext','calf','dead']}[kind];
  return second||base;
 }
 if(strideEligiblePPL(p))return stridePPLTemplate(kind,p.secondary,d.level,p.focus);

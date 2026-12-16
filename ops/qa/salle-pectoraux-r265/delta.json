@@ -142,5 +142,9 @@
   [
     "stride-coach-weekdays.js?v=1",
     "stride-coach-weekdays.js?v=2"
+  ],
+  [
+    " const second={push:['press','incline','lateral','tri','shoulder','pec'],\n  pull:['row','lat','rear','pullover','curl'],lowerSplit:['leg','hip','ham','legext','calf','dead']}[kind];",
+    " const confirmed=(extra,ordinary)=>exercisePresent(extra)&&safeAvailable(extra)?extra:ordinary;\n const second={push:['press','incline',confirmed('overheadtri','tri'),'lateral','shoulder'],\n  pull:['row','lat',confirmed('facepull','rear'),confirmed('preacher','curl'),'pullover'],\n  lowerSplit:['leg','hip',confirmed('lyingham','ham'),'legext','calf','dead']}[kind];"
   ]
 ]
