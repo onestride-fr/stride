@@ -45,9 +45,10 @@ with tempfile.TemporaryDirectory() as tmp:
    for w,h in [(390,844),(844,390)]:
     context=br.new_context(viewport={'width':w,'height':h},service_workers='block',is_mobile=True,has_touch=True)
     context.route('**/*',lambda route:route.continue_() if route.request.url.startswith(uri+'/') else route.abort())
-    init=json.dumps([key,record,{'avatar':'sapphire-h','id':'stepup','filter':'','search':''}],ensure_ascii=False)
-    context.add_init_script(f"""([key,record,position]=>{{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(record));localStorage.setItem(key+':position',JSON.stringify(position));}})({init})""")
     pg=context.new_page()
+    pg.goto(uri+'/',wait_until='domcontentloaded')
+    pg.evaluate('([k,v])=>localStorage.setItem(k,JSON.stringify(v))',[key,record])
+    assert pg.evaluate('(k)=>JSON.parse(localStorage.getItem(k))',key)==record
     for edition,status in [('original','Validé'),('revised','À vérifier')]:
      url=f'{uri}/{edition}/animation-lab/?atelier=images'
      pg.goto(url,wait_until='domcontentloaded')
