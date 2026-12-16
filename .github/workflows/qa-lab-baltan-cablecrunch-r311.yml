@@ -1,0 +1,26 @@
+name: QA Lab Baltan crunch r311
+on:
+  push:
+    branches: [qa/lab-baltan-cablecrunch-r311]
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0
+      - name: Tester le véritable atelier Images sans appels externes
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          mkdir -p "$tmp/original" "$tmp/revised"
+          git archive 2ceaec81371b31f7b72d1723ccc8402298e7d180 animation-lab | tar -x -C "$tmp/original"
+          git archive 069fcac5d1ec7ed644df526f5bf11ab5e498b2a8 animation-lab | tar -x -C "$tmp/revised"
+          cp qa-lab/baltan-cablecrunch/check.py "$tmp"
+          python "$tmp/check.py"
