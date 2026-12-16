@@ -1,0 +1,24 @@
+name: Lab QA Personnalisation public projection
+on:
+  push:
+    branches: ['qa/lab-personnalisation-projection-gate']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          git fetch --no-tags --depth=1 origin 7e51fd7ab2c9b6860df8a7f555a7b1b94f240599
+          git fetch --no-tags --depth=1 origin 9cf84390df2a42a1e9ab80ab80556c3ffa96fee3
+          test "$(git diff --name-only 7e51fd7ab2c9b6860df8a7f555a7b1b94f240599 9cf84390df2a42a1e9ab80ab80556c3ffa96fee3)" = animation-lab/personalisation-partage/progress-v2.json
+          test "$(git rev-parse 9cf84390df2a42a1e9ab80ab80556c3ffa96fee3:animation-lab/personalisation-partage/progress-v2.json)" = fc61ca3a449699a63cfa6b8e4190662385d067c2
+          mkdir staged-lab
+          git archive 9cf84390df2a42a1e9ab80ab80556c3ffa96fee3 animation-lab | tar -xf - -C staged-lab
+          npm install --prefix /tmp/lab-projection-qa --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          NODE_PATH=/tmp/lab-projection-qa/node_modules CHROME_BIN="$(command -v google-chrome)" node qa-lab-personnalisation-projection.cjs staged-lab
