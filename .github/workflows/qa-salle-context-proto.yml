@@ -1,0 +1,26 @@
+name: Salle r264 — prototype de lecture des activités facultatives
+on:
+  push:
+    branches: [coach/salle-levels-declarations-proto-ch14-r264]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          q=demo2/tests/experiments/salle-levels-ch14
+          node --test "$q/activity-context.test.mjs"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          "$STRIDE_CHROMIUM" --version
+          test "$(git hash-object demo2/index.html)" = d23bb15182a914bc2a73d49ee8b86781510deb94
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          for effort in easy hard; do
+           .venv/bin/python ops/qa/coach-salle-context-proto-native.py demo2 legs familiar 2 confirmed 60 lowrow "$effort" three
+          done
