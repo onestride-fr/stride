@@ -13,6 +13,7 @@ function sample(daysAgo, counts) {
   const h = {
     start, end: start + 3600000, programId: 'test', gym: 'Fictive', closureKind: 'finished',
     feedback: {difficulty: 'normal', fatigue: 'medium'},
+    originalPlan: ['row'],
     originalPrescription: {row: {sets: 3, reps: '8–12', rest: 90}}
   };
   const logs = counts.map((reps, i) => ({
@@ -29,6 +30,8 @@ function input() {
 const guards = {
   partial: x=>x.attempts[1].h.partial=true,
   missingClosure: x=>delete x.attempts[1].h.closureKind,
+  unprovenOriginalPlan: x=>delete x.attempts[1].h.originalPlan,
+  restAdditionNotBaseline: x=>x.attempts[1].h.strideRestInserted=['row'],
   short: x=>x.attempts[1].h.shortened=true,
   missed: x=>x.attempts[1].interrupted=true,
   cancelled: x=>x.attempts[1].h.closureKind='interrupted',
