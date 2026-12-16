@@ -1,0 +1,42 @@
+[
+  [
+    "function strideLayoutChoices(cfg){",
+    "// A shorter single session adjusts work, not the chosen weekly split.\nfunction strideClassicGymLayout(layout,cfg){\n const compatible=['balanced','muscle','strength','maintenance','chest','upper','back','shoulders','arms','legs','glutes','core'];\n if(!compatible.includes(cfg.focus)||!Array.isArray(cfg.secondary)||cfg.secondary.some(x=>!compatible.includes(x)))return false;\n return layout==='fullbody'?[2,3].includes(cfg.frequency):\n  layout==='upperlower'&&cfg.frequency===4&&['regular','advanced'].includes(cfg.level);\n}\nfunction strideLayoutChoices(cfg){"
+  ],
+  [
+    "return [...(anchors?",
+    "return [...(strideClassicGymLayout('fullbody',cfg)?[['fullbody','Corps entier (Full Body)']]:[]),\n  ...(strideClassicGymLayout('upperlower',cfg)?[['upperlower','Haut / Bas alterné (Half Body)']]:[]),...(anchors?"
+  ],
+  [
+    "const detail=select.value==='lowerfocus'?",
+    "const detail=select.value==='fullbody'?'Chaque séance combine du haut et du bas du corps, avec des accents différents. Le créneau et le matériel déterminent le travail réellement prévu.':\n  select.value==='upperlower'?'Deux séances haut et deux séances bas en alternance. Le créneau et le matériel déterminent le travail réellement prévu.':\n  select.value==='lowerfocus'?"
+  ],
+  [
+    "['','ppl','anchors','lowerfocus','gymcardio','outsidecardio'].includes(next.value)",
+    "['','ppl','anchors','lowerfocus','gymcardio','outsidecardio','fullbody','upperlower'].includes(next.value)"
+  ],
+  [
+    "function methodFor(p){return strideIntroWeek(p)?'full':",
+    "function methodFor(p){\n const split=strideProgramLayout(p);\n if((split==='fullbody'||split==='upperlower')&&!p.onceKind&&!p.trial&&!strideAtHome()&&!strideJunior()&&\n    strideClassicGymLayout(split,{...p,secondary:p.secondary||[],level:d.level}))return split==='fullbody'?'full':'upperlower';\n return strideIntroWeek(p)?'full':"
+  ],
+  [
+    "function strideSessionIntent(p,spec){",
+    "function strideShortPriorityCopy(p,spec,target){\n if(target>25||!spec?.valid||spec.supplemental||p.onceKind||p.trial||strideAtHome()||strideJunior())return '';\n const roles={upperA:'upper',upperB:'upper',lowerA:'lower',lowerB:'lower',lowerSplit:'lower',lowerFocus:'both',fullA:'both',fullB:'both'};\n const role=roles[spec.kind];if(!role)return '';\n const upper=['chest','back','shoulders','biceps','triceps'],lower=['quads','hamstrings','glutes','calves'];\n const goals=[p.focus,...(p.secondary||[])];\n const targets=[...new Set(goals.flatMap(g=>goalMuscles[g]||[]))].filter(m=>role==='both'||(role==='upper'?upper:lower).includes(m));\n const story=strideSessionMuscleStory(spec,targets);\n const missing=[...story.support,...story.notPlanned];\n if(!missing.length)return '';\n const list=new Intl.ListFormat('fr',{style:'long',type:'conjunction'});\n return 'Sur ce créneau, pas d’exercice ciblé pour '+list.format(missing)+'. Si tu as plus de temps, augmente la durée et vérifie le nouvel aperçu. Sinon tu peux garder cette séance courte, sans changer ta répartition.';\n}\nfunction strideSessionIntent(p,spec){"
+  ],
+  [
+    "const shortSummary=strideProgramShortTrainingLabel(spec,target);\n const reduced=",
+    "const shortSummary=strideProgramShortTrainingLabel(spec,target);\n const shortPriority=strideShortPriorityCopy(p,spec,target);\n const reduced="
+  ],
+  [
+    "+strideSessionIntent(p,spec)+(shortSummary?",
+    "+strideSessionIntent(p,spec)+(shortPriority?'<p data-stride-short-priority>'+esc(shortPriority)+'</p>':'')+(shortSummary?"
+  ],
+  [
+    "  const juniorVideos=strideJunior()&&strideAtHome()&&strideMode()==='video'?Object.values(spec.videoMeta||{}):[];",
+    "  const shortPriority=strideShortPriorityCopy(program,spec,target);\n  const juniorVideos=strideJunior()&&strideAtHome()&&strideMode()==='video'?Object.values(spec.videoMeta||{}):[];"
+  ],
+  [
+    "  if(ordinary?.strideRecoveryNeedsChoice)label.textContent+=' · Conseil de récupération facultatif au départ.';",
+    "  if(shortPriority)label.textContent+=' '+shortPriority;\n  if(ordinary?.strideRecoveryNeedsChoice)label.textContent+=' · Conseil de récupération facultatif au départ.';"
+  ]
+]

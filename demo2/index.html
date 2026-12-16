@@ -1347,12 +1347,20 @@ function strideGoalChoiceLayout(dlg,fallback,frequency=0,inherit=true){
  const saved=inherit?(current?.stridePendingLayout?.value??current?.coachSplit):undefined;
  return strideCardioLayout(saved)&&strideGoalCardioEligible(cfg)?saved:fallback;
 }
+// A shorter single session adjusts work, not the chosen weekly split.
+function strideClassicGymLayout(layout,cfg){
+ const compatible=['balanced','muscle','strength','maintenance','chest','upper','back','shoulders','arms','legs','glutes','core'];
+ if(!compatible.includes(cfg.focus)||!Array.isArray(cfg.secondary)||cfg.secondary.some(x=>!compatible.includes(x)))return false;
+ return layout==='fullbody'?[2,3].includes(cfg.frequency):
+  layout==='upperlower'&&cfg.frequency===4&&['regular','advanced'].includes(cfg.level);
+}
 function strideLayoutChoices(cfg){
  if(strideJunior()||strideAtHome()||d.active||!coachScreenAllows(cfg.coachScreen)||strideIntakeConflict(cfg))return [];
  const region=priorityRegion(cfg.focus,cfg.secondary);
  const canPPL=cfg.frequency===3&&['regular','advanced'].includes(cfg.level)&&['balanced','muscle','strength'].includes(cfg.focus)&&!cfg.secondary.some(g=>['sport','endurance','mobility'].includes(g));
  const anchors=cfg.frequency===2&&cfg.level==='beginner'&&region==='upper'&&['fat','upper','balanced','muscle','chest','back','arms','shoulders'].includes(cfg.focus)&&!cfg.secondary.some(g=>['sport','endurance','mobility'].includes(g))||cfg.frequency===3&&cfg.focus==='glutes'&&['regular','advanced'].includes(cfg.level)&&!cfg.secondary.some(g=>['sport','endurance','mobility'].includes(g));
- return [...(anchors?[['anchors',cfg.focus==='glutes'?'Priorité fessiers, avec une séance haut':'Débutant : moins de postes, mêmes exercices repères'],...(cfg.focus==='glutes'?[['lowerfocus','Cycle surtout bas du corps, avec un rappel haut']]:[])]:[]),...(canPPL?[['ppl','Poussées / Tirages / Jambes']]:[])];
+ return [...(strideClassicGymLayout('fullbody',cfg)?[['fullbody','Corps entier (Full Body)']]:[]),
+  ...(strideClassicGymLayout('upperlower',cfg)?[['upperlower','Haut / Bas alterné (Half Body)']]:[]),...(anchors?[['anchors',cfg.focus==='glutes'?'Priorité fessiers, avec une séance haut':'Débutant : moins de postes, mêmes exercices repères'],...(cfg.focus==='glutes'?[['lowerfocus','Cycle surtout bas du corps, avec un rappel haut']]:[])]:[]),...(canPPL?[['ppl','Poussées / Tirages / Jambes']]:[])];
 }
 function strideLayoutDraft(dlg,frequency){
  return {focus:dlg.querySelector('#focus')?.value,secondary:[...new Set(secondaryDraft)].filter(k=>k!==dlg.querySelector('#focus')?.value&&Object.hasOwn(goalNames,k)),
@@ -1636,7 +1644,9 @@ function strideSyncLayoutEditor(dlg,initial=false){
   select.dataset.choices=sig;
  }
  section.hidden=!choices.length;
- const detail=select.value==='lowerfocus'?'Deux séances bas différentes, puis une séance mixte courte qui garde un rappel haut du corps.':select.value==='ppl'?'Jour 1 : poussées. Jour 2 : tirages. Jour 3 : jambes.':select.value==='anchors'?(dlg.querySelector('#focus').value==='glutes'?'Jour 1 : priorité fessiers. Jour 2 : haut du corps. Jour 3 : priorité cuisses, avec un rappel fessiers.':'Deux séances de cinq exercices au départ, avec quelques repères stables pour progresser.'):'';
+ const detail=select.value==='fullbody'?'Chaque séance combine du haut et du bas du corps, avec des accents différents. Le créneau et le matériel déterminent le travail réellement prévu.':
+  select.value==='upperlower'?'Deux séances haut et deux séances bas en alternance. Le créneau et le matériel déterminent le travail réellement prévu.':
+  select.value==='lowerfocus'?'Deux séances bas différentes, puis une séance mixte courte qui garde un rappel haut du corps.':select.value==='ppl'?'Jour 1 : poussées. Jour 2 : tirages. Jour 3 : jambes.':select.value==='anchors'?(dlg.querySelector('#focus').value==='glutes'?'Jour 1 : priorité fessiers. Jour 2 : haut du corps. Jour 3 : priorité cuisses, avec un rappel fessiers.':'Deux séances de cinq exercices au départ, avec quelques repères stables pour progresser.'):'';
  const when=p&&select.value!==strideProgramLayout(p)&&p.completed%p.frequency?' Pour ce programme en cours, la nouvelle répartition commencera à la prochaine semaine.':'';
  dlg.querySelector('[data-stride-layout-preview]').textContent=detail+when;
 }
@@ -2112,7 +2122,7 @@ function chooseMethod(focus,frequency,secondary=d.secondary||[]){let region=prio
 // Prototype hors publication: the split is an explicit preference, not the level.
 function strideProgramLayout(p){
  const next=p.stridePendingLayout;
- return next&&Number.isInteger(next.at)&&next.at<=p.completed&&['','ppl','anchors','lowerfocus','gymcardio','outsidecardio'].includes(next.value)?next.value:p.coachSplit||'';
+ return next&&Number.isInteger(next.at)&&next.at<=p.completed&&['','ppl','anchors','lowerfocus','gymcardio','outsidecardio','fullbody','upperlower'].includes(next.value)?next.value:p.coachSplit||'';
 }
 function strideCommitProgramLayout(p,requested){
  const value=strideValidProgramLayout(p,requested)?requested:'';
@@ -2249,7 +2259,11 @@ function strideUsesBalancedFive(p){
   ['balanced','muscle'].includes(p.focus)&&(p.secondary||[]).every(k=>['balanced','muscle','maintenance'].includes(k))&&
   !String(p.sports||'').trim()&&!(p.sportFrequency>0)&&!p.eventName&&!p.eventDate&&(!p.sportPriority||p.sportPriority==='auto');
 }
-function methodFor(p){return strideIntroWeek(p)?'full':strideUsesBalancedFive(p)?'balancedfive':strideIsLowerFocus(p)?'lowerfocus':strideEligiblePPL(p)?'ppl':chooseMethod(p.focus,p.frequency,p.secondary||[])}
+function methodFor(p){
+ const split=strideProgramLayout(p);
+ if((split==='fullbody'||split==='upperlower')&&!p.onceKind&&!p.trial&&!strideAtHome()&&!strideJunior()&&
+    strideClassicGymLayout(split,{...p,secondary:p.secondary||[],level:d.level}))return split==='fullbody'?'full':'upperlower';
+ return strideIntroWeek(p)?'full':strideUsesBalancedFive(p)?'balancedfive':strideIsLowerFocus(p)?'lowerfocus':strideEligiblePPL(p)?'ppl':chooseMethod(p.focus,p.frequency,p.secondary||[])}
 function strideConcurrentBalance(p){
  if(p.frequency!==3||p.onceKind||p.trial||strideAtHome()||strideJunior()||!p.secondary?.includes('endurance'))return false;
  const top=['upper','chest','back','arms','shoulders'],bottom=['legs','glutes'];
@@ -5856,6 +5870,19 @@ function strideUpperRoleCopy(p,spec){
  return spec.kind==='upperA'?'Accent pectoraux : développé incliné en plus du développé habituel, avec un tirage pour le dos.':
     'Accent dos et arrière d’épaule : tirages et face pull, avec un rappel pectoraux.';
 }
+function strideShortPriorityCopy(p,spec,target){
+ if(target>25||!spec?.valid||spec.supplemental||p.onceKind||p.trial||strideAtHome()||strideJunior())return '';
+ const roles={upperA:'upper',upperB:'upper',lowerA:'lower',lowerB:'lower',lowerSplit:'lower',lowerFocus:'both',fullA:'both',fullB:'both'};
+ const role=roles[spec.kind];if(!role)return '';
+ const upper=['chest','back','shoulders','biceps','triceps'],lower=['quads','hamstrings','glutes','calves'];
+ const goals=[p.focus,...(p.secondary||[])];
+ const targets=[...new Set(goals.flatMap(g=>goalMuscles[g]||[]))].filter(m=>role==='both'||(role==='upper'?upper:lower).includes(m));
+ const story=strideSessionMuscleStory(spec,targets);
+ const missing=[...story.support,...story.notPlanned];
+ if(!missing.length)return '';
+ const list=new Intl.ListFormat('fr',{style:'long',type:'conjunction'});
+ return 'Sur ce créneau, pas d’exercice ciblé pour '+list.format(missing)+'. Si tu as plus de temps, augmente la durée et vérifie le nouvel aperçu. Sinon tu peux garder cette séance courte, sans changer ta répartition.';
+}
 function strideSessionIntent(p,spec){
  if(!spec?.valid||strideAtHome()||strideJunior()||p.trial||p.onceKind)return '';
  const intro=strideIntroWeek(p);
@@ -5903,9 +5930,10 @@ function strideUpcomingSession(i=d.program?.completed){
  const est=strideEstimateTarget(spec,target);
  const entries=strideRouteRows(spec,editable);
  const shortSummary=strideProgramShortTrainingLabel(spec,target);
+ const shortPriority=strideShortPriorityCopy(p,spec,target);
  const reduced=spec.valid&&spec.plan.find(k=>spec.details[k]?.strideLocalConsolidation);
  const consolidationNote=reduced?'<p data-stride-local-consolidation>Une série de moins sur '+esc(strideExerciseTitle(reduced))+' : tu as signalé une forte fatigue lors des deux dernières séances comparables, et plusieurs séries sont restées sous la cible. Tes autres exercices restent inchangés.</p>':'';
- dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(shortSummary?'<p data-stride-short-program>'+esc(shortSummary)+'</p>':'')+(normalOption?'<p data-stride-normal-program-choice>Séance habituelle · ≈ '+Math.round(strideEstimateTarget(normalOption,target).planned)+' min.</p>':'')+consolidationNote+(!future?strideNextProgression(p,spec):'')+(spec.plan?.some(k=>(spec.details[k]?.techniqueIntro||spec.details[k]?.techniqueGuidance))?'<p data-stride-technique-intro>Technique d’abord sur les mouvements moins familiers. La dose est ajustée par mouvement, pas selon ton niveau sportif seul.</p>':'')+
+ dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(shortPriority?'<p data-stride-short-priority>'+esc(shortPriority)+'</p>':'')+(shortSummary?'<p data-stride-short-program>'+esc(shortSummary)+'</p>':'')+(normalOption?'<p data-stride-normal-program-choice>Séance habituelle · ≈ '+Math.round(strideEstimateTarget(normalOption,target).planned)+' min.</p>':'')+consolidationNote+(!future?strideNextProgression(p,spec):'')+(spec.plan?.some(k=>(spec.details[k]?.techniqueIntro||spec.details[k]?.techniqueGuidance))?'<p data-stride-technique-intro>Technique d’abord sur les mouvements moins familiers. La dose est ajustée par mouvement, pas selon ton niveau sportif seul.</p>':'')+
  (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
  (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
@@ -8242,6 +8270,7 @@ function strideBindDurationPreview(){
   const ordinary=advance?null:strideQaOrdinaryChoice(advised,target,program);
   const spec=ordinary||advised;
   const x=strideEstimateTarget(spec,target);
+  const shortPriority=strideShortPriorityCopy(program,spec,target);
   const juniorVideos=strideJunior()&&strideAtHome()&&strideMode()==='video'?Object.values(spec.videoMeta||{}):[];
   const videomin=juniorVideos.reduce((sum,v)=>sum+v.seconds/60,0);
   const challenge=juniorVideos.length?(spec.plan||[]).filter(k=>strideJuniorVideoChallenges.includes(k)).reduce((sum,k)=>sum+(spec.details[k]?.minutes||0),0):0;
@@ -8249,6 +8278,7 @@ function strideBindDurationPreview(){
   label.textContent=x.planned?'Prévu : ≈ '+Math.round(x.planned)+' min'+breakdown+
     (x.short>=(juniorVideos.length?3:6)?' · Cible '+x.target+' min. '+(strideAtHome()&&strideMode()==='video'?'Durée limitée aux vidéos compatibles.':(spec.kind==='recovery')?'Récupération prévue.':strideProgramShortTrainingLabel(spec,target)||'Séance plus courte que le temps choisi.'):'')
     :spec.reason==='no_video'?'Aucune vidéo du catalogue ne correspond à ces réglages. Essaie le mode classique, mixte ou une autre durée.':'Le coach vérifiera les conditions avant de lancer.';
+  if(shortPriority)label.textContent+=' '+shortPriority;
   if(ordinary?.strideRecoveryNeedsChoice)label.textContent+=' · Conseil de récupération facultatif au départ.';
  }
  choice.addEventListener('change',()=>{d.lastDuration=Number(choice.value)||d.lastDuration;save();preview()});preview();

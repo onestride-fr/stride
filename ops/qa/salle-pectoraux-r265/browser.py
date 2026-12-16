@@ -8,8 +8,9 @@ scenario=sys.argv[2]
 version=sys.argv[3]
 level=sys.argv[2]
 variant=sys.argv[3]
-data={'long':60,'mixed':60,'minimum':60}
+data={'long':60,'mixed':60,'minimum':60,'full-new':60,'upper-new':60,'full-boundary':60,'stock-upper':60}
 focus,secondary,freq,days,lt='chest',['legs'],3,[1,3,5],data[variant]
+if variant in ('upper-new','stock-upper'):freq,days=4,[1,2,4,6]
 offsets=sorted((d+6)%7 for d in days)
 dialogs=[]
 class Handler(SimpleHTTPRequestHandler):
@@ -49,10 +50,19 @@ with sync_playwright() as p:
  remove=page.get_by_role('button',name='Retirer cet objectif')
  while remove.count():remove.first.click()
  for goal in secondary:page.locator('#secondaryPicker').select_option(goal)
- if False:
+ def choose_layout(value):
   sec=page.locator('[data-stride-layout]')
-  sec.locator('summary').click()
-  sec.locator('#strideLayoutOption').select_option('ppl')
+  if not sec.evaluate("(x)=>x.open"):sec.locator('summary').click()
+  sec.locator('#strideLayoutOption').select_option(value)
+  panel=page.locator('[data-stride-deep-show]').locator('xpath=..')
+  if not panel.evaluate("(x)=>x.open"):panel.locator('summary').click()
+  panel.locator('[data-stride-deep-show]').click()
+  return panel.locator('[data-stride-deep-result]')
+ if variant in ('full-new','upper-new'):
+  choice='fullbody' if variant=='full-new' else 'upperlower'
+  pr=choose_layout(choice)
+  assert 'Semaine 1' in pr.inner_text() and pr.locator('details').count()==freq
+  print(json.dumps({'variant':variant,'creationPreview':pr.locator('details > summary').all_text_contents()},ensure_ascii=False),flush=True)
  page.get_by_role('button',name='Créer mon programme personnalisé').click()
  page.wait_for_function('!!d.program')
  assert page.evaluate("d.program.frequency")==freq and page.evaluate("d.program.completed===0 && !d.history.length")
@@ -95,6 +105,9 @@ with sync_playwright() as p:
   # Restore an existing pre-upgrade record: no newly created marker in this schema.
   page.evaluate("delete d.program.strideCompactOppositeV1;save()")
  if False:assert mark['method']=='ppl' and mark['roles']==['push','pull','lowerSplit']
+ if variant=='full-new':assert mark['roles']==['fullA','fullB','fullA']
+ if variant=='upper-new':assert mark['roles']==['upperA','lowerA','upperB','lowerB']
+ if variant=='stock-upper':assert mark['roles'].count('recovery')==1
  d_id=page.evaluate('d.program.id')
  skipped=0;closed=0;resumed=0
  for i in range(freq*2):
@@ -107,6 +120,7 @@ with sync_playwright() as p:
   dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for()
   assert before==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
   kind=mark['roles'][i%freq]
+  if variant=='full-boundary' and i>=freq:kind=('fullA','fullB','fullA')[i%freq]
   if kind=='recovery':
    log=page.evaluate('JSON.stringify(d.history)')
    dlg.get_by_role('button',name='Passer cette récupération').click()
@@ -139,6 +153,15 @@ with sync_playwright() as p:
   }""",target)
   estimate=page.evaluate('([s,t])=>strideEstimateTarget(s,t)',[expected,target])
   surface=page.locator('#strideDurationPreview').inner_text()
+  if target==15:
+   assert 'pas d’exercice ciblé pour' in surface and 'mollets' in surface
+   assert 'augmente la durée' in surface and 'sans changer ta répartition' in surface
+   page.evaluate("show('journey')")
+   page.locator('button[onclick="strideUpcomingSession()"]').click()
+   shortdlg=page.locator('#strideUpcomingSession[open]')
+   assert 'pas d’exercice ciblé pour' in shortdlg.locator('[data-stride-short-priority]').inner_text()
+   shortdlg.evaluate('(x)=>x.close()')
+   page.evaluate("show('home')")
   page.get_by_role('button',name='C’est parti',exact=False).first.click()
   if not expected['valid']:
    assert not page.evaluate('!!d.active')
@@ -159,6 +182,15 @@ with sync_playwright() as p:
   closed+=1
   assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed
   assert page.evaluate("d.program.id")==d_id and page.evaluate("d.program.completed")==i+1
+  if variant=='full-boundary' and i==0:
+   preserve=page.evaluate('JSON.stringify(d.history)')
+   page.evaluate("goalEditor(false)")
+   prev=choose_layout('fullbody')
+   assert 'Semaine 1' in prev.inner_text()
+   page.get_by_role('button',name='Mettre à jour mon programme actuel',exact=True).click()
+   assert page.evaluate("d.program.stridePendingLayout.value==='fullbody' && d.program.stridePendingLayout.at===3")
+   assert preserve==page.evaluate('JSON.stringify(d.history)')
+   assert page.evaluate('d.program.id')==d_id
   print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'dose':seen['details'],'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface},ensure_ascii=False),flush=True)
  assert resumed==1 and (closed+skipped==freq*2 or (variant=='minimum' and not expected['valid']))
  print(json.dumps({'level':level,'variant':variant,'naturalClosures':closed,'optionalSkipped':skipped,'reloadedActive':resumed,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()}),flush=True)

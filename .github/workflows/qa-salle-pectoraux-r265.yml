@@ -20,13 +20,15 @@ jobs:
           mv /tmp/stock.html demo2/index.html
           mv /tmp/stock-sw.js demo2/sw.js
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
-      - name: Run both levels, long and mixed time, across two weeks
+      - name: Run real Objectifs strategies and 15-minute tradeoffs across two weeks
         run: |
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          T=ops/qa/salle-pectoraux-r265/browser.py
           for level in beginner advanced; do
-            for variant in minimum; do
-              .venv/bin/python ops/qa/salle-pectoraux-r265/browser.py demo2 "$level" "$variant"
-            done
+            .venv/bin/python "$T" demo2 "$level" minimum
+          done
+          for variant in full-new full-boundary upper-new; do
+            .venv/bin/python "$T" demo2 regular "$variant"
           done
