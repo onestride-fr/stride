@@ -25,7 +25,7 @@ jobs:
               curl -fsSL --connect-timeout 5 --max-time 10 "$url/demo2/VERSION?lab-verif=r326" | tee "$d/demo"
               grep -Fxq '1.0.212' "$d/demo"
               curl -fsSL --connect-timeout 5 --max-time 10 "$url/demo2/BUILD_REVISION?lab-verif=r326" | tee "$d/demo-build"
-              grep -Fq 'aa755d1f867e1552e5397082cbdd9b6f91a4ae11' "$d/demo-build"
+              grep -Fxq 'r265' "$d/demo-build"
               exit 0
             fi
             sleep 7
