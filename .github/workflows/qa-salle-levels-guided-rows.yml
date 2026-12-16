@@ -1,0 +1,29 @@
+name: Salle r264 — qualification des tirages guidés sur deux semaines
+on:
+  push:
+    branches: [coach/salle-levels-guided-rows-ch14-r264]
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        station: [lowrow, highrow]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          "$STRIDE_CHROMIUM" --version
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.211 r264'
+          A=demo2/tests/experiments/salle-levels-ch14/guided-rows
+          .venv/bin/python "$A/native.py" demo2 back familiar 2 confirmed 90 "${{matrix.station}}" under-target | tee /tmp/familiar
+          .venv/bin/python "$A/native.py" demo2 back new 2 confirmed 90 "${{matrix.station}}" under-target | tee /tmp/novice
+          python3 "$A/compare.py" /tmp/familiar /tmp/novice "${{matrix.station}}"
