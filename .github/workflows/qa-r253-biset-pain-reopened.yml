@@ -1,0 +1,267 @@
+name: QA r253 biset pain without persisted movement proof
+on:
+  push:
+    branches: ['coach/qa-r253-biset-pain-reopened']
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - env:
+          CASE: direct-pain
+          PHASE: work-reopened
+          CONDITION: canonical-only
+        run: |
+          set -eu -o pipefail
+          stock=83cf5fa25f8ee17d2749db8a1d8ac7fcc85d311f
+          base=af16be87f61580b8b76e198eac5611716db27264
+          safe=96309b74faf998feab7f6a891594e17299d41747
+          writer=f8124a5d8b1e647bff61d330d93af44ec5cc0aef
+          integrated=ff24569d1011373afffe6501efa6ca3f25231ddd
+          reader=10955f99689493e06b9f4a0c70b8889a963534eb
+          git fetch --no-tags --depth=1 origin "$stock" "$base" "$safe" "$writer" "$integrated" "$reader"
+          mkdir stock kit
+          git archive "$stock" demo2 | tar -xf - -C stock
+          test "$(git hash-object stock/demo2/index.html)" = 6385dad4a49df86b965204da76610f79c33f8fd7
+          python3 ops/build-stride-demo-catalogue.py stock/demo2
+          sed -i 's/coach-demo2-/stride-demo-current-/g' stock/demo2/sw.js
+          sha256sum stock/demo2/{index.html,sw.js}
+          p=https://onestride-fr.github.io/stride/demo2
+          for f in index.html sw.js BUILD_REVISION VERSION; do
+            curl -fsS --retry 1 --max-time 12 "$p/$f?audit=$GITHUB_RUN_ID" -o "public-$f"
+            cmp "public-$f" "stock/demo2/$f"
+          done
+          cp -a stock receipt-floor
+          git show "$reader:ops/qa/r253-stop-receipt-reader/stage.py" > "$RUNNER_TEMP/reader-floor.py"
+          python3 "$RUNNER_TEMP/reader-floor.py" receipt-floor/demo2
+          printf '%s\n' '662feb40bffb979bb4062f29fe7fc890e249db744c3770a1d554c07b4ab348ca *receipt-floor/demo2/index.html' '71ac8a85b265bd99d64ed23b77b104ad23953157360e03e43a5115dbf102a9b7 *receipt-floor/demo2/sw.js' | sha256sum -c -
+          export STRIDE_RECEIPT_FLOOR_ROOT="$(realpath receipt-floor/demo2)"
+          d=demo2/tests/experiments/paired-series
+          git archive "$base" "$d" | tar -xf - -C kit --strip-components=4
+          for f in r239-replay.py r239-safety-transform.py native-safety-r239.txt; do git show "$safe:$d/$f" > "kit/$f"; done
+          for f in r240-classic-health-compat.py native-health-rollback-r240.txt; do git show "$writer:$d/$f" > "kit/$f"; done
+          git show "$integrated:$d/r240-integrated-bench.py" > kit/r240-integrated-bench.py
+          export STRIDE_PAIR_CDP_PORT=19995
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,json
+          p=Path('kit/native-health-rollback-r240.txt')
+          s=p.read_text()
+          case=os.environ['CASE']
+          assert case in ['direct-pain','direct-malaise']
+          marker=" for(const scenario of ['direct-pain','active-readiness','legacy-readiness-aged']){"
+          assert s.count(marker)==1
+          s=s.replace(marker," for(const scenario of ["+json.dumps(case)+"]){")
+          marker="  if(scenario==='direct-pain'){\n   await press('[data-pair-action=pain]');"
+          assert s.count(marker)==1
+          start=s.index(marker)
+          end=s.index("  await wait('d.active.partial && !d.active.coachPair');",start)
+          s=s[:start]+'''  if(scenario==='active-readiness'){
+             await ev("d.readiness=[{day:localDay(),symptoms:'yes',sleep:null,sleepQuality:'unknown',stress:'unknown',energy:'unknown',soreness:'unknown'}];persistProfiles()");
+             await clk(31000);await head('Séance à interrompre');
+            }
+            const action=scenario==='direct-pain'?'[data-pair-action=pain]':'[data-pair-action=symptom]';
+            const conditionNotClosing='QA_CONDITION_TO_INJECT'!=='browser-tab-closed';
+            const rawBefore=await ev('localStorage.getItem(profileKey)');
+            const priorDialogs=jsDialogs.length;
+            await ev(`(()=>{const original=Storage.prototype.setItem,key=profileKey;
+             window.qaFailedStopWrites=0;
+             Storage.prototype.setItem=function(k,v){
+              if(this===localStorage&&(k===key||"QA_CONDITION_TO_INJECT"==='all-local-storage')){
+               if(k===key)window.qaFailedStopWrites++;throw new DOMException('QA full','QuotaExceededError');
+              }
+              return original.call(this,k,v);
+             };
+             window.qaRestoreStopWrites=()=>Storage.prototype.setItem=original;
+            })()`);
+            try{
+             await press(action);
+             await wait('window.qaFailedStopWrites===1');
+             await clk(31000);
+             const report=await ev(`({raw:localStorage.getItem(profileKey),
+              gate:readinessState().level,
+              current:d.active?.logs?.map(l=>[l.k,l.setNumber,l.kg,l.reps]),
+              continueVisible:!!document.querySelector('[data-pair-action=continue],[data-pair-action=replace],[data-pair-action=validate],#strideWorkSetAction'),
+              pairActions:[...document.querySelectorAll('[data-pair-action]')].map(e=>[e.dataset.pairAction,e.disabled]),
+              body:document.querySelector('[data-pair-heading]')?.textContent,
+              history:d.history.length})`);
+             assert.equal(report.raw,rawBefore,'failed write changed durable storage');
+             assert.deepEqual(report.current,[['dbpress',1,22,10]],'failed write changed logged work');
+             assert.equal(report.history,prior.history.length);
+             delete report.raw;
+             console.log('FAILED_STOP_OBSERVED',JSON.stringify({scenario,report,dialogs:jsDialogs.slice(priorDialogs)}));
+             assert(!report.continueVisible,'after a failed safety stop a workout continuation is still exposed');
+             assert((await ev("document.querySelector('[data-pair-message]')?.textContent")).includes('Arrêt non enregistré'));
+             assert(report.pairActions.some(([k,disabled])=>!disabled&&['stop','pain'].includes(k)),'no usable retry following failed stop');
+             const condition="QA_CONDITION_TO_INJECT";
+             const cell=await ev("Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).map(k=>localStorage.getItem(k))");
+             assert.equal(cell.length,['canonical-only','browser-tab-closed','classic-before-retry'].includes(condition)?1:0);
+             if(cell.length){
+              const obj=JSON.parse(cell[0]);assert.equal(obj.type,scenario==='direct-pain'?'pain':'unusual_symptom');assert.equal(Object.keys(obj).length,1);
+             }
+             if(condition==='classic-before-retry'){
+              await takeover(rollbackRoot,stock239,false);await ev('show("train")');
+              assert.equal(await ev('localStorage.getItem(profileKey)'),rawBefore);
+              const pendingRest=await ev('d.active.rest');
+              if(pendingRest){
+               await clk(await ev('Math.max(0,d.active.rest-Date.now())+200'));
+               await press('button[onclick="strideFinishExerciseRest(d.active)"]');
+              }
+              await wait("!!document.querySelector('#strideWorkSetAction')");
+              const unresolved=await ev(`({step:d.active.plan[d.active.i],partial:!!d.active.partial,receipt:Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).length,logs:d.active.logs.map(l=>[l.k,l.setNumber,l.kg,l.reps]),raw:localStorage.getItem(profileKey)})`);
+              if(!pendingRest)assert.equal(unresolved.raw,rawBefore);assert.equal(unresolved.step,'dbpress');assert(!unresolved.partial&&unresolved.receipt===1);assert.deepEqual(unresolved.logs,[['dbpress',1,22,10]]);
+              delete unresolved.raw;console.log('STOP_UNSAFE_CLASSIC_FALLBACK',JSON.stringify(unresolved));return;
+             }
+             if(condition==='browser-tab-closed'){
+              const {targetId}=await ask('Target.createTarget',{url:'about:blank'});
+              let other;
+              for(let i=0;i<60&&!other;i++){
+               other=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.id===targetId);
+               if(!other)await sleep(75);
+              }
+              assert(other?.webSocketDebuggerUrl);
+              const channel=new WebSocket(other.webSocketDebuggerUrl);await new Promise((ok,no)=>{channel.onopen=ok;channel.onerror=no});
+              let seq=0;const resolved=new Map(),documents=[];
+              channel.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Network.responseReceived'&&m.params.type==='Document')documents.push(m.params.response);
+               if(m.id&&resolved.has(m.id)){const [ok,no]=resolved.get(m.id);resolved.delete(m.id);m.error?no(Error(JSON.stringify(m.error))):ok(m.result);}};
+              const call=(method,params={})=>new Promise((ok,no)=>{const id=++seq;resolved.set(id,[ok,no]);channel.send(JSON.stringify({id,method,params}));});
+              const get=async expression=>{const z=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(z.exceptionDetails)throw Error(JSON.stringify(z.exceptionDetails));return z.result.value};
+              await call('Page.enable');await call('Runtime.enable');await call('Network.enable');
+              const priorTab=tab.id;
+              assert((await call('Target.closeTarget',{targetId:priorTab})).success);
+              assert(!(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).some(v=>v.id===priorTab));
+              offline=true;
+              try{
+               await call('Page.navigate',{url:uri});
+               let loaded=false;
+               for(let i=0;i<120&&!loaded;i++){loaded=await get("typeof pairNativeFixture==='object'&&!!navigator.serviceWorker.controller");if(!loaded)await sleep(100);}
+               assert(loaded&&documents.some(v=>v.url===uri&&v.fromServiceWorker===true));
+               await get('show("train")');
+               let held;
+               for(let i=0;i<60&&!held;i++){held=await get("document.querySelector('[data-pair-heading]')?.textContent==='Séance à interrompre'");if(!held)await sleep(75);}
+               assert(held);
+               const v=await get(`({unsafe:!!document.querySelector('[data-pair-action=continue],[data-pair-action=replace],[data-pair-action=validate],#strideWorkSetAction'),logs:d.active.logs.map(l=>[l.k,l.setNumber,l.kg,l.reps]),history:d.history.length,raw:localStorage.getItem(profileKey)})`);
+               assert(!v.unsafe);assert.equal(v.raw,rawBefore);assert.deepEqual(v.logs,[['dbpress',1,22,10]]);assert.equal(v.history,prior.history.length);
+               console.log('STOP_AFTER_TAB_CLOSE',JSON.stringify({condition,closed:true,offline:true,history:v.history,logs:v.logs,unsafe:v.unsafe}));
+               return;
+              }finally{offline=false;channel.close();}
+             }
+             if(phase==='work-explicit'){
+              assert(await ev("document.querySelector('[data-pair-action=pain]')===null"));
+              await ev('window.qaRestoreStopWrites()');
+              await press('[data-pair-action=stop]');await wait('d.active.partial&&!d.active.coachPair');
+              assert.equal(await ev("Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).length"),0);
+             }else{
+             // Test the receipt created by the real writer in an independent
+             // reader-only package, on the same origin, before canonical retry.
+             const floor=path.resolve(process.env.STRIDE_RECEIPT_FLOOR_ROOT);
+             await takeover(floor,'stride-demo-current-r253-stop-receipt-reader-local-only',false);
+             await ev('show("train")');
+             const floorState=await ev(`({hold:!!document.querySelector('[data-classic-pending-stop]'),
+                 unsafe:!!document.querySelector('#strideWorkSetAction,[onclick="resumeStopped()"],[onclick="stopSession()"]'),
+                 raw:localStorage.getItem(profileKey),history:d.history.length,logs:d.active.logs.map(l=>[l.k,l.setNumber,l.kg,l.reps]),
+                 receipt:Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).length})`);
+             assert(floorState.hold&&!floorState.unsafe&&floorState.receipt===1);assert.equal(floorState.raw,rawBefore);
+             assert.equal(floorState.history,prior.history.length);assert.deepEqual(floorState.logs,[['dbpress',1,22,10]]);
+             delete floorState.raw;
+             console.log('ACTUAL_RECEIPT_READER_FALLBACK',JSON.stringify({...floorState,documentFromSW:true}));
+             await takeover(fixtureRoot,fixture240,true);
+             // Real network-offline new document, before any retry. A full page
+             // reload discards the old callback and its in-memory stop state.
+             offline=true;
+             await ask('Page.navigate',{url:'about:blank'});await wait("location.href==='about:blank'");
+             await realNavigate(fixture240,true,true);
+             offline=false;await ev('show("train")');await clk(31000);
+             await wait("document.querySelector('[data-pair-heading]')");
+             const afterLoad=await ev(`(()=>({heading:document.querySelector('[data-pair-heading]').textContent,unsafe:!!document.querySelector('[data-pair-action=continue],[data-pair-action=replace],[data-pair-action=validate],#strideWorkSetAction'),block:!!document.querySelector('[data-pair-action=stop]'),logs:d.active.logs.map(l=>[l.k,l.setNumber,l.kg,l.reps]),history:d.history.length,raw:localStorage.getItem(profileKey)}))()`);
+             assert.equal(afterLoad.raw,rawBefore);assert.deepEqual(afterLoad.logs,[['dbpress',1,22,10]]);assert.equal(afterLoad.history,prior.history.length);
+             delete afterLoad.raw;
+             console.log('STOP_RELOAD',JSON.stringify({scenario,condition,cell,afterLoad,offline:true}));
+             if(condition!=='canonical-only'){
+              assert(afterLoad.unsafe,'negative witness: no independently durable receipt means fresh document loses the stop');
+              return;
+             }
+             assert(!afterLoad.unsafe&&afterLoad.block&&afterLoad.heading.includes('interrompre'));
+             await press('[data-pair-action=stop]');await wait('d.active.partial&&!d.active.coachPair');
+             assert.equal(await ev("Object.keys(localStorage).filter(k=>k.includes(':biset-stop-receipt:v1:')).length"),0);
+             }
+            }finally{if(ws.readyState===WebSocket.OPEN&&conditionNotClosing)await ev('window.qaRestoreStopWrites?.()');}
+          '''.replace('\\'+chr(96),chr(96)).replace('QA_CONDITION_TO_INJECT',os.environ['CONDITION'])+s[end:]
+          phase=os.environ['PHASE']
+          assert phase in ['transition','rest','paused','work-explicit','work-reopened']
+          at="  await log(10,22);await head('Transition');\n  const first=JSON.parse(await record());"
+          assert s.count(at)==1
+          s=s.replace(at,'''  const phase='QA_PAIR_PHASE';
+            await log(10,22);await head('Transition');
+            if(phase==='rest'){await clk(31000);await head('Tirage');await log(9,18);await head('Récupération du bloc');}
+            if(phase==='paused'){await press('[data-pair-action=pause]');await head('Bloc en pause');}
+            if(['work-explicit','work-reopened'].includes(phase)){await clk(31000);await head('Tirage');}
+            await ev("d.painExcluded=['lat'];persistProfiles()");
+            const expected=phase==='rest'?[['dbpress',1,22,10],['dbrow',1,18,9]]:[['dbpress',1,22,10]];
+            const first=JSON.parse(await record());
+            assert.equal(await ev("document.querySelector('[data-pair-view][data-pair-phase]')?.dataset.pairPhase"),phase.startsWith('work-')?'work':phase);
+            '''.replace('QA_PAIR_PHASE',phase).rstrip())
+          s=s.replace(",[['dbpress',1,22,10]]",",expected")
+          s=s.replace("assert(baselineOld.noB);assert(!baselineOld.blockedMoves.includes('dbrow'));",
+                      "assert.equal(baselineOld.noB,phase!=='rest');if(phase!=='work-explicit')assert(!baselineOld.blockedMoves.includes('dbrow'));")
+          s=s.replace("prior.history.flatMap(x=>x.logs).length+1","prior.history.flatMap(x=>x.logs).length+first.length")
+          s=s.replace("programCredit:0,newSetCredit:1","programCredit:0,newSetCredit:first.length")
+          s=s.replace("progressCredit:0,newSetCredit:1","progressCredit:0,newSetCredit:first.length")
+          s=s.replace("JSON.stringify({...floorState,documentFromSW:true})","JSON.stringify({phase,scenario,...floorState,documentFromSW:true})")
+          s=s.replace("JSON.stringify({scenario,condition,cell,afterLoad,offline:true})","JSON.stringify({phase,scenario,condition,cell,afterLoad,offline:true})")
+          s=s.replace("if(compat&&scenario!=='direct-pain'){","if(compat&&(phase!=='work-explicit'||scenario!=='direct-pain')){")
+          needle="assert.equal(after.active,null);assert.equal(after.otherHistory,0);"
+          assert s.count(needle)==1
+          s=s.replace(needle,needle+'''
+            const safety=await ev(`(()=>{const h=d.history.at(-1);return {reason:h.pairStopReason,canonical:strideHasDurableReview(h),
+             native:strideInterruptedForHealth(h),profile:d.coachScreen,allowed:coachScreenAllows(d.coachScreen),
+             excludes:d.painExcluded,events:h.skipEvents.filter(x=>x.reason==='pain').map(x=>x.k)};})()`);
+            if(scenario==='direct-pain'&&phase!=='work-explicit'){
+             assert.deepEqual(safety,{reason:'pain',canonical:true,native:false,profile:'review',allowed:false,excludes:['lat'],events:[]});
+             await ev('show("home")');
+             await ev("Array.from(document.querySelectorAll('button')).find(b=>b.getAttribute('onclick')==='start()')?.click()");
+             await ev('start()');await sleep(250);
+             assert(await ev('d.active===null&&!coachScreenAllows(d.coachScreen)'));
+            }else if(phase==='work-explicit'){
+             assert.equal(safety.reason,'pain');assert.deepEqual(safety.excludes,['lat','dbrow']);assert.deepEqual(safety.events,['dbrow']);assert(safety.native);
+            }else{
+             assert.equal(safety.reason,'unusual_symptom');assert.deepEqual(safety.excludes,['lat']);assert.deepEqual(safety.events,[]);assert(safety.canonical);
+            }
+            console.log('STOP_ATTRIBUTION_COMMITTED',JSON.stringify({phase,scenario,safety,archivesAdded:after.count-prior.history.length,credit:after.completed-prior.progress,resumable:after.resumeFlag}));
+          '''.replace('\\'+chr(96),chr(96)))
+          p.write_text(s)
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('kit/r239-safety-transform.py')
+          p.open('a').write("""
+          change('pair-controller',
+           (" let changePending=false;",''' let changePending=false,pendingSafetyStop=null;
+           const reportedHealthHold=healthHold;
+           const safetyIdentity=a=>a&&JSON.stringify([a.start,a.programId,a.sessionNumber,a.coachPair?.state?.workoutId||String(a.coachPairReview?.id||'').replace(/:[0-9]+:review$/,'')]);
+           const pendingFor=a=>pendingSafetyStop&&pendingSafetyStop.identity===safetyIdentity(a)?pendingSafetyStop:null;
+           healthHold=a=>!!pendingFor(a)||reportedHealthHold(a);'''),
+           ("   if(!screen?.ticket||screen.ticket!==ticket)return rejected('stale_view');",'''   if(!screen?.ticket||screen.ticket!==ticket)return rejected('stale_view');
+             const pending=pendingFor(active);
+             if(pending&&['stop','pain','unusual_symptom'].includes(event.type))event={...event,type:pending.type};
+             if(['pain','unusual_symptom'].includes(event.type))pendingSafetyStop={identity:safetyIdentity(active),type:event.type};'''),
+           ("   return {ok:true,action,view:describe(next,now)};",'''   if(action==='stop'&&pendingFor(active))pendingSafetyStop=null;
+             return {ok:true,action,view:describe(next,now)};'''))
+          change('pair-screen',
+           ("    errors[r.reason]||'Action non appliquée. Vérifie la séance.';",
+            "    ['pain','unusual_symptom','stop'].includes(event.type)&&['storage_failed','storage_conflict'].includes(r.reason)?'Arrêt non enregistré. Ne poursuis pas. Réessaie sans quitter la séance.':errors[r.reason]||'Action non appliquée. Vérifie la séance.';"))
+          """)
+          PY
+          python3 ops/qa/r253-biset-stop-reload/receipt.py kit
+          python3 ops/qa/r253-biset-stop-reload/neutral-attribution.py kit
+          mode=health
+          if [[ "$CONDITION" == ordinary-resume ]]; then mode=ordinary; fi
+          python3 ops/qa/r253-biset-writer/run.py kit stock/demo2 "$(command -v google-chrome)" "$mode"
