@@ -46,8 +46,8 @@ def change(page,branch):
  else:
   dlg.get_by_role('button',name='Équipements du club',exact=True).click()
   inv=page.locator('#inventorydialog[open]')
-  target=inv.locator('div').filter(has_text=re.compile(r'^Hip Thrust')).last.locator('select').first
-  assert target.get_attribute('onchange')=="inventoryStatus('hip',this.value)"
+  target=inv.locator("select[onchange=\"inventoryStatus('hip',this.value)\"]")
+  assert target.count()==1
   assert target.input_value()=='present'
   target.select_option('absent')
   inv.get_by_role('button',name='Terminé').click()
