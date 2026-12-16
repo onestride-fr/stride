@@ -39,21 +39,21 @@ jobs:
           key="  if not page.evaluate('!!d.active'):"
           assert s.count(key)==1
           s=s.replace(key,"""  if gear=='missing' and i==7:
-           assert 'cablefly' in desired['plan'],desired
-           page.evaluate("()=>{const g=gyms[d.gym];g.present=g.present.filter(k=>k!=='cablefly');g.absent.push('cablefly')}")
-           desired=page.evaluate('n=>strideRouteProgramAt(d.program,d.program.completed,n)',lt)
-           assert 'pec' in desired['plan'] and 'cablefly' not in desired['plan']
+             assert 'cablefly' in desired['plan'],desired
+             page.evaluate("()=>{const g=gyms[d.gym];g.present=g.present.filter(k=>k!=='cablefly');g.absent.push('cablefly')}")
+             desired=page.evaluate('n=>strideRouteProgramAt(d.program,d.program.completed,n)',lt)
+             assert 'pec' in desired['plan'] and 'cablefly' not in desired['plan']
           """+key)
           key="  closed_before=page.evaluate('d.history.length')"
           assert s.count(key)==1
           s=s.replace(key,"""  if gear=='neutral' and i==7:
-           assert 'cablefly' in actual['plan']
-           committed=page.evaluate('JSON.stringify([d.active,d.history,d.program])')
-           page.reload(wait_until='domcontentloaded')
-           page.wait_for_function('!!d.active')
-           assert committed==page.evaluate('JSON.stringify([d.active,d.history,d.program])')
-           page.evaluate("show('train');window.qaNeutralEnabled=true")
-           print(json.dumps({'restoredActive':True,'nativePlan':actual['plan']}),flush=True)
+             assert 'cablefly' in actual['plan']
+             committed=page.evaluate('JSON.stringify([d.active,d.history,d.program])')
+             page.reload(wait_until='domcontentloaded')
+             page.wait_for_function('!!d.active')
+             assert committed==page.evaluate('JSON.stringify([d.active,d.history,d.program])')
+             page.evaluate("show('train');window.qaNeutralEnabled=true")
+             print(json.dumps({'restoredActive':True,'nativePlan':actual['plan']}),flush=True)
           """+key)
           compile(s,'neutral.py','exec');Path('neutral.py').write_text(s)
           PY
