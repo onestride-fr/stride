@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{
  let file=path.resolve(servingRoot,'.'+new URL(req.url,'http://127.0.0.1').pathname);
  if(file===servingRoot)file=path.join(servingRoot,'index.html');
  if(file.endsWith('.webp')||file.endsWith('/index.html'))res.setHeader('Cache-Control','no-store');
- if(file.endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
+ if(file.split(path.sep).join('/').endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
  if(!file.startsWith(servingRoot+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
  res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
 });
@@ -28,7 +28,13 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   chrome.stderr.on('data',data=>{browserError=(browserError+String(data)).slice(-3000);});
   for(let i=0;i<300&&!port&&!spawnFailure&&chrome.exitCode===null;i++){try{port=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\n')[0]);}catch{}if(!port)await sleep(100);}
   assert(port,'Chrome did not start or expose its isolated debugger; exit '+chrome.exitCode+' '+(spawnFailure||'')+'\n'+browserError);
-  const tab=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page');
+  let tab;
+  for(let n=0;n<100&&!tab;n++){
+   tab=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page');
+   if(!tab)await new Promise(r=>setTimeout(r,50));
+  }
+  if(!tab)tab=await (await fetch('http://127.0.0.1:'+port+'/json/new?about:blank',{method:'PUT'})).json();
+  assert.equal(tab.type,'page');
   ws=new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((ok,no)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',no,{once:true});});
   let id=0;
@@ -51,6 +57,9 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const origin='http://127.0.0.1:'+server.address().port+'/';
   const wait=async exp=>{for(let i=0;i<100;i++){if(await ev(exp))return;await sleep(100)}throw Error(exp)};
   const runStock=path.resolve(process.argv[3]);
+  const cache=dir=>fs.readFileSync(path.join(dir,'sw.js'),'utf8').match(/const C='([^']+)'/)[1];
+  const priorKey=cache(runStock),newKey=cache(root);
+  assert.notEqual(priorKey,newKey);
   servingRoot=runStock;
   await ask('Page.navigate',{url:origin+'?stock'});
   await wait("typeof strideCanResume==='function'");
@@ -75,13 +84,13 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const frozen=await seed({tag:'health_review_required_v1',ago:2});const before=await journal();
   assert(before.button&&before.shown&&before.credit===0&&before.logs===1&&!before.active,before);
   await ev('qaNativeRegister("./sw.js")');
-  await wait("(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).some(x=>x.includes('r252-catalogue-5')))()");
+  await wait("(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).some(x=>x==="+JSON.stringify(priorKey)+"))()");
   async function swap(dir,key){
    servingRoot=dir;await ev("(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()})()");
    await wait("(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).some(x=>x.includes("+JSON.stringify(key)+")))()");
    await ask('Page.reload',{ignoreCache:false});await wait("typeof strideCanResume==='function'&&d?.history?.length===1");
   }
-  await swap(root,'r253-catalogue-5');
+  await swap(root,newKey);
   const after=await journal();
   assert(!after.button&&after.shown&&after.credit===0&&after.logs===1&&!after.active,after);
   assert.equal(await ev('JSON.stringify(d.history[0])'),frozen);
@@ -193,9 +202,9 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   assert(!(await journal()).button);
   assert(await ev("d.program.completed===0&&d.history.length===1&&!d.active&&strideHasDurableReview(d.history[0])"));
   await seed({tag:'health_review_required_v1',ago:2});
-  await swap(runStock,'r252-catalogue-5');
+  await swap(runStock,priorKey);
   assert((await journal()).button,'unsafe exact-stock rollback must be explicitly identified');
-  await swap(root,'r253-catalogue-5');assert(!(await journal()).button);
+  await swap(root,newKey);assert(!(await journal()).button);
   // Cold fallback: first navigation has no controlling worker or cached shell.
   await ev("(async()=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k);})()");
   await ask('Page.navigate',{url:'about:blank'});

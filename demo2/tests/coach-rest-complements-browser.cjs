@@ -1,7 +1,7 @@
 
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'..')),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.json':'application/json','.svg':'image/svg+xml'};
-(async()=>{const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://127.0.0.1').pathname);if(p.endsWith('/'))p+='index.html';if(!fs.existsSync(p)||!fs.statSync(p).isFile())return s.writeHead(404).end();s.setHeader('Content-Type',types[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(s)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+(async()=>{const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://127.0.0.1').pathname);if(p.endsWith(path.sep))p+='index.html';if(!fs.existsSync(p)||!fs.statSync(p).isFile())return s.writeHead(404).end();s.setHeader('Content-Type',types[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(s)});await new Promise(r=>srv.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+srv.address().port+'/';const b=await chromium.launch({executablePath:process.env.CHROME_BIN||path.resolve('chromium'),args:['--no-sandbox']});
 try{for(const [w,h] of [[320,568],[390,844],[844,390],[640,360]]){
 const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true,locale:'fr-FR',serviceWorkers:'block'});
@@ -88,7 +88,7 @@ const restResult=await pg.evaluate(()=>({plan:d.active.plan,rest:d.active.rest,p
 assert.deepEqual(restResult.plan,['hip',seeded.rows[0],'leg','ham']);assert.equal(restResult.rest,seeded.rest);assert.equal(restResult.program,seeded.program);assert.equal(restResult.logs,1);assert.equal(restResult.mins,55);
 await pg.evaluate(()=>{const a=d.active;a.originalPlan=['hip','leg','ham'];a.plan=['hip','leg','ham'];a.i=a.plan.length;a.s=0;a.rest=0;delete a.strideRestInserted;show('train');});
 const final=pg.locator('.routefinish.stride-final-layout');
-assert.equal(await final.locator('h2').textContent(),'Objectif atteint !');
+assert.equal(await final.locator('.stride-final-heading h2').textContent(),'Objectif atteint !');
 assert.equal(await final.locator('.stride-final-tile').count(),3);
 assert(await final.locator('.stride-final-tile-series').isDisabled());
 const [head,tiles,fStop]=await Promise.all([final.locator('.stride-final-heading').boundingBox(),final.locator('.stride-final-tiles').boundingBox(),final.getByRole('button',{name:'Terminer la séance'}).boundingBox()]);

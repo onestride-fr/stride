@@ -11,7 +11,7 @@ const server=http.createServer((req,res)=>{
  if(simulatedOriginOffline){req.socket.destroy();return;}
  let file=path.resolve(servingRoot,'.'+new URL(req.url,'http://127.0.0.1').pathname);
  if(file===servingRoot)file=path.join(servingRoot,'index.html');
- if(file.endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;res.setHeader('Cache-Control','no-store');if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
+ if(file.split(path.sep).join('/').endsWith('/viren-v1/emerald-leg-r2.webp')){artHits++;res.setHeader('Cache-Control','no-store');if(artOriginDisabled){res.writeHead(503).end('offline-fixture');return;}}
  if(!file.startsWith(servingRoot+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
  res.setHeader('content-type',mime[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
 });
@@ -27,7 +27,13 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   chrome.stderr.on('data',data=>{browserError=(browserError+String(data)).slice(-3000);});
   for(let i=0;i<300&&!port&&!spawnFailure&&chrome.exitCode===null;i++){try{port=Number(fs.readFileSync(path.join(dir,'DevToolsActivePort'),'utf8').split('\n')[0]);}catch{}if(!port)await sleep(100);}
   assert(port,'Chrome did not start or expose its isolated debugger; exit '+chrome.exitCode+' '+(spawnFailure||'')+'\n'+browserError);
-  const tab=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page');
+  let tab;
+  for(let n=0;n<100&&!tab;n++){
+   tab=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(x=>x.type==='page');
+   if(!tab)await new Promise(r=>setTimeout(r,50));
+  }
+  if(!tab)tab=await (await fetch('http://127.0.0.1:'+port+'/json/new?about:blank',{method:'PUT'})).json();
+  assert.equal(tab.type,'page');
   ws=new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((ok,no)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',no,{once:true});});
   let id=0;

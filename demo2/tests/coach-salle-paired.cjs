@@ -8,7 +8,7 @@ const pool=['press','fly','curl'];
 const d={level:'regular',strideGymConfirmed:true,active:{plan:['kept']},history:[{end:24}]};
 let attempts=[];
 const muscles={press:'chest',fly:'chest',curl:'biceps'};
-const ctx={d,window:{OneStrideCoachResistanceExperience:{needsTechnique}},coachScreenAllows:()=>true,strideRecentHealthSignal:()=>false,E:{},movementPatterns:{press:'pushH',fly:'fly',curl:'flex'},
+const ctx={strideQaOrdinaryVolumeToken:{},d,window:{OneStrideCoachResistanceExperience:{needsTechnique}},coachScreenAllows:()=>true,strideRecentHealthSignal:()=>false,E:{},movementPatterns:{press:'pushH',fly:'fly',curl:'flex'},
  strideStrengthPhaseAnchors:new Set(),strideAge:()=>42,strideAtHome:()=>false,strideJunior:()=>false,
  gymName:()=> 'Salle témoin',exercisePresent:()=>true,strideRecentAttemptDays:()=>attempts,
  weeklyCounts:()=>({}),recentMuscles:()=>new Set(),weekKinds:()=>[],strideEligiblePPL:()=>false,

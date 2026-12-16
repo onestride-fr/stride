@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=process.argv[2]||path.resolve(__dirname,'..');
 const raw=['index.html','stride-session-ui.js'].map(x=>fs.readFileSync(path.join(root,x),'utf8')).join('\n');
-const functions=["strideCommitRecoveryEdit","strideRestProgramContext","strideRestComplementFamily","strideRestComplementScores","strideRestKnownProgramKeys","strideRestProgramCandidates","strideApplyRestInsert","strideActiveRestSlots","strideActiveRestRows","strideRestCanWait","strideRestExtraSetContext","strideSelectedRestExtra","strideFinishExerciseRest","strideFinalExtraContext","strideAddFinalExtraSet","strideWorkoutProgress","strideRestWithinExercise"].map(name=>{
+const functions=["strideRestInsertSlots","strideCommitRecoveryEdit","strideRestProgramContext","strideRestComplementFamily","strideRestComplementScores","strideRestKnownProgramKeys","strideRestProgramCandidates","strideApplyRestInsert","strideActiveRestSlots","strideActiveRestRows","strideRestCanWait","strideRestExtraSetContext","strideSelectedRestExtra","strideFinishExerciseRest","strideFinalExtraContext","strideAddFinalExtraSet","strideWorkoutProgress","strideRestWithinExercise"].map(name=>{
  const match=raw.match(new RegExp('function '+name+'\\([^\\n]*?\\)\\{[\\s\\S]*?\\n\\}'));
  if(!match)throw Error('Missing function: '+name);
  return match[0];
@@ -29,7 +29,7 @@ const document={querySelector:()=>null},strideCoachRevision='x',strideJunior=()=
  strideSeriesBudget=(p,pool)=>pool.filter(k=>k!=='noBudget').map(k=>({k,...dose})),
  weeklyCounts=()=>({}),recentMuscles=()=>new Set(),externalExposure=()=>({muscles:[],hard:false}),hardFatigue=()=>false,
  eventContext=()=>({factor:1}),muscleCredits=()=>({legs:1}),esc=x=>x,strideExerciseTitle=k=>k,
- stridePreviewExercise=k=>'@'+k+'@',strideRouteDose=()=>'',journalExercises=()=>[{k:'press',status:'complete'},{k:'abandoned',status:'partial'}];
+ stridePreviewExercise=(k,dose,state)=>'@'+k+'@'+state,strideRouteDose=()=>'',journalExercises=()=>[{k:'press',status:'complete'},{k:'abandoned',status:'partial'}];
 function init({i=0,n=1,plan=['press','row','leg'],logsKey='press',completed=n,ready=now+80000}={}){
  a={programId:'fictif',coachRevision:'x',start:now-60000,plannedMinutes:45,i,s:n,plan:[...plan],originalPlan:[...plan],rest:ready,skips:['abandoned'],
     logs:Array.from({length:completed},()=>({k:logsKey,status:'complete',reps:9})),
@@ -53,22 +53,22 @@ strideFinishExerciseRest(a);
 eq([a.i,a.s,a.prescription.press.sets,a.logs.length],[0,2,3,2],'reprise inter sans log');
 init({i:1,n:0,completed:2});c=strideRestExtraSetContext(a,now);a.restSetChoice={...c,a:undefined};const before=snapshot(),until=a.rest;
 eq(strideRestProgramCandidates(a).map(x=>x.k),['kick'],'mouvement ciblé du catalogue, disponible, pas passé, budget');
-eq(strideApplyRestInsert(a,'kick'),true,'insère sur repos inter');
+const kick=strideRestProgramCandidates(a)[0];eq(strideApplyRestInsert(a,[kick]),true,'insère sur repos inter');
 eq([a.plan,a.i,a.rest,a.restSetChoice.next],[['press','kick','row','leg'],1,until,'kick'],'position et chrono');
 eq(snapshot(),before,'aucune modification programme, historique, plan d’origine ou séries');
-eq(strideApplyRestInsert(a,'kick'),false,'doublon interdit');
+eq(strideApplyRestInsert(a,[kick]),false,'doublon interdit');
 eq(saved.items.other.data.keep,true,'autre profil préservé');
 eq(queues,[['backup',true,true],['google',true,true]],'queues auxiliaires après écriture et publication');
 eq(strideActiveRestSlots(a),[1,2,3],'seuls les exercices futurs sont éditables entre deux exercices');
 eq(strideActiveRestRows(a,{plan:a.plan}).includes('✓ Passé · partiel'),true,'passé différent de terminé');
 init();eq(strideActiveRestSlots(a),[1,2],'exercice courant verrouillé');
-eq(strideApplyRestInsert(a,'kick'),true,'insère pendant repos intra');
+eq(strideApplyRestInsert(a,[kick]),true,'insère pendant repos intra');
 eq(a.plan,['press','kick','row','leg'],'immédiatement après exo courant');
 init();fail=true;const pre=JSON.stringify(a);
-eq(strideApplyRestInsert(a,'kick'),false,'quota local');
+eq(strideApplyRestInsert(a,[kick]),false,'quota local');
 eq(JSON.stringify(a),pre,'aucune mutation RAM sur échec');
 eq(queues,[],'aucune queue si stockage canonique refusé');
-init();backupThrows=true;eq(strideApplyRestInsert(a,'kick'),true,'échec auxiliaire sans annulation du local');
+init();backupThrows=true;eq(strideApplyRestInsert(a,[kick]),true,'échec auxiliaire sans annulation du local');
 eq(queues,[['backup',true,true],['google',true,true]],'queues indépendantes');
 init();a.once={shared:true};eq(strideRestProgramCandidates(a),[],'partagée/hors programme sans suggestions de programme');
 init();a.programId='ancien';eq(strideRestProgramCandidates(a),[],'programme incompatible');

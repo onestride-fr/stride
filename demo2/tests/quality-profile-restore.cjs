@@ -7,7 +7,11 @@ const read = (a,b) => {
   const i=src.indexOf(a), j=src.indexOf(b,i+a.length);
   assert.ok(i>=0 && j>i); return src.slice(i,j);
 };
-const code=read('function strideBackupData','function strideRestoreMarkup')
+const code=['strideFilterRestoredStarts','strideFilterDismissedStarts','strideKeepDismissedStarts','strideRestartMarks','strideUnstartedProgramSession','strideUnstartedSessionId'].map(n=>{
+ const start=src.indexOf('function '+n+'(');
+ assert(start>=0);
+ return (n==='strideFilterRestoredStarts'?'async ':'')+src.slice(start,src.indexOf('\n}',start)+2);
+}).join('\n')+'\n'+read('function strideBackupData','function strideRestoreMarkup')
   + '\n' + read('function save()','function esc(')
   + '\n' + src.split('\n').find(x=>x.startsWith('function persistProfiles()'));
 function setup({fail=false, active=false, switchDuringRead=false, inputData}={}){
