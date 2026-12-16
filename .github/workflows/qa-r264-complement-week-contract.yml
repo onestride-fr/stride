@@ -53,14 +53,14 @@ jobs:
           old="  desired=page.evaluate('n=>strideRouteProgramAt(d.program,d.program.completed,n)',lt)"
           assert s.count(old)==1
           s=s.replace(old,"""  desired=page.evaluate('''() => {
-   const { program:p }=d, target=strideRouteTarget();
-   const advised=strideRouteProgramAt(p,p.completed,target);
-   const usual=strideQaOrdinaryChoice(advised,target,p);
-   return usual ? strideRouteOrdered(usual,strideRouteProgramKey(p,target),strideRouteFull(usual)) : advised;
-  }''')
-  labels=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
-  shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()
-  assert labels==shown,(i+1,'unexpected displayed preview',labels,shown)""")
+             const { program:p }=d, target=strideRouteTarget();
+             const advised=strideRouteProgramAt(p,p.completed,target);
+             const usual=strideQaOrdinaryChoice(advised,target,p);
+             return usual ? strideRouteOrdered(usual,strideRouteProgramKey(p,target),strideRouteFull(usual)) : advised;
+            }''')
+            labels=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
+            shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()
+            assert labels==shown,(i+1,'unexpected displayed preview',labels,shown)""")
           compile(s,'neutral.py','exec');Path('neutral.py').write_text(s)
           PY
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
