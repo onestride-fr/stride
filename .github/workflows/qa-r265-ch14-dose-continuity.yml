@@ -46,6 +46,10 @@ jobs:
           PY
   pwa-bonus:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [pwa, bonus]
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -60,4 +64,4 @@ jobs:
           python3 "$P/compat-cache.py" "$tmp/candidate"
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
-          STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/compat-pwa.py" "$tmp/stock" "$tmp/candidate"
+          CH14_TEST="${{ matrix.mode }}" STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/compat-pwa.py" "$tmp/stock" "$tmp/candidate"

@@ -31,7 +31,8 @@ origin=f'http://127.0.0.1:{srv.server_port}/'
 t0=datetime(2026,1,5,18,tzinfo=timezone.utc)
 def SHA(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def visit(page,expected):
- page.goto(origin,wait_until='domcontentloaded')
+ page.goto(origin,wait_until='commit',timeout=35000)
+ page.wait_for_function("typeof strideUpcomingSession==='function' && !!document.querySelector('nav')",timeout=35000)
  page.wait_for_function("e=>Boolean(window.strideDoseContext)===e",arg=expected)
 
 def worker(page,expected,previous=None):
