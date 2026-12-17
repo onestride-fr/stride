@@ -1,0 +1,45 @@
+name: QA CH14 Régulier novice ou familier — audit exact r266
+on:
+  push:
+    branches: ['qa/ch14-regular-movement-complexity-r266']
+    paths: ['ops/qa/ch14-regular-movement-complexity-r266/adapt.py','.github/workflows/qa-ch14-regular-complexity.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix: {focus: [glutes, chest], days: [2, 3, 4]}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - env:
+          FOCUS: ${{ matrix.focus }}
+          DAYS: ${{ matrix.days }}
+        run: |
+          set -euo pipefail
+          sha=83a9ea329f66ea6d32b20db0ecf55e520f5bc5a9
+          git fetch --no-tags --depth=1 origin "$sha"
+          git show "$sha:ops/qa/ch14-salle-proven-anchors-levels-r265/native.py" >/tmp/native.py
+          test "$(git hash-object demo2/index.html)" = e0c4583133787f910861fc69f2d048bf52c5aa9f
+          python3 ops/qa/ch14-regular-movement-complexity-r266/adapt.py /tmp/native.py /tmp/complexity.py
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          constraint=50; if [ "$DAYS" = 2 ]; then constraint=35; fi
+          for experience in new familiar; do
+            .venv/bin/python /tmp/complexity.py demo2 "audit-$experience" 3 regular "$experience" "$FOCUS" "$DAYS" "$constraint" | tee "/tmp/$experience"
+          done
+          python3 - <<'PY'
+          import json
+          def out(k): return [json.loads(s) for s in open('/tmp/'+k) if s.startswith('{')][-1]
+          x,y=out('new'),out('familiar')
+          assert len(x['native'])==len(y['native']) and x['level']==y['level']=='regular'
+          keys=lambda z:[d[0] for d in z['dose']]
+          free={'stepup','kbgoblet','kbdead','rdl','dbpress','barbench','dbshoulder','dbrow','cablepress'}
+          print('EXPECTED TWO CHOICES',[(i+1,sorted(free.intersection(keys(a))),sorted(free.intersection(keys(b)))) for i,(a,b) in enumerate(zip(x['native'],y['native']))])
+          print('KEYS AND DOSE COMPARED',[(i+1,keys(a),keys(b),sum(d[1] for d in a['dose']),sum(d[1] for d in b['dose'])) for i,(a,b) in enumerate(zip(x['native'],y['native']))])
+          PY
