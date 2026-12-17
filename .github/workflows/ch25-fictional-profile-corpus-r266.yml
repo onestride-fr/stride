@@ -1,0 +1,40 @@
+name: CH25 r266 fictional profiles
+on:
+  push:
+    branches: [qa/ch25-fictional-profile-corpus-r266]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [comparison, coverage]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          mkdir source
+          git archive d4fee560659f5d8268d936242085915710f10abd demo2 | tar xf - -C source
+          mv source/demo2 stock
+          test "$(git hash-object stock/index.html)" = e0c4583133787f910861fc69f2d048bf52c5aa9f
+          python3 ops/build-stride-demo-catalogue.py stock
+          echo '9b88ca04cf7690087b44608cac244f7beef9d7808d743fbb253469a1ccb9ea73  stock/index.html' | sha256sum -c
+          if [ "${{ matrix.group }}" = comparison ]; then
+            curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/5362fc44/demo2/tests/experiments/salle-activity-ch14/activity-context.cjs" -o /tmp/ch14-context.cjs
+            test "$(git hash-object /tmp/ch14-context.cjs)" = 827944245fb52c1a261265c77dd7b6ad0eb58e8a
+            node "ops/qa/ch25-fictional-profile-corpus-r266/prototype.cjs" /tmp/ch14-context.cjs
+            cases='0 1 2'
+          else cases='3 4 5'; fi
+          node "ops/qa/ch25-fictional-profile-corpus-r266/fixtures.cjs" > /tmp/ch25-fixtures.json
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for choice in $cases; do
+            .venv/bin/python "ops/qa/ch25-fictional-profile-corpus-r266/native.py" stock /tmp/ch25-fixtures.json "$choice"
+          done
