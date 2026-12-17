@@ -199,10 +199,10 @@ try:
    assert history(page)==before
    if pause_at is not None and i==pause_at:
     assert not roles
-    for k,v in rows[-1]['roles'].items():
-     if v[0]=='force' and k in seen['details']:
-      assert loaded['before'].get(k)!='24',(k,loaded)
-   bad=trial=='adapter' and bool(roles) and any(v[0]=='technique' for v in roles.values()) and pause_at is None
+    for k in {k for r in rows for k in r['roles']}:
+     if k in seen['details']:
+      assert loaded['before'].get(k) not in ('24','20'),(k,loaded)
+   bad=trial=='pause' and len([r for r in rows if r['roles']])>=3 and any(v[0]=='technique' for v in roles.values()) and pause_at is None
    finish(page,'high' if bad else 'medium')
    if bad:pause_at=i+1
    assert page.evaluate('d.program.completed')==i+1
@@ -218,12 +218,12 @@ try:
   assert history(page)==journal and not errors,errors
   positives=[r for r in rows if r['roles']]
   if trial=='control':assert not positives,positives
-  if trial=='adapter':
+  if trial in ('adapter','pause'):
    if not positives:
     print('HOLD_NATIVE_ADMISSION: no eligible Force role from an untouched native cycle',flush=True)
    else:
     assert any(v[0]=='force' and v[1]=='5–7' for r in positives for v in r['roles'].values())
-    if pause_at is None:print('HOLD_NATIVE_TECHNIQUE: Force found, but no native technical exposure',flush=True)
+    if not any(v[0]=='technique' for r in positives for v in r['roles'].values()):print('HOLD_NATIVE_TECHNIQUE: Force found, but no native technical exposure',flush=True)
   print('NATIVE_SUMMARY',json.dumps({'trial':trial,'w':weeks,'closures':len(rows),'alternated':positives,'pauseAt':pause_at},ensure_ascii=False),flush=True)
   b.close()
 finally:srv.shutdown()
