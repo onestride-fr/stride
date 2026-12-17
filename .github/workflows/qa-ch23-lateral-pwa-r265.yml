@@ -1,4 +1,4 @@
-name: QA CH23 PWA tirages horizontaux et salle temporaire
+name: QA CH23 PWA tirages et inventaires attestés
 on:
   push:
     branches: [qa/ch23-lateral-pwa-r265]

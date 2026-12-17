@@ -156,7 +156,7 @@ try:
                     focus,secondary:['legs'],preferredFrequency:0,lastDuration:60,level:'advanced',
                     strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
                   profiles={current:'synthetic',items:{synthetic:{name:'Fictif matériel',data:d}}};
-                  const present=['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box','eq_dumbbells','facepull','rear','lowrow','highrow','dbrow','pullover','straightpull','dblateral','cablecurl','hammercurl','neutralpulldown','dbshoulder','eq_doublepulley','eq_handle','eq_mat','eq_rope','eq_latbar'];
+                  const present=['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box','eq_dumbbells','facepull','rear','lowrow','highrow','dbrow','pullover','straightpull','dblateral','cablecurl','hammercurl','neutralpulldown','dbshoulder','eq_doublepulley','eq_handle','eq_bench','eq_mat','eq_rope','eq_latbar'];
                   const absent=['row','lowrow','highrow','trxrow','eq_trx','cableone'];
                   if(test==='empty')absent.push('dbrow','eq_dumbbells','eq_lowpulley','eq_singlepulley','eq_doublepulley');
                   gyms={[gym]:{present:[...present],absent:[]},'Salle provisoire':{present:present.filter(k=>!absent.includes(k)),absent}};
@@ -225,7 +225,7 @@ try:
                     b,r,n=two_orientations()
                     assert 'row' not in b['plan'] and 'lat' in b['plan']
                     if case=='empty':
-                        assert 'Aucun tirage horizontal compatible' in n
+                        assert any('Aucun tirage horizontal compatible' in t for t in n)
                         assert all(k not in b['plan'] for k in ('dbrow','lowrow','highrow','cableone','trxrow'))
                         assert not any(t=='confirmed' and k in ('dbrow','cableone') for t,k,_ in r)
                     else:
