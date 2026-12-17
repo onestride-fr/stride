@@ -146,6 +146,8 @@ try:
    else:dlg.get_by_role('button',name='Fermer',exact=True).click()
    if story=='consent':
     if mode=='stock':
+     # The stock profile menu is on Accueil, not inside Parcours.
+     page.locator('nav [data-route="home"]').click()
      page.get_by_role('button',name='Menu',exact=True).click()
      page.get_by_role('button',name='Gestion des profils',exact=True).click()
      prof=page.locator('#profilepicker[open]')

@@ -1,7 +1,7 @@
 name: QA CH14 integrated prospective and offline trajectories
 on:
   push:
-    branches: [coach/qa-ch14-integrated-trajectory-r265]
+    branches: [coach/qa-ch14-integrated-consent-r265]
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [consent, dose, pwa, bonus]
+        suite: [consent]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
