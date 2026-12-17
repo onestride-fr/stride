@@ -5,7 +5,7 @@ function strideJourneyPage(rows,delta=0,focusIndex=-1){
  const pager=rows.nextElementSibling;
  if(!pager?.classList.contains('ux266-pager')||!rows.getClientRects().length)return;
  const small=innerHeight<680||innerWidth<365,landscape=matchMedia('(orientation:landscape) and (max-height:550px)').matches;
- const limit=rows.hasAttribute('data-stride-route-list')?(landscape?1:small?2:4):(landscape?1:small?2:4);
+ const limit=rows.hasAttribute('data-ux-options')?1:landscape?1:small?2:4;
  const count=rows.children.length,pages=Math.max(1,Math.ceil(count/limit));
  const current=Math.max(0,Math.min(pages-1,focusIndex>=0?Math.floor(focusIndex/limit):Number(rows.dataset.uxPage||0)+delta));
  rows.dataset.uxPage=current;
@@ -20,7 +20,7 @@ function strideJourneySetTab(name){
  const root=app.querySelector('.ux266-journey');if(!root)return;
  for(const el of root.querySelectorAll('[data-ux-panel]'))el.hidden=el.dataset.uxPanel!==name;
  for(const b of root.querySelectorAll('[data-ux-tab]'))b.setAttribute('aria-pressed',String(b.dataset.uxTab===name));
- for(const list of root.querySelectorAll('[data-stride-journey-week-rows],[data-ux-itinerary]'))strideJourneyPage(list);
+ for(const list of root.querySelectorAll('[data-stride-journey-week-rows],[data-ux-itinerary],[data-ux-options]'))strideJourneyPage(list);
 }
 function strideJourneyCompactPreview(dlg){
  const list=dlg.querySelector('[data-stride-route-list]');if(!list)return;
@@ -58,7 +58,7 @@ function strideJourneyCompactPreview(dlg){
  const updates=new MutationObserver(entries=>{if(entries.some(x=>x.target===list))addArrows()});updates.observe(list,{childList:true});
  dlg.addEventListener('close',()=>updates.disconnect(),{once:true});addArrows();
 }
-if(typeof window!=='undefined')window.addEventListener('resize',()=>{for(const list of document.querySelectorAll('.ux266-journey [data-stride-journey-week-rows],.ux266-journey [data-ux-itinerary],.ux266-preview [data-stride-route-list]'))strideJourneyPage(list)});
+if(typeof window!=='undefined')window.addEventListener('resize',()=>{for(const list of document.querySelectorAll('.ux266-journey [data-stride-journey-week-rows],.ux266-journey [data-ux-itinerary],.ux266-journey [data-ux-options],.ux266-preview [data-stride-route-list]'))strideJourneyPage(list)});
 function journeyMarkup(p,a,h){
  const tabs=[['today','Aujourd’hui'],...(p&&p.weeks?[['weeks','Semaines']]:[]),...(a?[['itinerary','Exercices']]:[]),['options','Options']];
  const title=routeHeader('Mon parcours','');
@@ -80,7 +80,10 @@ function journeyMarkup(p,a,h){
  '<section class="journey-summary" data-ux-panel="today">'+today+'</section>'+
  (p&&p.weeks?'<div data-ux-panel="weeks" hidden>'+strideJourneyWeekBrowser(p,a,h)+'</div>':'')+
  (a?'<section class="journey-summary" data-ux-panel="itinerary" hidden><div data-ux-itinerary>'+itinerary+'</div>'+strideJourneyPager('itinerary')+'</section>':'')+
- '<section class="journey-summary" data-ux-panel="options" hidden>'+strideDemoReadyCards()+(p?btn('Mon programme et réglages','strideProgramRoadmap(this)'):'')+btn('Accéder au Journal',"show('history')")+'</section></div>';
+ '<section class="journey-summary" data-ux-panel="options" hidden><div data-ux-options><div>'+
+ (p?btn('Mon programme','strideProgramRoadmap(this)'):'')+btn('Accéder au Journal',"show('history')")+'</div>'+
+ (a?.coachNotes?.length?'<section class="journey-summary"><h2>Adaptations du Coach</h2>'+a.coachNotes.map(x=>'<p>'+esc(x)+'</p>').join('')+'</section>':'')+
+ strideDemoReadyCards()+'</div>'+strideJourneyPager('options')+'</section></div>';
 }
 function strideJourneyReadJournalActivities(){
  const recent=externalSportEvents().slice().sort((x,y)=>y.date-x.date).slice(0,3);

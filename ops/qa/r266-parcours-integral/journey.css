@@ -59,3 +59,5 @@
 #strideUpcomingSession.ux266-preview .ux266-order{grid-template-columns:42px}
 #strideUpcomingSession.ux266-preview .ux266-order button{min-width:42px;min-height:40px}
 .ux266-journey .ux266-week-control select{font-size:.875rem;flex:0 1 54%}
+.ux266-journey [data-ux-options]>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:5px}
+.ux266-journey [data-ux-options]>div button{font-size:.92rem;margin:0;min-height:44px}
