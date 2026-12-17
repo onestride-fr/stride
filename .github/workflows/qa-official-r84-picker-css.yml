@@ -42,7 +42,7 @@ jobs:
       - name: Apply checked CSS-only patch
         run: |
           python3 ops/qa/official-r84-picker/apply.py /tmp/onestride-official-picker-stock/stride-session-ui.css /tmp/onestride-official-picker-qa/stride-session-ui.css
-          echo "b92f6d46c66a8d14b3fa6452933be392e1e176cab961be34e57d73b4cb2bd664  /tmp/onestride-official-picker-qa/stride-session-ui.css" | sha256sum -c
+          echo "72775e0edbbc431eb1536038103b72b24a1d459e663ec2587eade83af59e56c0  /tmp/onestride-official-picker-qa/stride-session-ui.css" | sha256sum -c
       - name: Chromium touch A/B with ephemeral profiles, no app backend
         run: |
           set -euo pipefail
