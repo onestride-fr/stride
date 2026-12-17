@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess as sp
 here=Path(__file__).parent
 repo=Path.cwd()
-base=sp.check_output(['git','show','77571df79deee7e68af3a420e382cbfe07e8a547:demo2/index.html'])
+base=sp.check_output(['git','show','HEAD:demo2/index.html'])
 blob=hashlib.sha1(b'blob '+str(len(base)).encode()+b'\0'+base).hexdigest()
 assert blob=='e0c4583133787f910861fc69f2d048bf52c5aa9f'
 start=b'function strideProgramRoadmap(trigger){'

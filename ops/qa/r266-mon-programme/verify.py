@@ -12,7 +12,7 @@ class Handler(BaseHTTPRequestHandler):
   if path in ('','index.html'): raw=(here/'candidate.html').read_bytes(); typ='text/html'
   else:
    if not path or '..' in path.split('/'):return self.send_error(404)
-   cached=sp.run(['git','-C',str(repo),'show','77571df:demo2/'+path],capture_output=True)
+   cached=sp.run(['git','-C',str(repo),'show','HEAD:demo2/'+path],capture_output=True)
    if cached.returncode: return self.send_error(404)
    raw=cached.stdout;typ=mimetypes.guess_type(path)[0] or 'application/octet-stream'
   self.send_response(200);self.send_header('Content-Type',typ);self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
