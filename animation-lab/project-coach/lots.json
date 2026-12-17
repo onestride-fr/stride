@@ -106,7 +106,8 @@
           "id": "CH6-L1",
           "label": "Cohérence programme et lecteur",
           "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "evidence": "Mon parcours 3c7fe1de : une vue avec progression, séance active et rail de semaines ; 50170714338 réussie (portrait, paysage, retour Journal et réorganisation existante), non intégré, en attente de revue GPT.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50170714338"
         },
         {
           "id": "CH6-L2",
@@ -118,7 +119,8 @@
           "id": "CH6-L3",
           "label": "Transitions, mixte et mobile",
           "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "evidence": "Fiche commune 5dd0127a : lecture seule, Guide et cibles tactiles paysage ; recette 50169858147 réussie, non intégrée, en attente de revue GPT. Ajuster mon programme b2c080f6 : seule la maquette a été testée (50169502696). L’application d’un changement de programme et l’ajout d’exercices restent bloqués tant que la sauvegarde sécurisée n’est pas admise.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50169858147"
         }
       ]
     },
@@ -634,8 +636,8 @@
           "id": "CH25-L2",
           "label": "Combinaisons activité/expérience/matériel",
           "status": "unqualified",
-          "evidence": "Deux recettes Chromium Salle sur le stock r267 : reprise après 35 jours pour un profil expérimenté à 4 jours (6 clôtures) et un sportif novice en musculation à 6 jours (8 clôtures). Repères comparables et rechargement avec Journal sans doublon. Preuves de ces deux recettes relues par GPT le 17 décembre à 22 h 32, sans validation du chapitre. Ni changement moteur ou intégration, ni second cycle, cache hors ligne ou iPhone vérifiés.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50156672777"
+          "evidence": "Deux recettes Chromium Salle sur le stock r267 : reprise après 35 jours pour un profil expérimenté à 4 jours (6 clôtures) et un sportif novice en musculation à 6 jours (8 clôtures). Repères comparables et rechargement avec Journal sans doublon. Preuves de ces deux recettes relues par GPT le 17 décembre à 22 h 32, sans validation du chapitre. Ni changement moteur ou intégration, ni second cycle, cache hors ligne ou iPhone vérifiés. Compléments distincts sur le stock r267 : 501a5e15 vérifie la coupure réseau côté serveur (50164530950) ; 59ce90e6 vérifie l’acceptation volontaire du cycle suivant par un vrai clic et le Journal sans doublon (50165493990). Des preuves supplémentaires, pas un nouveau moteur ni une intégration.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50165493990"
         }
       ]
     },
@@ -846,14 +848,14 @@
           "id": "CH36-L1",
           "label": "Déploiement Démo et contrôle public",
           "status": "demo",
-          "evidence": "Démo 1.0.214 r267 publique : Parcours et Mon programme, moteur Coach inchangé. Candidat Mon programme aea5e55f : deux volets, navigation et PWA testées en Chromium, non intégré. Revue GPT : HOLD sur la restitution du dernier ajustement et le comptage des séances historiques après changement de rythme. Ben a testé r267, pas ce candidat.",
+          "evidence": "Démo 1.0.214 r267 publique : Parcours et Mon programme, moteur Coach inchangé. Mon programme, candidat r268 c237138f : deux volets ; la dernière décision attestée apparaît et les séances réellement terminées ne sont plus reclassées par le rythme actuel. Recette Chromium et retour PWA 50165433916 réussis ; remplace aea5e55f pour nouvelle revue GPT. Pas intégré. Mon parcours 3c7fe1de : une vue avec progression, séance active et rail de semaines ; 50170714338 réussie (portrait, paysage, retour Journal et réorganisation existante), non intégré, en attente de revue GPT. Fiche commune 5dd0127a : lecture seule, Guide et cibles tactiles paysage ; recette 50169858147 réussie, non intégrée, en attente de revue GPT.",
           "url": "https://github.com/onestride-fr/stride/actions/runs/50152687549"
         },
         {
           "id": "CH36-L2",
           "label": "Recette téléphone",
           "status": "unqualified",
-          "evidence": "Retours iPhone sur la r267 publique reçus. Le nouveau candidat n’a pas été testé sur téléphone physique.",
+          "evidence": "Retours iPhone sur la r267 publique reçus. Les nouveaux candidats ont une recette Chromium seulement ; aucun test sur téléphone physique.",
           "url": "https://github.com/onestride-fr/stride/actions/runs/50162314478"
         },
         {
