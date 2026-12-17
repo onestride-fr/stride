@@ -1,0 +1,34 @@
+name: CH15 Salle r266 Dos PWA
+on:
+  push:
+    branches: [qa/ch15-back-family-evidence-r266-pwa]
+permissions:
+  contents: read
+jobs:
+  pwa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          mkdir source
+          git archive d4fee560659f5d8268d936242085915710f10abd demo2 | tar xf - -C source
+          mv source/demo2 stock
+          test "$(git hash-object stock/index.html)" = e0c4583133787f910861fc69f2d048bf52c5aa9f
+          python3 ops/build-stride-demo-catalogue.py stock
+          sed -i 's|coach-demo2-|stride-demo-current-|g' stock/sw.js
+          echo '9b88ca04cf7690087b44608cac244f7beef9d7808d743fbb253469a1ccb9ea73  stock/index.html' | sha256sum -c
+          echo 'e08f32c1ae8332f40be9b0d4d34ce430f1669633bf57f2b1dc779f65aaa7893e  stock/sw.js' | sha256sum -c
+          cp -a stock candidate
+          python3 ops/qa/ch15-back-family-evidence-r266/delta.py candidate/index.html
+          sha256sum candidate/index.html
+          git hash-object candidate/index.html
+          sed -i 's|-r266-catalogue-|-r266-qa-dos-preview-|' candidate/sw.js
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python "ops/qa/ch15-back-family-evidence-r266/pwa.py" stock candidate
