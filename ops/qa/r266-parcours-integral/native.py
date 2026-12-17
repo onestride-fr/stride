@@ -32,7 +32,7 @@ with sync_playwright() as pw:
   ctx.close()
  ctx=br.new_context(viewport={'width':390,'height':844},timezone_id='UTC',has_touch=True)
  p=ctx.new_page();p.set_default_timeout(12000);prep(p)
- p.locator('[onclick="strideProgramRoadmap(this)"]').first.click()
+ route(p,'home');p.locator('[onclick="strideProgramRoadmap(this)"]').first.click()
  roadmap=p.locator('#strideProgramRoadmap[open]');expect(roadmap).to_be_visible()
  fit(p,'#strideProgramRoadmap','integrated roadmap')
  expect(roadmap.get_by_text('Ajuster le programme : indisponible pour le moment.')).to_be_visible()

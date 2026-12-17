@@ -46,6 +46,7 @@ w=w.replace("""'<label for="strideJourneyWeek">Semaine consultée</label> <selec
 w=w.replace("'</select><p><small>Semaine courante : '+(current+1)+' / '+p.weeks+(activeWeek!==null?' · Séance en cours : semaine '+(activeWeek+1):'')+'</small></p>'+","'</select></div>'+")
 w=w.replace("""'<div data-stride-journey-week-rows aria-live="polite">'+strideJourneyWeekRows(p,a,h,current)+'</div></section>';""","""'<div data-stride-journey-week-rows>'+strideJourneyWeekRows(p,a,h,current)+'</div>'+strideJourneyPager('weeks')+'</section>';""")
 w=w.replace("html+=btn('Reprendre cette séance →','reopenSession('+record.i+')',true)", "html+=btn('Reprendre cette séance','reopenSession('+record.i+')')")
+w=w.replace("Semaine '+(w+1)+(w===current?' · courante':'')", "Semaine '+(w+1)+'/'+p.weeks+(w===current?' · actuelle':'')")
 fn=cut(r,'function journeyMarkup','function render()')
 once(fn,w+Path('journey.js').read_text()+'\n')
 once("if(page==='journey'){app.innerHTML=journeyMarkup(p,a,h);return}", "if(page==='journey'){app.innerHTML=journeyMarkup(p,a,h);strideJourneySetTab('today');return}")

@@ -55,3 +55,7 @@
 #strideUpcomingSession.ux266-preview .stride-route-preview-row{gap:4px;margin:2px 0}
 #strideUpcomingSession.ux266-preview .stride-exercise-row{min-height:58px}
 #strideUpcomingSession.ux266-preview .ux266-order{flex:none}
+#strideUpcomingSession.ux266-preview:not(.ux266-sorting) :is(.stride-route-handle,[data-ux-order]){display:none!important}
+#strideUpcomingSession.ux266-preview .ux266-order{grid-template-columns:42px}
+#strideUpcomingSession.ux266-preview .ux266-order button{min-width:42px;min-height:40px}
+.ux266-journey .ux266-week-control select{font-size:.875rem;flex:0 1 54%}

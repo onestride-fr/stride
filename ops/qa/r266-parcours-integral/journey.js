@@ -29,7 +29,8 @@ function strideJourneyCompactPreview(dlg){
  const commands=Array.from(dlg.children).filter(el=>el!==list&&el!==list.nextElementSibling&&!el.matches('header'));
  let index=0,toolbar=document.createElement('div');
  toolbar.className='ux266-preview-toolbar';
- toolbar.innerHTML='<button type="button" aria-pressed="true">Exercices</button><button type="button" aria-pressed="false">Consignes</button>';
+ const mayOrganize=!!list.querySelector('[data-route-handle]');
+ toolbar.innerHTML='<button type="button" aria-pressed="true">Exercices</button><button type="button" aria-pressed="false">Consignes</button>'+(mayOrganize?'<button type="button" aria-pressed="false">Organiser</button>':'');
  const notes=document.createElement('div');notes.className='ux266-preview-notes';notes.hidden=true;
  const page=document.createElement('div');page.className='ux266-preview-note';notes.append(page);
  const update=()=>{commands.forEach((el,k)=>{if(!el.matches('[data-stride-route-status]'))el.hidden=k!==index;});notes.querySelector('output').textContent=(index+1)+' / '+commands.length;notes.querySelector('[data-ux-prev]').disabled=index===0;notes.querySelector('[data-ux-next]').disabled=index===commands.length-1;};
@@ -37,9 +38,9 @@ function strideJourneyCompactPreview(dlg){
  notes.insertAdjacentHTML('beforeend',strideJourneyPager('notes'));
  notes.querySelector('[data-ux-prev]').onclick=()=>{if(index>0){index--;update()}};
  notes.querySelector('[data-ux-next]').onclick=()=>{if(index<commands.length-1){index++;update()}};
- const [ex,more]=toolbar.children;
- const pick=isNotes=>{notes.hidden=!isNotes;list.hidden=isNotes;list.nextElementSibling.hidden=isNotes;ex.setAttribute('aria-pressed',String(!isNotes));more.setAttribute('aria-pressed',String(isNotes));if(!isNotes)strideJourneyPage(list);};
- ex.onclick=()=>pick(false);more.onclick=()=>pick(true);
+ const [ex,more,sort]=toolbar.children;
+ const pick=mode=>{const isNotes=mode==='info',isSort=mode==='sort';notes.hidden=!isNotes;list.hidden=isNotes;list.nextElementSibling.hidden=isNotes;ex.setAttribute('aria-pressed',String(mode==='view'));more.setAttribute('aria-pressed',String(isNotes));sort?.setAttribute('aria-pressed',String(isSort));dlg.classList.toggle('ux266-sorting',isSort);if(!isNotes)strideJourneyPage(list);};
+ ex.onclick=()=>pick('view');more.onclick=()=>pick('info');if(sort)sort.onclick=()=>pick('sort');
  dlg.querySelector('header').after(toolbar);dlg.append(notes);update();
  function addArrows(){
   for(const handle of list.querySelectorAll('[data-route-handle]')){
