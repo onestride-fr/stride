@@ -163,10 +163,11 @@ def finish(page,feedback='medium'):
 try:
  with sync_playwright() as p:
   b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
-  ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
+  ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='allow')
   page=ctx.new_page();page.set_default_timeout(10000)
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   prep(page)
+  page.wait_for_function('!!navigator.serviceWorker.controller')
   program_id=identity(page)
   calendar=page.evaluate('d.program.strideWeekdays')
   print('PROGRAM',weeks,trial,calendar,page.evaluate('weekKinds(d.program)'),flush=True)
@@ -195,9 +196,30 @@ try:
     print('NATIVE_GATE',i,json.dumps(trace,ensure_ascii=False),flush=True)
    seen=planned(page,i)
    roles={k:[v.get('strideForceRole'),v['reps']] for k,v in seen['details'].items() if v.get('strideForceRole')}
-   before=history(page);loaded=batch(page)
+   before=history(page)
+   if trial=='adapter' and i==18:
+    cut=True;ctx.set_offline(True)
+    try:
+     probe=origin+'not-preloaded-'+uuid4().hex
+     try:urlopen(probe,timeout=5)
+     except OSError:pass
+     else:raise AssertionError('origin is serving after circuit break')
+     state=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+     saved_index=(root/'index.html').read_bytes()
+     response=page.reload(wait_until='domcontentloaded')
+     assert response.from_service_worker and response.body()==saved_index
+     response2=page.evaluate("""async()=>{const r=await caches.match('./stride-coach-force.js');return r?await r.text():null}""")
+     assert hashlib.sha256(response2.encode()).hexdigest()=='cf91dc3dfa9a2dff823593b944a61f212a91494c60a807134c408941059204ac'
+     assert page.evaluate('JSON.stringify([d.program,d.history,d.active])')==state
+     assert page.evaluate("!!d.active && Object.values(d.active.prescription).some(x=>x.strideForceRole==='technique')")
+     resume(page)
+     assert networkFailed>0
+     print('NATIVE_COLD_TECHNIQUE',networkFailed,hashlib.sha256(saved_index).hexdigest(),flush=True)
+    finally:
+     cut=False;ctx.set_offline(False)
+   loaded=batch(page)
    assert history(page)==before
-   if pause_at is not None and i==pause_at:
+   if pause_at is not None and i==pause_at+1:
     assert not roles
     for k in {k for r in rows for k in r['roles']}:
      if k in seen['details']:
@@ -219,6 +241,11 @@ try:
   positives=[r for r in rows if r['roles']]
   if trial=='control':assert not positives,positives
   if trial in ('adapter','pause'):
+   order=[v[0] for r in positives for k,v in r['roles'].items()]
+   assert order==['force','technique']*(3 if weeks==8 else 2),order
+   assert all(set(r['roles'])=={'press'} for r in positives)
+   assert any(r['saved']['feedback']=='high' for r in positives)==(weeks==12)
+   if weeks==12:assert pause_at is not None and rows[pause_at+1]['memory']['press']=='0'
    if not positives:
     print('HOLD_NATIVE_ADMISSION: no eligible Force role from an untouched native cycle',flush=True)
    else:
