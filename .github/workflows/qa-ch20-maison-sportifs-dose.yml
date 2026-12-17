@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = c762e2f84d3dca41eb9b1cd39018fbf14b5d0ca6
+          test "$(git hash-object demo2/index.html)" = ad79e671ae56d03ec74a26fadb0e441d82069c9a
           cp -a --reflink=auto demo2 /tmp/composed-athlete
           curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/5960c3c89bfb945165a5a753e2491d63e8df237a/demo2/index.html" -o /tmp/composed-athlete/index.html
           test "$(git hash-object /tmp/composed-athlete/index.html)" = 6cbc453ec8b37bac34b7e408429c03a842fd9723
@@ -226,6 +226,8 @@ jobs:
                const caps=Object.fromEntries(Object.entries(credits).map(([m,v])=>[m,Math.min(goalCap(p,m)-(seen[m]||0),Math.ceil(strideWeeklyTarget(p,m)/Math.min(3,p.frequency))+2)-base.plan.filter(x=>x!=='strideSquat').reduce((n,x)=>n+(muscleCredits(x)[m]||0)*(base.details[x]?.sets||0),0)]));
                return {role,anchor:dose,eligible:strideHomeUseAthleteEvidence(p,role,d.lastDuration,now),lunge:safeAvailable('reverse-lunge'),step:safeAvailable('stepup'),goblet:safeAvailable('kbgoblet'),caps,proof:dose?strideHomeAthleteSamples(p,'strideSquat',dose,now,false):null,remaining:base.remaining,keys:base.plan};}"""),flush=True)
              seen=planned(page,i)
+             if scenario in ('glutes-upper-body','glutes-upper-band'):
+              print('NATIVE_ROLE',i+1,seen['preview']['ordinary'],[(k,x.get('homeAthleteVariant'),x.get('sets')) for k,x in seen['details'].items()],flush=True)
              assert seen['preview']['exact']
              assert seen['gym']==('QA' if mode=='gym' else 'Maison')
              sets=seen['details']
@@ -532,5 +534,5 @@ jobs:
           fi
           .venv/bin/python -u /tmp/ch20-athlete-dose.py /tmp/composed-athlete "$SCENARIO" > stock.log
           .venv/bin/python -u /tmp/ch20-athlete-dose.py "$PWD/demo2" "$SCENARIO" > candidate.log
-          if [[ "$SCENARIO" = glutes-upper-* ]]; then grep '^LUNGE_SCOPE' candidate.log; fi
+          if [[ "$SCENARIO" = glutes-upper-* ]]; then grep -E '^(LUNGE_SCOPE|NATIVE_ROLE)' candidate.log; fi
           .venv/bin/python -u /tmp/ch20-athlete-compare.py stock.log candidate.log
