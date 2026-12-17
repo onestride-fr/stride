@@ -1,0 +1,43 @@
+name: Coach CH13 — PWA A + Bras + Tronc, retour r265
+on:
+  push:
+    branches: [qa/coach-ch13-recalls-combined-pwa-r265]
+    paths: ['ops/qa/coach-ch13-recalls-combined-pwa-r265/pwa.py']
+permissions:
+  contents: read
+jobs:
+  continuity:
+    strategy:
+      fail-fast: false
+      matrix:
+        scenarios: ['arms','trunk']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Préparer le lecteur A QA, isolé des éditions
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin aa755d1f867e1552e5397082cbdd9b6f91a4ae11 e6d1f8953b8d7f085f79104eff005de4756d526b 456cbe1b0590a753d94f31f35775fe8309a5dd57 ac6069633d0ce30f6b3d24d06a36a40f914f4bd5 3f6bdd050179adff2b72416f62553ee05c4ee8c5 5ad9344531c62acf97c25dc1a0f9022e2fbdce86 e1a21648a489b0f646924e963d220cdef15ae013 4ba3fc3d2b3b35b62c483429a90ad8681df090ff 49c3a1d68cd3888df43d241ff9d4731ba2e2957c 793be9a3e902150d9d70c09eda15340fe33cb016 821ce29d99a8a7e4c068e341c4491e43cedbc276 940f259fefd76270602e125726d8d5864f0a95af 24ca8ef83ccce0cc838c15d9fdf78b656b4c3d93
+          git diff --exit-code aa755d1f867e1552e5397082cbdd9b6f91a4ae11 HEAD -- demo2 animation-lab
+          python3 ops/qa/coach-ch13-chapter-reader-first-r265/prepare.py /tmp/ch13
+          cp -a /tmp/ch13/reader /tmp/ch13/refit
+          python3 ops/qa/coach-ch13-calendar-stability-r265/apply.py /tmp/ch13/refit/demo2/index.html
+          cp -a /tmp/ch13/refit /tmp/ch13/arms
+          python3 ops/qa/coach-ch13-secondary-direct-r265/apply.py /tmp/ch13/arms/demo2/index.html
+          test "$(sha256sum /tmp/ch13/arms/demo2/index.html | cut -d' ' -f1)" = 7903b689802a2f3a0ea3ae467580f1b77a902797ca95e1d75e92023502efec97
+          python3 ops/qa/coach-ch13-trunk-recall-r265/apply.py /tmp/ch13/arms/demo2/index.html
+          test "$(sha256sum /tmp/ch13/arms/demo2/index.html | cut -d' ' -f1)" = 47c2da7625baff7034f900ae928bb5a1f6746496026970fa167a2472a12cee54
+          git show aa755d1f867e1552e5397082cbdd9b6f91a4ae11:demo2/sw.js > /tmp/ch13/stock/demo2/sw.js
+      - name: Objectifs, reprise et contrat des semaines suivantes
+        shell: bash
+        env:
+          SCENARIOS: ${{ matrix.scenarios }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/coach-ch13-recalls-combined-pwa-r265/pwa.py /tmp/ch13/stock/demo2 /tmp/ch13/arms/demo2 "$SCENARIOS"
