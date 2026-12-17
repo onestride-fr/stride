@@ -1,0 +1,58 @@
+name: QA combined r269 agenda, roadmap footer and session
+on:
+  push:
+    branches: [qa/r269-ux-triple-recipe]
+permissions:
+  contents: read
+jobs:
+  combined:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          P="$PWD/ops/qa/r269-ux-triple"
+          A="$RUNNER_TEMP/stock"
+          C="$RUNNER_TEMP/combined"
+          mkdir -p "$A" "$C"
+          git archive HEAD demo2 | tar -x -C "$A"
+          cp -a "$A/demo2" "$C/demo2"
+          for commit in AGENDA FOOTER SHEET AGQA STOCKQA; do git fetch --no-tags --depth=1 origin "$commit"; done
+          git show AGENDA:demo2/index.html > "$P/agenda.html"
+          git show FOOTER:demo2/index.html > "$P/footer.html"
+          git archive SHEET ops/qa/r269-parcours-session-page | tar -x -C "$RUNNER_TEMP"
+          git archive AGQA ops/qa/agenda-r269 | tar -x -C "$RUNNER_TEMP"
+          git archive STOCKQA ops/qa/r268-parcours-fiche-preflight | tar -x -C "$RUNNER_TEMP"
+          git show FOOTER:ops/qa/r269-roadmap-adjust-footer/browser.py > "$P/footer.py"
+          python "$RUNNER_TEMP/ops/qa/r269-parcours-session-page/apply.py" "$C/demo2/index.html"
+          python "$P/compose.py" "$C" "$A/demo2/index.html" "$P/agenda.html" "$P/footer.html" FOOTER_BLOB
+          python - "$C/demo2/index.html" <<'PY'
+          import sys,pathlib,re,subprocess
+          for script in re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',pathlib.Path(sys.argv[1]).read_text(),re.S):
+             if script.strip():subprocess.run(['node','--check','--input-type=commonjs'],input=script,text=True,check=True)
+          PY
+          for p in "$A/demo2" "$C/demo2";do
+            rm -rf "$p/tests"
+            python ops/build-stride-demo-catalogue.py "$p"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$p/sw.js"
+          done
+          sha256sum "$A/demo2/index.html" "$A/demo2/sw.js" "$C/demo2/index.html" "$C/demo2/sw.js"
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          export STRIDE_CHROMIUM="$CHROME"
+          cd "$P"
+          mkdir -p screens
+          cp "$RUNNER_TEMP/ops/qa/agenda-r269/fixture.py" .
+          python combined.py "$C/demo2" 4 matrix
+          python footer.py "$C/demo2" "$A/demo2"
+          cp "$RUNNER_TEMP/ops/qa/agenda-r269/agenda.py" .
+          python agenda.py "$C/demo2" 4 matrix
+          git fetch --no-tags --depth=1 origin b359654b227b53c1f68f7483841fa1398ce8b26d
+          git show b359654b227b53c1f68f7483841fa1398ce8b26d:ops/qa/r268-parcours-fiche-preflight/sharing.py > sharing.py
+          python sharing.py "$C/demo2" 4 r269
+          python offline.py "$A/demo2" "$C/demo2"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r269-combined-native
+          path: ops/qa/r269-ux-triple/screens
