@@ -9,6 +9,10 @@ git show "$G:demo2/coach-salle-exercise-variation.js" >"$Q/coach-salle-exercise-
 test "$(git hash-object "$Q/coach-salle-exercise-variation.js")" = 81c080b893d45f59c0559feb9769d03e8d36cd29
 sed -i 's|coach-salle-exercise-variation.js?v=1|coach-salle-exercise-variation.js?v=2|g' "$Q/sw.js"
 git archive "$X" demo2/tests/experiments/salle-variation-ch15 | tar -xf -
+mkdir -p /tmp/ch15-before-arbitrage/demo2
+cp -a "$Q/." /tmp/ch15-before-arbitrage/demo2/
+sed "s/!referenceForecast\&\&!referenceChoice\&\&!rankedAccessory/!referenceForecast\&\&!rankedAccessory/" ops/qa/ch15-selector-arbitration-r265/compose.py >/tmp/ch15-risk.py
+python3 /tmp/ch15-risk.py /tmp/ch15-before-arbitrage/demo2/index.html /tmp/ch15-d0.html
 python3 ops/qa/ch15-selector-arbitration-r265/compose.py "$Q/index.html" /tmp/ch15-d0.html
 git hash-object "$Q/index.html"
 sha256sum "$Q/index.html" "$Q/coach-salle-exercise-variation.js"
@@ -27,7 +31,7 @@ import shutil
 shutil.copytree(q.parent,d,dirs_exist_ok=True)
 p=d/'index.html'
 s=p.read_text()
-assert s.count('if(!referenceForecast&&!rankedAccessory)')==1
-p.write_text(s.replace('if(!referenceForecast&&!rankedAccessory)','if(false&&!referenceForecast&&!rankedAccessory)',1))
+assert s.count('if(!referenceForecast&&!referenceChoice&&!rankedAccessory)')==1
+p.write_text(s.replace('if(!referenceForecast&&!referenceChoice&&!rankedAccessory)','if(false&&!referenceForecast&&!rankedAccessory)',1))
 PY
 for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$Q/tests/$s.cjs"; done

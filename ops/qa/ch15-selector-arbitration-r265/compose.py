@@ -24,7 +24,9 @@ right="  rankedAccessory=rankedAccessory||referenceChoice;"
 gpt=cut(g,left,right)
 mark="  if(referenceChoice)warnings.push("
 j=one(gpt,mark)
-gpt=gpt[:j]+"""  if(!referenceForecast&&!rankedAccessory)rankedAccessory=strideRankVerifiedAccessory({
+gpt=gpt[:j]+"""  // A new press repère already has a longitudinal A/B agreement. A
+  // confirmed-fly fallback in A could erase the actual work B needs.
+  if(!referenceForecast&&!referenceChoice&&!rankedAccessory)rankedAccessory=strideRankVerifiedAccessory({
    p,rows:afterReference,pool:workoutPool,allocate:varyAccessory,info:station,now
   });
 """+gpt[j:]
