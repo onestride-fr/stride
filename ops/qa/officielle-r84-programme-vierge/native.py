@@ -184,6 +184,7 @@ try:
   b=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
   for row in [('chest',3,'beginner',75),('glutes',4,'regular',90)]:
    focus,freq,level,lt=row
+   base,to=('pec','cableflylow') if focus=='chest' else ('kick','cablekick')
    secondary=[];mode='gym';experience='new' if level=='beginner' else 'experienced';sportfreq=0;from_ui=[]
    ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='allow')
    ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
