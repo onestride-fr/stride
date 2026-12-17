@@ -1,0 +1,136 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),http=require('node:http');
+const {chromium}=require('playwright');
+const root=path.resolve(process.argv[2]);
+const weeks=Number(process.argv[3]),candidate=process.argv[4]==='candidate',mode=process.argv[5]||'pause';
+assert([8,12].includes(weeks));
+const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
+const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://127.0.0.1').pathname);if(p.endsWith('/'))p+='index.html';if(!p.startsWith(root+'/')||!fs.existsSync(p)||!fs.statSync(p).isFile()){s.writeHead(404).end();return} s.setHeader('content-type',mime[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(s)});
+(async()=>{
+ await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+ let browser;
+ try{
+ browser=await chromium.launch({executablePath:process.env.STRIDE_CHROMIUM||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server']});
+ const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',timezoneId:'Europe/Paris'});
+ const origin='http://127.0.0.1:'+srv.address().port;
+ await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ const tab=await ctx.newPage(),failures=[];
+ tab.on('pageerror',err=>failures.push(err.message));
+ console.error('qa: browser ready');
+ await tab.goto(origin,{waitUntil:'domcontentloaded'});
+ await tab.waitForFunction(()=>typeof strideRouteProgramAt==='function'&&typeof strideHomePreview==='function');
+ const rows=await Promise.race([tab.evaluate(`(async()=>{
+  let qaNow;const day=86400000,t0=Date.UTC(2026,10,9,14),now=t0+${weeks*7-11}*day;
+  qaNow=now;Date.now=()=>qaNow;window.forceQaNow=n=>qaNow=n;
+  const venue='Salle fictive',p={id:'cycle-force',focus:'strength',secondary:[],frequency:4,weeks:${weeks},completed:${weeks*4-6},total:${weeks*4},started:t0,sessions:[],changes:[]};
+  const allKeys=Object.keys(E).filter(k=>!k.startsWith('strideVid_'));
+  gyms[venue]={present:allKeys,absent:[]};profiles.current='fixture';
+  function reset(){
+   d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings:{},active:null,focus:p.focus,secondary:[],level:'advanced',preferredFrequency:4,birthDate:'1990-01-01',gym:venue,coachScreen:'none',lastDuration:90,readiness:[],externalSports:[],strideGymConfirmed:true,strideGoalsConfirmed:true,program:structuredClone(p)};
+   profiles.items={fixture:{name:d.name,data:d}};
+  }
+  reset();const seedSpec=strideRouteProgramAt(d.program,p.completed,90);
+  const k=seedSpec.plan.find(k=>['press','row','lat'].includes(k)&&seedSpec.details[k]?.sets===3&&seedSpec.details[k]?.reps==='6–8');
+  if(!k)throw Error('Missing force repère: '+JSON.stringify(seedSpec.details));
+  const history=()=>[[-13,p.completed-7,'technique',8,20],[-10,p.completed-5,'force',5,24],[-6,p.completed-3,'technique',9,20],[-3,p.completed-1,'force',6,24]].map(([delta,n,role,reps,kg])=>{
+   const dose={sets:3,reps:role==='force'?'5–7':'8–10',strideForceRole:role};
+   const end=now+delta*day;
+   return {programId:p.id,sessionNumber:n,sessionKind:role==='force'?'upperA':'upperB',gym:venue,start:end-3600000,end,feedback:{fatigue:'normal',difficulty:'normal'},originalPrescription:{[k]:dose},originalPlan:[k],logs:[1,2,3].map(setNumber=>({k,gym:venue,kg,reps,setNumber,feel:'normal',status:'complete',date:end})),partial:false};
+  });
+  const mode=${JSON.stringify(mode)};
+  function setup(name) {
+   reset();d.history=history();
+   const shift=name==='pause21'?16:name==='pause14'?11:name==='pause'||name==='new-cycle'?15:0;
+   for(const h of d.history){
+    h.start-=shift*day;h.end-=shift*day;h.closureKind='finished';
+    h.originalGym=venue;h.originalPrescription[k].rest=120;
+    for(const z of h.logs)z.date-=shift*day;
+   }
+   if(name==='different-gym'){
+    const alternate='Autre salle fictive';gyms[alternate]={present:[...allKeys],absent:[]};d.gym=alternate;
+   }
+   if(name==='station-change'){
+    gyms[venue].present=allKeys.filter(x=>x!==k);
+    gyms[venue].absent=[k];
+   }else{gyms[venue].present=allKeys;gyms[venue].absent=[];}
+   if(name==='different-level')d.level='regular';
+   if(name==='3days'||name==='2days')d.program.frequency=Number(name.at(0));
+   if(name==='mixed-role-reps'){
+    d.history.at(-1).logs[1].kg=30;
+    d.history.at(-1).logs[1].reps=10; // Wrong range and uneven load within the recorded Force exposure.
+   }
+   if(name==='new-cycle'){
+    d.programHistory=[structuredClone(d.program)];
+    d.program.id='new-force-cycle';
+    d.program.started=now-3*day;
+    d.program.completed=0;
+   }
+  }
+  const scope=[];
+  for(const name of ['current','pause','pause14','pause21','different-gym','station-change','different-level','3days','2days','mixed-role-reps','new-cycle']){
+   setup(name);
+   const before=JSON.stringify([d.program,d.history,d.active,d.focus]);
+   const spec=strideRouteProgramAt(d.program,d.program.completed,90),dose=spec.details[k];
+   show('journey');
+   const trigger=document.querySelector('button[onclick="strideUpcomingSession()"]');
+   if(!trigger)throw Error('native Parcours absent: '+name);
+   trigger.click();
+   const box=document.querySelector('#strideUpcomingSession[open]');
+   if(!box)throw Error('native Parcours modal absent: '+name);
+   const a={programId:d.program.id,prescription:spec.details,gym:gymName(),s:0,logs:[],coachRevision:strideCoachRevision};
+   const memory=dose?stridePrefillWorkSet(a,k):null;
+   scope.push({name,role:dose?.strideForceRole||null,dose:dose?.reps||null,kg:memory?.kg??null,reps:memory?.reps??null,
+      advice:!!box.querySelector('[data-stride-force-rep-cue]'),plan:spec.plan,readOnly:before===JSON.stringify([d.program,d.history,d.active,d.focus]),
+      explanation:box.textContent.includes('séries de force et de technique')});
+   box.close();box.remove();
+  }
+  setup('current');
+  d.program.completed=d.program.total;
+  const breakdown=JSON.stringify([d.program,d.history,d.active,d.focus]);
+  show('journey');programDialog();
+  const review=document.querySelector('#programdialog');
+  if(!review?.open||!review.textContent.includes('Bilan du programme'))throw Error('not native Bilan');
+  const report={plateau:review.textContent.includes('Performances stables')||!!review.querySelector('[data-stride-cycle-plateau]'),
+    prior:review.textContent.includes('Difficulté répétée'),unchanged:JSON.stringify([d.program,d.history,d.active,d.focus])===breakdown};
+  review.remove();
+  setup(mode);
+  const spec=strideRouteProgramAt(d.program,d.program.completed,90);
+  show('home');
+  if(document.getElementById('duration'))document.getElementById('duration').value='90';
+  return {k,scope,report,mode,launch:{plan:spec.plan,dose:spec.details[k],history:JSON.stringify(d.history),clock:now}};
+ })()`),new Promise((_,no)=>{setTimeout(()=>no(Error('Time out: UI préparation et Parcours')),25000).unref();})]);
+ assert(rows.scope.every(x=>x.readOnly));
+ assert.deepEqual(rows.report,{plateau:false,prior:false,unchanged:true});
+ assert.equal(rows.scope.find(x=>x.name==='current').role,'technique');
+ assert.equal(rows.scope.find(x=>x.name==='current').kg,20);
+ assert.equal(rows.scope.find(x=>x.name==='different-gym').kg,null);
+ assert.equal(rows.scope.find(x=>x.name==='station-change').dose,null);
+ for(const x of rows.scope.filter(x=>x.name!=='current'))assert(!x.advice,JSON.stringify(x));
+ const launch=tab.locator('button[onclick="start()"]').first();
+ await launch.click({timeout:8000});
+ if(await tab.locator('[data-stride-ordinary-launch]').count())await tab.locator('[data-stride-ordinary-launch]').first().click({timeout:8000});
+ await tab.waitForFunction(()=>!!d.active,{},{timeout:8000});
+ const shown=await tab.evaluate(({k,want})=>{
+   const a=d.active;
+   if(JSON.stringify(a.originalPlan)!==JSON.stringify(want.plan)||JSON.stringify(d.history)!==want.history)throw Error('launch mismatch');
+   for(let i=0;i<30&&a.plan[a.i]!==k;i++){
+    if(a.rest){window.forceQaNow(a.rest+1000);document.querySelector('button[onclick="strideFinishExerciseRest(d.active)"]').click();continue;}
+    const timer=document.querySelector('#strideCardioAction');
+    if(!timer)throw Error('Repère avant la cible : '+a.plan[a.i]+' / '+k);
+    timer.click();
+    window.forceQaNow(a.cardioTimer.end+1000);
+    strideUpdateCardioAction();document.querySelector('#strideCardioAction').click();
+   }
+   if(a.plan[a.i]!==k)throw Error('native repère not reached');
+   return {present:document.getElementById('kg')!==null,kg:document.getElementById('kg')?.value||'',
+   reps:document.getElementById('reps')?.value||'',range:a.prescription[k]?.reps,
+   history:JSON.stringify(d.history)===want.history,role:a.prescription[k]?.strideForceRole||null};
+ },{k:rows.k,want:rows.launch});
+ assert(shown.present&&shown.history);
+ assert.equal(shown.range,rows.launch.dose.reps);
+ rows.visible=shown;
+ delete rows.launch;
+ console.log(JSON.stringify(rows));
+ assert.deepEqual(failures,[]);
+ }finally{await browser?.close();srv.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});
