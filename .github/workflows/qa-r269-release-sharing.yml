@@ -18,9 +18,9 @@ jobs:
           B="$RUNNER_TEMP/composed"
           mkdir -p "$A" "$B"
           git archive 0b5a1a2745475c9b5da2cec14144ba2a102e7e34 demo2 | tar -x -C "$A"
-          git fetch --no-tags --depth=1 origin c1d637558bc395044cd361cd9fd1122febab103a
-          git archive c1d637558bc395044cd361cd9fd1122febab103a demo2 | tar -x -C "$B"
-          test "$(git hash-object "$B/demo2/index.html")" = "b431356ff4d659b3b54c1e45858869858a01d53e"
+          git fetch --no-tags --depth=1 origin be390d5e9b5de5eb9afde8d5d1847ebf3c4be8bf
+          git archive be390d5e9b5de5eb9afde8d5d1847ebf3c4be8bf demo2 | tar -x -C "$B"
+          test "$(git hash-object "$B/demo2/index.html")" = "75d914d4ab12dc503aa6dae0ebdcd792a6e6aab8"
           test "$(cat "$B/demo2/VERSION")" = "1.0.216"
           test "$(cat "$B/demo2/BUILD_REVISION")" = "r269"
           grep -Fq 'application-version" content="1.0.216"' "$B/demo2/index.html"

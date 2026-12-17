@@ -21,6 +21,9 @@ def bcard(p,new):
   assert min(bb['height'],bb['width'],ab['height'],ab['width'])>=43.5,(bb,ab)
   overlap=max(bb['x'],ab['x'])<min(bb['x']+bb['width'],ab['x']+ab['width']) and max(bb['y'],ab['y'])<min(bb['y']+bb['height'],ab['y']+ab['height'])
   assert not overlap,(bb,ab)
+  shell=p.locator('.os-par').evaluate("e=>[e.scrollWidth,e.clientWidth]")
+  assert shell[0]<=shell[1]+1,shell
+  p.screenshot(path=f'screens/sharing-parcours-{p.viewport_size["width"]}-'+('active' if p.evaluate('!!d.active') else 'future')+'.png')
   button.tap()
   dlg=p.locator('.os-par-extras[open]')
   expect(dlg).to_contain_text('Témoin Alpha')
