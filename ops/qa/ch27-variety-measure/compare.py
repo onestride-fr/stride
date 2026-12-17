@@ -27,6 +27,10 @@ def pair_stats(stats,x,y):
  stats['unconfirmed_stock']+=sum(not m['confirmed'] and not m['timed'] for m in xs)
  stats['unconfirmed_candidate']+=sum(not m['confirmed'] and not m['timed'] for m in ys)
  stats['dose_neighbor_changed']+=sum(any(px[k][f]!=py[k][f] for f in ('sets','rest','reps','minutes')) for k in xx&yy)
+ if xx!=yy:
+  dose=lambda m:tuple(m[f] for f in ('sets','rest','reps','minutes'))
+  stats['substitution_same_dose_slots']+= sorted(dose(px[k]) for k in xx-yy)==sorted(dose(py[k]) for k in yy-xx)
+  stats['substitution_same_primary_slots']+= sorted(px[k]['primary'] for k in xx-yy)==sorted(py[k]['primary'] for k in yy-xx)
  stats['added_unknown']+=sum(not py[k]['confirmed'] and not py[k]['timed'] for k in yy-xx)
  stats['added_with_load_target']+=sum(py[k]['kg'] is not None for k in yy-xx)
  stats['equipment_upgrade_slots']+= bool(xx!=yy and sum(not m['confirmed'] and not m['timed'] for m in ys)<sum(not m['confirmed'] and not m['timed'] for m in xs))
