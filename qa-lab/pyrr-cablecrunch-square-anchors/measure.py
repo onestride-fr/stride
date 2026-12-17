@@ -5,7 +5,7 @@ import sys,json
 
 SIZE=768
 P=Path('animation-lab/exercise-images/ruby-h-cablecrunch-r1.webp')
-BOX={'shoe':(145,635,224,688),'knee':(363,640,405,688),'tower':(582,250,608,450),'base':(514,650,639,698)}
+BOX={'shoe':(145,635,224,688),'knee':(363,640,405,688),'tower':(489,23,605,91),'base':(514,650,639,698)}
 def frames(path):
  im=Image.open(path).convert('RGB')
  assert im.width in (im.height,2*im.height),im.size
