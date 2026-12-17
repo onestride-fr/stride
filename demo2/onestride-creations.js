@@ -748,6 +748,17 @@ function open(){guard(()=>{
  }
  // A session remains a draft until the recipient chooses to save it.
  // A program is imported only after preview and local load selection.
+ // A registry can be reused by several slots. Show the received week-to-slot
+ // mapping, not just the list of unique models, before any local write.
+ function copyOutline(p){
+  const models=new Map(p.sessions.map(m=>[m.id,m]));
+  return '<details '+(p.weeks.length<=6?'open ':'')+'id="copyOutline"><summary>Aperçu des semaines</summary>'+
+   p.weeks.map((week,w)=>'<section data-copy-week="'+(w+1)+'"><h3>Semaine '+(w+1)+'</h3><ol>'+
+    week.map(id=>{
+     const m=models.get(id);
+     return '<li>'+esc(m.draft.title)+' · '+esc(m.venueRef)+' · '+m.draft.exercises.length+' exercice(s)</li>';
+    }).join('')+'</ol></section>').join('')+'</details>';
+ }
  box.onchange=async e=>{
   const t=e.target;
   if(t.id==='oncePlace'){venue=t.value;return edit()}
@@ -777,7 +788,8 @@ function open(){guard(()=>{
     return;
    }
    pending=inbound;
-   box.innerHTML='<h2>Programme reçu</h2><p>'+pending.weeks.length+' semaine(s) · Copie sans charges. Renseigne tes valeurs locales.</p>'+
+   box.innerHTML='<h2>Programme reçu</h2><p>'+pending.weeks.length+' semaine(s) · Copie sans charges d’origine. L’enregistrement ne remplace pas ton programme.</p>'+
+    copyOutline(pending)+'<p>Renseigne tes charges locales. Tu peux ensuite choisir tes dates et tes phases dans ta copie.</p>'+
     '<label>Nom<input id="copyName" value="Programme reçu" maxlength="80"></label>'+
     pending.sessions.map((m,i)=>'<section><h3>'+esc(m.draft.title)+' · '+esc(m.venueRef)+'</h3>'+
      m.draft.exercises.map((x,j)=>'<p>'+esc(cat[x.exercise].title)+' · '+x.series.length+' × '+(x.series[0].seconds?x.series[0].seconds+' s':x.series[0].reps)+'</p>'+
