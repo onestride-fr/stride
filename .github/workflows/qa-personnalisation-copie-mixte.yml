@@ -145,7 +145,11 @@ jobs:
            assert.equal(await baselineSource(),frozenSender);
            console.log('source exported: four weeks, three models, public data only');
            await closeLib();await profile(receiverId);await lib();
+           await p.getByText('Crée ta première séance ici ou directement dans un programme.',{exact:true}).waitFor();
+           assert.equal(await p.locator('[data-creation]').count(),0);
+           await fill('#libraryQuery','aucune création test');
            await p.getByText('Aucune création trouvée.',{exact:true}).waitFor();
+           await fill('#libraryQuery','');
            const invalidBefore=await disk();
            const missing=structuredClone(data);missing.version=2;
            const withLoad=structuredClone(data);withLoad.sessions[0].exercises[0].series[0].kg=12;
