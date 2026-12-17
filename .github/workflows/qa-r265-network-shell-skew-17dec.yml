@@ -110,10 +110,15 @@ jobs:
             // A correct distinct worker can fail installation without shielding a fresh navigation.
             phase='partial';
             await a.evaluate(async()=>{try{await (await navigator.serviceWorker.getRegistration()).update();}catch{}});
-            await a.waitForFunction(async key=>{
+            const until=async(fn,label)=>{
+              const end=Date.now()+20000;
+              while(Date.now()<end){if((await fn())===true)return;await new Promise(r=>setTimeout(r,25))}
+              throw new Error('Timed out: '+label);
+            };
+            await until(()=>a.evaluate(async key=>{
               const c=await caches.keys(),r=await navigator.serviceWorker.getRegistration();
               return c.includes(key)&&!r.installing&&!r.waiting;
-            },nextKey);
+            },nextKey),'failed install has settled');
             const seen=b.waitForResponse(r=>r.url()===launch+'coach-salle-exercise-variation.js?v=2'&&r.status()===404);
             const nav=await b.goto(launch,{waitUntil:'domcontentloaded'});
             await seen;
@@ -145,14 +150,14 @@ jobs:
             console.log('BEFORE HEAL',JSON.stringify({oldPredicate:await a.evaluate(wrongPredicate,nextKey),worker:await version(a),cache:await cacheSnapshot(a)}));
             const update=await a.evaluate(async()=>{try{const r=await navigator.serviceWorker.getRegistration();await r.update();return 'update requested'}catch(e){return String(e)}});
             console.log('REQUESTED HEAL',JSON.stringify({update,oldPredicate:await a.evaluate(wrongPredicate,nextKey),worker:await version(a),versions:[...versions.values()],cache:await cacheSnapshot(a),requests:requests.filter(x=>x[0]==='healed')}));
-            await a.waitForFunction(async({key,prev,paths})=>{
+            await until(()=>a.evaluate(async({key,prev,paths})=>{
               const keys=(await caches.keys()).filter(x=>x.startsWith('coach-demo2-'));
               const reg=await navigator.serviceWorker.getRegistration(), controller=navigator.serviceWorker.controller;
               if(!controller||controller===prev||controller.state!=='activated'||controller!==reg?.active||reg.installing||reg.waiting||keys.length!==1||keys[0]!==key)return false;
               const cache=await caches.open(key);
               const cached=new Set((await cache.keys()).map(x=>x.url));
               return paths.every(path=>cached.has(path));
-            },{key:nextKey,prev:oldOnDocument,paths:[launch,launch+'index.html',launch+'coach-salle-exercise-variation.js?v=2']},{timeout:20000}).catch(async e=>{console.log('HEAL TIMEOUT',JSON.stringify({worker:await version(a),versions:[...versions.values()],cache:await cacheSnapshot(a),requests:requests.filter(x=>x[0]==='healed')}));throw e;});
+            },{key:nextKey,prev:oldOnDocument,paths:[launch,launch+'index.html',launch+'coach-salle-exercise-variation.js?v=2']}),'new controller and required cache URLs').catch(async e=>{console.log('HEAL TIMEOUT',JSON.stringify({worker:await version(a),versions:[...versions.values()],cache:await cacheSnapshot(a),requests:requests.filter(x=>x[0]==='healed')}));throw e;});
             const cacheBefore=await a.evaluate(async({key,paths})=>{
              const cache=await caches.open(key);
              return Promise.all(paths.map(async path=>{
