@@ -52,7 +52,7 @@ with sync_playwright() as w:
   assert p.evaluate('JSON.stringify([d.program,d.history])')==before
   # Security rule remains native and does not create a workout.
   q=form(p,'upper','normal','Pas de sport')
-  expect(q.locator('#onceStatus')).to_contain_text('ne lance pas')
+  expect(q.locator('#onceStatus')).to_contain_text('Ne commence pas une séance')
   assert p.evaluate('!d.strideOnce && !d.active')
   p.keyboard.press('Escape')
   form(p,onceFocus,onceEffort)
