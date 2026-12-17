@@ -37,10 +37,18 @@ with sync_playwright() as p:
   const present=['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','highrow','cablelatbar','eq_highpulley','eq_latbar'];
   const absent=f.missingBack?Object.keys(E).filter(k=>!isTimed(k)&&muscleFor(k)==='back'):[];
   gyms={[gym]:{present:present.filter(k=>!absent.includes(k)),absent}};
-  show('home');save();goalEditor(true);
+  show('home');save();
  }""",fixture)
  def reveal(locator):
   locator.evaluate("""e=>{for(let x=e.parentElement;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;}""")
+ page.locator('button.home-profile-avatar').click()
+ page.get_by_role('button',name='Modifier mon profil').click()
+ reveal(page.locator('#strideResistanceExperience'))
+ page.locator('#strideResistanceExperience').select_option(fixture['experience'] or 'unspecified')
+ assert not page.locator('[data-activity-form],[data-assistance="ebike"],#strideDailyContextTitle').count()
+ page.locator('#profilepicker').get_by_role('button',name='Enregistrer',exact=True).click()
+ assert page.evaluate("d.strideResistanceExperience||''")==fixture['experience']
+ page.locator('button[onclick="goalEditor()"]').first.click()
  day_names={1:'lundi',2:'mardi',3:'mercredi',4:'jeudi',5:'vendredi',6:'samedi',0:'dimanche'}
  day_list=', '.join(day_names[d] for d in days[:-1])+' et '+day_names[days[-1]]
  page.locator('#goaltext').fill("Je peux m’entraîner uniquement le "+day_list+".")
@@ -50,8 +58,6 @@ with sync_playwright() as p:
  reveal(page.locator('#sports'))
  page.locator('#sports').fill(fixture['sports']['text'])
  page.locator('#sportfreq').select_option(str(fixture['sportFrequency']))
- reveal(page.locator('#strideResistanceExperience'))
- page.locator('#strideResistanceExperience').select_option(fixture['experience'] or 'unspecified')
  page.locator('#strideIntakeDuration').select_option(str(lt))
  page.locator('#focus').select_option(focus)
  remove=page.get_by_role('button',name='Retirer cet objectif')
