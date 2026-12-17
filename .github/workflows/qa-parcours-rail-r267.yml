@@ -1,0 +1,43 @@
+name: QA Parcours native rail and exact composition
+on:
+  push:
+    branches: [qa/parcours-rail-r267]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 2c75cbc93bd39088f0ba8bb6f61fb7e6686e8af8 c237138fd72ae9de04cc19a194e6212f2f047cc4
+          A="$RUNNER_TEMP/stock"
+          B="$RUNNER_TEMP/rail"
+          C="$RUNNER_TEMP/with-roadmap"
+          mkdir -p "$A" "$B" "$C"
+          git archive 2c75cbc93bd39088f0ba8bb6f61fb7e6686e8af8 demo2 | tar -x -C "$A"
+          cp -a "$A/demo2" "$B/demo2"
+          git archive c237138fd72ae9de04cc19a194e6212f2f047cc4 demo2 | tar -x -C "$C"
+          python ops/qa/parcours-rail/apply.py "$B/demo2/index.html"
+          python ops/qa/parcours-rail/apply.py "$C/demo2/index.html"
+          test "$(git hash-object "$B/demo2/index.html")" = "6725564b53b6d95b639631a0343fb8e5d9674523"
+          test "$(git hash-object "$C/demo2/index.html")" = "6a22315233d6faf38237ec3614fb653a13b0d9f1"
+          for p in "$A/demo2" "$B/demo2" "$C/demo2";do
+            rm -rf "$p/tests"
+            python ops/build-stride-demo-catalogue.py "$p"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$p/sw.js"
+          done
+          sha256sum "$A/demo2/index.html" "$B/demo2/index.html" "$C/demo2/index.html"
+          cd ops/qa/parcours-rail/
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          export STRIDE_CHROMIUM="$CHROME"
+          python compare.py "$A/demo2" 4 candidate "$B/demo2"
+          python pwa.py "$A/demo2" "$C/demo2"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parcours-rail-native-comparison
+          path: ops/qa/parcours-rail/screens/*.png
