@@ -1,0 +1,27 @@
+name: QA CH15 combined actual Home PWA
+on:
+  push:
+    branches: [qa/ch15-chapter-close-r265]
+    paths: ['.github/workflows/qa-ch15-chapter-close-home-pwa-r265.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pwa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch15-chapter-close-r265/prepare.sh
+      - run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          S=/tmp/ch15-compose-stock/demo2
+          C=/tmp/ch15-compose-final/demo2
+          sed -i "s/coach-demo2-v1.0.212-r265/coach-demo2-qa-stock-r265/" "$S/sw.js"
+          sed -i "s/coach-demo2-v1.0.212-r265/coach-demo2-qa-ch15-closed-r265/" "$C/sw.js"
+          .venv/bin/python ops/qa/ch15-chapter-close-r265/offline-home.py "$S" "$C"
