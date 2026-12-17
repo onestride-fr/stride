@@ -28,9 +28,12 @@ keys={
  'rank-lateral':('regular','shoulders',['legs'],3,[1,3,5],60,''),
  'rank-curl':('regular','arms',['legs'],3,[1,3,5],60,''),
  'rank-mixed':('advanced','balanced',[],4,[1,2,4,6],75,''),
+ 'rank-legacy':('regular','chest',['legs'],3,[1,3,5],60,''),
+ 'rank-target-present':('regular','chest',['legs'],3,[1,3,5],60,''),
+ 'rank-bar-presumed':('regular','arms',['legs'],3,[1,3,5],60,''),
  'rank-present':('advanced','balanced',[],4,[1,2,4,6],75,''),
- 'rank-unknown':('advanced','balanced',[],4,[1,2,4,6],75,''),
- 'rank-restricted':('advanced','balanced',[],4,[1,2,4,6],75,''),
+ 'rank-unknown':('regular','shoulders',['legs'],3,[1,3,5],60,''),
+ 'rank-restricted':('regular','chest',['legs'],3,[1,3,5],60,''),
  'rank-low-time':('regular','shoulders',['legs'],3,[1,3,5],35,''),
  'home-floor':('regular','balanced',[],4,[1,2,4,6],45,''),
  'balanced4':('regular','balanced',[],4,[1,2,4,6],60,''),
@@ -67,10 +70,11 @@ with sync_playwright() as p:
   d.homeMode='classic';d.strideHomeGear={items:variant==='home-floor'?['mat']:['mat','kettlebell','box'],custom:[]};
  }
  if(variant.startsWith('rank-')){
-  const inv=gyms[gym],names=variant==='rank-fly'?['pec']:variant==='rank-curl'?['curl']:['lateral','pec','curl'];
+  const inv=gyms[gym],names=['rank-fly','rank-target-present','rank-legacy'].includes(variant)?['pec']:['rank-curl','rank-bar-presumed'].includes(variant)?['curl']:['lateral','pec','curl'];
   inv.present=inv.present.filter(x=>!names.includes(x)&&!['preacher','cablebarcurl','dblateral','cablefly','eq_dumbbells','eq_doublepulley','eq_handle','eq_lowpulley'].includes(x));
-  if(variant==='rank-present')inv.present.push(...names);
+  if(['rank-present','rank-legacy','rank-target-present'].includes(variant))inv.present.push(...names);
   if(variant!=='rank-unknown')inv.present.push('dblateral','cablefly','cablebarcurl','eq_dumbbells','eq_doublepulley','eq_lowpulley','eq_handle');
+  if(variant!=='rank-bar-presumed'&&variant!=='rank-unknown')inv.present.push('eq_straightbar');
  }
  if(variant.startsWith('squat-')){
   const inv=gyms[gym];
@@ -146,7 +150,9 @@ with sync_playwright() as p:
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
    if st['k'] in ('hack','belt') and page.evaluate("k=>d.active.s===0&&!d.history.some(h=>h.logs?.some(z=>z.k===k))",st['k']):
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
-   kg.fill('0' if st['k'] in ('trxpress','strideWallPush') else ('8' if st['k'] in ('hack','belt') else '20'))
+   if st['k'] in ('cablefly','dblateral','cablebarcurl') and page.evaluate("k=>d.active.s===0&&!d.history.some(h=>h.logs?.some(z=>z.k===k))",st['k']):
+    assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
+   kg.fill('0' if st['k'] in ('trxpress','strideWallPush') else ('8' if st['k'] in ('hack','belt','cablefly','dblateral','cablebarcurl') else '20'))
    page.locator('#reps').fill('10')
    page.locator('#strideWorkSetAction').click()
   assert page.evaluate('d.active.i>=d.active.plan.length')
@@ -158,20 +164,22 @@ with sync_playwright() as p:
  mark=page.evaluate("""()=>({roles:weekKinds(d.program),snapshot:d.program.stridePriorityCalendarV1||null,
    method:methodFor(d.program),days:d.program.strideWeekdays})""")
  print(json.dumps({'draft':mark,'level':level,'variant':variant},ensure_ascii=False),flush=True)
- proof=page.evaluate("""()=>Object.fromEntries(['leg','hack','belt','legext','stepup','kbgoblet','reverse-lunge','forward-lunge','split-squat','smithsquat','dbsquat','strideSquat','ham','lyingham','standingham','hip','glutebridge','kick','cablekick','abduct','calf','seatedcalf','backext','kbdead','press','dbpress','incline','trxpress','row','dbrow','lat','assistpull','shoulder','facepull','rear','curl','hammercurl','tri','overheadtri','pal','dead','pullover','straightpull'].map(k=>[k,{name:E[k]?.[0]||null,active:!!E[k],allowed:!!E[k]&&safeAvailable(k),venueIsHome:strideAtHome(),confirmed:exercisePresent(k),pattern:movementPatterns[k]||null,media:strideMannequinEntry(k)?.images?.length||0,approved:[Object.keys(window.STRIDE_DEMO_APPROVED_CHARACTER_ART||{}),Object.keys(window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290||{}),Object.keys(window.STRIDE_DEMO_APPROVED_CHARACTER_ART_AZURA||{})].flatMap((names,i)=>names.filter(n=>[window.STRIDE_DEMO_APPROVED_CHARACTER_ART,window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290,window.STRIDE_DEMO_APPROVED_CHARACTER_ART_AZURA][i]?.[n]?.entries?.[k]?.length)),atlas:window.STRIDE_DEMO_EXERCISE_ATLAS?.[k]||null}]))""")
+ proof=page.evaluate("""()=>Object.fromEntries(['leg','hack','belt','legext','stepup','kbgoblet','reverse-lunge','forward-lunge','split-squat','smithsquat','dbsquat','strideSquat','ham','lyingham','standingham','hip','glutebridge','kick','cablekick','abduct','calf','seatedcalf','backext','kbdead','press','dbpress','incline','trxpress','row','dbrow','lat','assistpull','shoulder','facepull','rear','curl','hammercurl','tri','overheadtri','pal','dead','pullover','straightpull','plank','bird','crunch','cablecrunch','lateral','dblateral','cablebarcurl','preacher','pec','cablefly','strideWallPush','cableone','pushup','pushupknee','pushupincline','rdl'].map(k=>[k,{name:E[k]?.[0]||null,active:!!E[k],allowed:!!E[k]&&safeAvailable(k),venueIsHome:strideAtHome(),confirmed:strideAtHome()?(strideBody.includes(k)&&available(k)||!!strideHomeDeps[k]?.every(strideGear)):exercisePresent(k),pattern:movementPatterns[k]||null,media:strideMannequinEntry(k)?.images?.length||0,approved:[Object.keys(window.STRIDE_DEMO_APPROVED_CHARACTER_ART||{}),Object.keys(window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290||{}),Object.keys(window.STRIDE_DEMO_APPROVED_CHARACTER_ART_AZURA||{})].flatMap((names,i)=>names.filter(n=>[window.STRIDE_DEMO_APPROVED_CHARACTER_ART,window.STRIDE_DEMO_APPROVED_CHARACTER_ART_LAB290,window.STRIDE_DEMO_APPROVED_CHARACTER_ART_AZURA][i]?.[n]?.entries?.[k]?.length)),atlas:window.STRIDE_DEMO_EXERCISE_ATLAS?.[k]||null}]))""")
  print(json.dumps({'inventory':proof,'variant':variant},ensure_ascii=False),flush=True)
  d_id=page.evaluate('d.program.id')
  if waves==0:waves=page.evaluate('d.program.weeks')
  total=page.evaluate('d.program.total')
  skipped=0;closed=0;resumed=0
  for i in range(freq*waves):
-  next_path=os.environ.get('STRIDE_CH15_SQUAT_NEXT_ROOT')
+  next_path=os.environ.get('STRIDE_CH15_RANK_NEXT_ROOT')
+  if variant=='rank-legacy' and i==freq:
+   page.evaluate("gyms[d.gym].present=gyms[d.gym].present.filter(k=>k!=='pec');save()")
   if next_path and i==freq:
    held=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    root=Path(next_path).resolve()
    page.reload(wait_until='domcontentloaded')
    page.wait_for_function('!!d.program')
-   assert page.evaluate("typeof strideConfirmedSecondLowerSquat==='function'")
+   assert page.evaluate("typeof strideRankVerifiedAccessory==='function'")
    assert held==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    print(json.dumps({'oldProgrammeIntact':True}),flush=True)
   day=i//freq*7+offsets[i%freq]
