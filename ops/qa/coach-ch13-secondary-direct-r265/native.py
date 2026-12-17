@@ -274,7 +274,7 @@ with sync_playwright() as p:
    assert after['done']==old['done']+1 and len(json.loads(after['history']))==len(json.loads(old['history']))+1,(old,after)
    assert after['id']==old['id'] and after['days']==before['days'] and after['layout']==before['layout']
    if expected=='lowerFocus' and variant=='glutesarms3':
-    log=page.evaluate('d.history[0]?.logs?.filter(z=>[\'curl\',\'tri\'].includes(z.k)).map(z=>z.k)||[]')
+    log=page.evaluate('d.history.at(-1)?.logs?.filter(z=>[\'curl\',\'tri\'].includes(z.k)).map(z=>z.k)||[]')
     if os.environ.get('ARMS_UI')=='yes' and week>0:assert set(log)=={'curl','tri'},log
    total+=1
    attempted.append({'week':week+1,'day':day,'warning':nonblock,'room':margin,**report})
