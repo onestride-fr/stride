@@ -6510,10 +6510,10 @@ function strideHomePullCoverageNotice(plan){
   'Indique seulement le matériel dont tu disposes déjà, ou garde cette séance et prévois le dos dans un lieu équipé.';
 }
 function strideHomePullCoverageMarkup(spec,showNotice=false){
- const note=(spec?.warnings||[]).find(w=>w.startsWith('Pas de tirage compatible')&&w.includes('matériel déclaré'));
+ const note=(spec?.warnings||[]).find(w=>w.startsWith('Pas de tirage compatible'));
  if(!note||!strideAtHome()||strideJunior())return '';
  return (showNotice?'<p data-stride-home-pull-gap>'+esc(note)+'</p>':'')+
-  btn('Vérifier mon matériel Maison',"this.closest('dialog').close();strideEquipmentDialog()");
+  (note.includes('matériel déclaré')?btn('Vérifier mon matériel Maison',"this.closest('dialog').close();strideEquipmentDialog()"):'');
 }
 function strideHomeMuscleRolePool(role,candidates){
  if(!role||role.region==='recovery')return candidates;
@@ -6714,7 +6714,7 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
    name:classic.name+' · vidéo en complément'};
  }
  if(junior)warnings.push('Bouge à ton rythme, avec un adulte disponible. Arrête en cas de douleur ou de malaise.');
- let homeCompatible=false,homeEmphasis=null,homeHikingWalk=false,homeStrengthLimited=false,homeRegionalShort=false;
+ let homeCompatible=false,homeEmphasis=null,homeHikingWalk=false,homeStrengthLimited=false;
  let add=(k,n,sets=1,reps='',v=null)=>{if(n<=0||n>remaining+1e-7||plan.includes(k)||!safeAvailable(k))return false;plan.push(k);details[k]={sets,rest:sets>1?60:0,reps,minutes:n,intensity:junior?'Allure confortable, possibilité de parler.':'Mouvement contrôlé, sans douleur.'};remaining-=n;if(v)videoMeta[k]={...v};return true};
  const plannedHomeRole=strideHomeMuscleRole(p,p.completed,mode);
  const homeRole=chooseTraining&&plannedHomeRole?.lowerPair&&plannedHomeRole.region==='recovery'?
@@ -6886,7 +6886,6 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
    add('dblateral',cost,maxDose,reps);
  }
  if(longSplit&&mainMinutes<=target/2&&!tired&&readinessState(now).factor===1&&plan.some(isWork)){
-  homeRegionalShort=true;
   const work=Object.entries(details).reduce((n,[k,x])=>n+(isWork(k)?x.minutes:0),0);
   warnings.push('Travail principal estimé : '+Math.round(work)+' min sur '+target+' min disponibles. Tu peux conserver cette séance, ajuster la durée ou actualiser le matériel dont tu disposes. Le Coach ne répète pas les mêmes séries pour remplir le temps.');
  }
