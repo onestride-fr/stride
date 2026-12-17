@@ -41,7 +41,7 @@ setup="""([kind,turn])=>{
  const alt=Object.keys(E).find(x=>x!==k&&strideEquivalentFormat(k,x));
  const logs=()=>Array.from({length:dose.sets},(_,i)=>({k,gym:'QA',kg:20,reps:Number(String(dose.reps).match(/\\d+/)?.[0]||8),setNumber:i+1,status:'complete',feel:'easy'}));
  const h={gym:'QA',start:now-5*day,end:now-5*day+3600000,programId:p.id,logs:logs(),
-  feedback:{difficulty:'normal',fatigue:'normal'},originalPlan:[k],originalPrescription:{[k]:{...dose}},skipEvents:[],skips:[]};
+  feedback:{difficulty:'normal',fatigue:'medium'},originalPlan:[k],originalPrescription:{[k]:{...dose}},skipEvents:[],skips:[]};
  if(kind==='other'){h.gym='Other';h.logs.forEach(z=>z.gym='Other')}
  if(kind==='partial')h.logs[0].status='partial';
  if(kind==='once')h.once={profile:'Ponctuel'};
@@ -98,7 +98,15 @@ with sync_playwright() as pw:
     dlg=p.locator('#strideUpcomingSession[open]');dlg.wait_for()
     got=read(p,'#strideUpcomingSession [data-stride-history-source]')
     if arm=='stock':assert not got[0],(kind,got)
-    elif not kind.startswith('assistance'):assert got[0]==expected,(kind,got)
+    elif not kind.startswith('assistance'):
+     # Two consistent passages may legitimately alter the actual next dose.
+     # The note must describe that difference instead of suggesting equivalence.
+     projected=p.evaluate("""()=>{const p=d.program,t=strideRouteTarget(),s=strideRouteProgramAt(p,p.completed,t);
+      const n=strideQaOrdinaryChoice(s,t,p), spec=n?strideRouteOrdered(n,strideRouteProgramKey(p,t),strideRouteFull(n)):s;
+      const lead=spec.plan.find(k=>spec.details[k]?.doubleProgressionPriority)||spec.plan.find(k=>!isTimed(k)&&strideCompound(k));
+      return {lead,dose:spec.details[lead]}}""")
+     shift=kind=='multiple' and projected['lead']==seed['lead'] and any(projected['dose'][field]!=seed['dose'][field] for field in ('sets','reps','rest'))
+     assert got[0]==('changed' if shift else expected),(turn,kind,got,projected,seed)
     plan=dlg.locator('.stride-route-preview-row').all_inner_texts()
     cue=dlg.locator('[data-stride-progression] p').all_inner_texts()
     assert before==snapshot(p),(kind,'preview mutation')

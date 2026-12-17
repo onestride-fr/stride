@@ -5,13 +5,16 @@ function strideHistoryProvenance(p,k,dose,now=Date.now()){
     isTimed(k)||strideTimedSeries(k)||!strideResistanceGuidanceSafe(k,now)||
     !exercisePresent(k)||d.strideGymConfirmed!==true)return null;
  const a=d.active,gym=gymName(),assisted=['assistpull','assistdip'].includes(k);
+ const rows=value=>Array.isArray(value)?value:[];
+ const moved=h=>strideTechniqueWasSubstituted({...h,resumeEvents:rows(h.resumeEvents),skipEvents:rows(h.skipEvents)});
  if(a&&(a.programId!==p.id||a.gym!==gym||a.once||a.supplemental||a.isSharedWorkout||
-       !Array.isArray(a.originalPlan)||!a.originalPlan.includes(k)||strideTechniqueWasSubstituted(a,k)))return null;
+       !Array.isArray(a.originalPlan)||!a.originalPlan.includes(k)||moved(a)))return null;
  const topics=new Set(), sourceDays=new Set();
  const positive=z=>z&&z.status==='complete'&&Number.isInteger(z.reps)&&z.reps>0&&z.reps<=50&&
    Number.isFinite(z.kg)&&z.kg>=0&&!z.durationSeconds&&['easy','normal'].includes(z.feel);
  const doseRange=s=>String(s||'').trim().replace(/\s*[-–]\s*/g,'–').toLowerCase();
- for(const h of recordedSessions(true)){
+ for(const h of rows(d.history)){
+   if(!h||!Array.isArray(h.logs))continue;
    const when=h.end||h.start;
    if(!Number.isFinite(when)||when>now||when<now-28*86400000)continue;
    const logs=h.logs.filter(z=>z?.k===k);
@@ -22,14 +25,14 @@ function strideHistoryProvenance(p,k,dose,now=Date.now()){
      continue;
    }
    if(h.once||h.isSharedWorkout||h.supplemental){topics.add('outside');continue;}
-   if(h.strideBonusOutsideKeys?.includes(k)||!Array.isArray(h.originalPlan)||!h.originalPlan.includes(k)){
+   if(rows(h.strideBonusOutsideKeys).includes(k)||!Array.isArray(h.originalPlan)||!h.originalPlan.includes(k)){
      topics.add(Array.isArray(h.originalPlan)?'added':'unknown');continue;
    }
    if(!h.gym||logs.some(z=>!z.gym)){topics.add('unknown');continue;}
    if(h.gym!==gym||logs.some(z=>z.gym!==gym)){topics.add('other');continue;}
-   if(strideTechniqueWasSubstituted(h,k)){topics.add('substituted');continue;}
+   if(moved(h)){topics.add('substituted');continue;}
    if(h.partial||h.shortened||h.feedback?.stopReason||strideHistoryHealthSignal(h)||
-      h.skipEvents?.some(z=>z?.k===k)||h.skips?.includes(k)||
+      rows(h.skipEvents).some(z=>z?.k===k)||rows(h.skips).includes(k)||
       logs.some(z=>z.status==='partial'||z.feel==='pain')){topics.add('partial');continue;}
    if(assisted&&logs.some(z=>z.loadKind!=='assistance')||
       !assisted&&logs.some(z=>z.loadKind&&z.loadKind!=='load')){
@@ -51,8 +54,7 @@ function strideHistoryProvenance(p,k,dose,now=Date.now()){
       logs.some(z=>!Number.isInteger(z.setNumber)||z.setNumber<1||z.setNumber>prior.sets)){
      topics.add('partial');continue;
    }
-   if(!['easy','normal'].includes(h.feedback?.difficulty)||!h.feedback?.fatigue||
-      h.feedback.fatigue==='high'||!logs.every(positive)||!logs.every(z=>z.kg===logs[0].kg)){
+   if(!['easy','normal'].includes(h.feedback?.difficulty)||!['medium','low'].includes(h.feedback?.fatigue)||!logs.every(positive)||!logs.every(z=>z.kg===logs[0].kg)){
      topics.add('uncertain');continue;
    }
    sourceDays.add(localDay(when));
