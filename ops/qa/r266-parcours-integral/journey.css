@@ -1,0 +1,32 @@
+.ux266-journey{--ux-accent:var(--stride-highlight,#a8d1b3);max-width:680px;margin-inline:auto;display:grid;align-content:start;gap:8px;min-width:0}
+.ux266-journey [hidden],.ux266-preview [hidden],.ux266-offpage{display:none!important}
+.ux266-journey .journey-summary{margin:0;padding:10px 12px;min-width:0;border-color:color-mix(in srgb,var(--ux-accent) 25%,#333)}
+.ux266-journey .journey-summary h2{font-size:clamp(17px,5vw,25px);overflow-wrap:anywhere;line-height:1.15;margin:5px 0}
+.ux266-journey .journey-summary small{color:inherit;opacity:.76;letter-spacing:normal}
+.ux266-journey .journey-summary p{margin:4px 0}
+.ux266-journey .journey-summary progress{margin:4px 0}
+.ux266-tabs,.ux266-preview-toolbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.ux266-tabs button,.ux266-preview-toolbar button,.ux266-pager button{margin:0;min-height:44px;padding:4px 5px;font-size:.81rem;box-shadow:none}
+.ux266-tabs button[aria-pressed=true],.ux266-preview-toolbar button[aria-pressed=true]{border-color:var(--ux-accent);background:color-mix(in srgb,var(--ux-accent) 12%,transparent);color:inherit}
+.ux266-week-control{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.ux266-week-control select{margin:0;width:auto;min-width:0;max-width:70%;padding:5px;min-height:44px}
+.ux266-journey .journey-step,.ux266-preview .journey-step{min-height:44px;padding:5px;margin:3px 0;gap:7px;line-height:1.17}
+.ux266-journey .journey-step b,.ux266-preview .journey-step b{font-size:.84rem;overflow-wrap:anywhere}
+.ux266-journey .journey-step small,.ux266-preview .journey-step small{font-size:.72rem;line-height:1.15}
+.ux266-pager{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:4px;margin-top:3px}
+.ux266-pager button{font-size:1.2rem}
+.ux266-preview[open]{--ux-accent:var(--stride-highlight,#a8d1b3);width:min(calc(100vw - 16px),680px);padding:10px}
+.ux266-preview-note{min-height:65px;display:grid;align-items:center;padding:4px}
+.ux266-preview-note p{font-size:.87rem;line-height:1.3}
+.ux266-preview .journey-step .stride-media-thumb{max-height:43px}
+.ux266-order{display:grid;grid-template-columns:28px 28px;gap:2px}
+.ux266-order button{min-width:28px;min-height:38px;padding:1px;margin:0}
+.ux266-only-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.ux266-journal-exercise{text-align:left;margin:0;padding:4px 0;background:none;color:inherit;text-decoration:underline;border:0}
+@media (orientation:landscape) and (max-height:550px){
+ .ux266-journey{gap:4px}
+ .ux266-journey .journey-summary{padding:5px 10px}
+ .ux266-journey .routehead{margin-block:0}
+ .ux266-journey .ux266-week .journey-step{padding:3px 5px}
+ .ux266-preview[open]{padding:6px 10px}
+}
