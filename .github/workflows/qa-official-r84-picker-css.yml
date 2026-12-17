@@ -1,0 +1,57 @@
+name: QA only · Official r84 picker CSS
+on:
+  push:
+    branches: [qa/official-r84-picker-css]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch and verify exact public r84 UI snapshots
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/onestride-official-picker-{stock,qa}
+          cd /tmp/onestride-official-picker-stock
+          for f in index.html stride-session-ui.css stride-session-ui.r84.js sw.js VERSION BUILD_REVISION BUILD.txt; do curl -fsSL --retry 2 --max-time 25 "https://onestride.fr/$f" -o "$f" & done
+          wait
+          test "$(cat VERSION)" = 1.2.24
+          test "$(cat BUILD_REVISION)" = r84
+          test "$(cat BUILD.txt)" = 807ae0648d5354d0847ab6acbc5de8fda3dacfd0
+          sha256sum -c <<'S'
+          fc20a7d641371ab516fd2921f2186ac3d77903fd8e6a5a96b1709af0c4d6aee2  index.html
+          7a5347683e6dc11c7b529140f5e6a394fb8dff2035012449fe520e81657cfc87  stride-session-ui.css
+          06ffb74bb54ce9711e7c12055ed701460286c05cf40aa254e9d13446fe76d246  stride-session-ui.r84.js
+          66a628dba40a95640052e35613403e64131efcfc31fb9afd2b9307b3c1924f58  sw.js
+          S
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess, concurrent.futures
+          h=Path('index.html').read_text()
+          files=sorted(set(re.findall(r'(?:src|href)="\./([^"?#]+)(?:[^"]*)"',h)))
+          files=[f for f in files if f.endswith(('.js','.css','.mjs','.json','.png','.webp','.svg','.webmanifest')) and not Path(f).exists()]
+          def get(f):
+              Path(f).parent.mkdir(parents=True,exist_ok=True)
+              subprocess.run(['curl','-fsSL','--retry','1','--max-time','20','https://onestride.fr/'+f,'-o',f],check=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex: list(ex.map(get,files))
+          PY
+      - name: Apply checked CSS-only patch
+        run: |
+          python3 ops/qa/official-r84-picker/apply.py /tmp/onestride-official-picker-stock/stride-session-ui.css /tmp/onestride-official-picker-qa/stride-session-ui.css
+          echo "b92f6d46c66a8d14b3fa6452933be392e1e176cab961be34e57d73b4cb2bd664  /tmp/onestride-official-picker-qa/stride-session-ui.css" | sha256sum -c
+      - name: Chromium touch A/B with ephemeral profiles, no app backend
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          npx playwright install chromium
+          NODE_PATH="$PWD/node_modules" node ops/qa/official-r84-picker/native.cjs | tee /tmp/onestride-official-picker-qa/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r84-picker-css-ab
+          path: /tmp/onestride-official-picker-qa
+          if-no-files-found: warn
