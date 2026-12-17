@@ -68,6 +68,7 @@ with sync_playwright() as pw:
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.route('**/*',lambda r:r.continue_() if r.request.url.startswith('file:') else r.abort())
   page.clock.set_fixed_time(datetime(2026,3,25,17,tzinfo=timezone.utc));page.goto(demo)
+  page.add_script_tag(path=str(Path('demo2/backup-core.js').resolve()))
   page.add_script_tag(path=str(qa/'contract.js'));page.add_script_tag(path=str(qa/'rehearsal.js'))
   page.evaluate(setup,calendar)
   witness=page.evaluate('qaNative');assert all(witness.values()),witness
