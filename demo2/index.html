@@ -6623,7 +6623,7 @@ function strideHomeAthleteAdapt(p,role,plan,details,target,room,now){
  }
  const baseKeys=role.region==='lower'?['glutebridge','strideSquat','kbgoblet','kbdead']:['strideWallPush','dbpress','dbrow','trxrow','trxpress'];
  const focus=goalMuscles[role.focus]||[];
- for(const k of [...baseKeys].sort((a,b)=>Number(focus.includes(muscleFor(b)))-Number(focus.includes(muscleFor(a)))) {
+ for(const k of [...baseKeys].sort((a,b)=>Number(focus.includes(muscleFor(b)))-Number(focus.includes(muscleFor(a))))) {
   const dose=details[k];if(!dose||!safeAvailable(k))continue;
   const loaded=['dbpress','dbrow','kbgoblet','kbdead'].includes(k);
   const proof=strideHomeAthleteSamples(p,k,dose,now,loaded);
