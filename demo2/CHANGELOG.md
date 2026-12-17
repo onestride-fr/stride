@@ -4,6 +4,11 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.213
+- Accueil : Mon programme présente ses objectifs, son rythme et sa répartition.
+- Parcours : prochaine action, itinéraire en cours et progression compacte ; détail des semaines toujours accessible.
+- Activité extérieure distinguée des séances OneStride ; aucune modification des programmes et de l’historique.
+
 ## V1.0.212
 
 - Coach Salle : calendrier de 4 à 6 jours avec première séance active, conservation des programmes déjà engagés et priorité secondaire sur les créneaux courts lorsqu’elle est réalisable.
