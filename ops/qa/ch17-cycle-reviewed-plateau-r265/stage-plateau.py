@@ -53,13 +53,15 @@ function strideCyclePlateauReviewChoice(info){
   '<details data-stride-plateau-keep><summary>Je voulais garder mon repère</summary><p>Tu peux continuer ainsi. Aucun objectif, réglage ou exercice n’est modifié.</p></details></section>';
 }
 function strideCycleEvidenceMarkup(metrics,p){""")
+change(" if(!relevant.length)return '<p>Pas encore assez de séances comparables pour juger l’évolution des performances.</p>';\n","")
 change(" const plateau=names('plateau'),fatigue=names('fatigue');", """ const pool=strideCycleReviewPlateauPool(p), strict=pool.map(k=>strideCycleReviewedPlateau(p,k,Date.now(),gymName())).find(Boolean);
  const plateau=names('plateau'),fatigue=names('fatigue');
  if(pool.length){
   const witnessedFatigue=fatigue.length?'<p>Difficulté répétée sur : '+esc(fatigue.join(' · '))+'.</p>':'';
   return witnessedFatigue+(strict?strideCyclePlateauReviewChoice(strict):
    '<p>Aucun repère suffisamment comparable pour proposer un changement lié à une stagnation.</p>');
- }""")
+ }
+ if(!relevant.length)return '<p>Pas encore assez de séances comparables pour juger l’évolution des performances.</p>';""")
 change("+strideCycleEvidenceMarkup(metrics)+"," +strideCycleEvidenceMarkup(metrics,p)+")
 p.write_bytes(s.encode())
 print(sha256(p.read_bytes()).hexdigest())
