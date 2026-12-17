@@ -39,6 +39,14 @@ with sync_playwright() as w:
  assert day(1)==5
  page.reload(wait_until='domcontentloaded');page.evaluate("show('journey')")
  assert day(1)==5
+ page.add_script_tag(path=str(Path('demo2/backup-core.js').resolve()))
+ assert page.evaluate("""()=>{
+  const override=JSON.parse(localStorage.getItem(strideOccurrenceStore)).rows[0];
+  const saved=StrideBackupCore.snapshot(profiles.items[profiles.current],Date.now());
+  const restored=StrideBackupCore.restore(saved);
+  return !!override&&override.from===4&&override.to===5&&!!restored.data.program&&
+    !JSON.stringify(saved).includes(override.shape)&&!Object.hasOwn(restored.data.program,'strideOccurrenceExceptions');
+ }""")
  # The old agenda can read the original training and keeps its recurring day.
  old=c.new_page();old.clock.set_fixed_time(datetime(2026,1,5,18,tzinfo=timezone.utc));old.goto(url+'qa-old-agenda.html',wait_until='domcontentloaded');old.evaluate("show('journey')")
  assert old.locator('[data-par-slot="1"]').evaluate("n=>Number(n.closest('[data-par-day]').dataset.parDay)")==4
@@ -51,12 +59,10 @@ with sync_playwright() as w:
  other.get_by_role('button',name='Rétablir le jour habituel',exact=True).click()
  other.wait_for_function("document.querySelector('[data-par-slot=\"1\"]')?.closest('[data-par-day]')?.dataset.parDay==='4'")
  page.get_by_role('button',name='Enregistrer ce déplacement',exact=True).click()
- assert 'Rien' in page.get_by_role('status').last.inner_text()
+ page.get_by_text('La semaine a changé. Rien n’a été enregistré.',exact=True).wait_for()
  page.get_by_role('button',name='Annuler',exact=True).click()
  page.reload(wait_until='domcontentloaded');page.evaluate("show('journey')")
  other.close()
- page.add_script_tag(path=str(Path('demo2/backup-core.js').resolve()))
- assert page.evaluate("""()=>!JSON.stringify(StrideBackupCore.snapshot(profiles.items[profiles.current],Date.now())).includes('strideOccurrenceStore')""")
  page.wait_for_function("document.querySelector('[data-par-slot=\"1\"]')?.closest('[data-par-day]')?.dataset.parDay==='4'")
  assert page.evaluate("JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])")==frozen
  print(json.dumps({'move':'Thursday to Friday same week','nextWeek':'Thursday','restore':'Thursday','recurrence':plan(),'coreUnchanged':True,'oldReaderKeepsRecurringDay':True,'rejectedStaleTab':True,'backupDoesNotPromiseOverlay':True}))
