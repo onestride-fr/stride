@@ -1,0 +1,49 @@
+name: Audit native eligible fundamental movement variants
+on:
+  push:
+    branches: [qa/ch15-catalogue-admission-r265]
+    paths: ['.github/workflows/qa-ch15-catalogue-admission-r265.yml','ops/qa/ch15-catalogue-admission-r265/**.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        profile:
+          - 'balanced 2 confirmed 60 4 advanced familiar gym'
+          - 'balanced 2 confirmed 55 3 regular new gym'
+          - 'chest 2 presumed 45 3 regular new gym'
+          - 'glutes 2 absent 45 3 beginner new gym'
+          - 'balanced 2 confirmed 50 3 advanced familiar home'
+          - 'chest 2 absent 35 3 beginner new home'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          cp demo2/index.html /tmp/catalogue-stock-exact.html
+          cp demo2/sw.js /tmp/catalogue-stock-sw.js
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          mv /tmp/catalogue-stock-exact.html demo2/index.html
+          mv /tmp/catalogue-stock-sw.js demo2/sw.js
+          python3 -m venv /tmp/qa-venv
+          /tmp/qa-venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          read -r focus weeks material minutes frequency level experience venue <<< "$PROFILE"
+          /tmp/qa-venv/bin/python ops/qa/ch15-catalogue-admission-r265/audit.py demo2 "$focus" 0 "$weeks" "$material" "$minutes" "$frequency" "" "$level" "$experience" "$venue" > /tmp/matrix.log || { tail -c 14000 /tmp/matrix.log; exit 1; }
+          python3 ops/qa/ch15-catalogue-admission-r265/report.py /tmp/matrix.log
+        env:
+          PROFILE: ${{ matrix.profile }}
+  safeguards:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs" || exit 1; done
