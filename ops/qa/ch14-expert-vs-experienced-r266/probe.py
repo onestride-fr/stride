@@ -26,9 +26,16 @@ def arm(page,url,case):
  }""",case)
  page.get_by_role('button',name='Objectifs',exact=False).first.click()
  dlg=page.locator('#goaldialog[open]');dlg.locator('#focus').select_option('muscle' if case=='hypertrophy' else 'strength')
- dlg.locator('#preferredfreq').select_option('3')
+ dlg.locator('#goaltext').fill('Je peux suivre un programme en salle. Je peux m’entraîner uniquement lundi, mercredi et vendredi.')
+ dlg.locator('#aibutton').click()
+ dlg.locator('[data-stride-days-draft]').get_by_role('button').click()
+ dlg.locator('#focus').select_option('muscle' if case=='hypertrophy' else 'strength')
+ assert dlg.locator('#preferredfreq').input_value()=='3'
  dlg.locator('#strideIntakeDuration').select_option('75')
- dlg.get_by_role('button',name='Enregistrer',exact=True).click();page.wait_for_function('!!d.program')
+ dlg.get_by_role('button',name='Enregistrer',exact=True).click()
+ try:page.wait_for_function('!!d.program')
+ except Exception:
+  print(page.locator('dialog[open]').all_text_contents(),flush=True);raise
  if page.locator('#programdialog[open]').count():page.locator('#programdialog[open]').get_by_role('button',name='Retour',exact=True).click()
  page.clock.set_fixed_time(now)
  p=page.evaluate("""scenario=>{
