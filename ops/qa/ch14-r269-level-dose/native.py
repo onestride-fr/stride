@@ -74,7 +74,7 @@ with sync_playwright() as pw:
      assert notes.is_visible() and 'trois' in notes.inner_text(),notes.inner_text()
     else:assert not notes.count(),(duration,level,form)
     assert state(page)==before
-    if marks and duration>=60:
+    if marks:
      dlg.evaluate('e=>e.close()')
      page.evaluate("localStorage.setItem(gymKey,JSON.stringify(gyms));show('home');save()")
      page.get_by_role('button',name='C’est parti',exact=False).first.click()
