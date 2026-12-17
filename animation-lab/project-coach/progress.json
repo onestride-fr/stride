@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17T18:27:50Z",
-  "demo": "1.0.213 r266",
+  "demo": "1.0.214 r267",
   "coach": "0.3.127",
   "rows": [
     {
@@ -83,7 +83,7 @@
       "title": "Bugs et cohérence des parcours",
       "percent": 74,
       "built": "Le programme Maison classique ne répète plus la même liste lorsque priorité et rappel musculaire demandent deux zones",
-      "live": "Démo 1.0.153 uniquement ; programme et journal conservés Officielle 1.2.24 r84 : redémarrage exercice/séance, annulation et ajouts volontaires sur le périmètre de la parité des séances ; moteur sportif inchangé. Démo 1.0.213 r266 en ligne : Parcours (prochaine séance et progression) et Mon programme (feuille de route) séparés. Seule cette navigation de consultation est livrée ; pas de migration, pas de changement du moteur Coach.",
+      "live": "Démo 1.0.153 uniquement ; programme et journal conservés Officielle 1.2.24 r84 : redémarrage exercice/séance, annulation et ajouts volontaires sur le périmètre de la parité des séances ; moteur sportif inchangé. Démo 1.0.214 r267 en ligne : parcours modernisé, feuille de route du programme, retours du Journal à leur écran d’origine et fiche exercice commune. Pas de migration ni changement du moteur Coach.",
       "tests": "Objectifs, Parcours, vrai lancement, reprise, récupération passée sans crédit ; non-régression sur r237 : après mise à jour du cache, une séance déjà commencée se reprend hors ligne sans perdre les séries puis se clôture une seule fois dans Chromium.",
       "next": "Tester plus de transitions sur appareils physiques et en mode mixte Vérifier la remise à zéro exercice/séance puis annulation du départ (r258).",
       "owner": "GPT et José · parité des séances",
@@ -237,7 +237,7 @@
       "tests": "Branche `coach/advanced-techniques-cloud-ch16`, commit `121894ca` : 27 parcours Chromium rapportés depuis les écrans de création, dont les six techniques dans les quatre contextes Salle/Maison, programme/ponctuel. Deux remplacements et un témoin sans biset. Dossier et traces vérifiés sur GitHub, revue indépendante en attente.",
       "next": "Rejouer les tests en revue indépendante. Éprouver le changement réel de service worker, les sauvegardes venant d’un ancien lecteur et la reprise sur téléphone.",
       "owner": "Codex 1 · Techniques avancées",
-      "inProgress": "Codex 1 Cloud : prototype de sauvegarde isolé livré, pas raccordé au lecteur commun. GPT doit valider le contrat commun avec Personnalisation avant activation.",
+      "inProgress": "Codex 1 Cloud : prototype de sauvegarde isolé livré, pas raccordé au lecteur commun. GPT doit valider le contrat commun avec Personnalisation avant activation. Gardes d’écriture et lecteur contrôlés en branches QA ; aucun raccordement produit admis pour Techniques avancées ni Personnalisation. Pas de reprise Codex démontrée après la limitation ni nouvelle activation.",
       "validation": "Estimation 84 % inchangée. Codex 1 Cloud, candidat 121894ca : correction de sauvegarde et 27 parcours Chromium livrés sur GitHub. Pas de validation GPT du nouveau candidat, pas d’activation publique. Dossier aa6dc3ba : 24 changements réels de service worker en Chromium. Sur des profils fictifs, un ancien onglet peut effacer une série ou la clôture du Journal, ou rétablir une série après un redémarrage. Pas de test sur téléphone réel. Aucune intégration. Prototype b78ebd80 : en Chromium isolé, B1 à 6 kg, zéro série ressuscitée après redémarrage, trois entrées du Journal conservées sans doublon. Annulation IndexedDB réelle ; refus de quota simulé. Le blocage reste ouvert sur le produit.",
       "demoStatus": "Non activé.",
       "officialStatus": "Non activé.",
@@ -372,8 +372,8 @@
       "tests": "Grilles représentatives ; cas contrastés du prototype non intégré",
       "next": "Étendre aux combinaisons métier, fréquence, durée, intensité, assistance et expérience muscu",
       "owner": "José · Pilotage du chapitre",
-      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
-      "validation": "Grilles représentatives ; cas contrastés du prototype non intégré",
+      "inProgress": "Deux cas de reprise à 35 jours ajoutés à la recette du stock r267, aucune modification produit.",
+      "validation": "Grilles représentatives ; cas contrastés du prototype non intégré Deux recettes Chromium Salle sur le stock r267 : reprise après 35 jours pour un profil expérimenté à 4 jours (6 clôtures) et un sportif novice en musculation à 6 jours (8 clôtures). Repères comparables et rechargement avec Journal sans doublon. Preuves de ces deux recettes relues par GPT le 17 décembre à 22 h 32, sans validation du chapitre. Ni changement moteur ou intégration, ni second cycle, cache hors ligne ou iPhone vérifiés. Recette GitHub 50156672777.",
       "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
       "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
       "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
@@ -533,12 +533,12 @@
       "title": "Déploiement réel",
       "percent": 90,
       "built": "Coach publié exclusivement sur la Démo, avec contrôle du build public ; préparation locale séparée avant tout feu vert pour l’Officielle",
-      "live": "Démo 1.0.212 r265 : premier lot Salle des chapitres 13, 14, 15 et 17. Officielle 1.2.24 r84 : parité de séance seulement, moteur sportif inchangé. Démo 1.0.213 r266 en ligne : Parcours (prochaine séance et progression) et Mon programme (feuille de route) séparés. Seule cette navigation de consultation est livrée ; pas de migration, pas de changement du moteur Coach.",
+      "live": "Démo 1.0.212 r265 : premier lot Salle des chapitres 13, 14, 15 et 17. Officielle 1.2.24 r84 : parité de séance seulement, moteur sportif inchangé. Démo 1.0.214 r267 en ligne : parcours modernisé, feuille de route du programme, retours du Journal à leur écran d’origine et fiche exercice commune. Pas de migration ni changement du moteur Coach.",
       "tests": "Build public comparé au build testé ; parcours de lancement et contrôles de restauration rejoués dans Chromium. Démo r237 : huit suites CI, contrôle des fichiers publics et reprise hors ligne après mise à jour du cache r236 → r237, avec clôture unique dans Chromium. Démo r238 : 16 ressources publiques exactes, mise à jour du service worker et reprise de séance contrôlées dans Chromium. Démo r240 : déploiement public contrôlé ; la vérification avec profils fictifs dans Chromium ne remplace pas un essai sur téléphone réel. Démo r241 : publication Pages réussie et fichiers publics vérifiés ; test de reprise en Chromium sur profil fictif, pas sur téléphone réel.",
-      "next": "Valider sur téléphone réel. Toute publication Officielle nécessite une autorisation séparée.",
+      "next": "Corriger les deux réserves, rejouer les preuves puis refaire la revue GPT avant Démo. Toute publication Officielle nécessite une autorisation séparée.",
       "owner": "José · coordination ; GPT · intégration et revue",
-      "inProgress": "Consolider seulement les lots validés, chacun dans son édition.",
-      "validation": "Démo r265 : recette finale 49881888959 et publication Pages 49882389581 réussies. Officielle r84 : 49832344156. Démo r266 : fusion 72fb6dfa, Pages 50125128027 et version constatée dans le navigateur public ; aucune publication de l’Officielle.",
+      "inProgress": "Candidat Mon programme aea5e55f : deux volets, navigation et PWA testées en Chromium, non intégré. Revue GPT : HOLD sur la restitution du dernier ajustement et le comptage des séances historiques après changement de rythme. Ben a testé r267, pas ce candidat.",
+      "validation": "Démo r265 : recette finale 49881888959 et publication Pages 49882389581 réussies. Officielle r84 : 49832344156. Démo r266 : fusion 72fb6dfa, Pages 50125128027 et version constatée dans le navigateur public ; aucune publication de l’Officielle. r267 : publication Pages 50152687549. Candidat distinct : recette 50161077185, réserves 50162314478.",
       "demoStatus": "1.0.213 r266 en ligne : Parcours et Mon programme. Coach 0.3.127 inchangé par ce lot.",
       "officialStatus": "1.2.24 r84, parité des séances ; pas de transfert global du Coach.",
       "blocker": "Divergence des éditions ; transfert par lot et autorisation distincte."

@@ -322,7 +322,7 @@
           "id": "CH14-L5",
           "label": "Composition complète et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15/17 testée sur Force, Dos, matériel et cache hors ligne. La troisième série sur preuve comparable est un candidat distinct. Revue GPT et téléphone à faire.",
+          "evidence": "Composition CH14/15/17 testée sur Force, Dos, matériel et cache hors ligne. La troisième série sur preuve comparable est un candidat distinct. Revue GPT et téléphone à faire. Composition isolée bas du corps vérifiée sur 8 cas et PWA ; le lot complet et le téléphone restent à valider.",
           "url": "https://github.com/onestride-fr/stride/actions/runs/50100513335"
         }
       ]
@@ -361,7 +361,7 @@
           "id": "CH15-L5",
           "label": "Composition et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15/17 testée, preuves ciblées revues par GPT : repères, variantes compatibles, charges séparées. Pas d’intégration ni téléphone.",
+          "evidence": "Composition CH14/15/17 testée, preuves ciblées revues par GPT : repères, variantes compatibles, charges séparées. Pas d’intégration ni téléphone. Cas ischios/Leg Curl vérifiés en composition isolée ; pas en Démo.",
           "url": "https://github.com/onestride-fr/stride/actions/runs/50100931213"
         }
       ]
@@ -385,7 +385,7 @@
           "id": "CH16-L3",
           "label": "Stockage transactionnel et reprise",
           "status": "blocked",
-          "evidence": "Prototype a937f820 : anciens écrivains, révisions et commande favori vérifiés en QA. Raccordement produit / cloud encore bloqués.",
+          "evidence": "Prototype a937f820 : anciens écrivains, révisions et commande favori vérifiés en QA. Raccordement produit / cloud encore bloqués. Gardes d’écriture et lecteur contrôlés en branches QA ; aucun raccordement produit admis pour Techniques avancées ni Personnalisation. Pas de reprise Codex démontrée après la limitation ni nouvelle activation.",
           "url": "https://github.com/onestride-fr/stride/commit/a937f820e40fa582a717a949ceec66ffc25965ce"
         },
         {
@@ -447,8 +447,9 @@
         {
           "id": "CH18-L1",
           "label": "Repères par appareil/cycle et rôle",
-          "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "status": "delivered",
+          "evidence": "La provenance et la comparabilité sont documentées dans l’aperçu et le Guide sur candidat lecture seule ; 21 tests de logique + 38 comparaisons Chromium. Identifiant matériel et intégration non couverts.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50146427161"
         },
         {
           "id": "CH18-L2",
@@ -633,7 +634,8 @@
           "id": "CH25-L2",
           "label": "Combinaisons activité/expérience/matériel",
           "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "evidence": "Deux recettes Chromium Salle sur le stock r267 : reprise après 35 jours pour un profil expérimenté à 4 jours (6 clôtures) et un sportif novice en musculation à 6 jours (8 clôtures). Repères comparables et rechargement avec Journal sans doublon. Preuves de ces deux recettes relues par GPT le 17 décembre à 22 h 32, sans validation du chapitre. Ni changement moteur ou intégration, ni second cycle, cache hors ligne ou iPhone vérifiés.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50156672777"
         }
       ]
     },
@@ -843,14 +845,16 @@
         {
           "id": "CH36-L1",
           "label": "Déploiement Démo et contrôle public",
-          "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "status": "demo",
+          "evidence": "Démo 1.0.214 r267 publique : Parcours et Mon programme, moteur Coach inchangé. Candidat Mon programme aea5e55f : deux volets, navigation et PWA testées en Chromium, non intégré. Revue GPT : HOLD sur la restitution du dernier ajustement et le comptage des séances historiques après changement de rythme. Ben a testé r267, pas ce candidat.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50152687549"
         },
         {
           "id": "CH36-L2",
           "label": "Recette téléphone",
           "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "evidence": "Retours iPhone sur la r267 publique reçus. Le nouveau candidat n’a pas été testé sur téléphone physique.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50162314478"
         },
         {
           "id": "CH36-L3",
