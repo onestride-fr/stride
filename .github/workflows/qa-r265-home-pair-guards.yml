@@ -15,10 +15,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
-          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/c5142c5a9d98d995f46f7ea7c943b513bf93d33d/demo2/index.html" -o demo2/index.html
-          test "$(git hash-object demo2/index.html)" = 7daa57121f4878b48b69570b1bcfc697b7a0123a
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/237c8432e191db65fe5b94cb0ab6d8e340820ec0/demo2/index.html" -o demo2/index.html
+          test "$(git hash-object demo2/index.html)" = 6014de65486d6b8f77bd7cbfab9880c61b565893
           sha256sum demo2/index.html
           for n in coach-home-muscle-roles coach-home-forecast coach-home-mixed-role coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = 7d939e25e8923b84b02cde5e400ec5fa659b0cc27daf1f1b9b3ceb3eb95b9267
+          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = 40c0818c1924626b1d385a36d182fb7f0c5a83584faa08a72b9ad0fff4d445dc
           sha256sum demo2/index.html
