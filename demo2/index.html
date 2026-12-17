@@ -2868,22 +2868,31 @@ function strideSeriesMinutes(n,rest,reps){
  return Math.ceil(1.5+n*(workSeconds+rest)/60);
 }
 const strideStrengthPhaseAnchors=new Set(['press','row','leg','lat','cablelatbar','hip']);
-function strideStrengthCycleDoseMatches(h,p,k,range){
- if(!h||!p?.id||h.programId!==p.id||!Number.isFinite(p.started)||p.started<=0)return false;
+function strideStrengthCycleDoseMatches(h,p,k,range,rest){
+ if(!h||!p?.id||h.programId!==p.id||!Number.isFinite(p.started)||p.started<=0||
+    h.closureKind!=='finished'||!Array.isArray(h.originalPlan)||!h.originalPlan.includes(k)||
+    strideTechniqueWasSubstituted(h,k))return false;
  const at=h.end||h.start,dose=h.originalPrescription?.[k];
- return Number.isFinite(at)&&at>=p.started&&!!dose&&dose.sets===3&&
+ const since=Math.max(p.started,Number(p.strideVolumeGoalChangedAt)||0);
+ return Number.isFinite(at)&&at>=since&&!!dose&&dose.sets===3&&Number.isInteger(rest)&&dose.rest===rest&&
   String(dose.reps||'').trim().replace(/\s*[-–]\s*/g,'–')===range;
 }
 
-function strideStrengthPhaseCandidate(p,k,now,opts){
+function strideStrengthPhaseCandidate(p,k,now,opts,rest){
  if(opts.home||!opts.strength||p.focus!=='strength'||p.onceKind||p.trial||p.frequency<2||
     d.level!=='advanced'||strideJunior()||strideAtHome()||!strideStrengthPhaseAnchors.has(k)||
+    d.strideGymConfirmed!==true||!exercisePresent(k)||!safeAvailable(k)||
     cyclePhase(p).phase!=='progress'||opts.factor!==1||opts.protectRecent||opts.chooseTraining||
     hardFatigue(now)||readinessState(now).factor!==1||externalExposure(now).hard||eventContext(p,now).stage!=='none')return '';
  const attempts=strideRecentAttemptDays(k,now);
  // Do not skip over a newer attempt from another cycle. It remains relevant
  // as a reason not to progress, but never gives a green light for this block.
- if(attempts.length===2&&attempts.every(({h})=>strideStrengthCycleDoseMatches(h,p,k,'6–8'))&&
+ const day=86400000,dates=attempts.map(({h})=>h.end||h.start);
+ // A longer rest, a changed anchor or isolated performances do not prove
+ // this heavier range. Keep the same movement and ordinary work in that case.
+ if(attempts.length===2&&dates[1]>dates[0]&&dates[1]-dates[0]<=14*day&&now-dates[1]<=14*day&&
+    attempts.every(({h,logs})=>strideStrengthCycleDoseMatches(h,p,k,'6–8',rest)&&
+      logs.every((z,i)=>z.setNumber===i+1&&z.loadKind!=='assistance'))&&
     strideProgressionDecision(k,{sets:3,reps:'6–8'},now).state==='load')return 'start';
  const recent=attempts.at(-1);
  const venue=gymName(),h=recent?.h;
@@ -2891,9 +2900,10 @@ function strideStrengthPhaseCandidate(p,k,now,opts){
  // continuation, not if a later record merely omitted all sets.
  if(!h||recent.interrupted||recent.hard||h.programId!==p.id||(h.end||h.start)<now-21*86400000||h.gym!==venue||
     !['normal','easy'].includes(h.feedback?.difficulty)||
-    !['start','continue'].includes(h.originalPrescription?.[k]?.strengthPhase)||!strideStrengthCycleDoseMatches(h,p,k,'5–7'))return '';
+    !['start','continue'].includes(h.originalPrescription?.[k]?.strengthPhase)||!strideStrengthCycleDoseMatches(h,p,k,'5–7',rest))return '';
  const logs=recent.logs;
- return logs.length===3&&logs.every(z=>z.status==='complete'&&(z.gym||h.gym)===venue&&Number.isInteger(z.reps)&&z.reps>=5&&z.reps<=7&&
+ return logs.length===3&&logs.every((z,i)=>z.setNumber===i+1&&z.loadKind!=='assistance'&&!z.durationSeconds&&
+  z.status==='complete'&&(z.gym||h.gym)===venue&&Number.isInteger(z.reps)&&z.reps>=5&&z.reps<=7&&
   Number.isFinite(z.kg)&&z.kg===logs[0].kg&&z.kg>0&&['normal','easy'].includes(z.feel))?'continue':'';
 }
 // Pilot for synthetic comparisons only until the preference UI and the
@@ -3274,7 +3284,7 @@ function strideSeriesBudget(p,pool,now,opts={}){
   check.rows=rows.map(({k,n,optional,reps,rest})=>({k,n,optional,reps,rest}));
   check.budget=budget;
  }
- const stage=anchor?strideStrengthPhaseCandidate(p,anchor.k,now,opts):'',selected=stage?anchor.k:null;
+ const stage=anchor?strideStrengthPhaseCandidate(p,anchor.k,now,opts,anchor.rest):'',selected=stage?anchor.k:null;
  const choice=strideForceLabPick(p,rows,now,opts,budget);
  // Never displace the existing progression of a different movement.
  const pilot=choice&&(!selected||choice.k===selected)?choice:null;
