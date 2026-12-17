@@ -5,7 +5,9 @@ a,b=load('before'),load('after')
 assert a and len(a)==len(b)
 if f=='pull-empty':
  assert a==b,(a,b)
- print(json.dumps({'emptySurfaceExactlyStock':True,'capturedStates':len(a)}))
+ assert all('back' not in x.get('coverage',{}).values() for x in b),b
+ upper=[x for x in b if x.get('kind','').startswith('upper')]
+ print(json.dumps({'emptySurfaceExactlyStock':True,'capturedStates':len(a),'upperFallback':[{'plan':x.get('plan'),'warnings':x.get('warnings'),'noLaunch':x.get('noLaunch',False)} for x in upper]}))
  raise SystemExit(0)
 freq={'pull-four':4,'pull-five':5,'pull-six':6}[f]
 assert len(a)==2*freq,(freq,len(a))

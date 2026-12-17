@@ -72,7 +72,7 @@ with sync_playwright() as p:
    inv.present=inv.present.filter(k=>!['lowrow','dbrow','row','highrow'].includes(k));
    if(!['pull-presumed','pull-empty'].includes(variant))inv.present.push('highrow');
    if(variant==='pull-empty'){
-    inv.absent=['row','lowrow','highrow','dbrow','trxrow','lat','cablelatbar','assistpull','pullover','straightpull','rear','facepull'];
+    inv.absent=['row','lowrow','highrow','dbrow','trxrow','lat','cablelatbar','assistpull','pullover','straightpull','rear','facepull','cableone','eq_singlepulley','eq_handle'];
     inv.present=inv.present.filter(k=>!['eq_dumbbells','eq_bench',...inv.absent].includes(k));
    }
    if(variant==='pull-both-confirmed'||variant==='pull-old')inv.present.push('row');
