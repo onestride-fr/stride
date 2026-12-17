@@ -6661,6 +6661,87 @@ function strideParcoursTitle(name){
  return /^(?:Upper Body [AB]|Lower Body [AB]|Push|Pull) · /.test(title)?title.split(' · ',2):[title];
 }
 // A day is the native JS weekday (0 Sunday), slot is the existing zero-based programme ordinal.
+// Device-local calendar override: never changes prescription, queue or ordinary save/backup.
+const strideOccurrenceStore='onestride:r269:local-week-occurrence:v1';
+function strideOccurrenceContext(p,w){
+ const anchor=new Date(p?.started),zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+ const days=strideCheckedWeekdays(p?.strideWeekdays,p?.frequency);
+ if(p!==d.program||strideAtHome()||strideJunior()||p.trial||p.onceKind||p.closed||
+    p.stridePendingLayout||p.eventDate||d.eventDate||!p.id||!profiles.current||anchor.getDay()!==1||
+    !Number.isSafeInteger(w)||w<0||w>=p.weeks||days.length!==p.frequency)return null;
+ const shape=JSON.stringify([profiles.current,p.id,p.started,p.weeks,p.frequency,p.total,days,p.coachSplit||'',p.strideWeekStrategy||'',p.stridePriorityCalendarV1||null,p.focus,p.secondary||[],zone]);
+ const stamp=(day)=>{
+  const t=new Date(p.started);t.setHours(0,0,0,0);t.setDate(t.getDate()+w*7+(day+6)%7);return localDay(+t);
+ };
+ return {shape,key:JSON.stringify([profiles.current,p.id,w]),days:days.slice().sort((a,b)=>(a+6)%7-(b+6)%7),stamp};
+}
+function strideOccurrenceRead(){
+ try{const x=JSON.parse(localStorage.getItem(strideOccurrenceStore)||'null');
+  return x&&x.v===1&&Array.isArray(x.rows)&&x.rows.length<=40?x.rows:[];
+ }catch{return [];}
+}
+function strideOccurrenceChoices(p,w,i){
+ const c=strideOccurrenceContext(p,w);
+ if(!c||d.active||launchingSession||d.strideBackupRecovery||i<=p.completed||i<p.frequency*w||
+    i>=Math.min(p.total,p.frequency*(w+1))||stridePlannedRecovery(p,i)||
+    (d.history||[]).some(h=>h.programId===p.id&&h.sessionNumber===i+1))return [];
+ const k=i%p.frequency,day=c.days[k],off=x=>(x+6)%7,today=localDay(Date.now()),found=strideOccurrenceRead().find(x=>x.key===c.key&&x.shape===c.shape);
+ if(c.stamp(day)<=today||found&&found.slot!==i)return [];
+ // Do not move across another training or optional recovery occurrence.
+ return [1,2,3,4,5,6,0].filter(x=>!c.days.includes(x)&&c.stamp(x)>today&&
+  (k===0||off(x)>off(c.days[k-1]))&&(k===c.days.length-1||off(x)<off(c.days[k+1])));
+}
+function strideOccurrenceEntry(p,w){
+ const c=strideOccurrenceContext(p,w);if(!c)return null;
+ const item=strideOccurrenceRead().find(x=>x.key===c.key&&x.shape===c.shape);
+ if(!item||!Number.isSafeInteger(item.slot)||Math.floor(item.slot/p.frequency)!==w||
+   c.days[item.slot%p.frequency]!==item.from||!Number.isSafeInteger(item.to)||item.to<0||item.to>6||
+   c.days.includes(item.to)||stridePlannedRecovery(p,item.slot))return null;
+ const off=x=>(x+6)%7,k=item.slot%p.frequency;
+ return (k===0||off(item.to)>off(c.days[k-1]))&&(k===c.days.length-1||off(item.to)<off(c.days[k+1]))?item:null;
+}
+async function strideOccurrenceDialog(w,source){
+ const p=d.program,c=strideOccurrenceContext(p,w),week=source.closest('.os-par-week');
+ if(!c||!navigator.locks?.request||Number(week?.dataset.parSelected)!==w)return;
+ const existing=strideOccurrenceEntry(p,w);
+ const options=Array.from({length:p.frequency},(_,n)=>w*p.frequency+n).flatMap(i=>
+  strideOccurrenceChoices(p,w,i).map(day=>[i,day]));
+ if(!options.length)return;
+ const names=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+ const dlg=document.createElement('dialog');
+ dlg.innerHTML='<h2>Déplacer dans cette semaine</h2><p>Ce changement reste sur cet appareil et ne concerne que la semaine '+(w+1)+'. Les autres semaines et l’ordre des séances ne changent pas.</p><label>Nouveau jour <select></select></label><p role="status"></p><button type="button" data-occ-save>Enregistrer ce déplacement</button>'+(existing?'<button type="button" data-occ-reset>Rétablir le jour habituel</button>':'')+'<button type="button" data-occ-cancel>Annuler</button>';
+ const select=dlg.querySelector('select');
+ for(const [i,day] of options)select.append(new Option('Séance '+(i+1)+' → '+names[day],i+':'+day));
+ const revision=localStorage.getItem(strideOccurrenceStore);
+ const sig=()=>JSON.stringify([d.program?.id,d.program?.completed,!!d.active,d.history?.length,profiles.current,localStorage.getItem(profileKey)]);
+ const snapshot=sig();
+ let writing=false;
+ async function commit(reset){
+  if(writing)return;writing=true;
+  const [i,day]=select.value.split(':').map(Number),slot=reset?existing?.slot:i;
+  try{
+   const ok=await navigator.locks.request(strideOccurrenceStore,()=>{
+    if(!dlg.open||d.program!==p||!source.isConnected||Number(week.dataset.parSelected)!==w||sig()!==snapshot||
+       localStorage.getItem(strideOccurrenceStore)!==revision||strideOccurrenceContext(p,w)?.shape!==c.shape||
+       (reset?!strideOccurrenceChoices(p,w,slot).length:!strideOccurrenceChoices(p,w,i).includes(day)))return false;
+    const rows=strideOccurrenceRead().filter(x=>x.key!==c.key);
+    if(!reset)rows.push({key:c.key,shape:c.shape,slot:i,from:c.days[i%p.frequency],to:day});
+    if(rows.length>40)return false;
+    const serialized=JSON.stringify({v:1,rows});
+    localStorage.setItem(strideOccurrenceStore,serialized);
+    return localStorage.getItem(strideOccurrenceStore)===serialized;
+   });
+   if(ok){dlg.close();strideParcoursSwitch(w,true);}
+   else dlg.querySelector('[role=status]').textContent='La semaine a changé. Rien n’a été enregistré.';
+  }catch{if(dlg.isConnected)dlg.querySelector('[role=status]').textContent='L’enregistrement local n’a pas abouti.';}
+  finally{writing=false;}
+ }
+ dlg.querySelector('[data-occ-save]').onclick=()=>commit(false);
+ if(existing)dlg.querySelector('[data-occ-reset]').onclick=()=>commit(true);
+ dlg.querySelector('[data-occ-cancel]').onclick=()=>dlg.close();
+ dlg.addEventListener('close',()=>{dlg.remove();if(source.isConnected)source.focus({preventScroll:true});},{once:true});
+ document.body.append(dlg);dlg.showModal();
+}
 function strideParcoursAgendaSlots(p,w){
  const names=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
  const days=strideCheckedWeekdays(p.strideWeekdays,p.frequency);
@@ -6669,7 +6750,8 @@ function strideParcoursAgendaSlots(p,w){
  const slots=dated?days.slice().sort((x,y)=>(x-anchor+7)%7-(y-anchor+7)%7):[];
  return {dated,slots:names.map((name,i)=>{
   const day=(i+1)%7,index=slots.indexOf(day),slot=w*p.frequency+index;
-  return {day,name,slot:index>=0&&slot<p.total?slot:null};
+  const moved=strideOccurrenceEntry(p,w);
+  return {day,name,slot:moved?.to===day?moved.slot:moved?.from===day?null:index>=0&&slot<p.total?slot:null};
  })};
 }
 function strideParcoursWeekRows(p,a,h,w){
@@ -6701,13 +6783,16 @@ function strideParcoursSchedule(p,a,h,w){
  };
  return '<div class="os-par-week-head"><button type="button" data-par-prev aria-label="Semaine précédente" onclick="strideParcoursMove(-1)">‹</button><div><b data-par-heading></b><small data-par-pivot></small></div><button type="button" data-par-next aria-label="Semaine suivante" onclick="strideParcoursMove(1)">›</button></div>'+
   '<div class="os-par-rail" role="group" aria-label="Semaines du programme">'+Array.from({length:p.weeks},(_,i)=>button(i)).join('')+'</div>'+
-  '<p class="os-par-phase" data-par-phase></p><div data-stride-journey-week-rows aria-label="Agenda de la semaine">'+strideParcoursWeekRows(p,a,h,w)+'</div>';
+  '<button type="button" data-par-occurrence hidden onclick="strideOccurrenceDialog(Number(this.closest(\'.os-par-week\').dataset.parSelected),this)">Déplacer dans cette semaine</button><p class="os-par-phase" data-par-phase></p><div data-stride-journey-week-rows aria-label="Agenda de la semaine">'+strideParcoursWeekRows(p,a,h,w)+'</div>';
 }
 function strideParcoursSwitch(w,focus=false,record=-1){
  const root=app.querySelector('.os-par'),p=d.program,week=root?.querySelector('.os-par-week');
  if(!p||!week||!Number.isInteger(w)||w<0||w>=p.weeks)return;
  const current=strideParcoursWeek(p,d.active);
- week.dataset.parSelected=w;week.querySelector('[data-par-heading]').textContent='Semaine '+(w+1)+' / '+p.weeks;
+ week.dataset.parSelected=w;
+ let button=week.querySelector('[data-par-occurrence]');
+ if(button){button.hidden=!Array.from({length:p.frequency},(_,i)=>w*p.frequency+i).some(i=>strideOccurrenceChoices(p,w,i).length);}
+ week.querySelector('[data-par-heading]').textContent='Semaine '+(w+1)+' / '+p.weeks;
  week.querySelector('[data-par-pivot]').textContent=w===current?'Semaine actuelle':w<current?'Semaine précédente':'Semaine à venir';
  week.querySelector('[data-par-phase]').textContent=p.trial?'Essai':cyclePhase(p,w*p.frequency).label;
  week.querySelector('[data-par-prev]').disabled=w===0;week.querySelector('[data-par-next]').disabled=w===p.weeks-1;

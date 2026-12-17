@@ -1,0 +1,24 @@
+name: QA r269 local occurrence calendar
+on:
+  push:
+    branches: [qa/r269-calendar-occurrence-local]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          mkdir evidence
+          python3 -m pip install playwright==1.58.0
+          python3 ops/qa/r269-calendar-occurrence-local/browser.py | tee evidence/native.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r269-occurrence-local
+          path: evidence
