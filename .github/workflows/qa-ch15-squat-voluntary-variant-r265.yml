@@ -15,6 +15,8 @@ jobs:
         profile:
           - 'legs 3 upgrade 40 3 regular new home'
           - 'legs 3 absent 40 3 regular new home'
+          - 'legs 3 partial 40 3 regular new home'
+          - 'legs 3 restricted 40 3 regular new home'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -31,8 +33,15 @@ jobs:
           /tmp/qa-venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           read -r focus weeks material minutes frequency level experience venue <<< "$PROFILE"
-          /tmp/qa-venv/bin/python ops/qa/ch15-squat-voluntary-variant-r265/audit.py demo2 "$focus" 0 "$weeks" "$material" "$minutes" "$frequency" "" "$level" "$experience" "$venue" > /tmp/matrix.log || { tail -c 14000 /tmp/matrix.log; exit 1; }
-          grep '"peek"' /tmp/matrix.log
+          D=ops/qa/ch15-squat-voluntary-variant-r265
+          cp -a demo2 /tmp/goblet-candidate
+          python3 "$D/delta.py" /tmp/goblet-candidate/index.html
+          git hash-object /tmp/goblet-candidate/index.html
+          for arms in stock candidate; do
+            dir=demo2; test "$arms" != candidate || dir=/tmp/goblet-candidate
+            /tmp/qa-venv/bin/python "$D/audit.py" "$dir" "$focus" 0 "$weeks" "$material" "$minutes" "$frequency" "" "$level" "$experience" "$venue" > "/tmp/$arms.log" || { tail -c 14000 "/tmp/$arms.log"; exit 1; }
+          done
+          python3 "$D/compare.py" "$material"
         env:
           PROFILE: ${{ matrix.profile }}
   safeguards:

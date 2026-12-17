@@ -82,6 +82,7 @@ with sync_playwright() as p:
  def now_shift(ms):
   page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
  def complete():
+  cue=None
   for n in range(110):
    st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timer:d.active.cardioTimer?.end,kind:d.active.sessionKind,timed:!!document.querySelector('#strideCardioAction')})""")
    if st['i']>=st['n']:break
@@ -97,6 +98,12 @@ with sync_playwright() as p:
     page.locator('#strideCardioAction').click()
     continue
    kg=page.locator('#kg')
+   if st['k']=='kbgoblet' and page.evaluate('d.active.s===0'):
+    page.get_by_role('button',name='Guide',exact=False).first.click()
+    cue=page.locator('#techdialog[open] .techcoach p').first.inner_text()
+    page.get_by_role('button',name='Retour à la série').click()
+    assert int(float(kg.input_value() or 0))==4 if page.evaluate("d.history.some(h=>h.logs.some(z=>z.k==='kbgoblet'))") else int(float(kg.input_value() or 0))==0
+
    changed={'hammercurl','dblateral','cableflylow','cablebartri','seatedcalf','straightpull'}
    advanced=st['k'] in changed
    if advanced and page.evaluate('d.active.s===0'):
@@ -105,7 +112,7 @@ with sync_playwright() as p:
    if st['k']=='dbpress' and page.evaluate('d.active.s===0'): assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
    if st['k']=='kbdead' and page.evaluate('d.active.s===0'):
     assert kg.input_value() not in ('20','20.0'),kg.input_value()
-   kg.fill('0') if st['k']=='strideSquat' else kg.fill('10' if st['k']=='kbdead' else ('9' if st['k']=='dbpress' else ('12' if advanced else '20')))
+   kg.fill('0' if st['k']=='strideSquat' else '4') if st['k'] in ('strideSquat','kbgoblet') else kg.fill('10' if st['k']=='kbdead' else ('9' if st['k']=='dbpress' else ('12' if advanced else '20')))
    goal=page.evaluate("()=>{const a=d.active;return a.prescription[a.plan[a.i]].cycleTarget||null}")
    if goal and goal['action']=='reps' and goal['slot']==page.evaluate('d.active.s+1'):
     assert int(page.locator('#reps').input_value())==goal['target'],(goal,st)
@@ -120,11 +127,14 @@ with sync_playwright() as p:
   page.locator('button[onclick="finish()"]').click()
   page.get_by_role('button',name='Enregistrer mon bilan').click()
   page.wait_for_function('!d.active')
+  return cue
+ transitions=[]
  for i in range(weeks*frequency):
   day=i//frequency*7+([0,2,4] if frequency==3 else [0,1,3,5])[i%frequency]
   page.clock.set_fixed_time(t0+timedelta(days=day))
-  if i==4 and material in ('upgrade','partial'):
+  if i==4 and material in ('upgrade','partial','restricted'):
    page.evaluate("d.strideHomeGear.custom=[{type:'kettlebell',weights:[4]}];save()")
+   if material=="restricted": page.evaluate("d.movementRestrictions=['knee'];save()")
   before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
   page.evaluate("show('journey')")
   page.locator('button[onclick="strideUpcomingSession()"]').click()
@@ -165,7 +175,8 @@ with sync_playwright() as p:
    page.get_by_role('button',name='Reprendre →',exact=True).click()
    assert held==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
   archived=page.evaluate('JSON.stringify(d.history)')
-  complete()
+  cue=complete()
+  print(json.dumps({'cue':cue,'slot':i+1,'plan':seen['plan'],'details':seen['details']},ensure_ascii=False),flush=True)
   assert archived==page.evaluate('JSON.stringify(d.history.slice(0,-1))')
   assert page.evaluate("seed=>d.program.completed===d.history.length-seed && d.history.at(-1).closureKind==='finished'",seed_count)
   prior=page.evaluate("d.history.at(-1)")
