@@ -1,0 +1,16 @@
+name: QA only Pyrr motion contrast with anchor and non-moving control
+on:
+  push:
+    branches: [qa/lab-pyrr-chest-stack-guard]
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install pillow==11.3.0 numpy==2.2.6
+      - run: python qa-lab/pyrr-chest-stack-guard/measure-motion.py
