@@ -1,0 +1,39 @@
+name: CH15 lower-body family complement r266
+on:
+  push:
+    branches: [qa/ch15-lower-family-complement-r266]
+    paths: ['.github/workflows/qa-ch15-lower-family-complement-r266.yml','ops/qa/ch15-lower-family-complement-r266/**.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [lower-glute2, lower-legs3, lower-glute4, lower-legs4-free]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = e0c4583133787f910861fc69f2d048bf52c5aa9f
+          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = 9b88ca04cf7690087b44608cac244f7beef9d7808d743fbb253469a1ccb9ea73
+          python3 -m venv /tmp/qa
+          /tmp/qa/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          D=ops/qa/ch15-lower-family-complement-r266
+          /tmp/qa/bin/python "$D/native.py" demo2 "$CASE" 4 > /tmp/matrix.jsonl || { tail -c 9000 /tmp/matrix.jsonl; exit 1; }
+          python3 "$D/report.py" /tmp/matrix.jsonl
+  safeguards:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs" || exit 1; done
