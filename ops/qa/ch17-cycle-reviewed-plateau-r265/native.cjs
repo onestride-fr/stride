@@ -62,6 +62,36 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
    if(test==='plateau')assert(row.declaredStable,test+': '+row.html);
    console.error('BASELINE',test,row.declaredStable,row.html.slice(0,320));
   }
+  if(candidate){
+   assert.equal(row.offer,test==='plateau',test+': '+row.html);
+   if(test!=='maintenance-objective')assert(!row.declaredStable,test+': '+row.html);
+  }
+  if(test==='plateau'){
+   const unchanged=()=>page.evaluate(()=>JSON.stringify([d.program,d.history,d.active,d.focus,d.secondary]));
+   if(candidate){
+    const tryChoice=page.locator('[data-stride-plateau-try]');
+    const keepChoice=page.locator('[data-stride-plateau-keep]');
+    await tryChoice.locator('summary').click();
+    assert((await tryChoice.innerText()).includes('deux nouveaux passages'));
+    assert.equal(await unchanged(),row.profile);
+    await tryChoice.locator('summary').click();
+    await keepChoice.locator('summary').click();
+    assert((await keepChoice.innerText()).includes('Aucun objectif'));
+    assert.equal(await unchanged(),row.profile);
+    await keepChoice.locator('summary').click();
+   }
+   await page.getByRole('button',{name:'Actualiser ou confirmer mes objectifs',exact:false}).click();
+   await page.getByRole('button',{name:'Valider mes objectifs et voir le prochain programme',exact:false}).click();
+   await page.getByRole('button',{name:'Accepter mon programme',exact:false}).click();
+   const renewed=await page.evaluate(()=>({id:d.program.id,focus:d.program.focus,secondary:d.program.secondary,reps:JSON.stringify(d.history),active:!!d.active,
+     plan:strideRouteProgramAt(d.program,0,strideRouteTarget()).plan}));
+   assert.notEqual(renewed.id,'plateau-'+focus);
+   assert.equal(renewed.focus,focus);
+   assert.deepEqual(renewed.secondary,secondary);
+   assert.equal(renewed.reps,row.archive);
+   assert(!renewed.active&&renewed.plan.length);
+   row.planAfterRenewal=renewed.plan;
+  }
   out.push(row);
  }
  console.log(JSON.stringify({profile:[focus,secondary,station,weeks,level],out}));
