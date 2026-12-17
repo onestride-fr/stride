@@ -1,0 +1,35 @@
+name: QA CH17 r269 lower accessory rotation (no release)
+on:
+  push:
+    branches: [qa/coach-r269-ch17-lower-accessories]
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both review candidates from exact r269
+        run: |
+          set -euo pipefail
+          src=be390d5e9b5de5eb9afde8d5d1847ebf3c4be8bf
+          git fetch --no-tags --depth=1 origin "$src"
+          test "$(git rev-parse "$src:demo2/index.html")" = 75d914d4ab12dc503aa6dae0ebdcd792a6e6aab8
+          for arm in prior candidate; do
+            tmp="$RUNNER_TEMP/qa-ch17lower/$arm"
+            mkdir -p "$tmp"
+            git archive "$src" demo2 | tar -x -C "$tmp"
+            python ops/qa/ch17-r269-progression-portfolio/stage.py "$tmp/demo2/index.html"
+            if [ "$arm" = candidate ]; then python ops/qa/ch17-r269-lower-accessories/rotate.py "$tmp/demo2/index.html"; fi
+            python ops/build-stride-demo-catalogue.py "$tmp/demo2"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$tmp/demo2/sw.js"
+            sha256sum "$tmp/demo2/index.html"
+            for guard in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do
+              node "$tmp/demo2/tests/$guard.cjs"
+            done
+          done
+      - name: Native topology (actual r269 inventory and coach)
+        run: |
+          python -m pip install playwright
+          CHROME="$(command -v google-chrome)" python ops/qa/ch17-r269-lower-accessories/topology.py "$RUNNER_TEMP/qa-ch17lower/prior/demo2"
