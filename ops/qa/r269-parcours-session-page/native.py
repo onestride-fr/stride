@@ -47,8 +47,20 @@ def open_planned(p):
  assert dlg.locator('#osSheetTitle').evaluate("e=>getComputedStyle(e).fontSize")==fs
  assert dlg.locator('.ux266-preview-toolbar,[data-ux-order],.ux266-pager').count()==0 and dlg.get_by_role('button',name='Retour au parcours').count()==1
  return dlg,row
-def close_planned(d,row):
- d.get_by_role('button',name='Retour au parcours').tap();expect(d).to_have_count(0);expect(row).to_be_focused()
+def close_planned(d,row,cdp_page=None):
+ button=d.get_by_role('button',name='Retour au parcours')
+ if cdp_page:
+  p=cdp_page;box=button.bounding_box();x=int(box['x']+box['width']/2);y=int(box['y']+box['height']/2)
+  p.evaluate("""([x,y])=>{window.qaTap={hit:document.elementFromPoint(x,y)?.outerHTML?.slice(0,320),events:[]};for(const k of ['touchstart','touchend','pointerdown','pointerup','click'])document.addEventListener(k,e=>qaTap.events.push([k,e.target.tagName,e.target.className,e.defaultPrevented]),true)}""",[x,y])
+  cdp=p.context.new_cdp_session(p)
+  cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+  p.wait_for_timeout(40)
+  cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+  p.wait_for_timeout(100)
+  print('POST DRAG TAP',p.evaluate('JSON.stringify(qaTap)'),flush=True)
+  cdp.detach()
+ else: button.tap()
+ expect(d).to_have_count(0);expect(row).to_be_focused()
 def move_touch(p,first,last,outside=False):
  a=first.bounding_box();b=last.bounding_box()
  if outside:b={'x':0,'y':0,'width':2,'height':2}
@@ -96,7 +108,7 @@ with sync_playwright() as pw:
     assert p.evaluate('JSON.stringify([d.program,d.active,d.history])')==json.dumps(json.loads(before)[:3],ensure_ascii=False,separators=(',',':'))
     if width>height:
      p.wait_for_timeout(240) # New physical tap after the synthetic drag has fully released.
-    close_planned(dlg,row);dlg,row=open_planned(p)
+    close_planned(dlg,row,p if width>height else None);dlg,row=open_planned(p)
     expect(dlg.locator('[data-route-handle]').nth(1).locator('xpath=..').locator('.os-sheet-exercise b')).to_have_text(marker)
    close_planned(dlg,row)
    if n==10 and width==320:
