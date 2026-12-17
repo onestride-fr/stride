@@ -31,12 +31,22 @@ try:
    cx=br.new_context(viewport={'width':w,'height':h},service_workers='block',is_mobile=True,has_touch=True)
    cx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(uri+'/') else route.abort())
    p=cx.new_page()
+   fetched={}
+   p.on('response', lambda response: fetched.update({response.url:response.status}))
    p.goto(uri+'/',wait_until='domcontentloaded')
    p.evaluate('([k,v])=>localStorage.setItem(k,JSON.stringify(v))',[key,fixtures])
    for char,(_,status,sprite,w_img,h_img,opp,floor,seq) in files.items():
+    fetched.clear()
     p.goto(uri+'/animation-lab/?atelier=images',wait_until='domcontentloaded')
     expect(p.locator('#lab-tab-images')).to_have_attribute('aria-selected','true')
+    ver='1.92.332' if candidate else '1.92.331'
+    expect(p.locator('meta[name=application-version]')).to_have_attribute('content',ver)
+    expect(p.locator('#labVersion')).to_have_text('Lab V'+ver)
+    expected_suffix='1.92.332-solan-stepup-side-r4' if candidate else '1.92.331-sienna-stepup-side-r4'
     p.get_by_role('button',name='Choisir',exact=True).click()
+    for key_path in ('lab-shell.js','exercise-images/review.js'):
+     url=uri+'/animation-lab/'+key_path+'?v='+expected_suffix
+     assert fetched.get(url)==200,(url,fetched)
     p.locator('[data-pick=avatar]').select_option(char)
     p.locator('[data-pick=move]').select_option('stepup')
     p.get_by_role('button',name='Voir l’exercice',exact=True).click()
