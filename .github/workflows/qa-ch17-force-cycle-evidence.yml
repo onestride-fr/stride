@@ -1,0 +1,49 @@
+name: Coach 17 · continuité du conseil Force · QA
+on:
+  push:
+    branches: [coach/ch17-force-cycle-native-r265]
+    paths:
+      - 'ops/qa/force-cycle-evidence-r265/**'
+      - '.github/workflows/qa-ch17-force-cycle-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        weeks: [8, 12]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          git worktree add --detach /tmp/ch17-r265 aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          command -v google-chrome
+          sha256sum /tmp/ch17-r265/demo2/stride-coach-force.js demo2/stride-coach-force.js
+      - env:
+          WEEKS: ${{ matrix.weeks }}
+        run: |
+          set -o pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          bench=ops/qa/force-cycle-evidence-r265/browser.cjs
+          node "$bench" /tmp/ch17-r265/demo2 "$WEEKS" stock | tee /tmp/ch17-stock.json
+          node "$bench" demo2 "$WEEKS" candidate | tee /tmp/ch17-candidate.json
+          node - <<'NODE'
+          const a=require('/tmp/ch17-stock.json'), b=require('/tmp/ch17-candidate.json'), s=require('node:assert/strict');
+          const normalized=r=>r.scope.map(({cue,...rest})=>rest);
+          s.deepEqual(normalized(a),normalized(b),'La prescription doit rester strictement égale');
+          s.deepEqual(a.launch,b.launch,'Le parcours courant ne doit pas changer');
+          console.log(JSON.stringify({scenarios:a.scope.length,withCueStock:a.scope.filter(x=>x.cue).length,withCueCandidate:b.scope.filter(x=>x.cue).length,unchangedPrescription:a.scope.length,unchangedLaunch:true}));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: force-conseil-${{ matrix.weeks }}
+          path: /tmp/ch17-*.json
