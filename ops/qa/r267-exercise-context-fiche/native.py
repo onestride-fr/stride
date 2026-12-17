@@ -26,7 +26,8 @@ def exercise(p,row,w,h,state,label=None,exercise_key=''):
  else:expect(context).to_have_count(0)
  front,back=sheet.locator('.stride-bike-pilot-front'),sheet.locator('.stride-bike-pilot-back')
  expect(front).to_be_visible();expect(back).to_be_visible()
- if arm=='candidate':assert front.evaluate("el=>getComputedStyle(el).backgroundColor")==back.evaluate("el=>getComputedStyle(el).backgroundColor")=='rgb(56, 59, 62)'
+ colors=[x.evaluate("el=>getComputedStyle(el).backgroundColor") for x in [front,back]]
+ if arm=='candidate':assert colors==['rgb(56, 59, 62)']*2,colors
  track=sheet.locator('.stride-mannequin-track');expect(track).to_be_visible()
  panels=sheet.locator('[data-stride-zone-inline]')
  assert panels.count()==1 and panels.get_attribute('data-stride-zone-inline')==exercise_key
