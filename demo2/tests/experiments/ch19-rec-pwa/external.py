@@ -92,9 +92,25 @@ try:
       originalPrescription:{hip,leg:hip,ham:hip},feedback:{difficulty:'normal',fatigue:'medium'},
       logs:['hip','leg','ham'].flatMap(k=>[1,2,3].map(setNumber=>({k,gym,setNumber,kg:18,reps:9,status:'complete',feel:'normal'})))}));
      if(!story.startsWith('neutral'))d.history.push(a);
-     d.externalSports=[{id:now-hours*3600000,date:now-hours*3600000,type:'cycling',minutes:55,effort:story.endsWith('-moderate')?'moderate':'hard'}];
      document.querySelector('nav').style.visibility='';show('home');save();
     }""",[story,age])
+    # Native Parcours → programme → saisie effort récent (history stays synthetic).
+    page.locator('nav [data-route="journey"]').click()
+    page.get_by_role('button',name='Consulter le programme complet').click()
+    page.get_by_role('button',name='Sport hors OneStride').click()
+    activity=page.locator('#activitydialog[open]')
+    activity.locator('#exttype').select_option('cycling')
+    hard=story.endswith('-external'); effort_age=age if hard else 8
+    # Fixture clock is UTC; Europe/Paris is UTC+1 for the chosen January date.
+    activity.locator('#extdate').fill((t0+timedelta(days=20,hours=1-effort_age)).strftime('%Y-%m-%dT%H:%M'))
+    activity.locator('#extminutes').fill('55')
+    activity.locator('#exteffort').select_option('hard' if hard else 'moderate')
+    activity.get_by_role('button',name='Enregistrer',exact=True).click()
+    assert page.evaluate("d.externalSports.length===1 && d.externalSports[0].minutes===55")
+    assert page.evaluate("externalExposure().muscles.has('glutes')")
+    assert page.evaluate("externalExposure().hard")==(hard and age==18)
+    activity.get_by_role('button',name='Fermer',exact=True).click()
+    page.locator('#programdialog').get_by_role('button',name='Retour',exact=True).click()
     before=page.evaluate("JSON.stringify([d.program,d.history])")
     page.locator('nav [data-route="journey"]').click()
     page.locator('button[onclick="strideUpcomingSession()"]').click()
