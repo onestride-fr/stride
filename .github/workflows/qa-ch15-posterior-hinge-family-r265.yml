@@ -1,4 +1,4 @@
-name: QA CH15 charnière dans le seuil existant, cas et contre-exemples
+name: QA CH15 refus des historiques partiels et en autre salle
 on:
   push:
     branches: [qa/ch15-posterior-hinge-family-r265]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [posterior-no-curl, posterior-hardcase, posterior-sparse-cap, posterior-sparse-cap-pont, posterior-gap-no-kb, posterior-gap-pain, posterior-gap-partial, posterior-gap-foreign, posterior-gap-presumed]
+        case: [posterior-gap-partial, posterior-gap-foreign]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

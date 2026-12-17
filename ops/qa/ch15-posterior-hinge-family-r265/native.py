@@ -142,7 +142,7 @@ with sync_playwright() as p:
   if(!['posterior-no-kb','posterior-low-back'].includes(variant)){
    for(const ago of [12,8]){
     const end=Date.now()-ago*86400000,k='kbdead',where=variant==='posterior-gap-foreign'?'Autre salle fictive':gym;
-    d.history.push({programId:'ancien-fictif',once:true,gym,originalGym:gym,start:end-100000,end,closureKind:'finished',
+    d.history.push({programId:'ancien-fictif',once:true,gym:where,originalGym:where,start:end-100000,end,partial:variant==='posterior-gap-partial',closureKind:'finished',
        originalPlan:[k],originalPrescription:{[k]:{sets:2,reps:'10–12',rest:90}},feedback:{difficulty:'normal',fatigue:'normal'},
        logs:[1,2].map(setNumber=>({k,kg:17,reps:10,feel:'normal',status:'complete',gym:where,setNumber,date:end-1000*setNumber}))});
    }
