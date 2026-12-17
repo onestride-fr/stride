@@ -24,8 +24,10 @@ def choose_count(p,n):
   const candidates=[120,105,90,75,60,45,30,20,15].map(t=>original(live,0,t)).filter(x=>x?.valid);
   const witness=candidates.find(x=>x.plan.length===n);
   window.fixtureCountMode=witness?'Exact coach count':'Display-only subset of real generated prescriptions';
+  const ordinary=strideQaOrdinaryChoice;
+  strideQaOrdinaryChoice=(spec,target,p)=>p?.id===live.id&&p.completed===0?null:ordinary(spec,target,p);
   strideRouteProgramAt=(p,i,target)=>{
-   if(p!==live||i!==0)return original(p,i,target);
+   if(p?.id!==live.id||i!==0)return original(p,i,target);
    if(witness)return witness;
    const source=[original(p,i,120),...Array.from({length:p.frequency},(_,j)=>original(p,j,120))].filter(x=>x?.valid);
    const plans=source.flatMap(x=>x.plan.map(k=>[k,x.details[k]]));
