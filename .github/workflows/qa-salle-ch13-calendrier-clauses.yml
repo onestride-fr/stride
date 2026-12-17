@@ -18,6 +18,11 @@ jobs:
           test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.212 r265'
           node ops/qa/salle-ch13-calendrier-clauses-r265/counterexamples.cjs /tmp/baseline-clauses.js demo2/stride-coach-weekdays.js
           node ops/qa/salle-strategy-plages-fr-r265/contract.cjs
+          # Use the already-tested CH13 v2 manifest guards (r265 stock guards hardcode v1).
+          REVIEW=1bb1fb4edea8aeb6960ef13b841fb9803db3c92f
+          for s in coach-safety coach-weekdays; do
+            curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$REVIEW/demo2/tests/$s.cjs" -o "demo2/tests/$s.cjs"
+          done
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-extra-series; do node "demo2/tests/$s.cjs"; done
   parcours:
     runs-on: ubuntu-24.04
