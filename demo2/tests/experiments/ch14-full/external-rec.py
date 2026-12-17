@@ -102,7 +102,7 @@ try:
      dlg=page.locator('#launchadvice[open]')
      maintain=dlg.locator('[data-stride-ordinary-launch]')
      if maintain.count():
-      assert 'activité sportive exigeante' in dlg.inner_text() && normal_preview
+      assert 'activité sportive exigeante' in dlg.inner_text() and normal_preview
       maintain.click()
       selection='maintained'
      else:selection='direct'
