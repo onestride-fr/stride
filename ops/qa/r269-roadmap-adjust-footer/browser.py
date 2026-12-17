@@ -34,10 +34,12 @@ with sync_playwright() as w:
       visible:r.top>=0&&r.bottom<=innerHeight+1,color:s.color,border:s.borderTopWidth,
       svg:!!n.querySelector('svg'),chevron:n.textContent.trim()!=='Ajuster mon programme',
       cardScroll:card.scrollHeight-card.clientHeight,cardHeight:c.height,
+      overlaps:[...card.children].some(x=>x!==n&&!x.hidden&&x.getBoundingClientRect().bottom>r.top+1),
+      scrollContainers:[card,card.parentElement,card.closest('dialog')].map(x=>getComputedStyle(x).overflowY),
       children:[...card.children].filter(x=>!x.hidden).map(x=>[x.className,x.offsetHeight,x.getBoundingClientRect().bottom])}
    }""")
    print(theme,width,height,fit,flush=True)
-   assert fit['height']>=44 and fit['full']<=3 and fit['bottom']<=3 and fit['visible'] and fit['svg'] and fit['border']=='1px' and not fit['chevron'] and fit['cardScroll']<=1
+   assert fit['height']>=44 and fit['full']<=3 and fit['bottom']<=3 and fit['visible'] and fit['svg'] and fit['border']=='1px' and not fit['chevron'] and not fit['overlaps'] and not any(x in ('auto','scroll') for x in fit['scrollContainers'])
    before=a.evaluate("JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])")
    a.screenshot(path=f'evidence/{theme}-{width}x{height}.png')
    row.click()
