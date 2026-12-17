@@ -10,6 +10,7 @@ keys={
  'vertical-practiced':('advanced','shoulders',["legs"],3,[1,3,5],75,''),
  'vertical-practiced4':('advanced','muscle',[],4,[1,2,4,6],75,''),
  'vertical-novice':('beginner','shoulders',["legs"],3,[1,3,5],60,''),
+ 'vertical-local-machine':('advanced','shoulders',['legs'],3,[1,3,5],75,''),
  'vertical-confirmed':('advanced','shoulders',["legs"],3,[1,3,5],75,''),
  'vertical-absent':('advanced','shoulders',["legs"],3,[1,3,5],75,''),
  'vertical-short':('advanced','shoulders',["legs"],3,[1,3,5],45,''),
@@ -129,7 +130,7 @@ with sync_playwright() as p:
   if(variant==='vertical-absent')v.absent.push('shoulder');
   if(variant==='vertical-incomplete')v.absent.push('eq_bench');
   for(const ago of [12,8]){
-   const end=Date.now()-ago*86400000, key='dbshoulder';
+   const end=Date.now()-ago*86400000, key=variant==='vertical-local-machine'?'shoulder':'dbshoulder';
    d.history.push({programId:'ancien-fictif',once:true,gym,originalGym:gym,start:end-100000,end,
      closureKind:'finished',originalPlan:[key],originalPrescription:{[key]:{sets:2,reps:'10–12',rest:90}},
      feedback:{difficulty:'normal',fatigue:'normal'},logs:[1,2].map(setNumber=>({k:key,kg:37,reps:10,feel:'normal',status:'complete',gym,setNumber,date:end-1000*setNumber}))});
@@ -316,6 +317,8 @@ with sync_playwright() as p:
   shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()
   explained=[x for x in desired.get('warnings',[]) if x.startswith('La presse reste ton repère')]
   cable_note=[w for w in desired.get('warnings',[]) if w.startswith('Tu as déjà pratiqué la poussée double poulie')]
+  vertical_note=[w for w in desired.get('warnings',[]) if w.startsWith('Le développé épaules haltères est déjà pratiqué')]
+  if vertical_note:assert vertical_note[0] in dlg.locator('[data-stride-week-complement]').all_text_contents()
   if cable_note:assert dlg.locator('[data-stride-week-complement]').all_text_contents()==cable_note
   if explained:
    assert dlg.locator('[data-stride-week-complement]').all_text_contents()==explained

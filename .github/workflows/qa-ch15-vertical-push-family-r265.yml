@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [vertical-practiced, vertical-practiced4, vertical-novice, vertical-confirmed, vertical-absent, vertical-short, vertical-incomplete, vertical-restriction]
+        case: [vertical-practiced, vertical-practiced4, vertical-novice, vertical-confirmed, vertical-local-machine, vertical-absent, vertical-short, vertical-incomplete, vertical-restriction]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -25,6 +25,13 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for dir in /tmp/ch15-compose-stock/demo2 /tmp/ch15-reference-union; do
-            .venv/bin/python ops/qa/ch15-vertical-push-family-r265/native.py "$dir" "$CASE" 4
-          done
+          D=ops/qa/ch15-vertical-push-family-r265
+          cp -a /tmp/ch15-reference-union /tmp/ch15-vertical-candidate
+          python3 "$D/delta.py" /tmp/ch15-vertical-candidate/index.html
+          git hash-object /tmp/ch15-vertical-candidate/index.html
+          sha256sum /tmp/ch15-vertical-candidate/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/ch15-vertical-candidate/tests/$s.cjs"; done
+          W=4; if test "$CASE" = vertical-practiced; then W=8; fi
+          .venv/bin/python "$D/native.py" /tmp/ch15-reference-union "$CASE" "$W" | tee /tmp/vertical-before.jsonl
+          .venv/bin/python "$D/native.py" /tmp/ch15-vertical-candidate "$CASE" "$W" | tee /tmp/vertical-after.jsonl
+          python3 "$D/compare.py" "$CASE" "$W"
