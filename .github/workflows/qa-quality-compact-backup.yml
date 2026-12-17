@@ -1,0 +1,17 @@
+name: QA compact backup contract (no release)
+on:
+  push:
+    branches: [qa/quality-compact-backup-contract]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prototype measures and roundtrip
+        run: |
+          node --version
+          sha256sum ops/qa/quality-backup-contract-r266/fixture.cjs ops/qa/quality-compact-backup/contract.cjs
+          node ops/qa/quality-compact-backup/contract.cjs
