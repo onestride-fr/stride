@@ -28,6 +28,6 @@
 /* Give the complete French labels enough room without shrinking the targets. */
 @media (orientation:landscape) and (max-height:550px){
  #strideExerciseInfo.stride-exercise-consultation .stride-consult-layout{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
- #strideExerciseInfo.stride-exercise-consultation:has(.stride-consult-details) .stride-consult-instruction-controls{display:flex;flex-wrap:wrap}
- #strideExerciseInfo.stride-exercise-consultation:has(.stride-consult-details) .stride-consult-instruction-controls button{flex:1 0 auto;min-width:44px;min-height:44px;padding-inline:7px;font-size:14px;white-space:nowrap;overflow-wrap:normal}
+ #strideExerciseInfo.stride-exercise-consultation:has(.stride-consult-details) .stride-consult-instruction-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #strideExerciseInfo.stride-exercise-consultation:has(.stride-consult-details) .stride-consult-instruction-controls button{min-width:44px;min-height:44px;padding-inline:4px;font-size:14px;white-space:nowrap;overflow-wrap:normal}
 }
