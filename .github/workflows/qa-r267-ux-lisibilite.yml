@@ -1,8 +1,7 @@
-name: QA r267 tab and Programme legibility
+name: QA r267 Programme two-view iPhone feedback
 on:
   push:
-    branches: [qa/r267-ux-lisibilite]
-    paths: ['.github/workflows/qa-r267-ux-lisibilite.yml','ops/qa/r267-ux-lisibilite/**']
+    branches: [qa/r267-roadmap-two-views]
 permissions:
   contents: read
 jobs:
@@ -23,7 +22,7 @@ jobs:
           cp -a "$A/demo2" "$B/demo2"
           test "$(git hash-object "$A/demo2/index.html")" = "eef04a8744548fad2f32b116e5619ffc07013ebc"
           python ops/qa/r267-ux-lisibilite/apply.py "$B/demo2/index.html"
-          test "$(git hash-object "$B/demo2/index.html")" = "bffb570456dfd453139c5fe522b9757869c8ec60"
+          test "$(git hash-object "$B/demo2/index.html")" = "52d5d3bdb57a00a6c8806e695e1bd7dd50b15f32"
           sha256sum "$A/demo2/index.html" "$B/demo2/index.html"
           for p in "$A/demo2" "$B/demo2";do
             rm -rf "$p/tests"
@@ -40,5 +39,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: r267-legibility-targeted-before-after
+          name: r267-roadmap-before-after
           path: ops/qa/r267-ux-lisibilite/screens/*.png

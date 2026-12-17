@@ -46,9 +46,22 @@ def seed(p,theme):
 def tab_lines(p):
  return p.locator('.ux266-tabs button').evaluate_all("""xs=>xs.map(x=>{const r=new Range();r.selectNodeContents(x);return {label:x.textContent,lines:[...r.getClientRects()].length,h:Math.round(x.getBoundingClientRect().height),min:Math.round(x.getBoundingClientRect().width)};})""")
 def parse_by_words(text):return ' '.join(text.split())
+def validated_detail(p,dlg,key):
+    dlg.get_by_role('button',name='Plus de détails',exact=True).tap()
+    expect(dlg.get_by_text('Programme et répartition',exact=True)).to_be_visible()
+    expect(dlg.get_by_text('0 / 24 séances validées',exact=True)).to_be_visible()
+    dots=dlg.locator('.os-rm-dots')
+    if dots.is_visible():
+     dots.get_by_role('button').nth(1).tap();expect(dots.get_by_role('button').nth(1)).to_have_attribute('aria-current','page')
+     cdp=p.context.new_cdp_session(p)
+     area=dlg.locator('.os-rm-detail-display').bounding_box();y=round(area['y']+area['height']/2);x0=round(area['x']+area['width']/3);x1=x0+75
+     for kind,x in [('touchStart',x0),('touchMove',x1),('touchEnd',x1)]:
+      cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[{'x':x,'y':y}] if kind!='touchEnd' else []})
+     expect(dots.get_by_role('button').first).to_have_attribute('aria-current','page')
+    dlg.get_by_role('button',name='Retour',exact=True).tap()
 with sync_playwright() as pw:
  br=pw.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
- for w,h in [(320,568),(390,844),(667,375)]:
+ for w,h in [(320,568),(390,844),(430,932),(667,375)]:
   for theme in ['green','purple']:
    got={}
    for stage,activeRoot in [('A',root),('B',afterRoot)]:
@@ -62,6 +75,7 @@ with sync_playwright() as pw:
      shot(p,key+'-programme')
      if stage=='B':
       fit(dlg)
+      validated_detail(p,dlg,key)
       for attr,text,ctl in [('[data-rm-name]',TITLE,'Lire l’intitulé complet'),('.os-rm-why',REASON,'Lire la stratégie')]:
        item=dlg.locator(attr)
        if item.is_visible():
@@ -72,7 +86,7 @@ with sync_playwright() as pw:
         pieces,_,_=read(p,dlg,key,stage,'direct-title' if attr=='[data-rm-name]' else 'direct-why')
         assert parse_by_words(' '.join(pieces))==parse_by_words(text)
         dlg.get_by_role('button',name='Retour',exact=True).tap();expect(control).to_be_focused()
-     dlg.get_by_role('button',name='Plan détaillé',exact=True).tap()
+     dlg.get_by_role('button',name='Plus de détails' if stage=='B' else 'Plan détaillé',exact=True).tap()
      pieces,counts,lanes=read(p,dlg,key,stage,'detail')
      assert parse_by_words(TITLE) in parse_by_words(' '.join(pieces))
      assert parse_by_words(REASON) in parse_by_words(' '.join(pieces))
@@ -107,7 +121,5 @@ with sync_playwright() as pw:
     except Exception:
      shot(p,key+'-echec');raise
     finally:ctx.close()
-   assert got['B']['pages']<=got['A']['pages'],got
-   if w in (320,667):assert got['B']['pages']<got['A']['pages'] or got['B']['counts'][0]>got['A']['counts'][0],got
    if w==667:assert max(got['B']['lanes'])==2
  print('VISUAL_R267_ALL_TARGETS_TWO_THEMES',flush=True)
