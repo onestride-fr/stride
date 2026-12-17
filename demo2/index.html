@@ -793,7 +793,44 @@ html[data-theme] body[data-page=journey] #app .os-par .os-par-week{gap:4px}
  #app .os-par .os-par-tally small{display:none}
 }
 </style>
-</head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
+<style>
+/* Parcours agenda only — no changes to the Mon programme dialogue. */
+html[data-theme] body[data-page=journey] #app .os-par-main{gap:4px}
+#app .os-par-cycle,#app .os-par-session{padding:5px 8px;gap:2px}
+#app .os-par-cycle{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#app .os-par-cycle>small,#app .os-par-cycle>progress{grid-column:1/-1}
+#app .os-par-cycle h3,#app .os-par-session h3{font-size:15px}
+#app .os-par-tally{gap:4px}
+#app .os-par-tally strong{font-size:20px}
+#app .os-par-tally small,#app .os-par-tally b{font-size:11px}
+#app .os-par-session{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .os-par-session>:not(button),#app .os-par-session>button:only-of-type{grid-column:1/-1}
+html[data-theme] body[data-page=journey] #app .os-par-session>button{padding:4px!important;font-size:12px!important}
+#app .os-par-week{gap:3px}
+#app .os-par-week-head b{font-size:15px}
+#app .os-par [data-stride-journey-week-rows]{gap:1px}
+#app .os-ag-day{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:4px;min-width:0}
+#app .os-ag-day .os-par-row{width:100%;padding:2px 4px;gap:3px;grid-template-columns:13px minmax(0,1fr) auto}
+#app .os-ag-day .os-par-row b,#app .os-ag-day .os-par-row small{font-size:12px;line-height:1.04}
+#app .os-ag-name{font-size:12px;overflow-wrap:normal}
+#app .os-ag-rest{min-height:21px}
+#app .os-ag-rest-label,#app .os-ag-undated{font-size:12px;opacity:.76}
+@media (max-height:620px) and (orientation:portrait){
+ #app .os-par-week-head{position:relative}
+ #app .os-par-week-head b,#app .os-par-week-head small{font-size:12px}
+ #app .os-par-rail button{min-height:44px}
+ #app .os-par-rail button span{display:none}
+ #app .os-par-phase{font-size:11px}
+ #app [data-stride-journey-week-rows]:has(.os-ag-day:nth-child(7)):not(:has(.os-ag-rest)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app [data-stride-journey-week-rows]:not(:has(.os-ag-rest)) .os-ag-day{grid-template-columns:minmax(0,1fr)}
+}
+@media (orientation:landscape) and (max-height:515px){
+ #app .os-par [data-stride-journey-week-rows]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .os-ag-day{grid-template-columns:minmax(0,1fr);gap:0}
+ #app .os-ag-day .os-ag-name{font-size:11px}
+ #app .os-ag-undated{grid-column:1/-1}
+}
+</style></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
  const root=document.documentElement,portrait=matchMedia('(orientation:portrait)');
  const short=Math.min(screen.width,screen.height),long=Math.max(screen.width,screen.height);
@@ -6565,9 +6602,21 @@ function strideParcoursTitle(name){
  const title=String(name||'');
  return /^(?:Upper Body [AB]|Lower Body [AB]|Push|Pull) · /.test(title)?title.split(' · ',2):[title];
 }
+// A day is the native JS weekday (0 Sunday), slot is the existing zero-based programme ordinal.
+function strideParcoursAgendaSlots(p,w){
+ const names=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+ const days=strideCheckedWeekdays(p.strideWeekdays,p.frequency);
+ const anchor=Number.isFinite(p.started)&&p.started>0?new Date(p.started).getDay():null;
+ const dated=days.length>0&&anchor!==null;
+ const slots=dated?days.slice().sort((x,y)=>(x-anchor+7)%7-(y-anchor+7)%7):[];
+ return {dated,slots:names.map((name,i)=>{
+  const day=(i+1)%7,index=slots.indexOf(day),slot=w*p.frequency+index;
+  return {day,name,slot:index>=0&&slot<p.total?slot:null};
+ })};
+}
 function strideParcoursWeekRows(p,a,h,w){
+ const agenda=strideParcoursAgendaSlots(p,w),entries=new Map();
  const by=strideParcoursRecords(p,h),passed=new Set(strideRecoveryPasses(p));
- let out='';
  for(let i=w*p.frequency;i<Math.min(p.total,(w+1)*p.frequency);i++){
   const rec=by.get(i),active=a&&!a.once&&!a.supplemental&&a.programId===p.id&&a.sessionNumber===i+1;
   const name=active?a.sessionName:rec?.x.sessionName||sessionName(p,i);
@@ -6581,9 +6630,11 @@ function strideParcoursWeekRows(p,a,h,w){
   const title=strideParcoursTitle(name)[0];
   const row='<i aria-hidden="true">'+badge+'</i><span><b>Séance '+(i+1)+(title?' · '+esc(title):'')+'</b><small>'+esc(status)+'</small></span>'+(action?'<span aria-hidden="true" class="os-par-chevron">›</span>':'');
   const attr=' class="os-par-row os-par-'+state+'" data-par-slot="'+i+'"'+(rec?' data-par-record="'+rec.index+'"':'');
-  out+=action?'<button type="button"'+attr+' onclick="'+action+'">'+row+'</button>':'<div'+attr+'>'+row+'</div>';
+  entries.set(i,action?'<button type="button"'+attr+' onclick="'+action+'">'+row+'</button>':'<div'+attr+'>'+row+'</div>');
  }
- return out||'<p>Aucune séance prévue cette semaine.</p>';
+ if(!agenda.dated)return '<p class="os-ag-undated">Jours non renseignés · séances dans l’ordre du programme</p>'+([...entries.values()].join('')||'<p>Aucune séance prévue cette semaine.</p>');
+ return agenda.slots.map(({name,day,slot})=>'<div class="os-ag-day'+(slot===null?' os-ag-rest':'')+'" data-par-day="'+day+'"><span class="os-ag-name">'+name+'</span>'+
+ (slot===null?'<span class="os-ag-rest-label">Repos</span>':entries.get(slot))+'</div>').join('');
 }
 function strideParcoursSchedule(p,a,h,w){
  const current=strideParcoursWeek(p,a),button=(i)=>{
@@ -6592,7 +6643,7 @@ function strideParcoursSchedule(p,a,h,w){
  };
  return '<div class="os-par-week-head"><button type="button" data-par-prev aria-label="Semaine précédente" onclick="strideParcoursMove(-1)">‹</button><div><b data-par-heading></b><small data-par-pivot></small></div><button type="button" data-par-next aria-label="Semaine suivante" onclick="strideParcoursMove(1)">›</button></div>'+
   '<div class="os-par-rail" role="group" aria-label="Semaines du programme">'+Array.from({length:p.weeks},(_,i)=>button(i)).join('')+'</div>'+
-  '<p class="os-par-phase" data-par-phase></p><div data-stride-journey-week-rows>'+strideParcoursWeekRows(p,a,h,w)+'</div>'+strideJourneyPager('weeks');
+  '<p class="os-par-phase" data-par-phase></p><div data-stride-journey-week-rows aria-label="Agenda de la semaine">'+strideParcoursWeekRows(p,a,h,w)+'</div>';
 }
 function strideParcoursSwitch(w,focus=false,record=-1){
  const root=app.querySelector('.os-par'),p=d.program,week=root?.querySelector('.os-par-week');
@@ -6606,9 +6657,8 @@ function strideParcoursSwitch(w,focus=false,record=-1){
  const rail=week.querySelector('.os-par-rail'),selected=rail.querySelector('[data-par-week="'+w+'"]');
  if(selected){const left=selected.offsetLeft-rail.offsetLeft;rail.scrollLeft=Math.max(0,left-(rail.clientWidth-selected.offsetWidth)/2);}
  const rows=week.querySelector('[data-stride-journey-week-rows]');delete rows.dataset.uxAnchor;rows.innerHTML=strideParcoursWeekRows(p,d.active,d.history,w);
- const idx=Array.from(rows.children).findIndex(x=>Number(x.dataset.parRecord)===record);
- strideJourneyPage(rows,0,idx);
- if(idx>=0)rows.children[idx].focus({preventScroll:true});else if(focus)selected?.focus({preventScroll:true});
+ const target=record>=0?rows.querySelector('[data-par-record="'+record+'"]'):null;
+ if(target)target.focus({preventScroll:true});else if(focus)selected?.focus({preventScroll:true});
 }
 function strideParcoursMove(delta){
  const week=app.querySelector('.os-par-week');if(week)strideParcoursSwitch(Number(week.dataset.parSelected)+delta);
