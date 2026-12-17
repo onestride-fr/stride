@@ -4,7 +4,7 @@ exec(open('fixture.py').read().split('\ntry:\n with sync_playwright()',1)[0])
 from playwright.sync_api import expect
 def route(p,n):p.locator('nav button[data-route="'+n+'"]').click()
 def fit(p,selector,title):
- print(title,p.locator(selector).evaluate("""e=>({sh:e.scrollHeight,ch:e.clientHeight,sw:e.scrollWidth,cw:e.clientWidth,top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom,vh:innerHeight,doc:document.documentElement.scrollHeight,nav:document.querySelector('nav').getBoundingClientRect().top})"""),flush=True)
+ print(title,p.locator(selector).evaluate("""e=>({sh:e.scrollHeight,ch:e.clientHeight,sw:e.scrollWidth,cw:e.clientWidth,top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom,vh:innerHeight,doc:document.documentElement.scrollHeight,nav:document.querySelector('nav').getBoundingClientRect().top, kids:Array.from(e.children).filter(x=>x.getClientRects().length).map(x=>[x.className,x.offsetHeight])})"""),flush=True)
  if selector.startswith('#stride'):assert p.locator(selector).evaluate("e=>e.scrollHeight<=e.clientHeight+1 && e.scrollWidth<=e.clientWidth+1")
  else:assert p.locator(selector).evaluate("e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().bottom<=Math.min(document.querySelector('nav').getBoundingClientRect().top,app.getBoundingClientRect().bottom)+1") 
 with sync_playwright() as pw:
