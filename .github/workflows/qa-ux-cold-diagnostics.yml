@@ -1,0 +1,39 @@
+name: QA exact composed UX cold touch and stale-client witness
+on:
+  push:
+    branches: [qa/ux-exact-cold-touch-diagnostics-r265]
+    paths: ['ops/qa/ux-cold-diagnostics/**','.github/workflows/qa-ux-cold-diagnostics.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    name: ${{ matrix.arm }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [stock, composed, older-writer]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          s=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          c=89f0a5ceb1d6ec3af1fc516fbceb4e8e154aa11d
+          temp=$(mktemp -d)
+          for id in stock candidate; do cp -a demo2 "$temp/$id"; done
+          git show "$s:demo2/index.html" > "$temp/stock/index.html"
+          git show "$c:demo2/index.html" > "$temp/candidate/index.html"
+          test "$(git hash-object "$temp/candidate/index.html")" = "$(git rev-parse "$c:demo2/index.html")"
+          sha256sum "$temp/"{stock,candidate}/index.html
+          for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$temp/$id"; done
+          q=ops/qa/ux-cold-diagnostics
+          python3 "$q/cache.py" "$temp/candidate"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          .venv/bin/python "$q/native.py" "$temp/stock" "$temp/candidate"
+        env:
+          QA_ARM: ${{ matrix.arm }}
