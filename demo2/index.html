@@ -2464,6 +2464,34 @@ function equivalents(k,exclude=[]){
  !(d.active?.busyAlternativeExclusions||[]).includes(x)&&safeAvailable(x)&&strideEquivalentFormat(k,x))
  .sort((a,b)=>Number(exercisePresent(b))-Number(exercisePresent(a)));
 }
+// A confirmed accessory may establish a reference instead of first assuming a station.
+const strideIllustratedAccessoryInventory=Object.freeze({pec:'cablefly',lateral:'dblateral',curl:'cablebarcurl'});
+function strideRankVerifiedAccessory({p,rows,pool,allocate,info,now}){
+ const venue=gymName(),inv=gyms[venue];
+ if(!inv||inv.archived||!p?.id||p.stridePendingLayout||strideProgramLayout(p)||
+    !Array.isArray(inv.present)||rows.length<3)return null;
+ for(const source of rows){
+  const from=source.k,to=strideIllustratedAccessoryInventory[from];
+  if(!to||source.sets<2||source.strideForceRole||source.strengthPhase||source.techniqueIntro||
+     source.techniqueGuidance||source.techniqueHandoff||source.replacementBaseline||
+     !pool.includes(from)||rows.some(r=>r.k===to)||!inv.present.includes(to))continue;
+  const old=info(from),target=info(to);
+  if(!old.allowed||old.confirmed||old.compound||old.timed||old.perSide||
+     !target.allowed||!target.confirmed||!target.media||target.compound||target.timed||target.perSide||
+     old.pattern!==target.pattern||JSON.stringify(old.credits)!==JSON.stringify(target.credits))continue;
+  // Do not discard a known reference, including before the current programme.
+  const used=(d.history||[]).some(h=>h&&(h.gym===venue||h.originalGym===venue)&&
+    (!Number.isFinite(h.end)||h.end<=now)&&
+    h.logs?.some(z=>z.k===from&&(z.gym||h.gym||h.originalGym)===venue&&strideSeriesLogged(z)));
+  if(used)continue;
+  const alternate=allocate(from,to);
+  const expected=rows.map(r=>r.k===from?{...r,k:to}:r);
+  if(!Array.isArray(alternate)||alternate.length!==expected.length||
+     alternate.some((r,i)=>JSON.stringify(r)!==JSON.stringify(expected[i])))continue;
+  return {rows:alternate,key:to,replaces:from,confirmedInventory:true};
+ }
+ return null;
+}
 const strideConfirmedStationChoices={lat:['cablelatbar'],ham:['lyingham'],row:['lowrow'],curl:['preacher']};
 function strideConfirmedStationAlternative(k,template,out){
  const alternatives=strideConfirmedStationChoices[k];
@@ -4599,7 +4627,11 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
    allocate:replaceAccessory,info:station,history:d.history,
    programId:p.id,venue:gymName(),frequency:p.frequency,index:p.completed,kind,now,
    since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal});
-  if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
+  if(!rankedAccessory)rankedAccessory=strideRankVerifiedAccessory({p,rows:prescribedRows,pool,
+   allocate:replaceAccessory,info:station,now});
+  if(rankedAccessory?.confirmedInventory)warnings.push(strideExerciseTitle(rankedAccessory.key)+
+   ' est confirmé dans cette salle. Le Coach garde la même dose sans reprendre la charge d’un autre poste.');
+  else if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
    ' varie le travail accessoire de la semaine. Tes repères, la dose et le repos restent identiques. Utilise une charge adaptée à ce mouvement.');
  }
 for(const row of rankedAccessory?.rows||prescribedRows){
