@@ -1,0 +1,28 @@
+name: OneStride - Mon programme r266 (QA hors publication)
+on:
+  push:
+    branches:
+      - qa/r266-mon-programme-roadmap
+permissions:
+  contents: read
+jobs:
+  roadmap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: |
+          node --check ops/qa/r266-mon-programme/roadmap.js
+          python ops/qa/r266-mon-programme/stage.py
+          QA_REPO="$PWD" python ops/qa/r266-mon-programme/verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r266-mon-programme-captures
+          path: ops/qa/r266-mon-programme/*.png
