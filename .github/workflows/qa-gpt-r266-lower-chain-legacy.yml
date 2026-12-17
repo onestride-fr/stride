@@ -1,0 +1,93 @@
+name: GPT r266 review — legacy side-dose witness
+on:
+  push:
+    branches: [qa/gpt-r266-lower-chain-review]
+    paths: ['.github/workflows/qa-gpt-r266-lower-chain-legacy.yml']
+permissions:
+  contents: read
+jobs:
+  composed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [lower-standing-only-legacy]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          BASE=72fb6dfa3797c83f0e7f25c7d99a989c1b496ccd
+          NOV=ae64d126a1c8d8abb7e7ffda9ef881c924be9f08
+          SIDE=e3a42e84194c0f4329b345d654f7ab523db1b7d5
+          HAM=a8b7d0c07385283830fe9a7d86cfef6a4101ddb5
+          SRC=83a9ea329f66ea6d32b20db0ecf55e520f5bc5a9
+          git fetch --no-tags --depth=1 origin "$BASE" "$NOV" "$SIDE" "$HAM" "$SRC" ad17a5a454bf7d7cc9fa4afa39c237200e6f94d5
+          mkdir -p /tmp/review /tmp/ham-r266
+          git show "$BASE:demo2/index.html" >/tmp/review/base
+          git show "$NOV:demo2/index.html" >/tmp/review/nov
+          git show "$SIDE:demo2/index.html" >/tmp/review/side
+          test "$(git hash-object /tmp/review/base)" = e0c4583133787f910861fc69f2d048bf52c5aa9f
+          test "$(git hash-object /tmp/review/nov)" = bc3f35539d525b5fe4154b3537a7f12ee20b2121
+          test "$(git hash-object /tmp/review/side)" = 946c492e0a93fe6b870431e18a0574a4d0161e19
+          git merge-file -p /tmp/review/nov /tmp/review/base /tmp/review/side >/tmp/review/merged
+          S=/tmp/ham-r266/stock; C=/tmp/ham-r266/candidate
+          cp -a demo2 "$S"; cp -a demo2 "$C"
+          cp /tmp/review/merged "$C/index.html"
+          git archive "$HAM" ops/qa/ch15-hamstring-role-fallback-r266 | tar -x
+          D=ops/qa/ch15-hamstring-role-fallback-r266
+          python3 ops/build-stride-demo-catalogue.py "$S"
+          python3 ops/build-stride-demo-catalogue.py "$C"
+          test "$(git hash-object "$S/index.html")" = 958f1cee5704c347086fcbf4c4f12b98d49aced3
+          cp "$S/index.html" /tmp/review/ham-only
+          python3 "$D/delta.py" /tmp/review/ham-only
+          test "$(git hash-object /tmp/review/ham-only)" = e5174a89355c63de86340af36504c09819faeb1f
+          python3 "$D/delta.py" "$C/index.html"
+          echo "COMPOSED"; git hash-object "$C/index.html"; sha256sum "$C/index.html"
+          # Builder varies the cache key by shell hash; no other SW code may change.
+          diff -u "$S/sw.js" "$C/sw.js" || true
+          sed -E "1s/^const C='[^']*'/const C='QA'/" "$S/sw.js" >/tmp/review/sw-stock
+          sed -E "1s/^const C='[^']*'/const C='QA'/" "$C/sw.js" >/tmp/review/sw-candidate
+          cmp /tmp/review/sw-stock /tmp/review/sw-candidate
+          cp "$S/sw.js" "$C/sw.js"
+          diff -qr "$S" "$C" | tee /tmp/review/differences || test ${PIPESTATUS[0]} -eq 1
+          test "$(wc -l </tmp/review/differences)" -eq 1
+          grep -F 'index.html' /tmp/review/differences
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs" "$C"; done
+          python3 -m venv /tmp/qa
+          /tmp/qa/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          case "$CASE" in
+            pwa)
+              sed -i 's|coach-demo2-|stride-demo-current-|g' "$S/sw.js" "$C/sw.js"
+              sed -i "1s/^const C='[^']*'/const C='stride-demo-current-qa-ham-base'/" "$S/sw.js"
+              sed -i "1s/^const C='[^']*'/const C='stride-demo-current-qa-ham-candidate'/" "$C/sw.js"
+              /tmp/qa/bin/python "$D/pwa.py" "$S" "$C"
+              ;;
+            gap-*)
+              /tmp/qa/bin/python "$D/native.py" "$S" "$CASE" 2 > /tmp/before.jsonl
+              /tmp/qa/bin/python "$D/native.py" "$C" "$CASE" 2 > /tmp/after.jsonl
+              python3 "$D/compare.py" "$CASE"
+              ;;
+            new-bench|prior-hinge)
+              N=ops/qa/ch14-regular-movement-complexity-r266
+              git archive "$NOV" "$N" | tar -x
+              git show "$SRC:ops/qa/ch14-salle-proven-anchors-levels-r265/native.py" >/tmp/native.py
+              python3 "$N/adapt.py" /tmp/native.py /tmp/complexity.py
+              /tmp/qa/bin/python /tmp/complexity.py "$S" "$CASE" 3 regular new glutes 3 50 >/tmp/native-a
+              /tmp/qa/bin/python /tmp/complexity.py "$C" "$CASE" 3 regular new glutes 3 50 >/tmp/native-b
+              python3 "$N/verify.py" "$CASE" /tmp/native-a /tmp/native-b
+              ;;
+            lower-*)
+              L=ops/qa/ch14-standing-leg-curl-sided-r266
+              git archive ad17a5a454bf7d7cc9fa4afa39c237200e6f94d5 "$L" | tar -x
+              python3 "$L/adapt.py" "$L/native-source.py" /tmp/side-native.py
+              SIDE_ARM=A /tmp/qa/bin/python /tmp/side-native.py "$S" "$CASE" 2 >/tmp/side-A.log
+              SIDE_ARM=B /tmp/qa/bin/python /tmp/side-native.py "$C" "$CASE" 2 >/tmp/side-B.log
+              python3 "$L/verify.py" "$CASE" /tmp/side-A.log /tmp/side-B.log
+              ;;
+          esac
