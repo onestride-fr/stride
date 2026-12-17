@@ -715,12 +715,15 @@ body.training #app:has(> :is(.routework:not(.stride-video-work),.routepause.stri
 #strideJourneyItinerary{box-sizing:border-box;overflow:hidden;max-height:calc(100dvh - 6px)}
 #strideJourneyItinerary .programheader{padding-inline:4px}
 .os-par-info{width:min(calc(100% - 24px),410px)}
-.os-par .routehead .os-par-extras-open{margin-left:auto;flex:0 0 44px;min-width:44px;min-height:44px;font-size:24px}
+.os-par .routehead .os-par-head-actions{display:flex;flex:0 0 auto;min-width:0;margin-inline-start:auto;gap:4px;align-items:center}
+.os-par .routehead .os-par-extras-open{flex:0 0 44px;min-width:44px;min-height:44px;font-size:18px;padding:0}
+#app .os-par .routehead .os-par-adjust-compact{display:none}
 @media(max-width:350px) and (max-height:620px) and (orientation:portrait),(orientation:landscape) and (max-height:515px){
- #app .os-par-has-program:has(.os-par-extras-open) .routehead{padding-inline-end:120px}
- #app .os-par-has-program .routehead .os-par-extras-open{position:absolute;inset-inline-end:76px;top:0;margin:0}
- #app .os-par-has-program:has(.os-par-extras-open) .os-par-adjust{width:72px}
- #app .os-par-has-program:has(.os-par-extras-open) .os-par-adjust button{width:100%;padding-inline:2px}
+ #app .os-par-has-extras .routehead{gap:4px;min-width:0}
+ #app .os-par-has-extras .routehead>div:not(.os-par-head-actions){flex:1 1 auto;min-width:0}
+ #app .os-par-has-extras .routehead h2{font-size:18px;line-height:1.1;overflow-wrap:normal}
+ #app .os-par-has-extras .routehead .os-par-adjust-compact{display:block;min-width:56px;min-height:44px;font-size:13px;padding:0 2px;color:var(--accent,#83c9ac)!important;background:transparent!important;border:0!important}
+ #app .os-par-has-extras .os-par-adjust{display:none}
 }
 .os-par-extras{max-height:calc(100dvh - 24px)}
 .os-par-extras .programheader{position:sticky;top:0;z-index:2}
@@ -6758,8 +6761,10 @@ function journeyMarkup(p,a,h){
  const accepted=strideDemoShares().filter(x=>x.status==='accepted').length;
  const noted=Array.isArray(a?.coachNotes)&&a.coachNotes.some(x=>typeof x==='string'&&x.trim());
  const extraLabel=accepted?'Séances partagées ('+accepted+')'+(noted?' et adaptations du Coach':''):'Adaptations du Coach';
- const title=routeHeader('Mon parcours','').replace('</header>',accepted||noted?'<button class="os-par-extras-open" aria-label="'+esc(extraLabel)+'" title="'+esc(extraLabel)+'" onclick="strideParcoursExtras(this)"><span aria-hidden="true">'+(accepted?'↗ '+accepted:'⋯')+'</span></button></header>':'</header>');
  const program=p&&p.weeks>0&&p.frequency>0&&p.total>0?p:null;
+ const withExtras=!!(accepted||noted);
+ const title=routeHeader('Mon parcours','').replace('</header>',withExtras?'<div class="os-par-head-actions"><button type="button" class="os-par-extras-open" aria-label="'+esc(extraLabel)+'" title="'+esc(extraLabel)+'" onclick="strideParcoursExtras(this)"><span aria-hidden="true">'+(accepted?'↗ '+accepted:'⋯')+'</span></button>'+
+ (program?'<button type="button" class="os-par-adjust-compact" aria-label="Ajuster mon programme" onclick="strideParcoursAdjust(this)">Ajuster</button>':'')+'</div></header>':'</header>');
  const current=program?strideParcoursWeek(program,a):0,records=program?strideParcoursRecords(program,h):new Map();
  const cycle=program?strideParcoursProgress(program,records):null;
  const summary=program?'<section class="os-par-cycle"><small>Mon programme</small><h3>'+esc(p.name||'Ton programme')+'</h3><div class="os-par-tally">'+(cycle.pct!==null?'<strong>'+cycle.pct+' %</strong>':'')+'<div><b>'+esc(cycle.text)+'</b><small>Semaine '+(current+1)+' sur '+p.weeks+'</small></div></div>'+
@@ -6781,7 +6786,7 @@ function journeyMarkup(p,a,h){
   top=program?'<div class="os-par-session-top"><span>Programme terminé</span></div><h3>'+esc(p.name||'Ton programme')+'</h3>'+btn('Voir mon programme','strideProgramRoadmap(this)',true):
   '<h3>Aucun programme en cours</h3>'+btn('Définir mes objectifs','goalEditor(true)',true);
  }
- return '<div class="os-par'+(program?' os-par-has-program':'')+'">'+title+'<div class="os-par-content"><div class="os-par-main">'+summary+'<section class="os-par-session">'+top+'</section></div>'+
+ return '<div class="os-par'+(withExtras?' os-par-has-extras':'')+'">'+title+'<div class="os-par-content"><div class="os-par-main">'+summary+'<section class="os-par-session">'+top+'</section></div>'+
  (program?'<section class="os-par-week" aria-label="Séances par semaine">'+strideParcoursSchedule(p,a,h,current)+'<div class="os-par-adjust">'+'<button type="button" aria-label="Ajuster mon programme" onclick="strideParcoursAdjust(this)"><span class="os-par-adjust-full">Ajuster mon programme</span><span class="os-par-adjust-short">Ajuster</span></button>'+'</div></section>':'')+'</div></div>';
 }
 function strideJourneyReadJournalActivities(){
