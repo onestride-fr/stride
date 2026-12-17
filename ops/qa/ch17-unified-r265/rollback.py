@@ -41,8 +41,9 @@ try:
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],
             args=['--no-sandbox','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
-        page=browser.new_page(viewport={'width':390,'height':844},timezone_id='Europe/Paris',service_workers='allow')
-        witness=page.context.new_page()
+        context=browser.new_context(viewport={'width':390,'height':844},timezone_id='Europe/Paris',service_workers='allow')
+        page=context.new_page()
+        witness=context.new_page()
         cdp=page.context.new_cdp_session(page)
         versions={}
         def update(event):
