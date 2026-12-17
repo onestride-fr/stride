@@ -38,5 +38,11 @@ return strideNoticeWithoutDirectTarget(""")
 change(" if(['assistpull','assistdip'].includes(k))return strideAssistanceCue(k,dose,p);",
 """ if(dose?.strideForceContextBreak)return 'Passage aux séries habituelles : ton ancienne charge reste au Journal et n’est pas reprise ici. Choisis un réglage que tu maîtrises.';
  if(['assistpull','assistdip'].includes(k))return strideAssistanceCue(k,dose,p);""")
+change(" if(forceCue)return forceCue;\n if(spec.homeStrengthLimited)",
+""" if(forceCue)return forceCue;
+ const returning=spec.plan.filter(k=>spec.details[k]?.strideForceContextBreak);
+ if(returning.length)return '<section data-stride-force-return-reference><small>RETOUR AU REPÈRE</small><p>'+
+   esc(returning.map(k=>strideExerciseTitle(k)).join(' · '))+' : passage aux séries habituelles. La charge des séries de force et de technique n’est pas reprise. Choisis ton réglage.</p></section>';
+ if(spec.homeStrengthLimited)""")
 p.write_bytes(s.encode())
 print(sha256(p.read_bytes()).hexdigest())
