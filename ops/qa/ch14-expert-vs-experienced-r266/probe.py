@@ -22,7 +22,7 @@ def arm(page,url,case):
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box'],absent:[]}};
  show('home');save();
- }"" ,case)
+ }""",case)
  page.get_by_role('button',name='Objectifs',exact=False).first.click()
  dlg=page.locator('#goaldialog[open]');dlg.locator('#focus').select_option('muscle' if case=='hypertrophy' else 'strength')
  dlg.locator('#preferredfreq').select_option('3')
@@ -50,7 +50,7 @@ def arm(page,url,case):
  }
  save();
  return {key,phase:cyclePhase(p).phase,pref:d.level,stock:s.plan,dose:typical};
- }"" ,case)
+ }""",case)
  before=page.evaluate('JSON.stringify([d.program,d.active,d.history,d.level,d.strideResistanceExperience])')
  page.locator('nav [data-route=journey]').click()
  page.get_by_role('button',name='Voir et organiser les exercices',exact=True).click()
