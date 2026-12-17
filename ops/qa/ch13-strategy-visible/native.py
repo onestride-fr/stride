@@ -181,7 +181,7 @@ try:
   b=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
   result=[]
   for idx,(focus,freq,level) in enumerate(configs):
-   secondary=[];mode='gym';lt=75;experience='experienced' if level!='beginner' else 'new';sportfreq=0;weekdays=dates[freq]
+   secondary=[];mode='gym';lt=90;experience='experienced' if level!='beginner' else 'new';sportfreq=0;weekdays=dates[freq]
    ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390 if idx%2==0 else 844,'height':844 if idx%2==0 else 390},service_workers='block')
    page=ctx.new_page();err=[];page.on('pageerror',lambda e:err.append(str(e)))
    prep(page);a=surfaces(page);day=0;seen=planned(page,0)
