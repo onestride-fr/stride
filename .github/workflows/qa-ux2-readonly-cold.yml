@@ -1,0 +1,41 @@
+name: QA read-only UX2 native tactile cold offline
+on:
+  push:
+    branches: [qa/ux2-readonly-cold-touch-r265]
+    paths: ['ops/qa/ux2-readonly-cold/**','.github/workflows/qa-ux2-readonly-cold.yml']
+permissions:
+  contents: read
+jobs:
+  ux2:
+    name: exact-cold-${{ matrix.fixture }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [no-active, active]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          s=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          c=b016e0318ebfbb9e00ae8b94cd1191c4995d77b0
+          temp=$(mktemp -d)
+          q=ops/qa/ux2-readonly-cold
+          for id in stock candidate; do cp -a demo2 "$temp/$id"; done
+          git show "$s:demo2/index.html" > "$temp/stock/index.html"
+          git show "$c:demo2/index.html" > "$temp/candidate/index.html"
+          test "$(git hash-object "$temp/candidate/index.html")" = "$(git rev-parse "$c:demo2/index.html")"
+          git diff --name-only "$s" "$c"
+          sha256sum "$temp/"{stock,candidate}/index.html
+          python3 "$q/no-writer.py" "$temp/stock/index.html" "$temp/candidate/index.html"
+          for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$temp/$id"; done
+          python3 "$q/cache.py" "$temp/candidate"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          .venv/bin/python "$q/native.py" "$temp/stock" "$temp/candidate"
+        env:
+          QA_FIXTURE: ${{ matrix.fixture }}
