@@ -37,3 +37,8 @@ dialog.os-session-sheet:not([data-os-overflow]){overflow:hidden}
  dialog.os-session-sheet [data-stride-route-list]{gap:2px}
  dialog.os-session-sheet [data-stride-route-list] .stride-route-preview-row{border:0;outline:1px solid var(--stride-border,#394641);outline-offset:-1px}
 }
+
+@media(max-width:379px){
+ dialog.os-session-sheet[data-os-two-cols] [data-stride-route-list] .stride-exercise-thumb{display:none!important}
+ dialog.os-session-sheet[data-os-two-cols] [data-stride-route-list] .os-sheet-exercise{padding-inline:1px!important}
+}
