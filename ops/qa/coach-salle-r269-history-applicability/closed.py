@@ -30,7 +30,8 @@ with sync_playwright() as pw:
  d.program=strideProgramDraft(6,2,undefined,now,'qa-real-native-closures');show('home');save();
  }""")
  def start():
-  page.locator('nav [data-route="home"]').click()
+  # The fixture sets the screen; the actual session action is the visible native button.
+  page.evaluate("show('home')")
   page.get_by_role('button',name='C’est parti',exact=False).first.click()
   page.wait_for_function("!!d.active || !!document.querySelector('dialog[open]')")
   if not page.evaluate('!!d.active'):
@@ -42,6 +43,7 @@ with sync_playwright() as pw:
  rows=[]
  for i,day in enumerate([0,3,7,10,14,45]):
   date(page,day)
+  print('NATIVE START',i,day,flush=True)
   start();before=page.evaluate("JSON.stringify([d.program,d.active,d.history])")
   # Find a genuinely logged recent repère in this active plan through the same projection that the UI will show.
   proof=page.evaluate("""()=>d.active.plan.flatMap(k=>{
