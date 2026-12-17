@@ -6897,8 +6897,8 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
   return {plan:[],details:{},videoMeta:{},kind:'guided',remaining:target,warnings:['Aucun exercice ne couvre la zone prévue avec les réglages actuels. Vérifie ton matériel et tes restrictions sans les retirer à tort.'],valid:false,reason:homeCompatible?'volume_or_time':'equipment',duration:0};
  if(actualHomeRole?.region==='lower'&&!actualHomeRole.lowerPair&&roleIsLongAthleteHome(p,homeRole,target)&&
     (p.focus==='glutes'||p.secondary?.includes('glutes'))&&
-    !plan.some(k=>!isTimed(k)&&(muscleCredits(k).glutes||0)>=1)&&!safeAvailable('glutebridge'))
-  warnings.push('Travail des fessiers en complément, mais pas de mouvement qui les cible directement avec ce matériel.');
+    !plan.some(k=>!isTimed(k)&&(muscleCredits(k).glutes||0)>=1))
+  warnings.push('Travailler directement les fessiers nécessite un mouvement qui les cible. Ce créneau les sollicite seulement en complément, avec le matériel déclaré.');
  if(actualHomeRole?.lowerPair&&!groups.has('glutes')&&(p.focus==='glutes'||p.secondary?.includes('glutes'))&&!safeAvailable('glutebridge'))
   warnings.push('Travailler directement les fessiers nécessite un mouvement compatible. Avec ce matériel, squat et charnière contribuent au renforcement sans remplacer un exercice direct.');
  if(actualHomeRole?.both&&!(high.some(m=>groups.has(m))&&low.some(m=>groups.has(m))))
