@@ -1,0 +1,28 @@
+name: QA CH23 parcours inventaire et changement de salle
+on:
+  push:
+    branches: [qa/ch23-equipment-preview-r265]
+    paths: ['.github/workflows/qa-ch23-equipment-preview-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [equip-accessory-unknown, equip-accessory-confirmed, equip-bench-lost, equip-venue, equip-venue-short, home-floor]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch23-equipment-preview-r265/native.py demo2 "$CASE" 3
