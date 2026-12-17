@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 5
+          fetch-depth: 6
           persist-credentials: false
       - run: |
           set -euo pipefail
@@ -27,7 +27,7 @@ jobs:
           grep -q '^c1847c59' evidence/public.txt
           grep -q '^29d5de5a' evidence/public.txt
           python3 -m pip install playwright==1.58.0
-          python3 ops/qa/r269-roadmap-adjust-footer/browser.py candidate/demo2 | tee evidence/result.txt
+          python3 ops/qa/r269-roadmap-adjust-footer/browser.py candidate/demo2 stock/demo2 | tee evidence/result.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
