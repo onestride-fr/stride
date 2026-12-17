@@ -23,6 +23,7 @@ jobs:
           D=ops/qa/ch15-hamstring-role-fallback-r266
           python3 "$D/delta.py" "$C/index.html"
           git hash-object "$S/index.html" "$C/index.html"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' "$S/sw.js" "$C/sw.js"
           sed -i "1s/^const C='[^']*'/const C='stride-demo-current-qa-ham-base'/" "$S/sw.js"
           sed -i "1s/^const C='[^']*'/const C='stride-demo-current-qa-ham-candidate'/" "$C/sw.js"
           python3 -m venv /tmp/qa
