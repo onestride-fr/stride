@@ -46,7 +46,7 @@ jobs:
            s.equal(y.explanation,changed,JSON.stringify({x,y}));
           }
           s(b.offline.activeUntouched&&b.offline.refused>0);
-          console.log(JSON.stringify({mode:b.mode,before:a.visible,after:b.visible,offline:b.offline,oldPlateau:a.report.plateau,onlyRoleBoundRecallChanged:true,scenarios:b.scope.length}));
+          console.log(JSON.stringify({mode:b.mode,before:a.visible,after:b.visible,offline:b.offline,oldPlateau:a.report.plateau,nativeFatigueContract:a.realFeedback,onlyRoleBoundRecallChanged:true,scenarios:b.scope.length}));
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
