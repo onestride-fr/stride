@@ -1,0 +1,50 @@
+name: QA only - OneStride Lab Coach proof refresh
+on:
+  push:
+    branches: [qa/lab-coach-milestones-17dec-0235-browser]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 561ab980d25a2b406f84939e61633a1b0a82e296
+          path: candidate
+          fetch-depth: 5
+          persist-credentials: false
+      - name: Périmètre exact et conservation des jauges et éditions
+        working-directory: candidate
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          b='1564e1e1a41c5a4a97fc037f8eaffa350a708944'
+          c='561ab980d25a2b406f84939e61633a1b0a82e296'
+          path='animation-lab/project-coach/progress.json'
+          git=lambda *args:subprocess.check_output(['git',*args],text=True)
+          assert git('diff','--name-only',b,c).splitlines()==[path]
+          a=json.loads(git('show',b+':'+path))
+          n=json.loads(Path(path).read_text())
+          assert n==json.loads(git('show',c+':'+path))
+          assert {k:v for k,v in a.items() if k!='rows'}=={k:v for k,v in n.items() if k!='rows'}
+          assert len(a['rows'])==len(n['rows'])==37
+          changed=[]
+          for before,after in zip(a['rows'],n['rows']):
+            if before!=after:
+              changed.append(after['id'])
+              assert {k:v for k,v in before.items() if k not in ('inProgress','validation')}=={k:v for k,v in after.items() if k not in ('inProgress','validation')}
+          assert changed==[13,14,15,17,20],changed
+          print('Scores, dates historiques, éditions et illustrations rigoureusement inchangés.')
+          PY
+      - name: Ateliers natifs et preuve visible en Chrome
+        run: |
+          npm install --no-package-lock --no-save playwright-core@1.51.0
+          export LAB_CHROME="$(command -v google-chrome)"
+          python3 -m http.server 8765 --directory candidate & trap 'kill $!' EXIT
+          node ops/qa/lab-milestones-17dec-0235.cjs
