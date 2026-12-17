@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [trunk-regular, trunk-advanced, trunk-short, trunk-restricted, trunk-gym-mat, home-trunk, home-floor, home-trunk-no-mat]
+        case: [trunk-regular, trunk-advanced, trunk-legacy, trunk-flexion-unknown, trunk-flexion-absent, trunk-short, trunk-restricted, trunk-gym-mat, home-trunk, home-floor, home-trunk-no-mat]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -27,10 +27,12 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           mkdir /tmp/candidate
-          git fetch --no-tags --depth=1 origin eb6f4d926627ef4daedd339c78045b8403d69527
+          git fetch --no-tags --depth=1 origin f15e6918cd7931edcfa9f1c4a11375b7b8b247e9
           git archive FETCH_HEAD demo2 | tar -xf - -C /tmp/candidate
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do STRIDE_INDEX_HTML=/tmp/candidate/demo2/index.html node "/tmp/candidate/demo2/tests/$s.cjs"; done
           W=2; case "$CASE" in trunk-advanced|home-floor) W=4 ;; esac
           .venv/bin/python ops/qa/ch15-trunk-families-r265/matrix.py demo2 "$CASE" "$W" | tee /tmp/before.jsonl
-          .venv/bin/python ops/qa/ch15-trunk-families-r265/matrix.py /tmp/candidate/demo2 "$CASE" "$W" | tee /tmp/after.jsonl
+          SOURCE=/tmp/candidate/demo2
+          if test "$CASE" = trunk-legacy; then SOURCE=demo2; export STRIDE_CH15_TRUNK_NEXT_ROOT=/tmp/candidate/demo2; fi
+          .venv/bin/python ops/qa/ch15-trunk-families-r265/matrix.py "$SOURCE" "$CASE" "$W" | tee /tmp/after.jsonl
           python3 ops/qa/ch15-trunk-families-r265/compare.py "$CASE"
