@@ -1,0 +1,33 @@
+name: QA paquet Démo UX2 seul 1.0.213 r266
+on:
+  push:
+    branches: ['qa/ux2-demo-candidate-r266']
+    paths: ['ops/qa/ux2-demo-candidate-r266/verify.py','ops/qa/ux2-demo-candidate-r266/rollback.py','.github/workflows/qa-ux2-demo-package-r266.yml']
+permissions:
+  contents: read
+jobs:
+  staged:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin aa755d1f867e1552e5397082cbdd9b6f91a4ae11 81f505f0c9e6a55408aae43c57668d6316ab4aad b016e0318ebfbb9e00ae8b94cd1191c4995d77b0
+          for tuple in "base aa755d1f867e1552e5397082cbdd9b6f91a4ae11" "candidate 81f505f0c9e6a55408aae43c57668d6316ab4aad"; do
+            read -r label sha <<< "$tuple"
+            mkdir -p "/tmp/ux2-$label"
+            git archive "$sha" demo2 | tar -x -C "/tmp/ux2-$label"
+            dir="/tmp/ux2-$label/demo2"
+            rm -rf "$dir/tests"
+            python3 ops/build-stride-demo-catalogue.py "$dir"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$dir/sw.js"
+          done
+          git show b016e0318ebfbb9e00ae8b94cd1191c4995d77b0:demo2/index.html > /tmp/ux2-native.html
+          python3 ops/qa/ux2-demo-candidate-r266/verify.py /tmp/ux2-base/demo2 /tmp/ux2-candidate/demo2 /tmp/ux2-native.html
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ux2-demo-candidate-r266/rollback.py /tmp/ux2-base/demo2 /tmp/ux2-candidate/demo2
