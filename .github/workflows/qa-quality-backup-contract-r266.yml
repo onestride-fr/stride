@@ -1,0 +1,35 @@
+name: OneStride - quality backup contract r266 (QA only)
+on:
+  push:
+    branches:
+      - qa/quality-backup-contract-r266
+permissions:
+  contents: read
+jobs:
+  connected-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          historical='https://raw.githubusercontent.com/onestride-fr/onestride-officiel/b44031f754b72bc3fda6f144249f31b7c38908be/pilot'
+          curl -fsSL --retry 1 "$historical/connected-entry.bundle.mjs.gz" -o /tmp/backup-historique.gz
+          curl -fsSL --retry 1 "$historical/prepare.py" -o /tmp/backup-statut.py
+          node ops/qa/quality-backup-contract-r266/official.cjs /tmp/backup-historique.gz /tmp/backup-statut.py
+  local-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: |
+          python ops/qa/quality-backup-contract-r266/stage.py
+          python ops/qa/quality-backup-contract-r266/native.py
