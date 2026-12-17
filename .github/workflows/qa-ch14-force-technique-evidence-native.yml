@@ -32,4 +32,5 @@ jobs:
           for build in stock candidate; do
             python3 ops/build-stride-demo-catalogue.py "$tmp/$build"
             STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/native.py" "$tmp/$build" "$build"
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/actual-weeks.py" "$tmp/$build" "$build"
           done
