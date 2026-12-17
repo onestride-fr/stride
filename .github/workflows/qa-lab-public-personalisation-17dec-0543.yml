@@ -1,0 +1,96 @@
+name: QA only - Verify public OneStride Lab milestone JSON
+on:
+  push:
+    branches: [qa/lab-public-personalisation-17dec-0543]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 12
+      - name: Vérifier les ressources HTTP réellement servies
+        shell: bash
+        run: |
+          set -euo pipefail
+          web='https://onestride-fr.github.io/stride'
+          tmp=$(mktemp -d)
+          for f in animation-lab/project-coach/progress.json animation-lab/personalisation-partage/progress-v2.json animation-lab/quality-reliability/progress.json animation-lab/index.html animation-lab/exercise-images/gold-f-reverse-lunge-r3.webp demo2/VERSION demo2/BUILD_REVISION; do
+            git show '526c9f10026a1f8d50f4073e620d04812f388f22:'"$f" > "$tmp/expected"
+            for t in {1..16}; do
+              if curl -fsSL --max-time 10 -H 'Cache-Control: no-cache' "$web/$f?qa=$GITHUB_RUN_ID-$t" -o "$tmp/public" && cmp -s "$tmp/public" "$tmp/expected"; then break; fi
+              sleep 5
+            done
+            cmp "$tmp/public" "$tmp/expected"
+            printf 'PUBLIC %s · Git blob %s · ' "$f" "$(git hash-object "$tmp/public")"
+            sha256sum "$tmp/public" | cut -d' ' -f1
+            if [[ "$f" == demo2/* ]]; then cat "$tmp/public"; fi
+          done
+          grep -q 'Lab V1.92.327' animation-lab/index.html
+          grep -q '121894ca' animation-lab/project-coach/progress.json
+          test "$(git diff --name-only 75e324d399fc07f8d0de3bf17a96308dfd41f92a '526c9f10026a1f8d50f4073e620d04812f388f22' | paste -sd ' ' -)" = "animation-lab/personalisation-partage/progress-v2.json"
+          for f in VERSION BUILD_REVISION BUILD.txt; do
+            if curl -fsSL --max-time 15 -H 'Cache-Control: no-cache' "https://onestride.fr/$f?qa=$GITHUB_RUN_ID" -o "$tmp/official"; then printf 'OFFICIEL %s ' "$f"; cat "$tmp/official"; else echo "OFFICIEL $f inaccessible"; fi
+          done
+      - name: Ouvrir l’atelier Coach public en Chrome
+        run: |
+          npm install --no-package-lock --no-save playwright-core@1.51.0
+          cat > lab-test.cjs <<'JAVASCRIPT'
+          const {chromium}=require('playwright-core');
+          const assert=require('node:assert/strict');
+          (async()=>{
+           const b=await chromium.launch({executablePath:process.env.LAB_CHROME});
+           const cx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',extraHTTPHeaders:{'Cache-Control':'no-cache'}});
+           const page=await cx.newPage();
+           const target='https://onestride-fr.github.io/stride/animation-lab/?atelier=projet-coach&qa='+process.env.GITHUB_RUN_ID;
+           await page.goto(target);
+           const panel=page.locator('#labProjectCoach');
+           const rows=panel.locator('details');
+           await rows.last().waitFor({state:'visible'});
+           assert.equal(await rows.count(),37);
+           assert.equal(await page.locator('#labVersion').innerText(),'Lab V1.92.327');
+           const row=rows.filter({has:page.getByText('16. Bisets, supersets et techniques avancées',{exact:true})});
+           await row.locator('summary').click();
+           assert(await row.getByText(/121894ca/).isVisible());
+           assert(await row.getByText(/27 parcours/).isVisible());
+           assert(await row.getByText(/aa6dc3ba/).isVisible());
+           assert.equal(await panel.locator('.project-coach-tick[data-morning]').count(),0);
+           assert.equal(await panel.locator('.project-coach-tick[title^="16/12"]').count(),38);
+           for(const [title,mark] of [['13. Stratégie de programmation',/49956664527/],['14. Niveaux sportifs',/49954281669/],['15. Bibliothèque et variété',/49952408061/],['17. Progression et périodisation',/49956469762/],['20. Entraînement à domicile',/49954123714/],['20. Entraînement à domicile',/49964645982/],["13. Stratégie de programmation",/49966602882/],["14. Niveaux sportifs",/49966308572/],["15. Bibliothèque et variété",/49962023886/],["17. Progression et périodisation",/49967004737/],["20. Entraînement à domicile",/49966084081/],["22. Séances ponctuelles",/49968016052/],["23. Matériel et remplacements",/49966751454/],["24. Estimation de durée",/49967298468/],["13. Stratégie de programmation",/49972065229/],["17. Progression et périodisation",/49971693130/],["19. Récupération et adaptation",/49970653849/],["20. Entraînement à domicile",/49972115954/],["22. Séances ponctuelles",/49970237264/],["23. Matériel et remplacements",/49971747205/],["27. Qualité sportive",/49972059230/],["15. Bibliothèque et variété",/49974425851/],["17. Progression et périodisation",/49975344011/],["19. Récupération et adaptation",/49974909786/],["23. Matériel et remplacements",/49974909786/]]){
+            const c=rows.filter({has:page.getByText(title,{exact:true})});
+            if(!await c.evaluate(e=>e.open))await c.locator('summary').click();
+            assert(await c.getByText(mark).first().isVisible(),title);
+           }
+           assert(await panel.getByText('69 %',{exact:true}).first().isVisible());
+           const cycle=rows.filter({has:page.getByText('17. Progression et périodisation',{exact:true})});
+           if(!await cycle.evaluate(e=>e.open))await cycle.locator('summary').click();
+           assert(await cycle.getByText(/49941395089/).isVisible());
+           await page.goto(target.replace('atelier=projet-coach','atelier=qualite-fiabilite'));
+           const q=page.locator('#labQualityReliability');
+           const backup=q.locator('details').filter({has:page.getByText('1. Sauvegarde des données utilisateur',{exact:true})});
+           await backup.waitFor({state:'visible'});
+           await backup.locator('summary').click();
+           assert(await backup.getByText(/49960933341/).isVisible());
+           assert(await backup.getByText(/49976034736/).isVisible());
+           const protect=q.locator('details').filter({has:page.getByText('2. Protection contre les pertes de données',{exact:true})});
+           await protect.waitFor({state:'visible'});
+           if(!await protect.evaluate(e=>e.open))await protect.locator('summary').click();
+           assert(await protect.getByText(/ancien onglet peut encore écrire/i).isVisible());
+           console.log('PUBLIC Chrome: Lab 1.92.327, 37 lignes, CH16 121894ca visible, 38 repères 16/12, aucun repère matin 17/12');
+           await page.goto(target.replace('atelier=projet-coach','atelier=personnalisation-partage'));
+           const pers=page.locator('#labPersonalisationPartage');
+           const program=pers.locator('details').filter({has:page.getByText('6. Programme personnalisé',{exact:true})});
+           await program.waitFor({state:'visible'});
+           await program.locator('summary').click();
+           assert.equal(await pers.locator('details').count(),19);
+           assert(await program.getByText(/ecb4e52a/).first().isVisible());
+           assert(await program.getByText(/Non publié/).first().isVisible());
+           console.log('PUBLIC Chrome: 19 chapitres Personnalisation, candidat Codex documenté, non déployé.');
+           await b.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JAVASCRIPT
+          LAB_CHROME="$(command -v google-chrome)" node lab-test.cjs
