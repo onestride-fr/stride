@@ -1,0 +1,29 @@
+name: QA CH15 fondamentaux actifs du haut, diagnostic seul
+on:
+  push:
+    branches: [qa/ch15-venue-selector-composition-r265]
+    paths: ['.github/workflows/qa-ch15-upper-station-study-r265.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [free-push, free-push-3, free-push-norep, free-push-absent-machine, free-push-unknown, free-push-machine, free-push-foreign, free-push-regular, free-push-restricted, pulley-push]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch15-venue-selector-composition-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch15-venue-selector-composition-r265/upper-station.py /tmp/ch15-compose-final/demo2 "$CASE" 3
