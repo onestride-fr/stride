@@ -1,4 +1,4 @@
-name: QA CH15 repère poussé double poulie et maintien dans le cycle
+name: QA CH15 repère poussé double poulie avec preuve CH14
 on:
   push:
     branches: [qa/ch15-venue-selector-composition-r265]
@@ -26,7 +26,11 @@ jobs:
           S=/tmp/ch15-compose-final/demo2
           C=/tmp/ch15-cable
           mkdir "$C"; cp -a "$S/." "$C/"
-          python3 ops/qa/ch15-venue-selector-composition-r265/cable-push-delta.py "$C/index.html"
+          CH14=07f20b442cd0199826f1216afee8308084d848e6
+          git fetch --depth=1 --no-tags origin "$CH14"
+          git show "$CH14:demo2/index.html" >/tmp/ch14-source.html
+          python3 ops/qa/ch15-venue-selector-composition-r265/cable-push-delta.py "$C/index.html" /tmp/ch14-source.html
+          node ops/qa/ch15-venue-selector-composition-r265/ch14-evidence.cjs "$C/index.html"
           git hash-object "$C/index.html"
           sha256sum "$C/index.html"
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
