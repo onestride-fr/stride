@@ -240,12 +240,12 @@ def big_history(page):
     logs:template.logs.map((z,j)=>({...z,date:at-60000*(template.logs.length-j)}))};
   });
   d.history=[...prefix,d.history[0]];
-  d.health=Array.from({length:145},(_,i)=>({date:base+i*7*86400000,w:77+i%4,waist:83+i%5}));
-  d.readiness=Array.from({length:48},(_,i)=>({at:base+i*15*86400000,energy:'normal'}));
+  d.health=Array.from({length:145},(_,i)=>({date:base+i*7*86400000,weight:77+i%4,waist:83+i%5,hips:97+i%4}));
+  d.readiness=Array.from({length:48},(_,i)=>({day:new Date(base+i*15*86400000).toISOString().slice(0,10),sleep:8,sleepQuality:'good',stress:'low',energy:'normal',soreness:'none',symptoms:'no'}));
   // Tiny synthetic image, never a real profile photo or uploaded content.
   const pixel='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jhosAAAAASUVORK5CYII=';
   d.photos=Array.from({length:17},(_,i)=>({date:'Fictif '+i,data:pixel}));
-  profiles.items.neighbor={name:'Fictif secondaire',data:{gym:'QA',birthDate:'1998-07-14',strideGymConfirmed:true,history:prefix.slice(0,18).map(h=>({...structuredClone(h),programId:'autre-cycle'})),health:[{date:base,w:66}],photos:[{date:'Fictif voisin',data:pixel}],settings:{},active:null}};
+  profiles.items.neighbor={name:'Fictif secondaire',data:{gym:'QA',birthDate:'1998-07-14',strideGymConfirmed:true,history:prefix.slice(0,18).map(h=>({...structuredClone(h),programId:'autre-cycle'})),health:[{date:base,weight:66,waist:74}],photos:[{date:'Fictif voisin',data:pixel}],settings:{},active:null}};
   save();
   return {entries:d.history.length,sets:d.history.reduce((n,h)=>n+h.logs.length,0),from:d.history[0].start,to:template.end,photos:d.photos.length};
  }""")
