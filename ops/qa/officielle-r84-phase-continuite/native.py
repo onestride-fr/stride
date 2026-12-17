@@ -114,7 +114,7 @@ def snapshot(page):
    Object.fromEntries(['dbpress','dbrow','glutebridge','strideSquat'].map(k=>[k,Array.from(strideSetMemory(k,false,gymName())||[])]))])""")
 def resume(page):page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
 def batch(page,stop_after_set=False):
- out=page.evaluate("""({mode,stop})=>{
+ out=page.evaluate("""({mode,stop,base,variant})=>{
   const Clock=Date;let now=Date.now(),sets=0,before={};
   window.Date=class extends Clock{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}};
   function click(el){if(!el||el.disabled)throw Error('Native control unavailable');el.click();}
@@ -129,7 +129,7 @@ def batch(page,stop_after_set=False):
     const k=a.plan[a.i],kg=document.getElementById('kg'),rep=document.getElementById('reps'),feel=document.getElementById('feel');
     if(!kg||!rep)throw Error('Native fields unavailable: '+k);
     if(!a.s)before[k]=kg.value;
-    const role=a.prescription[k].strideForceRole;const load=role==='force'?24:20;
+    const role=a.prescription[k].strideForceRole;const load=k===base?31:k===variant?7:20;
     kg.value=String(load);
     const nums=[...String(a.prescription[k].reps||'').matchAll(/\\d+/g)].map(Number);
     rep.value=String(nums.length?Math.min(20,Math.max(...nums)):10);
@@ -141,7 +141,7 @@ def batch(page,stop_after_set=False):
    if(!stop&&!finished||stop&&!sets)throw Error('Native actions incomplete, '+sets+' sets');
    return {now,sets,before,finished};
   }finally{window.Date=Clock;}
- }""",{'mode':mode,'stop':stop_after_set})
+ }""",{'mode':mode,'stop':stop_after_set,'base':base,'variant':to})
  advance(page,out['now'])
  return out
 def finish(page,feedback='medium'):
@@ -202,6 +202,7 @@ try:
     cut=False;ctx.set_offline(False)
    batch(page);finish(page)
    assert identity(page)==reference
+  assert page.evaluate("k=>d.history.flatMap(h=>h.logs||[]).filter(x=>x.k===k).some(x=>x.kg===31)",base)
   snapshots=history(page)
   def read_slots(start=9):
    q=[]
