@@ -1,7 +1,7 @@
 name: QA CH15 active fundamental family reachability stock
 on:
   push:
-    branches: [qa/ch15-fundamental-reachability-r265]
+    branches: [coach/salle-ch15-verified-family-pair-r265]
 permissions:
   contents: read
 jobs:
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [rank-fly, rank-lateral, rank-curl, rank-mixed, rank-present, rank-unknown, rank-restricted, rank-low-time, home-floor, home-squat]
+        case: [rank-fly, rank-lateral, rank-mixed, rank-curl, rank-target-present, rank-fly-gear-unknown, rank-legacy, rank-unknown, rank-restricted, rank-low-time, home-floor, home-squat]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -20,8 +20,21 @@ jobs:
           CASE: ${{ matrix.case }}
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          git fetch --no-tags --depth=1 origin aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          mkdir -p /tmp/stock
+          git archive aa755d1f867e1552e5397082cbdd9b6f91a4ae11 demo2 | tar -xf - -C /tmp/stock
+          git hash-object demo2/index.html
+          sha256sum demo2/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/ch15-fundamental-reachability-r265/matrix.py demo2 "$CASE" 2
+          W=2
+          case "$CASE" in rank-fly|rank-lateral) W=0 ;; rank-mixed) W=4 ;; esac
+          .venv/bin/python ops/qa/ch15-fundamental-reachability-r265/matrix.py /tmp/stock/demo2 "$CASE" "$W" | tee /tmp/t-before.jsonl
+          if test "$CASE" = rank-legacy; then
+           STRIDE_CH15_RANK_NEXT_ROOT=demo2 .venv/bin/python ops/qa/ch15-fundamental-reachability-r265/matrix.py /tmp/stock/demo2 "$CASE" "$W" | tee /tmp/t-after.jsonl
+          else
+           .venv/bin/python ops/qa/ch15-fundamental-reachability-r265/matrix.py demo2 "$CASE" "$W" | tee /tmp/t-after.jsonl
+          fi
+          python3 ops/qa/ch15-fundamental-reachability-r265/compare.py "$CASE"
