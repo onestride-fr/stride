@@ -3,6 +3,7 @@ from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from datetime import datetime,timezone,timedelta
 import threading,sys,json,hashlib,os
+from urllib.request import urlopen
 root=Path(sys.argv[1]).resolve()
 variant=sys.argv[2]
 waves=int(sys.argv[3])
@@ -11,8 +12,16 @@ variant=fixture['id']
 level,focus,secondary,freq,days,lt=[fixture[k] for k in ('level','focus','secondary','freq','days','lt')]
 offsets=sorted((d+6)%7 for d in days)
 dialogs=[]
+cut_origin=False
+refused=[]
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*a,**kw):super().__init__(*a,directory=str(root),**kw)
+ def do_GET(self):
+  if cut_origin:
+   refused.append(self.path)
+   self.close_connection=True
+   return
+  super().do_GET()
  def log_message(self,*a):pass
 srv=ThreadingHTTPServer(('127.0.0.1',0),Handler)
 threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -170,11 +179,19 @@ with sync_playwright() as p:
   page.wait_for_function('!!navigator.serviceWorker.controller')
   cached=page.evaluate("async()=>{const r=await navigator.serviceWorker.ready;return !!r.active}")
   assert cached
+  cut_origin=True
+  try:
+   urlopen(origin+'uncached-ch25-probe',timeout=3)
+  except OSError:
+   assert '/uncached-ch25-probe' in refused
+  else:
+   raise AssertionError('origin still served uncached probe')
   ctx.set_offline(True)
   response=page.reload(wait_until='domcontentloaded')
   assert response.from_service_worker and page.evaluate(state)==during
-  assert page.evaluate("async()=>{try{await fetch('/uncached-ch25-probe',{cache:'no-store'});return false}catch(e){return true}}")
+  cut_origin=False
   ctx.set_offline(False)
+  print('PWA: origin independently refused the probe; exact active state reloaded through worker; network restored, no version change.',flush=True)
  page.reload(wait_until='domcontentloaded');page.wait_for_function('!!d.active')
  assert page.evaluate(state)==during
  prior_history=page.evaluate("JSON.stringify(d.history)")
