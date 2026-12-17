@@ -61,7 +61,7 @@ for focus,key in [('chest','press'),('glutes','hip')]:
   for story in ['good','bonus','different-rest','hard','quiet','interrupted']:
    cases.append((focus,key,freq,mins,story))
 cases += [('chest','press',3,35,'good'),('glutes','hip',3,35,'good'),
- ('chest','press',3,60,'unstarted'),('glutes','hip',3,60,'unknown'),('glutes','hip',3,45,'home')]
+ ('chest','press',3,60,'unstarted'),('glutes','hip',3,60,'unknown'),('glutes','hip',3,45,'home'),('glutes','hip',2,45,'bonus-hard'),('glutes','hip',2,45,'interrupted-hard')]
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
@@ -90,13 +90,14 @@ try:
      }
      if(!visit)throw Error('Missing fixture anchor '+[focus,k,freq,mins,story,coachPrescription(mins,p,now).plan]);
      if(story!=='unknown'){
-      d.history=[9,4].map((n,i)=>({id:'arch'+i,start:now-n*day-24e5,end:now-n*day,gym,programId:p.id,sessionNumber:i+1,sessionKind:'fullA',closureKind:story==='interrupted'&&i===0?'interrupted':'finished',partial:story==='interrupted'&&i===0,
-       originalPlan:story==='bonus'&&i===0?['row']:[k],
+      d.history=[9,4].map((n,i)=>({id:'arch'+i,start:now-n*day-24e5,end:now-n*day,gym,programId:p.id,sessionNumber:i+1,sessionKind:'fullA',closureKind:story.startsWith('interrupted')&&i===0?'interrupted':'finished',partial:story.startsWith('interrupted')&&i===0,
+       originalPlan:story.startsWith('bonus')&&i===0?['row']:[k],
        originalPrescription:{[k]:{sets:2,reps:'8–12',rest:visit.rest+(story==='different-rest'&&i===0?15:0)}},
        feedback:{fatigue:'medium',difficulty:'normal'},
        logs:[1,2].map(setNumber=>({k,gym,setNumber,kg:18,reps:9,status:'complete',feel:story==='hard'&&i===0?'hard':'normal'}))}));
      }
     }
+    if(story.endsWith('-hard'))d.externalSports=[{id:now-3e6,date:now-3e6,type:'cycling',minutes:55,effort:'hard'}];
     document.querySelector('nav').style.visibility='';show('home');save();
     return {preview:coachPrescription(mins,p,now).plan,priority:muscleFor(k)};
    }""",case)
@@ -109,6 +110,9 @@ try:
    dlg.get_by_role('button',name='Fermer',exact=True).click()
    page.evaluate("show('home')")
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
+   choice=page.locator('#launchadvice[open] [data-stride-ordinary-launch]')
+   if story.endswith('-hard'):assert choice.count(),story
+   if choice.count():choice.click()
    page.wait_for_function('!!d.active')
    data=page.evaluate("({plan:d.active.plan,details:d.active.prescription})")
    assert history(page)==prior and identity(page)==ident and page.evaluate("profiles.items.neighbor.data.marker==='unchanged'")
@@ -116,7 +120,7 @@ try:
    if dose:
     title=page.evaluate("k=>E[k][0]",key)
     assert any(f"{dose['sets']} série" in row and title in row for row in rows),(case,rows,data)
-   if story in ('bonus','interrupted') and dose:assert dose['sets']<=2,(case,dose)
+   if story in ('bonus','interrupted','bonus-hard','interrupted-hard') and dose:assert dose['sets']<=2,(case,dose)
    if story=='good' and freq==3 and mins==60:
     before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.program,d.history])")
     page.reload(wait_until='domcontentloaded');date(page,20)
