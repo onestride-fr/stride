@@ -29,7 +29,7 @@ const assert=require('node:assert/strict');
     for(const [title,expected] of [
       ['13. Stratégie de programmation',['de27d562','49949770160','877368eb','ca960ff0']],
       ['14. Niveaux sportifs',['07f20b44','49949411848','49938802313','49939731222','49940250665']],
-      ['15. Bibliothèque et variété',['01c1ca6d','49948864680','49951000038','f31ac40d']],
+      ['15. Bibliothèque et variété',['01c1ca6d','49948864680','49951541722','f31ac40d']],
       ['16. Bisets, supersets et techniques avancées',['121894ca','Codex 1 Cloud','27 parcours','Non activé.']],
       ['17. Progression et périodisation',['97228692','49945285261','49940918269','49941395089']],
       ['20. Entraînement à domicile',['11cd986d','49950298196','49951044946']]
