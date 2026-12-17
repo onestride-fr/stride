@@ -1,0 +1,38 @@
+name: QA GPT cold-origin differential
+on:
+  push:
+    branches: [qa/gpt-r265-ux-composite]
+    paths: ['.github/workflows/qa-gpt-r265-ux-cold-origin.yml']
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [stock, candidate]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = f8ee71903699374582ec625adb5559e462c27891
+          tmp=$(mktemp -d)
+          for arm in stock candidate; do cp -a demo2 "$tmp/$arm"; done
+          git show aa755d1f867e1552e5397082cbdd9b6f91a4ae11:demo2/index.html > "$tmp/stock/index.html"
+          for arm in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$arm"; done
+          git show 7210237852ab6a90ff61f921920449963375831d:ops/qa/ux-common-admission/cache.py > "$tmp/cache.py"
+          python3 "$tmp/cache.py" "$tmp/candidate"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          .venv/bin/python ops/qa/gpt-r265-ux-composite/cold-origin-diagnostic.py "$tmp/stock" "$tmp/candidate"
+        env:
+          STRIDE_MODE: portrait
+          STRIDE_COLD: ${{ matrix.arm }}
+          STRIDE_REQUIRE_MANUAL: '0'
+          STRIDE_REQUIRE_ROADMAP: '1'
+          STRIDE_RELOAD: '0'
