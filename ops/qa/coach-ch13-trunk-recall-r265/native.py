@@ -253,7 +253,9 @@ with sync_playwright() as p:
      toggle.click();assert toggle.inner_text()=='Garder la séance habituelle'
      if week==2:
       toggle.click();assert toggle.inner_text()=='Ajouter le rappel tronc'
-      assert page.evaluate('!strideRouteProgramAt(d.program,d.program.completed,d.lastDuration).plan.includes("pal")')
+      normal=page.locator('#strideUpcomingSession[open]')
+      title=page.evaluate("strideExerciseTitle('pal')")
+      assert not normal.get_by_text(title,exact=True).count(),normal.inner_text()
       toggle.click()
      assert page.evaluate('JSON.stringify([d.program,d.history,d.active])')==before_choice
     elif os.environ.get('ARMS_UI')=='yes':
