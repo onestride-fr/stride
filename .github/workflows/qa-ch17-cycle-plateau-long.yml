@@ -1,0 +1,30 @@
+name: Coach 17 · plateau full native cycle · QA
+on:
+  push:
+    branches: [qa/ch17-cycle-reviewed-plateau-r265]
+    paths:
+      - '.github/workflows/qa-ch17-cycle-plateau-long.yml'
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          cp -a /tmp/ch17-compose-q/joint /tmp/ch17-plateau-long
+          python3 ops/qa/ch17-cycle-reviewed-plateau-r265/stage-plateau.py /tmp/ch17-plateau-long/index.html
+          python3 -m venv /tmp/ch17-plateau-long-pw
+          /tmp/ch17-plateau-long-pw/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          SECONDARY=chest EXPECT_ADVICE=no /tmp/ch17-plateau-long-pw/bin/python -u ops/qa/ch17-cycle-reviewed-plateau-r265/longitudinal.py /tmp/ch17-plateau-long fat 1 8 press switch regular | tee /tmp/ch17-plateau-long-output.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plateau-long-r265
+          path: /tmp/ch17-plateau-long-output.jsonl
