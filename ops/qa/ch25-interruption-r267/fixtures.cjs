@@ -40,5 +40,6 @@ native.splice(0,native.length,
  path('limited-five',{level:'advanced',experience:'familiar',sportFrequency:0,focus:'back',secondary:['chest'],freq:5,days:[1,2,3,5,6],lt:30,age:49,missingBack:true})
 );
 native.push(path('advanced-four-interruption',{level:'advanced',experience:'familiar',sportFrequency:0,focus:'glutes',secondary:['upper'],freq:4,days:[1,2,4,6],lt:45,age:45}));
+native.push(path('regular-two-next-cycle',{level:'regular',experience:'familiar',sportFrequency:0,focus:'chest',secondary:['legs'],freq:2,days:[1,4],lt:35,age:52}));
 module.exports={rows,native};
 if(require.main===module)process.stdout.write(JSON.stringify({rows,native}));

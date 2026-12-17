@@ -20,7 +20,7 @@ origin=f'http://127.0.0.1:{srv.server_port}/'
 cases=[]
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage'])
- ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
+ ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='allow' if variant=='regular-two-next-cycle' else 'block')
  ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
  page=ctx.new_page()
  page.on('dialog',lambda d:(dialogs.append(d.message),d.accept()))
@@ -166,6 +166,15 @@ with sync_playwright() as p:
  dlg.get_by_role('button',name='Retour au parcours').click()
  activate_existing()
  during=page.evaluate(state)
+ if variant=='regular-two-next-cycle':
+  page.wait_for_function('!!navigator.serviceWorker.controller')
+  cached=page.evaluate("async()=>{const r=await navigator.serviceWorker.ready;return !!r.active}")
+  assert cached
+  ctx.set_offline(True)
+  response=page.reload(wait_until='domcontentloaded')
+  assert response.from_service_worker and page.evaluate(state)==during
+  assert page.evaluate("async()=>{try{await fetch('/uncached-ch25-probe',{cache:'no-store'});return false}catch(e){return true}}")
+  ctx.set_offline(False)
  page.reload(wait_until='domcontentloaded');page.wait_for_function('!!d.active')
  assert page.evaluate(state)==during
  prior_history=page.evaluate("JSON.stringify(d.history)")
@@ -177,5 +186,23 @@ with sync_playwright() as p:
  assert page.evaluate(state)==frozen
  print(json.dumps({'variant':variant,'comparableExerciseKeys':comparable,'journalClosures':page.evaluate('d.history.length'),
   'completed':page.evaluate('d.program.completed'),'gapPreview':after_gap.splitlines()[:7],'reloadNoDuplicate':True},ensure_ascii=False),flush=True)
+ if variant=='regular-two-next-cycle':
+  for i in range(page.evaluate('d.program.completed'),page.evaluate('d.program.total')):
+   page.clock.set_fixed_time(t0+timedelta(days=42+(i//freq)*7+offsets[i%freq]))
+   hist=page.evaluate("JSON.stringify(d.history)")
+   activate_existing();close()
+   assert page.evaluate("h=>JSON.stringify(d.history.slice(0,-1))===h",hist)
+   assert page.evaluate('d.program.completed')==i+1
+  closed=page.evaluate("JSON.stringify(d.history)")
+  page.evaluate("show('home')")
+  page.get_by_role('button',name='Bilan et prochain programme',exact=False).first.click()
+  entry=page.get_by_role('button',name='Actualiser ou confirmer mes objectifs',exact=False)
+  assert entry.count()==1
+  entry.click()
+  confirm=page.get_by_role('button',name='Valider mes objectifs et voir le prochain programme',exact=False)
+  assert confirm.count()==1
+  confirm.click()
+  assert page.evaluate("JSON.stringify(d.history)")==closed
+  print(json.dumps({'newCyclePreparationReached':True,'newCycleNotAssumed':True,'journalPreserved':True,'workerOfflineReload':True}),flush=True)
  b.close()
 srv.shutdown()

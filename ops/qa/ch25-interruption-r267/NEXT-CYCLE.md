@@ -1,0 +1,2 @@
+# QA r267 : prolongation CH25
+Réutilisation des témoins 4 et 6 créneaux, plus un parcours natif à deux créneaux jusqu’au formulaire du prochain programme. Le nouveau programme n’est pas présumé créé. PWA : reprise stock via SW hors ligne, retour au réseau et contrôle sans doublon ; pas de changement de version/rollback dans ce paquet. Aucun changement produit.
