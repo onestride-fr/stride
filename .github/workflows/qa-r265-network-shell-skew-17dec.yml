@@ -122,6 +122,8 @@ jobs:
              const reg=await navigator.serviceWorker.getRegistration(), controller=navigator.serviceWorker.controller;
              return controller?.state==='activated'&&controller===reg?.active&&keys.length===1&&keys[0]===key;
             },nextKey);
+            const cacheBefore=await a.evaluate(async ({key,scope})=>{const cache=await caches.open(key);return Promise.all(['','index.html','coach-salle-exercise-variation.js?v=2'].map(async path=>{const res=await cache.match(new URL(scope+path,location.origin));if(!res)return [path,null];const digest=await crypto.subtle.digest('SHA-256',await res.arrayBuffer());return [path,Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')];}));},{key:nextKey,scope});
+            console.log('CACHE BEFORE CUT',JSON.stringify(cacheBefore),JSON.stringify(requests.filter(x=>x[0]==='healed').slice(0,14)));
             phase='cut';
             const restored=await a.reload({waitUntil:'domcontentloaded'});
             const body=await restored.body();
