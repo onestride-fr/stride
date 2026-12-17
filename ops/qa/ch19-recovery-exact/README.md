@@ -1,0 +1,20 @@
+# CH19 — admission du conseil REC, PWA et effort extérieur
+
+Produit exact : r265 `e6a379c4593c5d20365b9171e067dd21e4151b86` → `c9edab1b480d75e64b467f2b3e79e0bd5622ca88`, seul `demo2/index.html` (SHA-256 `e658041b5ec604f6f476c4c81567632dcc2e38557a0ce4058d002f2cd0733c9c`). [Revue initiale](https://github.com/onestride-fr/stride/blob/a49fbeb1e124b3cc21989795b66d582cbe3cbc8e/demo2/tests/experiments/ch19-rec-fatigue/README.md) : 22 paires natives et REC/RESET/BONUS. Les commits de la suite sont uniquement du QA. Le produit limite un motif de confirmation de forte fatigue, pas les règles de fatigue ailleurs, l'effort extérieur, le conseil de maintien, la dose du programme, ni les protections.
+
+## Stock → candidat → stock : navigateur et origine réellement coupés
+[4 trajectoires × 3 relectures](https://github.com/onestride-fr/stride/actions/runs/49969212168/job/154023026933) ; [répétition verte](https://github.com/onestride-fr/stride/actions/runs/49969422213/job/154023727630), non additionnée à la couverture. Chromium, même origine isolée, coupure du serveur et navigateur offline, POST témoin échoue sans parvenir au serveur. Service workers réellement remplacés, cache natif vérifié et SHA-256 de l'index servi au navigateur après build de chaque édition. Identifiant de cache candidat différencié pour le banc seulement. Profils et archives fictifs; une page pilote, second onglet passif sans action ni navigation pendant l'écriture.
+
+Cas | Conseil stock / candidat / stock de retour
+--- | ---
+BONUS-only difficile, J−18 h | Oui / Non / Oui
+Ponctuelle interrompue après une série, ressenti difficile, J−44 h | Oui / Non / Oui
+Vraie séance prévue difficile, J−18 h | Oui / Oui / Oui
+Ponctuelle complète difficile, J−44 h | Oui / Oui / Oui
+
+Journal ouvert, ligne visible et détail, trois entrées et non-avancement confirmés, aperçu et séance normale effectivement lancée identiques (Maintenir cliqué si conseil). Avant chaque bascule, la fixture restaure à l'identique le seul instantané de départ, via l'onglet écrivain : ce n'est pas une preuve de transport d'une nouvelle séance active à travers les versions. Conservation de l'état de départ, prescriptions, archives et profil voisin. Pas de test de deux écrivains, de synchronisation, de vrai téléphone ou de données réelles.
+
+## Activité extérieure saisie via l'interface
+[16 paires natives](https://github.com/onestride-fr/stride/actions/runs/49969609957/job/154024335703), Chromium : profil Régulier sportif novice en musculation; vrai Parcours → Consulter le programme → Sport hors OneStride → Vélo / VTT 55 min, durée, date, ressenti et Enregistrer; ensuite aperçu puis réel lancement normal. Historiques fictifs : neutre, effort programmé valide, BONUS seul et ponctuelle interrompue. Exposition difficile à 18 h / 44 h, ou modérée à 8 h (historique à 18 h / 44 h). Même charge logique, plan, doses, état fatigue hors conseil, et mêmes archives/témoins; aucun changement de phase ou avancement au lancement. Le signal cycliste exigeant récent est annoncé à 18 h dans les deux versions et n'empêche jamais de choisir la séance normale. À 44 h, les muscles cyclistes restent considérés par le produit; le motif « activité sportive exigeante récemment » n'est pas émis (seuil d'avis 24 h du code existant, pas une recommandation médicale). À 8 h après vélo modéré, pas de motif externe dur. Les seules divergences de présence sont les alertes de provenance non recevable attendues. HOLD sur un nouveau changement : aucune lacune supplémentaire démontrée avec ces témoins, pas de prétention générale pour les autres sports, postes ou calendriers réels.
+
+Les premières tentatives du job externe ont échoué sur une assertion hors scénario puis sur le libellé Parcours propre à une séance active; le banc final emploie le vrai bouton sans séance active. Un ancien workflow à checkout superficiel a aussi échoué sur la récupération d'un objet Git historique; aucun octet produit n’a changé. Aucune intégration, publication ou donnée réelle.
