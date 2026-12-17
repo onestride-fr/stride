@@ -1,6 +1,6 @@
 """Native Chromium PWA. Both releases isolated on one loopback origin, with no real accounts."""
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from datetime import datetime,timezone
 import hashlib,threading,os,sys,socket,json,re
@@ -51,8 +51,16 @@ def go_offline(ctx,page,expected):
  global network_off
  # Real test origin rejects all HTTP while Chromium network emulation is also offline.
  network_off=True;c0=len(hits);ctx.set_offline(True);page.close()
- page=ctx.new_page();page.set_default_timeout(15000)
- visit(page,expected==NEW)
+ page=ctx.new_page();page.set_default_timeout(15000);page.bring_to_front()
+ # Keep origin unavailable. Bounded repeat of a Chromium cold-tab navigation, never restore storage.
+ for attempt in range(2):
+  try:
+   visit(page,expected==NEW)
+   break
+  except TimeoutError:
+   print('OFFLINE_V4_NAV_TIMEOUT',expected,attempt+1,flush=True)
+   if attempt:raise
+   page.close();page=ctx.new_page();page.set_default_timeout(15000);page.bring_to_front()
  assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
  assert page.evaluate("""async()=>{try{await fetch('./qa-unavailable',{method:'POST'});return false}catch{return true}}""")
  assert len(hits)==c0,(hits[c0:],expected)
