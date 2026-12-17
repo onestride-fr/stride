@@ -92,6 +92,8 @@ with sync_playwright() as pw:
      p.evaluate("d.active.sessionName='Renforcement musculaire complet avec progression des mouvements repères pour le haut du corps';show('journey')")
      tl=tab_lines(p);shot(p,key+'-parcours-actif')
      if stage=='B':
+      bounds=p.locator('.ux266-journey').evaluate("e=>[e.getBoundingClientRect().bottom,document.querySelector('body > nav').getBoundingClientRect().top,e.scrollWidth,e.clientWidth]")
+      assert bounds[0]<=bounds[1]+1 and bounds[2]<=bounds[3]+1,bounds
       assert len(tl)==4 and all(x['lines']==1 and min(x['min'],x['h'])>=44 for x in tl),tl
       activa=state(p)
       dlg=enter(p);fit(dlg);expect(dlg.get_by_text('Ajustements après la séance en cours.')).to_be_visible()
