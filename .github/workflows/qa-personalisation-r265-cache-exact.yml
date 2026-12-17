@@ -1,4 +1,4 @@
-name: QA Personalisation r265 exact offline rollback
+name: QA Personalisation r265 native circuit rollback
 on:
   push:
     branches: [qa/personalisation-r265-cache-exact]
@@ -7,134 +7,177 @@ permissions:
 jobs:
   chrome:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
-      - name: Install browser driver
-        run: python3 -m pip install playwright==1.51.0
-      - name: Check two offline rollbacks using real Chrome and exact service workers
+      - name: Checkout pinned stock
+        uses: actions/checkout@v4
+        with:
+          ref: aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          path: stock
+          sparse-checkout: demo2
+          persist-credentials: false
+      - name: Checkout pinned candidate
+        uses: actions/checkout@v4
+        with:
+          ref: a1317de5ded70044dfcc203eb1b72c56417c126c
+          path: candidate
+          sparse-checkout: demo2
+          persist-credentials: false
+      - name: Start exact stock and candidate, create and finish a circuit offline, check rollback
         shell: bash
         run: |
           set -euo pipefail
-          for pair in stock:aa755d1f867e1552e5397082cbdd9b6f91a4ae11 candidate:a1317de5ded70044dfcc203eb1b72c56417c126c; do
-            stage=${pair%:*}; sha=${pair#*:}; mkdir "$stage"
-            for file in sw.js index.html; do
-              curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$sha/demo2/$file" -o "$stage/$file"
-            done
-          done
-          curl -fsSL 'https://raw.githubusercontent.com/onestride-fr/stride/a1317de5ded70044dfcc203eb1b72c56417c126c/demo2/onestride-creations.js' -o candidate/onestride-creations.js
-
-
-          git hash-object stock/sw.js stock/index.html candidate/sw.js candidate/index.html candidate/onestride-creations.js
-          python3 -u - <<'PY'
-          from hashlib import sha256
-          from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-          from pathlib import Path
-          from threading import Thread
-          from urllib.parse import urlsplit
-          from shutil import which
-          from playwright.sync_api import sync_playwright
-          import re, time
-          mode = 'stock'
-          disconnected = False
-          seen_offline = 0
-          variant = 'exact'
-          module = 'onestride-creations.js?v=manual-native-2'
-          stages = {tag:{p.name:p.read_bytes() for p in Path(tag).iterdir()} for tag in ('stock','candidate')}
-          keys = {tag:re.search(rb"const C='([^']+)'",stages[tag]['sw.js']).group(1).decode() for tag in stages}
-          assert keys['stock'] == 'coach-demo2-v1.0.212-r265'
-          assert keys['candidate'] == 'coach-demo2-v1.0.211-r264-personalisation-native-2'
-          assert module.encode() in stages['candidate']['sw.js'] and module.encode() in stages['candidate']['index.html']
-          assert b'onestride-creations.js' not in stages['stock']['index.html']
-          intro = b'<meta charset=utf-8><title>Local cache probe</title><script>window.changes=[];navigator.serviceWorker.addEventListener("controllerchange",()=>window.changes.push(Date.now()));</script>'
-          class Local(BaseHTTPRequestHandler):
-              def log_message(self, *args): pass
-              def do_GET(self):
-                  global seen_offline
-                  if disconnected:
-                      seen_offline += 1
-                      self.close_connection=True
-                      return
-                  file = urlsplit(self.path).path.removeprefix('/demo2/')
-                  if file == 'probe':
-                      content, kind, status = intro, 'text/html', 200
-                  elif file == 'onestride-creations.js' and mode == 'stock':
-                      content, kind, status = b'not on stock', 'text/plain', 404
-                  elif file in ('sw.js','index.html','onestride-creations.js'):
-                      content = stages[mode][file]
-                      kind, status = ('text/html' if file.endswith('.html') else 'application/javascript'), 200
-                      if file == 'sw.js' and mode == 'candidate' and variant == 'shared-negative':
-                          content = content.replace(keys['candidate'].encode(), keys['stock'].encode(),1)
-                  else:
-                      # Only unrelated install dependencies are fixtures. The product HTML is fetched, not executed.
-                      content, kind, status = b'fixture', 'text/plain', 200
-                  self.send_response(status)
-                  self.send_header('Cache-Control','no-store')
-                  self.send_header('Content-Type', kind)
-                  self.send_header('Content-Length',str(len(content)))
-                  self.end_headers()
-                  self.wfile.write(content)
-          http = ThreadingHTTPServer(('127.0.0.1',0),Local)
-          Thread(target=http.serve_forever,daemon=True).start()
-          def digest(tag, file):
-              return sha256(stages[tag][file]).hexdigest()
-          with sync_playwright() as pw:
-              browser = pw.chromium.launch(executable_path=which('google-chrome'), args=['--no-sandbox'])
-              for variant in ('exact','shared-negative'):
-                  mode = 'stock'
-                  disconnected = False
-                  ctx = browser.new_context()
-                  page = ctx.new_page()
-                  url = f'http://127.0.0.1:{http.server_port}/demo2/probe'
-                  page.goto(url)
-                  page.evaluate("async ()=>{window.reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
-                  page.wait_for_function("navigator.serviceWorker.controller && window.changes.length === 1")
-                  def update(to, count):
-                      global mode
-                      mode = to
-                      page.evaluate("async ()=>{window.previous=navigator.serviceWorker.controller;await window.reg.update()}")
-                      page.wait_for_function("([n])=>window.changes.length===n&&navigator.serviceWorker.controller!==window.previous&&window.previous.state==='redundant'&&navigator.serviceWorker.controller.state==='activated'",arg=[count],timeout=15000)
-                  def fetch_hash(resource, test_page=None):
-                      return (test_page or page).evaluate("""async r=>{try {const x=await fetch(r);if (!x.ok) return 'HTTP '+x.status;return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await x.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');} catch(e){return 'offline-miss'}}""",resource)
-                  def snapshot(label, test_page=None):
-                      state=(test_page or page).evaluate("""async m=>({events:window.changes??[],worker:navigator.serviceWorker.controller?.state??null, keys:await Promise.all((await caches.keys()).sort().map(async k=>({name:k,hasModule:!!(await (await caches.open(k)).match('/demo2/'+m))})))})""",module)
-                      print(variant,label,state)
-                      return state
-                  def app_keys(state):
-                      return [x['name'] for x in state['keys'] if x['name'].startswith('coach-demo2-')]
-                  assert app_keys(snapshot('stock activated'))==[keys['stock']]
-                  disconnected=True
-                  assert fetch_hash('index.html')==digest('stock','index.html')
-                  assert fetch_hash(module)=='offline-miss'
-                  disconnected=False
-                  update('candidate', 2)
-                  ckey=keys['candidate'] if variant=='exact' else keys['stock']
-                  assert app_keys(snapshot('candidate activated'))==[ckey]
-                  disconnected=True
-                  assert fetch_hash('index.html')==digest('candidate','index.html')
-                  assert fetch_hash(module)==digest('candidate','onestride-creations.js')
-                  assert app_keys(snapshot('candidate offline requests'))==[ckey]
-                  disconnected=False
-                  update('stock',3)
-                  assert app_keys(snapshot('stock reactivated before fetch'))==[keys['stock']]
-                  assert fetch_hash(module)=='HTTP 404'
-                  assert app_keys(snapshot('stock reactivated after 404'))==[keys['stock']]
-                  disconnected=True
-                  assert fetch_hash('index.html')==digest('stock','index.html')
-                  expected='offline-miss' if variant=='exact' else digest('candidate','onestride-creations.js')
-                  assert fetch_hash(module)==expected
-                  assert app_keys(snapshot('stock offline after requests'))==[keys['stock']]
-                  # Try a fresh controlled document. The test origin is still cut; a cached stock navigation must win.
-                  # Avoid executing the application: serve a probe from the browser HTTP cache only while reopening.
-                  disconnected=False
-                  second=ctx.new_page()
-                  second.goto(url)
-                  second.wait_for_function("navigator.serviceWorker.controller?.state==='activated'")
-                  disconnected=True
-                  assert fetch_hash('index.html',second)==digest('stock','index.html')
-                  assert fetch_hash(module,second)==expected
-                  assert app_keys(snapshot('stock offline reopened',second))==[keys['stock']]
-                  assert seen_offline>0
-                  print('PASS', variant, 'offline origin failures',seen_offline,'candidate served after rollback:',expected!='offline-miss')
-                  ctx.close()
-              browser.close()
-          PY
+          test "$(git -C stock rev-parse HEAD)" = aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          test "$(git -C candidate rev-parse HEAD)" = a1317de5ded70044dfcc203eb1b72c56417c126c
+          npm install --prefix "$RUNNER_TEMP/onestride-qa" --no-audit --no-fund --save-exact playwright@1.51.0
+          export NODE_PATH="$RUNNER_TEMP/onestride-qa/node_modules"
+          export QA_STOCK_ROOT="$PWD/stock/demo2"
+          export CHROME_BIN="$(command -v google-chrome)"
+          cat > candidate/demo2/tests/qa-r265-reader-rollback.cjs <<'JS'
+          'use strict';
+          // Local origin only. No intercepted application requests, no real profile.
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+          const oldRoot=path.resolve(process.env.QA_STOCK_ROOT||'');
+          assert(process.env.QA_STOCK_ROOT && fs.existsSync(path.join(oldRoot,'sw.js')));
+          const root=path.resolve(__dirname,'..');
+          let old=true;
+          const server=http.createServer((req,res)=>{
+           const name=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
+           const activeRoot=old?oldRoot:root;
+           const file=path.resolve(activeRoot,name);
+           if(!file.startsWith(activeRoot+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();
+           const mime={js:'application/javascript',css:'text/css',html:'text/html',webp:'image/webp',json:'application/json',webmanifest:'application/manifest+json'};
+           res.writeHead(200,{'Content-Type':mime[name.split('.').pop()]||'application/octet-stream','Cache-Control':'no-store'});
+           res.end(fs.readFileSync(file));
+          });
+          const listen=port=>new Promise(r=>server.listen(port,'127.0.0.1',r));
+          const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
+          (async()=>{
+           const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',
+            args:['--no-sandbox','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
+           const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+           ctx.setDefaultTimeout(5000);
+           const errors=[],alerts=[];
+           ctx.on('page',p=>{
+            p.on('pageerror',e=>errors.push(String(e)));
+            p.on('dialog',async m=>{alerts.push(m.message());await m.accept()});
+           });
+           try{
+           await listen(0);
+           const port=server.address().port,url='http://127.0.0.1:'+port+'/';
+           const base='coach-demo2-v1.0.212-r265',native='coach-demo2-v1.0.211-r264-personalisation-native-2';
+           let p=await ctx.newPage();
+           const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
+           const activate=async key=>{
+            for(let n=0;n<300;n++){
+             if(await p.evaluate(async key=>{
+             const reg=await navigator.serviceWorker.getRegistration();
+             return reg?.active?.state==='activated'&&navigator.serviceWorker.controller?.state==='activated'&&
+              !reg.installing&&!reg.waiting&&await caches.has(key)&&!(await caches.keys()).some(k=>k.startsWith('coach-demo2-')&&k!==key);
+            },key)){console.log('activated',key);return}
+             await new Promise(r=>setTimeout(r,100));
+            }
+            throw Error('worker activation timeout '+key);
+           };
+           const cut=async()=>{
+            await stop();await ctx.setOffline(true);
+            assert.equal(await ev('navigator.onLine'),false);
+            assert.equal(await ev("fetch('/uncached-sentinel').then(()=>true,()=>false)"),false);
+           };
+           const reopen=async()=>{
+            await p.close();p=await ctx.newPage();
+            const response=await p.goto(url);
+            assert(response.fromServiceWorker());assert.equal(await ev('navigator.onLine'),false);
+           };
+           await p.goto(url);await activate(base);
+           assert.equal(await ev("fetch('/onestride-creations.js?v=manual-native-2').then(r=>r.status)"),404);
+           old=false;await ev('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)');await activate(native);
+           await cut();await reopen();
+           assert.equal(await ev("fetch('/onestride-creations.js?v=manual-native-2').then(r=>r.ok)"),true);
+           await ev(`d={...d,gym:'QA',name:'Ada',coachScreen:'none',birthDate:'1990-01-01',level:'regular',strideGymConfirmed:true,strideGoalsConfirmed:true,
+           health:[{weight:71,date:100}],readiness:[],program:{id:123,completed:0,weeks:4,total:8,frequency:2,focus:'upper',started:Date.now(),sessions:[],changes:[]}};
+           profiles={current:'qa',items:{qa:{name:'Ada',data:d},qb:{name:'Ben',data:structuredClone(d)}}};
+           gyms={QA:{present:['press','row'],absent:[]}};save();show('home');void 0`);
+           const protectedData="JSON.stringify([d.program,d.health,profiles.items.qb])",before=await ev(protectedData);
+           await click('◎ Objectifs');await click('Mes créations · Créer une séance');await click('Créer une séance');
+           await p.fill('#manualName','Circuit QA');await p.fill('#rounds','2');
+           for(const [k,kg,reps] of [['press',0,9],['row',17.5,8],['press',12,6]]){
+            await p.selectOption('#creations select',k);await click('Ajouter');
+            for(const [name,value] of Object.entries({kg,reps,rest:0,restAfter:0}))
+             await p.locator('[data-key='+name+']').last().fill(String(value));
+           }
+           await p.locator('#creations [type=submit]').click();await click('Lancer');
+           const block="window.realWrite=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw new DOMException('QA','QuotaExceededError')};void 0";
+           const unblock="Storage.prototype.setItem=realWrite;void 0";
+           let inProgress;
+           for(let i=0;i<6;i++){
+            const [kg,reps]=[[0,9],[17.5,8],[12,6]][i%3];
+            assert.equal(await p.inputValue('#kg'),String(kg));assert.equal(await p.inputValue('#reps'),String(reps));
+            if(!i){await ev(block);await p.click('#strideWorkSetAction');assert.equal(await ev('d.active.logs.length'),0);await ev(unblock)}
+            await p.click('#strideWorkSetAction');
+            assert.equal(await ev('d.active.logs.length'),i+1);
+            if(i===1){
+             await ev('routeBackup()');
+             const saved=p.waitForEvent('download');await click('Exporter le profil actif');
+             inProgress=fs.readFileSync(await (await saved).path());
+             await reopen();await ev("show('history')");await click('Reprendre · Circuit QA');
+             console.log('offline tab closed and reopened at step 3');
+            }
+           }
+           await click('Terminer la séance');await ev(block);await click('Enregistrer mon bilan');
+           assert.equal(await ev('d.history.length'),0);assert.equal(await ev('d.active.logs.length'),6);await ev(unblock);
+           await click('Enregistrer mon bilan');await click('Circuit QA');
+           assert.equal(await p.locator('.exercisehistory').count(),6);
+           assert.equal(await ev(protectedData),before);
+           assert.deepEqual(await ev('d.history[0].logs.map(z=>[z.k,z.kg,z.reps,z.round])'),
+            [1,2].flatMap(round=>[['press',0,9,round],['row',17.5,8,round],['press',12,6,round]]));
+           const original=await ev('JSON.stringify(d.history)');
+           console.log('native 6 occurrences, 2 rounds, quota on set and finish, protected data OK');
+           await ev('routeBackup()');
+           const pending=p.waitForEvent('download');await click('Exporter le profil actif');
+           const file=await (await pending).path();
+           const restore=()=>p.setInputFiles('#restorefile',{name:'qa.json',mimeType:'application/json',buffer:fs.readFileSync(file)});
+           await ev(block);await restore();await p.waitForFunction("document.querySelector('#restorefile')?.value===''");await ev(unblock);
+           assert.equal(await ev('Object.keys(profiles.items).length'),2);
+           await restore();await p.waitForFunction('Object.keys(profiles.items).length===3');
+           const restored=await ev('Object.values(profiles.items)[2].data.history');
+           assert.equal(restored[0].manualOwner,await ev('Object.keys(profiles.items)[2]'));
+           assert.deepEqual(restored,JSON.parse(original).map(h=>({...h,manualOwner:restored[0].manualOwner})));
+           assert.equal(await ev('Object.values(profiles.items)[2].data.manualLibrary.models[0].draft.rounds'),2);
+           assert.equal(await ev(protectedData),before);
+           console.log('backup download, failed restore, non-destructive restore OK');
+           await ev('routeBackup()');
+           await p.setInputFiles('#restorefile',{name:'active.json',mimeType:'application/json',buffer:inProgress});
+           await p.waitForFunction('Object.keys(profiles.items).length===4');
+           const restoredId=await ev('Object.keys(profiles.items)[3]');
+           await ev("switchProfile("+JSON.stringify(restoredId)+")");
+           await ev("show('history')");await click('Reprendre · Circuit QA');
+           assert.equal(await p.inputValue('#kg'),'12');assert.equal(await p.inputValue('#reps'),'6');
+           assert.equal(await ev('d.active.logs.length'),2);
+           await ev("switchProfile('qa')");
+           assert.equal(await ev(protectedData),before);
+           console.log('active backup restored to a new profile and resumed at step 3');
+           const disk=await ev('localStorage.getItem(profileKey)');
+           const other=await ctx.newPage();await other.goto(url);
+           assert.equal(await other.evaluate('localStorage.getItem(profileKey)'),disk);
+           old=true;await listen(port);await ctx.setOffline(false);
+           await ev('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)');await activate(base);
+           await cut();
+           await other.reload();assert.equal(await other.evaluate('localStorage.getItem(profileKey)'),disk);
+           await other.close();await reopen();
+           assert.equal(await ev('localStorage.getItem(profileKey)'),disk);
+           assert.equal(await ev("fetch('/onestride-creations.js?v=manual-native-2').then(()=>true,()=>false)"),false);
+           const retained=await ev('JSON.stringify(d.history)');
+           console.log('rollback view maintains exact Journal:',retained===original);
+           assert.equal(await ev('localStorage.getItem(profileKey)'),disk);
+           assert.equal(await ev(protectedData),before);
+           // Do not exercise a write in the old reader; this comparison is only a read and preserves evidence.
+           assert.equal(retained,original);
+           assert.deepEqual(errors,[]);
+           console.log('rollback offline, profile store byte-identical, alerts',alerts);
+           }finally{await browser.close();if(server.listening)await stop()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          
+          JS
+          node candidate/demo2/tests/qa-r265-reader-rollback.cjs
