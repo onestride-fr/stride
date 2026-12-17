@@ -81,13 +81,55 @@ function compareText(h,current,id){
  const delta=current-getScore(h.prior,id), when=h.morning?'depuis ce matin':'depuis le '+shortDate.format(new Date(h.prior.date));
  return delta===0?'Stable '+when:(delta>0?'+':'−')+Math.abs(delta)+(Math.abs(delta)===1?' point ':' points ')+when;
 }
+
+const lotStates={demo:'Publié Démo',reviewed:'Revu pour composition',delivered:'Livré, à revoir',blocked:'Bloqué',todo:'À faire',unqualified:'État à qualifier'};
+const lotRank=['demo','reviewed','delivered','blocked','todo','unqualified'];
+const lotCounts=lots=>Object.fromEntries(lotRank.map(k=>[k,lots.filter(l=>l.status===k).length]));
+const validLot=l=>l&&typeof l.label==='string'&&typeof l.evidence==='string'&&Object.hasOwn(lotStates,l.status);
+function lotSummary(lots){
+ const counts=lotCounts(lots);
+ const summary=make('div',undefined,'project-coach-lot-counts');
+ for(const k of lotRank){if(!counts[k])continue;const badge=make('span',counts[k]+' '+lotStates[k]);badge.dataset.state=k;summary.append(badge);}
+ return summary;
+}
+function lotList(lots){
+ const list=make('ul',undefined,'project-coach-lots');
+ for(const lot of lots){
+  const item=make('li');const title=make('strong',lot.label);
+  const status=make('span',lotStates[lot.status],'project-coach-lot-state');status.dataset.state=lot.status;
+  item.append(title,status,make('p',lot.evidence,'project-coach-count'));
+  if(lot.url&&/^https:\/\/github\.com\/onestride-fr\/stride\/(actions\/runs\/\d+|commit\/[a-f0-9]{40})$/.test(lot.url)){
+   const link=make('a','Voir la preuve');link.href=lot.url;link.target='_blank';link.rel='noopener noreferrer';item.append(link);
+  }
+  list.append(item);
+ }
+ return list;
+}
+function lotDashboard(plan){
+ const box=make('section',undefined,'project-coach-overall project-coach-lot-dashboard');
+ box.append(make('h3','Suivi par lots fonctionnels'));
+ if(!plan){box.append(make('p','Inventaire des lots indisponible. Les jauges historiques restent accessibles.'));return box;}
+ const all=Object.values(plan.rows),lots=all.flatMap(r=>r.lots);
+ const tracked=lots.filter(l=>l.status!=='unqualified');
+ box.append(make('strong',lots.length+' lots identifiés · '+all.length+' chapitres','project-coach-overall-value'),
+  make('p',tracked.length+' lots avec statut de suivi · '+(lots.length-tracked.length)+' à qualifier. Inventaire initial, non exhaustif : le total peut évoluer après revue du cahier des charges.'),
+  lotSummary(lots),make('p','Un lot est une capacité fonctionnelle, pas un commit. « Revu » autorise la préparation du candidat, pas sa mise en ligne. Les activités de validation et d’intégration restent distinctes des jauges historiques.','project-coach-count'));
+ return box;
+}
+async function loadLots(){
+ try{
+  const r=await fetch(new URL('./lots.json',import.meta.url),{cache:'no-cache'});if(!r.ok)return null;
+  const p=await r.json();if(!p.rows||Object.keys(p.rows).length!==37||!Array.from({length:37},(_,i)=>p.rows[i+1]).every(x=>x&&Array.isArray(x.lots)&&x.lots.length>0&&x.lots.every(validLot)))return null;return p;
+ }catch{return null;}
+}
+
 export async function mount(panel){
  const root=make('div',undefined,'project-coach');
  const h=make('h2','Projet Coach'),intro=make('p','Les chantiers Salle passent en premier. Les problèmes critiques de sécurité restent prioritaires à tout moment. Ouvre un chapitre pour suivre ce qui avance et ce qu’il reste à faire.');
  const state=make('p','Chargement du dernier point…','project-coach-meta');state.setAttribute('role','status');
  root.append(h,intro,state);panel.replaceChildren(root);
  try{
-  const response=await fetch(new URL('./progress.json',import.meta.url),{cache:'no-cache'});
+  const [response,lotPlan]=await Promise.all([fetch(new URL('./progress.json',import.meta.url),{cache:'no-cache'}),loadLots()]);
   if(!response.ok)throw Error('Indisponible');
   const snapshot=await response.json();if(!valid(snapshot))throw Error('Données incomplètes');
   state.textContent='Instantané du '+stamp.format(new Date(snapshot.date))+' (Paris) · Démo '+snapshot.demo+' · Coach '+snapshot.coach+(snapshot.official?' · Officielle '+snapshot.official:'');
@@ -122,13 +164,17 @@ export async function mount(panel){
    const summary=make('summary'),label=make('strong',r.id+'. '+r.title),pct=make('span',r.percent+' %','project-coach-pct');
    const bar=make('progress');bar.max=100;bar.value=r.percent;bar.setAttribute('aria-label','Avancement estimé : '+r.title);
    summary.append(label,pct,trendGauge(bar,history,r.id));
+   const plan=lotPlan?.rows[r.id];
+   if(plan){summary.append(make('span',plan.lots.length+' lots identifiés · '+(plan.scope==='draft'?'à qualifier':'suivi initial'),'project-coach-lot-line'),lotSummary(plan.lots));}
    const delta=compareText(history,r.percent,r.id);if(delta)summary.append(make('span',delta,'project-coach-delta'));
 
    const detail=make('dl');
    if(history.past.length||history.morning){const list=history.past.map(p=>shortDate.format(new Date(p.date))+' : '+getScore(p,r.id)+' %');if(history.morning)list.push('Ce matin : '+getScore(history.morning,r.id)+' %');detail.append(make('dt','Historique de la jauge'),make('dd',list.join(' · ')+' · Maintenant : '+r.percent+' %'));}
    for(const [caption,key] of (r.owner?trackingFields:fields))detail.append(make('dt',caption),make('dd',r[key]||'Non documenté'));
    if(r.owner&&r.live)detail.append(make('dt','Détail des versions'),make('dd',r.live));
-    card.append(summary,detail);list.append(card);cards.push([index,card]);
+    card.append(summary);
+    if(plan){const area=make('section',undefined,'project-coach-lot-detail');area.append(make('h4','Lots du chapitre'),lotList(plan.lots));card.append(area);}
+    card.append(detail);list.append(card);cards.push([index,card]);
    }
    return section;
   });
@@ -140,6 +186,8 @@ export async function mount(panel){
   };
   all.addEventListener('click',()=>filter(false));priority.addEventListener('click',()=>filter(true));
   const indicators=snapshot.indicators;
+  root.append(lotDashboard(lotPlan));
+  if(lotPlan?.related?.lots?.every(validLot)){const other=make('details',undefined,'project-coach-card project-coach-related');other.append(make('summary',lotPlan.related.title),lotSummary(lotPlan.related.lots),lotList(lotPlan.related.lots));root.append(other);}
   root.append(overall,
    indicatorCard('developments','Nouveaux développements du Coach 2.0',indicators?.coachDevelopments),
    indicatorCard('priority-sports','Fonctions sportives prioritaires',indicators?.prioritySports),

@@ -1,0 +1,906 @@
+{
+  "date": "2026-12-17",
+  "scope": "Inventaire initial GPT, périmètres à confirmer avec José. Aucun total n’est une estimation du temps restant. Les lots sont des capacités distinctes, pas des commits.",
+  "rows": {
+    "1": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH1-L1",
+          "label": "Moteur objectifs, inventaire et historique",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH1-L2",
+          "label": "Mesure de pertinence par profil",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH1-L3",
+          "label": "Validation terrain",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "2": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH2-L1",
+          "label": "Séparation Démo/Officielle et droits",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH2-L2",
+          "label": "Contrôle des accès distants",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "3": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH3-L1",
+          "label": "Critères objectifs et comparaisons",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH3-L2",
+          "label": "Recette appareils réels",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "4": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH4-L1",
+          "label": "Corpus indépendant de régression",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH4-L2",
+          "label": "Revue des capacités et porte CI",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "5": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH5-L1",
+          "label": "Interprétation douleurs/restrictions",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH5-L2",
+          "label": "Cas composés et reprise",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH5-L3",
+          "label": "Recette physique",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "6": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH6-L1",
+          "label": "Cohérence programme et lecteur",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH6-L2",
+          "label": "Redémarrage, annulation et ajouts",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH6-L3",
+          "label": "Transitions, mixte et mobile",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "7": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH7-L1",
+          "label": "REC-001 : choix de récupération",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH7-L2",
+          "label": "RESET et BONUS non bloquants",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH7-L3",
+          "label": "Navigation et conflits",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "8": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH8-L1",
+          "label": "Contrats des modules sportifs",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH8-L2",
+          "label": "Séparation stratégie/prescription/validation",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "9": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH9-L1",
+          "label": "Règles déterministes et repli",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH9-L2",
+          "label": "IA locale sur mobiles",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "10": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH10-L1",
+          "label": "Interprétation des objectifs libres",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH10-L2",
+          "label": "Formulations mixtes et contradictions",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH10-L3",
+          "label": "Recette IA réelle",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "11": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH11-L1",
+          "label": "Objectifs structurés et priorités musculaires",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH11-L2",
+          "label": "Combinaisons multiobjectifs",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH11-L3",
+          "label": "Vidéo seule et mixte",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "12": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH12-L1",
+          "label": "Analyse de références sportives autorisées",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH12-L2",
+          "label": "Méthodes avancées et complémentarité",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "13": {
+      "scope": "partial",
+      "lots": [
+        {
+          "id": "CH13-L1",
+          "label": "Premier socle calendrier et stratégie Salle",
+          "status": "demo",
+          "evidence": "r265 · composition Salle",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49882389581"
+        },
+        {
+          "id": "CH13-L2",
+          "label": "Pont lecteur pour formats six jours",
+          "status": "reviewed",
+          "evidence": "Revue GPT 4/4 ; création des nouveaux formats encore interdite",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49932670370"
+        },
+        {
+          "id": "CH13-L3",
+          "label": "Calendrier : formulations et dates",
+          "status": "delivered",
+          "evidence": "64 → 0 écarts sur 121 formulations",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49940507949"
+        },
+        {
+          "id": "CH13-L4",
+          "label": "Séances courtes et objectifs mixtes",
+          "status": "delivered",
+          "evidence": "Lot indépendant ; composition nécessaire",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49909401369"
+        },
+        {
+          "id": "CH13-L5",
+          "label": "Activation formats six jours et reprise compatible",
+          "status": "blocked",
+          "evidence": "Dépend du lecteur et du garde des écritures anciennes"
+        },
+        {
+          "id": "CH13-L6",
+          "label": "Recette du paquet final et téléphone",
+          "status": "todo",
+          "evidence": "Non validée"
+        }
+      ]
+    },
+    "14": {
+      "scope": "partial",
+      "lots": [
+        {
+          "id": "CH14-L1",
+          "label": "Expérience musculaire séparée et dose initiale ciblée",
+          "status": "demo",
+          "evidence": "Socle Salle r265",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49882389581"
+        },
+        {
+          "id": "CH14-L2",
+          "label": "Dose sur historiques comparables et maintien volontaire",
+          "status": "reviewed",
+          "evidence": "Dose/BONUS/PWA vérifiés ; prêt à composer",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49965508638"
+        },
+        {
+          "id": "CH14-L3",
+          "label": "Invitation volontaire à revoir son expérience",
+          "status": "reviewed",
+          "evidence": "Delta relu, consentement vert au rejeu",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49966308572"
+        },
+        {
+          "id": "CH14-L4",
+          "label": "Activité quotidienne et restauration",
+          "status": "blocked",
+          "evidence": "Prototype séparé ; contrat de sauvegarde manquant"
+        },
+        {
+          "id": "CH14-L5",
+          "label": "Composition complète et recette mobile",
+          "status": "todo",
+          "evidence": "Pas de publication des nouveaux lots"
+        }
+      ]
+    },
+    "15": {
+      "scope": "partial",
+      "lots": [
+        {
+          "id": "CH15-L1",
+          "label": "Socle variété et progression Salle",
+          "status": "demo",
+          "evidence": "Premier lot Salle r265",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49882389581"
+        },
+        {
+          "id": "CH15-L2",
+          "label": "Familles, lieu, repères, poussée et charnière",
+          "status": "reviewed",
+          "evidence": "Paquet unifié 19/19 ; accepté pour composition uniquement",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49962023886"
+        },
+        {
+          "id": "CH15-L3",
+          "label": "Transparence matériel et tirage unilatéral",
+          "status": "delivered",
+          "evidence": "Lots hors du paquet unifié ; composition à faire"
+        },
+        {
+          "id": "CH15-L4",
+          "label": "Catalogue inactif : pompes, fentes, RDL, variantes",
+          "status": "todo",
+          "evidence": "Validation catalogue, matériel, visuels"
+        },
+        {
+          "id": "CH15-L5",
+          "label": "Composition et recette mobile",
+          "status": "todo",
+          "evidence": "Pas de publication des nouveaux lots"
+        }
+      ]
+    },
+    "16": {
+      "scope": "partial",
+      "lots": [
+        {
+          "id": "CH16-L1",
+          "label": "Six méthodes : biset, superset, drop set, rest-pause, pyramide, tempo",
+          "status": "delivered",
+          "evidence": "Candidat 121894ca ; 27 parcours ; techniques désactivées"
+        },
+        {
+          "id": "CH16-L2",
+          "label": "Éligibilité, transitions, remplacements et sécurité",
+          "status": "delivered",
+          "evidence": "Tests du prototype ; couverture complète à vérifier"
+        },
+        {
+          "id": "CH16-L3",
+          "label": "Stockage transactionnel et reprise",
+          "status": "blocked",
+          "evidence": "Prototype a937f820 : anciens écrivains, révisions et commande favori vérifiés en QA. Raccordement produit / cloud encore bloqués.",
+          "url": "https://github.com/onestride-fr/stride/commit/a937f820e40fa582a717a949ceec66ffc25965ce"
+        },
+        {
+          "id": "CH16-L4",
+          "label": "Parcours Maison et ponctuel complets",
+          "status": "todo",
+          "evidence": "Cas éligibles de création à clôture"
+        },
+        {
+          "id": "CH16-L5",
+          "label": "Restauration et conflits cloud/multiappareils",
+          "status": "blocked",
+          "evidence": "Pas de preuve réelle de synchronisation"
+        },
+        {
+          "id": "CH16-L6",
+          "label": "Recette téléphone et activation Démo",
+          "status": "todo",
+          "evidence": "Aucune technique publiée"
+        }
+      ]
+    },
+    "17": {
+      "scope": "partial",
+      "lots": [
+        {
+          "id": "CH17-L1",
+          "label": "Progression Salle et cycles ciblés",
+          "status": "demo",
+          "evidence": "r254 puis r265 sur périmètre ciblé",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49882389581"
+        },
+        {
+          "id": "CH17-L2",
+          "label": "Progression combinée accessoires et kettlebell",
+          "status": "reviewed",
+          "evidence": "5/5 natifs et PWA ; blob composé, pas une release",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49929934143"
+        },
+        {
+          "id": "CH17-L3",
+          "label": "Périodisation tous objectifs et décharge",
+          "status": "todo",
+          "evidence": "Couverture générale à compléter"
+        },
+        {
+          "id": "CH17-L4",
+          "label": "Composition, recette mobile et terrain",
+          "status": "todo",
+          "evidence": "Nouveaux lots pas publiés"
+        }
+      ]
+    },
+    "18": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH18-L1",
+          "label": "Repères par appareil/cycle et rôle",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH18-L2",
+          "label": "Historique irrégulier et interruptions",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH18-L3",
+          "label": "Statistiques et continuité",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "19": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH19-L1",
+          "label": "Récupération consultative REC-001",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH19-L2",
+          "label": "Effort extérieur et historique",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH19-L3",
+          "label": "Activité quotidienne et sauvegarde",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "20": {
+      "scope": "partial",
+      "lots": [
+        {
+          "id": "CH20-L1",
+          "label": "Mixte et maintien des exercices ciblés",
+          "status": "demo",
+          "evidence": "Socle r157 et versions ultérieures"
+        },
+        {
+          "id": "CH20-L2",
+          "label": "Durée utile et complémentarité Pecs/Dos, Fessiers/Jambes",
+          "status": "delivered",
+          "evidence": "Composition PWA 2/2",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49954123714"
+        },
+        {
+          "id": "CH20-L3",
+          "label": "Sportifs 2–3 jours et matériel insuffisant",
+          "status": "delivered",
+          "evidence": "Bancs natifs, PWA sur candidats séparés",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49966084081"
+        },
+        {
+          "id": "CH20-L4",
+          "label": "Progression à 90 min et calendrier",
+          "status": "reviewed",
+          "evidence": "Nouveau 90 min et témoin 30 min verts ; périmètre seul",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49979336982"
+        },
+        {
+          "id": "CH20-L5",
+          "label": "Adaptation progressive des programmes hérités",
+          "status": "blocked",
+          "evidence": "Ancien programme 90 min : progression non appliquée",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/49978951031"
+        },
+        {
+          "id": "CH20-L6",
+          "label": "Élastiques, catalogue vidéo et recette mobile",
+          "status": "todo",
+          "evidence": "À compléter"
+        }
+      ]
+    },
+    "21": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH21-L1",
+          "label": "Contrat de recherche et quota",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH21-L2",
+          "label": "Fournisseur réel et isolation",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH21-L3",
+          "label": "Catalogue de secours et pertinence",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "22": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH22-L1",
+          "label": "Ponctuelle indépendante et Journal",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH22-L2",
+          "label": "Variantes de matériel et reprise mobile",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "23": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH23-L1",
+          "label": "Inventaire confirmé et substitutions",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH23-L2",
+          "label": "Correspondances de gestes complexes",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH23-L3",
+          "label": "Charges propres au lieu",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "24": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH24-L1",
+          "label": "Budget et coûts des exercices",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH24-L2",
+          "label": "Mesure réelle des transitions",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH24-L3",
+          "label": "Coût des techniques avancées",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "25": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH25-L1",
+          "label": "Profils fictifs par âge et niveau",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH25-L2",
+          "label": "Combinaisons activité/expérience/matériel",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "26": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH26-L1",
+          "label": "Matrices comparatives stables",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH26-L2",
+          "label": "Vidéo seule, contraintes et cas limites",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "27": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH27-L1",
+          "label": "Grille sportive indépendante",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH27-L2",
+          "label": "Pertinence des compléments",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH27-L3",
+          "label": "Validation terrain",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "28": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH28-L1",
+          "label": "Cycles longitudinaux Salle/Maison",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH28-L2",
+          "label": "Interruptions et changement de matériel",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH28-L3",
+          "label": "Recette mobile",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "29": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH29-L1",
+          "label": "PWA et repli hors ligne",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH29-L2",
+          "label": "Garde contre écritures obsolètes",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH29-L3",
+          "label": "Cloud et multiappareils",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH29-L4",
+          "label": "iOS/Android physiques",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "30": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH30-L1",
+          "label": "Banc versionné réutilisable",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH30-L2",
+          "label": "Tests longs systématiques",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH30-L3",
+          "label": "Appareils réels",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "31": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH31-L1",
+          "label": "Porte CI et vérification du build",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH31-L2",
+          "label": "Parcours complets et régressions",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "32": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH32-L1",
+          "label": "Grille d’évaluation par axe",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH32-L2",
+          "label": "Couverture et mesures comparables",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "33": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH33-L1",
+          "label": "Boucle développement/revue/publication",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH33-L2",
+          "label": "Lots fonctionnels et critères de clôture",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "34": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH34-L1",
+          "label": "Cadence H+00/H+30 et état des agents",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH34-L2",
+          "label": "Reprise après quota et absence de doublons",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "35": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH35-L1",
+          "label": "Priorisation Salle 80 % / autres 20 %",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH35-L2",
+          "label": "Vérification périodique des allocations",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "36": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH36-L1",
+          "label": "Déploiement Démo et contrôle public",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH36-L2",
+          "label": "Recette téléphone",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH36-L3",
+          "label": "Autorisation séparée Officielle",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    },
+    "37": {
+      "scope": "draft",
+      "lots": [
+        {
+          "id": "CH37-L1",
+          "label": "Bilan et preuves des 37 chapitres",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        },
+        {
+          "id": "CH37-L2",
+          "label": "Rapport final et limites",
+          "status": "unqualified",
+          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+        }
+      ]
+    }
+  },
+  "related": {
+    "title": "Codex 2 · Personnalisation (suivi séparé des 37 chapitres)",
+    "lots": [
+      {
+        "label": "Séances personnalisées et circuits",
+        "status": "delivered",
+        "evidence": "Candidat a1317de5 ; revue et composition restantes"
+      },
+      {
+        "label": "Programmes complets multi-semaines",
+        "status": "delivered",
+        "evidence": "ecb4e52a ; contre-recette verte",
+        "url": "https://github.com/onestride-fr/stride/commit/ecb4e52ac05e75fb7e0e812cd189366395ae2cee"
+      },
+      {
+        "label": "Mes créations : bibliothèque",
+        "status": "delivered",
+        "evidence": "85aa2fe4 ; dossier Chromium",
+        "url": "https://github.com/onestride-fr/stride/commit/85aa2fe46ebbdffc6c917dc9341e5af04d97208f"
+      },
+      {
+        "label": "Copies locales et sauvegarde privée",
+        "status": "delivered",
+        "evidence": "7ddcec43 ; contrat local, validation croisée CH16 restante",
+        "url": "https://github.com/onestride-fr/stride/commit/7ddcec439208d412fd2b33dcde14e787f492f75b"
+      },
+      {
+        "label": "Raccordement stockage commun et partage distant",
+        "status": "blocked",
+        "evidence": "Contrat commun non intégré, pas de partage distant"
+      }
+    ]
+  }
+}
