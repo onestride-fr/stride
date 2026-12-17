@@ -1,0 +1,61 @@
+name: Coach 17 · exact composed PWA · QA
+on:
+  push:
+    branches: [qa/ch17-joint-pwa-exact-r265]
+    paths:
+      - '.github/workflows/qa-ch17-joint-pwa-exact-r265.yml'
+      - 'ops/qa/ch17-joint-pwa-exact-r265/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [transition-two-tabs, offline-mixed-fatigue]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          SCENARIO: ${{ matrix.scenario }}
+        run: |
+          set -euo pipefail
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          STOCK=/tmp/ch17-unified/stock/demo2
+          CANDIDATE=/tmp/ch17-compose-q/pwa-exact
+          cp -a /tmp/ch17-compose-q/joint "$CANDIDATE"
+          test "$(sha256sum "$CANDIDATE/index.html" | cut -d' ' -f1)" = 8871cd8ecdf074a71c6bc9ed610622ad1ce512923888e43d693ee113129e19d4
+          cmp /tmp/ch17-compose-q/joint/stride-coach-force.js "$CANDIDATE/stride-coach-force.js"
+          python3 - "$CANDIDATE/sw.js" <<'PY'
+          from pathlib import Path
+          import re,sys
+          p=Path(sys.argv[1])
+          sw=p.read_bytes()
+          old=re.search(rb"^const C='([^']+)';",sw)[1]
+          assert old.startswith(b'coach-demo2-')
+          new=b'coach-demo2-qa-ch17-8871cd8e'
+          before=b"const C='"+old+b"';"
+          after=b"const C='"+new+b"';"
+          assert sw.count(before)==1
+          out=sw.replace(before,after,1)
+          assert out.replace(after,before,1)==sw
+          p.write_bytes(out)
+          PY
+          sha256sum "$STOCK"/{index.html,sw.js,stride-coach-force.js} "$CANDIDATE"/{index.html,sw.js,stride-coach-force.js}
+          python3 -m venv /tmp/ch17-compose-q/playwright
+          /tmp/ch17-compose-q/playwright/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          bench=ops/qa/ch17-joint-pwa-exact-r265
+          if test "$SCENARIO" = transition-two-tabs; then
+            /tmp/ch17-compose-q/playwright/bin/python -u "$bench/rollback.py" "$STOCK" "$CANDIDATE" | tee /tmp/ch17-joint-pwa-result.log
+          else
+            SECONDARY=chest EXPECT_ADVICE=yes /tmp/ch17-compose-q/playwright/bin/python -u "$bench/offline-trajectory.py" "$CANDIDATE" fat 1 8 press switch regular | tee /tmp/ch17-joint-pwa-result.log
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch17-pwa-${{ matrix.scenario }}
+          path: /tmp/ch17-joint-pwa-result.log
