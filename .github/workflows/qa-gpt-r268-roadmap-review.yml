@@ -1,0 +1,105 @@
+name: GPT r268 exact candidate independent review
+on:
+  push:
+    branches: [qa/gpt-r268-roadmap-review]
+    paths: ['.github/workflows/qa-gpt-r268-roadmap-review.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          SRC=c237138fd72ae9de04cc19a194e6212f2f047cc4
+          QA=77a0a28817c2754fa75f5625cff3490475fff525
+          git fetch --no-tags --depth=1 origin "$SRC" "$QA"
+          git archive "$QA" ops/qa/r267-ux-lisibilite | tar -x
+          D=ops/qa/r267-ux-lisibilite
+          mkdir -p /tmp/gpt-r268
+          git archive "$SRC" demo2 | tar -x -C /tmp/gpt-r268
+          C=/tmp/gpt-r268/demo2
+          test "$(git hash-object demo2/index.html)" = eef04a8744548fad2f32b116e5619ffc07013ebc
+          test "$(git hash-object "$C/index.html")" = 93cb172fc4a426d1ea4be9cb5fb16d4e04abbb39
+          test "$(cat "$C/VERSION")" = 1.0.215
+          test "$(cat "$C/BUILD_REVISION")" = r268
+          python ops/build-stride-demo-catalogue.py "$C"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' "$C/sw.js"
+          echo "43823317f6ac6df1d0be31c43d1f99dee22fcdd918f0bd98c753a54fa41eb74a  $C/index.html" | sha256sum -c
+          echo "3321b56630aacb79f76cb0e8fb7837a7436705b4b6eba7e9a892f612d523d3a2  $C/sw.js" | sha256sum -c
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs" "$C"; done
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          cd "$D"
+          cat > gpt_history_witness.py <<'PY'
+          from pathlib import Path
+          import os,json,sys
+          os.environ['QA_LEVEL']='regular'
+          exec(Path('fixture.py').read_text().split('\ntry:\n with sync_playwright()',1)[0])
+          from playwright.sync_api import expect
+          with sync_playwright() as pw:
+           br=pw.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
+           ctx=br.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,timezone_id='UTC',service_workers='block')
+           p=ctx.new_page();prep(p)
+           def see():
+            p.evaluate("show('home')")
+            before=p.evaluate('JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])')
+            p.locator('[data-stride-program-roadmap]').tap()
+            dlg=p.locator('#strideProgramRoadmap[open]');expect(dlg).to_be_visible()
+            count=dlg.locator('[data-rm-done]').inner_text()
+            metric=dlg.locator('.os-rm-hero .os-rm-metrics').inner_text()
+            progress=dlg.locator('.os-rm-strategy progress').count()
+            dlg.get_by_role('button',name='Plus de détails',exact=True).tap()
+            parts=[]
+            while True:
+             parts.append(dlg.locator('.os-rm-detail-display').inner_text())
+             nxt=dlg.get_by_role('button',name='Lire la suite',exact=True)
+             if not nxt.is_visible() or not nxt.is_enabled():break
+             nxt.tap()
+            dlg.get_by_role('button',name='Retour',exact=True).tap()
+            dlg.get_by_role('button',name='Retour',exact=True).tap()
+            assert before==p.evaluate('JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])')
+            return count,metric,progress,' '.join(' '.join(parts).split())
+           p.evaluate("""()=>{Object.assign(d.program,{name:'Renforcement',weeks:8,frequency:3,total:24,completed:3,changes:['Fréquence ajustée à 3 séances par semaine. Séances déjà réalisées conservées.','Prochaine séance allégée : moins de séries.']});}""")
+           count,metric,progress,details=see()
+           print('LATEST_ACTUAL_CHANGE',details,flush=True)
+           assert 'Dernier ajustement Prochaine séance allégée : moins de séries.' in details and 'Fréquence ajustée' not in details
+           p.evaluate("d.program.changes.push('Décision nouvelle non interprétable')")
+           count,metric,progress,details=see()
+           assert 'Dernier ajustement' not in details and 'Fréquence ajustée' not in details
+           p.evaluate("d.program.changes.push('Douleur signalée : mouvement exclu jusqu’à réévaluation.')")
+           assert 'Dernier ajustement Douleur signalée : mouvement exclu jusqu’à réévaluation.' in see()[3]
+           print('LATEST: fatigue, unknown, pain all correctly represented',flush=True)
+           witness=p.evaluate("""()=>{
+             const q=d.program;Object.assign(q,{focus:'upper',secondary:[],frequency:6,total:48,completed:4,method:'upperpriority',changes:[]});
+             const slots=Array.from({length:4},(_,i)=>({i,kind:sessionKind(q,i),rec:stridePlannedRecovery(q,i)}));
+             const slot=slots.find(x=>x.rec);if(!slot)return {slots};
+             d.history=[{programId:q.id,sessionNumber:slot.i+1,sessionKind:'upperA',start:100,end:200,logs:[{k:'press',feel:'normal'}],progressionAdvanced:true}];
+             return {slots,oldSession:d.history[0],status:sessionStatus(d.history[0]),future:Array.from({length:q.total-q.completed},(_,i)=>i+q.completed).filter(i=>!stridePlannedRecovery(q,i)).length};
+           }""")
+           assert witness.get('oldSession') and witness['status']=='complete'
+           count,metric,progress,details=see()
+           print('HISTORICAL_DISPLAY',count,metric,progress,witness,flush=True)
+           assert count=='1 séance validée' and not progress and str(witness['future']) in metric and 'Séances à venir' in metric
+           assert 'Historique incomplet' in details
+           # Full history: duplicate complete, partial advanced and two actual completions.
+           p.evaluate("""()=>{
+             const q=d.program;Object.assign(q,{focus:'strength',secondary:[],frequency:3,total:24,completed:3,method:'fullbody',changes:[]});
+             const row=(n,extra={})=>({programId:q.id,sessionNumber:n,sessionKind:'fullA',start:n*100,end:n*100+10,logs:[{k:'press',feel:'normal'}],progressionAdvanced:true,...extra});
+             d.history=[row(1),row(1),row(2,{partial:true}),row(3)];
+           }""")
+           count,metric,progress,details=see()
+           print('FULL_HISTORY',count,metric,progress,flush=True)
+           assert count=='2 / 24 séances validées' and progress==1
+           # Legacy type is unknown: do not invent a completion count or a denominator.
+           p.evaluate("delete d.history[3].sessionKind")
+           count,metric,progress,details=see()
+           print('UNKNOWN_LEGACY',count,metric,progress,flush=True)
+           assert count=='1 séance validée' and not progress and 'Historique incomplet' in details
+           print('INDEPENDENT_R268_WITNESSES_GREEN; no mutation from consultation',flush=True)
+          PY
+          python gpt_history_witness.py "$C" 4 candidate
