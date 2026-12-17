@@ -1,0 +1,33 @@
+name: QA CH19 et CH23 PWA composition exacte et retour stock
+on:
+  push:
+    branches: [qa/ch19-ch23-parcours-pwa-r265]
+    paths: ['.github/workflows/qa-ch19-ch23-parcours-pwa-r265.yml']
+permissions:
+  contents: read
+jobs:
+  pwa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: onestride-fr/stride
+          ref: 7b9ef974d01ebb6edaaea59589495ee067216ab7
+          path: qa15
+          persist-credentials: false
+      - run: bash ops/qa/ch19-ch23-parcours-union-r265/prepare.sh
+      - run: |
+          set -euo pipefail
+          S=/tmp/ch15-compose-stock/demo2; C=/tmp/ch15-release
+          test "$(git hash-object "$C/index.html")" = dfdbbed8309f7401a7cd54386c28988120875502
+          sha256sum "$S/index.html" "$C/index.html"
+          sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-stock-r265/' "$S/sw.js"
+          sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-ch19-ch23-union-r265/' "$C/sw.js"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch19-ch23-parcours-pwa-r265/pwa.py "$S" "$C" empty
