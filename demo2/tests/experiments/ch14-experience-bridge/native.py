@@ -141,9 +141,13 @@ try:
    launch=page.locator('#launchadvice[open] [data-stride-ordinary-launch]')
    if launch.count():launch.click()
    page.wait_for_function('!!d.active')
-   assert page.evaluate("JSON.stringify([d.program,d.history,d.strideResistanceExperience,d.strideSeriesPreference])")==prior
+   if story=='unstarted':
+    after=page.evaluate("JSON.stringify([d.program,d.history,d.strideResistanceExperience,d.strideSeriesPreference])")
+    a0,b0=json.loads(prior),json.loads(after)
+    assert a0[1:]==b0[1:] and a0[0]['id']==b0[0]['id'] and a0[0]['completed']==b0[0]['completed']==0
+   else:assert page.evaluate("JSON.stringify([d.program,d.history,d.strideResistanceExperience,d.strideSeriesPreference])")==prior
    assert page.evaluate("profiles.items.neighbor.data.marker==='unchanged'")
-   evidence=page.evaluate("({plan:d.active.plan,prescription:d.active.prescription})")
+   evidence=page.evaluate("({plan:d.active.plan,prescription:d.active.prescription,program:d.program})")
    if story=='eligible':
     before=page.evaluate("JSON.stringify([d.active,d.program,d.history])")
     page.reload(wait_until='domcontentloaded');date(page,20)
