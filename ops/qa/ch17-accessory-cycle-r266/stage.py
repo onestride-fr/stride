@@ -32,6 +32,13 @@ once(""" return strideCycleWorkTarget({attempts,extras,key:k,dose:row,gym,progra
     prior?.sets===row.sets&&prior.reps===row.reps&&prior.rest===row.rest&&
     h.logs.some(z=>z.status==='complete');
  });
- return interrupted?{action:'hold',reason:'recover'}:target;
+ return interrupted?{action:'hold',reason:'recover'}:{...target,action:'reps_advisory'};
 }""")
+once("map(k=>({k,action:details[k].cycleTarget.action}));","map(k=>({k,action:details[k].cycleTarget.action==='reps_advisory'?'reps':details[k].cycleTarget.action}));")
+once("function strideCycleTargetText(step){","""function strideCycleTargetText(step){
+ if(step.action==='reps_advisory')return 'Option : une répétition de plus sur la série '+step.slot+' (cible '+step.target+') à la même charge, si le geste reste maîtrisé. Rien n’est imposé.';""")
+once(" const lead=spec.plan.find(k=>spec.details[k]?.homeStrengthAnchor)||",""" const optionalAnchor=spec.plan.find(k=>spec.details[k]?.cycleTarget?.action==='reps_advisory');
+ if(optionalAnchor)return '<section data-stride-progression data-stride-ch17-optional-anchor><small>TON REPÈRE · '+esc(strideExerciseTitle(optionalAnchor))+'</small><p>'+
+  esc(strideCycleTargetText(spec.details[optionalAnchor].cycleTarget))+'</p></section>';
+ const lead=spec.plan.find(k=>spec.details[k]?.homeStrengthAnchor)||""")
 p.write_text(s)
