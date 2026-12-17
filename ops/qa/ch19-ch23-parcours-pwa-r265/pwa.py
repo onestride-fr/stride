@@ -67,7 +67,13 @@ try:
             if require_maintain:
                 dlg=page.locator('#launchadvice[open]')
                 assert 'activité sportive exigeante' in dlg.inner_text().lower()
-                dlg.get_by_role('button',name='Maintenir ma séance',exact=True).click()
+                button=dlg.locator('[data-stride-ordinary-launch]')
+                if not button.count():button=dlg.get_by_role('button').filter(has_text=re.compile(r'Maintenir|séance prévue'))
+                assert button.count()==1,dlg.get_by_role('button').all_inner_texts()
+                label=button.inner_text()
+                assert 'Maintenir' in label or 'séance prévue' in label,label
+                print('PWA KEEP BUTTON',label,flush=True)
+                button.click()
                 print('PWA EXPLICIT MAINTAIN',page.evaluate('d.program.completed+1'),flush=True)
             elif page.locator('[data-stride-ordinary-launch]').count():page.locator('[data-stride-ordinary-launch]').click()
             page.wait_for_function('!!d.active')

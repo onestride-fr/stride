@@ -1,4 +1,4 @@
-name: QA CH19 et CH23 PWA créneaux identiques au témoin REC
+name: QA CH19 et CH23 PWA maintien natif par commande
 on:
   push:
     branches: [qa/ch19-ch23-parcours-pwa-r265]
