@@ -15,7 +15,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
-          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/553726410d20c5599a2a704a0fef84e3e35dae24/demo2/index.html" -o demo2/index.html
-          test "$(git hash-object demo2/index.html)" = c7c3da22b37da93c11ad390748e54df70f53e1cb
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/11cd986dcc76ed9f2aafc72179d1901a87f66356/demo2/index.html" -o demo2/index.html
+          test "$(git hash-object demo2/index.html)" = 5d473c0bdaf0f11d33cb10bb5ce90f783fad2385
           sha256sum demo2/index.html
           for n in coach-home-muscle-roles coach-home-forecast coach-home-mixed-role coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
