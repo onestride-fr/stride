@@ -12,11 +12,7 @@
     " const shortSummary=strideProgramShortTrainingLabel(spec,target);\n const armControl=!future&&spec.armRecall?'<div data-stride-arm-recall><p>Ton objectif Bras n’a pas encore eu de travail direct cette semaine. Ce rappel tient dans le créneau sans remplacer d’exercice.</p><button type=\"button\" data-stride-arm-recall-toggle>'+(spec.armRecall.selected?'Garder la séance habituelle':'Ajouter le rappel bras')+'</button></div>':'';\n const reduced="
   ],
   [
-    "+'</p>'+strideSessionIntent(p,spec)+(shortSummary?",
-    "+'</p>'+armControl+strideSessionIntent(p,spec)+(shortSummary?"
-  ],
-  [
     " if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);",
-    " dlg.querySelector('[data-stride-arm-recall-toggle]')?.addEventListener('click',()=>{\n  if(!dlg.isConnected||profiles.current!==owner||d.program!==current||d.active||\n     d.program.completed!==i||strideRouteTarget()!==target)return;\n  strideArmRecallConsent=spec.armRecall.selected?null:spec.armRecall.key;\n  strideUpcomingSession(i);\n });\n if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);"
+    " if(armControl)dlg.querySelector('header')?.insertAdjacentHTML('afterend',armControl);\n dlg.querySelector('[data-stride-arm-recall-toggle]')?.addEventListener('click',()=>{\n  if(!dlg.isConnected||profiles.current!==owner||d.program!==current||d.active||\n     d.program.completed!==i||strideRouteTarget()!==target)return;\n  strideArmRecallConsent=spec.armRecall.selected?null:spec.armRecall.key;\n  strideUpcomingSession(i);\n });\n if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);"
   ]
 ]
