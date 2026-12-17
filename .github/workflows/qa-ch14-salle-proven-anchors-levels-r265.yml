@@ -1,4 +1,4 @@
-name: QA CH14 — repères et apprentissage Salle longitudinal
+name: QA CH14 — cohérence de la plage d’apprentissage avant et après preuve
 on:
   push:
     branches: [qa/ch14-salle-proven-anchors-levels-r265]
@@ -26,12 +26,18 @@ jobs:
           python3 "$U/back-only.py" "$C/index.html"
           python3 "$U/cable-only.py" "$C/index.html"
           test "$(git hash-object "$C/index.html")" = df603688867db8970bd4835ceefdc6e23a49c80c
+          cp -a "$C" /tmp/ch14-learning-stock
+          python3 ops/qa/ch14-salle-proven-anchors-levels-r265/delta.py "$C/index.html"
+          git hash-object "$C/index.html"
+          sha256sum "$C/index.html"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           IFS=: read -r F D L <<< "$GOAL"
           IFS=: read -r LEVEL EXP <<< "$USERCASE"
-          .venv/bin/python ops/qa/ch14-salle-proven-anchors-levels-r265/native.py "$C" "$LEVEL-$EXP" 3 "$LEVEL" "$EXP" "$F" "$D" "$L"
+          for A in /tmp/ch14-learning-stock "$C"; do .venv/bin/python ops/qa/ch14-salle-proven-anchors-levels-r265/native.py "$A" "$LEVEL-$EXP" 3 "$LEVEL" "$EXP" "$F" "$D" "$L" | tee "$A.trace"; done
+          python3 ops/qa/ch14-salle-proven-anchors-levels-r265/compare.py /tmp/ch14-learning-stock.trace "$C.trace"
         env:
           GOAL: ${{ matrix.goal }}
           USERCASE: ${{ matrix.user }}
