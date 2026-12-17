@@ -1,4 +1,4 @@
-name: QA CH15 changement de salle, preuves natives A/B exactes
+name: QA CH15 changement de salle, preuves natives A/B avec Journal et charges
 on:
   push:
     branches: [qa/ch15-fundamental-venue-r265]
