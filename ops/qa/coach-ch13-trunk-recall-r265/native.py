@@ -13,6 +13,7 @@ keys={
  'chestcore5':('regular','chest',['core'],5,[1,2,3,5,6],55,''),
  'chestcore4':('regular','chest',['core'],4,[1,2,4,6],55,''),
  'glutesarms3':('regular','glutes',['arms'],3,[1,3,5],55,'lowerfocus'),
+ 'glutescore-no-pulley3':('regular','glutes',['core'],3,[1,3,5],55,'lowerfocus'),
  'glutescore3':('regular','glutes',['core'],3,[1,3,5],55,'lowerfocus'),
  'noarms5':('regular','glutes',[],5,[1,2,3,5,6],55,''),
  'armspost5':('regular','glutes',['arms'],5,[1,2,3,5,6],55,''),
@@ -43,6 +44,9 @@ with sync_playwright() as p:
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box'],absent:[]}};
 
  if(variant==='armspost5'){gyms[gym].present=gyms[gym].present.filter(k=>!['curl','tri'].includes(k));gyms[gym].absent.push('curl','tri');}
+ if(variant==='glutescore-no-pulley3'){
+   gyms[gym].present=gyms[gym].present.filter(k=>!['pal','eq_cable'].includes(k));gyms[gym].absent.push('pal','eq_cable');
+ }
  if(variant==='running-no-pull'){
    const noPull=['row','lat','barrow','dbrow','lowrow','cablerow','pullup','rear','reversefly','pulldown','latpulldown'];
    gyms[gym].absent=noPull;gyms[gym].present=gyms[gym].present.filter(k=>!noPull.includes(k));
@@ -241,15 +245,15 @@ with sync_playwright() as p:
     offer=page.locator('#strideUpcomingSession[open]')
     toggle=offer.locator('[data-stride-trunk-recall-toggle]')
     print(json.dumps({'entry':variant,'week':week+1,'preview':offer.inner_text().split('\n')[:4],'offer':bool(toggle.count()),'wanted':os.environ.get('RHYTHM_MINS','45')},ensure_ascii=False),flush=True)
-    wants=os.environ.get('ARMS_UI')=='yes' and variant=='glutesarms3' and (week>0 or os.environ.get('RHYTHM_MINS')=='65')
+    wants=os.environ.get('ARMS_UI')=='yes' and variant=='glutescore3' and week>0 and os.environ.get('RHYTHM_MINS')=='45'
     if wants:
      assert toggle.count()==1,offer.inner_text()
-     assert toggle.inner_text()=='Ajouter le rappel bras'
+     assert toggle.inner_text()=='Ajouter le rappel tronc'
      before_choice=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
      toggle.click();assert toggle.inner_text()=='Garder la séance habituelle'
      if week==2:
-      toggle.click();assert toggle.inner_text()=='Ajouter le rappel bras'
-      assert page.evaluate('!strideRouteProgramAt(d.program,d.program.completed,d.lastDuration).plan.includes("curl")')
+      toggle.click();assert toggle.inner_text()=='Ajouter le rappel tronc'
+      assert page.evaluate('!strideRouteProgramAt(d.program,d.program.completed,d.lastDuration).plan.includes("pal")')
       toggle.click()
      assert page.evaluate('JSON.stringify([d.program,d.history,d.active])')==before_choice
     elif os.environ.get('ARMS_UI')=='yes':
@@ -268,15 +272,15 @@ with sync_playwright() as p:
    assert report['plan'] and any(g and g not in ('cardio','mobility') for g in report['groups']),report
    # Only explicit hardware absence is forbidden; presumed availability remains legitimate in stock.
    assert not page.evaluate("d.active.plan.some(k=>(gyms[d.gym].absent||[]).includes(k))"),report
-   if (variant=='glutesarms3' and expected=='lowerFocus') or (variant!='glutesarms3' and not any(x['week']==week+1 for x in attempted)):
+   if (variant=='glutescore3' and expected=='lowerFocus') or (variant!='glutescore3' and not any(x['week']==week+1 for x in attempted)):
     resume_paq();resume_count+=1
    complete()
    after=program()
    assert after['done']==old['done']+1 and len(json.loads(after['history']))==len(json.loads(old['history']))+1,(old,after)
    assert after['id']==old['id'] and after['days']==before['days'] and after['layout']==before['layout']
-   if expected=='lowerFocus' and variant=='glutesarms3':
-    log=page.evaluate('d.history.at(-1)?.logs?.filter(z=>[\'curl\',\'tri\'].includes(z.k)).map(z=>z.k)||[]')
-    if os.environ.get('ARMS_UI')=='yes' and (week>0 or os.environ.get('RHYTHM_MINS')=='65'):assert set(log)=={'curl','tri'},log
+   if expected=='lowerFocus' and variant=='glutescore3':
+    log=page.evaluate('d.history.at(-1)?.logs?.filter(z=>z.k===\'pal\').map(z=>z.k)||[]')
+    if os.environ.get('ARMS_UI')=='yes' and week>0 and os.environ.get('RHYTHM_MINS')=='45':assert log==['pal'],log
    total+=1
    attempted.append({'week':week+1,'day':day,'warning':nonblock,'room':margin,**report})
  targets={'arms':{'biceps','triceps'},'back':{'back'},'core':{'core'},'glutes':{'glutes'}}

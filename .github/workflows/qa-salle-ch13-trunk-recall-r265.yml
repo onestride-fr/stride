@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenarios: ['45 55','65 75 90']
+        scenarios: ['glutescore3:45','glutescore3:55 glutescore3:65','glutescore3:75 glutescore3:90','glutescore-no-pulley3:45']
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
@@ -25,6 +25,10 @@ jobs:
           python3 ops/qa/coach-ch13-chapter-reader-first-r265/prepare.py /tmp/ch13
           cp -a /tmp/ch13/reader /tmp/ch13/refit
           python3 ops/qa/coach-ch13-calendar-stability-r265/apply.py /tmp/ch13/refit/demo2/index.html
+          python3 ops/qa/coach-ch13-secondary-direct-r265/apply.py /tmp/ch13/refit/demo2/index.html
+          test "$(sha256sum /tmp/ch13/refit/demo2/index.html | cut -d' ' -f1)" = 7903b689802a2f3a0ea3ae467580f1b77a902797ca95e1d75e92023502efec97
+          cp -a /tmp/ch13/refit /tmp/ch13/trunk
+          python3 ops/qa/coach-ch13-trunk-recall-r265/apply.py /tmp/ch13/trunk/demo2/index.html
       - name: Objectifs, reprise et contrat des semaines suivantes
         shell: bash
         env:
@@ -34,4 +38,4 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for m in $SCENARIOS; do RHYTHM_MINS=$m .venv/bin/python ops/qa/coach-ch13-trunk-recall-r265/native.py /tmp/ch13/refit/demo2 glutescore3 4; done
+          for x in $SCENARIOS; do name=${x%:*}; m=${x#*:}; RHYTHM_MINS=$m .venv/bin/python ops/qa/coach-ch13-trunk-recall-r265/native.py /tmp/ch13/refit/demo2 "$name" 4 | tee /tmp/before; RHYTHM_MINS=$m ARMS_UI=yes .venv/bin/python ops/qa/coach-ch13-trunk-recall-r265/native.py /tmp/ch13/trunk/demo2 "$name" 4 | tee /tmp/after; .venv/bin/python ops/qa/coach-ch13-trunk-recall-r265/compare.py /tmp/before /tmp/after; done
