@@ -6537,7 +6537,7 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
    name:classic.name+' · vidéo en complément'};
  }
  if(junior)warnings.push('Bouge à ton rythme, avec un adulte disponible. Arrête en cas de douleur ou de malaise.');
- let homeCompatible=false,homeEmphasis=null,homeHikingWalk=false,homeStrengthLimited=false;
+ let homeCompatible=false,homeEmphasis=null,homeHikingWalk=false,homeStrengthLimited=false,homeRegionalShort=false;
  let add=(k,n,sets=1,reps='',v=null)=>{if(n<=0||n>remaining+1e-7||plan.includes(k)||!safeAvailable(k))return false;plan.push(k);details[k]={sets,rest:sets>1?60:0,reps,minutes:n,intensity:junior?'Allure confortable, possibilité de parler.':'Mouvement contrôlé, sans douleur.'};remaining-=n;if(v)videoMeta[k]={...v};return true};
  const homeRole=strideHomeMuscleRole(p,p.completed,mode);
  let goal=p.focus||d.focus||'balanced',ski=strideSkiGoal(p),kind=p.trial&&!junior?'cardio':junior?(goal==='mobility'?'mobility':p.completed%3===1?'coord':'cardio'):ski?'strength':goal==='mobility'?'mobility':goal==='endurance'||goal==='sport'||goal==='fat'?'cardio':'strength';
@@ -6702,6 +6702,7 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
    add('dblateral',cost,maxDose,reps);
  }
  if(longSplit&&mainMinutes<=target/2&&!tired&&readinessState(now).factor===1&&plan.some(isWork)){
+  homeRegionalShort=true;
   const work=Object.entries(details).reduce((n,[k,x])=>n+(isWork(k)?x.minutes:0),0);
   warnings.push('Travail principal estimé : '+Math.round(work)+' min sur '+target+' min disponibles. Tu peux conserver cette séance, ajuster la durée ou actualiser le matériel dont tu disposes. Le Coach ne répète pas les mêmes séries pour remplir le temps.');
  }
@@ -6742,7 +6743,7 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
  if(actualHomeRole?.both&&!(high.some(m=>groups.has(m))&&low.some(m=>groups.has(m))))
   warnings.push('Ce créneau ne permet pas de travailler directement les deux zones demandées avec le matériel disponible.');
  if(actualHomeRole?.region==='upper'&&!groups.has('back')&&['upper','back'].includes(actualHomeRole.focus))
-  warnings.push(longSplit?'Pas de tirage compatible avec le matériel déclaré : pas de travail direct du dos.':'Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');
+  warnings.push(homeRegionalShort?'Pas de tirage compatible avec le matériel déclaré : pas de travail direct du dos.':'Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');
  if(actualHomeRole?.full&&!groups.has('back')&&hasUpper)
   warnings.push('Pas de tirage dans ce créneau avec ton inventaire et tes réglages : cette séance ne prévoit pas de travail direct du dos.');
  const roleName=actualHomeRole?.single?
