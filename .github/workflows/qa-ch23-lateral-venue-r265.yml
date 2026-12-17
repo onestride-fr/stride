@@ -1,4 +1,4 @@
-name: QA CH23 latéralité brute avec inventaire changeant
+name: QA CH23 preuve des remplacements horizontaux sur chaque créneau
 on:
   push:
     branches: [qa/ch23-lateral-venue-r265]
@@ -35,4 +35,11 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/ch23-lateral-venue-r265/native.py "$C" "$CASE" 4
+          B=/tmp/ch23-lateral-base
+          cp -a "$C" "$B"
+          python3 ops/qa/ch23-lateral-venue-r265/delta.py "$C/index.html"
+          git hash-object "$C/index.html"; sha256sum "$C/index.html"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
+          .venv/bin/python ops/qa/ch23-lateral-venue-r265/native.py "$B" "$CASE" 4 | tee /tmp/lat-base.jsonl
+          .venv/bin/python ops/qa/ch23-lateral-venue-r265/native.py "$C" "$CASE" 4 | tee /tmp/lat-candidate.jsonl
+          python3 ops/qa/ch23-lateral-venue-r265/compare.py "$CASE"
