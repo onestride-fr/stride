@@ -44,7 +44,7 @@ t0=datetime(2026,1,5,18,tzinfo=timezone.utc)
 weeks=4; level='regular'; freq=2; lt=90; experience='familiar'; mode='gym'; focus='strength'; secondary=[]; sportfreq=0; weekdays=[1,4]; name={1:'lundi',4:'jeudi'}
 rest='button[onclick="strideFinishExerciseRest(d.active)"]'
 stock_hash='092a96e18a066bb298e43ff0b1de112f686288bcbe2393f57f3f3f963e491943'
-candidate_hash='395621d89d25be22ee0c05f2cb8ef74917597827f84df9c0a273e750d2f36b97'
+candidate_hash='e60bc7c2a0a0b8d0e98948dfe0661f644ae848da96fcdda43050cdfdaa5a4d72'
 def snapshot(page):
     return page.evaluate('JSON.stringify([d.program,d.active,d.history,d.strideSessionOrders,localStorage.getItem(profileKey)])')
 def nav(p,n):p.locator('nav button[data-route="'+n+'"]').click()

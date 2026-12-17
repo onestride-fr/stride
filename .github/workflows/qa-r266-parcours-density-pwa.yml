@@ -34,7 +34,7 @@ jobs:
           python compose.py
           cp index.html "$cand/index.html"
           python ../r266-parcours-density/apply.py "$cand/index.html"
-          echo "395621d89d25be22ee0c05f2cb8ef74917597827f84df9c0a273e750d2f36b97  $cand/index.html" | sha256sum -c
+          echo "e60bc7c2a0a0b8d0e98948dfe0661f644ae848da96fcdda43050cdfdaa5a4d72  $cand/index.html" | sha256sum -c
           python - "$cand/sw.js" <<'PY'
           from pathlib import Path
           import sys
