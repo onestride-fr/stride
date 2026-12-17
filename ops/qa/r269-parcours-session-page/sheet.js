@@ -43,7 +43,20 @@ function strideParcoursSessionSheet(dlg,{source=null,name='',status='',state='fu
    row.style.setProperty('--os-sheet-number','"'+(i+1)+'"');
    row.setAttribute('data-os-position',i+1);
    const renderer=row.querySelector(':scope > .journey-step');
-   if(renderer)renderer.classList.add('os-sheet-exercise');
+   if(renderer){
+    renderer.classList.add('os-sheet-exercise');
+    const contents=renderer.querySelector(':scope > div');
+    const primary=contents?.querySelector('small:not(.stride-muscle-label)');
+    if(primary&&renderer.tagName==='BUTTON'){
+     const full=renderer.dataset.consultPrimary||primary.textContent.trim();
+     const [dose,...notes]=full.split(' · ');
+     if(notes.length&&dose){
+      // The exact prescription, including repère/cues, is intact in the common exercise sheet.
+      primary.textContent=dose;
+      primary.title=full;
+     }
+    }
+   }
    const handle=row.querySelector('[data-route-handle]');
    if(handle){
     handle.setAttribute('aria-describedby','osSheetKeyHelp');
