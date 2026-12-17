@@ -36,4 +36,4 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for name in $SCENARIOS; do DOSE_UI=before .venv/bin/python ops/qa/coach-ch13-week-dose-r265/native.py /tmp/ch13/refit/demo2 "$name" 2; DOSE_UI=after .venv/bin/python ops/qa/coach-ch13-week-dose-r265/native.py /tmp/ch13/dose/demo2 "$name" 2; done
+          for name in $SCENARIOS; do DOSE_UI=before .venv/bin/python ops/qa/coach-ch13-week-dose-r265/native.py /tmp/ch13/refit/demo2 "$name" 2 | tee "/tmp/$name-before"; DOSE_UI=after .venv/bin/python ops/qa/coach-ch13-week-dose-r265/native.py /tmp/ch13/dose/demo2 "$name" 2 | tee "/tmp/$name-after"; .venv/bin/python ops/qa/coach-ch13-week-dose-r265/compare.py "/tmp/$name-before" "/tmp/$name-after"; done

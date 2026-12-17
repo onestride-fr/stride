@@ -240,7 +240,7 @@ with sync_playwright() as p:
    if nonblock:
     ordinary.click();warnings+=1
    page.wait_for_function('!!d.active')
-   report=page.evaluate("""()=>{const a=d.active;return {id:a.programId,kind:a.sessionKind,budget:a.mins,plan:a.plan,groups:a.plan.map(muscleFor),allowed:a.plan.map(exercisePresent)}}""")
+   report=page.evaluate("""()=>{const a=d.active;return {id:a.programId,kind:a.sessionKind,budget:a.mins,plan:a.plan,groups:a.plan.map(muscleFor),dose:a.plan.map(k=>[k,a.originalPrescription[k]?.sets,a.originalPrescription[k]?.reps,a.originalPrescription[k]?.rest]),allowed:a.plan.map(exercisePresent)}}""")
    assert report['id']==before['id'] and report['kind']==expected and report['budget']==(55 if not total else 45),(variant,week,j,report,expected)
    assert report['plan'] and any(g and g not in ('cardio','mobility') for g in report['groups']),report
    # Only explicit hardware absence is forbidden; presumed availability remains legitimate in stock.
