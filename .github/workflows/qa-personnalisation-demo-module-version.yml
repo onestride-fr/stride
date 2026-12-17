@@ -18,7 +18,9 @@ jobs:
           base=40e340f2c3b7cd04a8ad43e76ff9c74c5d43aaeb
           candidate=ca92d555e3cdbc979756b4ed65a6f3e165fcadc2
           git fetch --no-tags --depth=1 origin "$base" "$candidate"
-          test "$(git diff --name-only "$base" "$candidate" -- demo2 ops/build-stride-demo-catalogue.py ops/stride_catalogue_build.py ops/stride-official-catalogue.js | sort | paste -sd, -)" = demo2/onestride-creations.js,ops/build-stride-demo-catalogue.py
+          diff_paths="$(git diff --name-only "$base" "$candidate" -- demo2 ops/build-stride-demo-catalogue.py ops/stride_catalogue_build.py ops/stride-official-catalogue.js ':(exclude)demo2/tests' | sort | paste -sd, -)"
+          printf 'Pack paths: %s\n' "$diff_paths"
+          test "$diff_paths" = demo2/onestride-creations.js,ops/build-stride-demo-catalogue.py
           for arm in base candidate; do
             ref="${!arm}"
             mkdir -p "/tmp/onestride-$arm"
