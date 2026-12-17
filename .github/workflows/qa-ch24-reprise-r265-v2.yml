@@ -1,0 +1,36 @@
+name: QA CH24 reprise avant après
+on:
+  push:
+    branches: [qa/coach-ch24-duration-reprise-r265-v2]
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [continued, journal, bonus]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - run: pip install playwright && playwright install chromium
+      - shell: bash
+        env:
+          CH24_SCENARIO: ${{ matrix.test }}
+        run: |
+          set -euo pipefail
+          cp -r demo2 "$RUNNER_TEMP/prior"
+          git show HEAD~2:demo2/index.html > "$RUNNER_TEMP/prior/index.html"
+          CH24_VARIANT=baseline python demo2/tests/experiments/ch24-reprise-r265.py "$RUNNER_TEMP/prior" | tee before.jsonl
+          CH24_VARIANT=candidate python demo2/tests/experiments/ch24-reprise-r265.py demo2 | tee candidate.jsonl
+          diff -u before.jsonl candidate.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch24-r265-reprise-ab-${{ matrix.test }}
+          path: |
+            before.jsonl
+            candidate.jsonl
