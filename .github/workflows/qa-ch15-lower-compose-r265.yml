@@ -1,0 +1,22 @@
+name: QA CH15 lower body exact composition
+on:
+  push:
+    branches: [qa/ch15-lower-compose-r265]
+permissions:
+  contents: read
+jobs:
+  matched:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [squat-both, squat-unknown, squat-knee-restricted, squat-short, squat-legacy, home-squat, hinge-combined, regress, pwa]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch15-lower-compose-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: bash ops/qa/ch15-lower-compose-r265/run.sh
