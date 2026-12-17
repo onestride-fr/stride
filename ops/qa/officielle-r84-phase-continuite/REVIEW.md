@@ -1,0 +1,19 @@
+# Reprise r84 : reconstruction exacte et recette native terminées
+Remplace le HOLD d’exécution de `eac89f60` pour **les deux profils et objectifs testés seulement**. Candidat de revue GPT, pas validation indépendante, ni mise en production.
+
+- [Reconstruire r84 avec `rebuild-r84.sh`](./rebuild-r84.sh). Les ressources publiques faisaient timeout dans le runner ; la reconstruction locale à partir du commit public de préparation GitHub `b44031f754b72bc3fda6f144249f31b7c38908be` (et des révisions donneuses figées dans son workflow) a reproduit les deux fichiers à l’octet. Aucun rerun ni modification du dépôt Officielle. Les neuf étapes de préparation, tous leurs checkpoints de contenu et leurs tests Node non navigateur sont conservés ; seules les étapes de publication et de téléchargement du navigateur ne sont pas exécutées par ce script de préparation.
+- **Entrée stock** : index `fc20a7d641371ab516fd2921f2186ac3d77903fd8e6a5a96b1709af0c4d6aee2`, SW `66a628dba40a95640052e35613403e64131efcfc31fb9afd2b9307b3c1924f58`. **Candidat préexistant inchangé** via [stage.py](./stage.py) : index `adf3808912ba7981a454f02943bd5a5fb841dcf04a092d15e6ed3e4364565423`, worker QA `9ae5c601a936dcf4d420931650c2d30790b7f344dff3d0f46766148c4b4cd80b` (seul identifiant de cache distinct).
+- [Banc natif](./native.py) SHA `6a2e48e516eb0ea30b1f36897e86bc2a4e18c5678488a6cdbcc5afb53a4fad5c`, Chromium 131, navigateur mobile émulé, programme 5 semaines / 3 créneaux / 90 min. Deux pratiques anciennes amorcées sur une autre programmation fictive ; 9 séances r84 + 3 séances candidat réellement clôturées par profil. Pas de données ou de lieux réels.
+- **Pecs 0** : lors des séances 10 et 12, poulies basses à la place du Pec Deck ; Chest Press et développé couché ainsi que l'ensemble des prescriptions comparées au moteur r84 à historique et date identiques sont conservés. **Fessiers 0** : séance 10, variante de kickback à la poulie, Hip Thrust/ischios/presse intacts. Dans les deux cas, test natif de l'ancien mouvement à **31 kg** et de la variante à **7 kg** (ou champ zéro si le stock ne rappelle pas la charge à ce moment). Les anciennes lignes du Journal restent bit à bit identiques.
+- Chaque profil a subi des allers-retours r84 ↔ candidat, d'abord en séance stock commencée, puis en **séance variante déjà ouverte après validation d'une série**, avec deux rechargements sous chaque worker et reprise réelle. Origine coupée + requête de contrôle rejetée, 257 demandes refusées par profil. Octets exacts de l'index servi par le SW, programme/actif/Journal sérialisés identiques à chaque transition, une seule progression/écriture par clôture native. Une assertion de fixture du run intermédiaire confondait 20 kg renseignés par le test lui-même sur la nouvelle variante avec un transfert ; le scénario final utilise des charges distinctes pour les deux postes et passe sans changement du produit.
+- REC-001 (141 assertions + 5 branchements), BONUS-001 et indice personnel rejoués également contre le candidat. Pas de nouvelle recette physique, de reconnexion multiappareil, de validation de programmes jamais commencés, de recalcul global ni de migration d'une stratégie majeure. RESET n'a pas été ajouté à la nouvelle recette ; son code n'a pas été changé. Les effets sportifs et les familles non testées ne sont pas généralisés. Aucun rôle Force/Technique ni autre lot greffé. Aucun déploiement.
+
+## Commandes
+```sh
+bash ops/qa/officielle-r84-phase-continuite/rebuild-r84.sh
+# Dans le dossier temporaire affiché, copier site dans candidate puis appliquer stage.py à candidate.
+# Laisser les deux profils s'exécuter en séquentiel.
+STRIDE_CHROMIUM=/chemin/chromium QA_GOAL=chest python native.py site candidate
+STRIDE_CHROMIUM=/chemin/chromium QA_GOAL=glutes python native.py site candidate
+```
+Le navigateur n'appelle pas le service réel : serveur local en boucle, interception des URL externes et profils synthétiques, aucun compte.
