@@ -238,11 +238,15 @@ jobs:
            let p=await ctx.newPage();
            const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
            const assure=async(page,which)=>{
-            await page.waitForFunction(async key=>{
-             const reg=await navigator.serviceWorker.getRegistration();
-             const owners=(await caches.keys()).filter(x=>x.startsWith('coach-demo2-'));
-             return reg?.active?.state==='activated'&&navigator.serviceWorker.controller?.state==='activated'&&!reg.installing&&!reg.waiting&&owners.length===1&&owners[0]===key;
-            },keys[which],{timeout:45000});
+            for(let n=0;n<450;n++){
+             if(await page.evaluate(async key=>{
+              const reg=await navigator.serviceWorker.getRegistration();
+              const owners=(await caches.keys()).filter(x=>x.startsWith('coach-demo2-'));
+              return reg?.active?.state==='activated'&&navigator.serviceWorker.controller?.state==='activated'&&!reg.installing&&!reg.waiting&&owners.length===1&&owners[0]===key;
+             },keys[which]))return;
+             await new Promise(r=>setTimeout(r,100));
+            }
+            throw Error('Worker not ready '+keys[which]+' '+JSON.stringify(await page.evaluate(async()=>[navigator.serviceWorker.controller?.state,(await navigator.serviceWorker.getRegistration())?.active?.state,await caches.keys()])));
            };
            const cut=async()=>{
             await stop();assert(!server.listening);
