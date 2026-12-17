@@ -1,0 +1,41 @@
+name: QA CH14 activity and local advice
+on:
+  push:
+    branches: [coach/qa-ch14-activity-local-advice-r265]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 5
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/salle-activity-ch14/"
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          tmp=$(mktemp -d)
+          for id in stock before after; do
+            cp -a demo2 "$tmp/$id"
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$id"
+            if [[ "$id" == stock ]]; then continue; fi
+            if [[ "$id" == before ]]; then git show 11e9a61368c58fdd72f7d46c38ec21456fd70947:demo2/tests/experiments/salle-activity-ch14/profile-hook.txt > "$tmp/$id/tests/experiments/salle-activity-ch14/profile-hook.txt"; fi
+            python3 "$tmp/$id/tests/experiments/salle-activity-ch14/package-pwa.py" "$tmp/$id"
+          done
+          node --test "$P/activity-context.test.cjs"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for id in before after; do
+            .venv/bin/python "$P/local-preview.py" "$tmp/stock" "$tmp/$id" "$id" | tee "$tmp/$id.out"
+          done
+          python3 - "$tmp/before.out" "$tmp/after.out" <<'PY'
+          import sys,json
+          def data(p):return json.loads(next(l.split('ACTIVITY_LOCAL ',1)[1] for l in open(p) if l.startswith('ACTIVITY_LOCAL ')))
+          def neutral(c):return [c[0],*c[2:]]
+          a,b=map(data,sys.argv[1:])
+          assert list(map(neutral,a))==list(map(neutral,b))
+          print('PRESCRIPTION_IDENTICAL',len(a),'; BEFORE NOTES',sum(x[1] for x in a),'; AFTER NOTES',sum(x[1] for x in b))
+          PY

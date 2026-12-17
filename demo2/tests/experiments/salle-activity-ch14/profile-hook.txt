@@ -35,10 +35,42 @@ function strideOpenDailyActivity(){
  }});
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);dlg.showModal();
 }
+function strideDailySameMovementProof(p,k,dose,now,gym){
+ if(!p?.id||!dose||dose.sets<2||!exercisePresent(k)||!safeAvailable(k))return false;
+ const seen=new Set(), since=Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0,now-21*86400000);
+ for(const h of recordedSessions().reverse()){
+  const at=h.end||h.start, planned=h.originalPrescription?.[k];
+  if(!Number.isFinite(at)||at<since||at>=now||h.gym!==gym||h.programId!==p.id||
+     h.closureKind!=='finished'||!strideComparableProgramSample(h)||
+     !Array.isArray(h.originalPlan)||!h.originalPlan.includes(k)||strideTechniqueWasSubstituted(h,k)||
+     planned?.sets!==dose.sets||planned.reps!==dose.reps||planned.rest!==dose.rest)continue;
+  const rows=h.logs.filter(z=>z?.k===k);
+  if(rows.length!==planned.sets||rows.some((z,i)=>z.status!=='complete'||z.gym!==gym||
+    z.loadKind==='assistance'||z.setNumber!==i+1||!Number.isFinite(z.reps)||z.reps<=0))continue;
+  const day=localDay(at);
+  if(seen.has(day))continue;
+  if(!rows.some(z=>z.feel==='hard'))return false;
+  seen.add(day);
+  if(seen.size>=2)return true;
+ }
+ return false;
+}
 function strideDailyActivityPreviewNote(spec,future){
  if(future||!spec?.valid||spec.supplemental||d.active||strideAtHome()||!(strideAge()>=18)||
+  d.strideGymConfirmed!==true||d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||
   !coachScreenAllows(d.coachScreen)||readinessState().level==='stop'||strideRecentHealthSignal(Date.now()))return '';
- const muscles=(spec.plan||[]).filter(k=>!isTimed(k)).map(muscleFor);
- const advice=window.StrideSalleDailyContext?.advice(d.strideDailyActivity,muscles);
- return advice?'<p data-stride-daily-advice>'+esc(advice)+'</p>':'';
+ const p=d.program, daily=window.StrideSalleDailyContext, value=d.strideDailyActivity, now=Date.now();
+ if(!daily?.compatible(value)||!['new','returning'].includes(d.strideResistanceExperience))return '';
+ const {habits,event}=daily.read(value);
+ if(!event||!Object.values(habits).some(x=>x.context===event.context))return '';
+ const gym=gymName();
+ if(!p||p.onceKind||p.trial||(p.gym&&p.gym!==gym))return '';
+ for(const k of spec.plan||[]){
+  if(isTimed(k)||['assistpull','assistdip'].includes(k))continue;
+  const advice=daily.advice(value,[muscleFor(k)],now);
+  if(!advice||!strideDailySameMovementProof(p,k,spec.details?.[k],now,gym))continue;
+  const name=E[k]?.[0];
+  if(name)return '<p data-stride-daily-advice>'+esc(advice+' Sur « '+name+' », tu avais déjà trouvé des séries comparables difficiles.')+'</p>';
+ }
+ return '';
 }
