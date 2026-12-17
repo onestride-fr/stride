@@ -1,0 +1,25 @@
+name: CH25 r267 long rhythms
+on:
+  push:
+    branches: [qa/ch25-r267-long-rhythms]
+permissions:
+  contents: read
+jobs:
+  cases:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = eef04a8744548fad2f32b116e5619ffc07013ebc
+          python3 ops/build-stride-demo-catalogue.py demo2
+          node ops/qa/ch25-r267-long-rhythms/fixtures.cjs >/tmp/fixtures.json
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch25-r267-long-rhythms/native.py demo2 /tmp/fixtures.json "${{ matrix.case }}"

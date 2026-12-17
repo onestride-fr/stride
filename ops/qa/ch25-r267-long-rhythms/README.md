@@ -1,0 +1,2 @@
+# CH25 — Salle 5–6 créneaux, r267
+QA seule, base 2c75cbc93bd39088f0ba8bb6f61fb7e6686e8af8. Reprend la recette CH25 verte 50152523782, sans rejouer ses six profils. Comparaison sportif novice/familier, reprise d’un senior fictif, inventaire dépourvu de tirages. Profil → Objectifs → aperçu natif → Accueil → relance → Bilan → annulation. Le calcul à J+21 est une lecture contrôlée, pas une seconde séance. Pas de contrôle physique ni test d’écrivains simultanés. Aucun transfert ni changement produit. Les champs d’activité quotidienne restent hors intégration.
