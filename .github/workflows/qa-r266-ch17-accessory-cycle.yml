@@ -1,0 +1,49 @@
+name: QA r266 CH17 hypertrophy stations
+on:
+  push:
+    branches: [qa/r266-ch17-accessory-cycle]
+    paths: ['.github/workflows/qa-r266-ch17-accessory-cycle.yml','ops/qa/ch17-accessory-cycle-r266/*.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {focus: shoulders, station: lateral, level: regular, weeks: 4}
+          - {focus: legs, station: hack, level: advanced, weeks: 4}
+    env:
+      FOCUS: ${{ matrix.focus }}
+      STATION: ${{ matrix.station }}
+      LEVEL: ${{ matrix.level }}
+      WEEKS: ${{ matrix.weeks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/ch17-accessory-cycle-r266
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/31a652038f5fe95934000d97b5fe4fbb37cd3ae5/ops/qa/ch17-composed-recomp-interruption-r265/longitudinal.py -o longitudinal.py
+          test "$(git hash-object longitudinal.py)" = 510f848f4d1598cdcebfe7a42a8b56f61852e252
+          python ops/qa/ch17-accessory-cycle-r266/adapt-bench.py longitudinal.py
+          cp demo2/index.html stock-index
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          pip install playwright==1.53.0
+          EXPECT_ADVICE=no python -u longitudinal.py demo2 "$FOCUS" 0 "$WEEKS" "$STATION" switch "$LEVEL" | tee stock.log
+          python ops/qa/ch17-accessory-cycle-r266/stage.py demo2/index.html
+          sha256sum stock-index demo2/index.html demo2/sw.js
+          EXPECT_ADVICE=yes python -u longitudinal.py demo2 "$FOCUS" 1 "$WEEKS" "$STATION" switch "$LEVEL" | tee candidate.log
+          python - <<'PY'
+          import json
+          def rows(name):
+            return [{k:x[k] for k in ('cycle','session','kind','plan','dose','ledger')} for row in open(name) if 'ledger' in (x:=json.loads(row))]
+          a,b=rows('stock.log'),rows('candidate.log')
+          assert len(a)==len(b)==24 and a==b
+          print('AB_COMPARISON',len(a),'closed sessions, identical plans, dose and actual logs')
+          PY
