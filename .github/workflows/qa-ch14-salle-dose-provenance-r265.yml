@@ -16,7 +16,7 @@ jobs:
           set -euo pipefail
           P="$PWD/demo2/tests/experiments/ch14-dose-history-source"
           test "$(git hash-object demo2/index.html)" = "$(git rev-parse 5884933a78b301f435a70335e465110a14b01755:demo2/index.html)"
-          test "$(git diff --name-only dae9097c3e4d2b0300e687890348c73fbbbfcba4 b38ebe3480d8fa98447e7354a656a2b1f44c8209)" = demo2/index.html
+          test "$(git diff --name-only dae9097c3e4d2b0300e687890348c73fbbbfcba4 5884933a78b301f435a70335e465110a14b01755)" = demo2/index.html
           sha256sum demo2/index.html
           tmp=$(mktemp -d)
           python3 -m venv .venv
