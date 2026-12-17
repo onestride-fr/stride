@@ -55,6 +55,8 @@ jobs:
           const newCue=b.out.filter((x,i)=>x.target?.action==='reps_advisory'&&a.out[i].target?.action!=='reps_advisory').map(x=>x.name);
           const expected=process.env.EXPECT_ADVICE!==process.env.CANDIDATE_ADVICE?['gain','fresh-cycle']:[];
           s.deepEqual(newCue,expected);
+          s.deepEqual(b.out.filter((x,i)=>JSON.stringify(x.target)!==JSON.stringify(a.out[i].target)).map(x=>x.name),expected);
+          s.deepEqual(b.out.filter((x,i)=>x.optional!==a.out[i].optional).map(x=>x.name),expected);
           s(b.offline.active&&b.offline.worker&&b.offline.refusedAfterCut>0);
           console.log(JSON.stringify({profile:[b.focus,b.level,b.station],scenarios:a.out.length,newCue,unchangedPlans:true,launched:b.launched,offline:b.offline}));
           NODE
