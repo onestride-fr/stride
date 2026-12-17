@@ -22,9 +22,9 @@ jobs:
           QA="$RUNNER_TEMP/ons-skew"
           mkdir "$QA"
           BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
-          REVIEW=d0f4d997
+          REVIEW=d0f4d997580efefc77729410f699080b1b9c9299
           git fetch --no-tags --depth=1 origin "$BASE"
-          git fetch --no-tags --filter=blob:none origin qa/gpt-salle-review-r264
+          git fetch --no-tags --depth=1 origin "$REVIEW"
           git show "$BASE:demo2/index.html" > "$QA/r265.html"
           git show "$REVIEW:demo2/index.html" > "$QA/candidate.html"
           git show "$BASE:demo2/sw.js" > "$QA/stock-sw.js"
