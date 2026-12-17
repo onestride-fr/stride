@@ -30,3 +30,21 @@
  .ux266-journey .ux266-week .journey-step{padding:3px 5px}
  .ux266-preview[open]{padding:6px 10px}
 }
+.ux266-journey{grid-template-columns:minmax(0,1fr)}
+.ux266-journey .routehead{margin:0 0 3px;gap:8px}
+.ux266-journey .routehead h2{font-size:clamp(20px,5.5vw,27px);line-height:1.04}
+.ux266-journey .routehead small:empty{display:none}
+.ux266-journey .ux266-week-control label{width:auto;margin:0;flex:0 1 auto;font-size:.78rem}
+.ux266-journey .ux266-week-control select{width:0;flex:1;padding:3px 4px;max-width:62%;font-size:.77rem}
+.ux266-journey .journey-step,.ux266-preview .journey-step{padding:4px 5px!important;margin:3px 0!important}
+.ux266-journey .journey-step small,.ux266-preview .journey-step small{margin-top:0}
+.ux266-tabs button,.ux266-preview-toolbar button,.ux266-pager button{width:auto!important}
+.ux266-journey .ux266-week>div>button:not(.journey-step){min-height:44px;margin:2px 0;padding:4px}
+.ux266-journey .ux266-pager button,.ux266-preview .ux266-pager button{height:44px;min-height:44px}
+@media (orientation:landscape) and (max-height:550px){
+ .ux266-journey .routehead h2{font-size:18px}
+ .ux266-journey .routehead button{font-size:18px}
+ .ux266-journey .journey-summary>p,.ux266-journey .ux266-progress p{margin:2px}
+ .ux266-journey .journey-summary h2{margin:3px 0}
+ .ux266-journey .journey-step i{flex-basis:22px;width:22px;height:22px}
+}

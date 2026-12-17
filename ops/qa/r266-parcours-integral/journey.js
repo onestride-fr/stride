@@ -5,7 +5,7 @@ function strideJourneyPage(rows,delta=0,focusIndex=-1){
  const pager=rows.nextElementSibling;
  if(!pager?.classList.contains('ux266-pager')||!rows.getClientRects().length)return;
  const small=innerHeight<680||innerWidth<365,landscape=matchMedia('(orientation:landscape) and (max-height:550px)').matches;
- const limit=rows.hasAttribute('data-stride-route-list')?(landscape?2:small?3:5):(landscape?2:small?3:4);
+ const limit=rows.hasAttribute('data-stride-route-list')?(landscape?2:small?3:5):(landscape?1:small?2:4);
  const count=rows.children.length,pages=Math.max(1,Math.ceil(count/limit));
  const current=Math.max(0,Math.min(pages-1,focusIndex>=0?Math.floor(focusIndex/limit):Number(rows.dataset.uxPage||0)+delta));
  rows.dataset.uxPage=current;
