@@ -6385,7 +6385,8 @@ function strideProgramRoadmap(trigger){
   rows.split=rows.findIndex(([h,,,kind],i)=>i>0&&kind!=='progress'&&/^(Semaines? \d|Pourquoi cette|Dernier ajustement)/.test(h));
   hero='<section class="os-rm-hero"><p class="os-rm-tag">'+esc(format||'Plan d’entraînement')+'</p>'+
    '<h3 data-rm-name>'+esc(name)+'</h3><div class="os-rm-overflow-title" hidden>'+button('Lire l’intitulé complet','data-rm-read-title')+'</div>'+
-   '<div class="os-rm-metrics">'+metric(String(weeks),weeks===1?'Semaine':'Semaines')+metric(String(planned),totalLabel)+metric(target?String(target)+' min':'—',ask?'Durée cible / séance':'Durée cible par défaut')+'</div>'+(storedNote?'<p class="os-rm-why"><strong>Note enregistrée par le Coach</strong> '+esc(storedNote)+'</p>'+button('Lire la note du Coach','data-rm-read-why hidden'):'')+'</section>';
+   '<div class="os-rm-metrics">'+metric(String(weeks),weeks===1?'Semaine':'Semaines')+metric(String(planned),totalLabel)+metric(target?String(target)+' min':'—',ask?'Durée cible / séance':'Durée cible par défaut')+'</div>'+(storedNote?'<p class="os-rm-why"><strong>Note enregistrée par le Coach</strong> '+esc(storedNote)+'</p>'+button('Lire la note du Coach','data-rm-read-why hidden'):'')+
+   '<button type="button" class="os-rm-adjust-row" data-rm-adjust><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5h5m5 0h6M4 12h10m5 0h1M4 19h2m5 0h9M9 3v4m5 3v4M6 17v4"/></svg><span>Ajuster mon programme</span></button></section>';
   const breakdown=[...weekly].map(([key,n])=>'<li><span>'+esc(key)+'</span><strong aria-label="'+esc(key+' : '+n)+'">'+n+'</strong></li>');
   const compact=breakdown.length<=3?breakdown:breakdown.slice(0,2).concat('<li><span>Autres séances</span><strong>'+(end-start-[...weekly.values()].slice(0,2).reduce((a,b)=>a+b,0))+'</strong></li>');
   const phaseDisplay=p.trial?'Cycle d’essai':phase.label;
@@ -6404,6 +6405,7 @@ function strideProgramRoadmap(trigger){
  '#strideProgramRoadmap[open]{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:0;border-radius:0;display:grid;grid-template-columns: minmax(0,620px);grid-template-rows:auto minmax(0,1fr) auto;justify-content:center;gap:12px;overflow:clip;box-shadow:none;font-family:inherit;-webkit-text-size-adjust:100%;text-size-adjust:100%}'+
  '#strideProgramRoadmap *{box-sizing:border-box} #strideProgramRoadmap :is(h2,h3,p,section,button){margin:0} #strideProgramRoadmap :is(p,span,small){color:inherit} #strideProgramRoadmap [hidden]{display:none!important}'+
  '#strideProgramRoadmap button{font-family:inherit;min-width:0;width:auto;min-height:44px;background:transparent;color:inherit;border:1px solid var(--stride-border,#394641);font-size:15px;line-height:1.15;padding:6px 8px;border-radius:13px;font-weight:650}'+
+ '#strideProgramRoadmap .os-rm-hero{--os-rm-adjust-inset:12px} #strideProgramRoadmap button.os-rm-adjust-row{display:flex;align-items:center;justify-content:center;gap:8px;align-self:end;width:calc(100% + 2 * var(--os-rm-adjust-inset));margin:0 calc(-1 * var(--os-rm-adjust-inset)) calc(-1 * var(--os-rm-adjust-inset));min-height:44px;background:transparent;border:0;border-top:1px solid var(--stride-border,#394641);border-radius:0 0 15px 15px;color:color-mix(in srgb,var(--accent,#79bba4) 76%,currentColor);font-weight:650} #strideProgramRoadmap .os-rm-adjust-row svg{flex:none} @media(max-height:590px) and (orientation:portrait){#strideProgramRoadmap .os-rm-hero{--os-rm-adjust-inset:9px}}'+
  '#strideProgramRoadmap button:focus-visible{outline:2px solid var(--accent,#79bba4);outline-offset:-2px} #strideProgramRoadmap .os-rm-head{display:flex;gap:10px;align-items:center} #strideProgramRoadmap .os-rm-head button{width:44px;flex:none;font-size:26px;line-height:.75}'+
  '#strideProgramRoadmap .os-rm-head p{opacity:.79;font-size:14px;line-height:1.2} #strideProgramRoadmap .os-rm-head h2{color:inherit;font-size:23px;line-height:1.12;font-weight:800}'+
  '#strideProgramRoadmap .os-rm-main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;align-content:stretch}'+
@@ -6515,6 +6517,7 @@ function strideProgramRoadmap(trigger){
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-rm-back')){if(detail)toggleDetail(false);else dlg.close();}
   if(b.hasAttribute('data-rm-goals')){dlg.close();goalEditor(true);}
+  if(b.hasAttribute('data-rm-adjust')){strideParcoursAdjust(b);return;}
   if(b.hasAttribute('data-rm-journey')){dlg.close();show('journey');}
   if(b.hasAttribute('data-rm-read-title'))toggleDetail(true,'title',b);
   if(b.hasAttribute('data-rm-read-why'))toggleDetail(true,'why',b);
@@ -6657,7 +6660,7 @@ function strideParcoursExtras(source){
 }
 function strideParcoursAdjust(source){
  const dlg=document.createElement('dialog');dlg.className='os-par-info';
- dlg.innerHTML='<h2>Ajuster mon programme</h2><p>'+(d.active?'La séance en cours reste intacte. ':'')+'La modification de la durée et du rythme n’est pas encore disponible ici. Aucun changement n’a été appliqué.</p><button type="button">Retour au parcours</button>';
+ dlg.innerHTML='<h2>Ajuster mon programme</h2><p>'+(d.active?'La séance en cours reste intacte. ':'')+'La modification de la durée et du rythme n’est pas encore disponible ici. Aucun changement n’a été appliqué.</p><button type="button">'+(source?.closest('#strideProgramRoadmap')?'Retour au programme':'Retour au parcours')+'</button>';
  dlg.querySelector('button').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{dlg.remove();source?.focus({preventScroll:true})},{once:true});document.body.append(dlg);dlg.showModal();
 }
 function strideParcoursMount(){
