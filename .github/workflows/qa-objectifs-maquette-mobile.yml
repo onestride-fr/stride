@@ -1,0 +1,160 @@
+name: QA mobile Objectifs exact comparison and prototype
+on:
+  push:
+    branches: [qa/objectifs-maquette-mobile-r265]
+    paths: [.github/workflows/qa-objectifs-maquette-mobile.yml]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Stage only, reconstruct r84 and compare exact screens with real Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          demo=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          proto=0f45ac3ed86c22228ef6f60b5de4a839b0d576f4
+          git fetch --no-tags --depth=1 origin "$demo" "$proto"
+          mkdir -p /tmp/qa-objectifs
+          git archive "$demo" demo2 ops/build-stride-demo-catalogue.py ops/stride_catalogue_build.py ops/stride-official-catalogue.js | tar -xf - -C /tmp/qa-objectifs
+          python3 /tmp/qa-objectifs/ops/build-stride-demo-catalogue.py /tmp/qa-objectifs/demo2
+          sed -i 's|coach-demo2-|stride-demo-current-|g' /tmp/qa-objectifs/demo2/sw.js
+          git show "$proto:ops/qa/objectifs-maquette-mobile-r265/prototype.js" >/tmp/qa-objectifs/prototype.js
+          npm --prefix /tmp/qa-objectifs/node install --no-audit --no-fund --no-package-lock playwright@1.51.0
+          export NODE_PATH=/tmp/qa-objectifs/node/node_modules CHROME_BIN="$(command -v google-chrome)"
+          cd /tmp/qa-objectifs
+          mkdir r84
+          cd r84
+          git init -q release
+          git -C release remote add origin https://github.com/onestride-fr/onestride-officiel.git
+          git -C release fetch --no-tags --depth=1 origin b44031f754b72bc3fda6f144249f31b7c38908be
+          git -C release checkout -q --detach FETCH_HEAD
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          wf = Path('release/.github/workflows/pages.yml').read_text().split('      - name: Configurer Pages')[0]
+          blocks = re.findall(r'^        run: \|\n((?:          .*\n)+)',wf,re.M)
+          assert len(blocks) == 9, len(blocks)
+          for i,b in enumerate(blocks,1):
+              lines=[line[10:] for line in b.splitlines() if not line.strip().startswith(('npm install','npx playwright','NODE_PATH='))]
+              Path(f'build-{i}.sh').write_text('set -euo pipefail\n'+'\n'.join(lines)+'\n')
+          PY
+          for i in {1..9}; do bash "build-$i.sh"; done
+          cd site
+          sha256sum -c <<'EOF'
+          fc20a7d641371ab516fd2921f2186ac3d77903fd8e6a5a96b1709af0c4d6aee2  index.html
+          66a628dba40a95640052e35613403e64131efcfc31fb9afd2b9307b3c1924f58  sw.js
+          EOF
+          cd /tmp/qa-objectifs
+          cat >test.cjs <<'JS'
+          const assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path'),fs=require('node:fs');
+          const {chromium}=require('playwright');
+          const roots={demo:path.resolve('demo2'),official:path.resolve('r84/site')};
+          const mime={js:'application/javascript',css:'text/css',html:'text/html',json:'application/json'};
+          const host=http.createServer((req,res)=>{
+           const parts=new URL(req.url,'http://localhost').pathname.split('/').filter(Boolean),kind=parts.shift(),name=parts.join('/')||'index.html';
+           const root=roots[kind];if(!root)return res.writeHead(404).end();
+           const file=path.resolve(root,name);
+           if(!file.startsWith(root+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();
+           res.writeHead(200,{'Content-Type':mime[name.split('.').at(-1)]||'application/octet-stream'}).end(fs.readFileSync(file));
+          });
+          const listen=()=>new Promise(r=>host.listen(0,'127.0.0.1',r));
+          const dispose=()=>new Promise(r=>{host.close(r);host.closeAllConnections()});
+          (async()=>{
+           await listen();
+           const origin='http://127.0.0.1:'+host.address().port;
+           const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--no-sandbox','--disable-background-networking','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
+           const outputs={},protoErrors=[];
+           async function bind(kind,prototype=false){
+            const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+            const p=await ctx.newPage();
+            p.on('dialog',x=>x.accept());
+            await ctx.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+            await p.goto(origin+'/'+kind+'/');
+            await p.evaluate(()=>{
+             const owner='fictional-ux-goals',room='Salle QA Objectifs';
+             d={name:'Profil fictif QA',gym:room,birthDate:'1990-06-15',level:'regular',coachScreen:'none',strideGymConfirmed:true,strideGoalsConfirmed:true,
+              history:[],readiness:[],active:null,health:[],focus:'balanced',secondary:[],preferredFrequency:3,stridePreferredWeekdays:[0,2,4],
+              program:null,strideHomeGear:{items:['mat','dumbbells'],details:{dumbbells:[5,8,12]}}};
+             profiles={current:owner,items:{[owner]:{name:'Profil fictif QA',data:d}}};
+             gyms={[room]:{present:['press','row','lat','legpress','legcurl'],absent:[]}};save();show('home');
+            });
+            if(prototype){p.on('pageerror',e=>protoErrors.push(String(e)));await p.addScriptTag({path:path.resolve('prototype.js')})}
+            const open=async()=>{
+             const real=p.getByText('◎ Objectifs',{exact:true});
+             if(await real.count()&&await real.first().isVisible())await real.first().click();
+             else{
+              const button=p.locator('[onclick*="goalEditor("]').filter({hasText:/Objectifs/}).first();
+              if(await button.count()&&await button.isVisible())await button.click();
+              else await p.evaluate(()=>goalEditor(false));
+             }
+            };
+            return {p,open,ctx};
+           }
+           try{
+            for(const kind of ['demo','official']){
+             const {p,open,ctx}=await bind(kind);
+             await open();
+             outputs[kind]=await p.evaluate(()=>{
+              const dlg=document.getElementById('goaldialog');
+              return {version:document.querySelector('meta[name=application-version]')?.content,fields:[...dlg.querySelectorAll('textarea,input,select')].map(x=>x.id||x.name||x.dataset.strideWeekAt||'(sans id)'),
+               sections:[...dlg.querySelectorAll('h3')].map(x=>x.textContent),pilot:!!dlg.querySelector('[data-stride-pilot-switch]'),
+               deep:typeof stridePreviewDeepWeek==='function',choixPonctuel:typeof strideOnceDialog==='function',
+               sharing:[...document.scripts].some(x=>x.src.includes('local-sharing'))||document.documentElement.innerHTML.includes('strideShareOnce'),
+               preview:!!dlg.querySelector('[data-stride-week-example]'),autonomy:typeof window.StrideCreations!=='undefined'};
+             });
+             assert.equal(outputs[kind].choixPonctuel,true);
+             assert(outputs[kind].fields.includes('focus'));await ctx.close();
+            }
+            assert.equal(outputs.demo.version,'1.0.212');assert.equal(outputs.official.version,'1.2.24');
+            const {p,open,ctx}=await bind('demo',true),bytes=()=>p.evaluate(()=>localStorage.getItem(profileKey));
+            const b=(name)=>p.getByRole('button',{name,exact:true});
+            const snap=await bytes();
+            await open();await p.locator('#qaObjectives[open]').waitFor();
+            assert.equal(await p.getByRole('button',{name:/Créer une séance|Créer un programme personnalisé|Mes créations/}).count(),0);
+            await b('Séance ponctuelle').click();
+            await p.locator('#strideOnceDialog[open]').waitFor();
+            assert.equal(await bytes(),snap);
+            await p.keyboard.press('Escape');await open();
+            await b('Créer mon programme').click();await p.locator('[data-qa-step="1"]:visible').waitFor();
+            await p.locator('#focus').selectOption('glutes');
+            await b('Continuer').click();
+            await p.locator('[data-qa-step="2"]:visible').waitFor();
+            assert.equal(await p.inputValue('#preferredfreq'),'3');
+            await p.selectOption('#preferredfreq','2');
+            await b('Voir l’aperçu').click();
+            assert.match(await p.locator('#qaGoalGuard').innerText(),/fréquence/);
+            await p.selectOption('#preferredfreq','3');await b('Voir l’aperçu').click();
+            await p.locator('[data-qa-step="3"]:visible').waitFor();
+            const preview=await p.locator('[data-stride-week-example]').innerText();assert(preview.trim().length>40);
+            assert(!/d’abord ta priorité|avertissement de santé/.test(preview));
+            await b('Annuler').click();
+            assert.equal(await bytes(),snap);
+            await p.keyboard.press('Escape');await p.reload();
+            assert.equal(await bytes(),snap);
+            await p.evaluate(()=>{
+             const p=createProgram(5,3);p.completed=1;d.history=[{programId:p.id,ts:1000,logs:[],done:true}];save();show('home');
+            });
+            const old=await bytes();
+            await open();await b('Modifier mes objectifs').click();
+            await p.selectOption('#focus','back');await b('Voir l’impact').click();
+            assert.match(await p.locator('#qaGoalReview').innerText(),/suite du cycle/);
+            await p.setViewportSize({width:844,height:390});
+            await b('Annuler').scrollIntoViewIfNeeded();await b('Annuler').click();
+            assert.equal(await bytes(),old);
+            await p.keyboard.press('Escape');
+            await p.evaluate(()=>{d.active={synthetic:true,plan:[],logs:[]};save()});
+            const active=await bytes();
+            await open();await p.locator('#qaObjectives[open]').waitFor();
+            assert.match(await p.locator('#qaObjectives').innerText(),/Séance en cours/);
+            assert.equal(await b('Modifier mes objectifs').count(),0);assert.equal(await b('Séance ponctuelle').count(),0);
+            assert.equal(await bytes(),active);assert.deepEqual(protoErrors,[]);
+            console.log('OBJECTIFS_NATIVE_OK',JSON.stringify({outputs,preview:preview.slice(0,170),portrait:true,landscape:true,noWrite:true,activeProtected:true,physical:false}));
+            await ctx.close();
+           }finally{await browser.close();await dispose()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node test.cjs
