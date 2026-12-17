@@ -1,7 +1,6 @@
 name: QA CH15 active squat and lunge catalogue and native exposure
 on:
-  push:
-    branches: [coach/salle-ch15-squat-family-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
