@@ -1,0 +1,51 @@
+name: QA CH15 diagnostic local de dose poulie
+on:
+  push:
+    branches: [qa/ch15-venue-selector-composition-r265]
+    paths: ['.github/workflows/qa-ch15-cable-partner-diagnostic-r265.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [pulley-push, pulley-push-two]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch15-venue-selector-composition-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          S=/tmp/ch15-compose-final/demo2
+          C=/tmp/ch15-cable
+          mkdir "$C"; cp -a "$S/." "$C/"
+          python3 ops/qa/ch15-venue-selector-composition-r265/cable-push-delta.py "$C/index.html"
+          git hash-object "$C/index.html"
+          sha256sum "$C/index.html"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 - "$C/index.html" <<'PY'
+          import sys,re
+          from pathlib import Path
+          p=Path(sys.argv[1]);s=p.read_text();a=s.index('function strideLocalCablePush(');b=s.index('\n}\n',a)
+          block=s[a:b]
+          z=0
+          def add(m):
+              global z
+              z+=1
+              return "return (console.log('CableDebug "+str(z)+"', p.completed, kind),null);"
+          block=re.sub(r'return null;',add,block)
+          block=block.replace('const expected=',"console.log('CableDebug rows',JSON.stringify({baseline,proposed,kind,slot:p.completed}));\n const expected=")
+          block=block.replace(' const bouts=',' console.log(\'CableDebug input\',JSON.stringify({rows:history.map(h=>({venue:h.gym,logs:h.logs.map(z=>[z.k,z.gym,z.status,z.setNumber]),time:h.end,feedback:h.feedback})),venue}));\n const bouts=')
+          p.write_text(s[:a]+block+s[b:])
+          PY
+          .venv/bin/python ops/qa/ch15-venue-selector-composition-r265/pulleys-diagnostic.py "$C" "$CASE" 1
