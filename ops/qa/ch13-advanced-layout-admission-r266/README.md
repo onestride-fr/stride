@@ -1,0 +1,7 @@
+# CH13 — contrôle du retour vers r266 public pour les programmes longs
+
+Branche QA seulement. Aucune modification du lecteur, du stockage ou du produit. Le mot « réussi » dans cette CI indique que le verdict attendu a pu être mesuré, pas un feu vert de publication. Les presets PPL 6 et Split 5/6 récents ne sont pas publiables sur le seul résultat du précédent pont A ; voir [dossier du pont](https://github.com/onestride-fr/stride/blob/de27d562a762bb8436dff612f8d5fb98234a7fb6/ops/qa/coach-ch13-chapter-reader-first-r265/HANDOFF.md).
+
+Le socle est d4fee560, construit comme Pages et vérifié par SHA-256 (HTML et SW) sur les octets r266 réellement servis. Le producteur expérimental reprend les 39 substitutions exactes de 3f6bdd05 et le parseur composé de de27d562, dans une copie temporaire. Pas d’autre changement de code produit. Le profil et l’inventaire sont fictifs. Création via Objectifs, lecture des prescriptions persistées par l’ancien moteur qui reste chargé dans un onglet, lancement via Accueil, retour à r266 par remplacement du vrai service worker, reprise et tentative de clôture hors ligne. Comparaison rôles, exercices et doses sur deux semaines, y compris les témoins 2/3/4 jours sans nouvelles structures et le stock strict r266.
+
+HOLD de principe jusqu’à preuve de compatibilité des vieux clients ; ne pas activer les formats, ne pas introduire un fallback qui réinterprète un programme enregistré. Aucune conclusion de sécurité d’écriture inter-onglets, de test sur téléphone physique ni de portée sur l’Officielle.
