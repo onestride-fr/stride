@@ -311,7 +311,9 @@ jobs:
            await programmeOp(imported.id,'duplicate');assert.match(alerts.at(-1),/Stockage/);
            assert.equal(await disk(),filtered);assert.deepEqual(await visible(),[imported.id]);
            await ev('Storage.prototype.setItem=realWrite');
-           await programmeOp(imported.id,'duplicate');assert.deepEqual(await visible(),[imported.id]);
+           await programmeOp(imported.id,'duplicate');assert.equal(await p.isChecked('#onlyReceived'),false);
+           await p.check('#onlyReceived');await p.selectOption('#libraryType','program');
+           assert.deepEqual(await visible(),[imported.id]);
            const clone=await ev('d.manualPlans[2]');
            assert.notEqual(clone.id,imported.id);assert.equal(clone.received,undefined);
            assert.equal(clone.weeks[0][0],clone.weeks[3][0]);
