@@ -1,0 +1,35 @@
+name: QA r265 — preuve isolée du complément Dos et contraintes
+on:
+  push:
+    branches: [qa/ch14-ch15-salle-union-r265]
+    paths: ['.github/workflows/qa-ch14-ch15-salle-dos-probe-r265.yml']
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch14-ch15-salle-union-r265/build.sh
+      - name: Avant/après du conflit d'allocateur, sans reclasser les autres résultats
+        run: |
+          set -euo pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          D=ops/qa/ch14-ch15-salle-union-r265
+          cp -a /tmp/ch15-release /tmp/both-before
+          test "$(git hash-object /tmp/both-before/index.html)" = 8a521e0864c5cb374059547728985388b7d9091e
+          python3 "$D/back-only.py" /tmp/ch15-release/index.html
+          git hash-object /tmp/ch15-release/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/ch15-release/tests/$s.cjs"; done
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          for v in back3 back3-unavailable; do
+            W=5; if test "$v" != back3; then W=1; fi
+            for A in /tmp/both-before /tmp/ch15-release; do
+              .venv/bin/python ops/qa/salle-r265-ch15-combined-native/pull.py "$A" "$v" "$W" | tee "$A.$v"
+            done
+            python3 "$D/check-back.py" "$v" "/tmp/both-before.$v" "/tmp/ch15-release.$v"
+          done
