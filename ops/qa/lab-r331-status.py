@@ -1,4 +1,4 @@
-import collections,json,pathlib,sys,threading,os,http.server,functools
+import collections,json,pathlib,sys,threading,os,http.server,functools,socket
 from playwright.sync_api import sync_playwright,expect
 base,candidate=map(pathlib.Path,sys.argv[1:3])
 def load(root,name):return json.loads((root/'animation-lab/project-coach'/name).read_text())
@@ -18,10 +18,13 @@ print("IDENTITY_AND_COUNTS",counts,flush=True)
 class Handler(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
  def do_GET(self):
-  self.server.requests.append(self.path);super().do_GET()
+  self.server.requests.append(self.path)
+  if self.server.offline:
+   self.close_connection=True;self.connection.shutdown(socket.SHUT_RDWR);return
+  super().do_GET()
 def launch(root):
  server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(root)))
- server.requests=[];threading.Thread(target=server.serve_forever,daemon=True).start()
+ server.requests=[];server.offline=False;threading.Thread(target=server.serve_forever,daemon=True).start()
  return server,f'http://127.0.0.1:{server.server_port}/animation-lab/'
 def workshop(page,key):
  page.locator('#labMenuButton').tap()
@@ -65,11 +68,12 @@ with sync_playwright() as pw:
     page.wait_for_function("!!navigator.serviceWorker.controller")
     keys=page.evaluate("(async()=>{const ks=await caches.keys();return await Promise.all(ks.map(async k=>[k,(await (await caches.open(k)).keys()).map(r=>new URL(r.url).pathname)]))})()")
     assert len(keys)==1 and keys[0][1]==['/animation-lab/offline.html'],keys
+    server.offline=True
     ctx.set_offline(True)
-    page.reload(wait_until='domcontentloaded')
+    page.goto(url+'?qa-offline=1',wait_until='domcontentloaded')
     expect(page.get_by_role('heading',name='Tu es hors connexion')).to_be_visible()
     assert page.locator('#labProjectCoach').count()==0
-    ctx.set_offline(False);page.goto(url);coach(page,p1['demo'])
+    ctx.set_offline(False);server.offline=False;page.goto(url);coach(page,p1['demo'])
     print("OFFLINE_ONLY_FALLBACK_AND_FRESH_DATA",w,keys,flush=True)
    assert not errors,errors;ctx.close()
   assert got[0]==got[1]
