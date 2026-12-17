@@ -281,6 +281,41 @@ html[data-theme] .profiletile.current small{color:var(--stride-highlight)!import
 #strideExerciseInfo .stride-exercise-info-header h2{margin:0;outline:none}
 #strideExerciseInfo .stride-exercise-info-header{margin-bottom:8px}
 #strideExerciseInfo section{padding:10px;margin:8px 0}#strideExerciseInfo section p{margin:5px 0}#newgymfields[hidden]{display:none!important}
+/* Consultation only: real artwork between the two existing zone buttons. The player is not styled here. */
+#strideExerciseInfo.stride-exercise-consultation[open]{width:min(calc(100vw - 16px),540px);padding:clamp(9px,2.5vw,14px)}
+#strideExerciseInfo .stride-consult-heading{display:grid;gap:2px;min-width:0}
+#strideExerciseInfo .stride-consult-heading h2{font-size:clamp(1rem,4.8vw,1.25rem);overflow-wrap:anywhere}
+#strideExerciseInfo .stride-consult-heading small{font-size:.76rem;line-height:1.2}
+#strideExerciseInfo .stride-consult-layout{display:grid;gap:7px;min-width:0;align-items:center}
+#strideExerciseInfo .stride-bike-pilot-media{display:grid;grid-template-columns:minmax(42px,.48fr) minmax(0,1.65fr) minmax(42px,.48fr);align-items:center;gap:4px}
+#strideExerciseInfo .stride-bike-pilot-media>.stride-mannequin-track{grid-area:1/2;min-width:0;width:100%;border-radius:12px}
+#strideExerciseInfo .stride-bike-pilot-media .stride-bike-pilot-fixed{display:contents!important}
+#strideExerciseInfo .stride-bike-pilot-media .stride-bike-pilot-side{display:grid!important;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:2px;width:100%;min-width:0;min-height:44px;height:clamp(72px,21dvh,126px);padding:2px;margin:0;box-shadow:none;border:0;background:none;font-size:.69rem;line-height:1}
+#strideExerciseInfo .stride-bike-pilot-front{grid-area:1/1}
+#strideExerciseInfo .stride-bike-pilot-back{grid-area:1/3}
+#strideExerciseInfo .stride-mannequin-frame{height:clamp(104px,28dvh,210px)}
+#strideExerciseInfo .stride-mannequin-slide figcaption{font-size:.65rem;line-height:1.15;margin:3px 0}
+#strideExerciseInfo .stride-avatar-preview-controls{margin:0;min-height:20px}
+#strideExerciseInfo .stride-consult-guide{display:grid;gap:4px;align-content:center;min-width:0}
+#strideExerciseInfo .stride-consult-guide section{padding:5px 7px;margin:0;font-size:.74rem;line-height:1.22}
+#strideExerciseInfo .stride-consult-guide section p{margin:2px 0 0;overflow-wrap:anywhere}
+#strideExerciseInfo .stride-consult-instruction-controls{display:none}
+#strideExerciseInfo .stride-character-exercise .stride-mannequin-slide figcaption{display:none}
+#strideExerciseInfo .stride-character-exercise .stride-avatar-preview-controls small[data-stride-preview-phase]{display:block;font-size:.68rem}
+@media (max-width:375px), (orientation:landscape) and (max-height:550px){
+ #strideExerciseInfo .stride-consult-instruction-controls{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:2px}
+ #strideExerciseInfo .stride-consult-instruction-controls button{min-height:36px;padding:3px 7px;font-size:.7rem}
+ #strideExerciseInfo .stride-consult-instruction-controls button[aria-pressed="true"]{border-color:var(--stride-highlight,#a6d9b8)}
+ #strideExerciseInfo .stride-consult-guide[data-step-picker] section:not([data-consult-current]){display:none}
+}
+
+@media (orientation:landscape) and (max-height:550px){
+ #strideExerciseInfo.stride-exercise-consultation[open]{width:min(calc(100vw - 16px),780px)}
+ #strideExerciseInfo .stride-consult-layout{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center}
+ #strideExerciseInfo .stride-mannequin-frame{height:clamp(96px,43dvh,162px)}
+ #strideExerciseInfo .stride-bike-pilot-media .stride-bike-pilot-side{height:clamp(72px,32dvh,120px)}
+}
+
 .stride-new-home[hidden]{display:none!important}.stride-new-home{margin:12px 0 0;padding:10px;border:1px solid #40534a;border-radius:12px}
 .stride-new-home .stride-home-choice{display:flex;align-items:flex-start;gap:10px;margin:6px 0;padding:8px;border:1px solid #40534a;border-radius:10px;min-height:44px}
 .stride-new-home .stride-home-choice:has(input:checked){border-color:var(--stride-highlight,#8dd5b7);background:#263c33}
@@ -7169,7 +7204,27 @@ function strideMediaThumb(k){let m=strideMediaFor(k);if(!m)return '';return '<im
 function strideVideoLink(k){const m=strideMediaVideos[k];if(!m||strideAge()===null||strideJunior())return '';return '<a class="stride-video-ref" href="https://www.youtube.com/watch?v='+esc(m[0])+(m[2]?'&amp;t='+m[2]+'s':'')+'" target="_blank" rel="noopener noreferrer">▶ Démonstration YouTube</a><small>'+esc(m[1])+' · référence externe, pas une séance imposée</small>'}
 function strideMediaCard(k){if(k==='cardio')return '<details open><summary>Vélo assis</summary>'+strideMediaCard('bike')+'</details><details><summary>Elliptique</summary>'+strideMediaCard('ergellip')+'</details>';const m=strideMediaFor(k);if(!m)return '<div class="stride-media-missing"><small>Visuel exact pas encore disponible.</small><p>Si tu ne reconnais pas le matériel, demande à un encadrant ou utilise une variante connue.</p></div>'+strideVideoLink(k);return '<div class="machinephoto stride-media-card"><img tabindex="0" role="button" alt="'+esc(strideExerciseTitle(k))+'" src="'+esc(m[0])+'" referrerpolicy="no-referrer" onclick="viewMachine(this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();viewMachine(this)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Image inaccessible. Ouvre la source ci-dessous.</span><small>'+esc(m[2])+'</small>'+(m[3]?'<a class="stride-media-source" href="'+esc(m[3])+'" target="_blank" rel="noopener noreferrer">Licence de l’image</a>':'')+(m[4]?'<a class="stride-media-source" href="'+esc(m[4])+'" target="_blank" rel="noopener noreferrer">Auteur</a>':'')+'<a class="stride-media-source" href="'+esc(m[1])+'" target="_blank" rel="noopener noreferrer">Source / voir le modèle</a>'+strideVideoLink(k)+'</div>'}
 art=function(k){return strideMediaCard(k)+strideMediaSupplement(k)};
-function strideExerciseInfo(k){if(String(k).startsWith('strideVid_')){const i=strideVideos.findIndex(v=>strideVideoKeyFor(v.id)===k);if(i>=0)stridePreviewVideo(i);return}if(!Object.hasOwn(E,k))return;document.getElementById('strideExerciseInfo')?.remove();const dlg=document.createElement('dialog');dlg.id='strideExerciseInfo';const guide=techniqueGuides[k]||[E[k][3]];dlg.innerHTML='<div class="programheader stride-exercise-info-header"><button type="button" aria-label="Retour à la liste" onclick="this.closest(\'dialog\').close()">‹</button><h2 tabindex="-1" autofocus>'+esc(strideExerciseTitle(k))+'</h2></div><p>'+esc(E[k][1])+'</p><div class="stride-info-media">'+art(k)+'</div>'+guide.filter(Boolean).map((t,i)=>'<section><b>'+esc(guide.length===1?'Consignes':['Installation','Mouvement','À éviter'][i]||'Conseil')+'</b><p>'+esc(t)+'</p></section>').join('')+btn('Fermer','this.closest("dialog").close()',true);dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);dlg.showModal();dlg.querySelector('h2').focus({preventScroll:true})}
+function strideExerciseInfo(k){
+ if(String(k).startsWith('strideVid_')){const i=strideVideos.findIndex(v=>strideVideoKeyFor(v.id)===k);if(i>=0)stridePreviewVideo(i);return}
+ if(!Object.hasOwn(E,k))return;
+ const trigger=document.activeElement;
+ document.getElementById('strideExerciseInfo')?.remove();
+ const dlg=document.createElement('dialog');dlg.id='strideExerciseInfo';dlg.className='stride-exercise-consultation';
+ dlg.setAttribute('aria-labelledby','strideConsultExerciseTitle');
+ const guide=techniqueGuides[k]||[E[k][3]];
+ const steps=guide.flatMap((t,i)=>t?[{t,i,label:guide.length===1?'Consignes':['Installation','Mouvement','À éviter'][i]||'Conseil'}]:[]);
+ const choice=steps.find(x=>x.i===1)||steps[0];
+ const options=steps.length>1?'<div class="stride-consult-instruction-controls" role="group" aria-label="Étapes des consignes">'+steps.map(({i,label})=>'<button type="button" data-consult-choice="'+i+'" aria-pressed="'+String(i===choice.i)+'">'+esc(label)+'</button>').join('')+'</div>':'';
+ const instructions=options+steps.map(({t,i,label})=>'<section data-consult-step="'+i+'"'+(i===choice.i?' data-consult-current':'')+'><b>'+esc(label)+'</b><p>'+esc(t)+'</p></section>').join('');
+ dlg.innerHTML='<div class="programheader stride-exercise-info-header"><button type="button" aria-label="Retour à la liste" onclick="this.closest(\'dialog\').close()">‹</button><div class="stride-consult-heading"><h2 id="strideConsultExerciseTitle" tabindex="-1" autofocus>'+esc(strideRouteExerciseName(k))+'</h2><small>'+esc(E[k][1])+'</small></div></div><div class="stride-consult-layout"><div class="stride-info-media">'+art(k)+'</div>'+(instructions?'<div class="stride-consult-guide" aria-label="Consignes de l’exercice"'+(steps.length>1?' data-step-picker':'')+'>'+instructions+'</div>':'')+'</div>';
+ const choices=[...dlg.querySelectorAll('[data-consult-choice]')],panels=[...dlg.querySelectorAll('[data-consult-step]')];
+ for(const button of choices)button.addEventListener('click',()=>{
+  for(const b of choices)b.setAttribute('aria-pressed',String(b===button));
+  for(const panel of panels)panel.toggleAttribute('data-consult-current',panel.dataset.consultStep===button.dataset.consultChoice);
+ });
+ dlg.addEventListener('close',()=>{dlg.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true})},{once:true});
+ document.body.appendChild(dlg);dlg.showModal();dlg.querySelector('h2').focus({preventScroll:true});
+}
 function strideMuscleBadge(k){
  const name=E[k]?.[1];return name?'<small class="stride-muscle-label">'+esc(name)+'</small>':'';
 }
