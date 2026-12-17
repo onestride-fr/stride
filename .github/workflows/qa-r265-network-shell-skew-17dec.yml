@@ -51,6 +51,13 @@ jobs:
           const oldWorker = fs.readFileSync(__dirname+'/stock-sw.js','utf8');
           const candidateWorker = fs.readFileSync(__dirname+'/review-sw.js','utf8').replace('coach-demo2-v1.0.212-r265','coach-demo2-qa-compose-distinct');
           const var1 = fs.readFileSync(__dirname+'/stock-variation.js');
+          for(const [label,bytes] of [['stock',oldIndex],['candidate',newIndex]]){
+           const source=bytes.toString();
+           for(const needle of ['caches.delete','caches.keys','controllerchange','serviceWorker.register']){
+             const hits=[...source.matchAll(new RegExp(needle.replace('.','\\.'),'g'))].slice(0,12).map(m=>source.slice(Math.max(0,m.index-150),m.index+300));
+             console.log('SOURCE CACHE',label,needle,JSON.stringify(hits));
+           }
+          }
           const var2 = fs.readFileSync(__dirname+'/review-variation.js');
           const scope='/stride/demo2/', sw=scope+'sw.js', modulePath=scope+'coach-salle-exercise-variation.js';
           const stockKey = 'coach-demo2-v1.0.212-r265', nextKey = 'coach-demo2-qa-compose-distinct';
@@ -149,11 +156,12 @@ jobs:
             const cacheBefore=await a.evaluate(async({key,paths})=>{
              const cache=await caches.open(key);
              return Promise.all(paths.map(async path=>{
-              const res=await cache.match(path);if(!res)return [path,null];
+              const all=await cache.keys();const request=all.find(r=>r.url===path);const res=await cache.match(request||path);if(!res)return [path,null,all.map(x=>x.url)];
               const digest=await crypto.subtle.digest('SHA-256',await res.arrayBuffer());
               return [path,Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')];
              }));
             },{key:nextKey,paths:[launch,launch+'index.html',launch+'coach-salle-exercise-variation.js?v=2']});
+            console.log('HEAL MATCH',JSON.stringify({cacheBefore,worker:await version(a),versions:[...versions.values()],cache:await cacheSnapshot(a)}));
             assert.deepEqual(cacheBefore.map(r=>r[1]),[hash(newIndex),hash(newIndex),hash(var2)]);
             console.log('PROVED CACHE',JSON.stringify({cacheBefore,worker:await version(a),versions:[...versions.values()],cache:await cacheSnapshot(a)}));
             phase='cut';
