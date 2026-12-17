@@ -145,7 +145,13 @@ def cold_portrait(ctx,prior,expected_new):
  global network_off
  current,cache=(candidate,NEW) if expected_new else (stock,OLD)
  check_cache(prior,cache,current)
- assert prior.evaluate("navigator.serviceWorker.controller?.state==='activated'")
+ state=prior.evaluate("""async()=>{const r=await navigator.serviceWorker.getRegistration();return [navigator.serviceWorker.controller?.state,r?.active?.state,r?.installing?.state,r?.waiting?.state]}""")
+ print('CONTROLLER_PRE_OFFLINE',state,flush=True)
+ prior.wait_for_function("""async expected=>{
+  const r=await navigator.serviceWorker.getRegistration(),c=navigator.serviceWorker.controller,k=await caches.keys();
+  return c?.state==='activated'&&r?.active?.state==='activated'&&c===r.active&&k.includes(expected);
+ }""",arg=cache,timeout=12000)
+ check_cache(prior,cache,current)
  previous=raw(prior);start_hits=len(hits);refused_before=rejected
  page=ctx.new_page();page.bring_to_front();page.set_default_timeout(10000)
  cdp=ctx.new_cdp_session(page);cdp.send('Network.enable');cdp.send('Page.enable');events=[]
