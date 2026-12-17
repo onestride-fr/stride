@@ -150,7 +150,7 @@ def open_rhythm(pg):
  d.get_by_role('button',name='Valider',exact=True).click()
  dlg=pg.locator('#strideReviewProgramRhythm[open]');dlg.wait_for()
  return dlg
-def draft_activity(d,sport='bike',mins=37):
+def draft_activity(d,sport='cycling',mins=37):
  d.locator('#exttype').select_option(sport)
  d.locator('#extminutes').fill(str(mins));d.locator('#exteffort').select_option('easy')
 def hit_activity(d):d.get_by_role('button',name='Enregistrer',exact=True).click()
