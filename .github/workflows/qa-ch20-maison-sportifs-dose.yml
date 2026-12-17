@@ -158,11 +158,11 @@ jobs:
              if value:assert float(value)<=load,(idx,k,value,load)
              prefills[k]=value
             dose=page.evaluate("k=>d.active.prescription[k]",k)
-             targets=[int(v) for v in re.findall(r'\d+',str(dose.get('reps','')))]
-             kg.fill(str(load))
-             page.locator('#reps').fill(str(min(20,max(targets)) if targets else 10))
-             if page.locator('#feel').is_visible():page.locator('#feel').select_option('easy')
-             page.locator('#strideWorkSetAction').click()
+            targets=[int(v) for v in re.findall(r'\d+',str(dose.get('reps','')))]
+            kg.fill(str(load))
+            page.locator('#reps').fill(str(min(20,max(targets)) if targets else 10))
+            if page.locator('#feel').is_visible():page.locator('#feel').select_option('easy')
+            page.locator('#strideWorkSetAction').click()
             if idx in (3,6) and not resumed:
              before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs])")
              page.reload(wait_until='domcontentloaded')
