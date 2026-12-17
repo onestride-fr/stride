@@ -62,8 +62,9 @@ function strideProgramRoadmap(trigger){
  }
  const tile=(value,name)=>'<div><strong>'+esc(String(value))+'</strong><small>'+esc(name)+'</small></div>';
  dlg.innerHTML=`<style>
- #strideProgramRoadmap[open]{inset:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));width:min(610px,calc(100vw - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right))));height:min(565px,calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom))));max-height:none;max-width:none;box-sizing:border-box;margin:auto;padding:clamp(10px,2.4vmin,16px);border:1px solid var(--stride-border,#394641);border-radius:22px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:8px;overflow:clip;box-shadow:0 20px 70px #0005;font-family:inherit}
+ #strideProgramRoadmap[open]{inset:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));width:min(610px,calc(100vw - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right))));height:min(565px,calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom))));max-height:none;max-width:none;box-sizing:border-box;margin:auto;padding:clamp(10px,2.4vmin,16px);border:1px solid var(--stride-border,#394641);border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:8px;overflow:clip;box-shadow:0 20px 70px #0005;font-family:inherit}
  #strideProgramRoadmap :is(h2,h3,p,section,button){margin:0}
+ #strideProgramRoadmap>*{min-width:0}
  #strideProgramRoadmap :is(p,small){color:inherit}
  #strideProgramRoadmap button{font-family:inherit;min-width:0;width:auto;min-height:44px;background:transparent;color:inherit;border:1px solid var(--stride-border,#394641);font-size:.76rem;line-height:1.15;padding:6px;border-radius:12px}
  #strideProgramRoadmap button:focus-visible{outline:2px solid var(--accent,#79bba4);outline-offset:-2px}
@@ -84,7 +85,7 @@ function strideProgramRoadmap(trigger){
  #strideProgramRoadmap nav.os-rm-tabs button{font-size:clamp(.64rem,2.8vmin,.82rem);font-weight:650;padding:4px 2px}
  #strideProgramRoadmap button[aria-pressed=true]{border-color:var(--accent,#79bba4);background:color-mix(in srgb,var(--accent,#79bba4) 13%,transparent)}
  #strideProgramRoadmap .os-rm-body{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px}
- #strideProgramRoadmap .os-rm-display{min-height:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:6px 9px;border-radius:13px;border:1px solid var(--stride-border,#394641);background:color-mix(in srgb,currentColor 4%,transparent);font-size:.79rem;line-height:1.3}
+ #strideProgramRoadmap .os-rm-display{min-height:0;display:flex;flex-direction:column;justify-content:flex-start;justify-content:safe center;gap:5px;padding:6px 9px;border-radius:13px;border:1px solid var(--stride-border,#394641);background:color-mix(in srgb,currentColor 4%,transparent);font-size:.79rem;line-height:1.3}
  #strideProgramRoadmap .os-rm-item{display:grid;gap:2px;min-width:0;flex:none;overflow-wrap:anywhere}
  #strideProgramRoadmap .os-rm-item+.os-rm-item{padding-top:5px;border-top:1px solid var(--stride-border,#394641)}
  #strideProgramRoadmap .os-rm-item strong{font-size:.76rem;color:inherit}
@@ -127,7 +128,7 @@ function strideProgramRoadmap(trigger){
  }
  function fit(){
    // Measure real wrapped text. Paginate on word boundaries rather than shrinking type or clipping copy.
-   const rows=sections[section],fits=items=>{renderItems(items);return display.scrollHeight<=display.clientHeight+1};
+   const rows=sections[section],fits=items=>{renderItems(items);const box=display.getBoundingClientRect();return display.scrollHeight<=display.clientHeight+1&&[...display.children].every(row=>{const r=row.getBoundingClientRect();return r.top>=box.top&&r.bottom<=box.bottom})};
    let full=dlg.querySelector('.os-rm-name h3').textContent;
    const title=dlg.querySelector('.os-rm-name h3');
    const needsFullTitle=section===0&&title.scrollHeight>title.clientHeight+1;

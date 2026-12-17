@@ -29,7 +29,8 @@ w=w.replace("'strideUpcomingSession('+i+')'", "'strideUpcomingSession('+i+')'")
 w=w.replace("i+')\\\">'+row","i+')\\\">'+row") if False else w
 w=w.replace("strideUpcomingSession('+i+')", "strideUpcomingSession('+i+',this)")
 w=w.replace("if(back)back.insertAdjacentHTML('beforebegin',btn('Retour au Parcours · semaine '+(w+1),'strideJourneyReturnToWeek('+w+')'));",
-"""if(back){back.textContent='‹ Parcours · semaine '+(w+1);back.onclick=()=>strideJourneyReturnToWeek(w,i);}""")
+"""if(back){back.textContent='‹ Parcours · semaine '+(w+1);back.onclick=()=>strideJourneyReturnToWeek(w,i);}
+ const top=app.querySelector('.routehead button');if(top){top.onclick=()=>strideJourneyReturnToWeek(w,i);top.setAttribute('aria-label','Retour au Parcours');}""")
 w=w.replace('function strideJourneyReturnToWeek(w){','function strideJourneyReturnToWeek(w,record){')
 w=w.replace("strideJourneyWeekSelect(control);control.focus()", """strideJourneySetTab('weeks');strideJourneyWeekSelect(control);
  const rows=control.closest('[data-stride-journey-weeks]').querySelector('[data-stride-journey-week-rows]');
@@ -57,7 +58,11 @@ function stridePreviewPreparedOnce""","""dlg.addEventListener('close',()=>{dlg.r
  if(source)strideJourneyCompactPreview(dlg);
 }
 function stridePreviewPreparedOnce""")
-# Exact old Journal return kept for direct entry. Label/route from Parcours is replaced in-place.
+
+once("function sessionPage(){let el=document.getElementById('sessionpage'),groups=new Map();", "function sessionPage(){const top=app.querySelector('.routehead button');if(top){top.onclick=()=>show('home');top.setAttribute('aria-label','Retour')}let el=document.getElementById('sessionpage'),groups=new Map();")
+once("function sessionDetail(i){let x=d.history[i],el=document.getElementById('sessionpage'),items=journalExercises(x)", "function sessionDetail(i){const top=app.querySelector('.routehead button');if(top){top.onclick=()=>sessionPage();top.setAttribute('aria-label','Retour à la liste du Journal')}let x=d.history[i],el=document.getElementById('sessionpage'),items=journalExercises(x)")
+once("""+'<div id="sessionpage" class="routejournal"></div>'""","""+strideJourneyReadJournalActivities()+'<div id="sessionpage" class="routejournal"></div>'""")
+
 # Add the same consultation entry from the recorded Journal exercise, preserving all history/actions.
 old="""'<section class="exercisehistory journal-'+status+'"><h3>'+esc(strideRouteExerciseName(k))+'</h3>'+strideMuscleBadge(k)"""
 new="""'<section class="exercisehistory journal-'+status+'"><h3>'+((Object.hasOwn(E,k)||k.startsWith('strideVid_'))?'<button class="ux266-journal-exercise" type="button" onclick="strideExerciseInfo(\\''+esc(k)+'\\',this)">'+esc(strideRouteExerciseName(k))+'</button>':esc(strideRouteExerciseName(k)))+'</h3>'+strideMuscleBadge(k)"""

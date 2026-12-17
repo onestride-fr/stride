@@ -81,3 +81,9 @@ function journeyMarkup(p,a,h){
  (a?'<section class="journey-summary" data-ux-panel="itinerary" hidden><div data-ux-itinerary>'+itinerary+'</div>'+strideJourneyPager('itinerary')+'</section>':'')+
  '<section class="journey-summary" data-ux-panel="options" hidden>'+strideDemoReadyCards()+(p?btn('Mon programme et réglages','strideProgramRoadmap(this)'):'')+btn('Accéder au Journal',"show('history')")+'</section></div>';
 }
+function strideJourneyReadJournalActivities(){
+ const recent=externalSportEvents().slice().sort((x,y)=>y.date-x.date).slice(0,3);
+ return '<details class="ux266-activity"><summary>Activités hors OneStride</summary>'+
+ (recent.length?recent.map(x=>'<p>'+esc(externalSportNames[x.type]||x.type)+' · '+esc(x.minutes)+' min · '+esc(sessionDate(x.date))+'</p>').join(''):'<p>Aucune activité extérieure enregistrée.</p>')+
+ '<p>L’ajout depuis le Journal n’est pas encore disponible.</p></details>';
+}
