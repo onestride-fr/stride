@@ -99,6 +99,7 @@ with sync_playwright() as p:
     continue
    kg=page.locator('#kg')
    if st['k']=='kbgoblet' and page.evaluate('d.active.s===0'):
+    print(json.dumps({'dispatch':page.evaluate("""()=>({cue:typeof strideHomeGobletEntryCue==='function'?strideHomeGobletEntryCue(d.program,'kbgoblet',d.active.prescription.kbgoblet):null,a:{s:d.active.s,programId:d.active.programId,gym:d.active.gym,once:d.active.once,partial:d.active.partial,hidden:strideHistoryHealthSignal(d.active)},p:{id:d.program.id,started:d.program.started},safety:[readinessState(Date.now()).factor,hardFatigue(Date.now()),eventContext(d.program).stage,safeAvailable('kbgoblet'),safeAvailable('strideSquat'),strideGear('kettlebell'),strideMannequinEntry('strideSquat')?.images?.length,strideMannequinEntry('kbgoblet')?.images?.length],pair:strideRecentAttemptDays('strideSquat',Date.now()).map(({h,logs,hard,interrupted})=>({old:h.originalPrescription?.strideSquat,finished:h.closureKind,feedback:h.feedback,hard,interrupted,gym:h.gym,original:h.originalGym,sub:strideTechniqueWasSubstituted(h,'strideSquat'),logs}))})""")},ensure_ascii=False),flush=True)
     page.get_by_role('button',name='Guide',exact=False).first.click()
     cue=page.locator('#techdialog[open] .techcoach p').first.inner_text()
     page.get_by_role('button',name='Retour à la série').click()
@@ -161,6 +162,10 @@ with sync_playwright() as p:
   if intents:
    assert len(intents)==1 and next(iter(intents)) in dlg.inner_text(),(i+1,intents,dlg.inner_text())
   dlg.evaluate('(x)=>x.close()')
+  if material=='restricted' and i>=4:
+   assert 'kbgoblet' not in desired['plan']
+   print(json.dumps({'cue':None,'slot':i+1,'plan':desired['plan'],'details':desired['details']},ensure_ascii=False),flush=True)
+   break
   page.evaluate("show('home')")
   page.get_by_role('button',name='C’est parti',exact=False).first.click()
   if page.locator('[data-stride-ordinary-launch]').count():page.locator('[data-stride-ordinary-launch]').click()

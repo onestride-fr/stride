@@ -41,7 +41,7 @@ jobs:
             dir=demo2; test "$arms" != candidate || dir=/tmp/goblet-candidate
             /tmp/qa-venv/bin/python "$D/audit.py" "$dir" "$focus" 0 "$weeks" "$material" "$minutes" "$frequency" "" "$level" "$experience" "$venue" > "/tmp/$arms.log" || { tail -c 14000 "/tmp/$arms.log"; exit 1; }
           done
-          python3 "$D/compare.py" "$material"
+          python3 "$D/compare.py" "$material" || { grep dispatch /tmp/candidate.log | head -n 2; exit 1; }
         env:
           PROFILE: ${{ matrix.profile }}
   safeguards:
