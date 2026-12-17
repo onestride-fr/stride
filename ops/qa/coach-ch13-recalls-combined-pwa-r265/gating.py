@@ -338,7 +338,9 @@ with sync_playwright() as p:
   offer(cta)
   assert page.evaluate("exercisePresent('pal')===true")
   edit_pulley('absent')
-  assert page.evaluate("exercisePresent('pal')===false && safeAvailable('pal')===false")
+  gate_snapshot=page.evaluate("()=>({confirmed:exercisePresent('pal'),safe:safeAvailable('pal'),deps:equipmentDeps.pal,present:gyms[gymName()].present,absent:gyms[gymName()].absent})")
+  print(json.dumps({'gate':'pulley-absent','snapshot':gate_snapshot}),flush=True)
+  assert gate_snapshot['confirmed'] is False and gate_snapshot['safe'] is False,gate_snapshot
   no_trunk_option()
   edit_pulley('present')
   assert page.evaluate("exercisePresent('pal')===true")
