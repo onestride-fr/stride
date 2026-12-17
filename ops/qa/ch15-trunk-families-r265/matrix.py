@@ -8,6 +8,9 @@ variant=sys.argv[2]
 waves=int(sys.argv[3])
 keys={
  'trunk-regular':('regular','upper',['core'],3,[1,3,5],60,''),
+ 'trunk-legacy':('advanced','balanced',['core'],4,[1,2,4,6],75,''),
+ 'trunk-flexion-unknown':('advanced','balanced',['core'],4,[1,2,4,6],75,''),
+ 'trunk-flexion-absent':('advanced','balanced',['core'],4,[1,2,4,6],75,''),
  'trunk-advanced':('advanced','balanced',['core'],4,[1,2,4,6],75,''),
  'trunk-short':('regular','upper',['core'],3,[1,3,5],35,''),
  'trunk-restricted':('regular','upper',['core'],3,[1,3,5],60,''),
@@ -79,6 +82,8 @@ with sync_playwright() as p:
  }
  if(variant.startsWith('trunk-')){
   gyms[gym].present.push('plank','bird','sideplank','crunch','cablecrunch','eq_mat');
+  if(variant==='trunk-flexion-unknown')gyms[gym].present=gyms[gym].present.filter(k=>k!=='crunch');
+  if(variant==='trunk-flexion-absent')gyms[gym].absent.push('crunch');
   if(variant==='trunk-gym-mat')gyms[gym].absent=['pal','cablecrunch','crunch','eq_lowpulley','eq_highpulley','eq_doublepulley'];
  }
  if(variant.startsWith('rank-')){
@@ -165,6 +170,8 @@ with sync_playwright() as p:
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
    if st['k'] in ('cablefly','dblateral','cablebarcurl') and page.evaluate("k=>d.active.s===0&&!d.history.some(h=>h.logs?.some(z=>z.k===k))",st['k']):
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
+   if st['k']=='crunch' and page.evaluate("d.active.s===0&&!d.history.some(h=>h.logs?.some(z=>z.k==='crunch'))"):
+    assert kg.input_value() not in ('20','20.0'),kg.input_value()
    kg.fill('0' if st['k'] in ('trxpress','strideWallPush') else ('8' if st['k'] in ('hack','belt','cablefly','dblateral','cablebarcurl') else '20'))
    page.locator('#reps').fill('10')
    page.locator('#strideWorkSetAction').click()
@@ -184,7 +191,7 @@ with sync_playwright() as p:
  total=page.evaluate('d.program.total')
  skipped=0;closed=0;resumed=0
  for i in range(freq*waves):
-  next_path=os.environ.get('STRIDE_CH15_RANK_NEXT_ROOT')
+  next_path=os.environ.get('STRIDE_CH15_TRUNK_NEXT_ROOT')
   if variant=='rank-legacy' and i==freq:
    page.evaluate("gyms[d.gym].present=gyms[d.gym].present.filter(k=>k!=='pec');save()")
   if next_path and i==freq:
@@ -192,7 +199,7 @@ with sync_playwright() as p:
    root=Path(next_path).resolve()
    page.reload(wait_until='domcontentloaded')
    page.wait_for_function('!!d.program')
-   assert page.evaluate("typeof strideRankVerifiedAccessory==='function'")
+   assert page.evaluate("typeof strideGymCoreFamily==='function'")
    assert held==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    print(json.dumps({'oldProgrammeIntact':True}),flush=True)
   day=i//freq*7+offsets[i%freq]
