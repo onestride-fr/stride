@@ -6,7 +6,7 @@ from datetime import datetime,timezone,timedelta
 import threading,sys,json,hashlib,os,re,socket
 from urllib.request import urlopen
 from uuid import uuid4
-stock,candidate=map(lambda p:Path(p).resolve(),sys.argv[1:3]); root=stock; scenario=sys.argv[3]; requested=int(sys.argv[4])
+stock,candidate=map(lambda p:Path(p).resolve(),sys.argv[1:3]); root=stock; scenario=sys.argv[3]; requested=int(sys.argv[4]); origin_mode=sys.argv[5] if len(sys.argv)>5 else 'stock-origin'
 stocksha='2b5ecd98cf51b7fefcb53152f783cde53284d72a5466866564745a4e2151ba6a'
 candidatesha='5af7c4333f28871a57ecac07f96e5e0e4f2a091a4e79c9d612bc29554a20d8a9'
 for edition,h in [(stock,stocksha),(candidate,candidatesha)]:assert hashlib.sha256((edition/'index.html').read_bytes()).hexdigest()==h
@@ -232,7 +232,11 @@ try:
    print(json.dumps({'transition':v['versionId'],'cache':cache,'hash':digest,'priorRedundant':prev is not None,'history':page.evaluate('d.history.length'),'active':page.evaluate('!!d.active')}),flush=True)
    prev=v['versionId']
   switch(stock,stocksha)
+  if origin_mode=='candidate-origin':switch(candidate,candidatesha)
   prep(page,first=False)
+  if origin_mode=='candidate-origin':
+   assert page.evaluate("d.program.strideHomePair==='pecs-dos-v1'")
+   print(json.dumps({'pairedProgramCreatedNatively':True,'mode':origin_mode,'program':page.evaluate("d.program.strideHomePair")}),flush=True)
   days=[i for i in range(42) if i%7+1 in weekdays]
   progression=None;reopened=False;rolled=False;notes=[];last=None
   for idx,day in enumerate(days):
@@ -245,7 +249,7 @@ try:
    deps=page.evaluate("""()=>d.active.plan.filter(k=>!isTimed(k)&&(strideHomeDeps[k]||[]).some(t=>!strideGear(t)))""")
    assert not deps,deps
    if mode=='body':assert not any(k in seen['plan'] for k in ('dbrow','trxrow','dbpress','kbgoblet','kbdead'))
-   if idx==1:
+   if idx==1 and origin_mode!='candidate-origin':
     before=snapshot(page);switch(candidate,candidatesha);resume(page)
     assert snapshot(page)==before
    if idx==3:
@@ -274,6 +278,6 @@ try:
    if rolled:break
   assert reopened and rolled and (lt<45 or progression) and networkFailed>0,(scenario,notes)
   assert not errors,errors
-  print(json.dumps({'scenario':scenario,'target':lt,'observations':notes,'progression':progression,'reopenedDuringProgram':reopened,'rollback':rolled,'refused':networkFailed}),flush=True)
+  print(json.dumps({'scenario':scenario,'originMode':origin_mode,'target':lt,'observations':notes,'progression':progression,'reopenedDuringProgram':reopened,'rollback':rolled,'refused':networkFailed}),flush=True)
   ctx.close();b.close()
 finally:srv.shutdown()
