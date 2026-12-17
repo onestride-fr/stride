@@ -1,0 +1,67 @@
+name: QA combined r269 agenda, roadmap footer and session
+on:
+  push:
+    branches: [qa/r269-ux-triple-recipe]
+permissions:
+  contents: read
+jobs:
+  combined:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          P="$PWD/ops/qa/r269-ux-triple"
+          A="$RUNNER_TEMP/stock"
+          C="$RUNNER_TEMP/combined"
+          mkdir -p "$A" "$C"
+          git archive HEAD demo2 | tar -x -C "$A"
+          cp -a "$A/demo2" "$C/demo2"
+          for commit in 571c4e32b571bc6ec23b02a988a1cb6b89f40fc1 cb42b1218bb2e7d38639a04516f1521529276f92 00454791dd61a8a0264a82a685bfc7b771a8e400 9bd4dff3cca5487d187a9e619a0f6168c973ee14 2f89e6437b7173f734406e58d231a0a04787f694; do git fetch --no-tags --depth=1 origin "$commit"; done
+          git show 571c4e32b571bc6ec23b02a988a1cb6b89f40fc1:demo2/index.html > "$P/agenda.html"
+          git show cb42b1218bb2e7d38639a04516f1521529276f92:demo2/index.html > "$P/footer.html"
+          git archive 00454791dd61a8a0264a82a685bfc7b771a8e400 ops/qa/r269-parcours-session-page | tar -x -C "$RUNNER_TEMP"
+          git archive 9bd4dff3cca5487d187a9e619a0f6168c973ee14 ops/qa/agenda-r269 | tar -x -C "$RUNNER_TEMP"
+          git archive 2f89e6437b7173f734406e58d231a0a04787f694 ops/qa/r268-parcours-fiche-preflight | tar -x -C "$RUNNER_TEMP"
+          git show cb42b1218bb2e7d38639a04516f1521529276f92:ops/qa/r269-roadmap-adjust-footer/browser.py > "$P/footer.py"
+          python "$RUNNER_TEMP/ops/qa/r269-parcours-session-page/apply.py" "$C/demo2/index.html"
+          python "$P/compose.py" "$C" "$A/demo2/index.html" "$P/agenda.html" "$P/footer.html" 1217f27da62e42760a8a68d68a4dfc41f8fcbb18
+          git fetch --no-tags --depth=1 origin 1cb47438fd78fb2bc1c19bac12d01903fafe32f3
+          for n in stride-session-ui.js stride-session-ui.css sw.js; do
+            git show 1cb47438fd78fb2bc1c19bac12d01903fafe32f3:"demo2/$n" > "$C/demo2/$n"
+          done
+          sed -i 's|stride-session-ui.js?v=atlas-native-5|stride-session-ui.js?v=atlas-native-6-quiet-dots|g;s|stride-session-ui.css?v=bonus-layout-7|stride-session-ui.css?v=bonus-layout-8-quiet-dots|g' "$C/demo2/index.html"
+          git hash-object "$C/demo2/index.html"
+          node --check "$C/demo2/stride-session-ui.js"
+          git show 1cb47438fd78fb2bc1c19bac12d01903fafe32f3:ops/qa/quiet-image-indicators/browser.py > "$P/points.py"
+          python - "$C/demo2/index.html" <<'PY'
+          import sys,pathlib,re,subprocess
+          for script in re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',pathlib.Path(sys.argv[1]).read_text(),re.S):
+             if script.strip():subprocess.run(['node','--check','--input-type=commonjs'],input=script,text=True,check=True)
+          PY
+          for p in "$A/demo2" "$C/demo2";do
+            rm -rf "$p/tests"
+            python ops/build-stride-demo-catalogue.py "$p"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$p/sw.js"
+          done
+          sha256sum "$A/demo2/index.html" "$A/demo2/sw.js" "$C/demo2/index.html" "$C/demo2/sw.js"
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          export STRIDE_CHROMIUM="$CHROME"
+          cd "$P"
+          mkdir -p screens
+          cp "$RUNNER_TEMP/ops/qa/agenda-r269/fixture.py" .
+          python combined.py "$C/demo2" 4 matrix
+          python footer.py "$C/demo2" "$A/demo2"
+          cp "$RUNNER_TEMP/ops/qa/agenda-r269/agenda.py" .
+          python agenda.py "$C/demo2" 4 matrix
+          git fetch --no-tags --depth=1 origin b359654b227b53c1f68f7483841fa1398ce8b26d
+          git show b359654b227b53c1f68f7483841fa1398ce8b26d:ops/qa/r268-parcours-fiche-preflight/sharing.py > sharing.py
+          python sharing.py "$C/demo2" 4 r269
+          python points.py "$C/demo2" 4 matrix
+          python offline.py "$A/demo2" "$C/demo2"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r269-combined-native
+          path: ops/qa/r269-ux-triple/screens
