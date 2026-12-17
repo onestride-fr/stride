@@ -1,0 +1,24 @@
+name: QA Lab Coach status without publication
+on:
+  push:
+    branches: [qa/lab-suivi-coach-apres-r268-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 0b5a1a2745475c9b5da2cec14144ba2a102e7e34 a7fabed1bde77f8b6939808cf2dcfad753603f86
+          A="$RUNNER_TEMP/lab-base"
+          B="$RUNNER_TEMP/lab-candidate"
+          mkdir -p "$A" "$B"
+          git archive 0b5a1a2745475c9b5da2cec14144ba2a102e7e34 animation-lab | tar -x -C "$A"
+          git archive a7fabed1bde77f8b6939808cf2dcfad753603f86 animation-lab | tar -x -C "$B"
+          test "$(git diff --name-only 0b5a1a2745475c9b5da2cec14144ba2a102e7e34 a7fabed1bde77f8b6939808cf2dcfad753603f86 | tr '\n' ' ')" = 'animation-lab/project-coach/lots.json animation-lab/project-coach/progress.json '
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          python ops/qa/lab-coach-apres-parcours.py "$A" "$B"
