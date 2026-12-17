@@ -1,0 +1,111 @@
+"""A/B tests for the public r267 UI and the read-only legibility delta."""
+from pathlib import Path
+import os,json,re,sys
+os.environ['QA_LEVEL']='regular'
+exec(Path('fixture.py').read_text().split('\ntry:\n with sync_playwright()',1)[0])
+from playwright.sync_api import expect
+afterRoot=Path(sys.argv[4]).resolve();os.makedirs('screens',exist_ok=True)
+TITLE='Renforcement progressif et préparation musculaire complète pour développer mes jambes, mes fessiers, mes épaules et mon dos tout en gardant des séances adaptées à mes horaires et en préparant mon retour régulier au sport'
+REASON=' '.join(f'Passage {i} : consolider les mouvements connus, maintenir le rythme choisi et augmenter les répétitions seulement après une séance comparable.' for i in range(1,9))
+def route(p,n):p.locator('body > nav button[data-route="'+n+'"]').tap()
+def state(p):return p.evaluate('JSON.stringify([d.program,d.active,d.history,d.strideSessionOrders,localStorage.getItem(profileKey)])')
+def shot(p,k):p.screenshot(path=f'screens/{k}.png')
+def enter(p):
+ route(p,'home');p.locator('[data-stride-program-roadmap]').tap()
+ dlg=p.locator('#strideProgramRoadmap[open]');expect(dlg).to_be_visible();return dlg
+def box(dlg):
+ return dlg.evaluate("""e=>Array.from([e,...e.querySelectorAll('.os-rm-main,.os-rm-hero,.os-rm-strategy,.os-rm-detail-display,.os-rm-lane')]).filter(x=>x.getClientRects().length).map(x=>[x.className,x.clientWidth,x.scrollWidth,x.clientHeight,x.scrollHeight,Math.round(x.getBoundingClientRect().bottom),innerHeight])""")
+def fit(dlg):
+ m=box(dlg)
+ assert all(sw<=cw+1 and sh<=ch+1 and bottom<=vh+1 for _,cw,sw,ch,sh,bottom,vh in m),m
+ heights=dlg.locator('button:visible').evaluate_all('xs=>xs.map(x=>Math.round(x.getBoundingClientRect().height))')
+ assert min(heights)>=44,heights
+ return m
+def read(p,dlg,label,stage,kind):
+ page=0;packed=[];counts=[];lang=[]
+ while True:
+  if stage=='B':fit(dlg)
+  else:box(dlg)
+  disp=dlg.locator('.os-rm-detail-display')
+  content=disp.locator('.os-rm-item p:visible').all_text_contents()
+  packed.extend(content);counts.append(sum(len(x) for x in content))
+  n=disp.locator('.os-rm-lane')
+  lang.append(n.count() or 1)
+  if page<2:shot(p,f'{label}-{kind}-{page+1}')
+  next=dlg.get_by_role('button',name='Lire la suite',exact=True)
+  if not next.is_visible() or not next.is_enabled():break
+  next.tap();page+=1;assert page<35
+ return packed,counts,lang
+def seed(p,theme):
+ prep(p)
+ p.evaluate("""({theme,title,reason})=>{
+  Object.assign(d,{theme});
+  Object.assign(d.program,{name:title,reason,weeks:8,frequency:3,total:24});
+  save();show('home');
+ }""",{'theme':theme,'title':TITLE,'reason':REASON})
+def tab_lines(p):
+ return p.locator('.ux266-tabs button').evaluate_all("""xs=>xs.map(x=>{const r=new Range();r.selectNodeContents(x);return {label:x.textContent,lines:[...r.getClientRects()].length,h:Math.round(x.getBoundingClientRect().height),min:Math.round(x.getBoundingClientRect().width)};})""")
+def parse_by_words(text):return ' '.join(text.split())
+with sync_playwright() as pw:
+ br=pw.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
+ for w,h in [(320,568),(390,844),(667,375)]:
+  for theme in ['green','purple']:
+   got={}
+   for stage,activeRoot in [('A',root),('B',afterRoot)]:
+    ctx=br.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,timezone_id='UTC',service_workers='block')
+    p=ctx.new_page();p.set_default_timeout(12000);errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+    key=f'{stage}-{theme}-{w}'
+    seed(p,theme)
+    before=state(p)
+    try:
+     dlg=enter(p)
+     shot(p,key+'-programme')
+     if stage=='B':
+      fit(dlg)
+      for attr,text,ctl in [('[data-rm-name]',TITLE,'Lire l’intitulé complet'),('.os-rm-why',REASON,'Lire la stratégie')]:
+       item=dlg.locator(attr)
+       if item.is_visible():
+        assert item.evaluate('e=>e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1')
+        assert text in item.inner_text()
+       else:
+        control=dlg.get_by_role('button',name=ctl,exact=True);expect(control).to_be_visible();control.tap()
+        pieces,_,_=read(p,dlg,key,stage,'direct-title' if attr=='[data-rm-name]' else 'direct-why')
+        assert parse_by_words(' '.join(pieces))==parse_by_words(text)
+        dlg.get_by_role('button',name='Retour',exact=True).tap();expect(control).to_be_focused()
+     dlg.get_by_role('button',name='Plan détaillé',exact=True).tap()
+     pieces,counts,lanes=read(p,dlg,key,stage,'detail')
+     assert parse_by_words(TITLE) in parse_by_words(' '.join(pieces))
+     assert parse_by_words(REASON) in parse_by_words(' '.join(pieces))
+     got[stage]={'pages':len(counts),'counts':counts,'lanes':lanes}
+     dlg.get_by_role('button',name='Retour',exact=True).tap()
+     dlg.get_by_role('button',name='Voir mon parcours',exact=True).tap()
+     week=p.locator('#strideJourneyWeek')
+     p.get_by_role('button',name='Semaines',exact=True).tap();week.select_option('1')
+     shot(p,key+'-parcours')
+     p.locator('[data-stride-journey-week-rows] > button:visible').first.tap()
+     preview=p.locator('#strideUpcomingSession[open]');expect(preview).to_be_visible()
+     preview.get_by_role('button',name='Retour au parcours').tap()
+     expect(week).to_have_value('1')
+     assert state(p)==before and not errs,errs
+     # Real start adds the fourth Parcours tab; do not seed the active reader.
+     route(p,'home');p.get_by_role('button',name='C’est parti',exact=False).first.tap();p.wait_for_function('!!d.active')
+     p.evaluate("show('journey')")
+     tl=tab_lines(p);shot(p,key+'-parcours-actif')
+     if stage=='B':
+      assert len(tl)==4 and all(x['lines']==1 and min(x['min'],x['h'])>=44 for x in tl),tl
+      activa=state(p)
+      dlg=enter(p);fit(dlg);expect(dlg.get_by_text('Ajustements après la séance en cours.')).to_be_visible()
+      shot(p,key+'-programme-actif')
+      dlg.get_by_role('button',name='Retour',exact=True).tap()
+      assert state(p)==activa
+      p.evaluate("d.active=null;d.program=null;show('home')")
+      dlg=enter(p);fit(dlg);expect(dlg.get_by_role('button',name='Définir mes objectifs')).to_be_visible()
+      shot(p,key+'-programme-vide')
+     print('UI',key,json.dumps({'tabs':tl,**got[stage]}),flush=True)
+    except Exception:
+     shot(p,key+'-echec');raise
+    finally:ctx.close()
+   assert got['B']['pages']<=got['A']['pages'],got
+   if w in (320,667):assert got['B']['pages']<got['A']['pages'] or got['B']['counts'][0]>got['A']['counts'][0],got
+   if w==667:assert max(got['B']['lanes'])==2
+ print('VISUAL_R267_ALL_TARGETS_TWO_THEMES',flush=True)

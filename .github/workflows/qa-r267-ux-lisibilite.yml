@@ -1,0 +1,41 @@
+name: QA r267 tab and Programme legibility
+on:
+  push:
+    branches: [qa/r267-ux-lisibilite]
+    paths: ['.github/workflows/qa-r267-ux-lisibilite.yml','ops/qa/r267-ux-lisibilite/**']
+permissions:
+  contents: read
+jobs:
+  visual-and-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          A="$RUNNER_TEMP/qa-r267-stock"
+          B="$RUNNER_TEMP/qa-r267-legibility"
+          mkdir -p "$A" "$B"
+          git archive 2c75cbc93bd39088f0ba8bb6f61fb7e6686e8af8 demo2 | tar -x -C "$A"
+          cp -a "$A/demo2" "$B/demo2"
+          test "$(git hash-object "$A/demo2/index.html")" = "eef04a8744548fad2f32b116e5619ffc07013ebc"
+          python ops/qa/r267-ux-lisibilite/apply.py "$B/demo2/index.html"
+          test "$(git hash-object "$B/demo2/index.html")" = "a9d38c8cb04eba91dab90ecb4feec6a71f30df08"
+          sha256sum "$A/demo2/index.html" "$B/demo2/index.html"
+          for p in "$A/demo2" "$B/demo2";do
+            rm -rf "$p/tests"
+            python ops/build-stride-demo-catalogue.py "$p"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$p/sw.js"
+          done
+          sha256sum "$A/demo2/index.html" "$B/demo2/index.html" "$A/demo2/sw.js" "$B/demo2/sw.js"
+          cd ops/qa/r267-ux-lisibilite
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          export STRIDE_CHROMIUM="$CHROME"
+          python compare.py "$A/demo2" 4 candidate "$B/demo2"
+          python pwa.py "$A/demo2" "$B/demo2"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r267-legibility-targeted-before-after
+          path: ops/qa/r267-ux-lisibilite/screens/*.png
