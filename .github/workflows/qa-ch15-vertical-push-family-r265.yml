@@ -1,0 +1,30 @@
+name: QA CH15 familles poussées verticales
+on:
+  push:
+    branches: [qa/ch15-vertical-push-family-r265]
+    paths: ['.github/workflows/qa-ch15-vertical-push-family-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [vertical-practiced, vertical-practiced4, vertical-novice, vertical-confirmed, vertical-absent, vertical-short, vertical-incomplete, vertical-restriction]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch15-venue-reference-union-r265/rebuild.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for dir in /tmp/ch15-compose-stock/demo2 /tmp/ch15-reference-union; do
+            .venv/bin/python ops/qa/ch15-vertical-push-family-r265/native.py "$dir" "$CASE" 4
+          done
