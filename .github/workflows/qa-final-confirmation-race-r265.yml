@@ -1,0 +1,29 @@
+name: QA confirmation finale, secours et concurrence r265
+on:
+  push:
+    branches: [quality/qa-r265-final-confirmation-race]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [stock, guard, proposed]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 12
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          mkdir stock
+          git archive aa755d1f867e1552e5397082cbdd9b6f91a4ae11 demo2 animation-lab | tar -xf - -C stock
+          echo '2b5ecd98cf51b7fefcb53152f783cde53284d72a5466866564745a4e2151ba6a  stock/demo2/index.html' | sha256sum -c -
+          python3 ops/build-stride-demo-catalogue.py stock/demo2
+          python3 ops/build-stride-lab-cards.py stock/demo2 stock/animation-lab
+          npm install --prefix /tmp/stride-qa --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+          export NODE_PATH=/tmp/stride-qa/node_modules CHROME_BIN="$(command -v google-chrome)"
+          node ops/qa/final-bonus-r265/confirmation-race.cjs stock/demo2 "${{ matrix.version }}"
