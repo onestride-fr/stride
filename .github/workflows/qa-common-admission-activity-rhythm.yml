@@ -1,0 +1,49 @@
+name: QA common admission activity and manual programme rhythm
+on:
+  push:
+    branches: [qa/common-admission-activity-rhythm-r266]
+    paths: ['ops/qa/admission-activity-rhythm/**','.github/workflows/qa-common-admission-activity-rhythm.yml']
+permissions:
+  contents: read
+jobs:
+  witness:
+    name: witness-${{ matrix.case }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [rhythm, closure, quota]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          patch=ce01035c9dd56c796ce9732d583fae227b0808ff
+          m=941b1d0d80b39073c14e6e2f791c118b88b8219b
+          bridge=a937f820e40fa582a717a949ceec66ffc25965ce
+          current=03a5e253e60f89e00e20ae01db5a5dcc4879682f
+          tmp=$(mktemp -d)
+          q=ops/qa/admission-activity-rhythm
+          for arm in stock candidate; do cp -a demo2 "$tmp/$arm"; done
+          git show "$patch:ops/qa/r266-journal-activity/stage.py" > "$tmp/stage.py"
+          git show "$patch:ops/qa/r266-journal-activity/fix.py" > "$tmp/fix.py"
+          git show "$m:demo2/index.html" > "$tmp/manual.html"
+          git show "$bridge:ops/qa/ch16-reader/store.js" > "$tmp/bridge.js"
+          git show "$current:demo2/index.html" > "$tmp/tech-shell.html"
+          python3 "$q/inspect.py" "$tmp/stock/index.html" "$tmp/tech-shell.html" "$tmp/bridge.js"
+          python3 "$tmp/stage.py" "$tmp/candidate/index.html"
+          python3 "$tmp/fix.py" "$tmp/candidate/index.html"
+          python3 "$q/prepare.py" "$tmp/candidate/index.html" "$tmp/manual.html"
+          sha256sum "$tmp/"{stock,candidate}/index.html "$tmp/bridge.js" "$tmp/tech-shell.html"
+          for arm in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$arm"
+            sed -i 's/coach-demo2-/stride-demo-current-/g' "$tmp/$arm/sw.js"
+          done
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          timeout 110s .venv/bin/python -u "$q/native.py" "$tmp/stock" "$tmp/candidate"
+        env:
+          QA_CASE: ${{ matrix.case }}
