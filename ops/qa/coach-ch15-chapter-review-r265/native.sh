@@ -27,8 +27,11 @@ case "$CASE" in
    STRIDE_CH15_NEXT_ROOT="$C" STRIDE_CH15_BOX_NEXT_ROOT="$C" "$P" "$F/$script.py" "$S" "$fixture" 2 | tee "/tmp/$fixture-after.jsonl"
   done
   "$P" "$F/compare.py" old gym-press-presumed back3 box-press-presumed
-  pair "$D/pull-matrix.py" pull-old 2
-  cp /tmp/pull-old-before.jsonl /tmp/p-stock.jsonl; cp /tmp/pull-old-after.jsonl /tmp/p-cand.jsonl
+  ;;
+ legacy-pull-venue)
+  "$P" "$D/pull-matrix.py" "$S" pull-old 2 | tee /tmp/p-stock.jsonl
+  STRIDE_CH15_NEXT_ROOT="$C" "$P" "$D/pull-matrix.py" "$S" pull-old 2 | tee /tmp/p-cand.jsonl
+  grep -q '"oldProgrammeIntact": true' /tmp/p-cand.jsonl
   "$P" "$D/pull-compare.py" pull-old ;;
  trx-salle)
   pair "$F/push.py" gym-press-presumed 0
