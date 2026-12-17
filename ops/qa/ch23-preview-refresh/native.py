@@ -120,7 +120,31 @@ try:
    settings=open_settings(page,d1)
    settings.get_by_role('button',name='Équipements du club').click()
    inv=page.locator('#inventorydialog[open]')
-   inv.locator("select[onchange=\"inventoryStatus('eq_highpulley',this.value)\"]").select_option('present')
+   inv.wait_for()
+   label=inv.get_by_text(re.compile(r'^Poulies.*Poulie haute(?: · À vérifier)?
+   inv.get_by_role('button',name='Terminé',exact=True).click()
+   assert page.evaluate("exercisePresent('cablelatbar')&&safeAvailable('cablelatbar')&&!safeAvailable('lat')")
+   assert saved==p0(page)
+   d2=view(page);after=snap(page);assert 'cablelatbar' in after['plan'] and not after['uncovered'],after
+   dt=reveal(d2)
+   if mode=='candidate':
+    sub=dt.locator('[data-stride-equipment-substitution]')
+    assert sub.count()==1 and 'confirmé' in sub.inner_text()
+    assert dt.locator('[data-stride-equipment-gap]').count()==0
+    assert 'ne reprend pas la charge' in guide(page,d2,'cablelatbar')
+   d2.get_by_role('button',name='Fermer',exact=True).click()
+   active=launch(page);assert active=={'plan':after['plan'],'dose':after['dose'],'gym':B},(after,active)
+   recalled=seek(page,'cablelatbar')
+   assert recalled[0] in ('','0') and all('37' not in t for t in recalled[1]),recalled
+   assert p0(page)==saved
+   out.append([size,planA,missing,after,active,recalled])
+   print('EQ23',mode,size,'confirmed venue A, no pulls in B, pulley substitute in B with no inherited load',flush=True)
+   ctx.close()
+  print('EQ23_RESULT '+json.dumps(out,ensure_ascii=False));b.close()
+finally:srv.shutdown()
+))
+   print('INV23_SHAPE',mode,inv.get_by_text(re.compile('Poulie haute')).all_text_contents(),flush=True)
+   label.first.locator('..').locator('select').select_option('present')
    inv.get_by_role('button',name='Terminé',exact=True).click()
    assert page.evaluate("exercisePresent('cablelatbar')&&safeAvailable('cablelatbar')&&!safeAvailable('lat')")
    assert saved==p0(page)
