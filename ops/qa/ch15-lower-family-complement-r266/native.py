@@ -7,6 +7,7 @@ root=Path(sys.argv[1]).resolve()
 variant=sys.argv[2]
 waves=int(sys.argv[3])
 keys={
+ 'lower-legpress-lost':('regular','legs',[],3,[1,3,5],60,''),
  'lower-glute2':('regular','glutes',[],2,[1,4],55,''),
  'lower-legs3':('regular','legs',[],3,[1,3,5],60,''),
  'lower-glute4':('advanced','glutes',['upper'],4,[1,2,4,6],60,''),
@@ -195,6 +196,10 @@ with sync_playwright() as p:
  total=page.evaluate('d.program.total')
  skipped=0;closed=0;resumed=0
  for i in range(freq*waves):
+  if i==freq and variant=='lower-legpress-lost':
+   protected=page.evaluate("JSON.stringify([d.program,d.history,d.active])")
+   page.evaluate("""()=>{let inv=gyms[d.gym];let gone=['leg','hack','belt','ham','lyingham','standingham'];inv.absent=[...new Set([...inv.absent,...gone])];inv.present=inv.present.filter(k=>!gone.includes(k));save()}""")
+   assert protected==page.evaluate("JSON.stringify([d.program,d.history,d.active])")
   if variant in ('dos-restored','home-restored') and i==freq:
    preserved=page.evaluate("JSON.stringify([d.program,d.history,d.active])")
    page.evaluate("""variant=>{
@@ -249,6 +254,8 @@ with sync_playwright() as p:
   assert labels==shown,(i+1,labels,shown)
 
   material=dlg.locator('[data-stride-material-priority-gap]').all_text_contents()
+  if variant=='lower-legpress-lost' and i==freq:
+   print(json.dumps({'postLossMatrix':page.evaluate("()=>['stepup','kbgoblet','kbdead','backext','legext'].map(k=>[k,safeAvailable(k),exercisePresent(k),strideMannequinEntry(k)?.images?.length||0])")}),flush=True)
   guideTitle=None
   if i==0:
    row=dlg.locator('.stride-route-preview-row .journey-step').first

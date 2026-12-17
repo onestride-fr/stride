@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [lower-glute2, lower-legs3, lower-glute4, lower-legs4-free]
+        case: [lower-legpress-lost]
     steps:
       - uses: actions/checkout@v6
         with:
