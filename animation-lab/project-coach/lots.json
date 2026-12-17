@@ -106,8 +106,8 @@
           "id": "CH6-L1",
           "label": "Cohérence programme et lecteur",
           "status": "unqualified",
-          "evidence": "Mon parcours 3c7fe1de : une vue avec progression, séance active et rail de semaines ; 50170714338 réussie (portrait, paysage, retour Journal et réorganisation existante), non intégré, en attente de revue GPT.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50170714338"
+          "evidence": "Démo 1.0.216 r269 publiée : Parcours par semaine, fiche avec silhouettes, accès aux séances partagées et aux notes, sans toucher à la feuille de route Mon programme ni au moteur Coach. Recette exacte de la r269 (be390d5e) : Chromium portrait/paysage, séances partagées, retour au Journal, reprise et clôture unique, aller-retour réel du cache r268 → r269 → r268 (50176913918). Publication Pages 50177267000 ; build et cache publics vérifiés. Aucun test sur iPhone physique. Ajuster reste informatif : l’application aux programmes commencés et les ajouts ne sont pas inclus. Recette sur téléphone réel à faire.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50177267000"
         },
         {
           "id": "CH6-L2",
@@ -119,8 +119,8 @@
           "id": "CH6-L3",
           "label": "Transitions, mixte et mobile",
           "status": "unqualified",
-          "evidence": "Fiche commune 5dd0127a : lecture seule, Guide et cibles tactiles paysage ; recette 50169858147 réussie, non intégrée, en attente de revue GPT. Ajuster mon programme b2c080f6 : seule la maquette a été testée (50169502696). L’application d’un changement de programme et l’ajout d’exercices restent bloqués tant que la sauvegarde sécurisée n’est pas admise.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50169858147"
+          "evidence": "Fiche et navigation livrées sur r269, recette Chromium 50176913918. Ajuster : maquette seulement ; fonctions d’écriture bloquées ; recette sur iPhone physique à faire.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50176913918"
         }
       ]
     },
@@ -363,7 +363,7 @@
           "id": "CH15-L5",
           "label": "Composition et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15/17 testée, preuves ciblées revues par GPT : repères, variantes compatibles, charges séparées. Pas d’intégration ni téléphone. Cas ischios/Leg Curl vérifiés en composition isolée ; pas en Démo.",
+          "evidence": "Composition CH14/15/17 testée, preuves ciblées revues par GPT : repères, variantes compatibles, charges séparées. Pas d’intégration ni téléphone. Cas ischios/Leg Curl vérifiés en composition isolée ; pas en Démo. Lots échauffement / kettlebell testés séparément. Pas de preuve barre, d’admission, ni d’intégration de ces deux lots.",
           "url": "https://github.com/onestride-fr/stride/actions/runs/50100931213"
         }
       ]
@@ -848,8 +848,8 @@
           "id": "CH36-L1",
           "label": "Déploiement Démo et contrôle public",
           "status": "demo",
-          "evidence": "Mon programme : Démo 1.0.215 r268 publiée (fusion GPT 0b5a1a27, Pages 50173886197). Les deux volets montrent la dernière décision attestée et les séances terminées selon le Journal d’origine. Recette Chromium/PWA 50165433916 ; aucun iPhone physique confirmé. Moteur Coach inchangé. Mon parcours 3c7fe1de : une vue avec progression, séance active et rail de semaines ; 50170714338 réussie (portrait, paysage, retour Journal et réorganisation existante), non intégré, en attente de revue GPT. Fiche commune 5dd0127a : lecture seule, Guide et cibles tactiles paysage ; recette 50169858147 réussie, non intégrée, en attente de revue GPT.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50173886197"
+          "evidence": "Démo 1.0.216 r269 publiée : Parcours par semaine, fiche avec silhouettes, accès aux séances partagées et aux notes, sans toucher à la feuille de route Mon programme ni au moteur Coach. Recette exacte de la r269 (be390d5e) : Chromium portrait/paysage, séances partagées, retour au Journal, reprise et clôture unique, aller-retour réel du cache r268 → r269 → r268 (50176913918). Publication Pages 50177267000 ; build et cache publics vérifiés. Aucun test sur iPhone physique. Ajuster reste informatif : l’application aux programmes commencés et les ajouts ne sont pas inclus. Recette sur téléphone réel à faire.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50177267000"
         },
         {
           "id": "CH36-L2",
