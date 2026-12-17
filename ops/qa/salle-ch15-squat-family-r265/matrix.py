@@ -129,7 +129,9 @@ with sync_playwright() as p:
     empty_value=kg.input_value();seen_alt=True
    if st['k'] in ('trxpress','strideWallPush') and page.evaluate('d.active.s===0') and not page.evaluate("k=>d.history.some(h=>h.logs?.some(z=>z.k===k))",st['k']):
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
-   kg.fill('0' if st['k'] in ('trxpress','strideWallPush') else '20')
+   if st['k'] in ('hack','belt') and page.evaluate("k=>d.active.s===0&&!d.history.some(h=>h.logs?.some(z=>z.k===k))",st['k']):
+    assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
+   kg.fill('0' if st['k'] in ('trxpress','strideWallPush') else ('8' if st['k'] in ('hack','belt') else '20'))
    page.locator('#reps').fill('10')
    page.locator('#strideWorkSetAction').click()
   assert page.evaluate('d.active.i>=d.active.plan.length')
@@ -185,6 +187,11 @@ with sync_playwright() as p:
    assert dlg.locator('[data-stride-short-week-message]').inner_text()==desired['strideShortWeekMessage']
   labels=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
   shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()
+  explained=[x for x in desired.get('warnings',[]) if x.startswith('La presse reste ton repère')]
+  if explained:
+   assert dlg.locator('[data-stride-week-complement]').all_text_contents()==explained
+   assert len(explained)==1 and i%freq==3
+   assert any(k in desired['plan'] for k in ('hack','belt'))
   if not variant.startswith('home-'):assert desired['kind']==kind,(i,desired['kind'],kind)
   assert labels==shown,(i+1,labels,shown)
 
