@@ -1,0 +1,25 @@
+set -euo pipefail
+Q=/tmp/ch15-compose-final/demo2
+R=/tmp/ch15-pre-forecast/demo2
+S=/tmp/ch15-previous-lower/demo2
+D=demo2/tests/experiments/salle-variation-ch15
+export STRIDE_CHROMIUM="$(command -v google-chrome)"
+python3 -m venv .venv
+.venv/bin/pip -q install playwright==1.51.0
+P=.venv/bin/python
+case "$CASE" in
+ press-*)
+  E="${CASE#press-}"
+  "$P" "$D/confirm-press-preview.py" "$R" chest 0 2 "$E" 90 3 before | tee /tmp/p-stock
+  "$P" "$D/confirm-press-preview.py" "$Q" chest 1 2 "$E" 90 3 after | tee /tmp/p-candidate
+  "$P" "$D/confirm-press-preview-compare.py" /tmp/p-stock /tmp/p-candidate "$E"
+  ;;
+ rank-*)
+  W=2; case "$CASE" in rank-fly|rank-lateral) W=0;; esac
+  "$P" /tmp/ch15-rank.py "$S" "$CASE" "$W" | tee /tmp/t-before.jsonl
+  "$P" /tmp/ch15-rank.py "$Q" "$CASE" "$W" | tee /tmp/t-after.jsonl
+  "$P" /tmp/ch15-rank-compare.py "$CASE"
+  ;;
+ dos)
+  CASE=dos bash ops/qa/coach-ch15-chapter-review-r265/native.sh ;;
+esac
