@@ -45,6 +45,13 @@
   if(!dlg.querySelector('[data-stride-intake]'))strideOrganizeGoals(dlg,false);
   const sections=[...dlg.querySelectorAll('[data-stride-intake]')];
   if(sections.length!==3){dlg.remove();view();return}
+  const analyse=dlg.querySelector('#aibutton'),free=dlg.querySelector('#goaltext'),status=dlg.querySelector('#aistatus');
+  if(analyse&&free&&status){
+   analyse.onclick=()=>{
+    const g=localGoalSuggestions(free.value);
+    status.textContent=g.length?'Suggestion locale : '+g.map(x=>goalNames[x]||x).join(', ')+'. Confirme ton choix dans les listes.':'Précise ton objectif ou choisis dans les listes.';
+   };
+  }
   const preview=dlg.querySelector('[data-stride-week-example]').closest('section');
   const nativeRun=preview.querySelector('[onclick="strideGoalWeekPreview(this)"]');
   const current=d.program,editing=mode==='edit'&&current;
