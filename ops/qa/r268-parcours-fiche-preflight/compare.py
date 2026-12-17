@@ -64,6 +64,13 @@ with sync_playwright() as pw:
      active=p.locator('#strideJourneyItinerary[open]');expect(active).to_be_visible()
      expect(active.locator('[data-stride-route-list] .stride-route-preview-row').first).to_be_visible()
      assert active.locator('[data-route-handle]').count()==0
+     row=active.locator('[data-consult-kind=preview]:visible').first
+     expect(row).to_be_visible();dose=row.get_attribute('data-consult-primary');assert dose
+     row.tap()
+     fiche=p.locator('#strideExerciseInfo[open]')
+     expect(fiche.locator('[data-stride-consult-context=preview]')).to_contain_text(dose)
+     fiche.get_by_role('button',name='Retour à la liste').tap();expect(row).to_be_focused()
+     shot(p,key+'-active-itinerary-with-fiche-return')
      active.get_by_role('button',name='Retour au parcours').tap()
      assert state(p)==again and not errs,errs
     ctx.close()
