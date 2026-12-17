@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [offline]
+        case: [legacy-anchors]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:

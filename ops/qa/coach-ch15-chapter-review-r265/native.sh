@@ -20,6 +20,16 @@ function pair() {
  "$P" "$f" "$C" "$v" "$w" | tee "/tmp/$v-after.jsonl"
 }
 case "$CASE" in
+ legacy-anchors)
+  for pair in "push gym-press-presumed" "pull back3" "knee box-press-presumed"; do
+   read -r script fixture <<<"$pair"
+   "$P" "$F/$script.py" "$S" "$fixture" 2 | tee "/tmp/$fixture-before.jsonl"
+   STRIDE_CH15_NEXT_ROOT="$C" STRIDE_CH15_BOX_NEXT_ROOT="$C" "$P" "$F/$script.py" "$S" "$fixture" 2 | tee "/tmp/$fixture-after.jsonl"
+  done
+  "$P" "$F/compare.py" old gym-press-presumed back3 box-press-presumed
+  pair "$D/pull-matrix.py" pull-old 2
+  cp /tmp/pull-old-before.jsonl /tmp/p-stock.jsonl; cp /tmp/pull-old-after.jsonl /tmp/p-cand.jsonl
+  "$P" "$D/pull-compare.py" pull-old ;;
  trx-salle)
   pair "$F/push.py" gym-press-presumed 0
   "$P" "$F/push-compare.py" gym-press-presumed ;;
