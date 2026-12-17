@@ -14,15 +14,15 @@ staged=list(map(str,sys.argv[1:]))
 urls=list(map(serve,staged));now=datetime(2026,1,19,18,tzinfo=timezone.utc)
 def arm(page,url,case):
  page.goto(url,wait_until='domcontentloaded');page.clock.set_fixed_time(now-timedelta(days=14))
- page.evaluate("""case=>{
+ page.evaluate("""scenario=>{
  const gym='Salle fictive';
- const level=case==='regular'?'regular':'advanced';
- const focus=case==='hypertrophy'?'muscle':'strength';
+ const level=scenario==='regular'?'regular':'advanced';
+ const focus=scenario==='hypertrophy'?'muscle':'strength';
  d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary:[],preferredFrequency:0,lastDuration:75,level,strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box'],absent:[]}};
  show('home');save();
- }""",case)
+ }"" ,case)
  page.get_by_role('button',name='Objectifs',exact=False).first.click()
  dlg=page.locator('#goaldialog[open]');dlg.locator('#focus').select_option('muscle' if case=='hypertrophy' else 'strength')
  dlg.locator('#preferredfreq').select_option('3')
@@ -30,27 +30,27 @@ def arm(page,url,case):
  dlg.get_by_role('button',name='Enregistrer',exact=True).click();page.wait_for_function('!!d.program')
  if page.locator('#programdialog[open]').count():page.locator('#programdialog[open]').get_by_role('button',name='Retour',exact=True).click()
  page.clock.set_fixed_time(now)
- p=page.evaluate("""case=>{
+ p=page.evaluate("""scenario=>{
  const p=d.program;const progression=Array.from({length:p.total},(_,i)=>i).find(i=>cyclePhase(p,i).phase==='progress');p.completed=progression??2*p.frequency;
  const s=coachPrescription(75,p), key=s.plan.find(k=>s.details[k]?.sets===3&&s.details[k]?.reps==='6–8'&&strideStrengthPhaseAnchors.has(k));
  const typical=key?s.details[key]:null;
- if(!key||(case==='cold'||case==='hypertrophy')){save();return {key,phase:cyclePhase(p).phase,pref:d.level,stock:s.plan,dose:typical}}
+ if(!key||(scenario==='cold'||scenario==='hypertrophy')){save();return {key,phase:cyclePhase(p).phase,pref:d.level,stock:s.plan,dose:typical}}
  const gym=d.gym;
- const days=case==='gap'?[19,4]:[11,4];
+ const days=scenario==='gap'?[19,4]:[11,4];
  p.started=Math.min(p.started,Date.now()-25*86400000);
- if(case==='lateBlock'||case==='lateRest')days.splice(0,1);
+ if(scenario==='lateBlock'||scenario==='lateRest')days.splice(0,1);
  for(const [i,ago] of days.entries()){
   const t=Date.now()-ago*86400000;
-  const reps=case==='lateBlock'||case==='lateRest'?'5–7':'6–8';
-  const rest=case==='lateRest'||case==='mismatch'&&i===0?typical.rest+45:typical.rest;
-  const room=case==='otherVenue'&&i===0?'Salle témoin B':gym;
-  d.history.push({programId:p.id,sessionNumber:i+1,gym:room,start:t,end:t+60000,feedback:{difficulty:'easy',fatigue:'low'},closureKind:'finished',partial:case==='partial'&&i===0,
-   plan:[key],originalPlan:case==='substitute'&&i===0?['dbpress']:[key],originalPrescription:{[key]:{sets:3,reps,rest,...(reps==='5–7'?{strengthPhase:'start'}:{})}},skips:[],skipEvents:[],
-   logs:Array.from({length:case==='bonus'&&i===0?4:3},(_,z)=>({k:key,status:'complete',gym:room,reps:reps==='5–7'?6:8,kg:35,feel:'easy',setNumber:z+1,loadKind:'load'}))});
+  const reps=scenario==='lateBlock'||scenario==='lateRest'?'5–7':'6–8';
+  const rest=scenario==='lateRest'||scenario==='mismatch'&&i===0?typical.rest+45:typical.rest;
+  const room=scenario==='otherVenue'&&i===0?'Salle témoin B':gym;
+  d.history.push({programId:p.id,sessionNumber:i+1,gym:room,start:t,end:t+60000,feedback:{difficulty:'easy',fatigue:'low'},closureKind:'finished',partial:scenario==='partial'&&i===0,
+   plan:[key],originalPlan:scenario==='substitute'&&i===0?['dbpress']:[key],originalPrescription:{[key]:{sets:3,reps,rest,...(reps==='5–7'?{strengthPhase:'start'}:{})}},skips:[],skipEvents:[],
+   logs:Array.from({length:scenario==='bonus'&&i===0?4:3},(_,z)=>({k:key,status:'complete',gym:room,reps:reps==='5–7'?6:8,kg:35,feel:'easy',setNumber:z+1,loadKind:'load'}))});
  }
  save();
  return {key,phase:cyclePhase(p).phase,pref:d.level,stock:s.plan,dose:typical};
- }""",case)
+ }"" ,case)
  before=page.evaluate('JSON.stringify([d.program,d.active,d.history,d.level,d.strideResistanceExperience])')
  page.locator('nav [data-route=journey]').click()
  page.get_by_role('button',name='Voir et organiser les exercices',exact=True).click()
