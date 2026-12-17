@@ -315,6 +315,8 @@ try:
   after_close=snap(page);before_import=disk(page)
   assert page.evaluate('d.program.completed===2 && d.history.length===412')
   dlg=find_app_backup(page)
+  read_file(page,dlg,None)
+  assert_profiles_exact(page,after_close,before_import)
   idx=len(notes);refuse[0]=True
   send_file_bytes(page,dlg,multi_bytes)
   refuse[0]=False
@@ -336,6 +338,16 @@ try:
   while_full=native_down(page,dlg,'Exporter le profil actif')
   assert json.loads(while_full)['data']['history']==json.loads(after_close)[1]
   page.evaluate("localStorage.removeItem('qa-filler')")
+  # A separate policy/storage error is simulated only on the backup commit key.
+  install_faults(page)
+  page.evaluate("qaFault.key='SecurityError'")
+  idx=len(notes)
+  send_file_bytes(page,dlg,multi_bytes)
+  security_alerts=[m for kind,m in notes[idx:] if kind=='alert']
+  expected='Stockage indisponible' if arm=='candidate' else 'Sauvegarde incompatible'
+  assert len(security_alerts)==1 and expected in security_alerts[0] and page.evaluate('qaFault.blocked')==1,security_alerts
+  assert_profiles_exact(page,after_close,before_import)
+  page.evaluate('qaFault.key=null')
   send_file_bytes(page,dlg,multi_bytes)
   assert page.evaluate('Object.keys(profiles.items).length')==4
   all_after=json.loads(disk(page));serialized_before=json.loads(before_import)
@@ -362,6 +374,6 @@ try:
   result=json.loads(disk(page))
   assert all(result['items'][k]==v for k,v in serialized_before['items'].items()) and neighbor(page)==other
   assert not errors,errors
-  print(json.dumps({'arm':arm,'measurements':sample,'localDownloadBytes':[len(single_bytes),len(multi_bytes)],'actualQuota':quota,'quotaAlerts':qmsg,'copyCount':len(result['items'])-len(serialized_before['items']),'realJournal':412,'currentCycleClosures':2,'duplicateSession':False,'networkDrops':networkFailed,'firstSetPreserved':first},ensure_ascii=False),flush=True)
+  print(json.dumps({'arm':arm,'measurements':sample,'localDownloadBytes':[len(single_bytes),len(multi_bytes)],'actualQuota':quota,'quotaAlerts':qmsg,'securityAlerts':security_alerts,'chooserCanceled':True,'confirmationCanceled':True,'copyCount':len(result['items'])-len(serialized_before['items']),'realJournal':412,'currentCycleClosures':2,'duplicateSession':False,'networkDrops':networkFailed,'firstSetPreserved':first},ensure_ascii=False),flush=True)
   ctx.close();b.close()
 finally:srv.shutdown()
