@@ -25,7 +25,7 @@ def wire(page,level,story):
  d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings:{},active:null,focus:p.focus,secondary:p.secondary,level,
   lastDuration:60,preferredFrequency:3,stridePreferredWeekdays:p.strideWeekdays,birthDate:'1990-01-01',gym,theme:'green',coachScreen:'none',
   readiness:[],externalSports:[],sportFrequency:2,sports:'Padel et vélo',strideGymConfirmed:true,strideGoalsConfirmed:true,
-  strideResistanceExperience:level==='advanced'?'regular':'new',program:p};
+  strideResistanceExperience:level==='advanced'?'familiar':'new',program:p};
  gyms={[gym]:{present:['bike','press','row','lat','shoulder','ham','leg','hip','calf','curl','tri','pec','abduct','kick','eq_handle','eq_latbar','eq_dumbbells','eq_bench','eq_mat'],absent:[]}};
  profiles={items:{fixture:{name:d.name,data:d},neighbor:{name:'Voisin',data:{marker:'unchanged',history:[]}}},current:'fixture'};
  const at=now-2*day, hip={sets:2,reps:'8–12',rest:90};
