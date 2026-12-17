@@ -46,6 +46,8 @@ try:
         context=browser.new_context(viewport={'width':390,'height':844},timezone_id='Europe/Paris',service_workers='allow')
         page=context.new_page()
         witness=context.new_page()
+        context.set_default_timeout(12000)
+        context.set_default_navigation_timeout(18000)
         cdp=page.context.new_cdp_session(page)
         versions={}
         def update(event):
@@ -83,9 +85,11 @@ try:
         snapshot=None
         read_profile="()=>JSON.stringify([d.program,d.active,d.history])"
         for index,current in enumerate([stock,candidate,stock]):
+            print('TRANSITION_BEGIN:',index,flush=True)
             offline=False
             page.context.set_offline(False)
-            page.evaluate("""async()=>{const r=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await r.update()}""")
+            page.evaluate("""async()=>{await Promise.race([(async()=>{const r=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await r.update()})(),new Promise((_,reject)=>setTimeout(()=>reject(Error('worker update timed out')),15000))])}""")
+            print('REGISTER_AND_UPDATE_RETURN:',index,flush=True)
             for _ in range(200):
                 active=[v for v in versions.values() if v['status']=='activated' and v['runningStatus']=='running' and v['scriptURL']==origin+'sw.js']
                 if len(active)==1 and (previous is None or versions[previous]['status']=='redundant') and active[0].get('targetId'):break
@@ -93,6 +97,7 @@ try:
             else: raise AssertionError(versions)
             v=active[0]
             target=v['targetId']
+            print('WORKER_TARGET_FOUND:',index,target,flush=True)
             bcdp=browser.new_browser_cdp_session()
             sid=bcdp.send('Target.attachToTarget',{'targetId':target,'flatten':False})['sessionId']
             replies=[]
@@ -106,6 +111,7 @@ try:
             key=next(m for m in replies if m.get('id')==1)['result']['result']['value']
             assert key==re.search("const C='([^']+)'",(current/'sw.js').read_text())[1]
             bcdp.detach()
+            print('WORKER_CACHE_KEY_ATTESTED:',index,key,flush=True)
             if index>0:
                 # The witness still has an older JS realm, even once the new
                 # worker has claimed its tab. Never give it write authority.
@@ -162,6 +168,7 @@ try:
                 page.evaluate("show('home')")
                 page.get_by_role('button',name='C’est parti',exact=False).first.click()
                 page.wait_for_function('!!d.active')
+                print('FIRST_STOCK_WORKOUT_OPEN:',index,flush=True)
                 complete_workout()
                 assert page.evaluate("d.program.completed===1 && d.history.length===1 && d.history[0].closureKind==='finished'")
                 old_journal=page.evaluate("JSON.stringify(d.history[0])")
@@ -199,6 +206,7 @@ try:
             digest=hashlib.sha256(response.body()).hexdigest()
             assert response.from_service_worker and digest==hashlib.sha256((current/'index.html').read_bytes()).hexdigest()
             assert page.evaluate(read_profile)==snapshot
+            print('FIRST_TAB_OFFLINE:',index,key,digest,flush=True)
             witness_response=witness.goto(origin+f'?witness-offline={index}',wait_until='domcontentloaded')
             assert witness_response.from_service_worker
             assert hashlib.sha256(witness_response.body()).hexdigest()==digest
