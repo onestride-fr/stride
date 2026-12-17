@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 10
     strategy:
       fail-fast: false
-      matrix: {scenario: [lower-standing-only, lower-standing-only-novice, lower-standing-new, lower-standing-owner, lower-side-stepup]}
+      matrix: {scenario: [lower-standing-only, lower-standing-only-novice, lower-standing-only-legacy, lower-standing-new, lower-standing-owner, lower-side-stepup]}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           OLD=4f3c6dc5885891b9d0b93ec0e42722d994b65363
-          NEW=312a840cc731a9b12fffe7d707410b3c06263460
+          NEW=e3a42e84194c0f4329b345d654f7ab523db1b7d5
           src=1e969f1c
           git fetch --no-tags --depth=1 origin "$OLD" "$NEW"
           mkdir -p /tmp/side-A /tmp/side-B
