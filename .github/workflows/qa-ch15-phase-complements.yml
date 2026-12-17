@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [panel]
+        suite: [admission]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -29,7 +29,9 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
-          if [[ "$SUITE" == panel ]]; then
+          if [[ "$SUITE" == admission ]]; then
+            node "$Q/admission.cjs" "$B/coach-salle-exercise-variation.js"
+          elif [[ "$SUITE" == panel ]]; then
             for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$B/tests/$s.cjs" "$B"; done
             sed 's/range(4\*c\[2\])/range(6*c[2])/' ops/qa/ch27-variety-measure/native.py > /tmp/phase-panel.py
             sed 's/==4\*n/==6*n/' ops/qa/ch27-variety-measure/compare.py > /tmp/phase-compare.py
