@@ -1,0 +1,72 @@
+name: GPT review r265 CH14 and CH15 composition
+on:
+  push:
+    branches: [qa/gpt-r265-ch14-ch15-composition]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild exact reviewed inputs on isolated worktree
+        run: |
+          set -euo pipefail
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          CH14=49dc28c4e9b811fbd557eb7d883ac704f14285a3
+          CH15=6a9738914dc465625ed34a02da4bb3a9dbb1de11
+          git fetch --no-tags --depth=1 origin "$BASE" "$CH14" "$CH15"
+          git diff --exit-code "$BASE" HEAD -- demo2 animation-lab
+          git show "$BASE:demo2/index.html" >/tmp/gpt-stock.html
+          git show "$CH14:demo2/index.html" >/tmp/gpt-ch14.html
+          test "$(git hash-object /tmp/gpt-stock.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          echo '0b6ce96babe1cbc9ff5ec34bcdaa5329e75fdd76c170343b3eab6f3469e2b9ec  /tmp/gpt-ch14.html' | sha256sum -c
+          git worktree add --detach /tmp/gpt-ch15-source "$CH15"
+          cd /tmp/gpt-ch15-source
+          bash ops/qa/ch15-release-index-r265/prepare.sh
+          test "$(git hash-object /tmp/ch15-release/index.html)" = 6192f148f4a65776516cc2a5c566c8ebf9f20591
+      - name: Independent composition check — stop on semantic overlap
+        run: |
+          set -euo pipefail
+          cp /tmp/ch15-release/index.html /tmp/gpt-ch15.html
+          set +e
+          git merge-file --diff3 -L CH15 -L r265 -L CH14 -p /tmp/gpt-ch15.html /tmp/gpt-stock.html /tmp/gpt-ch14.html > /tmp/gpt-composed.html
+          result=$?
+          set -e
+          if test "$result" != 0; then
+            python3 - <<'PY'
+          from pathlib import Path
+          lines=Path('/tmp/gpt-composed.html').read_text().splitlines()
+          n=0
+          for i,line in enumerate(lines):
+              if line.startswith('<<<<<<< CH15'):
+                  n+=1
+                  print('GPT_CONFLICT',n,'line',i+1,flush=True)
+                  for s in lines[max(0,i-2):i+8]: print(s[:420])
+          print('GPT_COMPOSITION_HOLD',n,flush=True)
+          PY
+            exit 1
+          fi
+          cp /tmp/gpt-composed.html /tmp/ch15-release/index.html
+          git hash-object /tmp/ch15-release/index.html /tmp/ch15-release/coach-salle-exercise-variation.js
+          sha256sum /tmp/ch15-release/index.html /tmp/ch15-release/coach-salle-exercise-variation.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,collections
+          s=Path('/tmp/gpt-composed.html').read_text()
+          old=Path('/tmp/gpt-stock.html').read_text()
+          count=lambda v:collections.Counter(re.findall(r'(?m)^function ([A-Za-z0-9_$]+)\(',v))
+          added={k:c for k,c in count(s).items() if c>max(1,count(old)[k])}
+          assert not added,added
+          print('GPT_COMPOSITION_NO_NEW_DUPLICATE_FUNCTIONS')
+          PY
+      - name: Safety, session contracts, and exact composed offline transition
+        run: |
+          set -euo pipefail
+          cd /tmp/ch15-release
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "tests/$s.cjs"; done
+          cd /tmp/gpt-ch15-source
+          CASE=pwa bash ops/qa/ch15-release-index-r265/run.sh
