@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.212",
+  "currentVersion": "1.0.213",
   "entries": [
+    {
+      "version": "1.0.213",
+      "displayVersion": "1.0.213",
+      "summary": [
+        "Accueil : Mon programme présente ses objectifs, son rythme et sa répartition.",
+        "Parcours : prochaine action, itinéraire en cours et progression compacte ; détail des semaines toujours accessible.",
+        "Activité extérieure distinguée des séances OneStride ; aucune modification des programmes et de l’historique."
+      ]
+    },
     {
       "version": "1.0.212",
       "displayVersion": "1.0.212",
