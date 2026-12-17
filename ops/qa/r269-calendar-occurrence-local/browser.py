@@ -39,9 +39,26 @@ with sync_playwright() as w:
  assert day(1)==5
  page.reload(wait_until='domcontentloaded');page.evaluate("show('journey')")
  assert day(1)==5
- edit();page.get_by_role('button',name='Rétablir le jour habituel',exact=True).click()
+ # The old agenda can read the original training and keeps its recurring day.
+ old=c.new_page();old.clock.set_fixed_time(datetime(2026,1,5,18,tzinfo=timezone.utc));old.goto(url+'qa-old-agenda.html',wait_until='domcontentloaded');old.evaluate("show('journey')")
+ assert old.locator('[data-par-slot="1"]').evaluate("n=>Number(n.closest('[data-par-day]').dataset.parDay)")==4
+ assert old.evaluate("JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])")==frozen
+ old.close()
+ # Another candidate tab restores the ordinary day while this review is open.
+ edit()
+ other=c.new_page();other.clock.set_fixed_time(datetime(2026,1,5,18,tzinfo=timezone.utc));other.goto(url,wait_until='domcontentloaded');other.evaluate("show('journey')")
+ other.get_by_role('button',name='Déplacer dans cette semaine',exact=True).click()
+ other.get_by_role('button',name='Rétablir le jour habituel',exact=True).click()
+ other.wait_for_function("document.querySelector('[data-par-slot=\"1\"]')?.closest('[data-par-day]')?.dataset.parDay==='4'")
+ page.get_by_role('button',name='Enregistrer ce déplacement',exact=True).click()
+ assert 'Rien' in page.get_by_role('status').last.inner_text()
+ page.get_by_role('button',name='Annuler',exact=True).click()
+ page.reload(wait_until='domcontentloaded');page.evaluate("show('journey')")
+ other.close()
+ page.add_script_tag(path=str(Path('demo2/backup-core.js').resolve()))
+ assert page.evaluate("""()=>!JSON.stringify(StrideBackupCore.snapshot(profiles.items[profiles.current],Date.now())).includes('strideOccurrenceStore')""")
  page.wait_for_function("document.querySelector('[data-par-slot=\"1\"]')?.closest('[data-par-day]')?.dataset.parDay==='4'")
  assert page.evaluate("JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])")==frozen
- print(json.dumps({'move':'Thursday to Friday same week','nextWeek':'Thursday','restore':'Thursday','recurrence':plan(),'coreUnchanged':True}))
+ print(json.dumps({'move':'Thursday to Friday same week','nextWeek':'Thursday','restore':'Thursday','recurrence':plan(),'coreUnchanged':True,'oldReaderKeepsRecurringDay':True,'rejectedStaleTab':True,'backupDoesNotPromiseOverlay':True}))
  b.close()
 s.shutdown()
