@@ -757,7 +757,10 @@ function strideBuildOncePrescription(mins,q,preview=false){
  const primary=lower||upper||q.focus==='core';
  const valid=!!spec.valid&&plan.some(k=>!['strideWarm','strideCool'].includes(k))&&(!primary||spec.supplemental||plan.some(k=>!isTimed(k)));
  const duration=plan.reduce((sum,k)=>sum+(Number(details[k]?.minutes)||0),0);
- const warnings=[...(spec.warnings||[])];if(stronger&&!applied)warnings.push('Effort ramené à ton rythme habituel : récupération, restrictions ou repères insuffisants.');else if(stronger)warnings.push(strideOnceEfforts[effort]+' sur les mouvements bien tolérés, sans augmentation automatique des charges.');if(q.noArm&&strideAtHome()&&valid)warnings.unshift('Avant les exercices, commence par quelques minutes de marche sans appui sur les bras.');if(q.easy&&duration<mins-5)warnings.push('Durée raccourcie pour rester sur une séance douce.');
+ const warnings=[...(spec.warnings||[])];
+ const pullGap=q.focus==='back'&&!q.noArm&&ready.factor===1&&!spec.supplemental?strideHomePullCoverageNotice(plan):'';
+ if(pullGap)warnings.unshift(pullGap);
+ if(stronger&&!applied)warnings.push('Effort ramené à ton rythme habituel : récupération, restrictions ou repères insuffisants.');else if(stronger)warnings.push(strideOnceEfforts[effort]+' sur les mouvements bien tolérés, sans augmentation automatique des charges.');if(q.noArm&&strideAtHome()&&valid)warnings.unshift('Avant les exercices, commence par quelques minutes de marche sans appui sur les bras.');if(q.easy&&duration<mins-5)warnings.push('Durée raccourcie pour rester sur une séance douce.');
  return strideRouteOrdered({...spec,plan,details,valid,duration,effortApplied:stronger&&!applied?'normal':effort,remaining:Math.max(0,mins-duration),warnings:valid?warnings:[...warnings,msg]},strideRouteOnceKey(q,mins),q.focus==='balanced');
 }
 function strideOnceStart(mins){
@@ -2100,7 +2103,7 @@ function strideProgramDraft(weeks=5,frequency=3,layout,now=Date.now(),id=String(
  if(strideHomeNewLowerPair(program))program.strideHomeLowerPair='fessiers-jambes-v1';
  const roles=strideNewUpperRoles(program);
  if(roles)program.strideUpperRoles=roles;
- if(strideHomeNewPairedGoals(program))program.strideHomePair='pecs-dos-v1';
+ if(strideHomeNewPairedGoals(program))program.strideHomePair=program.frequency===5?'pecs-dos-v2-five':'pecs-dos-v1';
  program.method=methodFor(program);return program}
 function createProgram(weeks=5,frequency=3,layout){delete d.strideProgramRemoved;d.program=strideProgramDraft(weeks,frequency,layout);save();return d.program}
 const trainingMethods={concurrent:'Endurance et renforcement combinés',mobility:'Mobilité et récupération',lowerfocus:'Cycle surtout bas du corps',lowerpriority:'Répartition bas du corps prioritaire',upperpriority:'Répartition haut du corps prioritaire',mixed:'Renforcement et récupération active',splitmixed:'Split musculaire et récupération active',balancedfive:'Deux séances haut, deux séances jambes et une récupération active',full:'Full Body',targeted:'Full Body ciblé',upperlower:'Haut / bas du corps',ppl:'Push / Pull / Legs',endurance:'Endurance et renforcement'};
@@ -5912,7 +5915,8 @@ function strideUpcomingSession(i=d.program?.completed){
   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
  (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')||w.startsWith('Travailler directement les fessiers nécessite ')||w.startsWith('Travail principal estimé : ')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
  (optional?'<p>La récupération active est facultative. Tu peux passer au créneau suivant sans enregistrer une séance réalisée.</p><button type="button" data-stride-pass-recovery>Passer cette récupération</button>':'')+
- (!future&&spec.confirmedRollingVolume?strideVolumeRecheckButton:'')+btn('Fermer','this.closest("dialog").close()');
+ (!future&&spec.confirmedRollingVolume?strideVolumeRecheckButton:'')+
+ (!future?strideHomePullCoverageMarkup(spec):'')+btn('Fermer','this.closest("dialog").close()');
  if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);
  if(optional)dlg.querySelector('[data-stride-pass-recovery]').addEventListener('click',()=>{if(dlg.isConnected)stridePassRecovery(current,i,owner);});
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();
@@ -5932,6 +5936,7 @@ function stridePreviewPreparedOnce(){
  '<p>'+esc(strideOnceGoals[q.focus]||'Séance ponctuelle')+' · '+esc(strideOnceEffortLabel(q))+(strideJunior()?'':' · '+esc(strideOnceLevels[strideOnceLevel(q)]))+'</p>'+
  '<p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(spec.valid?' · ≈ '+Math.round(spec.duration)+' min prévues':'')+'</p>'+
  (entries?'<p>La séance n’est pas lancée. Touche un exercice pour voir ses consignes. '+(q.sharedPlan?'La séance est prête à être réalisée telle qu’elle a été partagée.':'Le coach peut ajuster une séance non partagée au départ.')+'</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice compatible avec les réglages actuels.')+'</p>')+
+ (!q.sharedPlan?strideHomePullCoverageMarkup(spec,!!entries):'')+
  (spec.valid?btn('Inviter des utilisateurs OneStride','strideDemoSharePicker()',true):'')+btn('Fermer','this.closest("dialog").close()');
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();
 }
@@ -6409,7 +6414,7 @@ function strideHomeRoleForGoal(key){
 function strideHomePairedGoals(p){
  const opposite=p?.focus==='chest'?'back':p?.focus==='back'?'chest':'';
  return !!opposite&&Array.isArray(p.secondary)&&p.secondary.length===1&&p.secondary[0]===opposite&&
-  Number.isInteger(p.frequency)&&p.frequency>=2&&p.frequency<=4;
+  Number.isInteger(p.frequency)&&p.frequency>=2&&p.frequency<=5;
 }
 function strideHomeNewPairedGoals(p){
  return strideAtHome()&&strideMode()==='classic'&&strideAge()>=18&&d.strideGymConfirmed===true&&
@@ -6431,11 +6436,13 @@ function strideHomeNewLowerPair(p){
 function strideHomeMuscleRole(p,i,mode){
  if(!p||mode!=='classic'||!strideAtHome()||!(strideAge()>=18)||p.onceKind||p.trial||
     !Number.isInteger(p.frequency)||p.frequency<1||p.frequency>7||!Number.isInteger(i)||i<0)return null;
- if(p.strideHomePair==='pecs-dos-v1'&&strideHomePairedGoals(p)){
-  // Two actual press/pull exposures, not four copies of the same volume:
-  // two full-body days, or two upper days and complementary lower work.
+ const knownPair=p.frequency===5?p.strideHomePair==='pecs-dos-v2-five':p.strideHomePair==='pecs-dos-v1';
+ if(knownPair&&strideHomePairedGoals(p)){
+  // Keep the historical 2–4 day splits. A new five-day schedule earns
+  // two actual upper exposures, two complements and optional recovery.
   const slot=i%p.frequency,slotRoles=p.frequency===2?['upper','upper']:
-   p.frequency===3?['upper','lower','upper']:['upper','lower','upper','lower'];
+   p.frequency===3?['upper','lower','upper']:p.frequency===4?['upper','lower','upper','lower']:
+   ['upper','lower','recovery','upper','lower'];
   const region=slotRoles[slot],variant=slotRoles.slice(0,slot).filter(x=>x===region).length%2;
   return {pair:true,region,variant,primary:'upper',opposite:'lower',
    focus:region==='lower'?'legs':p.focus,both:p.frequency===2,full:p.frequency===2,singleLower:p.frequency===3};
@@ -6485,6 +6492,28 @@ function strideHomeMuscleRole(p,i,mode){
  const region=weekly[slot];
  return {region,primary,opposite,variant:weekly.slice(0,slot).filter(k=>k===region).length%2,
    focus:region===primary?p.focus:secondaryGoal|| (region==='upper'?'upper':'legs'),secondaryGoal,both:p.frequency===1,core:secondary.includes('core')};
+}
+// The existing native catalogue recognizes supported dumbbell and suspension rows.
+// Inventory alone is not consent to improvise an anchor or remove a restriction.
+function strideHomePullCoverageNotice(plan){
+ if(!strideAtHome()||strideJunior()||!strideHomeInventoryReady(d)||
+    (plan||[]).some(k=>!isTimed(k)&&muscleFor(k)==='back'))return '';
+ if(['dbrow','trxrow'].some(safeAvailable))
+  return 'Pas de tirage compatible retenu pour ce créneau : le dos n’est pas travaillé directement. Tu peux conserver la séance telle quelle.';
+ if(d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length)
+  return 'Pas de tirage compatible avec tes réglages actuels : pas de travail direct du dos. Ne retire pas une restriction pour ajouter un mouvement.';
+ const bands=['bands','tubes','minibands'].some(strideGear);
+ return 'Pas de tirage compatible avec le matériel déclaré : pas de travail direct du dos. '+
+  (bands?'Les élastiques seuls n’ont pas encore de tirage illustré pris en charge dans ces séances. ':'')+
+  (strideGear('dumbbells')&&!strideGear('bench')?'Le tirage avec haltères proposé ici demande aussi un banc. ':
+   'Le tirage avec haltères proposé ici demande des haltères et un banc. ')+
+  'Indique seulement le matériel dont tu disposes déjà, ou garde cette séance et prévois le dos dans un lieu équipé.';
+}
+function strideHomePullCoverageMarkup(spec,showNotice=false){
+ const note=(spec?.warnings||[]).find(w=>w.startsWith('Pas de tirage compatible')&&w.includes('matériel déclaré'));
+ if(!note||!strideAtHome()||strideJunior())return '';
+ return (showNotice?'<p data-stride-home-pull-gap>'+esc(note)+'</p>':'')+
+  btn('Vérifier mon matériel Maison',"this.closest('dialog').close();strideEquipmentDialog()");
 }
 function strideHomeMuscleRolePool(role,candidates){
  if(!role||role.region==='recovery')return candidates;
@@ -6903,10 +6932,10 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
   warnings.push('Travailler directement les fessiers nécessite un mouvement compatible. Avec ce matériel, squat et charnière contribuent au renforcement sans remplacer un exercice direct.');
  if(actualHomeRole?.both&&!(high.some(m=>groups.has(m))&&low.some(m=>groups.has(m))))
   warnings.push('Ce créneau ne permet pas de travailler directement les deux zones demandées avec le matériel disponible.');
- if(actualHomeRole?.region==='upper'&&!groups.has('back')&&((actualHomeRole.pair&&!actualHomeRole.full)||['upper','back'].includes(actualHomeRole.focus)))
-  warnings.push(homeRegionalShort?'Pas de tirage compatible avec le matériel déclaré : pas de travail direct du dos.':'Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');
- if(actualHomeRole?.full&&!groups.has('back')&&hasUpper)
-  warnings.push('Pas de tirage dans ce créneau avec ton inventaire et tes réglages : cette séance ne prévoit pas de travail direct du dos.');
+ if(actualHomeRole?.region==='upper'&&!groups.has('back')&&(actualHomeRole.pair||['upper','back'].includes(actualHomeRole.focus))||
+    actualHomeRole?.full&&!groups.has('back')&&hasUpper){
+  const gap=strideHomePullCoverageNotice(plan);if(gap)warnings.push(gap);
+ }
  const roleName=actualHomeRole?.single?
   ({legs:'Jambes',upper:'Haut du corps',glutes:'Fessiers',chest:'Pectoraux',back:'Dos',arms:'Bras',shoulders:'Épaules'}[actualHomeRole.focus]||'Renforcement')+' Maison':
   actualHomeRole?.full?
