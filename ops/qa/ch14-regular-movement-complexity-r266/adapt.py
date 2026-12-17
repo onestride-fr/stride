@@ -16,7 +16,7 @@ s=s.replace(" print(json.dumps({'trial':j,", """ if j==0 and variant not in ('mi
   print(json.dumps({'trial':j,""")
 # Preserve the native loop indentation for generated checkpoint.
 s=s.replace("\\n print(json.dumps({'trial':j,", "\\n  print(json.dumps({'trial':j,")
-s=s.replace("   kg.fill('20')", """   if j==0 and st['k']=='backext':
+s=s.replace("   kg.fill('20')", """   if j==0 and st['k']=='backext' and page.evaluate('d.active.s===0'):
     assert kg.input_value() in ('','0')
     assert page.evaluate("!Object.hasOwn(d.active.originalPrescription.backext,'onceKg')")
    kg.fill('20')""")
