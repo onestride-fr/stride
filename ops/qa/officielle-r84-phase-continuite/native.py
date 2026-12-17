@@ -216,14 +216,28 @@ try:
   switch(candidate);assert history(page)==snapshots and identity(page)==reference
   tested=[]
   for i in range(9,12):
-   date_i(i);s=planned(page,i);assert s['preview']['exact']
+   date_i(i)
+   paired=page.evaluate("""()=>{const old=window.strideR84PhaseComplement,p=d.program;
+    try{window.strideR84PhaseComplement=()=>null;
+     const raw=strideRouteProgramAt(p,p.completed,90),normal=strideQaOrdinaryChoice(raw,90,p);
+     const s=normal?strideRouteOrdered(normal,strideRouteProgramKey(p,90),strideRouteFull(normal)):raw;
+     return {plan:s.plan,details:s.details};
+    }finally{window.strideR84PhaseComplement=old;}
+   }""")
+   s=planned(page,i);assert s['preview']['exact']
    if to in s['plan']:
     k=(i-9)
     print('PHASE_ACTUAL',focus,i,base,to,json.dumps(s['plan']),flush=True)
-    if base in control[k]['plan'] and to not in control[k]['plan']:
-     assert [to if j==base else j for j in control[k]['plan']]==s['plan']
-     assert all(s['details'][to if x==base else x]==v for x,v in control[k]['details'].items())
+    if base in paired['plan'] and to not in paired['plan']:
+     assert [to if j==base else j for j in paired['plan']]==s['plan']
+     assert all(s['details'][to if x==base else x]==v for x,v in paired['details'].items())
      tested.append(i)
+     assert any('poulies basses' in label or 'poulie' in label.lower() for label in s['preview']['displayed'])
+     if len(tested)==1:
+      batch(page,stop_after_set=True)
+      held=state()
+      switch(root);assert state()==held;resume(page);assert state()==held
+      switch(candidate);assert state()==held;resume(page);assert state()==held
    prior=history(page);load=batch(page)
    if tested and tested[-1]==i:
     assert load['before'][to] in ('7','0',''),load
@@ -232,7 +246,7 @@ try:
    assert page.evaluate('d.program.completed')==i+1 and identity(page)==reference
   assert page.evaluate("(raw)=>JSON.stringify(d.history.slice(0,JSON.parse(raw).length))===raw",snapshots)
   print('PHASE_QA_SUMMARY',focus,tested,networkFailed,err,flush=True)
-  assert tested,(focus,base,to)
+  assert len(tested)>=2 if focus=='chest' else tested,(focus,base,to,tested)
   assert not err,err
   b.close()
 finally:srv.shutdown()
