@@ -1,4 +1,4 @@
-name: QA CH20 Maison athlete useful reinforcement - composed baseline
+name: QA CH20 Maison - calibrated effort exact A/B
 on:
   push:
     branches: [qa/ch20-maison-sportifs-dose]
@@ -20,9 +20,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = 6cbc453ec8b37bac34b7e408429c03a842fd9723
+          test "$(git hash-object demo2/index.html)" = f436f62f7f4c28908fb249c73b16b1a3689fe463
+          cp -a --reflink=auto demo2 /tmp/composed-athlete
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/5960c3c89bfb945165a5a753e2491d63e8df237a/demo2/index.html" -o /tmp/composed-athlete/index.html
+          test "$(git hash-object /tmp/composed-athlete/index.html)" = 6cbc453ec8b37bac34b7e408429c03a842fd9723
+          python3 ops/build-stride-demo-catalogue.py /tmp/composed-athlete
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = b8de81dd047267961d0d21392b04da1be9daa0ef339d72c93d228108c0340972
+          test "$(sha256sum /tmp/composed-athlete/index.html | cut -d' ' -f1)" = b8de81dd047267961d0d21392b04da1be9daa0ef339d72c93d228108c0340972
+          sha256sum /tmp/composed-athlete/index.html demo2/index.html
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
@@ -229,4 +234,49 @@ jobs:
             ctx.close();b.close()
           finally:srv.shutdown()
           PY
-          .venv/bin/python -u /tmp/ch20-athlete-dose.py "$PWD/demo2" "$SCENARIO"
+          cat >/tmp/ch20-athlete-compare.py <<'PY'
+          import json,sys
+          def get(path):
+           return json.loads(next(l.split('MATRIX_RESULT ',1)[1] for l in open(path) if l.startswith('MATRIX_RESULT ')))
+          stock,cand=map(get,sys.argv[1:])
+          case=stock['scenario'];assert cand['scenario']==case and stock['journal']==cand['journal']
+          witness=case in ('sedentary-mat','gym-lower-pair')
+          diff=[];variants=[];extra=[];same=0
+          for a,b in zip(stock['specs'],cand['specs']):
+           sd,cd=a['doses'],b['doses']; assert a['phases']==b['phases'],(a,b)
+           tagged=[k for k in cd if cd[k].get('homeAthleteBase')]
+           alt=[k for k in cd if cd[k].get('homeAthleteVariant')]
+           assert len(tagged)+len(alt)<=1
+           if alt:
+            assert alt==['reverse-lunge'] and 'strideSquat' in sd and 'strideSquat' not in cd
+            assert [k if k!='strideSquat' else 'reverse-lunge' for k in a['work']]==b['work']
+            assert cd['reverse-lunge']['rest']==sd['strideSquat']['rest'] and cd['reverse-lunge']['sets']==2
+            variants.append(b['step'])
+           else:assert a['work']==b['work'],(case,a['step'],a['work'],b['work'])
+           for k in set(sd)&set(cd):
+            if k in tagged:
+             assert cd[k]['minutes']>sd[k]['minutes'] and cd[k]['rest']==sd[k]['rest'] and cd[k]['sets']==sd[k]['sets'],(case,b['step'],k)
+             begin,old=sd[k]['reps'].split('–')
+             end,new=cd[k]['reps'].split('–')
+             assert int(end)==int(begin)+1 and int(new.split()[0])==int(old.split()[0])+2
+             extra.append((b['step'],k,b['total']-a['total'],sd[k]['reps'],cd[k]['reps']))
+            elif sd[k]!=cd[k]:
+             diff.append((a['step'],k,sd[k],cd[k]))
+            else:same+=1
+           if b['step']<= (2 if case in ('legs-upper-mat','pectorals-back-gear') else 3):assert not tagged and not alt
+           if case=='back-chest-band' and 'strideWallPush' in cd:
+            assert 'strideWallPush' not in tagged and 'pas de travail direct du dos' in ' '.join(b['warnings']).lower()
+          if witness:
+           assert stock==cand,(case,stock,cand)
+          else:
+           assert len(extra)+len(variants)>0,(case,'no observed useful adaptation')
+           if case in ('glutes-upper-body','glutes-upper-band'):
+            assert variants
+            assert any('strideSquat' in x['work'] for x in cand['specs'] if x['step'] not in variants)
+            if case=='glutes-upper-body':
+             assert any('ne contient pas de travail direct des fessiers' in ' '.join(x['warnings']) for x in cand['specs'])
+          print(json.dumps({'scenario':case,'closuresEachArm':cand['journal'],'volumeMatched':same,'complementaryUnilateralAt':variants,'additionalRealRepWork':extra,'unlabelledDosesChangedByHistory':diff,'minutes_before':[x['total'] for x in stock['specs']],'minutes_after':[x['total'] for x in cand['specs']]},ensure_ascii=False),flush=True)
+          PY
+          .venv/bin/python -u /tmp/ch20-athlete-dose.py /tmp/composed-athlete "$SCENARIO" > stock.log
+          .venv/bin/python -u /tmp/ch20-athlete-dose.py "$PWD/demo2" "$SCENARIO" > candidate.log
+          .venv/bin/python -u /tmp/ch20-athlete-compare.py stock.log candidate.log
