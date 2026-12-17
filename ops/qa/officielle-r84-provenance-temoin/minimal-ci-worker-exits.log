@@ -1,0 +1,92 @@
+2026-12-17T17:18:38.1695560Z ac259554006cea81c94d9093010ab79fd59cdaf4a23f7693f9b02fb4726e5dc2  ops/qa/officielle-r84-phase-continuite/native.py
+2026-12-17T17:18:38.1696488Z 7a240b699860b243347f29e400e3e970933495019e13c2263a8a19998a44c81a  ops/qa/officielle-r84-provenance-temoin/native.py
+2026-12-17T17:18:44.2746561Z {"event": "CDP_WORKER", "versions": []}
+2026-12-17T17:18:44.6650289Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "new", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:44.6789222Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "new", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:44.6792148Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:44.6802944Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:44.8092966Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "installing", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:44.8099961Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "installing", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:45.0416647Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "installed", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:45.0417938Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:45.0473242Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:45.0474949Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.2865191Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "new", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.2868996Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.2872011Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.2939704Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.2949274Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "installing", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.2950977Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "installing", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.4072093Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "installed", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.4073104Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "activated", "runningStatus": "stopping", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.4274259Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "activated", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.4275510Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "redundant", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.4276497Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:47.4318093Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:48.4349689Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:48.4350708Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:48.4587849Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:48.6588886Z {"event": "SW_NAVIGATION", "side": "candidate", "bytes_sha256": "adf3808912ba7981a454f02943bd5a5fb841dcf04a092d15e6ed3e4364565423", "service_worker": true, "refused": 29}
+2026-12-17T17:18:48.9658645Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "new", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:48.9659792Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:48.9660982Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:48.9687800Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:48.9701098Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "installing", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:48.9703029Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "installing", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:49.0883120Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "installed", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:49.0884290Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activated", "runningStatus": "stopping", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:49.0934117Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activated", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:49.0935464Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "redundant", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:49.0936685Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:49.0937640Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:50.0951143Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:50.0952456Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:50.1073661Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:45701/sw.js"}]}
+2026-12-17T17:18:50.2534585Z {"event": "SW_NAVIGATION", "side": "rollback", "bytes_sha256": "fc20a7d641371ab516fd2921f2186ac3d77903fd8e6a5a96b1709af0c4d6aee2", "service_worker": true, "refused": 61}
+2026-12-17T17:18:50.3920872Z {"event": "PHASE_PROVENANCE_MINIMAL", "focus": "chest", "native_closures": 1, "seeded_histories": 4, "org_movement": "pec", "variant": "cableflylow", "load_prefill": "7", "refused": 64}
+2026-12-17T17:18:50.9113091Z chest 0
+2026-12-17T17:18:51.4267739Z {"event": "CDP_WORKER", "versions": []}
+2026-12-17T17:18:51.5887928Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "new", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:51.5942892Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "new", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:51.5952557Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:51.5955585Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:51.6107660Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "installing", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:51.6109547Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "installing", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:51.8145932Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "installed", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:51.8159344Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:51.8161433Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:51.8163380Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.3879483Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "new", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.3880737Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.3881729Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.3913616Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.3926436Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "installing", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.3927613Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "installing", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.5091673Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "installed", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.5092683Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "activated", "runningStatus": "stopping", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.5124508Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "activated", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.5129182Z {"event": "CDP_WORKER", "versions": [{"versionId": "0", "status": "redundant", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.5129972Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:54.5130750Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:55.5160322Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:55.5161372Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:55.5276165Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:55.7057523Z {"event": "SW_NAVIGATION", "side": "candidate", "bytes_sha256": "adf3808912ba7981a454f02943bd5a5fb841dcf04a092d15e6ed3e4364565423", "service_worker": true, "refused": 29}
+2026-12-17T17:18:55.8998963Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "new", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:55.9001583Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:55.9002750Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:55.9036978Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "new", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:55.9046528Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "installing", "runningStatus": "starting", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:55.9059576Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "installing", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:56.0174462Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "installed", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:56.0175572Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activated", "runningStatus": "stopping", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:56.0207225Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "activated", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:56.0208206Z {"event": "CDP_WORKER", "versions": [{"versionId": "1", "status": "redundant", "runningStatus": "stopped", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:56.0209332Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:56.0215787Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "activating", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:57.0223796Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:57.0224791Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:57.0339476Z {"event": "CDP_WORKER", "versions": [{"versionId": "2", "status": "activated", "runningStatus": "running", "scriptURL": "http://127.0.0.1:40017/sw.js"}]}
+2026-12-17T17:18:57.1668014Z {"event": "SW_NAVIGATION", "side": "rollback", "bytes_sha256": "fc20a7d641371ab516fd2921f2186ac3d77903fd8e6a5a96b1709af0c4d6aee2", "service_worker": true, "refused": 61}
+2026-12-17T17:18:57.3114898Z {"event": "PHASE_PROVENANCE_MINIMAL", "focus": "glutes", "native_closures": 1, "seeded_histories": 4, "org_movement": "kick", "variant": "cablekick", "load_prefill": "7", "refused": 64}
+2026-12-17T17:18:57.8297376Z glutes 0
