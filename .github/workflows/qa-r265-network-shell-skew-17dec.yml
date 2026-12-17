@@ -1,0 +1,132 @@
+name: QA OneStride r265 network shell skew
+on:
+  push:
+    branches: [qa/r265-network-shell-skew-17dec]
+    paths: [.github/workflows/qa-r265-network-shell-skew-17dec.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact fixtures and standalone Chromium
+        shell: bash
+        run: |
+          set -euxo pipefail
+          ROOT="$PWD"
+          QA="$RUNNER_TEMP/ons-skew"
+          mkdir "$QA"
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          REVIEW=d0f4d997
+          git fetch --no-tags --depth=1 origin "$BASE"
+          git fetch --no-tags --filter=blob:none origin qa/gpt-salle-review-r264
+          git show "$BASE:demo2/index.html" > "$QA/r265.html"
+          git show "$REVIEW:demo2/index.html" > "$QA/candidate.html"
+          git show "$BASE:demo2/sw.js" > "$QA/stock-sw.js"
+          git show "$REVIEW:demo2/sw.js" > "$QA/review-sw.js"
+          git show "$BASE:demo2/coach-salle-exercise-variation.js" > "$QA/stock-variation.js"
+          git show "$REVIEW:demo2/coach-salle-exercise-variation.js" > "$QA/review-variation.js"
+          grep -q 'coach-salle-exercise-variation.js?v=1' "$QA/r265.html"
+          grep -q 'coach-salle-exercise-variation.js?v=2' "$QA/candidate.html"
+          test "$(git hash-object "$QA/stock-sw.js")" = 9ca83e1c8d47e848f433feaf4b3f853292e76529
+          test "$(git hash-object "$QA/review-sw.js")" = 31b473f99b972630106fe17ba60e441f1f041047
+          sha256sum "$QA"/*.html
+          cd "$QA"
+          npm install --no-audit --no-fund --save-exact playwright@1.58.2
+          npx playwright install chromium
+          cat > native.cjs <<'EOF'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const http = require('node:http');
+          const { chromium } = require('playwright');
+          const source = __dirname;
+          const oldIndex = fs.readFileSync(source+'/r265.html');
+          const newIndex = fs.readFileSync(source+'/candidate.html');
+          const oldWorker = fs.readFileSync(__dirname+'/stock-sw.js','utf8');
+          const candidateWorker = fs.readFileSync(__dirname+'/review-sw.js','utf8').replace('coach-demo2-v1.0.212-r265','coach-demo2-qa-compose-distinct');
+          const var1 = fs.readFileSync(__dirname+'/stock-variation.js');
+          const var2 = fs.readFileSync(__dirname+'/review-variation.js');
+          const scope='/stride/demo2/', sw=scope+'sw.js', modulePath=scope+'coach-salle-exercise-variation.js';
+          const stockKey = 'coach-demo2-v1.0.212-r265', nextKey = 'coach-demo2-qa-compose-distinct';
+          let phase='stock', requests=[];
+          function httpReply(req,res){
+           const u=new URL(req.url,'http://127.0.0.1');
+           requests.push([phase,u.pathname,u.search]);
+           if(phase==='cut'){req.socket.destroy();return;}
+           res.setHeader('Cache-Control','no-store');
+           const respond=(mime,body,status=200)=>{res.statusCode=status;res.setHeader('Content-Type',mime);res.end(body)};
+           if(u.pathname===scope||u.pathname===scope+'index.html')return respond('text/html',phase==='stock'?oldIndex:newIndex);
+           if(u.pathname===sw)return respond('text/javascript',phase==='stock'?oldWorker:candidateWorker);
+           if(u.pathname===modulePath&&u.search==='?v=2'){
+             if(phase==='partial')return respond('text/plain','missing required resource',404);
+             return respond('text/javascript',var2);
+           }
+           if(u.pathname===modulePath&&u.search==='?v=1')return respond('text/javascript',var1);
+           if(u.pathname===scope+'probe')return respond('text/plain','live');
+           return respond(u.pathname.endsWith('.js')?'text/javascript':'text/plain','');
+          }
+          (async()=>{
+           const server=http.createServer(httpReply);
+           await new Promise(r=>server.listen(0,'127.0.0.1',r));
+           const origin='http://127.0.0.1:'+server.address().port;
+           const launch=origin+scope;
+           const browser=await chromium.launch({args:['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost']});
+           try{
+            const c=await browser.newContext();
+            await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+            const a=await c.newPage(), b=await c.newPage();
+            const readKeys=p=>p.evaluate(()=>caches.keys());
+            const getVersion=p=>p.locator('script[src*="coach-salle-exercise-variation.js"]').first().getAttribute('src');
+            await a.goto(launch,{waitUntil:'domcontentloaded'});
+            await a.evaluate(async scope=>{await navigator.serviceWorker.register(scope+'sw.js',{scope,updateViaCache:'none'});await navigator.serviceWorker.ready;},scope);
+            await a.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
+            const controller=await a.evaluateHandle(()=>navigator.serviceWorker.controller);
+            assert.match(await getVersion(a),/v=1$/);
+            assert.deepEqual((await readKeys(a)).filter(x=>x.startsWith('coach-demo2-')),[stockKey]);
+          
+            // A correct distinct worker can fail installation without shielding a fresh navigation.
+            phase='partial';
+            await a.evaluate(async()=>{try{await (await navigator.serviceWorker.getRegistration()).update();}catch{}});
+            await a.waitForFunction(async key=>{
+              const c=await caches.keys(),r=await navigator.serviceWorker.getRegistration();
+              return c.includes(key)&&!r.installing&&!r.waiting;
+            },nextKey);
+            const seen=b.waitForResponse(r=>r.url()===launch+'coach-salle-exercise-variation.js?v=2'&&r.status()===404);
+            const nav=await b.goto(launch,{waitUntil:'domcontentloaded'});
+            await seen;
+            assert.equal(await nav.body().then(x=>x.equals(newIndex)),true);
+            assert.match(await getVersion(b),/v=2$/);
+            assert.equal(await a.evaluate(x=>x===navigator.serviceWorker.controller,controller),true);
+            assert.equal(await a.evaluate(async key=>Boolean(await (await caches.open(key)).match('./coach-salle-exercise-variation.js?v=2')),nextKey),false);
+            console.log('PARTIEL : HTML candidat exact reçu en ligne, module v2 HTTP 404, ancien contrôleur toujours actif, module v2 non précaché.');
+            await b.close();
+          
+            phase='cut';
+            assert.equal(await a.evaluate(async scope=>fetch(scope+'probe',{cache:'no-store'}).then(()=>false,()=>true),scope),true);
+            const offline=await a.reload({waitUntil:'domcontentloaded'});
+            assert.equal(await offline.body().then(x=>x.equals(oldIndex)),true);
+            assert.match(await getVersion(a),/v=1$/);
+            assert.equal(await a.evaluate(async scope=>(await fetch(scope+'coach-salle-exercise-variation.js?v=1')).ok,scope),true);
+            console.log('COUPURE ORIGINE : ancien HTML exact et module v1 reçus, malgré l’installation candidate ratée.');
+          
+            phase='healed';
+            await a.evaluate(async()=>{try{await (await navigator.serviceWorker.getRegistration()).update();}catch{}});
+            await a.waitForFunction(async key=>{
+             const keys=(await caches.keys()).filter(x=>x.startsWith('coach-demo2-'));
+             return navigator.serviceWorker.controller?.state==='activated'&&keys.length===1&&keys[0]===key;
+            },nextKey);
+            phase='cut';
+            const restored=await a.reload({waitUntil:'domcontentloaded'});
+            assert.equal(await restored.body().then(x=>x.equals(newIndex)),true);
+            assert.equal(await a.evaluate(async scope=>(await fetch(scope+'coach-salle-exercise-variation.js?v=2')).ok,scope),true);
+            const counts=Object.fromEntries(['stock','partial','healed','cut'].map(k=>[k,requests.filter(v=>v[0]===k).length]));
+            console.log('RÉTABLI puis COUPÉ : activation à clé distincte, HTML candidat et module v2 finalement disponibles hors ligne.',JSON.stringify(counts));
+           } finally {await browser.close(); await new Promise(r=>server.close(r));}
+          })().catch(err=>{console.error(err);process.exitCode=1;});
+          EOF
+          node native.cjs
