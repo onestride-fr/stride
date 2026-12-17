@@ -11,7 +11,7 @@ anchor="function strideSeriesBudget(p,pool,now,opts={}){"
 patch(anchor,"""// Local tolerance changes the dose only after the stock workout has fit.
 function strideR269SupportedDoseEvidence(p,row,now,opts){
  const k=row.k,gym=gymName(),day=86400000,phase=cyclePhase(p).phase;
- if(!['press','row','leg','hip','lat','ham'].includes(k)||row.optional||row.n!==2||
+ if(!['press','row','leg','hip','lat','ham'].includes(k)||row.optional||row.sets!==2||
    row.techniqueIntro||row.techniqueGuidance||row.techniqueHandoff||!['8–10','8–12','10–15'].includes(row.reps)||
    !p?.id||p.id!==d.program?.id||p.completed<2||p.completed>=3*p.frequency||p.frequency<2||p.frequency>3||
    !['base','build'].includes(phase)||!['balanced','chest','back','upper','legs','glutes','muscle'].includes(p.focus)||
@@ -45,18 +45,29 @@ function strideR269SupportedDoseEvidence(p,row,now,opts){
  })?certainty:0;
 }
 """+anchor)
-anchor=" // A short strength range is a progression of one already-tolerated anchor,"
-patch(anchor,""" // Never let the REC override of rolling volume fund a new automatic set.
- // Keep every allocated exercise, and preserve an attested three-set dose
- // before trying a third on a movement with only two easy local passages.
- const ordinaryAnchors=main.filter(row=>row.n===2&&fits(row,1)&&Object.entries(row.credits).every(([m,v])=>
-  v<=(Math.max(0,goalCap(p,m)-(counts[m]||0)-(alloc[m]||0)))+1e-8));
- const candidates=ordinaryAnchors.map(row=>[row,strideR269SupportedDoseEvidence(p,row,now,opts)]).filter(([,n])=>n);
- const reserve=candidates.find(([,n])=>n===3)||candidates[0];
- if(reserve){assign(reserve[0],1);reserve[0].r269DoseBasis=reserve[1]===3?'preserved':'tolerance';}
-"""+anchor)
-needle="...(x.techniqueGuidance?{techniqueGuidance:true}:{}),...(x.techniqueIntro?"
-patch(needle,"...(x.r269DoseBasis?{r269DoseBasis:x.r269DoseBasis}:{}),"+needle)
+needle="for(const row of rankedAccessory?.rows||prescribedRows){"
+patch(needle,"""// Work only on the final selected rows: no competing selector sees a new
+// dose, so the diversity, repères, order and all complements stay intact.
+const selectedRows=rankedAccessory?.rows||prescribedRows;
+const supportedRoom=(row)=>{
+ const original=row.minutes,after=strideSeriesMinutes(3,row.rest,row.reps);
+ const remainingWork=remaining-reserve-selectedRows.reduce((n,a)=>n+a.minutes,0);
+ if(!Number.isFinite(original)||after<=original||after-original>remainingWork+1e-8)return false;
+ const weeks=weekKinds(p)||[],credits=muscleCredits(row.k);
+ return Object.entries(credits).every(([m,v])=>{
+  const allocated=selectedRows.reduce((n,x)=>n+(muscleCredits(x.k)[m]||0)*x.sets,0);
+  const exposures=weeks.reduce((n,kind,i)=>n+(!['mobility','recovery','endurance'].includes(kind)&&
+   resolveGymTemplate(sportTemplate(p,i,sessionTemplate(p,i),hikingSpecific)).some(k=>!isTimed(k)&&muscleCredits(k)[m])?1:0),0);
+  return allocated+v<=goalCap(p,m)-(counts[m]||0)+1e-8&&
+   allocated+v<=Math.ceil(strideWeeklyTarget(p,m)/Math.max(1,exposures))+2+1e-8;
+ });
+};
+const supportedCandidates=selectedRows.map(row=>[row,strideR269SupportedDoseEvidence(p,row,now,{...strideLowerOptions,curlShadow:opts.curlShadow})])
+ .filter(([row,n])=>n&&supportedRoom(row));
+const supported=supportedCandidates.find(([,n])=>n===3)||supportedCandidates[0];
+for(const baseRow of selectedRows){
+ const row=supported?.[0]===baseRow?{...baseRow,sets:3,minutes:strideSeriesMinutes(3,baseRow.rest,baseRow.reps),r269DoseBasis:supported[1]===3?'preserved':'tolerance'}:baseRow;
+""")
 needle="  if(strideAutoLyingCurl&&row.k==='lyingham')"
 patch(needle,"  if(row.r269DoseBasis)details[row.k].r269DoseBasis=row.r269DoseBasis;\n"+needle)
 needle=" const shortSummary=strideProgramShortTrainingLabel(spec,target);"
