@@ -1,0 +1,39 @@
+name: QA CH23 genuine equipment and venue journey
+on:
+  push:
+    branches: [coach/qa-ch23-salle-preview-refresh-r265]
+    paths: ['demo2/index.html','ops/qa/ch23-preview-refresh/**','.github/workflows/qa-ch23-preview-refresh.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          s=e6a379c4593c5d20365b9171e067dd21e4151b86
+          c=8d7bc4241db9faca4c3f397d91d35324f55630cb
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse "$c:demo2/index.html")"
+          test "$(git diff --name-only "$s" "$c")" = demo2/index.html
+          sha256sum demo2/index.html
+          tmp=$(mktemp -d)
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          for id in stock candidate; do cp -a demo2 "$tmp/$id"; done
+          git show "$s:demo2/index.html" > "$tmp/stock/index.html"
+          for id in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$id"
+            for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$tmp/$id/tests/$s.cjs" "$tmp/$id"; done
+            .venv/bin/python ops/qa/ch23-preview-refresh/native.py "$tmp/$id" "$id" | tee "$tmp/$id.log"
+          done
+          python3 - "$tmp/stock.log" "$tmp/candidate.log" <<'PY'
+          import json,sys
+          def load(p):return json.loads(next(x[len('EQ23_RESULT '):] for x in open(p) if x.startswith('EQ23_RESULT ')))
+          a,b=map(load,sys.argv[1:]);assert a==b and len(a)==2
+          print('EQ23_MATCH two exact native trajectories and no load crossed venue')
+          PY
