@@ -2097,6 +2097,7 @@ function strideProgramDraft(weeks=5,frequency=3,layout,now=Date.now(),id=String(
  if(calendar)program.stridePriorityCalendarV1=calendar;
  const compact=strideCompactOppositeGoal(program);
  if(compact&&strideCompactOppositeContext(program))program.strideCompactOppositeV1={main:program.focus,complement:compact};
+ if(strideHomeNewLowerPair(program))program.strideHomeLowerPair='fessiers-jambes-v1';
  const roles=strideNewUpperRoles(program);
  if(roles)program.strideUpperRoles=roles;
  program.method=methodFor(program);return program}
@@ -2345,7 +2346,7 @@ function recoverySlot(p,i){return sessionKind(p,i)==='recovery'}
 function strideHomeRhythm(p,i=p?.completed,mode=strideMode()){
  const f=p?.frequency;
  if(mode==='mixed'&&strideHomeMixedRole(p,i))return strideHomeRhythm(p,i,'classic');
- if(f===4){const role=strideHomeMuscleRole(p,i,mode);return role?.single?(role.region==='recovery'?'recovery':'training'):'';}
+ if(f===4){const role=strideHomeMuscleRole(p,i,mode);return (role?.single||role?.lowerPair)?(role.region==='recovery'?'recovery':'training'):'';}
  if(!p||!Number.isInteger(f)||f<5||f>7||!Number.isSafeInteger(i)||i<0||mode!=='classic'||
     !strideAtHome()||strideJunior()||!(strideAge()>=18)||p.trial||p.onceKind)return '';
  const roles=strideHomeMuscleRole(p,i,mode);
@@ -5908,7 +5909,7 @@ function strideUpcomingSession(i=d.program?.completed){
  dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(shortSummary?'<p data-stride-short-program>'+esc(shortSummary)+'</p>':'')+(normalOption?'<p data-stride-normal-program-choice>Séance habituelle · ≈ '+Math.round(strideEstimateTarget(normalOption,target).planned)+' min.</p>':'')+consolidationNote+(!future?strideNextProgression(p,spec):'')+(spec.plan?.some(k=>(spec.details[k]?.techniqueIntro||spec.details[k]?.techniqueGuidance))?'<p data-stride-technique-intro>Technique d’abord sur les mouvements moins familiers. La dose est ajustée par mouvement, pas selon ton niveau sportif seul.</p>':'')+
  (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
- (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
+ (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')||w.startsWith('Travailler directement les fessiers nécessite ')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
  (optional?'<p>La récupération active est facultative. Tu peux passer au créneau suivant sans enregistrer une séance réalisée.</p><button type="button" data-stride-pass-recovery>Passer cette récupération</button>':'')+
  (!future&&spec.confirmedRollingVolume?strideVolumeRecheckButton:'')+btn('Fermer','this.closest("dialog").close()');
  if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);
@@ -6404,9 +6405,28 @@ function strideHomeRoleForGoal(key){
  if(['legs','glutes'].includes(key))return 'lower';
  return '';
 }
+function strideHomeLowerPairGoal(p){
+ return (p?.focus==='glutes'&&p.secondary?.length===1&&p.secondary[0]==='legs'||
+  p?.focus==='legs'&&p.secondary?.length===1&&p.secondary[0]==='glutes')&&
+  Number.isInteger(p.frequency)&&p.frequency>=2&&p.frequency<=5;
+}
+function strideHomeNewLowerPair(p){
+ return strideAtHome()&&strideMode()==='classic'&&strideAge()>=18&&d.strideGymConfirmed===true&&
+  strideHomeInventoryReady(d)&&!d.active&&!p.trial&&!p.onceKind&&strideHomeLowerPairGoal(p)&&
+  !(p.eventDate||p.eventName)&&!strideSportPreference(p)&&!d.coachRestrictions?.length&&
+  !d.movementRestrictions?.length&&!d.painExcluded?.length&&coachScreenAllows(d.coachScreen);
+}
 function strideHomeMuscleRole(p,i,mode){
  if(!p||mode!=='classic'||!strideAtHome()||!(strideAge()>=18)||p.onceKind||p.trial||
     !Number.isInteger(p.frequency)||p.frequency<1||p.frequency>7||!Number.isInteger(i)||i<0)return null;
+ if(p.strideHomeLowerPair==='fessiers-jambes-v1'&&strideHomeLowerPairGoal(p)){
+  // Three strength exposures at most. Extra availability can be passed
+  // as an optional active-recovery slot without a training history entry.
+  const layout=p.frequency===2?[0,1]:p.frequency===3?[0,1,2]:p.frequency===4?[0,1,-1,2]:[0,-1,1,-1,2];
+  const variant=layout[i%p.frequency],opposite=p.focus==='glutes'?'legs':'glutes';
+  return {lowerPair:true,region:variant<0?'recovery':'lower',variant,primary:'lower',opposite:'upper',
+   focus:variant===1?opposite:p.focus,both:false,full:false,exposures:Math.min(3,p.frequency),core:false};
+ }
  const secondary=Array.isArray(p.secondary)?p.secondary:[];
  const primary=strideHomeRoleForGoal(p.focus);
  // Keep general home programmes full-body, but alternate the movement
@@ -6453,6 +6473,16 @@ function strideHomeMuscleRolePool(role,candidates){
  const upperA=[['dbpress','trxpress','strideWallPush'],['dbrow','trxrow'],['dbshoulder','dblateral'],['hammercurl']],
        upperB=[['trxrow','dbrow'],['trxpress','dbpress','strideWallPush'],['dblateral','dbshoulder'],['hammercurl']];
  const regional=(r,v)=> (r==='lower'?(v?lowerB:lowerA):(v?upperB:upperA)).map(any).filter(Boolean);
+ if(role.lowerPair){
+  const knee=any(['kbgoblet','strideSquat','stepup']);
+  const hinge=any(['kbdead','strideHinge']);
+  const hip=any(['glutebridge']);
+  const step=role.variant===2?any(['stepup']):null;
+  const keys=role.variant===2?[...(role.focus==='glutes'?[hip,step||knee]:[step||knee,hinge]),hip,hinge]:
+   role.focus==='glutes'?[hip,knee,hinge]:[knee,hinge,hip];
+  const seen=new Set();
+  return [...new Set(keys)].filter(k=>k&&!seen.has(movementPatterns[k])&&seen.add(movementPatterns[k]));
+ }
  const primary=role.focus==='glutes'?[any(['glutebridge','kbdead','strideHinge']),...regional('lower',role.variant)]:
    role.focus==='chest'?[any(role.single&&role.variant?['trxpress','dbpress','strideWallPush']:['dbpress','trxpress','strideWallPush']),...regional('upper',role.variant)]:
    role.focus==='back'?[any(role.single&&role.variant?['trxrow','dbrow']:['dbrow','trxrow']),...regional('upper',role.variant)]:
@@ -6539,7 +6569,9 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
  if(junior)warnings.push('Bouge à ton rythme, avec un adulte disponible. Arrête en cas de douleur ou de malaise.');
  let homeCompatible=false,homeEmphasis=null,homeHikingWalk=false,homeStrengthLimited=false;
  let add=(k,n,sets=1,reps='',v=null)=>{if(n<=0||n>remaining+1e-7||plan.includes(k)||!safeAvailable(k))return false;plan.push(k);details[k]={sets,rest:sets>1?60:0,reps,minutes:n,intensity:junior?'Allure confortable, possibilité de parler.':'Mouvement contrôlé, sans douleur.'};remaining-=n;if(v)videoMeta[k]={...v};return true};
- const homeRole=strideHomeMuscleRole(p,p.completed,mode);
+ const plannedHomeRole=strideHomeMuscleRole(p,p.completed,mode);
+ const homeRole=chooseTraining&&plannedHomeRole?.lowerPair&&plannedHomeRole.region==='recovery'?
+  {...plannedHomeRole,region:'lower',variant:2}:plannedHomeRole;
  let goal=p.focus||d.focus||'balanced',ski=strideSkiGoal(p),kind=p.trial&&!junior?'cardio':junior?(goal==='mobility'?'mobility':p.completed%3===1?'coord':'cardio'):ski?'strength':goal==='mobility'?'mobility':goal==='endurance'||goal==='sport'||goal==='fat'?'cardio':'strength';
  // Vidéos d’abord. Un seul défi guidé utile, jamais une autre vidéo
  // hors sujet, un échauffement rallongé ou du volume les jours de reprise.
@@ -6668,7 +6700,7 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
    homeHikingWalk=hiking;
   }
  }
- for(const row of strideSeriesBudget(p,pool,now,{strideOrdinaryVolume:ordinaryVolume?strideQaOrdinaryVolumeToken:null,home:true,homeFull:!!homeRole?.full,homeSpecialization:homeRole?.single?homeRole.exposures:0,counts:homeRole?weeklyCounts(now,true):undefined,recent:homeRecent,factor:homeFactor,protectRecent:external.hard||tired,chooseTraining,homeStrengthAnchor,budget:remaining-reserve,maxExercises:Math.max(0,8-plan.length)})){
+ for(const row of strideSeriesBudget(p,pool,now,{strideOrdinaryVolume:ordinaryVolume?strideQaOrdinaryVolumeToken:null,home:true,homeFull:!!homeRole?.full,homeSpecialization:(homeRole?.single||homeRole?.lowerPair)?homeRole.exposures:0,qaColdCeil:homeRole?.lowerPair&&homeRole.variant===2?Object.fromEntries(pool.map(k=>[k,2])):undefined,counts:homeRole?weeklyCounts(now,true):undefined,recent:homeRecent,factor:homeFactor,protectRecent:external.hard||tired,chooseTraining,homeStrengthAnchor,budget:remaining-reserve,maxExercises:Math.max(0,8-plan.length)})){
   if(row.k==='plank'){
    const seconds=d.level==='beginner'?20:25;
    if(add(row.k,row.minutes,row.sets,'')&&details[row.k])details[row.k].holdSeconds=seconds;
@@ -6711,6 +6743,8 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
   (homeRole.full?hasLower||hasUpper:(homeRole.region==='lower'?hasLower:hasUpper))?homeRole:null;
  if(homeRole&&homeRole.region!=='recovery'&&!actualHomeRole&&!tired&&kind==='strength')
   return {plan:[],details:{},videoMeta:{},kind:'guided',remaining:target,warnings:['Aucun exercice ne couvre la zone prévue avec les réglages actuels. Vérifie ton matériel et tes restrictions sans les retirer à tort.'],valid:false,reason:homeCompatible?'volume_or_time':'equipment',duration:0};
+ if(actualHomeRole?.lowerPair&&!groups.has('glutes')&&(p.focus==='glutes'||p.secondary?.includes('glutes'))&&!safeAvailable('glutebridge'))
+  warnings.push('Travailler directement les fessiers nécessite un mouvement compatible. Avec ce matériel, squat et charnière contribuent au renforcement sans remplacer un exercice direct.');
  if(actualHomeRole?.both&&!(high.some(m=>groups.has(m))&&low.some(m=>groups.has(m))))
   warnings.push('Ce créneau ne permet pas de travailler directement les deux zones demandées avec le matériel disponible.');
  if(actualHomeRole?.region==='upper'&&!groups.has('back')&&['upper','back'].includes(actualHomeRole.focus))
