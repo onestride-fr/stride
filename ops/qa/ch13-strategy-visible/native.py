@@ -189,7 +189,7 @@ try:
    date(page,4);z=surfaces(page)
    print('STRATEGY_ROW',focus,freq,a,z,flush=True)
    assert not err,err
-   result.append({'focus':focus,'freq':freq,'level':level,'before':a,'afterClose':z,'launched':actual,'plan':seen['plan']})
+   result.append({'focus':focus,'freq':freq,'level':level,'before':a,'afterClose':z,'launched':actual,'plan':seen['plan'],'prescription':seen['details'],'closed':page.evaluate('d.history[0].originalPrescription')})
    ctx.close()
   b.close()
   mismatches=[(p['focus'],p['freq'],v) for p in result for v in ('before','afterClose') if p[v]['summary']!=p[v]['setup']]
