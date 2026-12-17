@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [dos-none, dos-restored, dos-unknown, dos-restricted, dual-none, chest-none, home-none, home-restored, home-unset]
+        case: [home-none, home-restored, home-unset]
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:

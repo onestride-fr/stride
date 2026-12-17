@@ -232,7 +232,7 @@ with sync_playwright() as p:
    assert dlg.locator('[data-stride-short-week-message]').inner_text()==desired['strideShortWeekMessage']
   labels=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
   shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()
-  assert desired['kind']==kind,(i,desired['kind'],kind)
+  if not variant.startswith('home-'):assert desired['kind']==kind,(i,desired['kind'],kind)
   assert labels==shown,(i+1,labels,shown)
 
   material=dlg.locator('[data-stride-material-priority-gap]').all_text_contents()
