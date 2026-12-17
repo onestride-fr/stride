@@ -105,6 +105,7 @@ try:
    page.locator('button[onclick="strideUpcomingSession()"]').click()
    dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for()
    rows=dlg.locator('.stride-route-preview-row').all_inner_texts()
+   progression=dlg.locator('[data-stride-progression]').all_inner_texts()
    dlg.get_by_role('button',name='Fermer',exact=True).click()
    page.evaluate("show('home')")
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
@@ -123,7 +124,7 @@ try:
     archived=json.loads(prior);completed=page.evaluate('d.program.completed')
     complete(page,0,A)
     assert json.loads(history(page))[:-1]==archived and page.evaluate('d.program.completed')==completed+1
-   out.append([case,dose,data['plan'],data['details']])
+   out.append([case,dose,data['plan'],data['details'],progression])
    print('CASE',case,'sets=',dose and dose['sets'],flush=True)
   print('DOSE_NEW '+json.dumps(out,ensure_ascii=False),flush=True)
   ctx.close();b.close()

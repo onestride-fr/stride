@@ -34,8 +34,21 @@ jobs:
           import sys,json
           def data(p):return json.loads(next(l.split('DOSE_NEW ',1)[1] for l in open(p) if l.startswith('DOSE_NEW ')))
           a,b=map(data,sys.argv[1:])
-          allchanges=[(x[0],x[1] and x[1]['sets'],y[1] and y[1]['sets'],x[2]==y[2]) for x,y in zip(a,b) if x!=y]
-          print('OUTCOME',allchanges)
-          assert len(a)==len(b) and allchanges
-          assert all(case[-1] in ('bonus','different-rest') and (x,y)==(3,2) and eq for case,x,y,eq in allchanges)
+          assert len(a)==len(b)==35
+          main=[]; marks=[]
+          for x,y in zip(a,b):
+            assert x[0]==y[0] and x[2]==y[2]
+            if x==y: continue
+            assert x[0][-1] in ('bonus','different-rest')
+            k=x[0][1]
+            assert x[3].keys()==y[3].keys() and [v for j,v in x[3].items() if j!=k]==[v for j,v in y[3].items() if j!=k]
+            assert {j:v for j,v in x[1].items() if j not in ('sets','minutes','doubleProgressionPriority')}=={j:v for j,v in y[1].items() if j not in ('sets','minutes','doubleProgressionPriority')}
+            if x[1]['sets']==y[1]['sets']:
+              assert x[1]['minutes']==y[1]['minutes'] and x[1].get('doubleProgressionPriority') and not y[1].get('doubleProgressionPriority') and x[4]==y[4]
+              marks.append(x[0])
+            else:
+              assert (x[1]['sets'],y[1]['sets'])==(3,2) and y[1]['minutes']<=x[1]['minutes']
+              main.append(x[0])
+          assert len(main)==7 and len(marks)==1
+          print('EXACT_DOSE_CORRECTIONS',main,'INTERNAL_ONLY',marks)
           PY
