@@ -164,7 +164,7 @@ def projection(p):
    return [0,Math.floor(p.weeks/2),p.weeks-1].flatMap(w=>Array.from({length:p.frequency},(_,j)=>{
     const i=w*p.frequency+j,s=strideRouteProgramAt(p,i,p.focus==='chest'?75:90);
     const atLeastOne=s.plan?.some(k=>!isTimed(k)),available=s.plan?.every(k=>safeAvailable(k));
-    if(!s.valid||!atLeastOne||!available)throw Error('projection incompatible: '+i+': '+s.reason);
+    if(!s.valid||(!atLeastOne&&s.kind!=='recovery')||!available)throw Error('projection incompatible: '+i+': '+s.reason);
     return {w,kind:s.kind,plan:s.plan,details:s.details}; 
    }));
   };
