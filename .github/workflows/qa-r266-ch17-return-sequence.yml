@@ -1,0 +1,49 @@
+name: QA r266 CH17 return across second cycle
+on:
+  push:
+    branches: [qa/r266-ch17-return-sequence]
+    paths: ['.github/workflows/qa-r266-ch17-return-sequence.yml','ops/qa/ch17-return-sequence-r266/*.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {focus: chest, repere: press, level: regular, weeks: 6}
+          - {focus: glutes, repere: hip, level: advanced, weeks: 6}
+    env:
+      FOCUS: ${{ matrix.focus }}
+      STATION: ${{ matrix.repere }}
+      LEVEL: ${{ matrix.level }}
+      WEEKS: ${{ matrix.weeks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/ch17-return-sequence-r266
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/31a652038f5fe95934000d97b5fe4fbb37cd3ae5/ops/qa/ch17-composed-recomp-interruption-r265/longitudinal.py -o longitudinal.py
+          test "$(git hash-object longitudinal.py)" = 510f848f4d1598cdcebfe7a42a8b56f61852e252
+          python ops/qa/ch17-return-sequence-r266/adapt.py longitudinal.py
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          pip install playwright==1.53.0
+          cp demo2/index.html stock-index
+          python -u longitudinal.py demo2 "$FOCUS" 0 "$WEEKS" "$STATION" same "$LEVEL" | tee stock.log
+          python ops/qa/ch17-return-sequence-r266/stage.py demo2/index.html
+          sha256sum stock-index demo2/index.html demo2/sw.js
+          python -u longitudinal.py demo2 "$FOCUS" 1 "$WEEKS" "$STATION" same "$LEVEL" | tee cand.log
+          python - <<'PY'
+          import json
+          def rows(name):
+            return [x for row in open(name) if 'ledger' in (x:=json.loads(row))]
+          a,b=rows('stock.log'),rows('cand.log')
+          assert len(a)==len(b)==36 and a==b
+          print('EXACT_PARITY',len(a),'native finished records, full scenario including dosage, journal evidence and decisions')
+          PY
