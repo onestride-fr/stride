@@ -78,7 +78,7 @@ jobs:
              const owner='fictional-ux-goals',room='Salle QA Objectifs';
              d={name:'Profil fictif QA',gym:room,birthDate:'1990-06-15',level:'regular',coachScreen:'none',strideGymConfirmed:true,strideGoalsConfirmed:true,
               history:[],readiness:[],active:null,health:[],focus:'balanced',secondary:[],preferredFrequency:3,stridePreferredWeekdays:[0,2,4],
-              program:null,strideHomeGear:{items:['mat','dumbbells'],details:{dumbbells:[5,8,12]}}};
+              program:null,strideProgramRemoved:true,strideHomeGear:{items:['mat','dumbbells'],details:{dumbbells:[5,8,12]}}};
              profiles={current:owner,items:{[owner]:{name:'Profil fictif QA',data:d}}};
              gyms={[room]:{present:['press','row','lat','legpress','legcurl'],absent:[]}};save();show('home');
             });
@@ -110,10 +110,13 @@ jobs:
              assert(outputs[kind].fields.includes('focus'));await ctx.close();
             }
             assert.equal(outputs.demo.version,'1.0.212');assert.equal(outputs.official.version,'1.2.24');
+            console.log('OBJECTIFS_FIELDS_AUDIT',JSON.stringify(outputs));
+            fs.mkdirSync('/tmp/qa-objectifs/screens',{recursive:true});
             const {p,open,ctx}=await bind('demo',true),bytes=()=>p.evaluate(()=>localStorage.getItem(profileKey));
             const b=(name)=>p.getByRole('button',{name,exact:true});
             const snap=await bytes();
             await open();await p.locator('#qaObjectives[open]').waitFor();
+            await p.screenshot({path:'/tmp/qa-objectifs/screens/01-objectifs-portrait.png'});
             assert.equal(await p.getByRole('button',{name:/Créer une séance|Créer un programme personnalisé|Mes créations/}).count(),0);
             await b('Séance ponctuelle').click();
             await p.locator('#strideOnceDialog[open]').waitFor();
@@ -123,6 +126,7 @@ jobs:
             await p.locator('#focus').selectOption('glutes');
             await b('Continuer').click();
             await p.locator('[data-qa-step="2"]:visible').waitFor();
+            await p.screenshot({path:'/tmp/qa-objectifs/screens/02-organisation-portrait.png'});
             assert.equal(await p.inputValue('#preferredfreq'),'3');
             await p.selectOption('#preferredfreq','2');
             await b('Voir l’aperçu').click();
@@ -143,6 +147,7 @@ jobs:
             await p.selectOption('#focus','back');await b('Voir l’impact').click();
             assert.match(await p.locator('#qaGoalReview').innerText(),/suite du cycle/);
             await p.setViewportSize({width:844,height:390});
+            await p.screenshot({path:'/tmp/qa-objectifs/screens/03-impact-paysage.png'});
             await b('Annuler').scrollIntoViewIfNeeded();await b('Annuler').click();
             assert.equal(await bytes(),old);
             await p.keyboard.press('Escape');
@@ -158,3 +163,11 @@ jobs:
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node test.cjs
+      - name: Download QA screenshots only (no Pages publication)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: maquette-objectifs-screens
+          path: /tmp/qa-objectifs/screens
+          retention-days: 7
+          if-no-files-found: ignore
