@@ -701,6 +701,64 @@ function strideOnceAllowed(k,q){
  if(q.focus==='core')return m==='core';
  return true;
 }
+// The local one-off generator can prefer a known station without altering the
+// common reader, session memory, equipment inventory or shared plans.
+function strideShortOnceGymFocus(q,mins){
+ return !!q&&!q.sharedPlan&&!q.noArm&&['back','chest','glutes','legs'].includes(q.focus)&&
+  Number(mins)<=30&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&d.strideGymConfirmed===true&&
+  Object.hasOwn(gyms,gymName())&&!gyms[gymName()]?.archived;
+}
+const strideShortOnceFloor=new Set(['glutebridge','dead','bird','plank','sideplank','pushup','pushupknee']);
+function strideShortOnceGymPool(pool,q,mins,now){
+ if(!strideShortOnceGymFocus(q,mins))return pool;
+ const groups=goalMuscles[q.focus], original=pool.filter(k=>strideOnceAllowed(k,q)&&safeAvailable(k)&&
+  (!['trxrow','trxpress'].includes(k)||exercisePresent(k)));
+ const direct=k=>!isTimed(k)&&groups.includes(muscleFor(k));
+ const confirmed=k=>exercisePresent(k)&&safeAvailable(k)&&strideOnceAllowed(k,q);
+ const picks=[...new Set([...original,...Object.keys(E)])].filter(k=>direct(k)&&confirmed(k));
+ // Comparable history breaks ties only between real options on the current
+ // station. A five-rep memory never promotes an unfamiliar station for an 8–12 goal.
+ const score=k=>{
+  const h=performanceHistory(k,now,gymName(),{perSide:k==='dbrow'}).at(-1);
+  return h&&!h.hard&&h.sameLoad&&h.minReps>=8?1:0;
+ };
+ const evidence=new Map(picks.map(k=>[k,score(k)]));
+ picks.sort((a,b)=>evidence.get(b)-evidence.get(a));
+ const explicit=original.filter(k=>confirmed(k)||strideShortOnceFloor.has(k));
+ return explicit.length||picks.length?[...new Set([...picks,...explicit])]:original.filter(k=>!direct(k));
+}
+function strideShortOnceTargetNotice(q,mins,plan,now){
+ if(!strideShortOnceGymFocus(q,mins)||readinessState(now).level==='stop'||
+    !coachScreenAllows(d.coachScreen)||eventContext(d.program||{},now).stage==='event')return '';
+ const groups=goalMuscles[q.focus],direct=k=>!isTimed(k)&&groups.includes(muscleFor(k));
+ if(plan.some(k=>direct(k)&&(exercisePresent(k)||strideShortOnceFloor.has(k))))return '';
+ const named=strideOnceGoals[q.focus];
+ if(d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length)
+  return 'Pas de travail direct pour ton objectif « '+named+' » dans cette proposition. Garde tes restrictions ; tu peux choisir une autre séance compatible.';
+ const possible=Object.keys(E).some(k=>direct(k)&&strideOnceAllowed(k,q)&&safeAvailable(k)&&
+  (exercisePresent(k)||strideShortOnceFloor.has(k)));
+ return possible?'Pas de travail direct pour ton objectif « '+named+' » dans ce créneau avec la durée et les réglages actuels. Tu peux reprendre la main sur ce choix.':
+  'Pas de travail direct pour ton objectif « '+named+' » avec le matériel confirmé ici. Choisis un autre objectif, ou vérifie l’équipement réellement disponible.';
+}
+function strideShortOnceStamp(spec){
+ return JSON.stringify([spec.salleShortOnceNotice,spec.kind,spec.plan,spec.details]);
+}
+function strideShortOnceChoice(spec,q,mins){
+ document.getElementById('launchadvice')?.remove();
+ const dlg=document.createElement('dialog'),owner=profiles.current,venue=gymName(),program=d.program,stamp=strideShortOnceStamp(spec);
+ dlg.id='launchadvice';
+ dlg.innerHTML='<h2>Séance ponctuelle adaptée</h2><p data-stride-once-priority-advice>'+esc(spec.salleShortOnceNotice)+'</p>'+
+  (spec.valid?'<p>'+esc(spec.plan.filter(k=>!isTimed(k)).slice(0,4).map(strideExerciseTitle).join(', '))+'</p>'+ 
+    '<button type="button" class="primary" data-stride-once-alternative>Faire cette séance telle quelle</button>':'')+
+  '<button type="button" data-stride-once-change-goal>Choisir un autre objectif</button>'+
+  '<button type="button" data-stride-once-cancel>Fermer</button>';
+ const current=()=>profiles.current===owner&&gymName()===venue&&d.program===program&&d.strideOnce===q&&!d.active;
+ dlg.querySelector('[data-stride-once-alternative]')?.addEventListener('click',()=>{dlg.remove();if(current())strideOnceStart(mins,stamp)});
+ dlg.querySelector('[data-stride-once-change-goal]').onclick=()=>{dlg.remove();if(current())strideOnceDialog()};
+ dlg.querySelector('[data-stride-once-cancel]').onclick=()=>dlg.remove();
+ dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+ document.body.appendChild(dlg);dlg.showModal();
+}
 function strideOncePrescription(mins,q,preview=false){
  const previous=d.level, level=strideOnceLevel(q);
  if(strideJunior()||previous===level)return strideBuildOncePrescription(mins,q,preview);
@@ -757,13 +815,17 @@ function strideBuildOncePrescription(mins,q,preview=false){
  const primary=lower||upper||q.focus==='core';
  const valid=!!spec.valid&&plan.some(k=>!['strideWarm','strideCool'].includes(k))&&(!primary||spec.supplemental||plan.some(k=>!isTimed(k)));
  const duration=plan.reduce((sum,k)=>sum+(Number(details[k]?.minutes)||0),0);
- const warnings=[...(spec.warnings||[])];if(stronger&&!applied)warnings.push('Effort ramené à ton rythme habituel : récupération, restrictions ou repères insuffisants.');else if(stronger)warnings.push(strideOnceEfforts[effort]+' sur les mouvements bien tolérés, sans augmentation automatique des charges.');if(q.noArm&&strideAtHome()&&valid)warnings.unshift('Avant les exercices, commence par quelques minutes de marche sans appui sur les bras.');if(q.easy&&duration<mins-5)warnings.push('Durée raccourcie pour rester sur une séance douce.');
- return strideRouteOrdered({...spec,plan,details,valid,duration,effortApplied:stronger&&!applied?'normal':effort,remaining:Math.max(0,mins-duration),warnings:valid?warnings:[...warnings,msg]},strideRouteOnceKey(q,mins),q.focus==='balanced');
+ const warnings=[...(spec.warnings||[])];
+ const salleShortOnceNotice=spec.supplemental||spec.reason==='safety'||spec.reason==='event_day'?'':strideShortOnceTargetNotice(q,mins,plan,Date.now());
+ if(salleShortOnceNotice)warnings.unshift(salleShortOnceNotice);
+ if(stronger&&!applied)warnings.push('Effort ramené à ton rythme habituel : récupération, restrictions ou repères insuffisants.');else if(stronger)warnings.push(strideOnceEfforts[effort]+' sur les mouvements bien tolérés, sans augmentation automatique des charges.');if(q.noArm&&strideAtHome()&&valid)warnings.unshift('Avant les exercices, commence par quelques minutes de marche sans appui sur les bras.');if(q.easy&&duration<mins-5)warnings.push('Durée raccourcie pour rester sur une séance douce.');
+ return strideRouteOrdered({...spec,plan,details,valid,duration,effortApplied:stronger&&!applied?'normal':effort,remaining:Math.max(0,mins-duration),warnings:valid?warnings:[...warnings,msg],...(salleShortOnceNotice?{salleShortOnceNotice}:{})},strideRouteOnceKey(q,mins),q.focus==='balanced');
 }
-function strideOnceStart(mins){
+function strideOnceStart(mins,oncePriorityStamp=null){
  const q=d.strideOnce;if(!q||q.done||d.active)return;
  if(q.sharedPlan)mins=q.sharedPlan.target;
  const spec=q.sharedPlan?strideDemoSenderSpec(q):strideOncePrescription(mins,q);
+ if(spec.salleShortOnceNotice&&(!spec.valid||oncePriorityStamp!==strideShortOnceStamp(spec)))return strideShortOnceChoice(spec,q,mins);
  if(!spec.valid){showLaunchAdvice({...spec,alternative:null,supplemental:false});return;}
  q.duration=mins;
  const topic=strideOnceGoals[q.focus];
@@ -4511,6 +4573,7 @@ const pairedWeekTemplate=sportTemplate(p,p.completed,sessionTemplate(p,p.complet
 const template=pairedWeekTemplate.includes('hip')&&pairedWeekTemplate.includes('leg')&&stridePairedKneeFirst(p,kind,now,opts)?
  pairedWeekTemplate.map(k=>k==='hip'?'leg':k==='leg'?'hip':k):pairedWeekTemplate;
 let pool=resolveGymTemplate(template);
+if(p.onceKind&&strideOncePlanning)pool=strideShortOnceGymPool(pool,strideOncePlanning,mins,now);
 if(intro&&mins<30){const at=p.completed%p.frequency,order=intro.slice(0,at+1).filter(k=>k!=='recovery').length-1;const choices=[['press','dbpress','barbench'],['row','lowrow','dbrow','lat'],['leg','hack','belt']][order];const first=choices?.find(k=>safeAvailable(k)&&exercisePresent(k));if(first)pool=[first,...pool.filter(k=>k!==first)];}
 const restrictedTemplate=!pool.length&&
  !!((d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length||p.onceNoArm)&&
@@ -5929,6 +5992,7 @@ function stridePreviewPreparedOnce(){
  dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Fermer l’aperçu" onclick="this.closest(\'dialog\').close()">‹</button><h2 id="strideOncePreviewTitle">Séance ponctuelle · Aperçu</h2></header>'+
  '<p>'+esc(strideOnceGoals[q.focus]||'Séance ponctuelle')+' · '+esc(strideOnceEffortLabel(q))+(strideJunior()?'':' · '+esc(strideOnceLevels[strideOnceLevel(q)]))+'</p>'+
  '<p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(spec.valid?' · ≈ '+Math.round(spec.duration)+' min prévues':'')+'</p>'+
+ (spec.salleShortOnceNotice&&entries?'<p data-stride-once-priority-preview>'+esc(spec.salleShortOnceNotice)+'</p>':'')+
  (entries?'<p>La séance n’est pas lancée. Touche un exercice pour voir ses consignes. '+(q.sharedPlan?'La séance est prête à être réalisée telle qu’elle a été partagée.':'Le coach peut ajuster une séance non partagée au départ.')+'</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice compatible avec les réglages actuels.')+'</p>')+
  (spec.valid?btn('Inviter des utilisateurs OneStride','strideDemoSharePicker()',true):'')+btn('Fermer','this.closest("dialog").close()');
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();
