@@ -2,6 +2,7 @@ name: Coach CH13 — composition entière, lecteur avant producteur
 on:
   push:
     branches: [qa/coach-ch13-chapter-reader-first-r265]
+    paths: ['ops/qa/coach-ch13-chapter-reader-first-r265/prepare.py', 'ops/qa/coach-ch13-chapter-reader-first-r265/weekday-composed.cjs', 'ops/qa/coach-ch13-chapter-reader-first-r265/pwa.py', 'ops/qa/coach-ch13-chapter-reader-first-r265/calendar-contract.cjs', 'ops/qa/coach-ch13-chapter-reader-first-r265/core-coexist.py']
 permissions:
   contents: read
 jobs:
@@ -56,8 +57,8 @@ jobs:
           elif [[ "$CHECK" == core-positif ]]; then
             git show 940f259fefd76270602e125726d8d5864f0a95af:ops/qa/ch15-trunk-families-r265/matrix.py >/tmp/core.py
             git show 940f259fefd76270602e125726d8d5864f0a95af:ops/qa/ch15-trunk-families-r265/compare.py >/tmp/core-compare.py
-            "$PY" /tmp/core.py /tmp/ch13/prod/demo2 trunk-advanced 2 > /tmp/before.jsonl
-            "$PY" /tmp/core.py /tmp/ch13/prod-core/demo2 trunk-advanced 2 > /tmp/after.jsonl
+            "$PY" /tmp/core.py /tmp/ch13/prod/demo2 trunk-advanced 4 > /tmp/before.jsonl
+            "$PY" /tmp/core.py /tmp/ch13/prod-core/demo2 trunk-advanced 4 > /tmp/after.jsonl
             "$PY" /tmp/core-compare.py trunk-advanced
           else
             "$PY" ops/qa/coach-ch13-chapter-reader-first-r265/pwa.py /tmp/ch13/stock/demo2 /tmp/ch13/reader/demo2 /tmp/ch13/prod/demo2 "$CHECK"

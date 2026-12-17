@@ -1,0 +1,67 @@
+name: Coach CH13 — témoin Tronc 4 semaines, composition exacte
+on:
+  push:
+    branches: [qa/coach-ch13-chapter-reader-first-r265]
+    paths: ['.github/workflows/qa-coach-ch13-trunk-four-weeks-r265.yml']
+permissions:
+  contents: read
+jobs:
+  compose:
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [core-positif]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reconstituer deux candidats QA immuables et la variante de collision
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin aa755d1f867e1552e5397082cbdd9b6f91a4ae11 e6d1f8953b8d7f085f79104eff005de4756d526b 456cbe1b0590a753d94f31f35775fe8309a5dd57 ac6069633d0ce30f6b3d24d06a36a40f914f4bd5 3f6bdd050179adff2b72416f62553ee05c4ee8c5 5ad9344531c62acf97c25dc1a0f9022e2fbdce86 e1a21648a489b0f646924e963d220cdef15ae013 4ba3fc3d2b3b35b62c483429a90ad8681df090ff 49c3a1d68cd3888df43d241ff9d4731ba2e2957c 793be9a3e902150d9d70c09eda15340fe33cb016 821ce29d99a8a7e4c068e341c4491e43cedbc276 940f259fefd76270602e125726d8d5864f0a95af 24ca8ef83ccce0cc838c15d9fdf78b656b4c3d93
+          git diff --exit-code aa755d1f867e1552e5397082cbdd9b6f91a4ae11 HEAD -- demo2 animation-lab
+          python3 ops/qa/coach-ch13-chapter-reader-first-r265/prepare.py /tmp/ch13
+      - name: Double corpus et contrats critiques du produit et du pont
+        if: matrix.check == 'contrats'
+        run: |
+          set -euo pipefail
+          for kind in reader prod; do
+            node ops/qa/coach-ch13-chapter-reader-first-r265/calendar-contract.cjs "/tmp/ch13/$kind/demo2/stride-coach-weekdays.js"
+            for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-weekdays; do
+              node "/tmp/ch13/$kind/demo2/tests/$s.cjs"
+            done
+          done
+      - name: Vrais écrans et lecteur hors ligne dans Chromium
+        if: matrix.check != 'contrats'
+        shell: bash
+        env:
+          CHECK: ${{ matrix.check }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          PY="$PWD/.venv/bin/python"
+          if [[ "$CHECK" == frontieres ]]; then
+            git show 24ca8ef83ccce0cc838c15d9fdf78b656b4c3d93:ops/qa/salle-strategy-4to6-r264/browser.py >/tmp/four.py
+            for kind in reader prod; do
+              for name in four five six upper-lower ppl; do "$PY" /tmp/four.py "/tmp/ch13/$kind/demo2" "$name" after; done
+            done
+          elif [[ "$CHECK" == core-concurrent ]]; then
+            git show 4ba3fc3d2b3b35b62c483429a90ad8681df090ff:ops/qa/salle-ch13-sport-secondaire-r265/matrix.py >/tmp/sports.py
+            for kind in prod prod-core; do "$PY" /tmp/sports.py "/tmp/ch13/$kind/demo2" racket4 2 > "/tmp/$kind.jsonl"; done
+            "$PY" ops/qa/coach-ch13-chapter-reader-first-r265/core-coexist.py /tmp/prod.jsonl /tmp/prod-core.jsonl 2
+          elif [[ "$CHECK" == core-positif ]]; then
+            git show 940f259fefd76270602e125726d8d5864f0a95af:ops/qa/ch15-trunk-families-r265/matrix.py >/tmp/core.py
+            git show 940f259fefd76270602e125726d8d5864f0a95af:ops/qa/ch15-trunk-families-r265/compare.py >/tmp/core-compare.py
+            "$PY" /tmp/core.py /tmp/ch13/prod/demo2 trunk-advanced 4 > /tmp/before.jsonl
+            "$PY" /tmp/core.py /tmp/ch13/prod-core/demo2 trunk-advanced 4 > /tmp/after.jsonl
+            "$PY" /tmp/core-compare.py trunk-advanced
+            tail -1 /tmp/before.jsonl
+            tail -1 /tmp/after.jsonl
+          else
+            "$PY" ops/qa/coach-ch13-chapter-reader-first-r265/pwa.py /tmp/ch13/stock/demo2 /tmp/ch13/reader/demo2 /tmp/ch13/prod/demo2 "$CHECK"
+          fi
