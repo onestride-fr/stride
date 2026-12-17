@@ -138,6 +138,7 @@ const srv=http.createServer((q,s)=>{if(!online){refused++;s.destroy();return;}le
  if(mode==='objectifs'){
   await tab.getByRole('button',{name:'Actualiser ou confirmer mes objectifs',exact:false}).click({timeout:8000});
   await tab.getByRole('button',{name:'Valider mes objectifs et voir le prochain programme',exact:false}).click({timeout:8000});
+  console.error('Renewal screen:',await tab.evaluate(()=>({page,reviewed:d.strideReviewedCycleId,pending:d.pendingGoalReview,dialogs:[...document.querySelectorAll('dialog[open]')].map(x=>[x.id,x.textContent.slice(0,600)])})));
   await tab.locator('button[onclick="manualProgram()"]').click({timeout:8000});
   await tab.locator('#pweeks').selectOption(String(weeks));
   await tab.locator('#pfreq').selectOption('4');
