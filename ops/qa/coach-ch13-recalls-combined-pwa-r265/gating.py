@@ -328,7 +328,7 @@ with sync_playwright() as p:
  def edit_restriction(flag):
   page.evaluate("goalEditor(false)")
   d0=page.locator('#goaldialog[open]')
-  field=d0.locator('#restriction_core')
+  field=d0.locator('#movement_trunk')
   field.evaluate("x=>{for(let p=x.parentElement;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true}}")
   field.set_checked(flag)
   d0.get_by_role('button',name='Mettre à jour mon programme actuel',exact=True).click()
@@ -344,10 +344,10 @@ with sync_playwright() as p:
   assert page.evaluate("exercisePresent('pal')===true")
   offer(cta)
   edit_restriction(True)
-  assert page.evaluate("d.coachRestrictions.includes('core') && !safeAvailable('pal')")
+  assert page.evaluate("d.movementRestrictions.includes('trunk') && !safeAvailable('pal')")
   no_trunk_option()
   edit_restriction(False)
-  assert page.evaluate("!d.coachRestrictions.includes('core')")
+  assert page.evaluate("!d.movementRestrictions.includes('trunk')")
   offer(cta)
   assert json.loads(digest_state())[1:] == json.loads(h0)[1:]
   print('NATIVE GATES: poulie inventaire absente et restriction Tronc bloquent chacune le choix sans altérer le Journal ; restauration confirmée.',flush=True)
