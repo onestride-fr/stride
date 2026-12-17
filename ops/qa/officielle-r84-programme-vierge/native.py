@@ -157,9 +157,10 @@ def projection(p):
      (d.history||[]).some(h=>h.programId===p.id)||!strideQaOrdinaryEligible(p,Date.now())||strideAtHome()||
      (d.gym&&p.gym&&d.gym!==p.gym))return {reason:'programme absent, déjà entamé ou contexte non admissible'};
   const kinds = p.focus==='chest'&&d.level==='beginner'&&p.frequency===3?['fullA','upperA','fullB']:
-    p.focus==='glutes'&&d.level==='regular'&&p.frequency===4?['lowerA','fullA','lowerB','upperA']:null;
+    p.focus==='glutes'&&d.level==='regular'&&p.frequency===4?['lowerA','fullA','recovery','lowerB']:null;
   if(!kinds)return {reason:'pas de stratégie QA pour ce profil'};
   const at=Date.now(),old=sessionKind,template=weekKinds(p),original=JSON.stringify([d,localStorage.getItem(profileKey)]);
+  if(template.some((x,j)=>(x==='recovery')!==(kinds[j]==='recovery')))return {reason:'ce brouillon changerait un créneau de récupération existant'};
   const preflight=()=>{
    return [0,Math.floor(p.weeks/2),p.weeks-1].flatMap(w=>Array.from({length:p.frequency},(_,j)=>{
     const i=w*p.frequency+j,s=strideRouteProgramAt(p,i,p.focus==='chest'?75:90);
