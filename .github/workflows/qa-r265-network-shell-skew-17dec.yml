@@ -119,11 +119,13 @@ jobs:
             await a.evaluate(async()=>{try{await (await navigator.serviceWorker.getRegistration()).update();}catch{}});
             await a.waitForFunction(async key=>{
              const keys=(await caches.keys()).filter(x=>x.startsWith('coach-demo2-'));
-             return navigator.serviceWorker.controller?.state==='activated'&&keys.length===1&&keys[0]===key;
+             const reg=await navigator.serviceWorker.getRegistration(), controller=navigator.serviceWorker.controller;
+             return controller?.state==='activated'&&controller===reg?.active&&keys.length===1&&keys[0]===key;
             },nextKey);
             phase='cut';
             const restored=await a.reload({waitUntil:'domcontentloaded'});
-            assert.equal(await restored.body().then(x=>x.equals(newIndex)),true);
+            const body=await restored.body();
+           assert.equal(body.equals(newIndex),true,JSON.stringify({code:restored.status(),fromServiceWorker:restored.fromServiceWorker(),head:body.toString().slice(0,100),sha:require('node:crypto').createHash('sha256').update(body).digest('hex')}));
             assert.equal(await a.evaluate(async scope=>(await fetch(scope+'coach-salle-exercise-variation.js?v=2')).ok,scope),true);
             const counts=Object.fromEntries(['stock','partial','healed','cut'].map(k=>[k,requests.filter(v=>v[0]===k).length]));
             console.log('RÉTABLI puis COUPÉ : activation à clé distincte, HTML candidat et module v2 finalement disponibles hors ligne.',JSON.stringify(counts));
