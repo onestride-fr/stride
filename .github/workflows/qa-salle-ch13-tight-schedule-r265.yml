@@ -24,7 +24,7 @@ jobs:
           git diff --exit-code aa755d1f867e1552e5397082cbdd9b6f91a4ae11 HEAD -- demo2 animation-lab
           python3 ops/qa/coach-ch13-chapter-reader-first-r265/prepare.py /tmp/ch13
           cp -a /tmp/ch13/reader /tmp/ch13/refit
-          python3 ops/qa/coach-ch13-tight-schedule-r265/apply.py /tmp/ch13/refit/demo2/index.html
+          python3 ops/qa/coach-ch13-calendar-stability-r265/apply.py /tmp/ch13/refit/demo2/index.html
       - name: Objectifs, reprise et contrat des semaines suivantes
         shell: bash
         env:

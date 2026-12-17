@@ -196,3 +196,5 @@ with sync_playwright() as p:
  print(json.dumps({'scenario':variant,'role':before['role'],'missedDay':2,'matchOrHikeDeclared':sport_type,'timingLimit':'date du match non fournie au Coach','ordinaryWarningsConfirmed':warnings,'closures':total,'resumes':2,'finalDays':final['days'],'finalMinutes':final['duration'],'attempts':attempted},ensure_ascii=False),flush=True)
  b.close()
 srv.shutdown()
+
+# No fixture writes an external sportive event date: the product input is frequency only.
