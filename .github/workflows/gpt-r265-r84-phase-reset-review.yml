@@ -28,16 +28,19 @@ jobs:
           python3 /tmp/gpt-r84-scripts/stage.py "$ROOT/candidate"
           echo "adf3808912ba7981a454f02943bd5a5fb841dcf04a092d15e6ed3e4364565423  $ROOT/candidate/index.html" | sha256sum -c
           echo "9ae5c601a936dcf4d420931650c2d30790b7f344dff3d0f46766148c4b4cd80b  $ROOT/candidate/sw.js" | sha256sum -c
-      - name: RESET stock and candidate — compare exact same assertions
+      - name: Native r84 RESET harness on exact candidate (stock already tested in r84 release)
         shell: bash
         run: |
           set -euo pipefail
-          echo GPT_RESET_STOCK
-          node demo2/tests/coach-reset-options.cjs "$ROOT/site"
-          echo GPT_RESET_CANDIDATE
-          node demo2/tests/coach-reset-options.cjs "$ROOT/candidate"
-          echo GPT_RESET_BOTH_PASS
+          mkdir -p /tmp/gpt-r84-browser
+          cd /tmp/gpt-r84-browser
+          npm install --no-save playwright
+          npx playwright install chromium
+          echo GPT_RESET_CANDIDATE_NATIVE
+          NODE_PATH="$PWD/node_modules" node "$ROOT/release/pilot/session-parity-r84-browser.cjs" "$ROOT/candidate"
+          echo GPT_RESET_CANDIDATE_NATIVE_PASS
       - name: Targeted new boundary cases on candidate helper (VM only)
+        if: ${{ always() && env.ROOT != '' }}
         shell: bash
         run: |
           set -euo pipefail
