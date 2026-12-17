@@ -39,9 +39,10 @@ jobs:
           const normalized=r=>r.map(x=>({...x,steps:x.steps.map(({cue,...rest})=>rest)}));
           s.deepEqual(normalized(a),normalized(b),'La prescription doit rester strictement égale');
           const hits=r=>r.flatMap(x=>x.steps).filter(x=>x.cue).length;
-          s(b.some(x=>x.history==='progress'&&x.steps.some(y=>y.cue)),'Témoin progression jamais atteint');
+
           s(b.every((x,i)=>x.steps.every((y,j)=>!y.cue||a[i].steps[j].cue)),'La restriction ne doit jamais créer un nouveau conseil');
           console.log(JSON.stringify({cycles:a.length,slots:a.flatMap(x=>x.steps).length,adviceStock:hits(a),adviceCandidate:hits(b),comparedPrescriptions:'identical',scoped:b.map(x=>[x.id,x.steps.filter(y=>y.roles.length).length,x.steps.filter(y=>y.cue).length])}));
+          s(b.some(x=>x.history==='progress'&&x.steps.some(y=>y.cue)),'Témoin progression jamais atteint');
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
