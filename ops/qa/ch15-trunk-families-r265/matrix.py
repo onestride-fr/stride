@@ -11,6 +11,7 @@ keys={
  'trunk-legacy':('advanced','balanced',['core'],4,[1,2,4,6],75,''),
  'trunk-flexion-unknown':('advanced','balanced',['core'],4,[1,2,4,6],75,''),
  'trunk-flexion-absent':('advanced','balanced',['core'],4,[1,2,4,6],75,''),
+ 'trunk-flexion-foreign':('advanced','balanced',['core'],4,[1,2,4,6],75,''),
  'trunk-advanced':('advanced','balanced',['core'],4,[1,2,4,6],75,''),
  'trunk-short':('regular','upper',['core'],3,[1,3,5],35,''),
  'trunk-restricted':('regular','upper',['core'],3,[1,3,5],60,''),
@@ -194,6 +195,10 @@ with sync_playwright() as p:
   next_path=os.environ.get('STRIDE_CH15_TRUNK_NEXT_ROOT')
   if variant=='rank-legacy' and i==freq:
    page.evaluate("gyms[d.gym].present=gyms[d.gym].present.filter(k=>k!=='pec');save()")
+  if variant=='trunk-flexion-foreign' and i==2:
+   page.evaluate("""()=>{const date=Date.now()-70*86400000;d.history.unshift({
+    programId:'different-fictif',start:date,end:date+60_000,gym:'Autre salle fictive',closureKind:'finished',
+    logs:[{k:'crunch',kg:49,reps:10,gym:'Autre salle fictive',date:date+30_000,status:'complete'}]});save()}""")
   if next_path and i==freq:
    held=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    root=Path(next_path).resolve()
@@ -268,7 +273,7 @@ with sync_playwright() as p:
   coverage=page.evaluate('()=>Object.fromEntries(d.active.plan.map(k=>[k,muscleFor(k)]))')
   complete()
   closed+=1
-  assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed
+  assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed+int(variant=='trunk-flexion-foreign' and i>=2)
   assert page.evaluate("d.program.id")==d_id and page.evaluate("d.program.completed")==i+1
   if i==0:
    held=page.evaluate("JSON.stringify([d.program,d.history,d.active])")
