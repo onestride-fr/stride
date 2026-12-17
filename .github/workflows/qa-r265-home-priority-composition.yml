@@ -249,10 +249,11 @@ jobs:
             const shoulders=any(role.variant?['dblateral','dbshoulder']:['dbshoulder','dblateral']);
             const arms=any(['hammercurl']), lower=regional('lower',role.variant);
             // One weekly legs slot must not drop the hinge when the hip-extension
-            // option is available. Preserve both patterns at their normal doses.
+            // option is available. Budget that second pattern before another
+            // glute-dominant option can consume their shared assistance credits.
             if(role.singleLower&&role.region==='lower'){
              const hinge=any(['kbdead','strideHinge']);
-             if(hinge&&!lower.some(k=>movementPatterns[k]==='hinge'))lower.push(hinge);
+             if(hinge&&!lower.some(k=>movementPatterns[k]==='hinge'))lower.splice(1,0,hinge);
             }
             const keys=role.region==='lower'?lower:[...first,...(role.both?lower:[]),shoulders,arms];
             return [...new Set(keys)].filter(Boolean);
