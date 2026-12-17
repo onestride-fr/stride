@@ -148,7 +148,7 @@ with sync_playwright() as p:
   panel.locator('[data-stride-preview-program]').select_option(kind)
   panel.locator('[data-stride-deep-show]').click()
   res=panel.locator('[data-stride-deep-result]')
-  return {'message':res.inner_text().split('\n')[:4],'slots':res.locator(':scope > details > summary').all_text_contents()}
+  return {'message':res.inner_text().split('\n')[:8],'slots':res.locator(':scope > details > summary').all_text_contents()}
  def resume_paq():
   state=page.evaluate("JSON.stringify(d.active)")
   page.reload(wait_until='domcontentloaded')
@@ -165,6 +165,7 @@ with sync_playwright() as p:
   if page.get_by_role('button',name='Mettre à jour mon programme actuel',exact=True).count():
    page.get_by_role('button',name='Mettre à jour mon programme actuel',exact=True).click()
    assert page.evaluate('JSON.stringify([d.program,d.active,d.history])')==suspended
+   print(json.dumps({'scenario':variant,'activeEditRejectedWithoutMutation':True}),flush=True)
   if page.locator('#goaldialog[open]').count():
    page.get_by_role('button',name='Annuler',exact=True).click()
   complete()
@@ -181,11 +182,26 @@ with sync_playwright() as p:
  page.wait_for_function("!document.getElementById('goaldialog')")
  after=program()
  assert before['id']==after['id'] and before['history']==after['history'] and before['done']==after['done'] and before['archives']==after['archives']
- print(json.dumps({'scenario':variant,'oldFrequency':before['frequency'],'requestDays':nextDays,'requestFreq':nextFreq,'oldDays':before['days'],'savedDays':after['days'],'savedFrequency':after['frequency'],'duration':after['duration'],'beforeLayout':before['layout'],'afterLayout':after['layout'],'beforeRoles':before['role'],'afterRoles':after['role'],'scopeOnDayOffer':next_scope,'currentPreview':current_preview,'newPreview':new_preview,'beforeDone':before['done'],'archiveUnchanged':True,'historyExact':True},ensure_ascii=False),flush=True)
+ print(json.dumps({'scenario':variant,'oldFrequency':before['frequency'],'profileFrequencyBefore':before['profileFrequency'],'profileFrequencyAfter':after['profileFrequency'],'requestDays':nextDays,'requestFreq':nextFreq,'oldDays':before['days'],'savedDays':after['days'],'savedFrequency':after['frequency'],'duration':after['duration'],'beforeLayout':before['layout'],'afterLayout':after['layout'],'beforeRoles':before['role'],'afterRoles':after['role'],'scopeOnDayOffer':next_scope,'currentPreview':current_preview,'newPreview':new_preview,'beforeDone':before['done'],'archiveUnchanged':True,'historyExact':True},ensure_ascii=False),flush=True)
  if variant.startswith('started'):
-  assert after['role']==before['role'] and after['frequency']==before['frequency'] and after['days']==before['days']
+  assert after['role']==before['role'] and after['frequency']==before['frequency'] and after['days']==before['days'] and after['layout']==before['layout']
   assert after['duration']==55
+  if os.environ.get('EXPECT_UPDATE')=='yes':
+   assert after['profileFrequency']==before['profileFrequency'] and after['profileDays']==before['profileDays']
+   assert next_scope=='new' and any('ne changent pas ce programme' in t for t in current_preview['message']),current_preview
  elif os.environ.get('EXPECT_UPDATE')=='yes':
-  assert after['days']==nextDays and after['frequency']==nextFreq and after['duration']==55
+  assert next_scope=='current' and after['days']==nextDays and after['frequency']==nextFreq and after['duration']==55
+  assert after['weeks']==before['weeks'] and after['total']==after['weeks']*nextFreq
+  assert any('Programme pas encore commencé' in t for t in current_preview['message']),current_preview
+  assert len(current_preview['slots'])==nextFreq
+  if variant=='new33':assert after['layout']=='lowerfocus'
+  if variant=='new34':assert after['layout']!='lowerfocus'
+  result=page.evaluate("""()=>{const p=d.program;return Array.from({length:p.frequency},(_,i)=>{const s=strideRouteProgramAt(p,i,d.lastDuration);return [s.valid,s.kind,strideEstimateTarget(s,d.lastDuration).planned]})}""")
+  assert all(x[0] and x[2]<=55 for x in result),result
+  snapshot=program();page.reload(wait_until='domcontentloaded');page.wait_for_function('!!d.program');assert program()==snapshot
+  launch()
+  assert page.evaluate("d.active.programId===d.program.id && d.active.sessionKind===sessionKind(d.program,0)")
+  assert page.evaluate("d.active.mins")<=55
+  print(json.dumps({'scenario':variant,'sameIdReachedFirstRealSession':True,'nativePlanBudget':result,'rolesAfterRefit':snapshot['role']}),flush=True)
  b.close()
 srv.shutdown()

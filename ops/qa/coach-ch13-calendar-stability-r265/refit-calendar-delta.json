@@ -1,0 +1,58 @@
+[
+  [
+    "function strideOfferWeekdays(dlg,raw,current){",
+    "// Only an explicitly accepted list of days can replan a pristine Salle\n// programme in place. Never reinterpret the calendar of an active/used cycle.\nfunction strideCanRefitUnstartedCalendar(p,days){\n if(!p||p!==d.program||!p.id||d.active||strideJunior()||strideAtHome()||!(strideAge()>=18)||\n    p.onceKind||p.trial||p.closed||p.stridePendingLayout||p.completed!==0||\n    p.manual||p.custom||p.createdFrom||!Array.isArray(p.pool)||!p.pool.length||\n    !Array.isArray(p.sessions)||p.sessions.length||!Array.isArray(p.changes)||\n    ![3,4,5].includes(p.frequency)||![3,4,5].includes(days?.length)||\n    !Number.isSafeInteger(p.weeks)||p.weeks<1||p.total!==p.weeks*p.frequency||\n    strideCheckedWeekdays(days,days.length).length!==days.length||\n    (typeof strideBridgeOwnsFormat==='function'&&strideBridgeOwnsFormat(p))||\n    (Array.isArray(d.history)&&d.history.some(item=>item?.programId===p.id)))return false;\n return days.length!==p.frequency||days.join()!==strideCheckedWeekdays(p.strideWeekdays,p.frequency).join();\n}\nfunction strideRefitCalendarDraft(p,frequency,layout){\n const next=strideProgramDraft(p.weeks,frequency,layout,p.started,p.id),rebuilt={...p,...next,changes:p.changes.slice()};\n for(const key of ['coachSplit','stridePriorityCalendarV1','strideWeekStrategy','strideCompactOppositeV1','strideUpperRoles','strideWeekdays'])\n  if(!Object.hasOwn(next,key))delete rebuilt[key];\n return rebuilt;\n}\nfunction strideOfferWeekdays(dlg,raw,current){"
+  ],
+  [
+    "button.textContent=(programme?'Prévoir pour un nouveau programme : ':'Prévoir les jours suivants : ')+strideWeekdayNames(days);",
+    "button.textContent=(programme&&!strideCanRefitUnstartedCalendar(programme,days)?'Prévoir pour un nouveau programme : ':'Prévoir les jours suivants : ')+strideWeekdayNames(days);"
+  ],
+  [
+    "  select.value=String(n);select.dispatchEvent(new Event('change',{bubbles:true}));\n  dlg.dataset.strideWeekdays=JSON.stringify(days);\n  const preview=dlg.querySelector('[data-stride-preview-program]');\n  if(programme&&preview)preview.value='new';",
+    "  select.value=String(n);\n  dlg.dataset.strideWeekdays=JSON.stringify(days);\n  const preview=dlg.querySelector('[data-stride-preview-program]');\n  if(programme&&preview)preview.value=strideCanRefitUnstartedCalendar(programme,days)?'current':'new';\n  select.dispatchEvent(new Event('change',{bubbles:true}));"
+  ],
+  [
+    " const current=isNew?null:activeProgram;\n const freq=current?.frequency||Number(pick('preferredfreq'))||0;\n const cfg=strideLayoutDraft(dlg,freq);",
+    " const current=isNew?null:activeProgram;\n const requested=Number(pick('preferredfreq'))||0,days=strideWeekdaysFromDraft(dlg,requested);\n const refit=!!current&&strideCanRefitUnstartedCalendar(current,days);\n const freq=refit?requested:current?.frequency||requested;\n const cfg=strideLayoutDraft(dlg,freq);"
+  ],
+  [
+    "preferredFrequency:freq,stridePreferredWeekdays:isNew||!activeProgram?strideWeekdaysFromDraft(dlg,freq):prior.stridePreferredWeekdays,",
+    "preferredFrequency:freq,stridePreferredWeekdays:isNew||!activeProgram||refit?strideWeekdaysFromDraft(dlg,freq):prior.stridePreferredWeekdays,"
+  ],
+  [
+    "const rec=recommendProgram(),frequency=current?.frequency||rec.frequency,weeks=current?.weeks||rec.weeks;",
+    "const rec=recommendProgram(),frequency=refit?rec.frequency:current?.frequency||rec.frequency,weeks=current?.weeks||rec.weeks;"
+  ],
+  [
+    "  const p=current?{...current,focus:cfg.focus,secondary:cfg.secondary,sports:d.sports,sportPriority:d.sportPriority,sportFrequency:d.sportFrequency,eventName:d.eventName,eventDate:d.eventDate}:strideProgramDraft(weeks,frequency,chosenLayout,Date.now(),'intake-readonly');\n  if(current&&chosenLayout!==undefined)strideCommitProgramLayout(p,chosenLayout);",
+    "  const p=refit?strideRefitCalendarDraft(current,frequency,chosenLayout):current?{...current,focus:cfg.focus,secondary:cfg.secondary,sports:d.sports,sportPriority:d.sportPriority,sportFrequency:d.sportFrequency,eventName:d.eventName,eventDate:d.eventDate}:strideProgramDraft(weeks,frequency,chosenLayout,Date.now(),'intake-readonly');\n  if(current&&!refit&&chosenLayout!==undefined)strideCommitProgramLayout(p,chosenLayout);"
+  ],
+  [
+    "  if(activeProgram)text('p',isNew?'Nouveau programme : '+frequency+' séances par semaine. Tu repartirais à la séance 1.':'Programme actuel : '+frequency+' séances par semaine. Tu gardes ta progression.');",
+    "  if(activeProgram)text('p',isNew?'Nouveau programme : '+frequency+' séances par semaine. Tu repartirais à la séance 1.':refit?'Programme pas encore commencé : '+frequency+' séances par semaine si tu mets à jour ce programme.':'Programme actuel : '+frequency+' séances par semaine. Tu gardes ta progression.');\n  if(current&&!refit&&days.length&&days.join()!==strideCheckedWeekdays(current.strideWeekdays,frequency).join())\n   text('small','Les nouveaux jours proposés ne changent pas ce programme. Choisis « Commencer un nouveau programme » pour les appliquer.');"
+  ],
+  [
+    "  d={...prior,focus:cfg.focus,secondary:cfg.secondary,level:cfg.level,preferredFrequency:Number(dlg.querySelector('#preferredfreq')?.value)||0};\n  frequency=p?.frequency||recommendProgram().frequency;",
+    "  d={...prior,focus:cfg.focus,secondary:cfg.secondary,level:cfg.level,preferredFrequency:Number(dlg.querySelector('#preferredfreq')?.value)||0};\n  const days=strideWeekdaysFromDraft(dlg,d.preferredFrequency);\n  frequency=strideCanRefitUnstartedCalendar(p,days)?days.length:p?.frequency||recommendProgram().frequency;"
+  ],
+  [
+    "<small>Adapte les prochaines séances. Ta progression, ton journal et le rythme de ton programme sont conservés.</small>",
+    "<small>Si tu n’as pas commencé, les jours choisis peuvent réorganiser ce programme. Sinon, le rythme et le Journal sont conservés ; la durée s’applique aux prochaines séances.</small>"
+  ],
+  [
+    "function strideCommitGoalProgram(mode,p,layout=undefined){\n const rec=recommendProgram(),oldId=p.id;\n if(mode==='update'){",
+    "function strideCommitGoalProgram(mode,p,layout=undefined,refitDays=[]){\n const rec=recommendProgram(),oldId=p.id;\n if(mode==='update'&&refitDays.length&&strideCanRefitUnstartedCalendar(p,refitDays)){\n  const next=strideRefitCalendarDraft(p,refitDays.length,layout);\n  next.name=rec.name;next.reason=rec.reason;\n  next.changes.push('Jours actualisés avant la première séance : programme conservé.');\n  d.program=next;\n }else if(mode==='update'){"
+  ],
+  [
+    "d.strideGoalsConfirmed=true;if(strideCycleComplete()&&!d.active)",
+    "const oldFrequency=d.preferredFrequency;\nd.strideGoalsConfirmed=true;if(strideCycleComplete()&&!d.active)"
+  ],
+  [
+    "const weekdays=strideWeekdaysFromDraft(dlg,d.preferredFrequency);\nif(!d.active&&mode!=='update'&&weekdays.length)d.stridePreferredWeekdays=weekdays;",
+    "const weekdays=strideWeekdaysFromDraft(dlg,d.preferredFrequency);\nconst refit=mode==='update'&&strideCanRefitUnstartedCalendar(program,weekdays);\nif(mode==='update'&&weekdays.length&&!refit)d.preferredFrequency=oldFrequency;\nif(!d.active&&(mode!=='update'||refit)&&weekdays.length)d.stridePreferredWeekdays=weekdays;"
+  ],
+  [
+    "const layout=strideGoalChoiceLayout(dlg,layoutField?.value,mode==='new'?recommendProgram().frequency:0,mode!=='new');\ndocument.getElementById('goaldialog').remove();if(explicit){strideCommitGoalProgram(mode,program,layout);return}",
+    "const layout=strideGoalChoiceLayout(dlg,layoutField?.value,mode==='new'||refit?recommendProgram().frequency:0,mode!=='new');\ndocument.getElementById('goaldialog').remove();if(explicit){strideCommitGoalProgram(mode,program,layout,refit?weekdays:[]);return}"
+  ]
+]
