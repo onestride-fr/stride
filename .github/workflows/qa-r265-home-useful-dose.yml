@@ -230,18 +230,22 @@ jobs:
              add('dblateral',cost,maxDose,reps);
            }
            if(longSplit&&mainMinutes<=target/2&&!tired&&readinessState(now).factor===1&&plan.some(isWork)){
+            homeRegionalShort=true;
             const work=Object.entries(details).reduce((n,[k,x])=>n+(isWork(k)?x.minutes:0),0);
             warnings.push('Travail principal estimé : '+Math.round(work)+' min sur '+target+' min disponibles. Tu peux conserver cette séance, ajuster la durée ou actualiser le matériel dont tu disposes. Le Coach ne répète pas les mêmes séries pour remplir le temps.');
            }
           """
           assert s.count(needle)==1
           s=s.replace(needle,code+needle)
+          decl='let homeCompatible=false,homeEmphasis=null,homeHikingWalk=false,homeStrengthLimited=false;'
+          assert s.count(decl)==1
+          s=s.replace(decl,decl[:-1]+',homeRegionalShort=false;')
           display="w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')"
           assert s.count(display)==1
           s=s.replace(display,display+"||w.startsWith('Travail principal estimé : ')")
           gap="warnings.push('Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');"
           assert s.count(gap)==1
-          s=s.replace(gap,"warnings.push(longSplit?'Pas de tirage compatible avec le matériel déclaré : pas de travail direct du dos.':'Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');")
+          s=s.replace(gap,"warnings.push(homeRegionalShort?'Pas de tirage compatible avec le matériel déclaré : pas de travail direct du dos.':'Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');")
           src.write_text(s)
           
           PY
