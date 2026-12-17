@@ -5,14 +5,17 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const programmes=process.argv.includes('--programmes');
-const prior=programmes?'a1317de5':'f2beffa';
-const previous=new Map(['sw.js','index.html','onestride-creations.js'].map(name=>
+const library=process.argv.includes('--bibliotheque');
+const prior=library?'b4fd79ef2191c9304ab13336d4a409980a84f8b2':programmes?'a1317de5':'f2beffa';
+const scripts=library?['index.html','stride-coach-resistance-experience.js','coach-salle-exercise-variation.js']:['index.html','onestride-creations.js'];
+const previous=new Map(['sw.js',...scripts].map(name=>
  [name,execFileSync('git',['show',prior+':demo2/'+name],{cwd:root,maxBuffer:16000000})]));
 let old=true;
 const server=http.createServer((req,res)=>{
  const name=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
  const file=path.resolve(root,name);
- if(!file.startsWith(root+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();
+ if(old&&library&&name==='onestride-creations.js')return res.writeHead(404).end();
+ if(!(old&&previous.has(name))&&(!file.startsWith(root+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile()))return res.writeHead(404).end();
  const mime={js:'application/javascript',css:'text/css',html:'text/html',webp:'image/webp',json:'application/json',webmanifest:'application/manifest+json'};
  res.writeHead(200,{'Content-Type':mime[name.split('.').pop()]||'application/octet-stream','Cache-Control':'no-store'});
  res.end(old&&previous.has(name)?previous.get(name):fs.readFileSync(file));
@@ -27,12 +30,12 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  const errors=[],alerts=[];
  ctx.on('page',p=>{
   p.on('pageerror',e=>errors.push(String(e)));
-  p.on('dialog',async m=>{alerts.push(m.message());await m.accept()});
+  p.on('dialog',async m=>{alerts.push(m.message());if(ctx.cancelNext){ctx.cancelNext=false;await m.dismiss()}else await m.accept()});
  });
  try{
  await listen(0);
  const port=server.address().port,url='http://127.0.0.1:'+port+'/';
- const rootKey='coach-demo2-v1.0.211-r264',base=rootKey+(programmes?'-personalisation-native-2':''),native=rootKey+'-personalisation-programmes-2';
+ const rootKey='coach-demo2-v1.0.211-r264',base=library?'coach-demo2-v1.0.212-r265':rootKey+(programmes?'-personalisation-native-2':''),native=rootKey+'-personalisation-bibliotheque-1';
  let p=await ctx.newPage();
  const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
  const activate=async key=>{
@@ -63,7 +66,27 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  health:[{weight:71,date:100}],readiness:[],program:{id:123,completed:0,weeks:4,total:8,frequency:2,focus:'upper',started:Date.now(),sessions:[],changes:[]}};
  profiles={current:'qa',items:{qa:{name:'Ada',data:d},qb:{name:'Ben',data:structuredClone(d)}}};
  gyms={QA:{present:['press','row'],absent:[]}};save();show('home');void 0`);
- if(programmes){
+ if(library){
+  const portable=await require('./bibliotheque-scenario.cjs')({ctx,url,ev,click,reopen,page:()=>p,alerts});
+  // A fresh device has no profile, previous registry or shared cookies.
+  await listen(port);
+  const fresh=await browser.newContext();
+  try{
+   const target=await fresh.newPage();target.setDefaultTimeout(7000);
+   target.on('pageerror',e=>errors.push(String(e)));
+   target.on('dialog',async m=>{console.log(m.message());await m.accept()});
+   await target.goto(url);
+   await target.waitForFunction('navigator.serviceWorker.controller?.state==="activated"');
+   await stop();await fresh.setOffline(true);
+   assert((await target.reload()).fromServiceWorker());
+   assert.equal(await target.evaluate('profiles.current'),null);
+   await target.setInputFiles('#welcomeRestore',{name:'portable.json',mimeType:'application/json',buffer:portable});
+   await target.waitForFunction('profiles.current!==null');
+   await target.reload();
+   assert.deepEqual(await target.evaluate('[d.manualLibrary.owner===profiles.current,d.manualLibrary.models[0].received,d.manualFavorites[0]===d.manualLibrary.models[0].id,d.manualPlans[0].weeks.length,d.history.length,d.health[0].weight,d.program.completed]'),[true,true,true,2,1,71,0]);
+   console.log('Portable hors ligne depuis accueil vierge, profil seul, bibliothèque, favori, Parcours, Journal et mesures rechargés OK');
+  }finally{await fresh.close();if(server.listening)await stop()}
+ }else if(programmes){
   await require('./programmes-scenario.cjs')({ctx,url,ev,click,reopen,page:()=>p,alerts});
  }else{
  const protectedData="JSON.stringify([d.program,d.health,profiles.items.qb])",before=await ev(protectedData);
@@ -138,7 +161,7 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  assert.equal(await ev('localStorage.getItem(profileKey)'),disk);
  assert.equal(await ev('JSON.stringify(d.history)'),rollbackJournal);
  const digest=require('node:crypto').createHash;
- for(const name of ['index.html','onestride-creations.js']){
+ for(const name of scripts){
   const cached=await pageDigest(name);
   assert.equal(cached,digest('sha256').update(previous.get(name)).digest('hex'));
   console.log('rollback SHA-256 verified',name,cached);

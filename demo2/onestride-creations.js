@@ -77,7 +77,7 @@ function store({storage,owner,current,catalogue}){
     }
     const clean=shape(r.draft,types);
     if(JSON.stringify(clean)!==JSON.stringify(r.draft))fail('unreadable');
-    return {id:r.id,venueRef:r.venueRef,draft:clean};
+    return {id:r.id,venueRef:r.venueRef,draft:clean,...r.received===true?{received:true}:{}};
    });
   }catch{fail('unreadable');}
   return {version:VERSION,owner,revision:x.revision,models:x.models};
@@ -87,7 +87,7 @@ function store({storage,owner,current,catalogue}){
   try{return storage.getItem(key);}catch{fail('quota');}
  }
  function read(){const x=decode(readRaw());check();return x;}
- function save({id,venueRef,draft,expectedRevision}){
+ function save({id,venueRef,draft,expectedRevision,received=false}){
   check();
   if(typeof id!=='string'||!ID.test(id)||typeof venueRef!=='string'||!venueRef.trim()||venueRef.length>160)fail('invalid');
   if(!knownBlueprint(draft)||draft.exercises.some(x=>(x.mode&&x.mode!==catalogue[x.exercise]?.mode)||
@@ -97,7 +97,8 @@ function store({storage,owner,current,catalogue}){
   if(!Number.isSafeInteger(expectedRevision)||before.revision!==expectedRevision)fail('conflict');
   const models=[...before.models],i=models.findIndex(x=>x.id===id);
   if(i<0&&models.length>=MAX_MODELS)fail('capacity');
-  if(i<0)models.push({id,venueRef,draft:clean});else models[i]={id,venueRef,draft:clean};
+  const item={id,venueRef,draft:clean,...received||models[i]?.received?{received:true}:{}};
+  if(i<0)models.push(item);else models[i]=item;
   const revision=before.revision+1;if(!Number.isSafeInteger(revision))fail('capacity');
   const next={version:VERSION,owner,revision,models};
   const raw=JSON.stringify(next);
@@ -179,6 +180,7 @@ const catalogue=()=>Object.fromEntries(Object.keys(E)
  .map(k=>[k,{title:E[k][0],native:strideTimedSeries(k)?'hold':'reps',mode:strideTimedSeries(k)?'timed':'reps'}]));
 const eligible=k=>safeAvailable(k)&&(strideAtHome()||exercisePresent(k)||strideBody.includes(k));
 const messages={
+ plansFull:'Limite de 12 programmes atteinte. Aucun ajout.',
  active:'Termine la séance en cours avant de continuer.',profile:'Profil modifié ou indisponible.',
  safety:'Vérifie ton âge et ta disponibilité dans ton profil avant de commencer.',
  venue:'Lieu différent ou indisponible. Vérifie ton lieu puis modifie la séance.',
@@ -272,10 +274,11 @@ Object.assign(messages,{
  load:'Charge incompatible avec le matériel disponible. Vérifie les valeurs proposées.'
 });
 function validatePlans(plans,owner){
- if(!Array.isArray(plans)||plans.length>12)fail('invalid');
+ if(!Array.isArray(plans))fail('invalid');
+ if(plans.length>12)fail('plansFull');
  const ids=new Set();
  for(const p of plans){
-  if(!id(p?.id)||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>80||
+  if(!id(p?.id)||(p.received!=null&&typeof p.received!=='boolean')||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>80||
    !Array.isArray(p.weeks)||!integer(p.weeks.length,1,52))fail('invalid');
   ids.add(p.id);
   validateSchedule(p);
@@ -371,21 +374,19 @@ function fromJourney(index){
   show('train');
  });
 }
-function plansMarkup(actions){
- return (d.manualPlans||[]).map((plan,i)=>{
+function planCard(plan,i,actions,structure,label){
   const pending=nextSlot(plan),count=plan.weeks.flat().length;
   const info=pending?planInfo(plan,pending):{},paused=canContinue(latestAttempt(plan,pending));
-  return '<section data-creation="'+plan.id+'"><small>Programme manuel · '+plan.weeks.length+' semaine(s) · v'+planVersion(plan)+'</small><h3>'+esc(plan.name)+'</h3>'+
+  return '<section data-creation="'+plan.id+'"><small>'+label+' · '+plan.weeks.length+' semaine(s) · v'+planVersion(plan)+'</small><h3>'+esc(plan.name)+'</h3>'+
    (plan.schedule?.goal?'<p>'+esc(plan.schedule.goal)+'</p>':'')+
    (info.manualDate?'<p>'+esc(info.manualPhase)+' · '+info.manualDate+' · '+info.manualMinutes+' min</p>':'')+
    '<progress max="'+count+'" value="'+(pending?.slot??count)+'"></progress>'+
    (pending?'<p>Semaine '+(pending.week+1)+' · '+esc(pending.model.draft.title)+' · '+esc(pending.model.venueRef)+'</p>'+
     '<button data-op="continue" data-i="'+i+'">'+(paused?'Reprendre les séries restantes':'Lancer l’étape '+(pending.slot+1)+' / '+count)+'</button>'+(paused?'':'<button data-op="temporary" data-i="'+i+'">Adapter pour cette fois</button>')+'<button data-op="edit-plan" data-i="'+i+'">Modifier la suite</button>':'<p>Programme terminé</p>')+
-   '<details><summary>Voir les semaines</summary>'+plan.weeks.map((week,n)=>'<p>S'+(n+1)+' · '+week.map((k,j)=>{
+   '<details><summary>Voir les semaines et les exercices</summary>'+plan.weeks.map((week,n)=>'<div>S'+(n+1)+' · '+week.map((k,j)=>{
     const m=plan.registry.models.find(x=>x.id===k);const meta=planInfo(plan,{week:n,index:j});
-    return (meta.manualDate?esc(meta.manualPhase)+' · '+meta.manualDate+' · '+meta.manualMinutes+' min · ':'')+esc(m.draft.title)+' ('+esc(m.venueRef)+')';
-   }).join(' → ')+'</p>').join('')+'</details>'+actions(plan,i,'program')+'</section>';
- }).join('');
+    return (meta.manualDate?esc(meta.manualPhase)+' · '+meta.manualDate+' · '+meta.manualMinutes+' min · ':'')+esc(m.draft.title)+' ('+esc(m.venueRef)+')'+structure(m);
+   }).join('')+'</div>').join('')+'</details>'+actions(plan,i,'program')+'</section>';
 }
 // Serialize commits across same-origin tabs, then compare the profile on disk.
 // Never hold the write lock while the user is editing a draft.
@@ -394,7 +395,7 @@ function writeLocked(box,owner,fn){
  if(!navigator.locks)return alert(messages.lock);
  box.dataset.pending='true';
  navigator.locks.request(profileKey+'-manual-write',()=>{
-  if(box.open)guard(()=>{check(owner);fn()});
+  if(box.open)return guard(()=>{check(owner);return fn()});
  }).catch(()=>alert(messages.lock)).finally(()=>delete box.dataset.pending);
 }
 // An active manual program has a single reader. Web Locks are released by
@@ -436,6 +437,14 @@ function installCalendarStyles(){
  #creations #weeks fieldset{margin:12px 0;padding:10px;border:1px solid #87a89b66;border-radius:16px}
  #creations #weeks legend{padding:0 6px;font-weight:600}
  #creations [role=alert]{border-inline-start:3px solid #cf9247;padding-inline-start:8px}
+ #creations .collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center}
+ #creations .collection label{display:flex;align-items:center;gap:6px;margin:6px 0}
+ #creations .collection input[type=checkbox]{margin:0;min-height:0}
+ #creations .collection select{width:100%}
+ #creations [data-creation]{padding:14px;border:1px solid #87a89b66;border-radius:16px;margin-block:12px}
+ #creations details{padding-block:10px}
+ #creations summary{cursor:pointer;font-weight:600}
+ #creations ol{padding-inline-start:20px}
  #creations [data-creation][hidden]{display:none}
  #creations [data-week] h3{margin-top:0}
  #creations #weeks select{min-width:0;width:100%}
@@ -452,12 +461,27 @@ function open(){guard(()=>{
  const owner=profiles.current;
  check(owner);
  const cat=catalogue();let db=library(owner,d);
- let registry=db.read(),draft,id,venue,pending;
+ let registry=db.read(),draft,id,venue,pending,received=false;
+ const defaults={libraryQuery:'',libraryType:'',libraryPlace:'',librarySort:'',onlyFavorites:false,onlyReceived:false};
+ const filters={...defaults};
+ let scroll=0;
  const box=document.createElement('dialog');
  box.id='creations';
  document.body.append(box);
  const marker=crypto.randomUUID();
- const back=()=>{if(box.open)box.close()};
+ const back=()=>{
+  if(!box.open)return;
+  if(box.querySelector('#libraryQuery'))return box.close();
+  history.pushState({creations:marker},'');
+  returnEditor();
+ };
+ function returnEditor(){
+  if(editing?.slot)return drawPlan(editing.scroll);
+  list();
+ }
+ box.oncancel=e=>{
+  if(!box.querySelector('#libraryQuery')){e.preventDefault();returnEditor()}
+ };
  box.onclose=()=>{
   window.removeEventListener('popstate',back);
   box.remove();
@@ -471,7 +495,7 @@ function open(){guard(()=>{
   '<option '+(place===k?'selected ':'')+'value="'+esc(k)+'">'+esc(k)+'</option>').join('');
  const newSlot=(m=registry.models[0],day=0)=>({model:m?structuredClone(m):null,place:m?.venueRef||d.gym||strideHome,day,minutes:30});
  const newWeek=()=>({phase:'Base',slots:[newSlot()]});
- function planEditor(plan){
+ function planEditor(plan,source){
   const calendar=plan?.schedule;
   const count=plan?.weeks.flat().length||0;
   const next=plan&&nextSlot(plan);
@@ -483,7 +507,7 @@ function open(){guard(()=>{
     slots:week.map((key,i)=>({...newSlot(plan.registry.models.find(m=>m.id===key),i),
       day:calendar?.weeks[w].slots[i].day??i,minutes:calendar?.weeks[w].slots[i].minutes??30,
       locked:position<completed,finished:position++<(next?.slot??count)}))
-   })):[newWeek()]};
+   })):[{phase:'Base',slots:[newSlot(source)]}]};
   drawPlan();
  }
  function phasePanel(weeks){
@@ -537,7 +561,7 @@ function open(){guard(()=>{
   const m=s.model,date=day=>validDate(planner.start)?dateAt(planner.start,w*7+day):'Jour '+(day+1);
   if(s.locked)return '<p>'+(s.finished?'✓ ':'Interrompue · ')+date(s.day)+' · '+esc(m.draft.title)+' · '+esc(s.place)+' · '+s.minutes+' min</p>';
   const sameSnapshot=x=>x.id===m?.id&&x.venueRef===m.venueRef&&JSON.stringify(m.draft)===JSON.stringify(x.draft);
-  const items=registry.models.map((x,j)=>'<option value="'+j+'" '+(sameSnapshot(x)?'selected':'')+'>'+esc(x.draft.title)+' · '+esc(x.venueRef)+'</option>').join('');
+  const items=registry.models.map((x,j)=>'<option value="'+j+'" '+(sameSnapshot(x)?'selected':'')+'>'+esc(x.draft.title)+' · '+esc(x.venueRef)+' · nº '+(j+1)+'</option>').join('');
   const privateSlot=!registry.models.some(sameSnapshot);
   const problem=m&&atVenue(s.place,()=>m.draft.exercises.some(x=>!compatible(x)));
   return '<fieldset data-slot="'+i+'" style="min-width:0"><legend>Séance '+(i+1)+'</legend>'+
@@ -628,7 +652,7 @@ function open(){guard(()=>{
     return m.id;
    });
   });
-  const updated={id:prior?.id||uid(),version,name:p.name.trim(),weeks,schedule,
+  const updated={...prior?.received?{received:true}:{},id:prior?.id||uid(),version,name:p.name.trim(),weeks,schedule,
    registry:{version:1,owner,revision:version,models:[...models.values()]}};
   const plans=structuredClone(d.manualPlans||[]);
   if(prior){
@@ -645,7 +669,7 @@ function open(){guard(()=>{
    plans[index]=updated;
   }else plans.push(updated);
   validatePlans(plans,owner);
-  persist({...d,manualPlans:plans});db=library(owner,d);list();box.scrollTop=0;
+  persist({...d,manualPlans:plans});db=library(owner,d);list(!prior);
  }
  function temporary(plan){
   const step=nextSlot(plan);
@@ -689,41 +713,129 @@ function open(){guard(()=>{
   if(context?.manualPlanId)return ownReader(owner,run);
   run();
  }
+ function protectedPlan(plan){
+  return d.active?.manualPlanId===plan.id||d.history.some(h=>h.manualPlanId===plan.id);
+ }
+ function structure(m){
+  const draft=m.draft;
+  return '<details><summary>Structure · '+(draft.rounds??1)+' tour(s)</summary><ol>'+
+   draft.exercises.map(x=>{
+    const dose=s=>(x.mode==='timed'?s.seconds+' s':s.reps+' rép.'+(s.kg!=null?' à '+s.kg+' kg':''))+' · repos '+s.rest+' s';
+    const sets=x.series.map(dose);
+    return '<li><b>'+esc(cat[x.exercise]?.title||x.exercise)+'</b><br>'+
+     (new Set(sets).size===1?sets.length+' × '+sets[0]:sets.join('<br>'))+
+     '<br>Après le mouvement · '+x.restAfter+' s</li>';
+   }).join('')+'</ol></details>';
+ }
  function actions(item,i,type){
   const favorite=d.manualFavorites?.includes(item.id);
-  return '<button data-op="favorite" data-type="'+type+'" data-i="'+i+'" aria-pressed="'+!!favorite+'">'+
+  const target=' data-type="'+type+'" data-i="'+i+'"';
+  return '<div class="collection"><button data-op="favorite"'+target+' aria-pressed="'+!!favorite+'">'+
    (favorite?'★ Retirer des favoris':'☆ Favori')+'</button>'+
-   '<button data-op="duplicate" data-type="'+type+'" data-i="'+i+'">Dupliquer</button>'+
-   '<button data-op="copy" data-type="'+type+'" data-i="'+i+'">Exporter une copie sans charges</button>';
+   '<button data-op="duplicate"'+target+'>Dupliquer</button></div>'+
+   '<button data-op="copy"'+target+'>Exporter une copie sans charges</button>'+
+   (type==='program'&&protectedPlan(item)?'<small>Programme démarré · suppression verrouillée</small>':
+    '<button data-op="erase"'+target+'>Supprimer</button>');
  }
- function filterList(){
-  const query=norm(box.querySelector('#libraryQuery').value);
-  const only=box.querySelector('#onlyFavorites').checked;
-  let visible=0;
-  for(const card of box.querySelectorAll('[data-creation]')){
-   card.hidden=!norm(card.innerText||card.textContent).includes(query)||
-    (only&&!d.manualFavorites?.includes(card.dataset.creation));
-   if(!card.hidden)visible++;
+ function erase(type,i){
+  const program=type==='program',item=program?d.manualPlans[i]:registry.models[i];
+  if(program&&protectedPlan(item))fail('protected');
+  if(!confirm('Supprimer « '+(program?item.name:item.draft.title)+' » de Mes créations ? Les autres programmes et le Journal seront conservés.'))return;
+  check(owner);
+  if(JSON.stringify(db.read())!==JSON.stringify(registry))fail('conflict');
+  const next={...d,manualFavorites:(d.manualFavorites||[]).filter(k=>k!==item.id)};
+  if(program)next.manualPlans=d.manualPlans.filter(p=>p.id!==item.id);
+  else{
+   // Use the portable registry as authority so removal and unfavorite commit together.
+   const value={...registry,revision:registry.revision+1,models:registry.models.filter(m=>m.id!==item.id)};
+   next.manualLibrary=db.decode(JSON.stringify(value));
   }
-  box.querySelector('#emptyLibrary').hidden=visible>0;
+  const migrate=!program&&!d.manualLibrary;
+  persist(next);
+  // Only retire the superseded sidecar after the full profile commit succeeds.
+  if(migrate){
+   try{localStorage.removeItem(db.key)}
+   catch{alert('Suppression enregistrée. Une ancienne copie locale reste dans le stockage du navigateur.')}
+  }
+  db=library(owner,d);registry=db.read();list();
  }
  function duplicatePlan(plan){
-  const copy=structuredClone(plan);
-  copy.id=crypto.randomUUID();delete copy.versions;copy.version=1;copy.registry.revision=1;copy.name=('Copie · '+plan.name).slice(0,80);
+  const copy=structuredClone(plan),keys=new Map();
+  copy.id=uid();delete copy.versions;delete copy.received;
+  copy.version=1;copy.registry.revision=1;copy.name=('Copie · '+plan.name).slice(0,80);
+  for(const m of copy.registry.models){
+   keys.set(m.id,uid());m.id=keys.get(m.id);
+   for(const x of m.draft.exercises)x.occurrence=uid();
+  }
+  copy.weeks=copy.weeks.map(week=>week.map(k=>keys.get(k)));
   const plans=[...structuredClone(d.manualPlans||[]),copy];
-  validatePlans(plans,owner);persist({...d,manualPlans:plans});db=library(owner,d);list();
+  validatePlans(plans,owner);persist({...d,manualPlans:plans});db=library(owner,d);list(true);
  }
- function list(){
-  draft=null;planner=null;editing=null;
-  box.innerHTML='<h2>Mes créations</h2><p>'+esc(d.gym)+' · Sur cet appareil</p><button class="primary" data-op="new">Créer une séance</button>'+
-   '<button data-op="plan">Créer un programme</button>'+(!registry.models.length?'<p>Crée ta première séance ici ou directement dans un programme.</p>':'')+
+ // Search only business fields. Positions remain the source indices after sorting.
+ let entries=[];
+ function indexEntry(item,i,program){
+  const models=program?item.registry.models:[item],name=program?item.name:item.draft.title;
+  const places=models.map(m=>m.venueRef===strideHome?'home':'gym');
+  const text=norm([name,item.schedule?.goal,...(item.schedule?.weeks||[]).map(w=>w.phase),
+   ...models.flatMap(m=>[m.draft.title,m.venueRef,...m.draft.exercises.map(x=>cat[x.exercise]?.title||x.exercise)])].join(' '));
+  return {item,i,name,places,text,type:program?'program':'session'};
+ }
+ function filterList(){
+  const {libraryQuery,libraryType,libraryPlace,librarySort,onlyFavorites,onlyReceived}=filters;
+  const words=norm(libraryQuery).split(/\s+/);
+  const result=entries.filter(({item,type,places,text})=>
+   (!libraryType||type===libraryType)&&(!libraryPlace||places.includes(libraryPlace))&&
+   (!onlyReceived||item.received)&&(!onlyFavorites||d.manualFavorites?.includes(item.id))&&words.every(w=>text.includes(w)));
+  const collator=new Intl.Collator('fr',{numeric:true,sensitivity:'base'});
+  if(librarySort)result.sort((a,b)=>collator.compare(a.name,b.name)*(librarySort==='az'?1:-1));
+  box.querySelector('#results').innerHTML=result.map(({item:m,i,type})=>{
+   const label=(m.received?'Copie reçue · fichier local · ':'')+(type==='session'?'Séance':'Programme')+' nº '+(i+1);
+   if(type==='program')return planCard(m,i,actions,structure,label);
+   return '<section data-creation="'+m.id+'"><small>'+label+'</small><h3>'+esc(m.draft.title)+'</h3><p>'+esc(m.venueRef)+' · '+m.draft.exercises.length+' exercice(s)</p>'+
+    structure(m)+'<div class="collection"><button data-op="edit" data-i="'+i+'">Modifier</button><button data-op="start" data-i="'+i+'">Lancer</button></div><button data-op="reuse" data-i="'+i+'">Créer un programme avec cette séance</button>'+actions(m,i,type)+'</section>';
+  }).join('');
+  box.querySelector('#emptyLibrary').textContent=!entries.length?'Bibliothèque vide. Crée une séance ou importe une copie.':
+    result.length?result.length+' sur '+entries.length+' créations':'Aucun résultat. Essaie un autre filtre.';
+  box.querySelector('[data-op=clear]').hidden=!Object.values(filters).some(Boolean);
+ }
+ function list(reset=false){
+  draft=null;planner=null;editing=null;pending=null;received=false;
+  if(reset){Object.assign(filters,defaults);scroll=0}
+  entries=[...(d.manualPlans||[]).map((m,i)=>indexEntry(m,i,true)),...registry.models.map((m,i)=>indexEntry(m,i,false))];
+  box.innerHTML='<h2>Mes créations</h2><p>'+esc(d.gym)+' · Sur cet appareil</p><div class="collection"><button class="primary" data-op="new">Créer une séance</button>'+
+   '<button data-op="plan">Créer un programme</button></div>'+
    '<input hidden type="file" id="copyFile" accept=".json,application/json"><button data-op="import">Importer une copie</button>'+
-   '<input type="search" id="libraryQuery" placeholder="Rechercher dans mes créations">'+
+   '<input type="search" id="libraryQuery" aria-label="Recherche" placeholder="Titre, exercice, lieu, phase…">'+
+   '<div class="collection"><select id="libraryType" aria-label="Type"><option value="">Tous les types</option><option value="session">Mes séances</option><option value="program">Mes programmes</option></select>'+
+   '<select id="libraryPlace" aria-label="Lieu"><option value="">Tous les lieux</option><option value="home">Maison</option><option value="gym">Salle</option></select>'+
    '<label><input type="checkbox" id="onlyFavorites" style="width:auto"> Mes favoris</label>'+
-   '<p id="emptyLibrary" hidden>Aucune création trouvée.</p>'+plansMarkup(actions)+
-   registry.models.map((m,i)=>'<section data-creation="'+m.id+'"><h3>'+esc(m.draft.title)+'</h3><p>'+esc(m.venueRef)+' · '+m.draft.exercises.length+' exercice(s)</p>'+
-   '<button data-op="edit" data-i="'+i+'">Modifier</button><button data-op="start" data-i="'+i+'">Lancer</button>'+actions(m,i,'session')+'</section>').join('')+
-   '<button data-op="close">Retour aux objectifs</button>';
+   '<label><input type="checkbox" id="onlyReceived" style="width:auto"> Copies reçues</label>'+
+   '<select id="librarySort" aria-label="Tri"><option value="">Par type</option><option value="az">Titre A → Z</option><option value="za">Titre Z → A</option></select>'+
+   '<button data-op="clear">Réinitialiser les filtres</button></div><p role="status" id="emptyLibrary"></p><div id="results"></div>'+
+   '<details><summary>Sauvegarde privée</summary><p>Profil complet avec charges, santé et Journal. Garde ce fichier privé. Les verrous sont à recréer. La restauration ajoute des profils distincts.</p>'+
+   '<button data-op="private-save">Sauvegarder mon profil</button><input hidden type="file" id="privateFile" accept=".json,application/json">'+
+   '<button data-op="private-load">Restaurer dans un nouveau profil</button></details><button data-op="close">Retour aux objectifs</button>';
+  for(const [key,value] of Object.entries(filters))box.querySelector('#'+key)[typeof value==='boolean'?'checked':'value']=value;
+  filterList();box.scrollTop=scroll;
+ }
+ async function restorePrivate(input){
+  const file=input.files?.[0];input.value='';
+  if(!file)return;
+  let payload;
+  try{
+   const x=JSON.parse(await file.text());
+   if(x.kind===strideAllBackupKind)payload=x;
+   else if(strideBackupKindAllowed(x.kind))payload={version:1,items:[{name:'Copie locale · '+(x.data?.name||'Profil').slice(0,60),data:x.data}]};
+   else throw Error();
+  }catch{return alert('Sauvegarde incompatible. Aucun profil ajouté.')}
+  if(!input.isConnected)return;
+  writeLocked(box,owner,async()=>{
+   try{
+    const before=profiles;
+    await strideRestoreAll(payload);
+    if(before!==profiles){box.close();alert('Restauration terminée. Choisis le profil ajouté.')}
+   }catch(e){alert(e.name==='QuotaExceededError'?messages.quota:'Sauvegarde incompatible. Aucun profil ajouté.')}
+  });
  }
  function options(){
   box.querySelector('[aria-label=Catalogue]').innerHTML=atVenue(venue,()=>findExercises(cat,k=>eligible(k)?'confirmed':'absent',{text:box.querySelector('#lookup').value}))
@@ -754,6 +866,7 @@ function open(){guard(()=>{
   if(planner&&!editing&&(['model','place'].includes(t.dataset.plan)||t.id==='planStart')){
    scheduleInput(t);return drawPlan(box.scrollTop);
   }
+  if(t.id==='privateFile')return restorePrivate(t);
   if(e.target.id!=='copyFile')return;
   const file=e.target.files?.[0];
   e.target.value='';
@@ -771,7 +884,7 @@ function open(){guard(()=>{
    if(!inbound.weeks.length){
     const model=inbound.sessions[0];
     if(d.gym!==model.venueRef)fail('venue');
-    id=model.id;draft=model.draft;venue=d.gym;
+    received=true;id=model.id;draft=model.draft;venue=d.gym;
     edit();
     box.querySelector('h2').insertAdjacentHTML('afterend','<p>Copie sans charges. Vérifie tes valeurs avant d’enregistrer.</p>');
     return;
@@ -799,14 +912,17 @@ function open(){guard(()=>{
    // another venue in a temporary view, without saving or changing settings.
    atVenue(m.venueRef,()=>inspect(copy,m.id));
   }
-  const plan={name,id:crypto.randomUUID(),weeks:pending.weeks,registry:copy};
+  const plan={name,received:true,id:crypto.randomUUID(),weeks:pending.weeks,registry:copy};
   const plans=[...structuredClone(d.manualPlans||[]),plan];
-  validatePlans(plans,owner);persist({...d,manualPlans:plans});db=library(owner,d);list();
+  validatePlans(plans,owner);persist({...d,manualPlans:plans});db=library(owner,d);list(true);
  }
  box.oninput=e=>{
   const t=e.target;
   if(planner&&!editing)return scheduleInput(t);
-  if(t.id==='libraryQuery'||t.id==='onlyFavorites')return filterList();
+  if(Object.hasOwn(filters,t.id)){
+   filters[t.id]=t.type==='checkbox'?t.checked:t.value;
+   return filterList();
+  }
   if(t.id==='lookup')return options();
   if(t.id==='rounds')draft.rounds=t.valueAsNumber;
   if(t.id==='manualName')draft.title=t.value;
@@ -825,22 +941,34 @@ function open(){guard(()=>{
    if(editing)return submitSlot();
    if(venue!==d.gym)fail('venue');
    inspect({owner,revision:1,version:1,models:[{id,draft,venueRef:venue}]},id);
-   registry=db.save({id,venueRef:venue,draft,expectedRevision:registry.revision});
-   list();
+   const created=!registry.models.some(m=>m.id===id);
+   registry=db.save({id,venueRef:venue,draft,received,expectedRevision:registry.revision});
+   list(created);
   });
  };
  box.onclick=e=>{
   const t=e.target.closest('[data-op]');
   if(!t||!box.contains(t)||e.detail>1||box.dataset.pending)return;
   const run=()=>{if(box.contains(t))action(t)};
-  if(['save-plan','continue','start','favorite','accept-copy','duplicate'].includes(t.dataset.op))return writeLocked(box,owner,run);
+  if(box.querySelector('#libraryQuery'))scroll=box.scrollTop;
+  if(['erase','save-plan','continue','start','favorite','accept-copy','duplicate'].includes(t.dataset.op))return writeLocked(box,owner,run);
   guard(run);
  };
  function action(t){
   const op=t.dataset.op,i=Number(t.closest('[data-i]')?.dataset.i),m=registry.models[i];
   if(op==='close')return box.close();
-  if(op==='back')return editing?.slot?drawPlan(editing.scroll):list();
+  if(op==='back')return returnEditor();
+  if(op==='clear')return list(true);
   check(owner);
+  if(box.querySelector('#libraryQuery')&&JSON.stringify(db.read())!==JSON.stringify(registry))fail('conflict');
+  if(op==='erase')return erase(t.dataset.type,i);
+  if(op==='private-save'){
+   // The existing collection envelope can be restored directly at first launch.
+   const {name,avatar}=profiles.items[owner];
+   const item={id:owner,name,avatar,data:snapshot(owner,d)};
+   return strideDownloadBackup({kind:strideAllBackupKind,version:1,items:[item]},'bibliotheque-privee');
+  }
+  if(op==='private-load')return box.querySelector('#privateFile').click();
   if(op==='import')return box.querySelector('#copyFile').click();
   if(op==='copy')return exportCopy(t.dataset.type==='program'?d.manualPlans[i]:m,t.dataset.type);
   if(op==='accept-copy')return acceptCopy();
@@ -850,9 +978,7 @@ function open(){guard(()=>{
     const favorites=new Set(d.manualFavorites||[]);
     if(!favorites.delete(item.id))favorites.add(item.id);
     persist({...d,manualFavorites:[...favorites]});db=library(owner,d);
-    const query=box.querySelector('#libraryQuery').value,only=box.querySelector('#onlyFavorites').checked;
-    list();box.querySelector('#libraryQuery').value=query;box.querySelector('#onlyFavorites').checked=only;
-    return filterList();
+    return list();
    }
    if(program)return duplicatePlan(item);
    venue=d.gym;
@@ -862,6 +988,7 @@ function open(){guard(()=>{
    for(const x of draft.exercises)x.occurrence=crypto.randomUUID();
    return edit();
   }
+  if(op==='reuse')return planEditor(null,m);
   if(op==='plan')return planEditor();
   if(op==='edit-plan')return planEditor(d.manualPlans[i]);
   if(op==='temporary')return temporary(d.manualPlans[i]);
@@ -1109,6 +1236,9 @@ function rebind(data,owner){
  if(data.manualPlans)validatePlans(data.manualPlans,owner);
  if(data.manualLibrary){
   data.manualLibrary=library(owner,data).decode(JSON.stringify({...data.manualLibrary,owner}));
+  // Favorites refer to top-level creation IDs. Private program slots may repeat.
+  const programs=new Set(data.manualPlans?.map(p=>p.id));
+  if(data.manualLibrary.models.some(m=>programs.has(m.id)))fail('invalid');
  }
  for(const a of [...data.history,data.active].filter(x=>x?.manualModelId)){
   if(a.programId!==null||a.sessionKind!=='manual'||!Array.isArray(a.plan)||!a.manualRules||

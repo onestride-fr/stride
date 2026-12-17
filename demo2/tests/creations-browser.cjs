@@ -68,7 +68,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert.equal(await ev('JSON.stringify(d.program)'),program);
  assert.deepEqual(await ev('[d.active,d.history.length,d.history[0].sessionKind,d.history[0].logs[0].kg,d.history[0].logs[0].reps]'),[null,1,'manual',12.5,7]);
  await ev("switchProfile('qb')");await open();assert.equal(await p.locator('#creations section').count(),0);
- await click('Créer une séance');await p.goBack();await p.waitForSelector('#creations',{state:'detached'});
+ await click('Créer une séance');await p.goBack();await p.waitForSelector('#libraryQuery');await p.goBack();await p.waitForSelector('#creations',{state:'detached'});
  assert.equal(await ev("localStorage.getItem('onestride.manual.templates.v1:qb')"),null);
  await ev("d.gym='Maison';d.strideHomeGear={items:['mat'],custom:[]};save()");
  await click('Mes créations · Créer une séance');await click('Créer une séance');
