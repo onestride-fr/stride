@@ -1,0 +1,39 @@
+name: CH15 r266 hamstring role coverage
+on:
+  push:
+    branches: [qa/ch15-hamstring-role-fallback-r266]
+    paths: ['.github/workflows/qa-ch15-hamstring-role-fallback-r266.yml','ops/qa/ch15-hamstring-role-fallback-r266/**.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [gap-known2,gap-known3,gap-known4,gap-restore,gap-presumed,gap-absent-kb,gap-restricted,gap-unproved]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          test "$(git hash-object demo2/index.html)" = 958f1cee5704c347086fcbf4c4f12b98d49aced3
+          mkdir -p /tmp/ham-r266
+          cp -a demo2 /tmp/ham-r266/candidate
+          D=ops/qa/ch15-hamstring-role-fallback-r266
+          python3 "$D/delta.py" /tmp/ham-r266/candidate/index.html
+          git hash-object /tmp/ham-r266/candidate/index.html; sha256sum /tmp/ham-r266/candidate/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs" /tmp/ham-r266/candidate; done
+          python3 -m venv /tmp/qa
+          /tmp/qa/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for arm in before after; do
+            dir=demo2; test "$arm" != after || dir=/tmp/ham-r266/candidate
+            /tmp/qa/bin/python "$D/native.py" "$dir" "$CASE" 2 > "/tmp/$arm.jsonl" || { tail -c 12000 "/tmp/$arm.jsonl"; exit 1; }
+          done
+          python3 "$D/compare.py" "$CASE"
