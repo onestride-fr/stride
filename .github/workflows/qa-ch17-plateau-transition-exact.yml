@@ -1,0 +1,38 @@
+name: Coach 17 · review and recent progression PWA · QA
+on:
+  push:
+    branches: [qa/ch17-plateau-exact-pwa-r265]
+    paths:
+      - '.github/workflows/qa-ch17-plateau-transition-exact.yml'
+      - 'ops/qa/ch17-plateau-exact-pwa-r265/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          export STOCK_DIR=/tmp/ch17-unified/stock/demo2
+          PRIOR=/tmp/ch17-compose-q/joint
+          CANDIDATE=/tmp/ch17-compose-q/plateau-exact
+          BENCH=ops/qa/ch17-plateau-exact-pwa-r265
+          cp -a "$PRIOR" "$CANDIDATE"
+          python3 ops/qa/ch17-cycle-reviewed-plateau-r265/stage-plateau.py "$CANDIDATE/index.html"
+          test "$(sha256sum "$CANDIDATE/index.html" | cut -d' ' -f1)" = c130dd2c2186d6229194b3a2f830bab3979ed8499dcd12f824c1e4cbeac9c382
+          python3 "$BENCH/compare.py" "$PRIOR" "$CANDIDATE"
+          sha256sum "$STOCK_DIR"/{index.html,sw.js} "$CANDIDATE"/{index.html,sw.js}
+          python3 -m venv /tmp/ch17-compose-q/playwright
+          /tmp/ch17-compose-q/playwright/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          SECONDARY=chest EXPECT_ADVICE=no timeout -k 10s 10m /tmp/ch17-compose-q/playwright/bin/python -u "$BENCH/longitudinal-transition.py" "$CANDIDATE" fat 1 8 press switch regular | tee /tmp/ch17-plateau-exact-pwa.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch17-plateau-exact-pwa
+          path: /tmp/ch17-plateau-exact-pwa.jsonl
