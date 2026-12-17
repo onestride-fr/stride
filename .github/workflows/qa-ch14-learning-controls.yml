@@ -43,12 +43,17 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           for root in "$A" "$C"; do .venv/bin/python /tmp/continued.py "$root" pref-controls 4 "$LEVEL" new glutes 4 50 | tee "$root.out"; done
           python3 - "$A.out" "$C.out" <<'PY'
-          import sys,json
+          import sys,json,os
           def last(path):return [json.loads(x) for x in open(path) if x.startswith('{')][-1]['native']
           a,b=map(last,sys.argv[1:]); assert len(a)==len(b)==16
           assert all(row['preference']=='two' for row in a+b)
           assert a[:8]==b[:8] and a[12:]==b[12:]
           assert 'press' not in a[13]['technique'] and 'press' not in b[13]['technique']
-          assert any(v[0]=='press' and v[2]=='8–10' for v in b[9]['dose'])
+          if os.environ['LEVEL']=='regular':
+              assert any(v[0]=='press' and v[2]=='8–10' for v in b[9]['dose'])
+          else:
+              # Advanced split has two valid planned Press exposures already in week 1.
+              assert all(any(v[0]=='press' and v[2]=='8–10' for v in b[i]['dose']) for i in (1,3))
+              assert 'press' not in b[5]['technique'] and a==b
           print('2 x 16, préférence « deux » conservée et changement volontaire de profil sans réécriture')
           PY
