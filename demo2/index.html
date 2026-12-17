@@ -6688,7 +6688,7 @@ function strideParcoursWeekRows(p,a,h,w){
   entries.set(i,action?'<button type="button"'+attr+' onclick="'+action+'">'+row+'</button>':'<div'+attr+'>'+row+'</div>');
  }
  if(!agenda.dated)return '<p class="os-ag-undated">Jours non renseignés · séances dans l’ordre du programme</p>'+([...entries.values()].join('')||'<p>Aucune séance prévue cette semaine.</p>');
- return agenda.slots.map(({name,day,slot})=>'<div class="os-ag-day'+(slot===null?' os-ag-rest':'')+'" data-par-day="'+day+'"><span class="os-ag-name">'+name+'</span>'+
+ return agenda.slots.map(({name,day,slot})=>'<div class="os-ag-day'+(slot===null?' os-ag-rest':'')+'" data-par-day="'+day+'"><span class="os-ag-name" aria-label="'+name+'"><span class="os-ag-long-day">'+name+'</span><span class="os-ag-short-day">'+name.slice(0,3)+'.</span></span>'+
  (slot===null?'<span class="os-ag-rest-label">Repos</span>':entries.get(slot))+'</div>').join('');
 }
 function strideParcoursSchedule(p,a,h,w){
