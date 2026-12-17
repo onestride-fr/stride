@@ -25,6 +25,8 @@ with sync_playwright() as pw:
    p.screenshot(path=f'screens/{w}-{n}-future.png')
    box=p.locator('.os-par').evaluate("""e=>({w:e.scrollWidth,cw:e.clientWidth,bottom:e.getBoundingClientRect().bottom,nav:document.querySelector('body > nav').getBoundingClientRect().top,rows:[...e.querySelectorAll('.os-ag-day')].map(r=>r.getBoundingClientRect().bottom)})""")
    print('LAYOUT',w,h,n,box,flush=True)
+   if box['w']>box['cw']+1:
+    print('OVERFLOW',p.locator('.os-par').evaluate("""e=>[...e.querySelectorAll('*')].filter(x=>!x.closest('.os-par-rail')&&x.getBoundingClientRect().right>e.getBoundingClientRect().right+.5).map(x=>[x.tagName,x.className,x.getBoundingClientRect().right])"""),flush=True)
    assert box['w']<=box['cw']+1 and max(box['rows'])<=box['nav']+1,box
    p.locator('[data-par-week="0"]').tap();row=p.locator('[data-par-record="0"]');row.tap()
    expect(p.locator('#sessionpage')).to_be_visible()
