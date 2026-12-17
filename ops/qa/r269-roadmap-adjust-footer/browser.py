@@ -27,12 +27,14 @@ with sync_playwright() as w:
    dlg=a.locator('#strideProgramRoadmap[open]')
    row=dlg.get_by_role('button',name='Ajuster mon programme',exact=True)
    row.wait_for()
+   a.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
    fit=row.evaluate("""n=>{
     const r=n.getBoundingClientRect(),card=n.closest('.os-rm-hero'),c=card.getBoundingClientRect(),s=getComputedStyle(n);
     return {height:r.height,full:Math.abs(r.width-c.width),bottom:Math.abs(r.bottom-c.bottom),
       visible:r.top>=0&&r.bottom<=innerHeight+1,color:s.color,border:s.borderTopWidth,
       svg:!!n.querySelector('svg'),chevron:n.textContent.trim()!=='Ajuster mon programme',
-      cardScroll:card.scrollHeight-card.clientHeight}
+      cardScroll:card.scrollHeight-card.clientHeight,cardHeight:c.height,
+      children:[...card.children].filter(x=>!x.hidden).map(x=>[x.className,x.offsetHeight,x.getBoundingClientRect().bottom])}
    }""")
    print(theme,width,height,fit,flush=True)
    assert fit['height']>=44 and fit['full']<=3 and fit['bottom']<=3 and fit['visible'] and fit['svg'] and fit['border']=='1px' and not fit['chevron'] and fit['cardScroll']<=1
