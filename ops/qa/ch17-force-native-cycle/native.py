@@ -175,6 +175,22 @@ try:
   for i in range(weeks*4):
    day=(i//4)*7+[0,1,3,5][i%4]+(17 if pause_at is not None else 0)
    date(page,day)
+   if trial=='adapter' and i in (16,20,24):
+    trace=page.evaluate("""()=>{
+     const raw=forcePilot, tried=[];let marker;
+     window.forcePilot={...raw,decideFromHistory(input){
+      const result=raw.decideFromHistory(input), evidence=raw.historyEvidence(input);
+      tried.push({key:input.stationKey,slot:input.plan.slot,proof:evidence,result});return result;
+     },followsRotation(input){const value=raw.followsRotation(input);tried.push({rotation:value});return value}};
+     try{
+      const p=d.program,now=Date.now(), spec=strideRouteProgramAt(p,p.completed,90);
+      marker={current:spec.kind,roles:Object.fromEntries(['press','row','lat'].map(k=>[k,spec.details[k]])),pilot:window.__strideForcePilot,
+       guards:{fatigue:hardFatigue(now),readiness:readinessState(now).factor,external:externalExposure(now).muscles.size,
+        health:strideRecentHealthSignal(now),coach:d.coachScreen,level:d.level,event:eventContext(p,now).stage}};
+     }finally{window.forcePilot=raw;}
+     return {marker,tried};
+    }""")
+    print('NATIVE_GATE',i,json.dumps(trace,ensure_ascii=False),flush=True)
    seen=planned(page,i)
    roles={k:[v.get('strideForceRole'),v['reps']] for k,v in seen['details'].items() if v.get('strideForceRole')}
    before=history(page);loaded=batch(page)
