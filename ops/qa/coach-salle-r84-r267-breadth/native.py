@@ -53,7 +53,7 @@ with sync_playwright() as w:
      p.evaluate('strideUpdateCardioAction()');p.locator('#strideCardioAction').click()
     else:
      if p.locator('#kg').count():p.locator('#kg').fill('10')
-     p.locator('#reps').fill('10');p.locator('#strideWorkSetAction').click()
+     p.locator('#reps').fill('10');p.locator('#strideWorkSetAction,button[onclick="log()"]').first.click()
    assert p.evaluate('d.active.i>=d.active.plan.length')
    old=p.evaluate('JSON.stringify(d.history)')
    p.locator('button[onclick="finish()"]').click()
@@ -63,6 +63,5 @@ with sync_playwright() as w:
    assert p.evaluate("h=>JSON.stringify(d.history.slice(0,-1))===h",old)
    assert p.evaluate("i=>d.program.completed===i&&d.history.length===i",baseline)
    print(json.dumps({'focus':focus,'mixed':mixed,'slot':i+1,'actual':initial,'journal':p.evaluate('d.history.at(-1)')},ensure_ascii=False),flush=True)
-  b.close() if False else None
  b.close()
 srv.shutdown()
