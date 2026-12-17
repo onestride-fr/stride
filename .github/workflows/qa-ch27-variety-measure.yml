@@ -1,0 +1,33 @@
+name: QA CH27 paired sports quality and variety
+on:
+  push:
+    branches: [coach/qa-ch27-variety-measure-r265]
+    paths: ['ops/qa/ch27-variety-measure/**', '.github/workflows/qa-ch27-variety-measure.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          bash ops/qa/ch15-release-index-r265/prepare.sh
+          S=/tmp/ch27-stock
+          C=/tmp/ch15-release
+          test "$(git hash-object "$C/index.html")" = 6192f148f4a65776516cc2a5c566c8ebf9f20591
+          test "$(git hash-object "$C/coach-salle-exercise-variation.js")" = 81c080b893d45f59c0559feb9769d03e8d36cd29
+          mkdir "$S"
+          git archive e6a379c4593c5d20365b9171e067dd21e4151b86 demo2 | tar -x -C "$S"
+          test "$(git hash-object "$S/demo2/index.html")" = c0946665f3904760cc4aaa23e335083954ecc64b
+          python3 ops/build-stride-demo-catalogue.py "$S/demo2"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          Q=ops/qa/ch27-variety-measure
+          .venv/bin/python "$Q/native.py" "$S/demo2" stock /tmp/ch27-stock.json
+          .venv/bin/python "$Q/native.py" "$C" candidate /tmp/ch27-candidate.json
+          python3 "$Q/compare.py" /tmp/ch27-stock.json /tmp/ch27-candidate.json
