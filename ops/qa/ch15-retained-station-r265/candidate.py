@@ -56,6 +56,7 @@ replace(""" if(next.length!==expected.length)return null;
     held.minutes!==strideSeriesMinutes(held.sets,held.rest,held.reps)||
     held.minutes>current.minutes)return null;
  return expected.map(r=>r.k==='cablepress'?{...r,sets:held.sets,minutes:held.minutes}:r);""")
+replace("Elle est confirmée ici ; même dose, sans reprendre la charge d’une autre machine.","Elle est confirmée ici. La dose suit tes passages sur ce poste, sans reprendre la charge d’une autre machine.")
 replace("""  strideLowerRows=localCable;
   warnings.push('Tu as déjà pratiqué la poussée double poulie dans ce lieu.""","""  strideLowerRows=localCable;
   pool=pool.map(k=>k==='press'?'cablepress':k);
