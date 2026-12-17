@@ -15,5 +15,8 @@ Source `aa755d1f867e1552e5397082cbdd9b6f91a4ae11:demo2/index.html` (blob `c09466
 ## Ouvrir sans publier
 Au checkout de la branche QA, depuis la racine `python3 -m http.server 8156 --bind 127.0.0.1`. Ouvrir `http://127.0.0.1:8156/ops/qa/ux-parcours-programme-maquette-r265/index.html`. Accueil est le premier écran ; changer scénario puis thème pour jouer la recette. Aucun compte, accès internet applicatif, sauvegarde, ou changement de release requis.
 
-## Recette
-Code et banc avant ce dossier : [`74e64312`](https://github.com/onestride-fr/stride/commit/74e64312e8419d5a610a71a9c25e0ae891a0ae9a). [Recette Chromium](https://github.com/onestride-fr/stride/actions/runs/50107911686). Le premier lancement sur ubuntu-latest s'est arrêté avant le navigateur (runner Ubuntu 26.04 non compatible avec la version Playwright épinglée) ; runner Ubuntu 24.04 désormais explicite. Aucun déploiement ni fusion.
+## Recette : 3/3
+[Commit exact `9ef721b4`](https://github.com/onestride-fr/stride/commit/9ef721b47a84662aa73b3599f0ee1a7194185f79) · [job Chrome système #154499352962](https://github.com/onestride-fr/stride/actions/runs/50108649270/job/154499352962), trois tests réussis (9,6 s). Outillage v4 épinglé, runner 24.04 et Chrome déjà installé ; le job vérifie aussi le blob de l'index produit inchangé.
+- Fenêtre simulée 320×568 : vrai clic Accueil → Mon programme, focus, synthèse, phases présentes/absentes selon preuve, passage Parcours compact, séparation du sport extérieur et état vide sans jauge fantôme ni barre horizontale.
+- 375×667, verts puis violet : séance active et progression, route et appel « Reprendre », même fiche d'illustration, deux silhouettes et masque fessier, raster réel décodé, deux positions puis pause, retour au parent et focus, zéro persistance.
+- Recette sur maquette autonome, pas dans application publiée ; aucun essai Android/iPhone physique, mode paysage, zoom natif ni service worker mesuré. Aucun déploiement, intégration ou fusion. Statut : prototype fonctionnel testé, disponible pour revue GPT uniquement.
