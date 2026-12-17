@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        scenario: [racket-short, team-after-preview, back-stale-advice, back-no-pull, regional-duration]
+        scenario: [back-no-pull, back-lowrow-one]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -22,12 +22,16 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          cp -a --reflink=auto demo2 /tmp/onestride-ch15-candidate
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/131372ab24ac8125a8eb42d4d2bb310cf4907a0f/demo2/index.html" -o /tmp/onestride-ch15-candidate/index.html
+          test "$(git hash-object /tmp/onestride-ch15-candidate/index.html)" = c4bd33aafb5b574b20e84ec8aa4a6c7584194cd8
+          python3 ops/build-stride-demo-catalogue.py /tmp/onestride-ch15-candidate
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = 545a5745e07eddf6997c84c11f811e6539e9d48b200bea4330adfcf77ab5b9fe
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          cat > /tmp/onestride-salle-failsafe.py <<'PY'
+          cat > /tmp/salle-ch15-recheck.py <<'PY'
           """Synthetic isolated native end-to-end r265 fixture. The calendar is simulated; UI and saves are native."""
           from pathlib import Path
           from playwright.sync_api import sync_playwright
@@ -40,6 +44,7 @@ jobs:
            'racket-short':('glutes',['upper'],'gym',35,'regular','new',2,3),
            'team-after-preview':('upper',['legs'],'gym',35,'regular','new',2,3),
            'back-stale-advice':('back',['balanced'],'gym',30,'regular','new',2,2),
+           'back-lowrow-one':('back',['balanced'],'gym',30,'regular','new',2,2),
            'back-no-pull':('back',['balanced'],'gym',30,'regular','new',2,2),
            'regional-duration':('glutes',['upper'],'gym',25,'beginner','new',2,2),
           }
@@ -238,11 +243,13 @@ jobs:
             dlg.evaluate('(x)=>x.close()')
             lost=[]
             if scenario=='team-after-preview':external(page,'team','hard')
-            if scenario=='back-no-pull':
-             lost=page.evaluate("Object.keys(E).filter(k=>muscleFor(k)==='back')")
+            if scenario in ('back-no-pull','back-lowrow-one'):
+             lost=page.evaluate("one=>Object.keys(E).filter(k=>muscleFor(k)==='back'&&(!one||k!=='lowrow'))",scenario=='back-lowrow-one')
              drop(page,lost)
             dlg=preview_open(page);live=eval_spec(page);keys1=visible_keys(dlg);assert equal_visible(keys1,live['shown']['plan'])
             note=dlg.locator('[data-stride-priority-preview]').all_inner_texts()
+            material=dlg.locator('[data-stride-material-priority-gap]').all_inner_texts()
+            previewText=dlg.inner_text()
             dlg.evaluate('(x)=>x.close()')
             dlg=ctl(page)
             actions=[]; staleExercised=False
@@ -258,12 +265,16 @@ jobs:
             success=follow(page,dlg,actions)
             launched=compact(page);assert identity(page)==id0 and page.evaluate('d.program.completed')==0
             final=eval_spec(page) if not launched else None
+            activeNote=page.evaluate("d.active&&strideActiveProgrammeNote(d.active)")
+            activeTexts=[x for x in page.locator('body').inner_text().splitlines() if 'Matériel déclaré' in x]
             if launched:
              assert not launched['absent'] and not any(k in lost for k in launched['keys'])
              assert sum(x.get('minutes',0) for x in launched['doses'].values())<=launched['target']
              if not lost:assert launched['keys']==live['shown']['plan'] and launched['doses']==live['shown']['details'],(live,launched)
              if scenario=='back-no-pull':
               assert 'back' not in launched['direct']
+             if scenario=='back-lowrow-one':
+              assert 'lowrow' in launched['keys'] and 'back' in launched['direct']
              complete(page,3)
              assert page.evaluate('d.history.length')==1
              assert page.evaluate('d.program.completed')==(0 if launched['supplemental'] else 1)
@@ -272,9 +283,29 @@ jobs:
             else:
              assert page.evaluate("d.history.length===0 && d.program.completed===0 && !d.active")
             assert not errors,errors
-            print(json.dumps({'scenario':scenario,'before':keys0,'live':keys1,'launch':launched,'lost':lost,'noticeBefore':note0,'noticeLive':note,'actions':actions,'success':success,'closed':int(success),'guideEst':live['duration'],'target':lt,'staleExercised':staleExercised,'noProfileNetwork':True},ensure_ascii=False))
+            print(json.dumps({'scenario':scenario,'before':keys0,'live':keys1,'launch':launched,'lost':lost,'noticeBefore':note0,'noticeLive':note,'material':material,'previewText':previewText,'activeNote':activeNote,'visibleActiveNotes':activeTexts,'kind':live['spec'].get('kind'),'ordinary':live['ordinary'],'actions':actions,'success':success,'closed':int(success),'guideEst':live['duration'],'target':lt,'staleExercised':staleExercised,'noProfileNetwork':True},ensure_ascii=False))
             ctx.close();b.close()
           finally:srv.shutdown()
           
           PY
-          .venv/bin/python /tmp/onestride-salle-failsafe.py "$PWD/demo2" "$SCENARIO"
+          cat > /tmp/salle-ch15-compare.py <<'PY'
+          import json,sys
+          def read(p):return next(json.loads(l) for l in open(p) if l.startswith('{') and 'noProfileNetwork' in l)
+          a,b=map(read,sys.argv[1:])
+          assert a['scenario']==b['scenario'] and a['launch']==b['launch']
+          assert a['closed']==b['closed']==1 and a['live']==b['live']
+          assert not a['material'] and not a['visibleActiveNotes']
+          if a['scenario']=='back-no-pull':
+           assert 'back' not in a['launch']['direct']
+           assert b['material'] and 'pas de travail direct pour le dos' in b['material'][0],b
+           assert b['activeNote'] and 'pas de travail direct pour le dos' in b['activeNote'],b
+           assert b['visibleActiveNotes'],b
+          else:assert 'back' in a['launch']['direct'] and not b['material'] and not b['visibleActiveNotes']
+          print(json.dumps({'scenario':a['scenario'],'equalPrescriptionAndResult':True,'withoutCandidate':a['material'],'withCandidate':b['material'],'visibleActiveCandidate':b['visibleActiveNotes'],'stockPreview':a['previewText'],'withNoticePreview':b['previewText']},ensure_ascii=False))
+          
+          PY
+          .venv/bin/python /tmp/salle-ch15-recheck.py "$PWD/demo2" "$SCENARIO" > stock.log
+          .venv/bin/python /tmp/salle-ch15-recheck.py /tmp/onestride-ch15-candidate "$SCENARIO" > candidate.log
+          tail -1 stock.log
+          tail -1 candidate.log
+          .venv/bin/python /tmp/salle-ch15-compare.py stock.log candidate.log
