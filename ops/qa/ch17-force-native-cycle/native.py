@@ -184,7 +184,9 @@ try:
      },followsRotation(input){const value=raw.followsRotation(input);tried.push({rotation:value});return value}};
      try{
       const p=d.program,now=Date.now(), spec=strideRouteProgramAt(p,p.completed,90);
-      marker={current:spec.kind,roles:Object.fromEntries(['press','row','lat'].map(k=>[k,spec.details[k]])),pilot:window.__strideForcePilot,
+      const ordinary=strideQaOrdinaryChoice(spec,90,p);
+      const native=(p,k)=>forcePilot.historyEvidence({history:d.history,plan:{programId:p.id,venue:gymName(),now},stationKey:k,dayKey:localDay,healthSignal:strideHistoryHealthSignal}).map(x=>({slot:x.slot,reps:x.reps,series:x.series,finished:x.finished,healthClear:x.healthClear,reachedTop:x.reachedTop}));
+      marker={current:spec.kind,rawReason:spec.reason,base:ordinary?.plan,anchor:Object.fromEntries(['press','row','lat'].map(k=>[k,[ordinary?.details[k]?.reps,native(p,k)]])),roles:Object.fromEntries(['press','row','lat'].map(k=>[k,spec.details[k]])),pilot:window.__strideForcePilot,
        guards:{fatigue:hardFatigue(now),readiness:readinessState(now).factor,external:externalExposure(now).muscles.size,
         health:strideRecentHealthSignal(now),coach:d.coachScreen,level:d.level,event:eventContext(p,now).stage}};
      }finally{window.forcePilot=raw;}
