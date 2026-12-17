@@ -300,14 +300,15 @@ with sync_playwright() as p:
    }''')
   same_history=page.evaluate("""()=>{
    if(typeof strideLocalCablePush!=='function'||!d.program)return null;
-   const old=strideLocalCablePush;
+   const old=typeof strideVerifiedVerticalPush==='function'?strideVerifiedVerticalPush:null;
+   if(!old)return null;
    try {
-    strideLocalCablePush=()=>null;
+    strideVerifiedVerticalPush=()=>null;
     const at=strideRouteTarget(),p=d.program,raw=strideRouteProgramAt(p,p.completed,at);
     const ordinary=strideQaOrdinaryChoice(raw,at,p);
     const v=ordinary?strideRouteOrdered(ordinary,strideRouteProgramKey(p,at),strideRouteFull(ordinary)):raw;
     return {plan:v.plan,details:v.details,estimate:strideEstimateTarget(v,at)};
-   }finally{strideLocalCablePush=old;}
+   }finally{strideVerifiedVerticalPush=old;}
   }""")
   if same_history:
    assert before==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
@@ -317,7 +318,7 @@ with sync_playwright() as p:
   shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()
   explained=[x for x in desired.get('warnings',[]) if x.startswith('La presse reste ton repère')]
   cable_note=[w for w in desired.get('warnings',[]) if w.startswith('Tu as déjà pratiqué la poussée double poulie')]
-  vertical_note=[w for w in desired.get('warnings',[]) if w.startsWith('Le développé épaules haltères est déjà pratiqué')]
+  vertical_note=[w for w in desired.get('warnings',[]) if w.startswith('Le développé épaules haltères est déjà pratiqué')]
   if vertical_note:assert vertical_note[0] in dlg.locator('[data-stride-week-complement]').all_text_contents()
   if cable_note:assert dlg.locator('[data-stride-week-complement]').all_text_contents()==cable_note
   if explained:

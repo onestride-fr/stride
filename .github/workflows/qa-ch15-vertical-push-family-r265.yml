@@ -1,4 +1,4 @@
-name: QA CH15 familles poussées verticales
+name: QA CH15 poussées verticales et témoin causal
 on:
   push:
     branches: [qa/ch15-vertical-push-family-r265]
