@@ -1,0 +1,22 @@
+name: QA only Sienna Bulgarian split squat r2
+on:
+  push:
+    branches: [qa/lab-sienna-split-squat-r2-cache-native]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prove only Lab product paths changed
+        run: |
+          git fetch --no-tags --depth=2 origin 72fb6dfa3797c83f0e7f25c7d99a989c1b496ccd
+          diffpaths="$(git diff --name-only 72fb6dfa3797c83f0e7f25c7d99a989c1b496ccd 45f0e16fdee72b47960d9b4b112e84db18a5208e)"
+          test "$(printf '%s\n' "$diffpaths" | wc -l)" -eq 6
+          test -z "$(printf '%s\n' "$diffpaths" | grep -v '^animation-lab/' || true)"
+      - run: python -m pip install playwright==1.51.0
+      - run: python qa-lab/sienna-split-squat/check.py
