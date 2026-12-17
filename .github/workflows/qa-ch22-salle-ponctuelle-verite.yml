@@ -302,7 +302,9 @@ jobs:
             second=planned(page,1); assert second['preview']['exact']
             key=one_set(page);assert key in second['plan']
             old=snap(page)
-            choose_home(page);before_notes=len(notes);once_dialog(page,False)
+            page.reload(wait_until='domcontentloaded')
+            assert snap(page)==old
+            before_notes=len(notes);once_dialog(page,False)
             assert len(notes)==before_notes+1 and 'Termine ou reprends' in notes[-1]
             assert snap(page)==old and not page.locator('#strideOnceDialog[open]').count()
             choose_home(page);practice_resume(page)
