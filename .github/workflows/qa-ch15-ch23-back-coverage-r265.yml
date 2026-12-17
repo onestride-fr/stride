@@ -2,7 +2,7 @@ name: QA CH15 CH23 couverture programme Dos
 on:
   push:
     branches: [qa/ch15-ch23-back-coverage-r265]
-    paths: ['.github/workflows/qa-ch15-ch23-back-coverage-r265.yml']
+    paths: ['.github/workflows/qa-ch15-ch23-back-coverage-r265.yml','ops/qa/ch15-ch23-back-coverage-r265/**.py']
 permissions:
   contents: read
 jobs:
