@@ -13,6 +13,7 @@ origin=f'http://127.0.0.1:{srv.server_port}/'
 with sync_playwright() as p:
  b=p.chromium.launch(args=['--no-sandbox','--no-proxy-server'])
  for mins, rest_mode in [(45,'continued'),(45,'journal'),(45,'bonus')]:
+  if rest_mode!=os.environ.get('CH24_SCENARIO',rest_mode):continue
   ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
   ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
   page=ctx.new_page(); page.set_default_timeout(8000)
@@ -63,7 +64,7 @@ with sync_playwright() as p:
     if rest_mode=='continued':
      page.locator('.routeworkhead button[onclick="show(\'home\')"]').first.click()
      shift(st['now']+10800000)
-     page.get_by_role('button',name='Reprendre',exact=False).first.click()
+     page.locator('.routelaunch button[onclick="show(\'train\')"]').first.click()
     else:
      page.get_by_role('button',name='Options de la séance',exact=True).click()
      page.locator('#optionsdialog button[onclick*="stopSession()"]').click()
@@ -71,7 +72,7 @@ with sync_playwright() as p:
      page.wait_for_function('!d.active')
      shift(st['now']+10800000)
      page.evaluate("show('history');sessionDetail(d.history.length-1)")
-     page.get_by_role('button',name='Reprendre cette séance',exact=True).click()
+     page.locator('#sessionpage button[onclick^="reopenSession("]').first.click()
      page.wait_for_function('!!d.active')
     now=page.evaluate("()=>({start:d.active.start,logs:JSON.stringify(d.active.logs),remaining:strideRemainingSeconds(d.active),paused:d.active.pausedMs||0})")
     witness={**now,'beforeRemaining':previous['remaining']}

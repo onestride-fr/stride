@@ -8,13 +8,21 @@ jobs:
   witness:
     runs-on: ubuntu-latest
     timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [continued, journal, bonus]
     steps:
       - uses: actions/checkout@v4
       - run: pip install playwright && playwright install chromium
       - shell: bash
-        run: python demo2/tests/experiments/ch24-reprise-r265.py demo2 | tee witness.jsonl
+        env:
+          CH24_SCENARIO: ${{ matrix.test }}
+        run: |
+          python demo2/tests/experiments/ch24-reprise-r265.py demo2 > witness.txt 2>&1 || { printf '::error::'; tail -12 witness.txt | paste -sd ' ' - ; exit 1; }
+          cat witness.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ch24-r265-reprise
-          path: witness.jsonl
+          name: ch24-r265-reprise-${{ matrix.test }}
+          path: witness.txt
