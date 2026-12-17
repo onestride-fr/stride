@@ -124,7 +124,8 @@ def open_program(pg):
  roadmap=pg.locator('button.routeprogram[data-stride-program-roadmap]')
  if roadmap.count():
   roadmap.click()
-  pg.locator('#strideProgramRoadmap[open]').locator('button[onclick*="programDialog"]').first.click()
+  overview=pg.locator('#strideProgramRoadmap[open]');overview.wait_for()
+  overview.get_by_role('button',name='Détails du programme et calendrier',exact=True).click()
  else:pg.locator('button[onclick="programDialog()"]').first.click()
  return pg.locator('#programdialog[open]')
 def open_manual(pg):
