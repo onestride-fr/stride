@@ -576,7 +576,8 @@
           "id": "CH23-L1",
           "label": "Inventaire confirmé et substitutions",
           "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "evidence": "Testé en QA : le Guide distingue matériel confirmé et présumé, indique l’absence de tirage et ne nomme que la variante réellement planifiée. Revue GPT et intégration à faire.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50090653307"
         },
         {
           "id": "CH23-L2",
@@ -588,7 +589,8 @@
           "id": "CH23-L3",
           "label": "Charges propres au lieu",
           "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "evidence": "Testé en QA : la charge de l’autre salle est visible comme repère non repris ; pas d’auto-report sur la nouvelle machine. Identifiants de postes identiques à couvrir.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50090653307"
         }
       ]
     },
