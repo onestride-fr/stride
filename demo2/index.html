@@ -6606,7 +6606,7 @@ function strideHomeAthleteSamples(p,k,dose,now,loaded){
  if(comparable.some(x=>!x)||comparable[0].kg!==comparable[1].kg)return null;
  return {low:+bound[1],high:+bound[2],side:bound[3]||'',load:comparable[1].kg};
 }
-function strideHomeAthleteAdapt(p,role,plan,details,target,room,now){
+function strideHomeAthleteAdapt(p,role,plan,details,target,room,now,variantOnly=false){
  if(!strideHomeUseAthleteEvidence(p,role,target,now))return 0;
  const actualGroups=new Set(plan.filter(k=>!isTimed(k)).map(muscleFor));
  // Keep the focus honest when the limiting pattern has no confirmed equipment.
@@ -6626,6 +6626,7 @@ function strideHomeAthleteAdapt(p,role,plan,details,target,room,now){
     return minutes-squat.minutes;
    }
  }
+ if(variantOnly)return 0;
  const baseKeys=role.region==='lower'?['glutebridge','strideSquat','kbgoblet','kbdead']:['strideWallPush','dbpress','dbrow','trxrow','trxpress'];
  const focus=goalMuscles[role.focus]||[];
  for(const k of [...baseKeys].sort((a,b)=>Number(focus.includes(muscleFor(b)))-Number(focus.includes(muscleFor(a))))) {
@@ -6828,8 +6829,8 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
  }
  // This modifies an explicitly prospective native dose, not an open workout.
  if(homeRole&&mode==='classic'&&kind==='strength'&&!ski&&strengthContext&&
-    readinessState(now).factor===1&&!ordinaryVolume){
-  remaining-=strideHomeAthleteAdapt(p,homeRole,plan,details,target,remaining-reserve,now);
+    readinessState(now).factor===1&&!hardFatigue(now)&&!externalExposure(now).muscles.size){
+  remaining-=strideHomeAthleteAdapt(p,homeRole,plan,details,target,remaining-reserve,now,ordinaryVolume);
  }
  // In a split Maison, the global frequency is not the exposure count
  // of an upper muscle. Keep the primary rows; consider only a different
