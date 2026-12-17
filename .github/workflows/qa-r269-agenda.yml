@@ -11,10 +11,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           set -euo pipefail
-          git fetch --no-tags --depth=1 origin cc5d4e2d56c7b8752e11a99030c520bace659de0
+          git fetch --no-tags --depth=1 origin 4acb59a0fb05c56ecc949e9e4e2bd45f1bccdf12
           git archive FETCH_HEAD demo2 | tar -x -C "$RUNNER_TEMP"
           B="$RUNNER_TEMP/demo2"
-          test "$(git hash-object "$B/index.html")" = "7056e6165e5937c975e2c71bb137cb0fc65d64db"
+          test "$(git hash-object "$B/index.html")" = "ea3080c434d7b05a4ae1d2603e01391ffe35e649"
           python ops/build-stride-demo-catalogue.py "$B"
           cd ops/qa/agenda-r269
           mkdir screens
