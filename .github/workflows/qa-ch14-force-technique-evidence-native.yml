@@ -1,0 +1,35 @@
+name: QA CH14 Force technique provenance
+on:
+  push:
+    branches: [coach/qa-ch14-force-technique-evidence-native]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 5
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/ch14-force-technique-evidence"
+          git merge-base --is-ancestor 7143ad33f5a07cc0b4e26c0f5000e4febb3e2d4c HEAD
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse 7143ad33f5a07cc0b4e26c0f5000e4febb3e2d4c:demo2/index.html)"
+          tmp=$(mktemp -d)
+          cp -a demo2 "$tmp/stock"
+          cp -a demo2 "$tmp/candidate"
+          mkdir "$tmp/expected"
+          git show e6a379c4593c5d20365b9171e067dd21e4151b86:demo2/index.html > "$tmp/stock/index.html"
+          cp "$tmp/stock/index.html" "$tmp/expected/index.html"
+          python3 "$P/stage.py" "$tmp/expected"
+          cmp "$tmp/expected/index.html" "$tmp/candidate/index.html"
+          sha256sum "$tmp/expected/index.html" "$tmp/candidate/index.html"
+          node "$P/provenance.cjs" "$tmp/stock" stock
+          node "$P/provenance.cjs" "$tmp/candidate" candidate
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          for build in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$build"
+            STRIDE_CHROMIUM="$(command -v google-chrome)" .venv/bin/python "$P/native.py" "$tmp/$build" "$build"
+          done
