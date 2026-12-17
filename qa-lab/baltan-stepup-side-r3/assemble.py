@@ -4,16 +4,16 @@ import hashlib
 root=Path(__file__).resolve().parents[2]
 src=Path(__file__).parent
 out=root/'animation-lab/exercise-images'
-atlas=Image.open(src/'sprite.png').convert('RGB')
+atlas=Image.open(src/'same-platform.png').convert('RGB')
 assert atlas.width==atlas.height and 1200<atlas.width<1300, atlas.size
 half=atlas.width//2
-tiles=[atlas.crop((x+1,y+1,x+half-1,y+half-1)).resize((768,768),Image.Resampling.LANCZOS) for x,y in [(0,0),(half,0),(0,half)]]
+tiles=[atlas.crop((x+1,y+1,x+half-1,y+half-1)).resize((768,768),Image.Resampling.LANCZOS) for x,y in [(0,0),(half,0),(0,half),(half,half)]]
 combined=Image.new('RGB',(2304,768))
-for i,tile in enumerate(tiles):
+for i,tile in enumerate(tiles[:3]):
  combined.paste(tile,(768*i,0))
-opp=Image.open(src/'opposite.png').convert('RGB')
-assert opp.width==opp.height,opp.size
-opp=opp.crop((1,1,opp.width-1,opp.height-1)).resize((768,768),Image.Resampling.LANCZOS)
+opp=tiles[3]
+# Compare plateau rims and floor contact visually in the retained four-tile atlas.
+# Runtime pose dimension is identical; this build does not move, mask, or flip the apparatus.
 for fname,art in [('amber-h-stepup-side-r3.webp',combined),('amber-h-stepup-side-opposite-r3.webp',opp)]:
  p=out/fname
  assert not p.exists()
