@@ -321,7 +321,8 @@
           "id": "CH14-L5",
           "label": "Composition complète et recette mobile",
           "status": "todo",
-          "evidence": "Pas de publication des nouveaux lots"
+          "evidence": "Composition CH14/15 testée (Force, Dos, hors-ligne). Revue GPT et téléphone restent à faire ; non intégrée.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50081957133"
         }
       ]
     },
@@ -358,7 +359,8 @@
           "id": "CH15-L5",
           "label": "Composition et recette mobile",
           "status": "todo",
-          "evidence": "Pas de publication des nouveaux lots"
+          "evidence": "Composition CH14/15 testée : poulie repère conservée et pullover S1 lorsqu’équivalent. Revue GPT et téléphone restent à faire.",
+          "url": "https://github.com/onestride-fr/stride/blob/0afa320712fde1c29c1d372bd59aec9a8412bdda/ops/qa/ch14-ch15-salle-union-r265/HANDOFF.md"
         }
       ]
     },
@@ -425,7 +427,8 @@
           "id": "CH17-L3",
           "label": "Périodisation tous objectifs et décharge",
           "status": "todo",
-          "evidence": "Couverture générale à compléter"
+          "evidence": "Alternance Force/Technique : 2/2 natifs sur 8 et 12 semaines, hors-ligne à froid vérifié. Autres objectifs et migration à chaud à couvrir.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50080940481"
         },
         {
           "id": "CH17-L4",
