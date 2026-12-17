@@ -73,6 +73,8 @@ for kind in ['stock','reader','prod','prod-core']:
       pair[1]=combined+pair[1][len("+strideSessionIntent(p,spec)+"):]
    html=apply(html,pairs,label)
   assert block(base,'function stridePriorityCalendarRegion','function weekKinds')==block(html,'function stridePriorityCalendarRegion','function weekKinds'),'calendar r265 rules changed'
+  assert block(guide,'function strideOpenMovementGuide','function strideResistanceGuidanceSafe')==block(html,'function strideOpenMovementGuide','function strideResistanceGuidanceSafe')
+  assert 'data-stride-live-guide-advice' in html
   old=1 if kind=='reader' else 3
   html=once(html,'stride-coach-weekdays.js?v='+str(old),'stride-coach-weekdays.js?v=4','weekday-html')
   (out/'index.html').write_text(html)
@@ -81,7 +83,17 @@ for kind in ['stock','reader','prod','prod-core']:
   (out/'stride-coach-weekdays.js').write_bytes((ops/'weekday-composed.cjs').read_bytes())
   if kind=='prod-core':
    # QA composition only: perform the exact independent CH15 file patch, no change to its branch.
-   sh.run(['patch','-p1','--fuzz=0','--batch','--forward'],cwd=dest,input=trunkDiff,check=True)
+   header,*hunks=re.split(rb'(?m)(?=^@@ )',trunkDiff)
+   assert len(hunks)==3
+   first,bridge,last=hunks
+   assert b'remaining+=strideGymCoreFamily' in bridge and b'strideApplyCycleStrategy' in bridge
+   assert not any(line.startswith(b'-') for line in bridge.splitlines()[1:])
+   local_call=b''.join(line[1:] for line in bridge.splitlines(keepends=True)[1:] if line.startswith(b'+')).decode()
+   assert local_call in src('trunk',BASE).decode()
+   sh.run(['patch','-p1','--fuzz=0','--batch','--forward'],cwd=dest,input=header+first+last,check=True)
+   plan=out/'index.html'
+   call='strideApplyCycleStrategy(plan,details,p,phase.phase,now);'
+   plan.write_text(once(plan.read_text(),call,local_call+call,'CH15 before cycle while preserving CH13 route result'))
   for name in ['coach-safety.cjs','coach-weekdays.cjs']:
    contents=src('calTest','demo2/tests/'+name).decode()
    if name=='coach-safety.cjs':
