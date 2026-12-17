@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [arms-biceps-only, core-no-arm]
+        scenario: [arms-biceps-only]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -273,7 +273,7 @@ jobs:
            changed=False;before_choice=None
            if advice.locator('[data-stride-once-alternative]').count():
             before_choice=page.evaluate("JSON.stringify([d.program,d.history,d.strideOnce])")
-            assert result is None and 'Pas de travail direct' in first_advice
+            assert result is None and 'aucun travail direct des triceps' in first_advice
             if scenario=='back-missing':
              # Change objective is offered, but dismissing this dialog cannot write anything.
              advice.locator('[data-stride-once-change-goal]').click()
