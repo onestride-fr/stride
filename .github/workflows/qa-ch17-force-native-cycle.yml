@@ -1,8 +1,8 @@
-name: CH17 QA complete Force cycle
+name: CH17 QA Force allocator pathway
 on:
   push:
-    branches: ['qa/ch17-force-native-cycle-r265']
-    paths: ['ops/qa/ch17-force-native-cycle/native.py','.github/workflows/qa-ch17-force-native-cycle.yml']
+    branches: ['qa/ch17-force-prescription-contract-r265']
+    paths: ['ops/qa/ch17-force-prescription-contract/pathway.py','ops/qa/ch17-force-native-cycle/native.py','.github/workflows/qa-ch17-force-native-cycle.yml']
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        trial: [control, adapter]
+        include:
+          - trial: adapter
+            weeks: 8
+          - trial: pause
+            weeks: 12
     timeout-minutes: 11
     steps:
       - uses: actions/checkout@v6
@@ -24,9 +28,8 @@ jobs:
           root=/tmp/ch17-compose-q/joint
           python3 ops/qa/ch17-cycle-reviewed-plateau-r265/stage-plateau.py "$root/index.html"
           python3 ops/qa/ch17-force-alternance-renewal-r265/force-return.py "$root/index.html"
-          if [ "${{ matrix.trial }}" = adapter ]; then
-            python3 ops/qa/ch17-force-feedback/adapter.py "$root/stride-coach-force.js"
-          fi
+          python3 ops/qa/ch17-force-feedback/adapter.py "$root/stride-coach-force.js"
+          python3 ops/qa/ch17-force-prescription-contract/pathway.py "$root/index.html"
           sha256sum "$root"/{index.html,stride-coach-force.js,sw.js}
-          /tmp/ch17-native-cycle/bin/python -u ops/qa/ch17-force-native-cycle/native.py "$root" 8 "${{ matrix.trial }}"
+          /tmp/ch17-native-cycle/bin/python -u ops/qa/ch17-force-native-cycle/native.py "$root" "${{ matrix.weeks }}" "${{ matrix.trial }}"
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$root/tests/$s.cjs"; done
