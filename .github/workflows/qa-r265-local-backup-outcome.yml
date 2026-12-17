@@ -247,7 +247,7 @@ jobs:
             n0=len(notes); read_file(page,dlg,None); assert len(notes)==n0 and disk(page)==original
             changed=json.loads(json.dumps(valid))
             changed['data']['history'][0]['feedback']['note']='Marqueur QA restauration 2026'
-          next(z for z in changed['data']['history'][0]['logs'] if z.get('reps',0)>0)['kg']=17
+            next(z for z in changed['data']['history'][0]['logs'] if z.get('reps',0)>0)['kg']=17
             legacy=json.loads(json.dumps(changed))
             legacy['kind']='coach-pessac-demo2-web-v1'
             legacy['data']['history'][0]['feedback']['note']='Marqueur QA format ancien'
@@ -294,7 +294,14 @@ jobs:
             dlg=backup_dlg(page)
             renewed=real_download(page,dlg,'Exporter le profil actif')
             assert renewed['data']['history'][0]['feedback']['note']=='Marqueur QA format ancien'
-            print(json.dumps({'quota':quota,'storageProtection':protection,'exportMessages':exp,'uncaughtExport':captured,'cancelNoWrite':True,'exactDurability':True,'neighborUntouched':True,'legacyReplayedNoDuplicate':True,'nativeDownloadVerified':True,'notes':notes},ensure_ascii=False),flush=True)
+            downloadEvents=[]
+            page.on('download',lambda dl:downloadEvents.append(dl.suggested_filename))
+            origUrls=page.evaluate('qaFault.downloads')
+            dlg.get_by_role('button',name='Exporter le profil actif',exact=True).dblclick()
+            page.wait_for_timeout(250)
+            duplicate={'handoffRequests':page.evaluate('qaFault.downloads')-origUrls,'nativeDownloads':len(downloadEvents)}
+            assert disk(page)==raw
+            print(json.dumps({'doubleClick':duplicate,'quota':quota,'storageProtection':protection,'exportMessages':exp,'uncaughtExport':captured,'cancelNoWrite':True,'exactDurability':True,'neighborUntouched':True,'legacyReplayedNoDuplicate':True,'nativeDownloadVerified':True,'notes':notes},ensure_ascii=False),flush=True)
           finally:srv.shutdown()
           PY
           .venv/bin/python -u /tmp/r265-local-backups.py "$PWD/demo2"
