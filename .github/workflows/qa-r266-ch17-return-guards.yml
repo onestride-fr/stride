@@ -1,0 +1,24 @@
+name: QA r266 CH17 return safeguards
+on:
+  push:
+    branches: [qa/r266-ch17-return-sequence]
+    paths: ['.github/workflows/qa-r266-ch17-return-guards.yml']
+permissions:
+  contents: read
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/ch17-return-sequence-r266
+      - run: |
+          set -euo pipefail
+          for f in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-safety; do node "demo2/tests/$f.cjs" demo2; done
+          python ops/qa/ch17-return-sequence-r266/stage.py demo2/index.html
+          sha256sum demo2/index.html demo2/sw.js
+          for f in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory coach-safety; do node "demo2/tests/$f.cjs" demo2; done
