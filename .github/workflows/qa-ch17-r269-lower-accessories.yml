@@ -33,3 +33,31 @@ jobs:
         run: |
           python -m pip install playwright
           CHROME="$(command -v google-chrome)" python ops/qa/ch17-r269-lower-accessories/topology.py "$RUNNER_TEMP/qa-ch17lower/prior/demo2"
+      - name: Native Journal, Advice and comparison to prior cumulative review candidate
+        run: |
+          set -euo pipefail
+          scope=ops/qa/ch17-r269-lower-accessories
+          git fetch --no-tags --depth=1 origin 06c8c46fb97f0e0f0af6e401839b5494a6414f18
+          git show 06c8c46fb97f0e0f0af6e401839b5494a6414f18:ops/qa/ux-parcours-programme-r267/fixture.py > "$scope/fixture.py"
+          for arm in prior candidate; do
+            CHROME="$(command -v google-chrome)" python "$scope/closures.py" "$RUNNER_TEMP/qa-ch17lower/$arm/demo2" 4 "$arm" "/tmp/ch17lower-$arm.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          read=lambda arm:json.loads(Path(f'/tmp/ch17lower-{arm}.json').read_text())
+          a,b=map(read,['prior','candidate'])
+          extra=[]
+          seen=set()
+          for prior,candidate in zip(a['rows'],b['rows'],strict=True):
+           for k in ['slot','day','plan','dose','logs','sets']:
+            assert prior[k]==candidate[k],(k,prior['slot'],prior[k],candidate[k])
+           left,right=({k for k,action,target in x['advice']} for x in [prior,candidate])
+           display={k for k,visible in candidate['guide'] if visible}
+           seen|=(right&display&{'calf','adduct'})
+           assert len(right)<=2,(candidate['slot'],right)
+           if (right-left)&display&{'calf','adduct'}:extra.append((candidate['slot'],sorted((right-left)&display)))
+          print('RESULT',json.dumps({'closures':len(b['rows'])+len(a['rows']),'extra':extra,'guides':sorted(seen),'negative':b['negative'],'offline':[a['offline'],b['offline']]}))
+          assert seen=={'calf','adduct'},seen
+          assert extra,extra
+          PY
