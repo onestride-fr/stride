@@ -12,7 +12,7 @@ assert all(".stride-end-bonus-list" in row for row in css.splitlines() if old in
 css=css.replace(old,"align-content:start;")
 css += """
 /* Keep exercise-picker muscle chips as wide as their own label, not the title. */
-body :is(#strideEndBonusDialog,#strideRestInsert) .stride-exercise-picker-label .stride-muscle-label{
+body :is(#strideEndBonusDialog,#strideRestInsert) .stride-exercise-picker-label>span>.stride-muscle-label{
  display:block;justify-self:start;inline-size:max-content;max-inline-size:100%;
  min-inline-size:0;box-sizing:border-box;overflow-wrap:anywhere;white-space:normal;
 }
