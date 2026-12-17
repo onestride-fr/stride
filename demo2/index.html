@@ -743,11 +743,11 @@ function strideShortOnceTargetNotice(q,mins,plan,now){
 function strideShortOnceStamp(spec){
  return JSON.stringify([spec.salleShortOnceNotice,spec.kind,spec.plan,spec.details]);
 }
-function strideShortOnceChoice(spec,q,mins){
+function strideShortOnceChoice(spec,q,mins,message=spec.salleShortOnceNotice){
  document.getElementById('launchadvice')?.remove();
  const dlg=document.createElement('dialog'),owner=profiles.current,venue=gymName(),program=d.program,stamp=strideShortOnceStamp(spec);
  dlg.id='launchadvice';
- dlg.innerHTML='<h2>Séance ponctuelle adaptée</h2><p data-stride-once-priority-advice>'+esc(spec.salleShortOnceNotice)+'</p>'+
+ dlg.innerHTML='<h2>Séance ponctuelle adaptée</h2><p data-stride-once-priority-advice>'+esc(message)+'</p>'+
   (spec.valid?'<p>'+esc(spec.plan.filter(k=>!isTimed(k)).slice(0,4).map(strideExerciseTitle).join(', '))+'</p>'+ 
     '<button type="button" class="primary" data-stride-once-alternative>Faire cette séance telle quelle</button>':'')+
   '<button type="button" data-stride-once-change-goal>Choisir un autre objectif</button>'+
@@ -825,6 +825,8 @@ function strideOnceStart(mins,oncePriorityStamp=null){
  const q=d.strideOnce;if(!q||q.done||d.active)return;
  if(q.sharedPlan)mins=q.sharedPlan.target;
  const spec=q.sharedPlan?strideDemoSenderSpec(q):strideOncePrescription(mins,q);
+ if(spec.valid&&oncePriorityStamp!==null&&oncePriorityStamp!==strideShortOnceStamp(spec))
+  return strideShortOnceChoice(spec,q,mins,spec.salleShortOnceNotice||'Le matériel ou la séance a changé. Vérifie la nouvelle proposition avant de la lancer.');
  if(spec.salleShortOnceNotice&&(!spec.valid||oncePriorityStamp!==strideShortOnceStamp(spec)))return strideShortOnceChoice(spec,q,mins);
  if(!spec.valid){showLaunchAdvice({...spec,alternative:null,supplemental:false});return;}
  q.duration=mins;
