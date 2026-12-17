@@ -51,6 +51,8 @@ cases=[]
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost'])
  ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='allow')
+ ctx.set_default_timeout(15000)
+ ctx.set_default_navigation_timeout(20000)
  page=ctx.new_page()
  witness=ctx.new_page()
  cdp=ctx.new_cdp_session(page)
@@ -136,7 +138,7 @@ with sync_playwright() as p:
   witness.evaluate('window.qaPriorController=navigator.serviceWorker.controller')
   print(json.dumps({'edition':cache_key,'activeSnapshotPreserved':bool(page.evaluate('d.active')),
    'sha256':sha,'previousRedundant':before is not None,'offlineResumeTest':True}),flush=True)
-  reconnect()
+  # Keep the entire cycle offline; reconnect only for the next real worker update.
  switch_edition(stock_dir,expected_stock)
  def complete():
   global exposures
@@ -230,7 +232,6 @@ with sync_playwright() as p:
    assert persisted()==snapshot_persisted
    print(json.dumps({'actualReviewedPlateau':key,'unchangedByBothChoices':True,'dismissedGoalsAndManualDraft':True,
     'fullClosuresInFirstCycle':weeks*3,'historicalLoadsPreserved':True,'reviewWorkedOffline':True}),flush=True)
-   reconnect()
    # Only venue/equipment fixtures change here, never the existing journal.
    if switch_venue:
     page.evaluate("""()=>{const p=gyms[d.gym];d.gym='Autre salle fictive';gyms[d.gym]={present:[...p.present],absent:[]};save()}""")
