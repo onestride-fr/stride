@@ -1,0 +1,41 @@
+name: QA CH14 ordinary dose evidence
+on:
+  push:
+    branches: [coach/qa-ch14-salle-dose-proof-narrow-r265]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 8
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/ch14-dose-history-source"
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse 5884933a78b301f435a70335e465110a14b01755:demo2/index.html)"
+          test "$(git diff --name-only dae9097c3e4d2b0300e687890348c73fbbbfcba4 b38ebe3480d8fa98447e7354a656a2b1f44c8209)" = demo2/index.html
+          sha256sum demo2/index.html
+          tmp=$(mktemp -d)
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for suite in coach-recovery-pass coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$suite.cjs" demo2; done
+          for variant in stock composed candidate; do
+            cp -a demo2 "$tmp/$variant"
+            if [[ "$variant" == stock ]]; then git show e6a379c4593c5d20365b9171e067dd21e4151b86:demo2/index.html > "$tmp/$variant/index.html"; fi
+            if [[ "$variant" == composed ]]; then git show dae9097c3e4d2b0300e687890348c73fbbbfcba4:demo2/index.html > "$tmp/$variant/index.html"; fi
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$variant"
+            .venv/bin/python "$P/native.py" "$tmp/$variant" "$variant" | tee "$tmp/$variant.out"
+          done
+          python3 - "$tmp/composed.out" "$tmp/candidate.out" <<'PY'
+          import sys,json
+          def data(p):return json.loads(next(l.split('DOSE_NEW ',1)[1] for l in open(p) if l.startswith('DOSE_NEW ')))
+          a,b=map(data,sys.argv[1:])
+          allchanges=[(x[0],x[1] and x[1]['sets'],y[1] and y[1]['sets'],x[2]==y[2]) for x,y in zip(a,b) if x!=y]
+          print('OUTCOME',allchanges)
+          assert len(a)==len(b) and allchanges
+          assert all(case[-1] in ('bonus','different-rest') and (x,y)==(3,2) and eq for case,x,y,eq in allchanges)
+          PY
