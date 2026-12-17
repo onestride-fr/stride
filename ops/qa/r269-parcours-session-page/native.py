@@ -61,6 +61,17 @@ def close_planned(d,row,cdp_page=None):
   cdp.detach()
  else: button.tap()
  expect(d).to_have_count(0);expect(row).to_be_focused()
+def forbidden_back_gestures(p,dlg):
+ button=dlg.get_by_role('button',name='Retour au parcours');box=button.bounding_box()
+ pos={'x':int(box['x']+8),'y':int(box['y']+12)}
+ for action in ['cancel','moved']:
+  cdp=p.context.new_cdp_session(p)
+  cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[pos]})
+  if action=='moved':
+   cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':pos['x']+100,'y':pos['y']+15}]})
+  cdp.send('Input.dispatchTouchEvent',{'type':'touchCancel' if action=='cancel' else 'touchEnd','touchPoints':[]})
+  p.wait_for_timeout(175);expect(dlg).to_be_visible();cdp.detach()
+ print('Touch cancellation and movement stay on sheet',flush=True)
 def move_touch(p,first,last,outside=False):
  a=first.bounding_box();b=last.bounding_box()
  if outside:b={'x':0,'y':0,'width':2,'height':2}
@@ -107,6 +118,7 @@ with sync_playwright() as pw:
     assert p.evaluate("(k)=>Object.keys(d.strideSessionOrders).length===1 && !!d.strideSessionOrders[k]",key)
     assert p.evaluate('JSON.stringify([d.program,d.active,d.history])')==json.dumps(json.loads(before)[:3],ensure_ascii=False,separators=(',',':'))
     if width>height:
+     forbidden_back_gestures(p,dlg)
      p.wait_for_timeout(240) # New physical tap after the synthetic drag has fully released.
     close_planned(dlg,row,p if width>height else None);dlg,row=open_planned(p)
     expect(dlg.locator('[data-route-handle]').nth(1).locator('xpath=..').locator('.os-sheet-exercise b')).to_have_text(marker)
