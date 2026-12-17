@@ -42,7 +42,7 @@ for x,y in zip(a,b):
  all_cable+=int('cablepress' in actual)
 if case in ('pulley-push','pulley-push-two','pulley-push-confirmed-return'):
  assert changed==list(range(1,len(a)+1)),(case,changed)
-elif case=='pulley-push-equipment-lost':
+elif case in ('pulley-push-equipment-lost','pulley-push-pain'):
  assert changed==[1,2,3],changed
 elif case=='pulley-push-venue':
  assert changed==[1,2,3,7,8,9,10,11,12],changed
