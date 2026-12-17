@@ -1,0 +1,14 @@
+# CH15 — Dos du programme Salle : preuve cumulée avec CH23
+
+**QA Salle seulement, aucun nouveau mécanisme de sélection.** Le défaut dans r265 est déjà établi dans [le dossier CH15](https://github.com/onestride-fr/stride/blob/coach/salle-ch15-material-priority-notices-r265/ops/qa/ch15-material-priority-notices-r265/HANDOFF.md), et son [A/B Salle 6/6](https://github.com/onestride-fr/stride/actions/runs/49938771342) montre exactement le travail direct non couvert, sans accuser un inventaire inconnu ni toucher au Guide. Ne pas inventer de nouveau remplacement.
+
+## Composition
+
+r265 `aa755d1f867e1552e5397082cbdd9b6f91a4ae11` → [paquet CH15](https://github.com/onestride-fr/stride/blob/7b9ef974d01ebb6edaaea59589495ee216ab7/ops/qa/ch15-release-index-r265/HANDOFF.md) `6192f148` → CH23 `45ab9312`, `fcaf67ed`, `b6b994cb` → reprendre **uniquement** les hooks Salle connus du commit CH15 `131372ab24ac8125a8eb42d4d2bb310cf4907a0f`. Le script `compose.py` agit dans une copie, garde les paramètres exacts du helper matériel CH23, le calcul des prescriptions et la priorité d’un éventuel conseil de récupération. La notice d’absence directe s’affiche dans l’Aperçu et avant lancement ; le Guide conserve les consignes du mouvement réellement listé. La variante Maison du donneur et le rendu CH19 ne font pas partie de cette recette.
+
+Empreinte composée : Git `b66a3df1f893263e7ee8cb66e11becc1eb27f374`, SHA256 `7b9df83342291d995ca07e50c9f593d136caac696abe4348ebb1b422f4c9a9cc`. Comparateur principal avant ajout de la notice : `b6b994cbf3aa3913bcc304b3c15698add2a31bbd`. Aucun hunk lecteur partagé/CH16, stockage, catalogue, média ou changement des éditions. GPT seul arbitre l’intégration.
+
+## Recette
+
+- [Cas 3×60 positif natif](https://github.com/onestride-fr/stride/actions/runs/50124429769/job/154554881750) : deux séances Haut sans travail direct du Dos, avec avertissement explicite sans blocage ; après restauration du seul Row, deux séances Haut le prescrivent et la note disparaît. Les séances jambes n’ont pas d’avertissement Dos. Six clôtures par bras.
+- [Recette de composition complète](https://github.com/onestride-fr/stride/actions/runs/50124778592) : 2×50 (Pecs/Dos avec équipement présumé puis confirmation), 3×60 (absence et retour d’un tirage) et 4×60 (Pecs/Dos, matériel déclaré absent dans un programme déjà commencé puis rétabli). Lire le verdict des jobs exacts, pas celui des premiers essais (harnachement de l’ouverture du bloc matériel et distinction de la récupération passée). Profils fictifs, positions d’inventaire exercées par le harnais, pas sur un téléphone ni sur une salle réelle. Guide de l’exercice ouvert par le vrai bouton, lancement, bilan, contrôle natif de reprise et d’historique inchangé hors clôture. Les suites Safety / REC / RESET / BONUS sont rejouées sur le blob ; ni PWA hors ligne ni multi-écrivains ne sont certifiés par ce lot.
