@@ -2,7 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from datetime import datetime,timezone,timedelta
-import threading,sys,json,hashlib,os
+import threading,sys,json,hashlib,os,re
 root=Path(sys.argv[1]).resolve()
 variant=sys.argv[2]
 waves=int(sys.argv[3])
@@ -215,8 +215,9 @@ with sync_playwright() as p:
   if variant.startswith('venue-') and i in (freq,freq*2):
    target_venue=(page.evaluate('strideHome') if variant=='venue-home' else 'Salle provisoire') if i==freq else 'Salle fictive'
    safe_snapshot=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
-   page.evaluate("dashboardSettings()")
-   page.locator('#dashsettings select').select_option(target_venue)
+   page.evaluate("show('home')")
+   page.get_by_role('button',name=re.compile('Lieu')).first.click()
+   page.locator('#dashsettings select[onchange^="selectGym"]').select_option(target_venue)
    page.wait_for_function("s=>d.gym===s && document.querySelector('#dashsettings select')?.value===s",arg=target_venue)
    page.get_by_role('button',name='Retour',exact=True).click()
    assert safe_snapshot==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
