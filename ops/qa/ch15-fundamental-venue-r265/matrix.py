@@ -188,6 +188,9 @@ with sync_playwright() as p:
    if page.evaluate("d.active.gym==='Salle provisoire'") and st['k'] in ('hack','belt','dbpress','stepup','cableone','cablelatbar','lowrow','highrow') and st['k'] not in venue_fresh:
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
     venue_fresh.add(st['k'])
+   if variant in ('venue-leg-presumed','venue-leg-belt') and page.evaluate("""(k)=>k==='leg'&&d.active.s===0&&d.active.gym==='Salle fictive'&&d.active.sessionNumber>8""",st['k']):
+    assert kg.input_value() in ('20','20.0'),(st,kg.input_value())
+    print(json.dumps({'returnLoad':kg.input_value(),'key':st['k'],'localOnly':True}),flush=True)
    kg.fill('11' if page.evaluate("d.active.gym==='Salle provisoire'") else '0' if st['k'] in ('trxpress','strideWallPush') else ('8' if st['k'] in ('hack','belt','cablefly','dblateral','cablebarcurl') else '20'))
    page.locator('#reps').fill('10')
    page.locator('#strideWorkSetAction').click()
