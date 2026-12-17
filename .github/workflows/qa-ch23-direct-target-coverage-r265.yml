@@ -1,0 +1,47 @@
+name: QA CH23 couverture directe selon équipement
+on:
+  push:
+    branches: [qa/ch23-direct-target-coverage-r265]
+    paths: ['.github/workflows/qa-ch23-direct-target-coverage-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [push-venue-db, push-venue-short, push-venue-empty, push-venue-empty-short, push-venue-vertical, push-venue-presumed-alt, push-venue-presumed-post, push-occupied, lateral-venue-db]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: onestride-fr/stride
+          ref: 7b9ef974d01ebb6edaaea59589495ee067216ab7
+          path: qa15
+          persist-credentials: false
+      - run: cd qa15 && bash ops/qa/ch15-release-index-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          C=/tmp/ch15-release
+          python3 ops/qa/ch23-equipment-preview-r265/delta.py "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = 45ab93124b78b6093424e603d959bbf0e77e71a8
+          python3 ops/qa/ch23-lateral-venue-r265/delta.py "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = fcaf67ed8f2487ce1b739991bc76ea63c35c5644
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          B=/tmp/ch23-parent
+          cp -a "$C" "$B"
+          python3 ops/qa/ch23-direct-target-coverage-r265/delta.py "$C/index.html"
+          git hash-object "$C/index.html"; sha256sum "$C/index.html"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
+          .venv/bin/python ops/qa/ch23-direct-target-coverage-r265/native.py "$B" "$CASE" 4 | tee /tmp/coverage-before.jsonl
+          .venv/bin/python ops/qa/ch23-direct-target-coverage-r265/native.py "$C" "$CASE" 4 | tee /tmp/coverage-after.jsonl
+          python3 ops/qa/ch23-direct-target-coverage-r265/compare.py "$CASE"
