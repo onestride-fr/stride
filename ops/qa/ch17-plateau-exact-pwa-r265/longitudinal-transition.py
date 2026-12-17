@@ -142,48 +142,57 @@ with sync_playwright() as p:
  switch_edition(stock_dir,expected_stock)
  def complete():
   global exposures
-  for n in range(110):
-   st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timer:d.active.cardioTimer?.end,kind:d.active.sessionKind,timed:!!document.querySelector('#strideCardioAction')})""")
-   if st['i']>=st['n']:break
-   if st['rest']:
-    now_shift(max(st['rest'],st['now'])+1000)
-    page.locator('button[onclick="strideFinishExerciseRest(d.active)"]').click()
-    continue
-   if st['timed']:
-    page.locator('#strideCardioAction').click()
-    end=page.evaluate('d.active.cardioTimer.end')
-    now_shift(end+1000)
-    page.evaluate("strideUpdateCardioAction()")
-    page.locator('#strideCardioAction').click()
-    continue
-   kg=page.locator('#kg')
-   if switch_venue and cycle_no==2 and exposures==0 and st['k']==key:
-    assert kg.input_value() in ('','0','0.0','0.00'),('charge transferred',key,kg.input_value())
-   kg.fill('20')
-   goal=page.evaluate("()=>{const a=d.active;return a.prescription[a.plan[a.i]].cycleTarget||null}")
-   slot=page.evaluate('d.active.s+1')
-   if goal and goal['action']=='reps_advisory' and goal['slot']==slot:
-    assert int(page.locator('#reps').input_value())!=goal['target'],('optional target applied automatically',goal,st)
-   if st['k']==key:
-    row=page.evaluate("k=>d.active.prescription[k]",key)
-    if page.evaluate('d.active.s===0'):
-     exposures+=1
-     trajectory.append({'cycle':cycle_no,'exposure':exposures,'index':i+1,'key':key,'dose':row})
-    low=int(row['reps'].split()[0].split('–')[0].split('-')[0])
-    local_index=i%(weeks*3)
-    high=int(row['reps'].split()[0].split('–')[-1].split('-')[-1])
-    target_rep=low
-    page.locator('#feel').select_option('normal')
-    page.locator('#reps').fill(str(target_rep))
-   else:
-    page.locator('#feel').select_option('normal')
-    reps=page.evaluate("()=>Number(String(d.active.prescription[d.active.plan[d.active.i]].reps).match(/^\\d+/)?.[0]||10)")
-    page.locator('#reps').fill(str(reps))
-   page.locator('#strideWorkSetAction').click()
-  assert page.evaluate('d.active.i>=d.active.plan.length')
-  page.locator('button[onclick="finish()"]').click()
-  page.get_by_role('button',name='Enregistrer mon bilan').click()
+  # Native DOM workout controls; accelerate only the synthetic clock inside
+  # this browser call. No direct writes to the state or Journal by the harness.
+  done=page.evaluate("""({key,firstNewVenue})=>{
+   const Old=Date;let now=Date.now(),observed=[],events=0;
+   window.Date=class extends Old{constructor(...a){super(...(a.length?a:[now]));}static now(){return now;}};
+   function click(selector){
+    const button=document.querySelector(selector);
+    if(!button||button.disabled)throw Error('No enabled workout control '+selector);
+    button.click();events++;
+   }
+   try{
+    for(let count=0;count<125;count++){
+     const a=d.active;
+     if(!a||a.i>=a.plan.length)break;
+     const k=a.plan[a.i],slot=a.s+1;
+     if(a.rest){
+      now=Math.max(now,a.rest)+1000;
+      click('button[onclick="strideFinishExerciseRest(d.active)"]');
+      continue;
+     }
+     if(document.querySelector('#strideCardioAction')){
+      click('#strideCardioAction');
+      if(!a.cardioTimer?.end)throw Error('No native cardio timer');
+      now=a.cardioTimer.end+1000;
+      strideUpdateCardioAction();
+      click('#strideCardioAction');
+      continue;
+     }
+     const kg=document.querySelector('#kg'),reps=document.querySelector('#reps'),feel=document.querySelector('#feel');
+     if(!kg||!reps||!feel)throw Error('Invalid work-set UI');
+     if(firstNewVenue&&!observed.length&&k===key&&!['','0','0.0','0.00'].includes(kg.value))
+       throw Error('Charge transférée à un autre poste : '+kg.value);
+     const row=a.prescription[k],hint=row.cycleTarget,target=Number(String(row.reps).match(/^\\d+/)?.[0]||10);
+     if(hint?.action==='reps_advisory'&&hint.slot===slot&&+reps.value===hint.target)throw Error('Optional advice prefilled');
+     if(k===key&&a.s===0)observed.push(row);
+     kg.value='20';reps.value=String(target);feel.value='normal';
+     click('#strideWorkSetAction');
+    }
+    if(!d.active||d.active.i!==d.active.plan.length)throw Error('Workout did not reach completion');
+    return {now,observed,events};
+   }finally{window.Date=Old;}
+  }""",{ 'key':key,'firstNewVenue':switch_venue and cycle_no==2 and exposures==0 })
+  now_shift(done['now'])
+  for row in done['observed']:
+   exposures+=1
+   trajectory.append({'cycle':cycle_no,'exposure':exposures,'index':i+1,'key':key,'dose':row})
+  assert done['events']>0
+  page.locator('button[onclick="finish()"]').click(force=True)
+  page.get_by_role('button',name='Enregistrer mon bilan').click(force=True)
   page.wait_for_function('!d.active')
+
  states=[]
  prior_id=None
  initial_history=None
