@@ -4336,8 +4336,18 @@ function strideCycleWorkTarget({attempts,key,dose,gym,program,now,phase,decision
  if(b.some((r,i)=>r.reps<a[i].reps))return hold('maintain');
  if(decision.state==='load')return {action:'load',kg:b[0].kg,reason:'ceiling'};
  const index=b.findIndex(r=>r.reps===decision.target-1&&r.feel==='easy');
- if(index<0)return hold('maintain');
- return {action:'reps',slot:index+1,target:decision.target,kg:b[index].kg,reason:'comparable'};
+ if(index>=0)return {action:'reps',slot:index+1,target:decision.target,kg:b[index].kg,reason:'comparable'};
+ // A normal-effort series at the floor can mask progress on a distinct
+ // numbered series. Offer only the verified same-load step, without prefilling.
+ if(phase!=='progress'||!['press','row','leg','hip'].includes(key)||
+    !['muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(program.focus)||
+    program.secondary?.includes('strength')||typeof d==='undefined'||!['regular','advanced'].includes(d.level)||
+    typeof gyms==='undefined'||!gyms[gym]?.present?.includes(key)||gyms[gym]?.absent?.includes(key))return hold('maintain');
+ const bounds=/^(\d+)\s*[-–]\s*(\d+)$/.exec(dose.reps);
+ if(!bounds)return hold('maintain');
+ const ceiling=Number(bounds[2]);
+ const at=b.findIndex((r,i)=>r.reps>a[i].reps&&r.reps<ceiling&&r.feel==='easy'&&a[i].feel==='easy');
+ return at<0?hold('maintain'):{action:'reps_advisory',slot:at+1,target:b[at].reps+1,kg:b[at].kg,reason:'series_gain'};
 }
 function strideCycleSample(attempt,key,dose,gym,program,recovering,extra){
  const since=Math.max(program.started||0,program.strideVolumeGoalChangedAt||0);
@@ -4420,7 +4430,7 @@ function strideCycleEarnedTarget(k,dose,p,now,gym){
  return !!set&&set.kg===previous.kg&&set.reps>=previous.target;
 }
 function strideCycleSessionStrategy(phase,anchors,earned){
- const candidates=anchors.filter(x=>['load','reps'].includes(x.action));
+ const candidates=anchors.filter(x=>['load','reps','reps_advisory'].includes(x.action));
  const restoring=anchors.some(x=>x.action==='ease');
  const selected=new Set();
  for(const {k} of candidates){
@@ -4478,12 +4488,13 @@ function strideApplyCycleStrategy(plan,details,p,phase,now){
  const strategy=strideCycleSessionStrategy(phase,order.filter(({k})=>!consolidate.has(k)),k=>strideCycleEarnedTarget(k,details[k],p,now,gym));
  for(const {k,action} of anchors){
   if(consolidate.has(k))details[k].cycleTarget={...details[k].cycleTarget,action:'hold',reason:'cycle_repeated_unmet'};
-  else if(['load','reps'].includes(action)&&!strategy.selected.has(k))
+  else if(['load','reps','reps_advisory'].includes(action)&&!strategy.selected.has(k))
    details[k].cycleTarget={action:'hold',reason:strategy.restoring?'cycle_recovery':'cycle_consolidate'};
   details[k].cycleIntent=strategy.restoring?'Récupération ciblée':!strategy.selected.size&&consolidate.size?'Consolidation du repère':({base:'Repères de départ',build:'Construction sur un repère',progress:strategy.selected.size>1?'Progression sur deux repères':'Progression ciblée',review:'Consolidation du cycle'})[phase];
  }
 }
 function strideCycleTargetText(step){
+ if(step.action==='reps_advisory')return 'Série '+step.slot+' : essai facultatif de '+step.target+' répétitions avec la même charge si ton geste reste maîtrisé. Tu peux conserver ton dernier repère.';
  if(step.action==='reps')return 'Série '+step.slot+' : vise '+step.target+' répétitions avec la même charge si le geste reste maîtrisé. Garde les autres séries dans leur plage.';
  if(step.action==='ease')return 'Deux passages difficiles et moins de répétitions sur la série '+step.slot+' : vise '+step.target+' répétitions sur cette série pour garder une marge.';
  if(step.action==='load')return 'Deux passages faciles en haut de la plage. Sur le même appareil, essaie le plus petit cran disponible si tu le maîtrises.';
@@ -5514,7 +5525,7 @@ function strideRouteDose(k,spec){
  const dose=spec.details?.[k];
  const seconds=spec.videoMeta?.[k]?.seconds||Math.round((dose?.minutes||0)*60);
  const target=dose?.cycleTarget;
- const detail=target&&['reps','ease'].includes(target.action)&&Number.isInteger(target.slot)&&Number.isInteger(target.target)?' · série '+target.slot+' : '+target.target+' rép.':'';
+ const detail=target&&['reps','ease','reps_advisory'].includes(target.action)&&Number.isInteger(target.slot)&&Number.isInteger(target.target)?' · '+(target.action==='reps_advisory'?'essai facultatif, ':'')+'série '+target.slot+' : '+target.target+' rép.':'';
  return isTimed(k)?(seconds?journalDuration(seconds):''):dose?.sets?dose.sets+' série'+(dose.sets>1?'s':'')+
   (strideTimedSeries(k)?' × '+strideHoldSeconds(dose)+' s':dose.reps?' × '+(String(dose.reps).endsWith(' par côté')?String(dose.reps).replace(' par côté',' rép. par côté'):dose.reps+' rép.'):'')+detail+(dose.cycleIntent?' · '+dose.cycleIntent:''):'';
 }
