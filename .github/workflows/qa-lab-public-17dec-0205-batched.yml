@@ -1,0 +1,42 @@
+name: QA only - Verify public OneStride Lab milestone JSON
+on:
+  push:
+    branches: [qa/lab-public-17dec-0205-batched]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - name: Vérifier les ressources HTTP réellement servies
+        shell: bash
+        run: |
+          set -euo pipefail
+          web='https://onestride-fr.github.io/stride'
+          tmp=$(mktemp -d)
+          for f in animation-lab/project-coach/progress.json animation-lab/personalisation-partage/progress-v2.json animation-lab/quality-reliability/progress.json animation-lab/index.html animation-lab/exercise-images/gold-f-reverse-lunge-r3.webp demo2/VERSION demo2/BUILD_REVISION; do
+            git show '1564e1e1a41c5a4a97fc037f8eaffa350a708944:'"$f" > "$tmp/expected"
+            for t in {1..9}; do
+              if curl -fsSL --max-time 10 -H 'Cache-Control: no-cache' "$web/$f?qa=$GITHUB_RUN_ID-$t" -o "$tmp/public" && cmp -s "$tmp/public" "$tmp/expected"; then break; fi
+              sleep 5
+            done
+            cmp "$tmp/public" "$tmp/expected"
+            printf 'PUBLIC %s · Git blob %s · ' "$f" "$(git hash-object "$tmp/public")"
+            sha256sum "$tmp/public" | cut -d' ' -f1
+            if [[ "$f" == demo2/* ]]; then cat "$tmp/public"; fi
+          done
+          grep -q 'Lab V1.92.327' animation-lab/index.html
+          grep -q '121894ca' animation-lab/project-coach/progress.json
+          test "$(git diff --name-only 797f446ebb6d86eee50fd01978b81bf886905367 '1564e1e1a41c5a4a97fc037f8eaffa350a708944' | paste -sd ' ' -)" = "animation-lab/personalisation-partage/progress-v2.json animation-lab/project-coach/progress.json"
+          for f in VERSION BUILD_REVISION BUILD.txt; do
+            if curl -fsSL --max-time 15 -H 'Cache-Control: no-cache' "https://onestride.fr/$f?qa=$GITHUB_RUN_ID" -o "$tmp/official"; then printf 'OFFICIEL %s ' "$f"; cat "$tmp/official"; else echo "OFFICIEL $f inaccessible"; fi
+          done
+      - name: Ouvrir l’atelier Coach public en Chrome
+        run: |
+          npm install --no-package-lock --no-save playwright-core@1.51.0
+          LAB_CHROME="$(command -v google-chrome)" node ops/qa/lab-public-17dec-0205-batched.cjs
