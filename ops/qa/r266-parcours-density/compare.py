@@ -54,13 +54,11 @@ def consult(p,base,label,boolAfter):
  if boolAfter:assertFits(o['previewfit']);assert not o['preview']['over']
  shot(p,label+'-apercu')
  choices=dlg.locator('[data-stride-route-list] button.stride-exercise-row:visible')
- choice=choices.filter(has_text=re.compile('Chest Press|Seated Row',re.I)).first
- if not choice.count():choice=choices.first
- choice.tap()
+ choices.first.tap()
  fiche=p.locator('#strideExerciseInfo[open]')
  expect(fiche.locator('.stride-bike-pilot-front')).to_be_visible();expect(fiche.locator('.stride-bike-pilot-back')).to_be_visible()
  o['fiche']=media(p);o['fichefit']=geometry(p,'#strideExerciseInfo')
- if boolAfter:assertFits(o['fichefit']);assert all(y>=44 for y in o['fiche']['steps'])
+ if boolAfter:assertFits(o['fichefit']);assert all(y>=44 for y in o['fiche']['steps']),o['fiche']
  shot(p,label+'-fiche')
  if boolAfter:
   step=fiche.get_by_role('button',name='À éviter',exact=True)

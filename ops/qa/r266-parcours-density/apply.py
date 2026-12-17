@@ -10,7 +10,7 @@ s=s[:a]+(d/'pager.js').read_text()+s[b:]
 old="const rows=section.querySelector('[data-stride-journey-week-rows]');rows.innerHTML=strideJourneyWeekRows"
 assert s.count(old)==1
 s=s.replace(old,"const rows=section.querySelector('[data-stride-journey-week-rows]');delete rows.dataset.uxAnchor;rows.innerHTML=strideJourneyWeekRows")
-a=s.index('</style>')
-assert 'ux266-week-control' in s[:a]
-s=s[:a]+(d/'density.css').read_text()+'\n'+s[a:]
+a=s.index('</head>')
+assert 'ux266-week-control' in s[:a] and 'stride-consult-instruction-controls' in s[:a]
+s=s[:a]+'<style id="stride-parcours-adaptive-density">\n'+(d/'density.css').read_text()+'\n</style>'+s[a:]
 p.write_text(s)
