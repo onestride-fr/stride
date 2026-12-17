@@ -1,0 +1,132 @@
+coach-recovery-advisory
+141 REC-001 checks, 5 wiring checks
+exit 0
+coach-reset-options
+45 reset option checks passed
+exit 0
+coach-end-bonus-advisory
+BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK
+exit 0
+coach-shared-preview
+Coach partage : 7 scénarios santé et matériel, vérification commune au lancement et à l’aperçu.
+exit 0
+quality-profile-restore
+✔ successful import persists once, survives reload and leaves the other profile intact (2.898755ms)
+✔ quota failure leaves disk, in-memory state and rendered view unchanged (0.857185ms)
+✔ restore guard active (0.629864ms)
+✔ restore guard switchDuringRead (0.577285ms)
+✔ restore guard inputData (0.546619ms)
+✔ invalid nested state is rejected before profile storage (0.638678ms)
+✔ invalid nested state is rejected before profile storage (0.756524ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12.123182
+exit 0
+quality-restore-cache
+{"oldCache":"coach-demo2-v1.0.211-r264-personalisation-native-2","newCache":"coach-demo2-v1.0.211-r264-personalisation-bibliotheque-1","failedImportPreserved":true,"successfulImportPreserved":true,"offlineReload":true,"rollbackPreserved":true,"isolated":true,"cached":"233a0e207aafb5606eb56b79891069b69153abbfef2d6c96d0f9bd957c62430a","rejected":119}
+exit 0
+local-sharing-smoke
+Démo locale : unicité, recherche préfixe, refus et glisser, deux réponses, plan identique, départ indépendant, restrictions et journal validés.
+exit 0
+creations-browser
+édition OK
+Exercice ou matériel indisponible dans ce lieu.
+Termine la séance en cours avant de continuer.
+Lieu différent ou indisponible. Vérifie ton lieu puis modifie la séance.
+Données invalides. Aucune modification effectuée.
+Stockage indisponible ou plein.
+Retour, copie et cinq refus sans écriture OK
+Exercice ou matériel indisponible dans ce lieu.
+Maison, tapis retiré puis rétabli, chrono planche 5 s, durée réelle et bilan mixte OK
+Double clic, recharge, reprise, bilan, programme inchangé et second profil OK
+exit 0
+creations-library
+Lieu différent ou indisponible. Vérifie ton lieu puis modifie la séance.
+2 semaines, lieu incompatible refusé, Salle puis Maison, Journal et Coach OK
+favoris après recharge, recherche, copies de séance et programme indépendantes OK
+Copie incompatible ou données privées détectées. Aucun import.
+Copie incompatible ou données privées détectées. Aucun import.
+Contrat de copie v1 contrôlé par liste blanche. Double import séance et programme, identifiants distincts, santé rejetée, aucune substitution.
+export/import JSON local sans données privées, champ kg refusé, deux profils et charges indépendantes OK
+exit 0
+creations-offline
+activated coach-demo2-v1.0.211-r264
+activated coach-demo2-v1.0.211-r264-personalisation-bibliotheque-1
+offline tab closed and reopened at step 3
+native 6 occurrences, 2 rounds, quota on set and finish, protected data OK
+backup download, failed restore, non-destructive restore OK
+active backup restored to a new profile and resumed at step 3
+activated coach-demo2-v1.0.211-r264
+rollback SHA-256 verified index.html 5f535547fb5a1b6e348066515d0a26aae34350a5d71610084afbe4df39871bb4
+rollback SHA-256 verified onestride-creations.js 1a7c349435ac701f2cac8210648569aba759aa180fcc5a28542e621bf344554a
+rollback offline, profile store byte-identical, alerts [
+  'Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie.',
+  'Stockage indisponible ou plein.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Stockage plein. Aucun profil ajouté.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.'
+]
+exit 0
+activated coach-demo2-v1.0.211-r264-personalisation-native-2
+activated coach-demo2-v1.0.211-r264-personalisation-bibliotheque-1
+portrait / empty library, embedded editor, duplicate week, quota and retry, week 1 closed
+landscape / future edit only, version 1 archived, concurrent stale save rejected
+Parcours 1/3, native stop and archived feedback, offline resumption of exactly 2 remaining sets
+offline / second reader refused, closed and reopened at set 2, original Journal unchanged
+temporary replacement cancelled then confirmed, template intact, independent copy, backup restored, two synthetic profiles preserved
+restored active program offline, owner remapped, final set completed in independent profile
+two simultaneous writes / one accepted version, one visible conflict, losing draft retained
+activated coach-demo2-v1.0.211-r264-personalisation-native-2
+rollback SHA-256 verified index.html a2c897e6999ad2618dcb6264831651c745926b170544e67b332f4ecdd3739a37
+rollback SHA-256 verified onestride-creations.js bfad01abebf1543e5024473761c4d2f214c1a4d625b0c7b789877b534767b042
+rollback offline, profile store byte-identical, alerts [
+  'Crée ou sélectionne une séance dans chaque créneau.',
+  'Stockage indisponible ou plein.',
+  'Un autre onglet a modifié les données. Aucun écrasement. Recharge avant de continuer.',
+  'Terminer maintenant ? Les exercices réalisés, partiels et non réalisés seront enregistrés.',
+  'Cette séance est ouverte dans un autre onglet. Ferme-le puis recharge cette page pour reprendre.',
+  'Remplacer par Chest Press ? Vérifie les séries et la charge remise à zéro.',
+  'Remplacer par Chest Press ? Vérifie les séries et la charge remise à zéro.',
+  'Lancer cette adaptation à QA uniquement pour cette séance ? Le programme restera inchangé.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Un autre onglet a modifié les données. Aucun écrasement. Recharge avant de continuer.'
+]
+activated coach-demo2-v1.0.212-r265
+activated coach-demo2-v1.0.211-r264-personalisation-bibliotheque-1
+Vide, homonymes, tri stable, filtres cumulés, retour navigateur et éditeur, copie reçue sans charges OK
+Suppression annulée, quota, onglet périmé, répétition et source retirée sans perte OK
+Ancien registre, 13e séance refusée sans écriture, brouillon conservé, libération puis nouvel ajout OK
+Parcours natif, verrou historique, Journal et Coach intacts, sauvegarde privée, refus, quota et restauration additive ancienne et actuelle OK
+Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.
+Portable hors ligne depuis accueil vierge, profil seul, bibliothèque, favori, Parcours, Journal et mesures rechargés OK
+activated coach-demo2-v1.0.212-r265
+rollback SHA-256 verified index.html 2b5ecd98cf51b7fefcb53152f783cde53284d72a5466866564745a4e2151ba6a
+rollback SHA-256 verified stride-coach-resistance-experience.js 491bddc0e81747cd82a0b0058fb93259fade2888c6889de858ef5a2938b86dfa
+rollback SHA-256 verified coach-salle-exercise-variation.js 8856a6b8a40d3f7113fadb077fbabfe89487937054fc8db65f6b1102630ed9a0
+rollback offline, profile store byte-identical, alerts [
+  'Supprimer « Copie · Cycle » de Mes créations ? Les autres programmes et le Journal seront conservés.',
+  'Supprimer « Élan » de Mes créations ? Les autres programmes et le Journal seront conservés.',
+  'Supprimer « Élan » de Mes créations ? Les autres programmes et le Journal seront conservés.',
+  'Stockage indisponible ou plein.',
+  'Supprimer « Élan » de Mes créations ? Les autres programmes et le Journal seront conservés.',
+  'Un autre onglet a modifié les données. Aucun écrasement. Recharge avant de continuer.',
+  'Supprimer « Élan » de Mes créations ? Les autres programmes et le Journal seront conservés.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Stockage indisponible ou plein.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Restauration terminée. Choisis le profil ajouté.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Restauration terminée. Choisis le profil ajouté.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Restauration terminée. Choisis le profil ajouté.',
+  'Limite de stockage atteinte (12 séances).',
+  'Supprimer « Élan » de Mes créations ? Les autres programmes et le Journal seront conservés.'
+]
