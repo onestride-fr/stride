@@ -22,6 +22,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object demo2/index.html)" = e0c4583133787f910861fc69f2d048bf52c5aa9f
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          git hash-object demo2/index.html; sha256sum demo2/index.html
           test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = 9b88ca04cf7690087b44608cac244f7beef9d7808d743fbb253469a1ccb9ea73
           python3 -m venv /tmp/qa
           /tmp/qa/bin/pip -q install playwright==1.51.0
