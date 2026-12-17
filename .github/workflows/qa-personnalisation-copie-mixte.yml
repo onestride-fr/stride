@@ -178,6 +178,8 @@ jobs:
             assert.equal(await p.locator('#copyFile').count(),0);
            }
            assert.equal(await disk(),diskActive);assert.equal(await st(),activeBefore);
+           if(await p.locator('#goaldialog[open]').count())await p.keyboard.press('Escape');
+           await p.waitForFunction('!document.querySelector("#goaldialog[open]")');
            await ev("show('history')");await p.locator('[onclick="StrideCreations.resume()"]').click();
            await p.click('.stride-session-menu');await click('Terminer la séance maintenant');await click('Enregistrer mon bilan');await p.waitForFunction('!d.active');
            assert.equal(await ev('JSON.stringify(d.history.slice(0,1))'),past);
