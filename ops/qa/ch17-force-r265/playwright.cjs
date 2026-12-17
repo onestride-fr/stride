@@ -18,7 +18,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
  tab.on('pageerror',err=>failures.push(err.message));
  await tab.goto(origin,{waitUntil:'domcontentloaded'});
  await tab.waitForFunction(()=>typeof strideRouteProgramAt==='function'&&typeof strideHomePreview==='function');
- const rows=await tab.evaluate(`(async()=>{
+ const rows=await Promise.race([tab.evaluate(`(async()=>{
   const day=86400000,t0=Date.UTC(2026,10,9,14),now=t0+${weeks*7-11}*day;
   Date.now=()=>now;
   const venue='Salle fictive',p={id:'cycle-force',focus:'strength',secondary:[],frequency:4,weeks:${weeks},completed:${weeks*4-6},total:${weeks*4},started:t0,sessions:[],changes:[]};
@@ -72,11 +72,21 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
   }
   reset();d.history=history();
   const preview=strideRouteProgramAt(d.program,p.completed,90),journalBefore=JSON.stringify(d.history);
-  page='home';render();if(document.getElementById('duration'))document.getElementById('duration').value='90';
-  await start();
-  result.launch={ok:!!d.active,samePlan:JSON.stringify(d.active?.originalPlan)===JSON.stringify(preview.plan),sameDose:JSON.stringify(d.active?.originalPrescription?.[k])===JSON.stringify(preview.details[k]),history:JSON.stringify(d.history)===journalBefore,cue:!!document.querySelector('[data-stride-force-rep-cue]')};
+  show('home');if(document.getElementById('duration'))document.getElementById('duration').value='90';
+  result.trace={plan:preview.plan,dose:preview.details[k],key:k,journalBefore};
   return result;
- })()`);
+ })()`),new Promise((_,no)=>{setTimeout(()=>no(Error('Time out: UI préparation et Parcours')),25000).unref();})]);
+ const launch=tab.locator('button[onclick="start()"]').first();
+ await launch.click({timeout:8000});
+ const flow=await tab.waitForFunction(()=>!!d.active||!!document.querySelector('[data-stride-ordinary-launch]'),{},{timeout:8000});
+ if(await tab.locator('[data-stride-ordinary-launch]').count())await tab.locator('[data-stride-ordinary-launch]').first().click({timeout:8000});
+ await tab.waitForFunction(()=>!!d.active,{},{timeout:8000});
+ rows.launch=await tab.evaluate(({plan,dose,key,journalBefore})=>({
+  ok:!!d.active,samePlan:JSON.stringify(d.active?.originalPlan)===JSON.stringify(plan),
+  sameDose:JSON.stringify(d.active?.originalPrescription?.[key])===JSON.stringify(dose),
+  history:JSON.stringify(d.history)===journalBefore,cue:!!document.querySelector('[data-stride-force-rep-cue]')
+ }),rows.trace);
+ delete rows.trace;
  assert.deepEqual(rows.launch,{ok:true,samePlan:true,sameDose:true,history:true,cue:false});
  assert(rows.scope.every(x=>x.unchanged));
  assert(rows.scope.find(x=>x.name==='progression').role==='technique',JSON.stringify(rows));
