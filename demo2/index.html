@@ -864,6 +864,27 @@ html[data-theme] body[data-page=journey] #app .os-par-session>button{padding:4px
  #app .os-par [data-stride-journey-week-rows]:has(.os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest)) .os-ag-day{grid-template-columns:minmax(0,1fr);gap:0}
 }
 #app .os-par-week .os-par-rail{max-inline-size:100%;min-inline-size:0;inline-size:100%;box-sizing:border-box;contain:paint}
+#app .os-ag-short-day{display:none}
+@media(max-height:700px) and (orientation:portrait){
+ #app .os-par-session>button{padding-inline:1px!important;white-space:normal!important;overflow-wrap:anywhere}
+}
+@media (orientation:landscape) and (max-height:515px),(max-height:700px) and (orientation:portrait){
+ #app .os-par [data-stride-journey-week-rows]:has(.os-ag-day:nth-child(7)) .os-ag-day{grid-template-columns:37px minmax(0,1fr);gap:2px;align-items:center}
+ #app .os-par .os-ag-short-day{display:inline}
+ #app .os-par .os-ag-long-day{display:none}
+ #app .os-ag-day .os-par-row{min-height:44px;height:44px;grid-template-columns:10px minmax(0,1fr) auto;padding:1px 3px}
+ #app .os-ag-day .os-par-row span:has(>b){min-width:0}
+ #app .os-ag-day .os-par-row b,#app .os-ag-day .os-par-row small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #app .os-ag-day .os-ag-title{display:inline}
+}
+@media (orientation:landscape) and (max-height:515px){
+ #app .os-par-week{position:static;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #app .os-par-week-head{grid-column:1;grid-row:1;display:block;text-align:left}
+ #app .os-par-week-head>button,#app .os-par-week-head [data-par-pivot]{display:none}
+ #app .os-par-week .os-par-phase{grid-column:2;grid-row:1;text-align:right}
+ #app .os-par-week .os-par-rail,#app .os-par-week [data-stride-journey-week-rows]{grid-column:1/-1}
+ #app .os-ag-rest{min-height:18px}
+}
 </style></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
  const root=document.documentElement,portrait=matchMedia('(orientation:portrait)');
@@ -6662,7 +6683,7 @@ function strideParcoursWeekRows(p,a,h,w){
   else if(i<p.completed){status='Détail indisponible dans le Journal';badge='–';state='past';}
   else {status=(i===p.completed?'Prochaine séance':'À venir')+(stridePlannedRecovery(p,i)?' · Récupération facultative':'');badge=i===p.completed?'→':'○';state=i===p.completed?'next':'future';if(!a||i>p.completed)action='strideParcoursUpcoming('+i+',this)';}
   const title=strideParcoursTitle(name)[0];
-  const row='<i aria-hidden="true">'+badge+'</i><span><b>Séance '+(i+1)+(title?' · '+esc(title):'')+'</b><small>'+esc(status)+'</small></span>'+(action?'<span aria-hidden="true" class="os-par-chevron">›</span>':'');
+  const row='<i aria-hidden="true">'+badge+'</i><span><b>Séance '+(i+1)+(title?' <span class="os-ag-title">· '+esc(title)+'</span>':'')+'</b><small>'+esc(status)+'</small></span>'+(action?'<span aria-hidden="true" class="os-par-chevron">›</span>':'');
   const attr=' class="os-par-row os-par-'+state+'" data-par-slot="'+i+'"'+(rec?' data-par-record="'+rec.index+'"':'');
   entries.set(i,action?'<button type="button"'+attr+' onclick="'+action+'">'+row+'</button>':'<div'+attr+'>'+row+'</div>');
  }
