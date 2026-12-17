@@ -1,8 +1,5 @@
 name: QA CH15 tronc natif r265
 on:
-  push:
-    branches: [qa/ch15-trunk-families-r265]
-    paths: ['.github/workflows/qa-ch15-trunk-r265.yml', 'ops/qa/ch15-trunk-families-r265/**']
   workflow_dispatch:
 permissions:
   contents: read
