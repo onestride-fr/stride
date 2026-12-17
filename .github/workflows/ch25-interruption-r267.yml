@@ -1,0 +1,28 @@
+name: CH25 CH17 r267 continuity witnesses
+on:
+  push:
+    branches: [qa/ch25-interruption-r267]
+permissions:
+  contents: read
+jobs:
+  journey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [1, 4]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = eef04a8744548fad2f32b116e5619ffc07013ebc
+          python3 ops/build-stride-demo-catalogue.py demo2
+          for test in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$test.cjs" demo2; done
+          node ops/qa/ch25-interruption-r267/fixtures.cjs >/tmp/fixtures.json
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch25-interruption-r267/native.py demo2 /tmp/fixtures.json "${{ matrix.case }}"
