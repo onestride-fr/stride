@@ -52,7 +52,7 @@ def propose(pg,dlg,w,f):
  review=pg.locator('#strideReviewProgramRhythm[open]');review.wait_for()
  return review
 def open_active_program(pg):
- pg.locator('nav [data-route="journey"]').click()
+ pg.locator('.routeworkhead .routejourneybutton').click()
  pg.get_by_role('button',name='Consulter le programme complet',exact=True).click()
  return pg.locator('#programdialog[open]')
 def run(pg,dialogs,decide):
