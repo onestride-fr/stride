@@ -81,8 +81,8 @@ function strideProgramRoadmap(trigger){
  #strideProgramRoadmap .os-rm-metrics div:first-child{border-inline-start:0}
  #strideProgramRoadmap .os-rm-metrics strong{color:inherit;font-size:clamp(1.03rem,4.2vmin,1.55rem);line-height:1.1;font-variant-numeric:tabular-nums}
  #strideProgramRoadmap .os-rm-metrics small{font-size:.63rem;opacity:.8}
- #strideProgramRoadmap nav.os-rm-tabs{position:static;inset:auto;z-index:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:none;padding:0}
- #strideProgramRoadmap nav.os-rm-tabs button{font-size:clamp(.64rem,2.8vmin,.82rem);font-weight:650;padding:4px 2px}
+ #strideProgramRoadmap .os-rm-tabs{position:static;inset:auto;z-index:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:none;padding:0}
+ #strideProgramRoadmap .os-rm-tabs button{font-size:clamp(.64rem,2.8vmin,.82rem);font-weight:650;padding:4px 2px}
  #strideProgramRoadmap button[aria-pressed=true]{border-color:var(--accent,#79bba4);background:color-mix(in srgb,var(--accent,#79bba4) 13%,transparent)}
  #strideProgramRoadmap .os-rm-body{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px}
  #strideProgramRoadmap .os-rm-display{min-height:0;display:flex;flex-direction:column;justify-content:flex-start;justify-content:safe center;gap:5px;padding:6px 9px;border-radius:13px;border:1px solid var(--stride-border,#394641);background:color-mix(in srgb,currentColor 4%,transparent);font-size:.79rem;line-height:1.3}
@@ -103,14 +103,14 @@ function strideProgramRoadmap(trigger){
    #strideProgramRoadmap[open]{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:7px}
    #strideProgramRoadmap .os-rm-head,#strideProgramRoadmap .os-rm-footer{grid-column:1/-1}
    #strideProgramRoadmap .os-rm-hero{grid-area:2/1/4/2;align-content:center}
-   #strideProgramRoadmap nav.os-rm-tabs{grid-area:2/2}
+   #strideProgramRoadmap .os-rm-tabs{grid-area:2/2}
    #strideProgramRoadmap .os-rm-body{grid-area:3/2}
  }
  </style>
  <header class="os-rm-head">${button('‹','aria-label="Retour" data-rm-close')}<div><small>Feuille de route du Coach</small><h2 id="strideProgramRoadmapTitle" tabindex="-1">Mon programme</h2></div></header>
  <section class="os-rm-hero"><div class="os-rm-name">${glyph}<h3 title="${esc(p?.name||'Ton prochain programme')}">${esc(p?.name||'Ton prochain programme')}</h3></div>${p?'<div class="os-rm-metrics">'+tile(p.weeks,p.weeks===1?'semaine':'semaines')+tile(p.total,strideRecoveryWeekSummary(p)?'créneaux':'séances')+tile(target||'—',Number(d.lastDuration)?'min / séance':'min · par défaut')+'</div>':''}</section>`;
  if(p){
-   dlg.insertAdjacentHTML('beforeend','<nav class="os-rm-tabs" aria-label="Dans mon programme">'+tabs.map((t,i)=>button(t,'data-rm-tab="'+i+'" aria-pressed="'+(i===0)+'"')).join('')+'</nav><div class="os-rm-body"><div class="os-rm-display" aria-live="polite"></div><div class="os-rm-pager" hidden>'+button('‹','data-rm-prev aria-label="Lire la page précédente"')+'<output></output>'+button('›','data-rm-next aria-label="Lire la suite"')+'</div></div><footer class="os-rm-footer">'+
+   dlg.insertAdjacentHTML('beforeend','<div class="os-rm-tabs" role="group" aria-label="Dans mon programme">'+tabs.map((t,i)=>button(t,'data-rm-tab="'+i+'" aria-pressed="'+(i===0)+'"')).join('')+'</div><div class="os-rm-body"><div class="os-rm-display" aria-live="polite"></div><div class="os-rm-pager" hidden>'+button('‹','data-rm-prev aria-label="Lire la page précédente"')+'<output></output>'+button('›','data-rm-next aria-label="Lire la suite"')+'</div></div><footer class="os-rm-footer">'+
     (page==='journey'?'':button('Voir mon parcours','class="os-rm-priority" data-rm-journey'))+
     (d.active?'<small>Ajustements après la séance en cours.</small>':p.trial?'':p.completed>=p.total?button('Bilan du programme','data-rm-settings="bilan"'):button('Réglages','data-rm-settings="reglages"')+button('Réévaluer','data-rm-settings="reevaluer"'))+'</footer>');
  }else dlg.insertAdjacentHTML('beforeend','<div></div><div class="os-rm-display"><p>Choisis tes objectifs pour préparer un programme avec ton Coach.</p></div><footer class="os-rm-footer">'+button('Définir mes objectifs','class="os-rm-priority" data-rm-goals')+'</footer>');

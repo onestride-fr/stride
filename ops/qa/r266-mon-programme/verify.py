@@ -46,8 +46,11 @@ with sync_playwright() as pw:
   assert not dlg.get_by_text('Détails du programme et calendrier').count()
   keys=['Vue d’ensemble','Répartition','Progression','Pourquoi ?'] if state!='none' else [None]
   for tab in keys:
-   if tab:dlg.get_by_role('button',name=tab,exact=True).click()
-   p=pg.evaluate(probe); print(w,h,theme,state,tab,p['h'],p['sh'],p['bh'],p['bsh'],flush=True)
+   if tab:
+    b=dlg.get_by_role('button',name=tab,exact=True)
+    b.tap()
+    assert b.get_attribute('aria-pressed')=='true',(tab,dlg.inner_text())
+   p=pg.evaluate(probe); print(w,h,theme,state,tab,p['h'],p['sh'],p['bh'],p['bsh'],p['children'],flush=True)
    assert p['sh']<=p['h']+1 and p['sw']<=p['w']+1 and p['bsh']<=p['bh']+1 and not p['off'],p
    if tab=='Pourquoi ?':
     count=0
