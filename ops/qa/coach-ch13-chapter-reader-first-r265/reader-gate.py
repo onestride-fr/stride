@@ -243,6 +243,8 @@ with sync_playwright() as p:
  page.get_by_role('button',name='Reprendre →',exact=True).click()
  complete()
  assert page.evaluate("d.history.length===1 && d.program.completed===1 && !d.active")
+ first_history=page.evaluate("JSON.stringify(d.history[0])")
+ first_program=page.evaluate("d.program.id")
  stock_state=digest_state()
  if gate_case=='unknown':
   unqualified=ctx.new_page()
@@ -306,7 +308,9 @@ with sync_playwright() as p:
  assert digest_state()==live and week()==original
  page.get_by_role('button',name='Reprendre →',exact=True).click()
  complete()
- assert page.evaluate("n=>d.history.length===n && d.history.at(-1).closureKind==='finished' && d.program.completed===n && !d.active",2)
+ closure=page.evaluate("()=>({program:d.program.id,completed:d.program.completed,active:!!d.active,journal:d.history.map(h=>[h.programId,h.closureKind]),first:JSON.stringify(d.history[0])})")
+ assert savedid!=first_program and closure=={'program':savedid,'completed':1,'active':False,'journal':[[first_program,'finished'],[savedid,'finished']],'first':first_history},closure
+ print(json.dumps({'distinctProgramClosures':len(closure['journal']),'newProgramCompletion':closure['completed'],'oldJournalExact':True}),flush=True)
  stable=digest_state()
  if pending_mode:
   page.evaluate("show('journey');strideUpcomingSession(6)")
