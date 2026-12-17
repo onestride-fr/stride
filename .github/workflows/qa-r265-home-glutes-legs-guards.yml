@@ -1,0 +1,24 @@
+name: QA r265 Maison glutes and legs - exact product guard suites
+on:
+  push:
+    branches: [qa/r265-home-glutes-legs-guards]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate exact code with existing Maison and REC RESET BONUS suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/d45bdb7a0c9764a2779d5dc785a8cb4351f64568/demo2/index.html" -o demo2/index.html
+          test "$(git hash-object demo2/index.html)" = 0078ee1895b02677b6f2bb2dd785079c0b06700f
+          sha256sum demo2/index.html
+          for n in coach-home-muscle-roles coach-home-forecast coach-home-mixed-role coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = 256ae638185e509f3a95bc29fdf561ac3eb056bb3c4a4333eb70bb9e55629ed6
+          sha256sum demo2/index.html
