@@ -48,12 +48,16 @@ def switch_app(page,root,expected,previous):
 def go_offline(ctx,page,expected):
  global network_off
  # Real test origin rejects all HTTP while Chromium network emulation is also offline.
- network_off=True;c0=len(hits);ctx.set_offline(True);page.close()
+ network_off=True;c0=len(hits);ctx.set_offline(True);previous=page
+ # Leave the previous page passive until the new, blank tab receives its document.
+ # This avoids tearing down the last controlled client during Chromium's next navigation.
  page=ctx.new_page();page.set_default_timeout(15000);page.bring_to_front()
  visit(page,expected==NEW)
  assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
  assert page.evaluate("""async()=>{try{await fetch('./qa-unavailable',{method:'POST'});return false}catch{return true}}""")
  assert len(hits)==c0,(hits[c0:],expected)
+ assert raw(previous)==raw(page)
+ previous.close()
  return page
 def reconnect(ctx,page):
  global network_off
