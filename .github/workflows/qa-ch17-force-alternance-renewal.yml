@@ -32,6 +32,22 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           export NODE_PATH="/tmp/ch17-force-renewal-pw/node_modules"
           timeout -k 5s 120s node ops/qa/ch17-force-alternance-renewal-r265/native.cjs /tmp/ch17-compose-q/joint "$WEEKS" baseline "$MODE" | tee /tmp/ch17-force-baseline.json
+          cp -a /tmp/ch17-compose-q/joint /tmp/ch17-force-candidate
+          python3 ops/qa/ch17-force-alternance-renewal-r265/force-return.py /tmp/ch17-force-candidate/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/ch17-force-candidate/tests/$s.cjs"; done
+          timeout -k 5s 120s node ops/qa/ch17-force-alternance-renewal-r265/native.cjs /tmp/ch17-force-candidate "$WEEKS" candidate "$MODE" | tee /tmp/ch17-force-candidate.json
+          node - <<'NODE'
+          const a=require('/tmp/ch17-force-baseline.json'),b=require('/tmp/ch17-force-candidate.json'),s=require('node:assert/strict');
+          const unchanged=x=>[x.report,x.scope.map(r=>[r.name,r.role,r.dose,r.plan,r.advice,r.doseUnchanged,r.readOnly])];
+          s.deepEqual(unchanged(a),unchanged(b));
+          for(const [i,x] of a.scope.entries()){
+           const y=b.scope[i], changed=x.role===null&&x.kg!==null;
+           s.equal(y.kg,changed?null:x.kg,JSON.stringify({x,y}));
+           s.equal(y.explanation,changed,JSON.stringify({x,y}));
+          }
+          s(b.offline.activeUntouched&&b.offline.refused>0);
+          console.log(JSON.stringify({mode:b.mode,before:a.visible,after:b.visible,offline:b.offline,oldPlateau:a.report.plateau,onlyRoleBoundRecallChanged:true,scenarios:b.scope.length}));
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
