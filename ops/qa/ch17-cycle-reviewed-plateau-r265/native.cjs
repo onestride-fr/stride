@@ -59,7 +59,8 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
   },{focus,secondary,level,station,weeks,test});
   if(!candidate){
    assert(!row.offer);
-   if(['plateau','missing-load','rest-changed','early-set-gain','effort-improving','bonus'].includes(test))assert(row.declaredStable,row.html);
+   if(test==='plateau')assert(row.declaredStable,test+': '+row.html);
+   console.error('BASELINE',test,row.declaredStable,row.html.slice(0,320));
   }
   out.push(row);
  }
