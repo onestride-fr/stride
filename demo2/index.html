@@ -3846,6 +3846,45 @@ function strideSportCoreSlot(p,kind,mins){
  const kinds=weekKinds(p);
  return kinds.length>0&&p.completed%kinds.length===kinds.indexOf('combined');
 }
+// Keep the resistance strategy when preparing an additional sport. The
+// extra is local to one weekly work slot, never a new calendar requirement.
+function strideSecondarySportSlot(p,kind,mins,{now,factor,ready,event,ext,tired,chooseTraining,opts}){
+ if(!p?.id||p.closed||p.trial||p.onceKind||p.stridePendingLayout||strideProgramLayout(p)||d.active||
+    strideAtHome()||strideJunior()||strideAge()<18||d.level!=='regular'||d.strideResistanceExperience!=='familiar'||
+    !d.strideGymConfirmed||gyms[gymName()]?.archived||p.gym&&p.gym!==gymName()||
+    !p.secondary?.includes('sport')||p.secondary.includes('endurance')||
+    !Number.isInteger(p.sportFrequency)||p.sportFrequency<1||mins<40||
+    factor!==1||ready.factor!==1||event.stage!=='none'||tired||chooseTraining||opts.chooseTraining||
+    opts.forceCheck||opts.curlShadow||opts.futurePreview||ext.hard||ext.muscles.size||
+    hardFatigue(now)||strideRecentHealthSignal(now)||!coachScreenAllows(d.coachScreen)||
+    d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length)return '';
+ const schedule=weekKinds(p),slot=p.completed%p.frequency;
+ // Honor the saved sport choice; merely mentioning a sport is not permission
+ // to insert a training stimulus. Select B, not an optional recovery slot.
+ if(p.focus==='strength'&&p.sportPriority==='hiking'&&kind==='lowerB'&&slot===schedule.indexOf('lowerB'))return 'hiking';
+ if(p.focus==='glutes'&&p.sportPriority==='racket'&&p.secondary.includes('upper')&&kind==='lowerB'&&slot===schedule.indexOf('lowerB'))return 'racket';
+ return '';
+}
+function strideHikingSupportRows(p,now,pool,rows,allocate){
+ const from='legext',to='stepup',base=rows.find(r=>r.k===from);
+ if(!base||!rows.some(r=>r.k==='leg'&&r.sets>=2)||rows.some(r=>r.k===to)||
+    !exercisePresent(to)||!safeAvailable(to)||!strideMannequinEntry(to)?.images?.length)return null;
+ // Keep an accessory that this person has already used on this cycle's
+ // second legs day. Closed, comparable log evidence only; never transfer loads.
+ if((d.history||[]).some(h=>h?.programId===p.id&&h.gym===gymName()&&h.sessionKind==='lowerB'&&
+    h.closureKind==='finished'&&!h.partial&&!h.supplemental&&!h.once&&
+    Number(h.end||h.start)>=Number(p.started||0)&&Number(h.end||h.start)<=now&&
+    h.logs?.some(z=>z?.k===from&&z.reps>0)))return null;
+ const next=allocate(pool.filter(k=>k!==to).map(k=>k===from?to:k),{[to]:base.sets});
+ const replacement=next.find(r=>r.k===to);
+ if(!replacement||replacement.sets!==base.sets||replacement.strideForceRole||
+    !/par c[oô]t[eé]/i.test(String(replacement.reps))||next.length!==rows.length)return null;
+ const same=(a,b)=>a&&b&&JSON.stringify(a)===JSON.stringify(b);
+ if(rows.some(r=>r.k!==from&&!same(r,next.find(x=>x.k===r.k))))return null;
+ const minutes=a=>a.reduce((total,row)=>total+row.minutes,0);
+ if(!Number.isFinite(minutes(next))||minutes(next)-minutes(rows)>4)return null;
+ return next;
+}
 const strideExternalUpperPreserved='L’activité d’endurance récente a surtout sollicité les jambes. Je conserve le travail du haut du corps compatible avec tes repères.';
 function strideSeparateHardEnduranceFromUpper(p,kind,now,event,ready){
  if(!['upperA','upperB'].includes(kind)||p.onceKind||p.trial||!(strideAge()>=18)||
@@ -4602,7 +4641,12 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
   if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
    ' varie le travail accessoire de la semaine. Tes repères, la dose et le repos restent identiques. Utilise une charge adaptée à ce mouvement.');
  }
-for(const row of rankedAccessory?.rows||prescribedRows){
+const sportSecondary=strideSecondarySportSlot(p,kind,mins,{now,factor,ready,event,ext,tired,chooseTraining,opts});
+const ordinaryRows=rankedAccessory?.rows||prescribedRows;
+const sportRows=sportSecondary==='hiking'&&!rankedAccessory?
+ strideHikingSupportRows(p,now,pool,ordinaryRows,allocateStrideLower):null;
+if(sportRows)warnings.push('Randonnée en objectif complémentaire : la montée sur bloc travaille une jambe à la fois. La presse et les autres exercices repères restent en place. Ne reprends pas la charge d’un autre mouvement.');
+for(const row of sportRows||ordinaryRows){
  const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?'Bloc force : séries plus courtes sur ce mouvement déjà maîtrisé. Garde une marge de 2–3 répétitions ; la charge n’est pas changée.':tired||factor<1?'Très facile, garde 4–5 répétitions en réserve.':row.techniqueHandoff?'Tu retrouves la plage de force sur cet exercice. Garde une charge maîtrisée ; aucune hausse n’est imposée.':row.techniqueGuidance?strideNormalTechniqueCue(row.k):row.techniqueIntro?'Technique d’abord : choisis une résistance facile à contrôler et garde une marge. Arrête la série si le geste se dégrade.':phase.phase==='base'?'Apprends le mouvement : garde 3–4 répétitions en réserve.':'Garde 2–3 répétitions en réserve, sans dégrader la technique.';
  if(add(row.k,row.sets,row.rest,row.reps,row.minutes,intensity)){
   if(!d.active&&!opts.futurePreview&&!opts.chooseTraining&&!opts.forceCheck&&!opts.curlShadow&&!tired&&factor===1&&ready.factor===1&&event.stage==='none'){
@@ -4652,6 +4696,13 @@ if(strideSportCoreSlot(p,kind,mins)&&factor===1&&event.stage==='none'&&ready.fac
   const finalCardio=plan.findLastIndex((k,i)=>i>0&&isTimed(k));
   if(finalCardio>0){plan.pop();plan.splice(finalCardio,0,key);}
  }
+}
+if(sportSecondary==='racket'&&!plan.some(k=>muscleFor(k)==='core')&&!recent.has('core')){
+ const key='pal',rest=60,sets=2,reps='8–10 par côté',cost=strideSeriesMinutes(sets,rest,reps);
+ if(exercisePresent(key)&&safeAvailable(key)&&strideMannequinEntry(key)?.images?.length&&
+    (counts.core||0)+sets<=goalCap(p,'core')&&
+    add(key,sets,rest,reps,cost,'Gainage anti-rotation : mouvement lent, garde une marge.'))
+  warnings.push('Raquette en objectif complémentaire : garde un court travail de contrôle du tronc, sans retirer le travail des jambes ou du haut du corps.');
 }
 if(remaining>=8)warnings.push('La séance prévue est plus courte que le temps choisi.');
 if(protectRecent&&plan.some(k=>Object.keys(muscleCredits(k)).some(g=>recent.has(g))))warnings.push('Cette séance tient compte de l’activité extérieure ou de l’épreuve enregistrée.');if(chooseTraining)warnings.push('Tu as choisi le renforcement malgré le conseil de récupération. Volume supplémentaire limité ; garde une marge confortable et arrête si douleur, malaise ou fatigue inhabituelle.');
