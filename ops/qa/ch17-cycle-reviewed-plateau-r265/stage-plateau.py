@@ -22,17 +22,17 @@ function strideCycleReviewedPlateau(p,k,now,gym){
  if(!gyms[gym]?.present?.includes(k)||gyms[gym]?.absent?.includes(k)||gyms[gym]?.archived||
     !safeAvailable(k)||!coachScreenAllows(d.coachScreen)||hardFatigue(now)||
     (d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||strideRecentHealthSignal(now))return null;
- const days=strideRecentAttemptDays(k,now,4,{windowDays:35});
- if(days.length!==4)return null;
- const first=days[0].h,last=days[3].h,dose=last.originalPrescription?.[k];
+ const days=strideRecentAttemptDays(k,now,Infinity,{windowDays:28});
+ if(days.length<4)return null;
+ const first=days[0].h,last=days.at(-1).h,dose=last.originalPrescription?.[k];
  const bounds=/^(\d+)\s*[-–]\s*(\d+)$/.exec(dose?.reps||'');
  if(!bounds||!Number.isInteger(dose.sets)||dose.sets<2||dose.sets>4||
     !Number.isInteger(dose.rest)||dose.rest<1||strideDosePerSide(dose)||+bounds[2]<=+bounds[1])return null;
- const when=days.map(x=>dayNumber(localDay(x.h.end))),daysWide=when[3]-when[0],day=86400000;
- if(daysWide<21||when.some((n,i)=>i>0&&(!Number.isFinite(n)||n-when[i-1]<4||n-when[i-1]>10))||
+ const when=days.map(x=>dayNumber(localDay(x.h.end))),daysWide=when.at(-1)-when[0],day=86400000;
+ if(daysWide<21||when.some((n,i)=>i>0&&(!Number.isFinite(n)||n-when[i-1]<1||n-when[i-1]>10))||
     !Number.isFinite(last.end)||last.end>now||now-last.end>10*day||
     days.some((x,i)=>i>0&&x.h.start<=days[i-1].h.end)||
-    new Set(days.map(x=>x.h.sessionNumber)).size!==4||days.some(x=>!Number.isInteger(x.h.sessionNumber)))return null;
+    new Set(days.map(x=>x.h.sessionNumber)).size!==days.length||days.some(x=>!Number.isInteger(x.h.sessionNumber)))return null;
  if(strideCyclePlannedFatigueBreak(d.history,first.end,now,p,k,dose,gym))return null;
  // Supplementary work is not evidence that the planned target was attempted.
  // Decline a recommendation in the presence of ambiguous extra exposures.
@@ -43,11 +43,11 @@ function strideCycleReviewedPlateau(p,k,now,gym){
    z.loadKind!==undefined&&z.loadKind!=='external'))||samples[0].every(x=>x.reps>=+bounds[2]))return null;
  const signature=x=>JSON.stringify(x.map(z=>[z.kg,z.reps,z.feel]));
  if(samples.some(x=>signature(x)!==signature(samples[0])))return null;
- return {k,daysWide};
+ return {k,daysWide,examples:days.length};
 }
 function strideCyclePlateauReviewChoice(info){
  return '<section data-stride-cycle-plateau><p><b>'+esc(E[info.k]?.[0])+
-  '</b> : mêmes séries à charge et effort comparables à quatre reprises sur '+info.daysWide+
+  '</b> : mêmes séries à charge et effort comparables sur '+info.examples+' séances en '+info.daysWide+
   ' jours. Ces relevés ne disent pas si tu as cherché à faire plus.</p>'+
   '<details data-stride-plateau-try><summary>J’ai essayé de progresser</summary><p>Pour le prochain cycle, conserve ce repère et une charge maîtrisée. Note les répétitions réellement faites, à repos comparable, sur deux nouveaux passages avant d’envisager une hausse. Ton objectif et ton programme ne changent pas ici.</p></details>'+
   '<details data-stride-plateau-keep><summary>Je voulais garder mon repère</summary><p>Tu peux continuer ainsi. Aucun objectif, réglage ou exercice n’est modifié.</p></details></section>';
