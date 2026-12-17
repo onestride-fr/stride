@@ -1,4 +1,4 @@
-name: QA CH14 Salle Régulier — complexité de la charnière A/B
+name: QA CH14 Salle Régulier — complexité et charge de départ
 on:
   push:
     branches: ['qa/ch14-regular-movement-complexity-r266']
