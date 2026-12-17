@@ -137,6 +137,10 @@ async function set(p){
      assert.equal(await pg.locator('#feedbackdialog[open]').count(),0);
      assert.equal((await snapshot(pg)).raw,before.raw);
      await pg.reload();await pg.waitForFunction(()=>!!d.active);assert.equal((await snapshot(pg)).raw,before.raw);
+     await pg.getByRole('button',{name:/^Reprendre\s*→$/}).tap();
+     await pg.waitForFunction(()=>page==='train');
+     assert.equal((await snapshot(pg)).raw,before.raw);
+     console.log(JSON.stringify({mode,scenario,reloadedAndResumed:true,logs:before.active.logs.length,plan:before.active.plan.length}));
     }
    }
    console.log(JSON.stringify({mode,scenario,viewport:[w,h],afterConfirmation:[after.active.logs.length,after.active.plan.length],fromNewer:[before.active.logs.length,before.active.plan.length],journal:(await snapshot(pg)).history.length,profilePeer:(await snapshot(pg)).peer.marker}));
