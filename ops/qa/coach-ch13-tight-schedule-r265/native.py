@@ -155,10 +155,10 @@ with sync_playwright() as p:
 
  before=program()
  assert before['history']=='[]'
- moves=[0,3,4] if freq==3 else ([0,1,3,4,5] if freq==5 else [0,1,3,4,5,6])
+ moves=[3,4,5] if freq==3 else ([0,1,3,4,5] if freq==5 else [0,1,3,4,5,6])
  # Match joué le jour du créneau manqué dans le calendrier de la fixture.
  # L'app reçoit le sport hebdomadaire, pas un jour ou une activité sur mesure.
- attempted=[]; skipped=0; warnings=0; total=0
+ attempted=[]; skipped=0; warnings=0; total=0; resume_count=0; ui=[]
  for week in range(2):
   for j,day in enumerate(moves):
    page.clock.set_fixed_time(t0+timedelta(days=7*week+day))
@@ -172,6 +172,18 @@ with sync_playwright() as p:
     assert d1['duration']==45 and all(d1[k]==d0[k] for k in ('id','done','history','layout','role','days','frequency')),(d0,d1)
    old=program()
    expected=page.evaluate('sessionKind(d.program,d.program.completed)')
+   if expected=='recovery':
+    page.evaluate("show('journey')")
+    page.locator('button[onclick="strideUpcomingSession()"]').click()
+    offer=page.locator('#strideUpcomingSession[open]')
+    skip=offer.get_by_role('button',name='Passer cette récupération')
+    ui.append(' '.join(offer.inner_text().split())[:500])
+    skip.click()
+    page.wait_for_function('n=>d.program.completed===n',arg=old['done']+1)
+    after=program()
+    assert after['history']==old['history'] and after['id']==old['id'] and after['days']==before['days']
+    skipped+=1
+    continue
    page.evaluate("show('home')")
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
    ordinary=page.locator('[data-stride-ordinary-launch]')
@@ -181,10 +193,11 @@ with sync_playwright() as p:
    page.wait_for_function('!!d.active')
    report=page.evaluate("""()=>{const a=d.active;return {id:a.programId,kind:a.sessionKind,budget:a.mins,plan:a.plan,groups:a.plan.map(muscleFor),allowed:a.plan.map(exercisePresent)}}""")
    assert report['id']==before['id'] and report['kind']==expected and report['budget']==(55 if not total else 45),(variant,week,j,report,expected)
-   assert report['plan'] and any(g not in ('cardio','mobility') for g in report['groups']),report
+   assert report['plan'] and any(g and g not in ('cardio','mobility') for g in report['groups']),report
    # Only explicit hardware absence is forbidden; presumed availability remains legitimate in stock.
    assert not page.evaluate("d.active.plan.some(k=>(gyms[d.gym].absent||[]).includes(k))"),report
-   if j==1:resume_paq()
+   if not any(x['week']==week+1 for x in attempted):
+    resume_paq();resume_count+=1
    complete()
    after=program()
    assert after['done']==old['done']+1 and len(json.loads(after['history']))==len(json.loads(old['history']))+1,(old,after)
@@ -192,8 +205,8 @@ with sync_playwright() as p:
    total+=1
    attempted.append({'week':week+1,'day':day,'warning':nonblock,**report})
  final=program()
- assert final['done']==2*freq and len(json.loads(final['history']))==2*freq
- print(json.dumps({'scenario':variant,'role':before['role'],'missedDay':2,'matchOrHikeDeclared':sport_type,'timingLimit':'date du match non fournie au Coach','ordinaryWarningsConfirmed':warnings,'closures':total,'resumes':2,'finalDays':final['days'],'finalMinutes':final['duration'],'attempts':attempted},ensure_ascii=False),flush=True)
+ assert final['done']==2*freq and len(json.loads(final['history']))==total and total+skipped==2*freq and resume_count==2
+ print(json.dumps({'scenario':variant,'role':before['role'],'missedDay':2,'matchOrHikeDeclared':sport_type,'timingLimit':'date du match non fournie au Coach','ordinaryWarningsConfirmed':warnings,'closures':total,'resumes':resume_count,'recoveriesSkippedWithoutHistory':skipped,'recoveryMenu':ui,'finalDays':final['days'],'finalMinutes':final['duration'],'attempts':attempted},ensure_ascii=False),flush=True)
  b.close()
 srv.shutdown()
 
