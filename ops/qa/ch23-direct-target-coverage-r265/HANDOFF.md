@@ -1,0 +1,24 @@
+# CH23 Salle — couverture réelle de la priorité pectoraux dans un lieu temporaire
+
+**QA seulement.** Départ exact CH15+CH23+tirages `fcaf67ed8f2487ce1b739991bc76ea63c35c5644`. Candidat HTML Git blob `b6b994cbf3aa3913bcc304b3c15698add2a31bbd`, SHA256 `fadd951aeb85ce50b53d59806b5a248bbcbd0b644ed16fc6b0f815c173d57d0f`. Aucun changement du moteur de sélection, du lecteur, de la persistance, des charges, du Journal, de la Démo, du Lab ou de l’Officielle.
+
+[Diagnostic](https://github.com/onestride-fr/stride/blob/ae6f27da8433eee1971969b0ea5cb53f931c3f78/ops/qa/ch23-push-inventory-probe-r265/HANDOFF.md) : en salle temporaire B, un poste horizontal de référence déclaré absent pouvait laisser le Haut A avec Pec Deck et le Haut B avec zéro exercice direct des pectoraux. Les deux recevaient le même message d’absence au niveau du poste, même si leur couverture réelle différait. Aucun problème de dose ou d’équivalence n’est déduit de ce constat.
+
+## Trois états lisibles
+
+Le contrôle n’est déclenché qu’en Salle, sur une prescription valide axée Pecs, à partir d’un repère horizontal réellement travaillé et maintenant explicitement indisponible dans ce lieu. On lit les mouvements finaux réellement affichés. Le remplacement horizontal confirmé reste nommé par le bloc matériel, sans nouvelle notice redondante ; sinon :
+- **Travail direct maintenu** : Pec Deck est nommé s’il figure dans ce créneau. Ce n’est pas présenté comme une poussée équivalente.
+- **Travail direct seulement prévu** : développé haltères du créneau, mais banc non confirmé ; le matériel reste à vérifier, même si la fiche haltères existe.
+- **Aucun travail direct dans cette séance** : message explicite si aucun exercice direct ne reste, sans inventer une alternative ni généraliser à tout le programme. Poste simplement présumé ou antécédent « toujours occupé » : aucune déclaration d’absence. Épaules et tirages restent les témoins, aucun nouveau comportement ajouté à ces familles faute de preuve analogue.
+
+## Recette et composition
+
+[Recette native 9/9](https://github.com/onestride-fr/stride/actions/runs/49971426868) au commit `72f97b35c1a5f41d54b7f0650f0022987eb2258e) : 108 clôtures par bras, quatre semaines, profils fictifs, prévisualisation, lancement, reprise, Journal. Cas sans poussée à 35 et 60 min : Pec Deck au premier Haut, aucun travail direct au second. Variante confirmée à 35 et 60 min inchangée. Garde sur poste présumé, variante présumée (banc), deux traces « occupé » fictives, Épaules et latéralité. Plans, doses, couverture, temps et charges restent exactement identiques, état lu sans écriture ; REC, RESET, BONUS et sécurité rejoués.
+
+Pour reconstruire, utiliser le workflow épinglé : reconstruire CH15, vérifier `45ab9312` après le premier delta CH23, puis `fcaf67ed` après le delta latéral ; appliquer `python3 ops/qa/ch23-direct-target-coverage-r265/delta.py <copie>/index.html`. Le delta modifie uniquement le rendu au sein du bloc matériel et vérifie l’unicité de ses trois ancres.
+
+**Contrat CH19** : conserver en parallèle [le bloc récupération `cce07633`](https://github.com/onestride-fr/stride/blob/11cd0ca7e41196b8f2a1136fb85d9f8eddf77d36/ops/qa/ch19-review/README.md). Ce lot ne change ni `strideUpcomingSession` ni ses filtres, ses heures ou le conseil. Lors de la composition des lots précédents, garder les deux appels : `strideParcoursRecoveryContext(...)` dans l’aperçu et `strideEquipmentPreviewNote(spec,p,future,equipmentPreviewTrace)` pour CH23 (ne pas remplacer tout le long segment concaténé par celui d’un donneur). Le présent delta se greffe à l’intérieur du helper matériel après cette composition ; jamais de duplication de l’un des appels. CH19 n’est pas inclus ni validé dynamiquement dans cette recette.
+
+[PWA exacte 1/1](https://github.com/onestride-fr/stride/actions/runs/49971747205/job/154031431274), commit du banc `b8dcea6d879f6989d932801ad7ccfd8300c5274a` : à 60 min, l’avis « Pec Deck, travail direct conservé » s’affiche dans le premier Haut en B ; le second n’enjolive pas l’absence de travail direct. Portrait et paysage : mêmes doses et texte, même créneau A→B→A strictement identique au retour, inventaire/temporaire contrôlé. Cinq clôtures réelles, dont les séries de Pec Deck en B, puis stock→candidat exact→stock : workers distincts, origine et sondes réseau refusées, empreintes HTML et modules vérifiées, séance active/Journal/programme/inventaire intacts et reprise native. Seules les clés de cache du banc changent, pas le SW produit.
+
+Limites : profils fictifs et Chromium seulement ; ni téléphone physique, ni disponibilité réelle de machines. Ne permet pas de déduire un manque à l’échelle du cycle, n’active aucun visuel/mouvement et n’affecte aucune édition. Aucun autre groupe prioritaire n’a montré une preuve suffisante pour étendre cette règle.
