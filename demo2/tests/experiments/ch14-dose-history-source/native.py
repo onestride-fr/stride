@@ -113,7 +113,7 @@ try:
    assert history(page)==prior and identity(page)==ident and page.evaluate("profiles.items.neighbor.data.marker==='unchanged'")
    dose=data['details'].get(key)
    if dose:
-    title=page.evaluate("k=>strideExerciseTitle(k)",key)
+    title=page.evaluate("k=>E[k][0]",key)
     assert any(f"{dose['sets']} série" in row and title in row for row in rows),(case,rows,data)
    if story=='good' and freq==3 and mins==60:
     before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs,d.program,d.history])")
