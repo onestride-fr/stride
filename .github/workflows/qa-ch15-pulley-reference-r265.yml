@@ -1,0 +1,38 @@
+name: QA CH15 repère poussé double poulie
+on:
+  push:
+    branches: [qa/ch15-venue-selector-composition-r265]
+    paths: ['.github/workflows/qa-ch15-pulley-reference-r265.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [pulley-push, pulley-push-two, pulley-push-unknown, pulley-push-missing-handle, pulley-push-foreign, pulley-push-restricted, pulley-push-local-press, pulley-push-norep, free-push, free-push-3, free-push-machine]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch15-venue-selector-composition-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          S=/tmp/ch15-compose-final/demo2
+          C=/tmp/ch15-cable
+          mkdir "$C"; cp -a "$S/." "$C/"
+          python3 ops/qa/ch15-venue-selector-composition-r265/cable-push-delta.py "$C/index.html"
+          git hash-object "$C/index.html"
+          sha256sum "$C/index.html"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch15-venue-selector-composition-r265/pulleys-ab.py "$S" "$CASE" 3 | tee /tmp/cable-before
+          .venv/bin/python ops/qa/ch15-venue-selector-composition-r265/pulleys-ab.py "$C" "$CASE" 3 | tee /tmp/cable-after
+          .venv/bin/python ops/qa/ch15-venue-selector-composition-r265/cable-compare.py "$CASE"
