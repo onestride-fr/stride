@@ -6,7 +6,7 @@ def one(a,b):
  assert s.count(a)==1,a
  s=s.replace(a,b)
 one("'strideResistanceExperience'", "'strideResistanceExperience'") if False else None
-one(" show('home');save();programDialog();programSetup();",""" if(key==='hack')gyms[gym].present=gyms[gym].present.filter(k=>k!=='leg');
+one(" show('home');save();programDialog();programSetup();",""" if(key==='hack'){gyms[gym].present=gyms[gym].present.filter(k=>k!=='leg');gyms[gym].absent=['leg'];}
  show('home');save();programDialog();programSetup();""")
 one("==['reps_advisory']","==['reps_advisory']") if False else None
 one("slot!=2 else min(high-1,low+1+int(local_index>=first_progress-2)+int(local_index>=first_progress+3))","slot<1 else min(high-1,low+int(local_index>=first_progress-3)+int(local_index>=first_progress+2)+int(local_index>=first_progress+5))")
@@ -17,6 +17,9 @@ one("\n  dlg.evaluate('(x)=>x.close()')","""
    hint=dlg.locator('[data-stride-ch17-optional-anchor]')
    assert hint.is_visible() and 'Rien n’est imposé' in hint.inner_text(),hint.all_inner_texts()
   dlg.evaluate('(x)=>x.close()')""")
+one("absent:[]};save()}","absent:[...p.absent]};save()}")
+one("    assert kg.input_value() in ('','0','0.0','0.00'),('charge transferred',key,kg.input_value())",
+    "    print(json.dumps({'first_venue_prefill':kg.input_value(),'slot':page.evaluate('d.active.s+1'),'key':key}),flush=True)")
 start=s.index("  if positive and fatigue_at is None")
 end=s.index("  complete()",start)
 s=s[:start]+"""  if positive and not negatives_done:
