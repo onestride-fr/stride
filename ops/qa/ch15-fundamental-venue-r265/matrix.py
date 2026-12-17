@@ -258,7 +258,10 @@ with sync_playwright() as p:
   labels=page.evaluate("keys=>keys.map(k=>strideGuidedTextStep(k)?E[k][0]:strideRouteExerciseName(k))",desired['plan'])
   shown=dlg.locator('.stride-route-preview-row .journey-step b').all_text_contents()
   explained=[x for x in desired.get('warnings',[]) if x.startswith('La presse reste ton repère')]
-  if explained:
+  venue_note=[w for w in desired.get('warnings',[]) if w.startswith('Presse à cuisses présumée dans ce lieu :')]
+  if venue_note:
+   assert dlg.locator('[data-stride-week-complement]').all_text_contents()==venue_note
+   if explained:
    assert dlg.locator('[data-stride-week-complement]').all_text_contents()==explained
    assert len(explained)==1 and i%freq==3
    assert any(k in desired['plan'] for k in ('hack','belt'))

@@ -25,11 +25,11 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          C=eecaa409f6a185bb1133ba3f07cc5f491f7d3ce6
+          C=97ce52c00e420839a0f0a8a248e38146623659a2
           git fetch --depth=1 --no-tags origin "$C"
           mkdir /tmp/candidate
           git archive "$C" demo2 | tar -xf - -C /tmp/candidate
-          test "$(git hash-object /tmp/candidate/demo2/index.html)" = 6b09d9a7a93a92c2fba88f8d4f373d628c5fca77
+          test "$(git hash-object /tmp/candidate/demo2/index.html)" = e9eacaf383ddce0285209c348ba431aff04d614b
           for suite in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do
             node "/tmp/candidate/demo2/tests/$suite.cjs"
           done
