@@ -231,14 +231,18 @@ jobs:
            }
            if(longSplit&&mainMinutes<=target/2&&!tired&&readinessState(now).factor===1&&plan.some(isWork)){
             const work=Object.entries(details).reduce((n,[k,x])=>n+(isWork(k)?x.minutes:0),0);
-            warnings.push('Travail principal estimé : '+Math.round(work)+' min sur '+target+' min disponibles. La durée choisie est un maximum ; le Coach conserve les exercices utiles plutôt que de répéter les mêmes séries.');
-            if(homeRole.region==='upper'&&!plan.some(k=>muscleFor(k)==='back'))
-             warnings.push('Avec le matériel déclaré, aucun tirage compatible : pas de travail direct du dos. Tu peux conserver la séance, revoir la durée ou indiquer le matériel dont tu disposes réellement.');
-            else warnings.push('Tu peux conserver cette séance ou ajuster la durée et les objectifs dans Objectifs.');
+            warnings.push('Travail principal estimé : '+Math.round(work)+' min sur '+target+' min disponibles. Tu peux conserver cette séance, ajuster la durée ou actualiser le matériel dont tu disposes. Le Coach ne répète pas les mêmes séries pour remplir le temps.');
            }
           """
           assert s.count(needle)==1
-          src.write_text(s.replace(needle,code+needle))
+          s=s.replace(needle,code+needle)
+          display="w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')"
+          assert s.count(display)==1
+          s=s.replace(display,display+"||w.startsWith('Travail principal estimé : ')")
+          gap="warnings.push('Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');"
+          assert s.count(gap)==1
+          s=s.replace(gap,"warnings.push(longSplit?'Pas de tirage compatible avec le matériel déclaré : pas de travail direct du dos.':'Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');")
+          src.write_text(s)
           
           PY
           cat > "$P/compare-quality.py" <<'PY'
@@ -264,7 +268,7 @@ jobs:
             changed+=1;slots.append([b['n'],a['workMinutes'],b['workMinutes']])
            if 'body' in b['scenario'] or 'band' in b['scenario'] or 'mat' in b['scenario']:
             if not b['lower']:
-             assert any('aucun tirage compatible' in line and 'Travail principal estimé' not in line for line in b['actualWarnings'])
+             assert any('Pas de tirage compatible avec le matériel déclaré' in line for line in b['actualWarnings'])
              assert any('Travail principal estimé' in line for line in b['actualWarnings'])
           if aa[0]['scenario'] in ['upper-loaded2','lower-loaded3','lower-nonsport','lower-load-beginner']:
            assert changed>=3,(aa[0]['scenario'],changed)
