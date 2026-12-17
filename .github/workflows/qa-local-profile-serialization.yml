@@ -1,0 +1,17 @@
+name: QA local serialized profile commits
+on:
+  push:
+    branches: [quality/qa-local-profile-write-serialization]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          set -euxo pipefail
+          npm install --prefix /tmp/stride-qa --no-audit --no-fund --ignore-scripts playwright-core@1.58.2
+          export NODE_PATH=/tmp/stride-qa/node_modules CHROME_BIN="$(command -v google-chrome)"
+          node ops/qa/local-profile-serialization/native.cjs
