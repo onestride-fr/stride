@@ -52,6 +52,26 @@ if (a.stage/'stride-exercise-avatar-atlas.js').is_file():
         return s
     edit('index.html',avatar_markup)
 
+# Manual creations is optional on older Demo trees. When present, derive
+# one URL from the staged module bytes before computing the shell cache key.
+# Pages must refuse a half-wired module rather than publish a partial PWA.
+_creations_name='onestride-creations.js'
+_creations_module=a.stage/_creations_name
+_creations_html=a.stage/'index.html'
+_creations_sw=a.stage/'sw.js'
+_creations_html_text=_creations_html.read_text()
+_creations_sw_text=_creations_sw.read_text()
+_creations_src=re.compile(r'(<script\s+src=")\./onestride-creations\.js(?:\?v=[^"\s]+)?(")')
+_creations_core=re.compile(r"(')\./onestride-creations\.js(?:\?v=[^'\s]+)?(')")
+_creations_n=(len(_creations_src.findall(_creations_html_text)),len(_creations_core.findall(_creations_sw_text)))
+if _creations_module.is_file() or _creations_n!=(0,0):
+    if not _creations_module.is_file() or _creations_n!=(1,1):
+        p.error('Demo manual creations requires exactly one loader, one precache entry and the staged module')
+    _creations_digest=hashlib.sha256(_creations_module.read_bytes()).hexdigest()
+    _creations_url='./'+_creations_name+'?v='+_creations_digest
+    _creations_html.write_text(_creations_src.sub(lambda m:m[1]+_creations_url+m[2],_creations_html_text,count=1))
+    _creations_sw.write_text(_creations_core.sub(lambda m:m[1]+_creations_url+m[2],_creations_sw_text,count=1))
+
 def demo_cache(s):
     if revision:
         s=re.sub(r"const C='coach-demo2-[^']+'",f"const C='coach-demo2-v{asset_version}'",s,count=1)
