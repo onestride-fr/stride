@@ -321,7 +321,7 @@
           "id": "CH14-L5",
           "label": "Composition complète et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15 testée (Force, Dos, hors-ligne). Revue GPT et téléphone restent à faire ; non intégrée.",
+          "evidence": "Composition CH14/15 testée (Force, Dos, hors ligne). Un candidat séparé vérifie que la troisième série dépend de résultats comparables. Nouvelle revue et téléphone à faire ; aucune intégration.",
           "url": "https://github.com/onestride-fr/stride/actions/runs/50081957133"
         }
       ]
