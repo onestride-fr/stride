@@ -1,0 +1,42 @@
+name: QA only Solan lateral step-up r4, foot distinction
+on:
+  push:
+    branches: [qa/lab-solan-stepup-side-r4-foot-proof]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - revision: stock
+            r4: '0'
+          - revision: candidate
+            r4: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0 pillow==11.3.0
+      - if: matrix.r4 == '1'
+        run: python qa-lab/solan-stepup-side-r4-foot-proof/assemble.py
+      - run: python qa-lab/solan-stepup-side-r4-foot-proof/check.py
+        env:
+          POSE_R4: ${{ matrix.r4 }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captures-${{ matrix.revision }}
+          path: qa-screens/
+          retention-days: 7
+      - if: matrix.r4 == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: solan-foot-proof-tests-only
+          path: |
+            animation-lab/exercise-images/gold-h-stepup-side-r4.webp
+            animation-lab/exercise-images/gold-h-stepup-side-opposite-r4.webp
+            animation-lab/exercise-images/review.js
+          retention-days: 7
