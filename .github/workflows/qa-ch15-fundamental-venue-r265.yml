@@ -1,4 +1,4 @@
-name: QA CH15 changement de salle et fondamentaux
+name: QA CH15 changement de salle, preuves A/B
 on:
   push:
     branches: [qa/ch15-fundamental-venue-r265]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [venue-knee, venue-sparse, venue-leg-presumed, venue-knee-restricted, venue-upper, venue-pull, venue-home, home-floor, home-squat]
+        case: [venue-knee, venue-sparse, venue-leg-presumed, venue-leg-belt, venue-leg-local, venue-knee-restricted, venue-upper, venue-pull, venue-home, home-floor, home-squat]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -25,4 +25,14 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/ch15-fundamental-venue-r265/matrix.py demo2 "$CASE" 3
+          C=eecaa409f6a185bb1133ba3f07cc5f491f7d3ce6
+          git fetch --depth=1 --no-tags origin "$C"
+          mkdir /tmp/candidate
+          git archive "$C" demo2 | tar -xf - -C /tmp/candidate
+          test "$(git hash-object /tmp/candidate/demo2/index.html)" = 6b09d9a7a93a92c2fba88f8d4f373d628c5fca77
+          for suite in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do
+            node "/tmp/candidate/demo2/tests/$suite.cjs"
+          done
+          .venv/bin/python ops/qa/ch15-fundamental-venue-r265/matrix.py demo2 "$CASE" 3 | tee /tmp/before.jsonl
+          .venv/bin/python ops/qa/ch15-fundamental-venue-r265/matrix.py /tmp/candidate/demo2 "$CASE" 3 | tee /tmp/after.jsonl
+          python3 ops/qa/ch15-fundamental-venue-r265/compare.py "$CASE"

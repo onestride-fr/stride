@@ -9,6 +9,8 @@ waves=int(sys.argv[3])
 keys={
  'venue-knee':('advanced','balanced',[],4,[1,2,4,6],60,''),
  'venue-sparse':('advanced','balanced',[],4,[1,2,4,6],60,''),
+ 'venue-leg-belt':('advanced','balanced',[],4,[1,2,4,6],60,''),
+ 'venue-leg-local':('advanced','balanced',[],4,[1,2,4,6],60,''),
  'venue-leg-presumed':('advanced','balanced',[],4,[1,2,4,6],60,''),
  'venue-knee-restricted':('advanced','balanced',[],4,[1,2,4,6],60,''),
  'venue-upper':('regular','chest',['legs'],3,[1,3,5],75,''),
@@ -81,12 +83,18 @@ with sync_playwright() as p:
  if(variant.startsWith('venue-')){
    if(variant==='venue-home')d.strideHomeGear={items:['mat','kettlebell','box'],custom:[]};
    const present=[...gyms[gym].present];
-   const omit = variant==='venue-leg-presumed'?[]:variant==='venue-knee'||variant==='venue-sparse'||variant==='venue-knee-restricted'?['leg']:variant==='venue-upper'?['press','incline']:variant==='venue-pull'?['row','lat']:[];
+   const omit = ['venue-leg-presumed','venue-leg-belt','venue-leg-local'].includes(variant)?[]:variant==='venue-knee'||variant==='venue-sparse'||variant==='venue-knee-restricted'?['leg']:variant==='venue-upper'?['press','incline']:variant==='venue-pull'?['row','lat']:[];
    gyms['Salle provisoire']={present:present.filter(k=>!omit.includes(k)&&!(variant==='venue-leg-presumed'&&k==='leg')),absent:[...omit]};
    const venue=gyms['Salle provisoire'];
    if(variant==='venue-upper')venue.present.push('eq_bench','eq_dumbbells','dbpress');
    if(variant==='venue-pull')venue.present.push('eq_lowpulley','eq_highpulley','eq_handle','eq_straightbar','cablelatbar','cableone');
-   if(['venue-knee','venue-knee-restricted','venue-leg-presumed'].includes(variant))venue.present.push('hack','belt');
+   if(['venue-knee','venue-knee-restricted','venue-leg-presumed','venue-leg-local'].includes(variant))venue.present.push('hack','belt');
+   if(variant==='venue-leg-belt'){venue.present.push('belt');venue.absent.push('hack');}
+   if(variant==='venue-leg-local'){
+    const el=Date.now()-42*86400000;
+    d.history.push({programId:'ancienne-salle-fictive',gym:'Salle provisoire',originalGym:'Salle provisoire',start:el-1800000,end:el,
+     once:true,closureKind:'finished',logs:[{k:'leg',kg:31,reps:10,date:el-1200000,gym:'Salle provisoire',status:'complete'}]});
+   }
    if(variant==='venue-sparse'){
     venue.present=venue.present.filter(k=>['bike','hip','ham','stepup','box','eq_box','dead','calf'].includes(k));
     venue.absent.push('hack','belt','kbgoblet','dbsquat','strideSquat','eq_kettlebell','eq_dumbbells');
@@ -146,7 +154,7 @@ with sync_playwright() as p:
   assert 'Semaine 1' in pr.inner_text() and pr.locator(':scope > details').count()==freq
  page.get_by_role('button',name='Créer mon programme personnalisé').click()
  page.wait_for_function('!!d.program')
- assert page.evaluate("d.program.frequency")==freq and page.evaluate("d.program.completed===0 && !d.history.length")
+ assert page.evaluate("d.program.frequency")==freq and page.evaluate("d.program.completed===0") and page.evaluate("d.history.length")==int(variant=="venue-leg-local")
  assert page.evaluate("d.program.strideWeekdays")==days
  assert page.evaluate("d.program.focus")==focus and page.evaluate("d.program.secondary")==secondary
  def now_shift(ms):
@@ -289,7 +297,7 @@ with sync_playwright() as p:
   coverage=page.evaluate('()=>Object.fromEntries(d.active.plan.map(k=>[k,muscleFor(k)]))')
   complete()
   closed+=1
-  assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed
+  assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed+int(variant=='venue-leg-local')
   assert page.evaluate("d.program.id")==d_id and page.evaluate("d.program.completed")==i+1
   if i==0:
    held=page.evaluate("JSON.stringify([d.program,d.history,d.active])")
