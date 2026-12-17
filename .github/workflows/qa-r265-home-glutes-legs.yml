@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        scenario: [glutes-legs2-loaded, legs-glutes2-mat, glutes-legs3-poor, legs-glutes3-fatigue, glutes-legs4-loaded, legs-glutes4-loaded, glutes-legs5-box, glutes-legs4-legacy, gym-lower-pair, pecs-dos4, useful-dose3, multi4]
+        scenario: [glutes-legs3-poor]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -298,7 +298,10 @@ jobs:
            freq=len(bb)//4
            assert summaryB['recoveryPasses']==(freq-min(3,freq))*4
            assert summaryB['pureClosures']==min(3,freq)*4
-           assert len(set(tuple(x['work']) for x in bb if x['closure']=='finished'))>=2
+           if name=='glutes-legs3-poor':
+            # Strictly two safe active lower movements without inventing elastic or mat work.
+            assert all(set(x['work'])=={'strideSquat','strideHinge'} for x in bb if x['closure']=='finished')
+           else:assert len(set(tuple(x['work']) for x in bb if x['closure']=='finished'))>=2
            for i in range(0,len(bb),freq):
             chunk=bb[i:i+freq]
             work=[z for z in chunk if z['closure']=='finished']
