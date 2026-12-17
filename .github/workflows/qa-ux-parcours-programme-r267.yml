@@ -1,0 +1,59 @@
+name: QA versioned UX Parcours and Programme r267
+on:
+  push:
+    branches: [qa/ux-parcours-programme-r267-proof]
+    paths: ['.github/workflows/qa-ux-parcours-programme-r267.yml','ops/qa/ux-parcours-programme-r267/**']
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 3fdaa60212b4abbc5c54cf744e1430394a2f2dea 7cf7e8daab63866c6faaf557a8c5c31b8f5a8637 5aa638f7cc1e40aa4495ef3d233b292540363e9d fce7c2052f333e99152e51514dc47b3ddd9daee1
+          export QA_STAGED="$RUNNER_TEMP/r267-surface"
+          bash ops/qa/ux-parcours-programme-r267/stage.sh visual
+          cd ops/qa/ux-parcours-programme-r267
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          python compare.py "$QA_STAGED/compare/demo2" 8 candidate "$QA_STAGED/candidate/demo2"
+          cp "$QA_STAGED/compare/demo2/index.html" "$QA_STAGED/candidate/demo2/roadmap-layout-before.html"
+          python verify-roadmap-fullscreen.py "$QA_STAGED/candidate/demo2" 4 candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r267-real-pages-ux-before-after
+          path: |
+            ops/qa/ux-parcours-programme-r267/screens/*.png
+            ops/qa/ux-parcours-programme-r267/programme-*.png
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 3fdaa60212b4abbc5c54cf744e1430394a2f2dea
+          export QA_STAGED="$RUNNER_TEMP/r267-surface"
+          bash ops/qa/ux-parcours-programme-r267/stage.sh offline
+          origin="https://onestride-fr.github.io/stride/demo2"
+          if curl -fsS --max-time 12 "$origin/VERSION?qa=$GITHUB_RUN_ID" -o "$QA_STAGED/live-version" && curl -fsS --max-time 12 "$origin/BUILD_REVISION?qa=$GITHUB_RUN_ID" -o "$QA_STAGED/live-revision"; then
+            echo "LIVE_PUBLIC_DEMO $(cat "$QA_STAGED/live-version") $(cat "$QA_STAGED/live-revision")"
+            test "$(cat "$QA_STAGED/live-version")" = "1.0.213"
+            test "$(cat "$QA_STAGED/live-revision")" = "r266"
+          else
+            echo "PUBLIC_PROBE_BLOCKED"
+          fi
+          cd ops/qa/ux-parcours-programme-r267
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          export STRIDE_CHROMIUM="$CHROME"
+          python pwa.py "$QA_STAGED/base/demo2" "$QA_STAGED/candidate/demo2"
+          python native.py "$QA_STAGED/candidate/demo2" 4 candidate
