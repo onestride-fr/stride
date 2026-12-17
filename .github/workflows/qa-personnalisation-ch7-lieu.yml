@@ -163,14 +163,14 @@ jobs:
             d=adult(senderId,sourceGym,25);
             profiles={current:senderId,items:{[senderId]:{name:'SOURCE_SYNTHETIQUE_PRIVEE',data:d},
               [receiverId]:{name:'DESTINATAIRE_SYNTHETIQUE',data:adult(receiverId,destGym,30)}}};
-            gyms={[sourceGym]:{present:['press','row'],absent:[]},[destGym]:{present:['press','row'],absent:[]}};
+            gyms={[sourceGym]:{present:['press','row'],absent:[]},[destGym]:{present:['press','row'],absent:[]},'Salle Confirmée Absence QA':{present:[],absent:['row']},'Salle Présumée QA':{present:[],absent:[]}};
             save();show('home');
            },{senderId,receiverId,sourceGym,destGym});
            await lib();await op('plan');await fill('#planName',planName);await fill('#planGoal',planGoal);await fill('#planStart','2030-03-25');
            await fill('[data-plan=phase]',phaseNames[0]);await slot(0,'press','MODELE_PRIVE_ORIGINE_1',37.5);
            await op('repeat');await p.locator('[data-week="1"] [data-plan=phase]').fill(phaseNames[1]);
            await p.locator('[data-week="1"] [data-plan=day]').selectOption('2');
-           await slot(1,'row','MODELE_PRIVE_ORIGINE_2',22.5,9,2);
+           await slot(1,'row','MODELE_PRIVE_ORIGINE_2',22.5,9,1);
            await op('repeat',1);await p.locator('[data-week="2"] [data-plan=phase]').fill(phaseNames[2]);
            await p.locator('[data-week="2"] [data-plan=place]').selectOption('Maison');
            await slot(2,'bird','MODELE_PRIVE_ORIGINE_MAISON',0,10);
@@ -191,6 +191,15 @@ jobs:
            assert(alt.length>0);assert(!alt.includes('row'));
            const admissible=await p.evaluate(keys=>{const saved=d;try{d={...saved,gym:'Maison'};return keys.every(k=>safeAvailable(k))}finally{d=saved}},alt);
            assert(admissible);
+           await submit();
+           assert.match(alerts.at(-1),/incompatible|indisponible|confirmer le matériel/i);
+           assert.equal(await disk(),unchanged);assert.equal(await ev('d.active'),null);
+           for(const room of ['Salle Confirmée Absence QA','Salle Présumée QA']){
+            await p.selectOption('#oncePlace',room);
+            assert.match(await p.locator('[data-i="0"] [role=alert]').innerText(),/Matériel indisponible/);
+            const options=await p.locator('select[data-replace] option').evaluateAll(xs=>xs.map(x=>x.value));
+            assert(!options.includes('row')&&!options.includes('press'));
+           }
            await op('back');assert.equal(await disk(),unchanged);
            await op('temporary');
            await p.selectOption('#oncePlace',destGym);
@@ -200,8 +209,8 @@ jobs:
            assert.equal(await disk(),unchanged);
            await op('back');assert.equal(await disk(),unchanged);
            await closeLib();
-           await ev("show('path')");
-           const journey=await ev('StrideCreations.journey()');
+           await p.locator('[data-route=journey]').click();
+           const journey=await p.locator('[data-manual-progress="0"]').innerText();
            assert(journey.includes('Lancer cette étape'));assert(!journey.includes('Adapter pour cette fois'));
            await openPage();
            assert.equal(await ev('JSON.stringify(d.manualPlans)'),program);
@@ -211,7 +220,6 @@ jobs:
            await op('continue');
            assert.equal(await p.inputValue('#kg'),'22.5');
            await p.click('#strideWorkSetAction');
-           await p.click('#strideWorkSetAction',{timeout:2500}).catch(()=>{});
            await end();
            await lib();await op('temporary');
            await p.selectOption('#oncePlace',destGym);
