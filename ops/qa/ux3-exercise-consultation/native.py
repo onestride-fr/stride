@@ -148,7 +148,7 @@ def check_offline(ctx,prior):
  cdp.on('Network.responseReceived',lambda e:docs.append((e['response']['status'],e['response'].get('fromServiceWorker'))) if e.get('type')=='Document' and e['response']['url'].startswith(origin) else None)
  network_off=True
  cdp.send('Network.emulateNetworkConditions',{'offline':True,'latency':0,'downloadThroughput':0,'uploadThroughput':0,'connectionType':'none'})
- assert not cdp.send('Page.navigate',{'url':origin}).get('errorText')
+ page.goto(origin,wait_until='commit',timeout=15000)
  page.wait_for_function("""()=>window.strideExerciseInfo?.toString().includes('stride-exercise-consultation') && !navigator.onLine && navigator.serviceWorker.controller?.state==='activated'""",timeout=16000)
  assert docs==[(200,True)],docs
  assert page.evaluate("""async()=>{try{await fetch('./qa-witness',{method:'POST'});return false}catch{return true}}""")
@@ -220,7 +220,8 @@ try:
   assert d.locator('.stride-bike-pilot-side:visible').count()==0
   close(pg,d)
   old_snapshot=raw(pg);switch_app(pg,candidate,NEW,OLD);assert raw(pg)==old_snapshot
-  route(pg);check_consult(pg,False) # warm exactly the approved media through the actual UI; new tab still cold
+  route(pg);check_consult(pg,True) # qualify native UI before separately attempting offline
+  route(pg)
   check_offline(ctx,pg)
   browser.close()
 finally:srv.shutdown()

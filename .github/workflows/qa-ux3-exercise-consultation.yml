@@ -36,6 +36,6 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
-          xvfb-run -a .venv/bin/python ops/qa/ux3-exercise-consultation/native.py "$tmp/stock" "$tmp/candidate"
+          timeout 100s xvfb-run -a .venv/bin/python -u ops/qa/ux3-exercise-consultation/native.py "$tmp/stock" "$tmp/candidate"
         env:
           QA_ORIENTATION: ${{ matrix.orientation }}
