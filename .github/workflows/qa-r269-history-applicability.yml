@@ -32,3 +32,10 @@ jobs:
         run: |
           python -m pip install playwright
           CHROME="$(command -v google-chrome)" python ops/qa/coach-salle-r269-history-applicability/native.py "$RUNNER_TEMP/qa-ch18"
+      - name: Real local Journal closures and Guide
+        if: ${{ !cancelled() }}
+        run: |
+          qa=ops/qa/coach-salle-r269-history-applicability
+          git fetch --no-tags --depth=1 origin 06c8c46fb97f0e0f0af6e401839b5494a6414f18
+          git show 06c8c46fb97f0e0f0af6e401839b5494a6414f18:ops/qa/ux-parcours-programme-r267/fixture.py > "$qa/fixture.py"
+          CHROME="$(command -v google-chrome)" python "$qa/closed.py" "$RUNNER_TEMP/qa-ch18/candidate/demo2" 4 fixture
