@@ -3193,6 +3193,22 @@ function strideDoseContinuity(attempt,{p,k,now,gym,reps,rest}){
   z.status==='complete'&&['easy','normal'].includes(z.feel)&&!z.durationSeconds&&z.loadKind!=='assistance'&&
   Number.isFinite(z.kg)&&z.kg>0&&z.kg===attempt.logs[0].kg&&Number.isInteger(z.reps)&&z.reps>=+range[1]&&z.reps<=+range[2]);
 }
+function strideDosePlannedEvidence(p,k,now,gym,perSide){
+ const pair=strideRecentAttemptDays(k,now,2,{station:gym});
+ if(pair.length!==2)return 0;
+ let basis=null;
+ for(const {h,logs} of pair){
+  const goal=h.originalPrescription?.[k];
+  if(h.closureKind!=='finished'||h.programId!==p.id||
+     !Array.isArray(h.originalPlan)||!h.originalPlan.includes(k)||strideTechniqueWasSubstituted(h,k)||
+     !['low','medium'].includes(h.feedback?.fatigue)||!Number.isInteger(goal?.sets)||goal.sets!==logs.length||
+     !Number.isFinite(goal.rest)||goal.rest<=0||
+     logs.some((z,i)=>z.setNumber!==i+1||z.gym!==gym||z.loadKind==='assistance'))return 0;
+  if(basis!==null&&goal.rest!==basis)return 0;
+  basis=goal.rest;
+ }
+ return strideVolumeEvidence(k,now,gym,perSide,p);
+}
 function strideDoseRowCap({lastSets,stage,primary,growth,compound,priorAllowed}){
  // Two is a starting dose, not an ability label. Preserve a compatible
  // previously tolerated dose and offer one extra only after local evidence.
@@ -3246,7 +3262,9 @@ function strideSeriesBudget(p,pool,now,opts={}){
     !anchorHistory.hard&&!anchorHistory.interrupted&&!strideTechniqueWasSubstituted(anchorHistory.h,k);
    // Evidence reader sees programmed original series only; personal extras,
    // recent substitutions and non-comparable doses are not consent to add.
-   const sample=own?strideVolumeEvidence(k,now,gymName(),perSide,p):0;
+   const requirePlannedProof=doseContext.learning&&p.frequency<=4&&['chest','glutes'].includes(p.focus);
+   const priorSample=own?strideVolumeEvidence(k,now,gymName(),perSide,p):0;
+   const sample=requirePlannedProof&&priorSample===2&&!strideDosePlannedEvidence(p,k,now,gymName(),perSide)?0:priorSample;
    desired=strideDoseRowCap({lastSets:sample,stage:cyclePhase(p).phase,primary:strideSetPriority(p,primary)>1,
     growth:strideGrowthGoal(p,primary),compound,priorAllowed:sample>=2});
    if(seriesPreference==='cap-two')desired=Math.min(desired,2);
