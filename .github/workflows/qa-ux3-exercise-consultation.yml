@@ -21,7 +21,7 @@ jobs:
       - run: |
           set -euo pipefail
           s=81f505f0c9e6a55408aae43c57668d6316ab4aad
-          c=aae3cb5ffc59af259f15c2c1146991d8d73cfbff
+          c=055b33e4231703bf8f5dfce715810774650a9dab
           test "$(git diff --name-only "$s" "$c")" = demo2/index.html
           tmp=$(mktemp -d)
           for target in stock candidate; do cp -a demo2 "$tmp/$target"; done
