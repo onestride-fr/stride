@@ -342,6 +342,7 @@ with sync_playwright() as p:
     const usual=strideQaOrdinaryChoice(advised,target,p);
     return usual?strideRouteOrdered(usual,strideRouteProgramKey(p,target),strideRouteFull(usual)):advised;
   }""",target)
+  if 'lowerB'==kind:print(json.dumps({'GAPTRACE':page.evaluate('window.ch15HingeTrace')}),flush=True)
   estimate=page.evaluate('([s,t])=>strideEstimateTarget(s,t)',[expected,target])
   surface=page.locator('#strideDurationPreview').inner_text()
   page.get_by_role('button',name='C’est parti',exact=False).first.click()
