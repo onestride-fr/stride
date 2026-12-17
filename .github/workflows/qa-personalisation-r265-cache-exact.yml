@@ -1,4 +1,4 @@
-name: QA Personalisation r265 native circuit rollback
+name: QA Personalisation mixed programme and private copies
 on:
   push:
     branches: [qa/personalisation-r265-cache-exact]
@@ -7,15 +7,8 @@ permissions:
 jobs:
   chrome:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
-      - name: Checkout pinned stock
-        uses: actions/checkout@v4
-        with:
-          ref: aa755d1f867e1552e5397082cbdd9b6f91a4ae11
-          path: stock
-          sparse-checkout: demo2
-          persist-credentials: false
       - name: Checkout pinned candidate
         uses: actions/checkout@v4
         with:
@@ -23,161 +16,152 @@ jobs:
           path: candidate
           sparse-checkout: demo2
           persist-credentials: false
-      - name: Start exact stock and candidate, create and finish a circuit offline, check rollback
+      - name: Play a mixed venue plan and import copies with the real UI
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C stock rev-parse HEAD)" = aa755d1f867e1552e5397082cbdd9b6f91a4ae11
           test "$(git -C candidate rev-parse HEAD)" = a1317de5ded70044dfcc203eb1b72c56417c126c
           npm install --prefix "$RUNNER_TEMP/onestride-qa" --no-audit --no-fund --save-exact playwright@1.51.0
           export NODE_PATH="$RUNNER_TEMP/onestride-qa/node_modules"
-          export QA_STOCK_ROOT="$PWD/stock/demo2"
           export CHROME_BIN="$(command -v google-chrome)"
-          cat > candidate/demo2/tests/qa-r265-reader-rollback.cjs <<'JS'
-          'use strict';
-          // Local origin only. No intercepted application requests, no real profile.
-          const {chromium}=require('playwright'),assert=require('node:assert/strict');
-          const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
-          const oldRoot=path.resolve(process.env.QA_STOCK_ROOT||'');
-          assert(process.env.QA_STOCK_ROOT && fs.existsSync(path.join(oldRoot,'sw.js')));
-          const root=path.resolve(__dirname,'..');
-          let old=true;
-          const server=http.createServer((req,res)=>{
-           const name=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
-           const activeRoot=old?oldRoot:root;
-           const file=path.resolve(activeRoot,name);
-           if(!file.startsWith(activeRoot+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();
-           const mime={js:'application/javascript',css:'text/css',html:'text/html',webp:'image/webp',json:'application/json',webmanifest:'application/manifest+json'};
-           res.writeHead(200,{'Content-Type':mime[name.split('.').pop()]||'application/octet-stream','Cache-Control':'no-store'});
-           res.end(fs.readFileSync(file));
-          });
-          const listen=port=>new Promise(r=>server.listen(port,'127.0.0.1',r));
-          const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
+          cat > candidate/demo2/tests/qa-programme-and-copies.cjs <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
           (async()=>{
-           const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',
-            args:['--no-sandbox','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
-           const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
-           ctx.setDefaultTimeout(5000);
-           const errors=[],alerts=[];
-           ctx.on('page',p=>{
-            p.on('pageerror',e=>errors.push(String(e)));
-            p.on('dialog',async m=>{alerts.push(m.message());await m.accept()});
-           });
+           const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium',args:['--no-sandbox']});
            try{
-           await listen(0);
-           const port=server.address().port,url='http://127.0.0.1:'+port+'/';
-           const base='coach-demo2-v1.0.212-r265',native='coach-demo2-v1.0.211-r264-personalisation-native-2';
-           let p=await ctx.newPage();
+           const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+           p.setDefaultTimeout(2500);
+           const dialogs=[];
+           p.on('dialog',async x=>{dialogs.push(x.message());console.log(x.message());await x.accept()});
+           const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+           await p.route('**/*',r=>{
+            const u=new URL(r.request().url()),root=path.resolve(__dirname,'..'),file=path.resolve(root,'.'+u.pathname);
+            return u.origin==='http://localhost'&&file.startsWith(root+'/')&&fs.existsSync(file)&&fs.statSync(file).isFile()?r.fulfill({path:file}):r.abort();
+           });
+           await p.goto('http://localhost/index.html');
            const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
-           const activate=async key=>{
-            for(let n=0;n<300;n++){
-             if(await p.evaluate(async key=>{
-             const reg=await navigator.serviceWorker.getRegistration();
-             return reg?.active?.state==='activated'&&navigator.serviceWorker.controller?.state==='activated'&&
-              !reg.installing&&!reg.waiting&&await caches.has(key)&&!(await caches.keys()).some(k=>k.startsWith('coach-demo2-')&&k!==key);
-            },key)){console.log('activated',key);return}
-             await new Promise(r=>setTimeout(r,100));
-            }
-            throw Error('worker activation timeout '+key);
+           await ev(`d={...d,gym:'QA',name:'Ada',coachScreen:'none',birthDate:'1990-01-01',level:'regular',strideGymConfirmed:true,strideGoalsConfirmed:true,readiness:[],program:{id:123,completed:0,weeks:4,total:8,frequency:2,focus:'upper',started:Date.now(),sessions:[],changes:[]}};
+           profiles={current:'qa',items:{qa:{name:'Ada',data:d},qb:{name:'Ben',data:structuredClone(d)}}};gyms={QA:{present:['press','row'],absent:[]}};save();show('home');void 0`);
+           const dump=async()=>console.log((await p.locator('body').innerText()).slice(-800),await ev("Array.from(document.querySelectorAll('dialog[open]')).map(x=>x.id)"));
+           try{
+           await p.context().setOffline(true);
+           const open=async()=>{await click('◎ Objectifs');await click('Mes créations · Créer une séance')};
+           const op=action=>p.locator('[data-op="'+action+'"]').first().click();
+           const venue=async gym=>ev(`d.gym=${JSON.stringify(gym)};d.strideHomeGear={items:['mat'],custom:[]};save();show('home');void 0`);
+           const create=async(name,k)=>{
+            await open();await op('new');await p.fill('#manualName',name);
+            await p.selectOption('#creations select',k);await op('add');
+            await p.fill('[data-key=kg]',k==='press'?'18':'0');
+            await p.locator('#creations [type=submit]').click();
            };
-           const cut=async()=>{
-            await stop();await ctx.setOffline(true);
-            assert.equal(await ev('navigator.onLine'),false);
-            assert.equal(await ev("fetch('/uncached-sentinel').then(()=>true,()=>false)"),false);
-           };
-           const reopen=async()=>{
-            await p.close();p=await ctx.newPage();
-            const response=await p.goto(url);
-            assert(response.fromServiceWorker());assert.equal(await ev('navigator.onLine'),false);
-           };
-           await p.goto(url);await activate(base);
-           assert.equal(await ev("fetch('/onestride-creations.js?v=manual-native-2').then(r=>r.status)"),404);
-           old=false;await ev('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)');await activate(native);
-           await cut();await reopen();
-           assert.equal(await ev("fetch('/onestride-creations.js?v=manual-native-2').then(r=>r.ok)"),true);
-           await ev(`d={...d,gym:'QA',name:'Ada',coachScreen:'none',birthDate:'1990-01-01',level:'regular',strideGymConfirmed:true,strideGoalsConfirmed:true,
-           health:[{weight:71,date:100}],readiness:[],program:{id:123,completed:0,weeks:4,total:8,frequency:2,focus:'upper',started:Date.now(),sessions:[],changes:[]}};
-           profiles={current:'qa',items:{qa:{name:'Ada',data:d},qb:{name:'Ben',data:structuredClone(d)}}};
-           gyms={QA:{present:['press','row'],absent:[]}};save();show('home');void 0`);
-           const protectedData="JSON.stringify([d.program,d.health,profiles.items.qb])",before=await ev(protectedData);
-           await click('◎ Objectifs');await click('Mes créations · Créer une séance');await click('Créer une séance');
-           await p.fill('#manualName','Circuit QA');await p.fill('#rounds','2');
-           for(const [k,kg,reps] of [['press',0,9],['row',17.5,8],['press',12,6]]){
-            await p.selectOption('#creations select',k);await click('Ajouter');
-            for(const [name,value] of Object.entries({kg,reps,rest:0,restAfter:0}))
-             await p.locator('[data-key='+name+']').last().fill(String(value));
+           const home=async()=>{await op('close');await p.waitForFunction('!history.state?.creations');await ev("document.querySelector('#goaldialog')?.remove();show('home')")};
+           const program=await ev('JSON.stringify(d.program)');
+           await create('Salle A','press');await home();
+           await venue('Maison');await create('Maison B','bird');
+           await op('plan');await p.fill('#planName','Mixte');
+           await op('week');await p.locator('#weeks select').last().selectOption({index:1});
+           await op('save-plan');await op('continue');
+           assert.match(dialogs.at(-1),/Lieu/);
+           assert.equal(await ev('d.active'),null);
+           await home();await venue('QA');
+           for(const [step,kg] of [[0,'18'],[1,'0']]){
+            if(step){
+             await venue('Maison');
+             const past=await ev('JSON.stringify(d.history)');
+             const schedule=await ev('JSON.stringify(d.manualPlans)');
+             // FUTURE: the first release has no program edit action. A library model is a distinct object, not an editable future slot.
+             await open();
+             assert.equal(await p.locator('[data-type=program][data-op=edit]').count(),0);
+             await p.locator('[data-op=edit][data-i="1"]').click();
+             await p.fill('#manualName','Maison B');
+             // An unrelated upcoming model edit must not mutate the existing program schedule or completed session.
+             await p.fill('[data-key=reps]','11');await p.locator('#creations [type=submit]').click();
+             assert.equal(await ev('JSON.stringify(d.manualPlans)'),schedule);
+             assert.equal(await ev('JSON.stringify(d.history)'),past);
+             await ev("d.strideHomeGear.items=[];save()");
+             const disk=await ev('localStorage.getItem(profileKey)');
+             await op('continue');assert.match(dialogs.at(-1),/matériel/i);
+             assert.equal(await ev('d.active'),null);
+             assert.equal(await ev('localStorage.getItem(profileKey)'),disk);
+             assert.equal(await ev('JSON.stringify(d.history)'),past);
+             assert.equal(await ev('JSON.stringify(d.program)'),program);
+             await ev("d.strideHomeGear.items=['mat'];save()");
+             console.log('Future Maison slot: removed mat refuses start without writes; prior completed Salle history and Coach byte-identical; library edit does not mutate scheduled copy; individual program edit absent');
+            }else await open();
+            await op('continue');
+            assert.equal(await p.inputValue('#kg'),kg);
+            assert.equal(await p.inputValue('#reps'),'10');
+            assert.equal(await ev('d.active.manualSlot'),step);
+            await p.click('#strideWorkSetAction');await click('Terminer la séance');await click('Enregistrer mon bilan');
+            assert.equal(await ev('JSON.stringify(d.program)'),program);
+            await ev("show('home')");
            }
-           await p.locator('#creations [type=submit]').click();await click('Lancer');
-           const block="window.realWrite=Storage.prototype.setItem;Storage.prototype.setItem=()=>{throw new DOMException('QA','QuotaExceededError')};void 0";
-           const unblock="Storage.prototype.setItem=realWrite;void 0";
-           let inProgress;
-           for(let i=0;i<6;i++){
-            const [kg,reps]=[[0,9],[17.5,8],[12,6]][i%3];
-            assert.equal(await p.inputValue('#kg'),String(kg));assert.equal(await p.inputValue('#reps'),String(reps));
-            if(!i){await ev(block);await p.click('#strideWorkSetAction');assert.equal(await ev('d.active.logs.length'),0);await ev(unblock)}
-            await p.click('#strideWorkSetAction');
-            assert.equal(await ev('d.active.logs.length'),i+1);
-            if(i===1){
-             await ev('routeBackup()');
-             const saved=p.waitForEvent('download');await click('Exporter le profil actif');
-             inProgress=fs.readFileSync(await (await saved).path());
-             await reopen();await ev("show('history')");await click('Reprendre · Circuit QA');
-             console.log('offline tab closed and reopened at step 3');
-            }
+           await open();await p.getByText('Programme terminé',{exact:true}).waitFor();
+           assert.deepEqual(await ev('d.history.map(x=>[x.gym,x.manualWeek])'),[['QA',1],['Maison',2]]);
+           console.log('2 semaines, lieu incompatible refusé, Salle puis Maison, Journal et Coach OK');
+           const libraryAction=(op,i=0)=>p.locator('[data-type=session][data-op="'+op+'"][data-i="'+i+'"]').click();
+           await libraryAction('favorite',1);
+           await p.check('#onlyFavorites');
+           assert.equal(await p.locator('[data-creation]:visible').count(),1);
+           await libraryAction('duplicate',1);
+           await p.fill('#manualName','Copie maison');await p.fill('[data-key=reps]','15');
+           await p.locator('#creations [type=submit]').click();
+           await p.fill('#libraryQuery','copie maison');
+           assert.equal(await p.locator('[data-creation]:visible').count(),1);
+           await p.fill('#libraryQuery','');
+           await p.locator('[data-op=duplicate][data-type=program]').click();
+           assert.equal(await ev('d.manualPlans.length'),2);
+           assert.equal(await ev('d.manualPlans[0].id!==d.manualPlans[1].id'),true);
+           assert.equal(await p.locator('[data-op=continue]').count(),1);
+           await home();await p.reload();await ev("show('home')");await open();
+           await p.check('#onlyFavorites');
+           assert.equal(await p.locator('[data-creation]:visible h3').innerText(),'Maison B');
+           await p.uncheck('#onlyFavorites');
+           const models=await ev("JSON.parse(localStorage.getItem('onestride.manual.templates.v1:qa')).models");
+           assert.equal(models[1].draft.exercises[0].series[0].reps,11);
+           assert.equal(models[2].draft.exercises[0].series[0].reps,15);
+           assert.notEqual(models[1].draft.exercises[0].occurrence,models[2].draft.exercises[0].occurrence);
+           console.log('favoris après recharge, recherche, copies de séance et programme indépendantes OK');
+           const download=async type=>{
+            const promise=p.waitForEvent('download');
+            await p.locator('[data-op=copy][data-type='+type+']').first().click();
+            const raw=fs.readFileSync(await (await promise).path(),'utf8');
+            assert.doesNotMatch(raw,/kg|history|health|QA|Salle A|Ada|Mixte|Maison B|occurrence|owner|manualModelId|birthDate|18/);
+            return JSON.parse(raw);
+           };
+           const session=await download('session'),plan=await download('program');
+           assert.deepEqual(plan.weeks,[[0],[1]]);
+           assert.deepEqual(session.sessions[0].exercises[0].series,[{rest:120,reps:10}]);
+           for(const forbidden of ['health','owner','history','birthDate']){
+            assert(!JSON.stringify(plan).includes(forbidden));assert(!JSON.stringify(session).includes(forbidden));
            }
-           await click('Terminer la séance');await ev(block);await click('Enregistrer mon bilan');
-           assert.equal(await ev('d.history.length'),0);assert.equal(await ev('d.active.logs.length'),6);await ev(unblock);
-           await click('Enregistrer mon bilan');await click('Circuit QA');
-           assert.equal(await p.locator('.exercisehistory').count(),6);
-           assert.equal(await ev(protectedData),before);
-           assert.deepEqual(await ev('d.history[0].logs.map(z=>[z.k,z.kg,z.reps,z.round])'),
-            [1,2].flatMap(round=>[['press',0,9,round],['row',17.5,8,round],['press',12,6,round]]));
-           const original=await ev('JSON.stringify(d.history)');
-           console.log('native 6 occurrences, 2 rounds, quota on set and finish, protected data OK');
-           await ev('routeBackup()');
-           const pending=p.waitForEvent('download');await click('Exporter le profil actif');
-           const file=await (await pending).path();
-           const restore=()=>p.setInputFiles('#restorefile',{name:'qa.json',mimeType:'application/json',buffer:fs.readFileSync(file)});
-           await ev(block);await restore();await p.waitForFunction("document.querySelector('#restorefile')?.value===''");await ev(unblock);
-           assert.equal(await ev('Object.keys(profiles.items).length'),2);
-           await restore();await p.waitForFunction('Object.keys(profiles.items).length===3');
-           const restored=await ev('Object.values(profiles.items)[2].data.history');
-           assert.equal(restored[0].manualOwner,await ev('Object.keys(profiles.items)[2]'));
-           assert.deepEqual(restored,JSON.parse(original).map(h=>({...h,manualOwner:restored[0].manualOwner})));
-           assert.equal(await ev('Object.values(profiles.items)[2].data.manualLibrary.models[0].draft.rounds'),2);
-           assert.equal(await ev(protectedData),before);
-           console.log('backup download, failed restore, non-destructive restore OK');
-           await ev('routeBackup()');
-           await p.setInputFiles('#restorefile',{name:'active.json',mimeType:'application/json',buffer:inProgress});
-           await p.waitForFunction('Object.keys(profiles.items).length===4');
-           const restoredId=await ev('Object.keys(profiles.items)[3]');
-           await ev("switchProfile("+JSON.stringify(restoredId)+")");
-           await ev("show('history')");await click('Reprendre · Circuit QA');
-           assert.equal(await p.inputValue('#kg'),'12');assert.equal(await p.inputValue('#reps'),'6');
-           assert.equal(await ev('d.active.logs.length'),2);
-           await ev("switchProfile('qa')");
-           assert.equal(await ev(protectedData),before);
-           console.log('active backup restored to a new profile and resumed at step 3');
-           const disk=await ev('localStorage.getItem(profileKey)');
-           const other=await ctx.newPage();await other.goto(url);
-           assert.equal(await other.evaluate('localStorage.getItem(profileKey)'),disk);
-           old=true;await listen(port);await ctx.setOffline(false);
-           await ev('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)');await activate(base);
-           await cut();
-           await other.reload();assert.equal(await other.evaluate('localStorage.getItem(profileKey)'),disk);
-           await other.close();await reopen();
-           assert.equal(await ev('localStorage.getItem(profileKey)'),disk);
-           assert.equal(await ev("fetch('/onestride-creations.js?v=manual-native-2').then(()=>true,()=>false)"),false);
-           const retained=await ev('JSON.stringify(d.history)');
-           console.log('rollback view maintains exact Journal:',retained===original);
-           assert.equal(await ev('localStorage.getItem(profileKey)'),disk);
-           assert.equal(await ev(protectedData),before);
-           // Do not exercise a write in the old reader; this comparison is only a read and preserves evidence.
-           assert.equal(retained,original);
+           const source=await ev("JSON.stringify([profiles.items.qa,localStorage.getItem('onestride.manual.templates.v1:qa')])");
+           await home();await ev("switchProfile('qb')");await venue('QA');await open();
+           const upload=payload=>p.setInputFiles('#copyFile',{name:'copie.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(payload))});
+           const dirty=structuredClone(session);dirty.sessions[0].exercises[0].series[0].kg=90;
+           const refused=p.waitForEvent('dialog');await upload(dirty);assert.match((await refused).message(),/incompatible/);
+           assert.equal(await ev("localStorage.getItem('onestride.manual.templates.v1:qb')"),null);
+           await upload(session);assert.equal(await p.inputValue('[data-key=kg]'),'0');
+           await p.fill('[data-key=kg]','9');await p.locator('#creations [type=submit]').click();
+           await upload(plan);await p.fill('#load-0-0','7.5');await op('accept-copy');
+           const firstCopy=await ev('JSON.stringify(d.manualPlans[0])');
+           const receivingCoach=await ev('JSON.stringify(d.program)');
+           await upload(plan);await p.fill('#load-0-0','21');await op('accept-copy');
+           assert.equal(await ev('d.manualPlans.length'),2);
+           assert.equal(await ev('JSON.stringify(d.manualPlans[0])'),firstCopy);
+           assert.notEqual(await ev('d.manualPlans[0].id'),await ev('d.manualPlans[1].id'));
+           assert.equal(await ev('JSON.stringify(d.program)'),receivingCoach);
+           await op('continue');assert.equal(await p.inputValue('#kg'),'7.5');
+           assert.equal(await ev('d.active.programId'),null);
+           console.log('Repeated import adds a distinct copy without replacing first plan or Coach; first copy starts with its own 7.5 kg');
+           assert.equal(await ev("JSON.stringify([profiles.items.qa,localStorage.getItem('onestride.manual.templates.v1:qa')])"),source);
+           assert.equal(await ev("JSON.parse(localStorage.getItem('onestride.manual.templates.v1:qb')).models[0].draft.exercises[0].series[0].kg"),9);
+           assert.equal(await ev("d.history.length"),0);
+           console.log('export/import JSON local sans données privées, champ kg refusé, deux profils et charges indépendantes OK');
            assert.deepEqual(errors,[]);
-           console.log('rollback offline, profile store byte-identical, alerts',alerts);
-           }finally{await browser.close();if(server.listening)await stop()}
+           }catch(e){await dump();throw e}
+           }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exitCode=1});
           
           JS
-          node candidate/demo2/tests/qa-r265-reader-rollback.cjs
+          node candidate/demo2/tests/qa-programme-and-copies.cjs
