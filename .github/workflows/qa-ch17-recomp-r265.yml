@@ -5,7 +5,6 @@ on:
     paths:
       - '.github/workflows/qa-ch17-recomp-r265.yml'
       - 'ops/qa/ch17-recomposition-r265/**'
-      - 'ops/qa/ch17-composition-only/recomposition.py'
 permissions:
   contents: read
 jobs:
@@ -17,8 +16,8 @@ jobs:
       matrix:
         include:
           - {weeks: 8, focus: fat, secondary: chest, level: regular, station: press, experience: familiar, expected: 'no', candidate: 'yes'}
-          - {weeks: 12, focus: fat, secondary: glutes, level: advanced, station: hip, experience: familiar, expected: 'no'}
-          - {weeks: 8, focus: fat, secondary: '', level: regular, station: press, experience: familiar, expected: 'no'}
+          - {weeks: 12, focus: fat, secondary: glutes, level: advanced, station: hip, experience: familiar, expected: 'no', candidate: 'yes'}
+          - {weeks: 8, focus: fat, secondary: '', level: regular, station: press, experience: familiar, expected: 'no', candidate: 'no'}
           - {weeks: 12, focus: glutes, secondary: fat, level: advanced, station: hip, experience: familiar, expected: 'yes', candidate: 'yes'}
           - {weeks: 8, focus: fat, secondary: chest, level: regular, station: press, experience: new, expected: 'no', candidate: 'no'}
     steps:
