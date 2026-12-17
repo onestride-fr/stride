@@ -299,6 +299,10 @@ with sync_playwright() as p:
   material=dlg.locator('[data-stride-material-priority-gap]').all_text_contents()
   if variant=='lower-legpress-lost' and i==freq:
    print(json.dumps({'postLossMatrix':page.evaluate("()=>['stepup','kbgoblet','kbdead','backext','legext'].map(k=>[k,safeAvailable(k),exercisePresent(k),strideMannequinEntry(k)?.images?.length||0])")}),flush=True)
+  hingeProbe=page.evaluate("""spec=>{
+   const p=d.program,now=Date.now(),credits=Object.entries(muscleCredits('kbdead')),counts=strideGymTargetWeeklyCounts(p,now);
+   return {remaining:spec.remaining,roles:spec.plan.filter(k=>!isTimed(k)).map(k=>movementPatterns[k]),ready:readinessState(now).factor,tired:hardFatigue(now),budget:credits.map(([m,c])=>[m,counts[m]||0,spec.plan.reduce((n,k)=>n+(muscleCredits(k)[m]||0)*(spec.details[k]?.sets||0),0),2*c,goalCap(p,m)])};
+  }""",desired) if kind in ('lowerB','fullB') else {}
   hamNote=dlg.locator('[data-stride-ham-role-gap]').all_text_contents()
   guideTitle=None
   if i==0 or 'kbdead' in desired['plan']:
@@ -361,7 +365,7 @@ with sync_playwright() as p:
    page.get_by_role('button',name='Annuler',exact=True).click()
    assert held==page.evaluate("JSON.stringify([d.program,d.history,d.active])")
    print(json.dumps({'draftCancelled':True,'programJournalExact':True}),flush=True)
-  print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'material':material,'activeMaterial':activeMaterial,'guideTitle':guideTitle,'dose':seen['details'],'warnings':desired.get('warnings',[]),'notice':desired.get('strideShortWeekMessage',''),'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface,'hamNote':hamNote},ensure_ascii=False),flush=True)
+  print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'material':material,'activeMaterial':activeMaterial,'guideTitle':guideTitle,'dose':seen['details'],'warnings':desired.get('warnings',[]),'notice':desired.get('strideShortWeekMessage',''),'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface,'hamNote':hamNote,'hingeProbe':hingeProbe},ensure_ascii=False),flush=True)
  assert resumed<=2 and closed+skipped==freq*waves
  print(json.dumps({'level':level,'variant':variant,'naturalClosures':closed,'optionalSkipped':skipped,'reloadedActive':resumed,'wholeCycle':freq*waves==total,'programWeeks':total//freq,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()}),flush=True)
 
