@@ -1,0 +1,13 @@
+Source : extraits de sortie du terminal local du lot 49446313, collectés dans le compte-rendu pendant la première recette. Ce fichier ne remplace pas les journaux intégraux d'origine, non conservés. Les deux lignes DONE étaient produites par le harnais shell après lecture du statut de sortie de Python. Aucun CDP historisé n'est associé à ces extraits.
+
+DONE chest 0
+PHASE_ACTUAL chest 9 pec cableflylow ["bike", "press", "cableflylow", "row", "lat", "shoulder", "curl", "tri", "pal"]
+PHASE_ACTUAL chest 11 pec cableflylow ["bike", "barbench", "cableflylow", "lat", "row", "rear", "curl", "tri", "pal"]
+PHASE_QA_SUMMARY chest [9, 11] 257 []
+DONE glutes 0
+PHASE_ACTUAL glutes 9 kick cablekick ["bike", "hip", "cablekick", "ham", "leg", "legext", "adduct", "calf"]
+PHASE_QA_SUMMARY glutes [9] 257 []
+
+La commande sha256sum du même environnement avait retourné :
+6a2e48e516eb0ea30b1f36897e86bc2a4e18c5678488a6cdbcc5afb53a4fad5c  final-native.py
+90b3f61d8ab2de64e09c1235e786916233e3ebaca74e6b84cfcebb7461385a87  stage.py
