@@ -132,7 +132,7 @@ with sync_playwright() as pw:
   ctx=br.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,timezone_id='UTC',service_workers='block')
   p=ctx.new_page();seed(p,theme)
   p.evaluate("""()=>{
-   Object.assign(d.program,{name:'Renforcement haut du corps',reason:'Deux séances pour le haut du corps et une pour entretenir le bas du corps.',completed:7});
+   Object.assign(d.program,{name:'Renforcement haut du corps',reason:'Deux séances pour le haut du corps et une pour entretenir le bas du corps.',completed:7,changes:[]});
    const complete=i=>({start:100*i,end:100*i+50,programId:d.program.id,sessionNumber:i,logs:[{feel:'normal'}]});
    d.history=[complete(1),complete(1),{...complete(2),partial:true,progressionAdvanced:true},complete(3)];
    show('home');
