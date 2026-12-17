@@ -6088,9 +6088,22 @@ const healthFields=[['weight','Poids (kg)'],['waist','Tour de ventre (cm)'],['na
  return !prompts.length||confirm('Vérifie les unités ou la virgule : '+prompts.join(' · ')+' . Enregistrer quand même ?')
 }
 function measure(){let x={date:healthEdit<0?Date.now():d.health[healthEdit].date};for(let [k] of healthFields){let v=+document.getElementById(k).value;if(Number.isFinite(v)&&v>0)x[k]=v}if(Object.keys(x).length===1){alert('Renseigne au moins une mesure.');return}if(!strideCheckMeasurement(x))return;if(healthEdit<0){if(d.health.some(y=>new Date(y.date).toDateString()===new Date().toDateString())&&!confirm('Des mesures existent déjà aujourd’hui. Ajouter un nouvel enregistrement ?'))return;d.health.push(x)}else d.health[healthEdit]=x;save();render()}function deleteHealth(i){if(confirm('Supprimer cette mesure ?')){d.health.splice(i,1);save();render()}}function healthChart(){let k=document.getElementById('healthmetric').value,v=d.health.filter(x=>x[k]>0).sort((a,b)=>a.date-b.date),el=document.getElementById('healthchart');if(!v.length){el.textContent='Aucune mesure.';return}let first=v[0][k],last=v.at(-1)[k],diff=+(last-first).toFixed(2);el.innerHTML='<p>Initial : '+first+' · Actuel : '+last+' · Évolution : '+(diff>0?'+':'')+diff+'</p>'+chart(v.map(x=>x[k]))+'<p>'+new Date(v[0].date).toLocaleDateString('fr-FR')+' → '+new Date(v.at(-1).date).toLocaleDateString('fr-FR')+'</p>'}function photo(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,640/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);d.photos.push({date:new Date().toLocaleDateString('fr-FR'),data:c.toDataURL('image/jpeg',.65)});save();render()};im.src=r.result};r.readAsDataURL(f)}const strideAllBackupKind='stride-profiles-backup-v1';
+let strideLastLocalExport=null;
 function strideDownloadBackup(payload,suffix){
- const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));
- a.href=url;a.download='stride-'+suffix+'-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ const scope=JSON.stringify([profiles.current,suffix]),now=performance.now();
+ // One browser handoff for a rapid double activation, without blocking a retry after a refused handoff.
+ if(strideLastLocalExport?.scope===scope&&now-strideLastLocalExport.at<500)return;
+ let url=null;
+ try{
+  const a=document.createElement('a');
+  url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));
+  a.href=url;a.download='stride-'+suffix+'-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();strideLastLocalExport={scope,at:now};
+ }catch(e){
+  alert('Impossible de lancer le téléchargement de la sauvegarde. Réessaie depuis ce menu.');
+ }finally{
+  if(url)setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }
 }
 function backup(){strideDownloadBackup({kind:strideStorageKey,data:d},'profil')}
 let strideExporting=false;
@@ -6131,7 +6144,9 @@ async function strideRestoreAll(x){
  const items={...profiles.items};let first=null;
  for(const p of incoming){const id=crypto.randomUUID();items[id]=p;first??=id}
  const current=profiles.current||first,next={current,items};
- localStorage.setItem(profileKey,JSON.stringify(next));profiles=next;d=items[current].data;
+ try{localStorage.setItem(profileKey,JSON.stringify(next))}
+ catch(e){alert(e?.name==='QuotaExceededError'?'Stockage plein. Aucun profil ajouté.':'Stockage indisponible : la restauration a été interrompue. Aucun profil ajouté.');return;}
+ profiles=next;d=items[current].data;
  document.getElementById('healthbackup')?.remove();bootProfile();
 }
 async function restore(input){
