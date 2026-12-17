@@ -16,9 +16,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object demo2/index.html)" = 89de71a16ba5cd297fc683fa9880f297e061ac71
-          test "$(git hash-object demo2/onestride-creations.js)" = 2d46cfb6e49159cd1762b0daef147e58d5186818
+          test "$(git hash-object demo2/onestride-creations.js)" = 8ac8cdb606f0a86616dd92c790cb089b4d0d6710
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
           test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = e1bdfa869b1518121c8ff09828f61a6e4ea405b99e5895023be17d5115ec919e
+          sha256sum demo2/onestride-creations.js
           npm --prefix /tmp/onestride-test-node install --no-package-lock --no-audit --no-fund playwright@1.51.0
           export NODE_PATH=/tmp/onestride-test-node/node_modules
           export CHROME_BIN="$(command -v google-chrome)"
@@ -57,6 +58,11 @@ jobs:
             const r=await p.goto(url,{waitUntil:'domcontentloaded'});assert(r.fromServiceWorker());
             assert.equal(hash(await r.body()),hash(fs.readFileSync(root+'/index.html')));
             assert.equal(await p.evaluate("navigator.onLine||fetch('/uncached-copy-sentinel').then(()=>true,()=>false)"),false);
+           const digest=await p.evaluate(async ()=>{
+            const src=Array.from(document.scripts).find(s=>s.src.includes('onestride-creations.js')).src;
+            const res=await fetch(src);return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await res.arrayBuffer()))].map(n=>n.toString(16).padStart(2,'0')).join('');
+           });
+           assert.equal(digest,hash(fs.readFileSync(root+'/onestride-creations.js')));
            };
            await openPage();
            const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
@@ -196,9 +202,10 @@ jobs:
            if(wanted==='before')assert.equal(groups,0);
            if(wanted==='after'){
             assert.equal(groups,4);
+            assert.equal(await p.getByRole('heading',{name:/^Semaine [1-4]$/}).count(),4);
             assert.deepEqual(await p.locator('[data-copy-week]').evaluateAll(xs=>xs.map(x=>x.getAttribute('data-copy-week'))),['1','2','3','4']);
             const outline=await p.locator('[data-copy-week]').allInnerTexts();
-            assert(outline[0].includes(destGym)&&outline[1].includes(destGym)&&outline[2].includes('Maison')&&outline[3].includes(destGym));
+            assert(outline[0].includes(destGym)&&outline[1].includes(destGym)&&outline[2].includes('Maison')&&outline[3].includes(destGym)&&outline[0].includes('Séance reçue 1')&&outline[3].includes('Séance reçue 1'));
             assert(outline.every(x=>notAllowed.every(y=>!x.includes(y))));
            }
            await op('back');assert.equal(await disk(),withNoRow);
@@ -258,4 +265,4 @@ jobs:
           }finally{await browser.close();if(server.listening)await stop()}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
-          node /tmp/onestride-copy-ch9.cjs "$PWD/demo2" before
+          node /tmp/onestride-copy-ch9.cjs "$PWD/demo2" after
