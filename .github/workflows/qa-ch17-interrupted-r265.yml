@@ -1,0 +1,47 @@
+name: Coach 17 · interruption proof ordering · QA
+on:
+  push:
+    branches: [qa/ch17-interrupted-evidence-r265]
+    paths:
+      - '.github/workflows/qa-ch17-interrupted-r265.yml'
+      - 'ops/qa/ch17-interrupted-evidence-r265/**'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {weeks: 8, focus: chest, secondary: '', level: regular, station: press, experience: familiar, expected: 'yes'}
+          - {weeks: 12, focus: glutes, secondary: '', level: advanced, station: hip, experience: familiar, expected: 'yes'}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix /tmp/ch17-recomp-pw playwright@1.53.0 --ignore-scripts
+      - env:
+          WEEKS: ${{ matrix.weeks }}
+          FOCUS: ${{ matrix.focus }}
+          LEVEL: ${{ matrix.level }}
+          STATION: ${{ matrix.station }}
+          SECONDARY: ${{ matrix.secondary }}
+          EXPERIENCE: ${{ matrix.experience }}
+          EXPECT_ADVICE: ${{ matrix.expected }}
+        run: |
+          set -o pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export NODE_PATH="/tmp/ch17-recomp-pw/node_modules"
+          bash ops/qa/ch17-adaptive-cycle-r265/stage.sh
+          bench=ops/qa/ch17-interrupted-evidence-r265/native.cjs
+          timeout -k 5s 110s node "$bench" /tmp/ch17-unified/final/demo2 "$WEEKS" baseline "$FOCUS" "$LEVEL" "$STATION" | tee /tmp/ch17-recomp-baseline.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch17-recomp-${{ matrix.focus }}-${{ matrix.station }}-${{ matrix.experience }}-${{ matrix.secondary || 'none' }}
+          path: /tmp/ch17-recomp-*.json
