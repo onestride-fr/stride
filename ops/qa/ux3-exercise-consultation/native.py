@@ -220,8 +220,7 @@ try:
   assert d.locator('.stride-bike-pilot-side:visible').count()==0
   close(pg,d)
   old_snapshot=raw(pg);switch_app(pg,candidate,NEW,OLD);assert raw(pg)==old_snapshot
-  route(pg);check_consult(pg,True) # qualify native UI before separately attempting offline
-  route(pg)
+  route(pg);check_consult(pg,True) # exercise reader hides the main navigation, leave it passive
   check_offline(ctx,pg)
   browser.close()
 finally:srv.shutdown()
