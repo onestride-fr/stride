@@ -1,0 +1,39 @@
+name: QA r266 CH19 one-off context
+on:
+  push:
+    branches: [qa/r266-ch19-ponctuel-context]
+    paths: ['.github/workflows/qa-r266-ch19-ponctuel.yml','ops/qa/ch19-ponctuel-context-r266/*.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/ch19-ponctuel-context-r266
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/f43529eed1741e3445876d692af9b9f3144b999e/ops/qa/ch17-force-missed-target/native.py -o fixture.py
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/6b4053cf8b34c0a3e26070493fa054bda711d8de/demo2/tests/experiments/ch19-rec-fatigue/native.py -o prior19.py
+          test "$(git hash-object prior19.py)" = f6a8d6fbea4f7355ea24020bb8b3524714d08ec9
+          test "$(git hash-object demo2/index.html)" = e0c4583133787f910861fc69f2d048bf52c5aa9f
+          export CHROME="$(command -v google-chrome)"
+          pip install playwright==1.53.0
+          cp demo2/index.html stock-index
+          python -u ops/qa/ch19-ponctuel-context-r266/native.py demo2 4 stock | tee stock.log
+          python ops/qa/ch19-ponctuel-context-r266/stage.py demo2/index.html
+          sha256sum stock-index demo2/index.html demo2/sw.js
+          python -u ops/qa/ch19-ponctuel-context-r266/native.py demo2 4 candidate | tee cand.log
+          python - <<'PY'
+          import json
+          def rows(name):
+            return [{k:v for k,v in json.loads(s[5:]).items() if k!='previewHeading'} for s in open(name) if s.startswith('CASE ')]
+          a,b=rows('stock.log'),rows('cand.log')
+          assert len(a)==len(b)==2 and a==b
+          print('AB_COMPARISON',len(a),'native trajectories with identical plans, doses, actual effort, warning and security')
+          PY
