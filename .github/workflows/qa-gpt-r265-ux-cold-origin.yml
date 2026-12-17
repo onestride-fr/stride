@@ -1,4 +1,4 @@
-name: QA GPT cold-origin differential
+name: QA GPT cold-origin differential (corrected probe)
 on:
   push:
     branches: [qa/gpt-r265-ux-composite]
