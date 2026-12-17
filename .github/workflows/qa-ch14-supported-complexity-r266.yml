@@ -1,0 +1,42 @@
+name: QA CH14 Salle Régulier — complexité de la charnière A/B
+on:
+  push:
+    branches: ['qa/ch14-regular-movement-complexity-r266']
+    paths: ['ops/qa/ch14-regular-movement-complexity-r266/verify.py','.github/workflows/qa-ch14-supported-complexity-r266.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix: {episode: [new-bench, missing-bench, prior-hinge, familiar, chest, glutes-four]}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.episode }}
+        run: |
+          set -euo pipefail
+          src=83a9ea329f66ea6d32b20db0ecf55e520f5bc5a9
+          git fetch --no-tags --depth=1 origin 72fb6dfa3797c83f0e7f25c7d99a989c1b496ccd 636ead79143baf0e7c5b6d29493c61303da506bc "$src"
+          mkdir /tmp/complex-a /tmp/complex-b
+          git archive 72fb6dfa3797c83f0e7f25c7d99a989c1b496ccd demo2 | tar -x -C /tmp/complex-a
+          git archive 636ead79143baf0e7c5b6d29493c61303da506bc demo2 | tar -x -C /tmp/complex-b
+          git hash-object /tmp/complex-a/demo2/index.html /tmp/complex-b/demo2/index.html
+          git show "$src:ops/qa/ch14-salle-proven-anchors-levels-r265/native.py" >/tmp/native.py
+          python3 ops/qa/ch14-regular-movement-complexity-r266/adapt.py /tmp/native.py /tmp/complexity.py
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/complex-b/demo2/tests/$s.cjs"; done
+          focus=glutes; days=3; effort=new; minutes=50
+          if [ "$CASE" = familiar ]; then effort=familiar; fi
+          if [ "$CASE" = chest ]; then focus=chest; days=2; minutes=35; fi
+          if [ "$CASE" = glutes-four ]; then days=4; fi
+          for key in a b; do
+            .venv/bin/python /tmp/complexity.py "/tmp/complex-$key/demo2" "$CASE" 3 regular "$effort" "$focus" "$days" "$minutes" | tee "/tmp/native-$key"
+          done
+          python3 ops/qa/ch14-regular-movement-complexity-r266/verify.py "$CASE" /tmp/native-a /tmp/native-b
