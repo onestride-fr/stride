@@ -44,6 +44,6 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
-          timeout 110s .venv/bin/python -u "$q/native.py" "$tmp/stock" "$tmp/candidate"
+          PYTHONSAFEPATH=1 timeout 110s .venv/bin/python -u "$q/native.py" "$tmp/stock" "$tmp/candidate"
         env:
           QA_CASE: ${{ matrix.case }}
