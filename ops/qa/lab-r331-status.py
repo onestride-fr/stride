@@ -67,7 +67,7 @@ with sync_playwright() as pw:
     assert len(keys)==1 and keys[0][1]==['/animation-lab/offline.html'],keys
     ctx.set_offline(True)
     page.reload(wait_until='domcontentloaded')
-    assert 'hors ligne' in page.locator('body').inner_text().lower()
+    expect(page.get_by_role('heading',name='Tu es hors connexion')).to_be_visible()
     assert page.locator('#labProjectCoach').count()==0
     ctx.set_offline(False);page.goto(url);coach(page,p1['demo'])
     print("OFFLINE_ONLY_FALLBACK_AND_FRESH_DATA",w,keys,flush=True)
