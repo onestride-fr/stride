@@ -10,6 +10,8 @@ class Handler(BaseHTTPRequestHandler):
   path=unquote(urlparse(self.path).path).lstrip('/')
   if path in ('stock.html','candidate.html'):
    raw=(here/path).read_bytes();typ='text/html'
+  elif path=='stride-gym-reports.js' and (here/path).is_file():
+   raw=(here/path).read_bytes();typ='text/javascript'
   else:
    if not path or '..' in path.split('/'):return self.send_error(404)
    cached=sp.run(['git','show','77571df:demo2/'+path],capture_output=True)
