@@ -2818,6 +2818,23 @@ function strideQaOrdinaryEligible(p,now){
    eventContext(p,now).stage==='none');
 }
 // REC-001: recovery and rolling volume are advisory, not a calendar gate.
+function strideRecTrainingFatigue(now){
+ // Advice classification only: do not change health or fatigue rules elsewhere.
+ const trials=new Set((Array.isArray(d.programHistory)?d.programHistory:[]).filter(p=>p?.trial===true).map(p=>p.id));
+ for(const h of recordedSessions()){
+  const at=h.end||h.start,last=h.feedback;
+  if(!Number.isFinite(at)||at>now||at<now-48*3600000||
+   !(last?.fatigue==='high'||last?.difficulty==='extreme'))continue;
+  if(h.trial===true||trials.has(h.programId)||h.supplemental)continue;
+  if(!Array.isArray(h.originalPlan)||!h.originalPlan.length)return true; // legacy provenance unknown
+  const main=h.logs.filter(z=>h.originalPlan.includes(z?.k)&&!strideComplementaryPhase(z.k)&&z.status==='complete'&&
+   (strideSeriesLogged(z)||Number(z.durationSeconds)>0));
+  // One logged original effort in a partial attempt isn't evidence for a session-wide caution.
+  // Never downgrade actual readiness or a movement/pain condition here.
+  if(main.length&&(!h.partial&&!h.shortened&&h.closureKind!=='interrupted'||main.length>=2))return true;
+ }
+ return false;
+}
 function strideQaOrdinaryChoice(spec,mins,p,now=Date.now()){
  if(!strideQaOrdinaryEligible(p,now)||!spec||spec.kind==='recovery'||
   !spec.valid&&!['volume_or_time','recovery','no_video'].includes(spec.reason))return null;
@@ -2831,7 +2848,7 @@ function strideQaOrdinaryChoice(spec,mins,p,now=Date.now()){
  const reduced=spec.plan?.find(k=>spec.details[k]?.strideLocalConsolidation);
  const reasons=[];
  if(ready.reasons?.length)reasons.push(...ready.reasons);
- if(hardFatigue(now))reasons.push('Tu as signalé une forte fatigue ou un effort très difficile récemment.');
+ if(hardFatigue(now)&&strideRecTrainingFatigue(now))reasons.push('Tu as signalé une forte fatigue ou un effort très difficile récemment.');
  if(external.hard)reasons.push('Tu as enregistré une activité sportive exigeante récemment.');
  if(reduced)reasons.push('Tes dernières séries sur '+strideExerciseTitle(reduced)+' ont été difficiles.');
  // Time and rolling volume alone are not a physiological recovery verdict.
