@@ -3159,6 +3159,10 @@ function strideDoubleProgressionHold({p,k,desired,rest,reps,opts,now}){
 // manually added work on the existing paths.
 function strideDoseContext(p,now,opts,factor){
  const experience=d.strideResistanceExperience;
+ // Keeping the ordinary session after an external effort must not revive the
+ // old generic "regular = three" dose. The REC choice still requires consent.
+ const preserveOrdinaryDose=opts.strideOrdinaryVolume===strideQaOrdinaryVolumeToken&&
+  ['new','returning'].includes(experience)&&p?.completed>=p?.frequency;
  if(!p||!['new','returning','familiar'].includes(experience)||![2,3,4,5,6].includes(p.frequency)||
     !p?.id||!Number.isInteger(p.completed)||p.completed<0||p.closed||p.onceKind||p.trial||d.active||
     opts.home||opts.strength||opts.chooseTraining||opts.restManualComplement||opts.protectRecent||
@@ -3167,7 +3171,7 @@ function strideDoseContext(p,now,opts,factor){
     (p.gym&&p.gym!==gymName())||!coachScreenAllows(d.coachScreen)||
     d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||
     strideRecentHealthSignal(now)||hardFatigue(now)||readinessState(now).factor!==1||
-    eventContext(p,opts.eventNow??now).stage!=='none'||externalExposure(now).hard)return null;
+    eventContext(p,opts.eventNow??now).stage!=='none'||(!preserveOrdinaryDose&&externalExposure(now).hard))return null;
  if(p.frequency>=5&&(p.strideWeekStrategy||p.stridePendingLayout||strideIntroWeek(p)||experience==='familiar'||
     p.focus!=='glutes'||!Array.isArray(p.secondary)||p.secondary.length!==1||p.secondary[0]!=='upper'||
     !['lowerA','lowerB'].includes(weekKinds(p)[p.completed%p.frequency])))return null;
