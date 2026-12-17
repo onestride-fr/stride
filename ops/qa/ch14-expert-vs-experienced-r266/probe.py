@@ -15,6 +15,7 @@ urls=list(map(serve,staged));now=datetime(2026,1,19,18,tzinfo=timezone.utc)
 def arm(page,url,case):
  page.goto(url,wait_until='domcontentloaded');page.clock.set_fixed_time(now-timedelta(days=14))
  page.evaluate("""scenario=>{
+ localStorage.setItem('onestride-goal-pilot:synthetic','on');
  const gym='Salle fictive';
  const level=scenario==='regular'?'regular':'advanced';
  const focus=scenario==='hypertrophy'?'muscle':'strength';
