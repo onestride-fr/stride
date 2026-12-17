@@ -1,7 +1,7 @@
 name: QA only - OneStride Lab Coach proof refresh
 on:
   push:
-    branches: [qa/lab-personalisation-17dec-0543-browser]
+    branches: [qa/lab-suivi-17dec-0555]
 permissions:
   contents: read
 jobs:
