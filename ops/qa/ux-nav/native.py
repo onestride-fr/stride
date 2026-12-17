@@ -80,6 +80,31 @@ def fixture(pg,mode):
  profiles={current:'fixture',items:{fixture:{name:d.name,data:d},neighbor:{name:'Voisin fictif',data:{marker:'intact',history:[]}}}};
  document.querySelector('nav').style.visibility='';show('home');save();
  }""",mode)
+def active_fixture(pg):
+ pg.evaluate(r"""()=>{
+  const k='hip', now=Date.now(), gym=d.gym;
+  d.active={start:now-180000,programId:d.program.id,sessionNumber:8,sessionName:'Actif fictif',
+    gym,originalGym:gym,mins:60,targetMinutes:60,i:0,s:1,plan:[k],
+    originalPlan:[k],prescription:{[k]:{sets:3,reps:'8–12',rest:90,minutes:6}},
+    originalPrescription:{[k]:{sets:3,reps:'8–12',rest:90,minutes:6}},
+    logs:[{k,kg:12,reps:10,setNumber:1,date:now-2000,gym,status:'complete',feel:'normal'}],
+    skips:[],skipEvents:[],rest:0};
+  save();
+ }""")
+def active_read(pg):
+ snapshot=raw(pg);before=state(pg)
+ pg.locator('nav [data-route="journey"]').click()
+ ex=pg.locator('.stride-exercise-row.current').first
+ ex.click()
+ info=pg.locator('#strideExerciseInfo[open]');info.wait_for()
+ pg.go_back(wait_until='commit');info.wait_for(state='detached')
+ assert 'Actif fictif' in pg.locator('.journey-summary').first.inner_text()
+ assert raw(pg)==snapshot and state(pg)==before
+ pg.get_by_role('button',name='Reprendre l’exercice →',exact=True).click()
+ pg.locator('.routeworkhead').wait_for()
+ assert pg.evaluate('d.active.sessionNumber===8 && d.active.logs.length===1')
+ assert raw(pg)==snapshot and state(pg)==before
+ print('Candidate native active session: read exercise, back, resume directly; original series intact')
 def open_program(pg):
  existing=pg.locator('#programdialog[open]')
  if existing.count():return existing
@@ -168,6 +193,11 @@ try:
   assert raw(pg)==pending
   pg.locator('nav [data-route="history"]').click()
   assert pg.locator('.compactjournal').count()==11,(pg.locator('.compactjournal').count(),pg.locator('#sessionpage').inner_text())
+  assert pg.evaluate('d.history.length')==11 and not pg.evaluate('!!d.active')
+  reconnect(ctx,pg);switch_app(pg,candidate,NEW,OLD)
+  active_fixture(pg);existing=raw(pg);pg=go_offline(ctx,pg,NEW);active_read(pg)
+  reconnect(ctx,pg);switch_app(pg,stock,OLD,NEW);pg=go_offline(ctx,pg,OLD)
+  assert raw(pg)==existing and pg.evaluate('d.active.sessionNumber===8 && d.active.logs.length===1 && d.history.length===11')
   print('PWA r265 -> candidate -> r265, offline each arm, original stored profile/Journal exactly preserved')
   browser.close()
 finally:srv.shutdown()
