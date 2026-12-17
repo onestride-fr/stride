@@ -45,6 +45,8 @@ with sync_playwright() as w:
  p.wait_for_function('!!navigator.serviceWorker.controller',timeout=20000)
  for typ,mins,eff,minu in [('cycling',53,'easy',2),('running',41,'hard',9)]:
   sport(p,typ,mins,eff,minu).get_by_role('button',name='Fermer',exact=True).click()
+  p.keyboard.press('Escape')
+  expect(p.locator('#programdialog[open]')).to_have_count(0)
  rows=p.evaluate('externalSportEvents()')
  assert [(e['type'],e['minutes'],e['effort'],e['date']) for e in rows]==[
   ('cycling',53,'easy',int((t0+timedelta(minutes=2)).timestamp()*1000)),
@@ -94,6 +96,8 @@ with sync_playwright() as w:
  dlg=q.locator('#activitydialog[open]')
  q.wait_for_function('externalSportEvents().length===1')
  dlg.get_by_role('button',name='Fermer',exact=True).click()
+ q.keyboard.press('Escape')
+ expect(q.locator('#programdialog[open]')).to_have_count(0)
  panel(q,'Sauvegarde et restauration')
  choose(q,q.locator('#healthbackup[open]'),single)
  q.wait_for_function('externalSportEvents().length===2')
