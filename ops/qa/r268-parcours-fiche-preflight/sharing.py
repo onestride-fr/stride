@@ -15,7 +15,13 @@ def state(p):return p.evaluate("JSON.stringify([d.program,d.active,d.history,d.s
 def journey(p):p.locator('body > nav button[data-route=journey]').tap()
 def bcard(p,new):
  if new:
-  p.get_by_role('button',name='Séances partagées (2)',exact=False).tap()
+  button=p.get_by_role('button',name='Séances partagées (2)',exact=False)
+  adjust=p.get_by_role('button',name='Ajuster mon programme',exact=True)
+  bb,ab=button.bounding_box(),adjust.bounding_box()
+  assert min(bb['height'],bb['width'],ab['height'],ab['width'])>=43.5,(bb,ab)
+  overlap=max(bb['x'],ab['x'])<min(bb['x']+bb['width'],ab['x']+ab['width']) and max(bb['y'],ab['y'])<min(bb['y']+bb['height'],ab['y']+ab['height'])
+  assert not overlap,(bb,ab)
+  button.tap()
   dlg=p.locator('.os-par-extras[open]')
   expect(dlg).to_contain_text('Témoin Alpha')
   dlg.get_by_role('button',name='Carte suivante').tap()

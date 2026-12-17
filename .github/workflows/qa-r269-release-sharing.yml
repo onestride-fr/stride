@@ -1,0 +1,61 @@
+name: QA r269 native sharing targeted
+on:
+  push:
+    branches: [qa/r269-release-recipe]
+permissions:
+  contents: read
+jobs:
+  sharing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          root=ops/qa/r268-parcours-fiche-preflight
+          git fetch --no-tags --depth=1 origin 0b5a1a2745475c9b5da2cec14144ba2a102e7e34
+          A="$RUNNER_TEMP/stock"
+          B="$RUNNER_TEMP/composed"
+          mkdir -p "$A" "$B"
+          git archive 0b5a1a2745475c9b5da2cec14144ba2a102e7e34 demo2 | tar -x -C "$A"
+          git fetch --no-tags --depth=1 origin 2d331f6cc25888243cca64314ed2becc3cb27434
+          git archive 2d331f6cc25888243cca64314ed2becc3cb27434 demo2 | tar -x -C "$B"
+          test "$(git hash-object "$B/demo2/index.html")" = "8265d60f6e46691560df4eb7140330ddc744a4ff"
+          test "$(cat "$B/demo2/VERSION")" = "1.0.216"
+          test "$(cat "$B/demo2/BUILD_REVISION")" = "r269"
+          grep -Fq 'application-version" content="1.0.216"' "$B/demo2/index.html"
+          grep -Fq 'coach-demo2-v1.0.216-r269' "$B/demo2/sw.js"
+          python - "$B/demo2/index.html" <<'PY'
+          import re,subprocess,sys,pathlib
+          for script in re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',pathlib.Path(sys.argv[1]).read_text(),re.S):
+             if script.strip():subprocess.run(['node','--check','--input-type=commonjs'],input=script,text=True,check=True)
+          PY
+          for p in "$A/demo2" "$B/demo2";do
+            rm -rf "$p/tests"
+            python ops/build-stride-demo-catalogue.py "$p"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$p/sw.js"
+          done
+          echo '43823317f6ac6df1d0be31c43d1f99dee22fcdd918f0bd98c753a54fa41eb74a  index.html' | (cd "$A/demo2";sha256sum -c)
+          sha256sum "$A/demo2/index.html" "$B/demo2/index.html" "$A/demo2/sw.js" "$B/demo2/sw.js"
+          python - "$A/demo2" "$B/demo2" <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          import sys
+          def inv(p):return {str(f.relative_to(p)):sha256(f.read_bytes()).digest() for f in p.rglob('*') if f.is_file()}
+          a,b=[inv(Path(x)) for x in sys.argv[1:]]
+          assert a.keys()==b.keys()
+          changed=[k for k in a if a[k]!=b[k]]
+          assert set(changed)=={'index.html','sw.js','VERSION','BUILD_REVISION','release-history.json','CHANGELOG.md'},changed
+          PY
+          cd "$root"
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          export STRIDE_CHROMIUM="$CHROME"
+          export FICHE_OUTPUT="$PWD/screens"
+          python sharing.py "$A/demo2" 4 stock
+          python sharing.py "$B/demo2" 4 r269
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-r269-sharing-targeted
+          path: ops/qa/r268-parcours-fiche-preflight/screens/*.png
