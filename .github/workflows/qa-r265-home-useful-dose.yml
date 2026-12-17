@@ -1,4 +1,4 @@
-name: QA r265 Maison - dose utile et couverture hebdomadaire
+name: QA r265 Maison - A/B complément et durée honnête
 on:
   push:
     branches: [qa/r265-home-useful-dose]
@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        scenario: [lower-body2, lower-mat3, lower-band4, lower-loaded3, upper-body4, upper-band3, upper-loaded2, lower-load-beginner, lower-nonsport]
+        scenario: [lower-body2, lower-mat3, lower-band4, lower-loaded3, upper-body4, upper-band3, upper-loaded2, lower-load-beginner, lower-nonsport, lower-tired, gym-regular]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -49,6 +49,8 @@ jobs:
            'upper-band3':('upper','legs','band',45,'regular','new',2,3),
            'upper-loaded2':('upper','legs','light',60,'regular','new',2,2),
            'lower-load-beginner':('glutes','upper','light',60,'beginner','new',2,3),
+           'gym-regular':('upper','legs','gym',60,'regular','new',0,2),
+           'lower-tired':('glutes','upper','light',60,'regular','new',2,3),
            'lower-nonsport':('glutes','upper','light',60,'regular','new',0,3),
           }
           focus,secondary,mode,lt,level,experience,sportfreq,freq=configs[scenario]
@@ -69,10 +71,10 @@ jobs:
            page.on('dialog',lambda dialog:dialog.accept())
            page.goto(origin,wait_until='domcontentloaded'); date(page,0)
            page.evaluate("""({mode,lt,experience})=>{
-           d={gym:strideHome,birthDate:'1994-07-01',strideGymConfirmed:true,strideGoalsConfirmed:false,
+           d={gym:mode==='gym'?'QA':strideHome,birthDate:'1994-07-01',strideGymConfirmed:true,strideGoalsConfirmed:false,
             strideHomeGear:mode==='light'?{items:['mat','dumbbells','bench','kettlebell'],details:{dumbbells:[5],kettlebell:[6]}}:mode==='band'?{items:['mat','bands'],details:{}}:mode==='mat'?{items:['mat'],details:{}}:{items:[],details:{}},
             homeMode:'classic',lastDuration:lt,level:'regular',strideResistanceExperience:experience,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
-           profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};gyms={}; show('home');save();goalEditor(true);
+           profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};gyms=mode==='gym'?{QA:{present:['press','row','leg','lat','ham','hip','shoulder','curl','legext'],absent:[]}}:{}; show('home');save();goalEditor(true);
            }""",{'mode':mode,'lt':lt,'experience':experience})
            dlg=page.locator('#goaldialog[open]');dlg.wait_for()
            for sel,value in [('#focus',focus),('#level',level),('#preferredfreq',str(freq)),('#sportfreq',str(sportfreq))]:
@@ -172,8 +174,9 @@ jobs:
             ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
             ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
             page=ctx.new_page();prep(page);id0=identity(page); rows=[]
-            for idx in range(freq*3):
+            for idx in range(freq*4):
              date(page,(idx//freq)*7+([0,3] if freq==2 else [0,2,4] if freq==3 else [0,2,4,6])[idx%freq])
+             if scenario=='lower-tired' and idx==1: add_fatigue(page)
              seen=planned(page,idx)
              assert identity(page)==id0
              pre,skipped,resumed=complete(page,idx)
@@ -184,7 +187,7 @@ jobs:
              row={'scenario':scenario,'mode':mode,'n':idx+1,'phase':seen['pt'],'plan':seen['plan'],'roles':seen['roles'],'sets':{k:v['sets'] for k,v in seen['details'].items()},'lower':lower,'upper':upper,'prefills':pre,'optionalSkipped':skipped,'recoveryAdvisory':bool(seen['advisory']),'resumed':resumed,'previewExact':seen['preview']['exact'],'closure':prior['closureKind'],'progress':page.evaluate('d.program.completed')}
              page.locator('nav [data-route="history"]').click()
              row['journalLabel']=page.locator('#sessionpage .journalstatus').first.inner_text()
-             row['workMinutes']=sum(x.get('minutes',0) for k,x in seen['details'].items() if k not in ['strideWarm','strideCool']); row['work']=[k for k in seen['plan'] if k not in ['strideWarm','strideCool']]; row['doses']=seen['details']; row['gap']=seen['gap'];row['warnings']=seen['warnings'];row['estimate']=seen['estimate']
+             row['actualWarnings']=seen['warnings']; row['workMinutes']=sum(x.get('minutes',0) for k,x in seen['details'].items() if k not in ['strideWarm','strideCool']); row['work']=[k for k in seen['plan'] if k not in ['strideWarm','strideCool']]; row['doses']=seen['details']; row['gap']=seen['gap'];row['warnings']=seen['warnings'];row['estimate']=seen['estimate']
              row['families']=page.evaluate("keys=>Object.fromEntries(keys.map(k=>[k,movementPatterns[k]||null]))",seen['plan'])
              row['firstWork']=next((row['roles'][k] for k in row['plan'] if row['roles'][k] in ['glutes','quads','hamstrings','calves','back','chest','shoulders','biceps','triceps']),None)
              rows.append(row); print(json.dumps(row,ensure_ascii=False),flush=True)
@@ -196,5 +199,83 @@ jobs:
           finally:srv.shutdown()
           
           PY
+          cat > "$P/candidate-quality.py" <<'PY'
+          import sys
+          from pathlib import Path
+          src=Path(sys.argv[1])
+          s=src.read_text()
+          needle=""" homeStrengthLimited=!!eligibleAnchor&&!Object.values(details).some(x=>x.homeStrengthAnchor);"""
+          code=""" // In a split Maison, the global frequency is not the exposure count
+           // of an upper muscle. Keep the primary rows; consider only a different
+           // shoulders pattern in their spare time after they have been budgeted.
+           const isWork=k=>!['strideWarm','strideCool'].includes(k);
+           const mainMinutes=Object.entries(details).reduce((n,[k,x])=>n+(isWork(k)?x.minutes:0),0);
+           const longSplit=!!homeRole&&!homeRole.full&&!homeRole.single&&!homeRole.both&&kind==='strength'&&
+            mode==='classic'&&target>=45&&!ski&&!p.trial&&!p.onceKind&&!d.active;
+           const readySplit=longSplit&&['new','returning'].includes(d.strideResistanceExperience)&&!chooseTraining&&
+            ready.factor===1&&readinessState(now).factor===1&&!hardFatigue(now)&&
+            !externalExposure(now).muscles.size&&eventContext(p,now).stage==='none'&&
+            !d.movementRestrictions?.length&&!d.coachRestrictions?.length&&!d.painExcluded?.length;
+           if(readySplit&&homeRole.region==='upper'&&mainMinutes<=target/2&&plan.length<8&&
+              safeAvailable('dblateral')&&strideGearValues('dumbbells').length>0&&
+              ['dbpress','dbrow','dbshoulder'].every(k=>plan.includes(k))&&!plan.includes('dblateral')){
+            const upperExposures=Array.from({length:p.frequency},(_,i)=>strideHomeMuscleRole(p,i,mode))
+              .filter(x=>x?.region==='upper').length;
+            const maxDose=2,credits=muscleCredits('dblateral'),seen=weeklyCounts(now,true);
+            const local=m=>plan.reduce((sum,k)=>sum+(muscleCredits(k)[m]||0)*(details[k].sets||0),0);
+            const capacity=Object.entries(credits).every(([m,v])=>v*maxDose<=Math.min(
+              goalCap(p,m)-(seen[m]||0),Math.ceil(strideWeeklyTarget(p,m)/Math.max(1,upperExposures))+2)-local(m)+1e-8);
+            const reps='8–10',rest=strideCoachRestFor('dblateral',{home:true}),cost=strideSeriesMinutes(maxDose,rest,reps);
+            if(capacity&&cost<=remaining-reserve&&plannedSets(p,'dblateral',now)>=maxDose)
+             add('dblateral',cost,maxDose,reps);
+           }
+           if(longSplit&&mainMinutes<=target/2&&!tired&&readinessState(now).factor===1&&plan.some(isWork)){
+            const work=Object.entries(details).reduce((n,[k,x])=>n+(isWork(k)?x.minutes:0),0);
+            warnings.push('Travail principal estimé : '+Math.round(work)+' min sur '+target+' min disponibles. La durée choisie est un maximum ; le Coach conserve les exercices utiles plutôt que de répéter les mêmes séries.');
+            if(homeRole.region==='upper'&&!plan.some(k=>muscleFor(k)==='back'))
+             warnings.push('Avec le matériel déclaré, aucun tirage compatible : pas de travail direct du dos. Tu peux conserver la séance, revoir la durée ou indiquer le matériel dont tu disposes réellement.');
+            else warnings.push('Tu peux conserver cette séance ou ajuster la durée et les objectifs dans Objectifs.');
+           }
+          """
+          assert s.count(needle)==1
+          src.write_text(s.replace(needle,code+needle))
+          
+          PY
+          cat > "$P/compare-quality.py" <<'PY'
+          import json,re,sys
+          def load(path):
+           return [z for l in open(path) if l.startswith('{') and (z:=json.loads(l)).get('closure')=='finished']
+          aa,bb=map(load,sys.argv[1:]);assert len(aa)==len(bb) and len(aa)>4
+          changed=0;slots=[]
+          for a,b in zip(aa,bb):
+           assert a['scenario']==b['scenario'] and a['n']==b['n']
+           assert a['progress']==b['progress'] and a['previewExact'] and b['previewExact']
+           assert a['optionalSkipped']==b['optionalSkipped'] and a['resumed']==b['resumed']
+           assert b['estimate']<=int(45 if 'body' in b['scenario'] or b['scenario']=='upper-band3' else 60)
+           more=set(b['plan'])-set(a['plan'])
+           assert a['plan']==[k for k in b['plan'] if k not in more],(a,b)
+           assert all(b['doses'][k]==d for k,d in a['doses'].items()),(a,b)
+           if more:
+            assert more=={'dblateral'} and b['doses']['dblateral']['sets']==2
+            assert all(k in a['plan'] for k in ['dbpress','dbrow','dbshoulder']) and b['lower']==a['lower']
+            assert b['workMinutes']>a['workMinutes']
+            assert b['scenario'] not in ['gym-regular','lower-body2','lower-band4','lower-mat3','upper-body4','upper-band3']
+            if b['scenario']=='lower-tired':assert b['n']!=2
+            changed+=1;slots.append([b['n'],a['workMinutes'],b['workMinutes']])
+           if 'body' in b['scenario'] or 'band' in b['scenario'] or 'mat' in b['scenario']:
+            if not b['lower']:
+             assert any('aucun tirage compatible' in line and 'Travail principal estimé' not in line for line in b['actualWarnings'])
+             assert any('Travail principal estimé' in line for line in b['actualWarnings'])
+          if aa[0]['scenario'] in ['upper-loaded2','lower-loaded3','lower-nonsport','lower-load-beginner']:
+           assert changed>=3,(aa[0]['scenario'],changed)
+          if aa[0]['scenario']=='gym-regular':
+           assert changed==0 and aa==bb
+          print(json.dumps({'scenario':aa[0]['scenario'],'nativeClosuresPerArm':len(aa),'extraSlots':slots,'unchangedCommonDoses':sum(len(z['doses']) for z in aa)}))
+          
+          PY
           .venv/bin/python "$P/quality-dose.py" demo2 "$SCENARIO" > stock.log || { tail -30 stock.log; exit 1; }
-          cat stock.log
+          .venv/bin/python "$P/candidate-quality.py" demo2/index.html
+          .venv/bin/python "$P/quality-dose.py" demo2 "$SCENARIO" > candidate.log || { tail -30 candidate.log; exit 1; }
+          tail -1 stock.log
+          tail -1 candidate.log
+          .venv/bin/python "$P/compare-quality.py" stock.log candidate.log
