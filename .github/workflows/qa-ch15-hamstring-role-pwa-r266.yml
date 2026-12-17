@@ -2,7 +2,7 @@ name: CH15 r266 hamstring role PWA rollback
 on:
   push:
     branches: [qa/ch15-hamstring-role-fallback-r266]
-    paths: ['.github/workflows/qa-ch15-hamstring-role-pwa-r266.yml','ops/qa/ch15-hamstring-role-fallback-r266/pwa.py']
+    paths: ['.github/workflows/qa-ch15-hamstring-role-pwa-r266.yml','ops/qa/ch15-hamstring-role-fallback-r266/pwa.py','ops/qa/ch15-hamstring-role-fallback-r266/delta.py']
 permissions:
   contents: read
 jobs:
