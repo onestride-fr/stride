@@ -1,0 +1,38 @@
+name: QA no-edit manual program stock reproduction
+on:
+  push:
+    branches: [coach/qa-parcours-manual-safe-r265]
+    paths: ['ops/qa/parcours-manual-safe/**','.github/workflows/qa-parcours-manual-safe.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [demo-stock, official-stock]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          if [[ "$MODE" == official-stock ]]; then
+            git fetch --no-tags origin 4944631
+            git show '4944631:ops/qa/officielle-r84-phase-continuite/rebuild-r84.sh' >/tmp/test-stock-rebuild.sh
+            bash /tmp/test-stock-rebuild.sh | tee /tmp/r84-rebuild.log
+            dir=$(head -1 /tmp/r84-rebuild.log)/site
+          else
+            dir=$(mktemp -d)
+            cp -a demo2/. "$dir/"
+            test "$(git hash-object "$dir/index.html")" = c0946665f3904760cc4aaa23e335083954ecc64b
+            python3 ops/build-stride-demo-catalogue.py "$dir"
+          fi
+          .venv/bin/python ops/qa/parcours-manual-safe/native.py "$dir" "$MODE"
+        env:
+          MODE: ${{ matrix.edition }}
