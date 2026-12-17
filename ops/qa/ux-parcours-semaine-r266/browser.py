@@ -30,6 +30,7 @@ def visible_no_overflow(p):assert p.evaluate('document.documentElement.scrollWid
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
  baseline,candidate=[serve(x) for x in roots]
+ signatures=[]
  for base,url in [(True,baseline),(False,candidate)]:
   for theme,case,w,h in [('green','empty',320,568),('green','pristine',320,568),('purple','progress',390,844),('purple','active',667,375)]:
    ctx=b.new_context(viewport={'width':w,'height':h},service_workers='allow');p=ctx.new_page();p.set_default_timeout(8000)
@@ -73,5 +74,18 @@ with sync_playwright() as pw:
    visible_no_overflow(p)
    assert data(p)==before
    print('A' if base else 'B',case,w,h,'OK byte-for-byte')
+   if case=='pristine':
+    ctx.set_offline(False)
+    nav(p,'home')
+    p.get_by_role('button',name='C’est parti →').click()
+    p.wait_for_function('d.active?.plan?.length>0&&document.body.dataset.page==="train"',timeout=10000)
+    signatures.append(p.evaluate("""()=>({plan:d.active.plan,prescription:d.active.prescription,completed:d.program.completed,journal:d.history.length})"""))
+    assert signatures[-1]['completed']==0 and signatures[-1]['journal']==0
+    p.locator('button.routejourneybutton').first.click()
+    expect(p.get_by_text('Itinéraire de la séance')).to_be_visible()
+    if not base:expect(selector).to_have_value('0')
+    print('native start, no Journal mutation', 'A' if base else 'B')
    ctx.close()
+ assert signatures[0]==signatures[1],str(signatures)
+ print('identical native plan and prescription A/B')
  b.close()
