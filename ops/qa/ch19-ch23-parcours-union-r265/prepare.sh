@@ -29,4 +29,6 @@ git show 6b4053cf8b34c0a3e26070493fa054bda711d8de:demo2/tests/experiments/ch19-r
 python3 "$D/compose.py" "$C/index.html" /tmp/ch19-donors/cce.html
 git hash-object "$C/index.html" "$C/coach-salle-exercise-variation.js"
 sha256sum "$C/index.html" "$C/coach-salle-exercise-variation.js"
-for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
+for s in coach-safety coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
+python3 "$D/rec-fixture.py" "$C/tests/coach-recovery-advisory.cjs" /tmp/ch19-precise-rec.cjs
+node /tmp/ch19-precise-rec.cjs "$C"

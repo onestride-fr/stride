@@ -1,4 +1,4 @@
-name: QA CH19 et CH23 composition de l’aperçu Parcours
+name: QA CH19 et CH23 composition avec provenance réelle REC
 on:
   push:
     branches: [qa/ch19-ch23-parcours-union-r265]
