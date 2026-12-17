@@ -34,6 +34,15 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           export NODE_PATH="/tmp/ch17-plateau-pw/node_modules"
           timeout -k 5s 110s node ops/qa/ch17-cycle-reviewed-plateau-r265/native.cjs /tmp/ch17-compose-q/joint "$FOCUS" "$SECONDARY" "$STATION" "$WEEKS" "$LEVEL" baseline | tee /tmp/ch17-plateau-before.json
+          cp -a /tmp/ch17-compose-q/joint /tmp/ch17-plateau-candidate
+          python3 ops/qa/ch17-cycle-reviewed-plateau-r265/stage-plateau.py /tmp/ch17-plateau-candidate/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/ch17-plateau-candidate/tests/$s.cjs"; done
+          timeout -k 5s 110s node ops/qa/ch17-cycle-reviewed-plateau-r265/native.cjs /tmp/ch17-plateau-candidate "$FOCUS" "$SECONDARY" "$STATION" "$WEEKS" "$LEVEL" candidate | tee /tmp/ch17-plateau-after.json
+          node - <<'NODE'
+          const a=require('/tmp/ch17-plateau-before.json'),b=require('/tmp/ch17-plateau-after.json'), s=require('node:assert/strict');
+          s.deepEqual(a.out.map(r=>[r.test,r.sourceDose,r.archive,r.profile,r.planAfterRenewal]),b.out.map(r=>[r.test,r.sourceDose,r.archive,r.profile,r.planAfterRenewal]));
+          console.log(JSON.stringify({profile:b.profile,cases:b.out.length,before:a.out.filter(x=>x.declaredStable).map(x=>x.test),qualified:b.out.filter(x=>x.offer).map(x=>x.test),renewalUnchanged:true}));
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
