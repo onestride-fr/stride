@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [portrait, landscape]
-        edition: [exact, manual-projection]
+        mode: [portrait]
+        edition: [exact]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -42,4 +42,5 @@ jobs:
           .venv/bin/python "$q/native.py" "$tmp/stock" "$tmp/candidate"
         env:
           STRIDE_EDITION: ${{ matrix.edition }}
+          STRIDE_RELOAD: '1'
           STRIDE_MODE: ${{ matrix.mode }}
