@@ -11,7 +11,8 @@ one(" show('home');save();programDialog();programSetup();",""" if(key==='hack')g
 one("==['reps_advisory']","==['reps_advisory']") if False else None
 one("slot!=2 else min(high-1,low+1+int(local_index>=first_progress-2)+int(local_index>=first_progress+3))","slot<1 else min(high-1,low+int(local_index>=first_progress-3)+int(local_index>=first_progress+2)+int(local_index>=first_progress+5))")
 one("'easy' if slot==2 else 'normal'","'easy' if slot==1 else 'normal'")
-one("  dlg.evaluate('(x)=>x.close()')","""  optional=desired['details'].get(key,{}).get('cycleTarget',{}).get('action')=='reps_advisory'
+one("\n  dlg.evaluate('(x)=>x.close()')","""
+  optional=desired['details'].get(key,{}).get('cycleTarget',{}).get('action')=='reps_advisory'
   if optional:
    hint=dlg.locator('[data-stride-ch17-optional-anchor]')
    assert hint.is_visible() and 'Rien n’est imposé' in hint.inner_text(),hint.all_inner_texts()
