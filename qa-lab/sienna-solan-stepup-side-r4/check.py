@@ -12,7 +12,7 @@ steps=[0,1,2,1,0,3,2,3]
 ready=lambda char:(4,'À vérifier',char+'-stepup-side-r4.webp',2304,768,char+'-stepup-side-opposite-r4.webp',None,steps)
 files={
  'amber-f':ready('amber-f') if candidate else (3,'À reprendre','amber-f-stepup-r2.webp',1448,724,'amber-f-stepup-opposite-r2.webp','amber-f-stepup-floor-r3.webp',[3,1,0,1,3,2,0,2]),
- 'gold-h':ready('gold-h') if candidate else (3,'À reprendre','gold-h-stepup-r2.webp',1440,720,'gold-h-stepup-opposite-r2.webp','gold-h-stepup-floor-r3.webp',[3,0,1,0,3,2,1,2]),
+ 'gold-h':(3,'À reprendre','gold-h-stepup-r2.webp',1440,720,'gold-h-stepup-opposite-r2.webp','gold-h-stepup-floor-r3.webp',[3,0,1,0,3,2,1,2]),
  'amber-h':(3,'Validé','amber-h-stepup-side-r3.webp',2304,768,'amber-h-stepup-side-opposite-r3.webp',None,steps),
  'emerald-h':(10,'Validé','emerald-stepup-r10.webp',2661,887,'emerald-h-stepup-opposite-r8.webp',None,steps),
 }
@@ -31,12 +31,22 @@ try:
    cx=br.new_context(viewport={'width':w,'height':h},service_workers='block',is_mobile=True,has_touch=True)
    cx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(uri+'/') else route.abort())
    p=cx.new_page()
+   fetched={}
+   p.on('response', lambda response: fetched.update({response.url:response.status}))
    p.goto(uri+'/',wait_until='domcontentloaded')
    p.evaluate('([k,v])=>localStorage.setItem(k,JSON.stringify(v))',[key,fixtures])
    for char,(_,status,sprite,w_img,h_img,opp,floor,seq) in files.items():
+    fetched.clear()
     p.goto(uri+'/animation-lab/?atelier=images',wait_until='domcontentloaded')
     expect(p.locator('#lab-tab-images')).to_have_attribute('aria-selected','true')
+    ver='1.92.331' if candidate else '1.92.330'
+    expect(p.locator('meta[name=application-version]')).to_have_attribute('content',ver)
+    expect(p.locator('#labVersion')).to_have_text('Lab V'+ver)
+    expected_suffix='1.92.331-sienna-stepup-side-r4' if candidate else '1.92.330-baltan-stepup-side-r3'
     p.get_by_role('button',name='Choisir',exact=True).click()
+    for key_path in ('lab-shell.js','exercise-images/review.js'):
+     url=uri+'/animation-lab/'+key_path+'?v='+expected_suffix
+     assert fetched.get(url)==200,(url,fetched)
     p.locator('[data-pick=avatar]').select_option(char)
     p.locator('[data-pick=move]').select_option('stepup')
     p.get_by_role('button',name='Voir l’exercice',exact=True).click()
@@ -45,7 +55,7 @@ try:
     expect(host.locator('small[data-action]')).to_have_text(status)
     frame=host.locator('.img-review-frame')
     pane=frame.locator('[data-exercise-pose][display=inline]')
-    legacy=char in altered and not candidate
+    legacy=char=='gold-h' or (char=='amber-f' and not candidate)
     first='Départ au sol'
     host.get_by_role('button',name=first,exact=True).evaluate('(b)=>b.click()')
     count=2 if legacy else 3
