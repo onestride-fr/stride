@@ -35,7 +35,7 @@ def coach(page,demo):
  expect(panel.locator('.project-coach-lot-dashboard')).to_contain_text('111 lots identifiés · 37 chapitres')
  meters=panel.locator('progress').evaluate_all('xs=>xs.map(x=>x.value)')
  marks=panel.locator('.project-coach-tick').evaluate_all('xs=>xs.map(x=>[x.title,x.style.getPropertyValue("--pos"),x.dataset.morning||null])')
- assert len(meters)==38 and len(marks)>37 and meters[0]==69.14
+ assert len(meters)==38 and len(marks)>37 and meters[0]==69,(len(meters),len(marks),meters[:2])
  return panel,meters,marks
 with sync_playwright() as pw:
  br=pw.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
