@@ -13,13 +13,20 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 5
+      - uses: actions/checkout@v4
+        with:
+          ref: 1564e1e1a41c5a4a97fc037f8eaffa350a708944
+          path: candidate
+          persist-credentials: false
+          fetch-depth: 5
       - name: Vérifier le périmètre exact
+        working-directory: candidate
         run: |
           python - <<'PY'
           import json,subprocess
           from pathlib import Path
           b='797f446ebb6d86eee50fd01978b81bf886905367'
-          c='98b66f4fbe9dbb004c104918f763cb1fd96650f0'
+          c='1564e1e1a41c5a4a97fc037f8eaffa350a708944'
           path='animation-lab/project-coach/progress.json'
           git=lambda *args:subprocess.check_output(['git',*args],text=True)
           qp='animation-lab/personalisation-partage/progress-v2.json'
@@ -44,5 +51,5 @@ jobs:
         run: |
           npm install --no-package-lock --no-save playwright-core@1.51.0
           export LAB_CHROME="$(command -v google-chrome)"
-          python3 -m http.server 8765 & trap 'kill $!' EXIT
+          python3 -m http.server 8765 --directory candidate & trap 'kill $!' EXIT
           node ops/qa/lab-milestones-17dec-0205.cjs
