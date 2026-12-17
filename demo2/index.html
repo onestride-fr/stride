@@ -716,6 +716,11 @@ body.training #app:has(> :is(.routework:not(.stride-video-work),.routepause.stri
 #strideJourneyItinerary .programheader{padding-inline:4px}
 .os-par-info{width:min(calc(100% - 24px),410px)}
 .os-par .routehead .os-par-extras-open{margin-left:auto;flex:0 0 44px;min-width:44px;min-height:44px;font-size:24px}
+@media(max-width:350px) and (max-height:620px) and (orientation:portrait),(orientation:landscape) and (max-height:515px){
+ #app .os-par-has-program .routehead .os-par-extras-open{margin-inline-end:72px}
+ #app .os-par-has-program:has(.os-par-extras-open) .os-par-adjust{width:72px}
+ #app .os-par-has-program:has(.os-par-extras-open) .os-par-adjust button{width:100%;padding-inline:2px}
+}
 .os-par-extras{max-height:calc(100dvh - 24px)}
 .os-par-extras .programheader{position:sticky;top:0;z-index:2}
 .os-par-extras-body .journey-summary button,.os-par-extras-nav button{min-height:44px}
@@ -6775,7 +6780,7 @@ function journeyMarkup(p,a,h){
   top=program?'<div class="os-par-session-top"><span>Programme terminé</span></div><h3>'+esc(p.name||'Ton programme')+'</h3>'+btn('Voir mon programme','strideProgramRoadmap(this)',true):
   '<h3>Aucun programme en cours</h3>'+btn('Définir mes objectifs','goalEditor(true)',true);
  }
- return '<div class="os-par">'+title+'<div class="os-par-content"><div class="os-par-main">'+summary+'<section class="os-par-session">'+top+'</section></div>'+
+ return '<div class="os-par'+(program?' os-par-has-program':'')+'">'+title+'<div class="os-par-content"><div class="os-par-main">'+summary+'<section class="os-par-session">'+top+'</section></div>'+
  (program?'<section class="os-par-week" aria-label="Séances par semaine">'+strideParcoursSchedule(p,a,h,current)+'<div class="os-par-adjust">'+'<button type="button" aria-label="Ajuster mon programme" onclick="strideParcoursAdjust(this)"><span class="os-par-adjust-full">Ajuster mon programme</span><span class="os-par-adjust-short">Ajuster</span></button>'+'</div></section>':'')+'</div></div>';
 }
 function strideJourneyReadJournalActivities(){
