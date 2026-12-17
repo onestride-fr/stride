@@ -1,7 +1,6 @@
 name: QA Coach CH15 chapter integrated composition r265
 on:
-  push:
-    branches: [qa/coach-ch15-chapter-review-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -9,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [legacy-pull-venue]
+        case: [offline, trx-salle, muur, box, dos, pull-vertical-cable, hinge, pull-four, pull-five, pull-six, pull-empty, legacy-anchors, legacy-pull-venue]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
