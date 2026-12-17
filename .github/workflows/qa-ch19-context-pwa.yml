@@ -1,0 +1,31 @@
+name: QA CH19 exact final offline compatibility
+on:
+  push:
+    branches: [coach/qa-ch19-parcours-context-r265]
+    paths: ['.github/workflows/qa-ch19-context-pwa.yml', 'demo2/tests/experiments/ch19-context-pwa/**']
+permissions:
+  contents: read
+jobs:
+  rollback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          c=cce0763368f272a3ee916d36ecb37e4d13f70c49
+          s=e6a379c4593c5d20365b9171e067dd21e4151b86
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse "$c:demo2/index.html")"
+          echo "14f1f3ed1672325e6fa268a61b3050e7c39e635de2bcd58b82a457ca90fa8cfa  demo2/index.html" | sha256sum -c
+          tmp=$(mktemp -d)
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          for id in stock candidate; do cp -a demo2 "$tmp/$id"; done
+          git show "$s:demo2/index.html" > "$tmp/stock/index.html"
+          for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$id"; done
+          qa=demo2/tests/experiments/ch19-context-pwa
+          python3 "$qa/cache.py" "$tmp/candidate"
+          .venv/bin/python "$qa/native.py" "$tmp/stock" "$tmp/candidate"
