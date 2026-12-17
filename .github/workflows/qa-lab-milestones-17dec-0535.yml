@@ -134,8 +134,11 @@ jobs:
               assert(await rows.filter({has:page.getByText('6. Programme personnalisé',{exact:true})}).getByText(/n.existe pas encore/i).isVisible());
              }
              if(count===15){
-              assert(await first.getByText(/49976034736/).first().isVisible());
-              assert(await first.getByText(/1,14 Mo/).first().isVisible());
+              const backup=rows.filter({has:page.getByText('1. Sauvegarde des données utilisateur',{exact:true})});
+              assert.equal(await backup.count(),1);
+              if(!await backup.evaluate(e=>e.open))await backup.locator('summary').click();
+              assert(await backup.getByText(/49976034736/).first().isVisible());
+              assert(await backup.getByText(/1,14 Mo/).first().isVisible());
               const protect=rows.filter({has:page.getByText('2. Protection contre les pertes de données',{exact:true})});
               if(!await protect.evaluate(e=>e.open))await protect.locator('summary').click();
               assert(await protect.getByText(/ancien onglet peut encore écrire/i).isVisible());
