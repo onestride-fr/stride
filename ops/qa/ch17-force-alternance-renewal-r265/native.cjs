@@ -83,7 +83,7 @@ const srv=http.createServer((q,s)=>{if(!online){refused++;s.destroy();return;}le
    const memory=dose?stridePrefillWorkSet(a,k):null;
    scope.push({name,role:dose?.strideForceRole||null,dose:dose?.reps||null,kg:memory?.kg??null,reps:memory?.reps??null,
       advice:!!box.querySelector('[data-stride-force-rep-cue]'),plan:spec.plan,readOnly:before===JSON.stringify([d.program,d.history,d.active,d.focus]),
-      explanation:box.textContent.includes('séries de force et de technique'),doseUnchanged:dose?Object.fromEntries(Object.entries(dose).filter(([k])=>!['strideForceReset','strideForceContextBreak'].includes(k))):null});
+      explanation:!!box.querySelector('[data-stride-force-return-reference]'),doseUnchanged:dose?Object.fromEntries(Object.entries(dose).filter(([k])=>!['strideForceReset','strideForceContextBreak'].includes(k))):null});
    box.close();box.remove();
   }
   setup('current');
@@ -120,8 +120,9 @@ const srv=http.createServer((q,s)=>{if(!online){refused++;s.destroy();return;}le
     if(a.rest){window.forceQaNow(a.rest+1000);document.querySelector('button[onclick="strideFinishExerciseRest(d.active)"]').click();continue;}
     const timer=document.querySelector('#strideCardioAction');
     if(!timer){
+     if(!document.getElementById('strideWorkSetAction'))show('train');
      const kg=document.getElementById('kg'), reps=document.getElementById('reps'), act=document.getElementById('strideWorkSetAction');
-     if(!kg||!reps||!act)throw Error('Repère avant la cible : '+a.plan[a.i]+' / '+k);
+     if(!kg||!reps||!act)throw Error('Repère avant la cible : '+a.plan[a.i]+' / '+k+' '+document.querySelector('#app')?.textContent.slice(0,190));
      kg.value='10';reps.value=String(Number(String(a.prescription[a.plan[a.i]].reps).match(/^\\d+/)?.[0]||10));
      act.click(); continue;
     }
@@ -159,6 +160,34 @@ const srv=http.createServer((q,s)=>{if(!online){refused++;s.destroy();return;}le
   assert(after.reset&&['','0','0.0','0.00'].includes(after.kg),JSON.stringify(after));
   assert.equal(await state(),before);
   rows.offline={cached,refused,activeUntouched:true,kg:after.kg};
+ }
+ if(!candidate&&mode==='pause'){
+  await tab.evaluate(()=>{
+   const a=d.active;
+   for(let i=0;i<130&&a.i<a.plan.length;i++){
+    if(a.rest){window.forceQaNow(a.rest+1000);document.querySelector('button[onclick="strideFinishExerciseRest(d.active)"]').click();continue;}
+    const timer=document.querySelector('#strideCardioAction');
+    if(timer){timer.click();window.forceQaNow(a.cardioTimer.end+1000);strideUpdateCardioAction();document.getElementById('strideCardioAction').click();continue;}
+    const kg=document.getElementById('kg'), reps=document.getElementById('reps'), act=document.getElementById('strideWorkSetAction');
+    if(!kg||!reps||!act)throw Error('no native set control '+a.plan[a.i]);
+    kg.value='20';reps.value=String(Number(String(a.prescription[a.plan[a.i]].reps).match(/\\d+(?!.*\\d)/)?.[0]||10));act.click();
+   }
+   if(a.i<a.plan.length)throw Error('not actually completed');
+  });
+  await tab.locator('button[onclick="finish()"]').click({timeout:8000});
+  const options=await tab.locator('#ff option').evaluateAll(x=>x.map(z=>z.value));
+  assert.deepEqual(options,['medium','low','high']);
+  await tab.locator('#ff').selectOption('medium');
+  await tab.getByRole('button',{name:'Enregistrer mon bilan',exact:true}).click({timeout:8000});
+  await tab.waitForFunction(()=>!d.active,{},{timeout:8000});
+  const evidence=await tab.evaluate(k=>{
+   const h=d.history.at(-1),args={plan:{programId:d.program.id,venue:h.gym,now:Date.now()},stationKey:k,dayKey:localDay,healthSignal:strideHistoryHealthSignal};
+   const fromUI=forcePilot.historyEvidence({...args,history:[h]})[0];
+   const alias=forcePilot.historyEvidence({...args,history:[{...h,feedback:{...h.feedback,fatigue:'normal'}}]})[0];
+   return {screen:h.feedback.fatigue,finished:h.closureKind,accepted:fromUI?.healthClear,shadowOnly:alias?.healthClear,sets:fromUI?.series};
+  },rows.k);
+  assert.deepEqual(evidence,{screen:'medium',finished:'finished',accepted:false,shadowOnly:true,sets:3});
+  rows.realFeedback=evidence;
  }
  console.log(JSON.stringify(rows));
  assert.deepEqual(failures,[]);
