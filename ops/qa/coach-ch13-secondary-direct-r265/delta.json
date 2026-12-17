@@ -1,0 +1,22 @@
+[
+  [
+    "function strideSportCoreSlot(p,kind,mins){",
+    "let strideArmRecallConsent=null;\nfunction strideArmRecallOption(p,kind,mins,plan,details,remaining,now,opts,counts,recent,factor,ready,event,tired,ext){\n if(kind!=='lowerFocus'||p.frequency!==3||strideProgramLayout(p)!=='lowerfocus'||p.focus!=='glutes'||\n    p.secondary?.length!==1||p.secondary[0]!=='arms'||p.trial||p.onceKind||!p.id||p.id!==d.program?.id||\n    p.completed!==d.program?.completed||d.active||p.stridePendingLayout||strideAtHome()||strideJunior()||\n    !(strideAge()>=18)||!['regular','advanced'].includes(d.level)||\n    !d.strideGymConfirmed||!coachScreenAllows(d.coachScreen)||d.painExcluded?.length||\n    d.coachRestrictions?.length||d.movementRestrictions?.length||\n    opts.futurePreview||opts.forceCheck||opts.chooseTraining||opts.curlShadow||factor!==1||\n    ready.factor!==1||event.stage!=='none'||tired||ext.hard||ext.muscles.size||\n    hardFatigue(now)||strideRecentHealthSignal(now)||!Number.isFinite(remaining))return null;\n if(!plan.some(k=>muscleFor(k)==='glutes'&&details[k]?.sets>=2)||\n    !['chest','back'].every(m=>plan.some(k=>muscleFor(k)===m&&details[k]?.sets>0)))return null;\n const groups=['biceps','triceps'];\n if(groups.some(m=>recent.has(m))||plan.some(k=>groups.includes(muscleFor(k))))return null;\n const week=Math.floor(p.completed/p.frequency)*p.frequency;\n if((d.history||[]).some(h=>h.programId===p.id&&h.sessionNumber>week&&h.sessionNumber<=p.completed&&\n   (h.logs||[]).some(z=>strideSeriesLogged(z)&&groups.includes(muscleFor(z.k)))))return null;\n const keys=['curl','tri']; // stable, confirmed stations; do not swap a historical role or borrow a charge\n if(!keys.every((k,i)=>exercisePresent(k)&&safeAvailable(k)&&muscleFor(k)===groups[i]&&!isTimed(k)))return null;\n const reps='10–15';\n for(const sets of [2,1]){\n  const rest=sets===1?0:60,cost=strideSeriesMinutes(sets,rest,reps);\n  if(remaining<2*cost||groups.some(m=>(counts[m]||0)+sets>goalCap(p,m)))continue;\n  const key=JSON.stringify([profiles.current,p.id,p.completed,gymName(),mins,...keys,sets]);\n  return {key,items:keys.map(k=>({k,sets,rest,reps,cost})),selected:strideArmRecallConsent===key};\n }\n return null;\n}\nfunction strideSportCoreSlot(p,kind,mins){"
+  ],
+  [
+    "strideApplyCycleStrategy(plan,details,p,phase.phase,now);\nreturn strideNoticeWithoutDirectTarget(p,{plan,details,kind,remaining,warnings,valid:true,...(qaColdVolume?{qaColdVolume}:{})},mins,now,opts,factor,ready,event,tired,ext)",
+    "strideApplyCycleStrategy(plan,details,p,phase.phase,now);\nconst armRecall=strideArmRecallOption(p,kind,mins,plan,details,remaining,now,opts,counts,recent,factor,ready,event,tired,ext);\nif(armRecall?.selected){\n for(const row of armRecall.items)add(row.k,row.sets,row.rest,row.reps,row.cost,'Rappel bras choisi. Une charge confortable et une marge de 2–3 répétitions.');\n warnings.push('Rappel bras ajouté à ta demande, sans retirer un exercice prévu.');\n}\nreturn strideNoticeWithoutDirectTarget(p,{plan,details,kind,remaining,warnings,valid:true,...(armRecall?{armRecall}:{}),...(qaColdVolume?{qaColdVolume}:{})},mins,now,opts,factor,ready,event,tired,ext)"
+  ],
+  [
+    " const shortSummary=strideProgramShortTrainingLabel(spec,target);\n const reduced=",
+    " const shortSummary=strideProgramShortTrainingLabel(spec,target);\n const armControl=!future&&spec.armRecall?'<div data-stride-arm-recall><p>Ton objectif Bras n’a pas encore eu de travail direct cette semaine. Ce rappel tient dans le créneau sans remplacer d’exercice.</p><button type=\"button\" data-stride-arm-recall-toggle>'+(spec.armRecall.selected?'Garder la séance habituelle':'Ajouter le rappel bras')+'</button></div>':'';\n const reduced="
+  ],
+  [
+    "+'</p>'+strideSessionIntent(p,spec)+(shortSummary?",
+    "+'</p>'+armControl+strideSessionIntent(p,spec)+(shortSummary?"
+  ],
+  [
+    " if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);",
+    " dlg.querySelector('[data-stride-arm-recall-toggle]')?.addEventListener('click',()=>{\n  if(!dlg.isConnected||profiles.current!==owner||d.program!==current||d.active||\n     d.program.completed!==i||strideRouteTarget()!==target)return;\n  strideArmRecallConsent=spec.armRecall.selected?null:spec.armRecall.key;\n  strideUpcomingSession(i);\n });\n if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);"
+  ]
+]

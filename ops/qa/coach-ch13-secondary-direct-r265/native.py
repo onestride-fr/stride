@@ -235,6 +235,25 @@ with sync_playwright() as p:
     assert after['history']==old['history'] and after['id']==old['id'] and after['days']==before['days']
     skipped+=1
     continue
+   if expected=='lowerFocus':
+    page.evaluate("show('journey')")
+    page.locator('button[onclick="strideUpcomingSession()"]').click()
+    offer=page.locator('#strideUpcomingSession[open]')
+    toggle=offer.locator('[data-stride-arm-recall-toggle]')
+    wants=os.environ.get('ARMS_UI')=='yes' and variant=='glutesarms3' and week>0
+    if wants:
+     assert toggle.count()==1,offer.inner_text()
+     assert toggle.inner_text()=='Ajouter le rappel bras'
+     before_choice=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+     toggle.click();assert toggle.inner_text()=='Garder la séance habituelle'
+     if week==2:
+      toggle.click();assert toggle.inner_text()=='Ajouter le rappel bras'
+      assert page.evaluate('!strideRouteProgramAt(d.program,d.program.completed,d.lastDuration).plan.includes("curl")')
+      toggle.click()
+     assert page.evaluate('JSON.stringify([d.program,d.history,d.active])')==before_choice
+    elif os.environ.get('ARMS_UI')=='yes':
+     assert not toggle.count(),offer.inner_text()
+    offer.evaluate('x=>x.close()')
    margin=page.evaluate("()=>{const s=strideRouteProgramAt(d.program,d.program.completed,d.lastDuration);return [s.remaining,strideEstimateTarget(s,d.lastDuration).planned]}")
    page.evaluate("show('home')")
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
@@ -254,6 +273,9 @@ with sync_playwright() as p:
    after=program()
    assert after['done']==old['done']+1 and len(json.loads(after['history']))==len(json.loads(old['history']))+1,(old,after)
    assert after['id']==old['id'] and after['days']==before['days'] and after['layout']==before['layout']
+   if expected=='lowerFocus' and variant=='glutesarms3':
+    log=page.evaluate('d.history[0]?.logs?.filter(z=>[\'curl\',\'tri\'].includes(z.k)).map(z=>z.k)||[]')
+    if os.environ.get('ARMS_UI')=='yes' and week>0:assert set(log)=={'curl','tri'},log
    total+=1
    attempted.append({'week':week+1,'day':day,'warning':nonblock,'room':margin,**report})
  targets={'arms':{'biceps','triceps'},'back':{'back'},'core':{'core'},'glutes':{'glutes'}}

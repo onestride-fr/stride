@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenarios: ['glutesarms3 glutescore3']
+        scenarios: ['glutesarms3 glutescore3', 'glutesarms5 noarms5 armspost5', 'glutesback6 upperglutes6', 'chestcore5 chestcore4']
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
@@ -25,6 +25,8 @@ jobs:
           python3 ops/qa/coach-ch13-chapter-reader-first-r265/prepare.py /tmp/ch13
           cp -a /tmp/ch13/reader /tmp/ch13/refit
           python3 ops/qa/coach-ch13-calendar-stability-r265/apply.py /tmp/ch13/refit/demo2/index.html
+          cp -a /tmp/ch13/refit /tmp/ch13/arms
+          python3 ops/qa/coach-ch13-secondary-direct-r265/apply.py /tmp/ch13/arms/demo2/index.html
       - name: Objectifs, reprise et contrat des semaines suivantes
         shell: bash
         env:
@@ -34,4 +36,4 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for name in $SCENARIOS; do .venv/bin/python ops/qa/coach-ch13-secondary-direct-r265/native.py /tmp/ch13/refit/demo2 "$name" 4; done
+          for name in $SCENARIOS; do .venv/bin/python ops/qa/coach-ch13-secondary-direct-r265/native.py /tmp/ch13/refit/demo2 "$name" 4 | tee /tmp/before; ARMS_UI=yes .venv/bin/python ops/qa/coach-ch13-secondary-direct-r265/native.py /tmp/ch13/arms/demo2 "$name" 4 | tee /tmp/after; .venv/bin/python ops/qa/coach-ch13-secondary-direct-r265/compare.py /tmp/before /tmp/after; done
