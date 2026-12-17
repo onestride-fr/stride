@@ -11,7 +11,7 @@ function strideCycleReturnWitness(p,k,dose,now=Date.now()){
  const day=86400000,gym=gymName();
  if(p!==d.program||!p?.id||d.active||p.onceKind||p.trial||p.closed||
     !['muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus)||
-    p.secondary?.includes('strength')||!['build','progress'].includes(cyclePhase(p).phase)||
+    p.secondary?.includes('strength')||!(goalMuscles[p.focus]||[]).includes(muscleFor(k))||!['build','progress'].includes(cyclePhase(p).phase)||
     strideJunior()||strideAtHome()||!(strideAge()>=18)||!d.strideGymConfirmed||!gyms[gym]?.present?.includes(k)||
     gyms[gym]?.absent?.includes(k)||!['press','row','leg','lat','ham','shoulder','hip'].includes(k)||
     !safeAvailable(k)||!coachScreenAllows(d.coachScreen)||hardFatigue(now)||readinessState(now).factor!==1||
@@ -49,7 +49,8 @@ function strideCycleReturnPreview(p,spec){
  return '';
 }
 function strideNextProgression(p,spec){
- if(!spec?.valid||spec.supplemental)return '';
- const returnNote=strideCycleReturnPreview(p,spec);
- if(returnNote)return returnNote;""")
+ if(!spec?.valid||spec.supplemental)return '';""")
+const_anchor=" if(forceCue)return forceCue;"
+assert s.count(const_anchor)==1
+s=s.replace(const_anchor,const_anchor+"\n const returnNote=strideCycleReturnPreview(p,spec);\n if(returnNote)return returnNote;")
 p.write_text(s)
