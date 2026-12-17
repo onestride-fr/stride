@@ -59,7 +59,7 @@ with sync_playwright() as pw:
    previous=page.evaluate("JSON.stringify([d.program,d.history])")
    page.reload(wait_until='domcontentloaded')
    assert page.evaluate("JSON.stringify([d.program,d.history])")==previous
- assert page.evaluate('new Set(d.history.map(x=>x.id)).size===d.history.length')
- assert any(x['nativeGuide'] for x in rows),rows
  print('NATIVE JOURNAL CLOSURES',json.dumps(rows,ensure_ascii=False),flush=True)
+ assert page.evaluate("new Set(d.history.map(x=>JSON.stringify([x.programId,x.sessionNumber,x.start]))).size===d.history.length")
+ assert any('deux passages' in note for x in rows for note in x['nativeGuide']),rows
  browser.close()
