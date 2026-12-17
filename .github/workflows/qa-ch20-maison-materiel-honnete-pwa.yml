@@ -1,0 +1,406 @@
+name: QA CH20 Maison - matériel and 5-day native PWA round trip
+on:
+  push:
+    branches: [qa/ch20-maison-materiel-honnete-pwa]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [chest-back5-band, back-chest5-gear]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Native workers, hard origin cut and two calendar weeks of real program steps
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = 38daf3c6073631e60d2446edb293e854bb2a237c
+          cp -a --reflink=auto demo2 /tmp/maison-stock-gear
+          curl -fsSL --connect-timeout 9 --max-time 25 --retry 2 "https://raw.githubusercontent.com/onestride-fr/stride/aa755d1f867e1552e5397082cbdd9b6f91a4ae11/demo2/index.html" -o /tmp/maison-stock-gear/index.html
+          test "$(git hash-object /tmp/maison-stock-gear/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          python3 ops/build-stride-demo-catalogue.py /tmp/maison-stock-gear
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          test "$(sha256sum /tmp/maison-stock-gear/index.html | cut -d' ' -f1)" = 545a5745e07eddf6997c84c11f811e6539e9d48b200bea4330adfcf77ab5b9fe
+          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = 5304d856526490574879ee2486a5a9dcc031299873c21b4d87628623448de9f9
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in (Path('/tmp/maison-stock-gear/sw.js'),Path('demo2/sw.js')):
+            src=p.read_bytes()
+            assert b'coach-demo2-qa-ch20-gear-' not in src and src.count(b'coach-demo2-')>=2
+            target=src.replace(b'coach-demo2-',b'coach-demo2-qa-ch20-gear-')
+            assert target.replace(b'coach-demo2-qa-ch20-gear-',b'coach-demo2-')==src
+            p.write_bytes(target)
+          PY
+          sha256sum /tmp/maison-stock-gear/{index.html,sw.js} demo2/{index.html,sw.js}
+          python3 -m venv .venv
+          .venv/bin/pip -q --timeout 15 --retries 2 install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          cat >/tmp/ch20-gear-pwa.py <<'PY'
+          """Synthetic isolated native end-to-end r265 fixture. The calendar is simulated; UI and saves are native."""
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from datetime import datetime,timezone,timedelta
+          import threading,sys,json,hashlib,os,re
+          root=Path(sys.argv[1]).resolve(); candidate=Path(sys.argv[2]).resolve(); scenario=sys.argv[3]
+          activeRoot=root; cut=False; networkFailed=0
+          configs={
+           'chest-back5-band':('chest',['back'],'band',45,'regular','new',2,5),
+           'back-chest5-gear':('back',['chest'],'light',45,'regular','new',2,5),
+          }
+          focus,secondary,mode,lt,level,experience,sportfreq,freq=configs[scenario]
+          A='Maison';B='Maison'
+          class Handler(SimpleHTTPRequestHandler):
+           def __init__(self,*a,**kw):super().__init__(*a,directory=str(activeRoot),**kw)
+           def end_headers(self):
+            self.send_header('Cache-Control','no-store');super().end_headers()
+           def do_GET(self):
+            global networkFailed
+            if cut:
+             networkFailed+=1;self.close_connection=True;return
+            super().do_GET()
+           def log_message(self,*a):pass
+          srv=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{srv.server_port}/'
+          t0=datetime(2026,1,5,18,tzinfo=timezone.utc)
+          rest='button[onclick="strideFinishExerciseRest(d.active)"]'
+          def date(page,day):page.clock.set_fixed_time(t0+timedelta(days=day))
+          def advance(page,ms):page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
+          def identity(page):return page.evaluate('JSON.stringify([d.program.id,d.program.focus,d.program.secondary,d.program.frequency,d.program.weeks])')
+          def history(page):return page.evaluate('JSON.stringify(d.history)')
+          def prep(page,owner='synthetic',first=True):
+           if first:
+            page.on('dialog',lambda dialog:dialog.accept())
+            page.goto(origin,wait_until='domcontentloaded')
+           date(page,0)
+           page.evaluate("""({mode,lt,experience,level,owner,first})=>{
+           d={gym:mode==='gym'?'QA':strideHome,birthDate:'1994-07-01',strideGymConfirmed:true,strideGoalsConfirmed:false,
+            strideHomeGear:['light','box'].includes(mode)?{items:['mat','dumbbells','bench','kettlebell',...(mode==='box'?['box']:[])],details:{dumbbells:[5],kettlebell:[6]}}:mode==='band'?{items:['mat','bands'],details:{}}:mode==='mat'?{items:['mat'],details:{}}:{items:[],details:{}},
+            homeMode:'classic',lastDuration:lt,level:level,strideResistanceExperience:experience,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+           profiles={current:owner,items:{...(first?{}:profiles.items),[owner]:{name:'Témoin fictif '+owner,data:d}}};gyms=mode==='gym'?{QA:{present:['press','row','leg','lat','ham','hip','shoulder','curl','legext'],absent:[]}}:{}; show('home');save();goalEditor(true);
+           }""",{'mode':mode,'lt':lt,'experience':experience,'level':level,'owner':owner,'first':first})
+           dlg=page.locator('#goaldialog[open]');dlg.wait_for()
+           for sel,value in [('#focus',focus),('#level',level),('#preferredfreq',str(freq)),('#sportfreq',str(sportfreq))]:
+            dlg.locator(sel).select_option(value)
+           for value in secondary:dlg.locator('#secondaryPicker').select_option(value)
+           if sportfreq:dlg.locator('#sports').fill('Handball et course à pied')
+           pick=dlg.locator('#strideIntakeDuration')
+           if pick.count() and pick.is_visible():pick.select_option(str(lt))
+           dlg.locator('button[onclick="saveGoals()"]').click()
+           page.wait_for_function('!!d.program')
+           if page.locator('#duration').input_value()!=str(lt):page.locator('#duration').select_option(str(lt))
+           assert page.evaluate("""({focus,secondary,sportfreq,level,freq})=>
+            d.program.focus===focus && JSON.stringify(d.program.secondary)===JSON.stringify(secondary) &&
+            d.program.frequency===freq && d.program.completed===0 && d.program.sportFrequency===sportfreq && d.level===level""",{'focus':focus,'secondary':secondary,'sportfreq':sportfreq,'level':level,'freq':freq})
+          def add_fatigue(page):
+           page.evaluate('readinessDialog(false)')
+           pane=page.locator('#readydialog[open]')
+           pane.locator('#readyenergy').select_option('low')
+           pane.locator('#readystress').select_option('high')
+           pane.locator('#readysymptoms').select_option('no')
+           pane.get_by_role('button',name='Enregistrer',exact=True).click()
+           assert page.evaluate("readinessState().level==='low'")
+          def planned(page,idx):
+           p=datetime.fromisoformat('2026-01-05T18:00:00+00:00')
+           before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+           page.evaluate("show('journey')")
+           page.locator('button[onclick="strideUpcomingSession()"]').click()
+           dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for()
+           assert before==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+           target=page.evaluate('strideRouteTarget()')
+           displayed=dlg.locator('.stride-route-preview-row').all_inner_texts()
+           gap=dlg.locator('[data-stride-home-role-gap]').all_inner_texts()
+           warnings=dlg.locator('p').all_inner_texts()
+           warnings=[s for s in warnings if re.search(r'tirage|direct|inventaire|estim',s,re.I)][:14]
+           desired=page.evaluate("""n=>{const p=d.program;const raw=strideRouteProgramAt(p,p.completed,n);const ordinary=strideQaOrdinaryChoice(raw,n,p);const v=ordinary?strideRouteOrdered(ordinary,strideRouteProgramKey(p,n),strideRouteFull(ordinary)):raw;return {plan:v.plan,details:v.details,rawPlan:raw.plan,ordinary:!!ordinary,estimate:strideEstimateTarget(v,n).planned};}""",target)
+           dlg.evaluate('(x)=>x.close()')
+           page.evaluate("show('home')")
+           launch_target=page.locator('#duration').input_value()
+           assert int(launch_target)==target==lt,(launch_target,target,lt)
+           page.get_by_role('button',name='C’est parti',exact=False).first.click()
+           advisory=None
+           if not page.evaluate('!!d.active'):
+            page.wait_for_function("!!d.active || !!document.querySelector('dialog[open]')")
+            if not page.evaluate('!!d.active'):
+             dlg=page.locator('dialog[open]').last
+             advisory=dlg.inner_text()
+             actions=dlg.locator('button').all_inner_texts()
+             print('RECOVERY',advisory,actions,flush=True)
+             choices=dlg.locator('[data-stride-ordinary-launch]')
+             if not choices.count():choices=dlg.get_by_role('button',name=re.compile('maintenir ma séance|séance habituelle|séance normale|séance prévue|continuer quand même|démarrer le renforcement adapté',re.I))
+             assert choices.count(),(idx,advisory,actions)
+             choices.first.click()
+           page.wait_for_function('!!d.active')
+           seen=page.evaluate("""()=>({plan:d.active.plan,details:d.active.prescription,gym:gymName(),coach:d.active.coachRevision,pt:cyclePhase(d.program,d.program.completed),unsafe:d.active.plan.filter(k=>!safeAvailable(k)),roles:Object.fromEntries(d.active.plan.map(k=>[k,muscleFor(k)]))})""")
+           seen['preview']={'plan':desired['plan'],'rawPlan':desired['rawPlan'],'displayed':displayed,'ordinary':desired['ordinary'],'exact':desired['plan']==seen['plan'] and desired['details']==seen['details']}
+           print(json.dumps({'observation':'preview','i':page.evaluate('d.program.completed'),'venue':seen['gym'],'target':target,'actual':seen['plan'],'preview':seen['preview'],'recovery':advisory},ensure_ascii=False),flush=True)
+           assert not seen['unsafe'],seen
+           seen['advisory']=advisory;seen['gap']=gap;seen['warnings']=warnings;seen['estimate']=desired['estimate']
+           return seen
+          def complete(page,idx):
+           prefills={}; skipped=[]; resumed=False
+           for attempt in range(125):
+            st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,s:d.active.s,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timed:!!document.querySelector('#strideCardioAction')})""")
+            if st['i']>=st['n']:break
+            if st['rest']:
+             advance(page,max(st['rest'],st['now'])+1000)
+             if page.evaluate('!!d.active.rest'):page.locator(rest).click()
+             continue
+            if idx%2==0 and st['k']=='strideCool':
+             opt=page.get_by_role('button',name='Passer cette phase')
+             assert opt.count()==1;opt.click();skipped.append(st['k']);continue
+            if st['timed']:
+             btn=page.locator('#strideCardioAction');btn.click()
+             end=page.evaluate('d.active.cardioTimer.end')
+             advance(page,end+1000);page.evaluate("strideUpdateCardioAction()");btn.click();continue
+            k=st['k'];kg=page.locator('#kg')
+            load=0 if mode not in ('light','box','gym') or k.startswith('stride') or k in ['glutebridge','pushup','pushupknee','bird','stepup'] else 5
+            if not st['s'] and k not in prefills:
+             value=kg.input_value()
+             if value:assert float(value)<=load,(idx,k,value,load)
+             prefills[k]=value
+            dose=page.evaluate("k=>d.active.prescription[k]",k)
+            targets=[int(v) for v in re.findall(r'\d+',str(dose.get('reps','')))]
+            kg.fill(str(load))
+            page.locator('#reps').fill(str(min(20,max(targets)) if targets else 10))
+            if page.locator('#feel').is_visible():page.locator('#feel').select_option('easy')
+            page.locator('#strideWorkSetAction').click()
+            if idx in (3,6) and not resumed:
+             before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs])")
+             page.reload(wait_until='domcontentloaded')
+             assert before==page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs])")
+             page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
+             resumed=True
+           assert page.evaluate('d.active.i>=d.active.plan.length')
+           page.locator('button[onclick="finish()"]').click()
+           page.locator('#fd').select_option('easy');page.locator('#ff').select_option('low')
+           page.get_by_role('button',name='Enregistrer mon bilan').click()
+           page.wait_for_function('!d.active')
+           return prefills,skipped,resumed
+          import re
+          def key_of(folder): return re.search("const C='([^']+)'",(folder/'sw.js').read_text()).group(1)
+          def snap(page): return page.evaluate("JSON.stringify([d.program,d.history,d.active])")
+          def disk(page): return page.evaluate("localStorage.getItem(profileKey)")
+          def sha(folder): return hashlib.sha256((folder/'index.html').read_bytes()).hexdigest()
+          def one_set(page):
+           for attempt in range(10):
+            st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,s:d.active.s,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timed:!!document.querySelector('#strideCardioAction')})""")
+            if st['rest']:
+             advance(page,max(st['rest'],st['now'])+1000)
+             if page.evaluate('!!d.active.rest'):page.locator(rest).click()
+            elif st['timed']:
+             btn=page.locator('#strideCardioAction');btn.click()
+             end=page.evaluate('d.active.cardioTimer.end')
+             advance(page,end+1000);page.evaluate("strideUpdateCardioAction()");btn.click()
+            else:
+             page.locator('#kg').fill('0');page.locator('#reps').fill('10');page.locator('#strideWorkSetAction').click();return st['k']
+           raise RuntimeError('No real work set')
+          def practice_resume(page):
+           page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
+          
+          
+          
+          def worker(check,folder):
+           k=key_of(folder)
+           assert k.startswith('coach-demo2-qa-ch20-gear-')
+           check.wait_for_function("""async k=>{const r=await navigator.serviceWorker.getRegistration();
+           return r?.active?.state==='activated'&&navigator.serviceWorker.controller?.state==='activated'&&
+           !r.installing&&!r.waiting&&JSON.stringify((await caches.keys()).filter(x=>x.startsWith('coach-demo2-')))===JSON.stringify([k]);}""",arg=k)
+          
+          def cached(check,folder,query):
+           anchor=check.evaluate('Date.now()')
+           r=check.goto(origin+'?qa_cache_probe='+query,wait_until='domcontentloaded')
+           assert r.from_service_worker
+           assert hashlib.sha256(r.body()).hexdigest()==sha(folder)
+           advance(check,anchor);worker(check,folder)
+          
+          def flip(page,folder,retirement):
+           global activeRoot,cut
+           cut=False;ctx.set_offline(False)
+           saved=snap(page);raw=disk(page);activeRoot=folder
+           served=page.request.get(origin+'sw.js').body()
+           assert hashlib.sha256(served).digest()==hashlib.sha256((folder/'sw.js').read_bytes()).digest()
+           page.evaluate("async ()=>{window.previousWorker=navigator.serviceWorker.controller;const r=await navigator.serviceWorker.getRegistration();await r.update()}")
+           page.wait_for_function("navigator.serviceWorker.controller!==window.previousWorker&&window.previousWorker.state==='redundant'")
+           worker(page,folder)
+           retirement.append({'retired':'redundant','active':key_of(folder),'workerSHA':hashlib.sha256(served).hexdigest(),'htmlSHA':sha(folder)})
+           assert snap(page)==saved and disk(page)==raw
+           cut=True
+           assert not page.evaluate("fetch('/qa-sentinel-uncached').then(()=>true,()=>false)")
+           ctx.set_offline(True)
+          
+          def mark(spec):
+           return [k for k in spec['plan'] if spec['details'][k].get('homeAthleteBase') or spec['details'][k].get('homeAthleteVariant')]
+          
+          
+          def preview(page,once=False):
+           page.locator('nav [data-route="journey"]').click()
+           page.locator('button[onclick="stridePreviewPreparedOnce()"]' if once else 'button[onclick="strideUpcomingSession()"]').click()
+           dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for();return dlg
+          def keys(dlg):
+           return dlg.locator(".stride-route-preview-row button[onclick^='strideExerciseInfo']").evaluate_all("""all=>all.map(x=>x.getAttribute('onclick').split("'")[1])""")
+          def set_bench(page,dlg=None,commit=False,target=False):
+           if dlg:
+            dlg.get_by_role('button',name='Vérifier mon matériel Maison',exact=True).click()
+           else:
+            page.locator('nav [data-route="home"]').click()
+            page.locator('button[onclick="routeMenu()"]').click()
+            page.get_by_role('button',name='Inventaire des équipements',exact=True).click()
+           panel=page.locator('#strideEquipmentDialog[open]');panel.wait_for()
+           box=panel.locator('#stridegear_bench');box.evaluate("el=>el.closest('details').open=true")
+           assert box.is_checked()!=target
+           box.set_checked(target)
+           panel.get_by_role('button',name='Enregistrer mon matériel' if commit else 'Annuler',exact=True).click()
+           page.locator('#dashsettings[open]').evaluate("(d)=>d.remove()")
+          def readiness_stop(page):
+           page.evaluate("readinessDialog(false)")
+           panel=page.locator('#readydialog[open]')
+           panel.locator('#readysymptoms').select_option('yes')
+           panel.get_by_role('button',name='Enregistrer',exact=True).click()
+           page.locator('nav [data-route="home"]').click()
+           page.get_by_role('button',name='C’est parti',exact=False).first.click()
+           refuse=page.locator('#launchadvice[open]');refuse.wait_for()
+           assert 'suspend' in refuse.inner_text()
+           assert not refuse.locator('[data-stride-ordinary-launch]').count()
+           assert page.evaluate("d.coachScreen==='review' && !d.active && d.history.length===0 && d.program.completed===0")
+           refuse.get_by_role('button',name='Fermer',exact=True).click()
+          def once_back(page):
+           prior=page.evaluate("JSON.stringify(d.program)")
+           n=page.evaluate('d.history.length')
+           page.locator('nav [data-route="home"]').click()
+           page.evaluate("goalEditor()")
+           page.locator('#goaldialog[open] button[onclick="strideOnceDialog()"]').click()
+           dlg=page.locator('#strideOnceDialog[open]')
+           dlg.locator('#onceFocus').select_option('back')
+           dlg.locator('#onceEffort').select_option('normal')
+           if dlg.locator('button[onclick="strideSaveOnce()"]').count():dlg.locator('button[onclick="strideSaveOnce()"]').click()
+           page.wait_for_function('!!d.strideOnce&&!d.strideOnce.done')
+           dlg=preview(page,True)
+           visible=keys(dlg)
+           assert 'pas de travail direct du dos' in dlg.inner_text()
+           assert dlg.get_by_role('button',name='Vérifier mon matériel Maison',exact=True).count()==1
+           dlg.evaluate("(d)=>d.close()")
+           page.locator('nav [data-route="home"]').click()
+           page.get_by_role('button',name='C’est parti',exact=False).first.click()
+           page.wait_for_function('!!d.active')
+           assert page.evaluate("!!d.active.once&&!d.active.programId&&d.active.plan.every(k=>safeAvailable(k)&&muscleFor(k)!=='back')")
+           assert page.evaluate('d.active.plan')==visible
+           complete(page,0)
+           assert page.evaluate("JSON.stringify(d.program)")==prior
+           assert page.evaluate('d.history.length')==n+1 and page.evaluate('!!d.history.at(-1).once')
+           return visible
+          try:
+           with sync_playwright() as p:
+            b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
+            ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844})
+            page=ctx.new_page()
+            errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
+            prep(page)
+            worker(page,root)
+            legacy_id=identity(page)
+            first=planned(page,0);assert first['preview']['exact']
+            complete(page,0)
+            first_archive=history(page)
+            date(page,2)
+            old=planned(page,1);assert old['preview']['exact']
+            initial_key=one_set(page);assert initial_key in old['plan']
+            old_logs=page.evaluate("JSON.stringify(d.active.logs)")
+            old_state=snap(page);old_bytes=disk(page);transition=[]
+            flip(page,candidate,transition);cached(page,candidate,'candidat-actif')
+            assert legacy_id==identity(page) and disk(page)==old_bytes and snap(page)==old_state and history(page)==first_archive
+            practice_resume(page);assert page.evaluate("JSON.stringify(d.active.logs)")==old_logs
+            complete(page,1)
+            assert page.evaluate('d.program.completed===2 && d.history.length===2 && !d.program.strideHomePair')
+            old_final=page.evaluate("JSON.stringify(profiles.items.synthetic.data)")
+            prep(page,owner='safety',first=False)
+            readiness_stop(page)
+            safety_final=page.evaluate("JSON.stringify(profiles.items.safety.data)")
+            prep(page,owner='fresh',first=False)
+            ident=identity(page)
+            assert page.evaluate("d.program.strideHomePair==='pecs-dos-v2-five'")
+            sequence=[0,1,2,4,6,7,9,10,11,13]
+            visited=[];once=None
+            for i,day in enumerate(sequence):
+             date(page,day)
+             assert page.evaluate('d.program.completed')==i and identity(page)==ident
+             recover=(i%5==2)
+             dlg=preview(page);visible=keys(dlg);txt=dlg.inner_text()
+             if recover:
+              before=history(page);seen=dlg.locator('[data-stride-pass-recovery]');seen.wait_for()
+              assert 'facultative' in txt
+              seen.evaluate('(el)=>{el.click();el.click()}')
+              assert page.evaluate('d.program.completed')==i+1 and history(page)==before and not page.evaluate('!!d.active')
+              assert page.evaluate('strideRecoveryPasses(d.program)')==([2] if i==2 else [2,7])
+              visited.append({'step':i+1,'recovery':True,'journalAdvanced':False})
+              continue
+             if i==0 and mode=='band':
+              before=snap(page);raw=disk(page);gear=page.evaluate('JSON.stringify(d.strideHomeGear)')
+              assert 'pas de travail direct du dos' in txt
+              set_bench(page,dlg,commit=False,target=True)
+              assert snap(page)==before and disk(page)==raw and page.evaluate('JSON.stringify(d.strideHomeGear)')==gear
+              dlg=preview(page);visible=keys(dlg);txt=dlg.inner_text()
+             if i==5:
+              dlg.evaluate("(d)=>d.close()")
+              before=history(page);state=identity(page);rec=page.evaluate('d.program.completed')
+              if mode=='light':
+               assert 'dbrow' in visible and page.evaluate("strideGear('bench')")
+               raw=disk(page)
+               set_bench(page,commit=False,target=False)
+               assert disk(page)==raw and page.evaluate("strideGear('bench')")
+               set_bench(page,commit=True,target=False)
+               assert not page.evaluate("strideGear('bench')")
+               assert history(page)==before and identity(page)==state and page.evaluate('d.program.completed')==rec
+              once=once_back(page)
+              dlg=preview(page);visible=keys(dlg);txt=dlg.inner_text()
+             dlg.evaluate("(d)=>d.close()")
+             s=planned(page,i);assert s['preview']['exact'] and s['plan']==visible and not s['unsafe']
+             if i%5 in (0,3):
+              if mode=='light' and i<5:
+               assert 'dbrow' in visible and 'Pas de tirage compatible' not in txt
+              else:
+               assert 'dbrow' not in visible and 'trxrow' not in visible
+               assert 'pas de travail direct du dos' in txt
+               assert 'Vérifier mon matériel Maison' in txt
+              assert any(s['roles'].get(k)=='chest' for k in visible)
+             else:
+              assert not any(s['roles'].get(k) in ('chest','back') for k in visible)
+              assert any(s['roles'].get(k) in ('quads','hamstrings','glutes') for k in visible)
+             visited.append({'step':i+1,'recovery':False,'plan':visible})
+             if i!=len(sequence)-1:complete(page,i)
+            initial_key=one_set(page)
+            assert initial_key in visited[-1]['plan']
+            stored_log=page.evaluate('JSON.stringify(d.active.logs)')
+            active=snap(page);record=disk(page);prior=history(page)
+            cached(page,candidate,'candidat-avant-repli')
+            assert snap(page)==active and disk(page)==record
+            practice_resume(page);assert page.evaluate('JSON.stringify(d.active.logs)')==stored_log
+            flip(page,root,transition)
+            cached(page,root,'retour-actif')
+            assert snap(page)==active and disk(page)==record and identity(page)==ident
+            assert history(page)==prior and page.evaluate('JSON.stringify(d.active.logs)')==stored_log
+            practice_resume(page);complete(page,len(sequence)-1)
+            assert page.evaluate('d.program.completed===10 && d.history.length===9 && d.history.filter(x=>x.once).length===1')
+            assert page.evaluate('JSON.stringify(d.history.slice(0,-1))')==prior
+            assert page.evaluate('JSON.stringify(strideRecoveryPasses(d.program))')=='[2,7]'
+            assert page.evaluate("JSON.stringify(profiles.items.synthetic.data)")==old_final
+            assert page.evaluate("JSON.stringify(profiles.items.safety.data)")==safety_final
+            final=disk(page);cached(page,root,'retour-fini');assert disk(page)==final
+            page.locator('nav [data-route="history"]').click()
+            assert page.locator('#sessionpage .journalstatus').all_inner_texts()==['Terminée']*9
+            assert not errors,errors
+            assert networkFailed>0
+            print('GEAR_CYCLE_PWA_OK',json.dumps({'scenario':scenario,'plannedSlots':visited,'newJournalRows':9,
+             'workouts':8,'once':once,'voluntaryRecoveryPasses':[3,8],'cancelInventoryNoWrite':True,'realEquipmentRemoval':mode=='light',
+             'safetyRefuses':True,'legacyProfileUnchanged':True,'activeAndPreviousJournalPreservedAfterReturn':True,
+             'returnedWorkerFinishesSavedSession':True,'originDrops':networkFailed,'workers':transition},ensure_ascii=False),flush=True)
+            ctx.close();b.close()
+          finally:srv.shutdown()
+          PY
+          .venv/bin/python -u /tmp/ch20-gear-pwa.py /tmp/maison-stock-gear "$PWD/demo2" "$SCENARIO"
