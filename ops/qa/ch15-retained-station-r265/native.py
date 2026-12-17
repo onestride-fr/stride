@@ -27,6 +27,7 @@ keys={
  'pulley-push-equipment-lost':('advanced','muscle',[],3,[1,3,5],75,''),
  'pulley-push-venue':('advanced','muscle',[],3,[1,3,5],75,''),
  'pulley-push-chest':('advanced','chest',['legs'],3,[1,3,5],75,''),
+ 'pulley-push-pain':('advanced','muscle',[],3,[1,3,5],75,''),
  'pulley-push':('advanced','muscle',[],3,[1,3,5],75,''),
 
  'box-press-presumed':('advanced','glutes',['upper'],3,[1,3,5],90,''),
@@ -231,6 +232,11 @@ with sync_playwright() as p:
    print(json.dumps({'oldProgrammeIntact':True}),flush=True)
   day=i//freq*7+offsets[i%freq]
   page.clock.set_fixed_time(t0+timedelta(days=day))
+  if variant=='pulley-push-pain' and i==freq:
+   held=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   page.evaluate("()=>{d.painExcluded=['cablepress'];save()}")
+   assert held==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+   assert page.evaluate("!safeAvailable('cablepress')")
   if variant in ('pulley-push-confirmed-return','pulley-push-equipment-lost','pulley-push-venue') and i in (freq,2*freq):
    previous=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    if variant=='pulley-push-venue':
