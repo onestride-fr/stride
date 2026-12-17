@@ -121,7 +121,7 @@ def run(pg,dialogs,decide):
  pg.locator('nav [data-route="home"]').click()
  pg.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
  kg=pg.locator('#kg');kg.fill('13');pg.locator('#reps').fill('10');pg.locator('#strideWorkSetAction').click()
- if pg.evaluate('!!d.active.rest'):
+ if pg.evaluate('!!d.active.rest&&d.active.i<d.active.plan.length'):
   ms=pg.evaluate('d.active.rest')+1000
   pg.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
   if pg.evaluate('!!d.active.rest'):pg.locator('button[onclick="strideFinishExerciseRest(d.active)"]').click()
