@@ -281,7 +281,7 @@ const variants={
  'amber-f:barpullover':{"file":"amber-f-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la barre : même banc et appuis, les bras se déplacent en arc."},
  'amber-f:walkmill':{"file":"amber-f-walkmill-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Tapis de marche : foulée naturelle, totalité de la machine et appuis visibles."},
  'amber-f:stepup':{"file":"amber-f-stepup-r2.webp","rev":3,"width":1448,"height":724,"columns":2,"note":"Pars les deux pieds au sol. Monte sur la box, redescends, puis alterne le pied d’appel.","oppositeFile":"amber-f-stepup-opposite-r2.webp","labels":["Debout sur la marche","Appui côté A","Appui côté B","Départ au sol"],"centreFile":"amber-f-stepup-floor-r3.webp","playSequence":[3,1,0,1,3,2,0,2],"stepUpTopSource":0},
- 'amber-f:split-squat':{"file":"amber-f-split-squat-r1.webp","rev":1,"width":1448,"height":724,"columns":2,"note":"Squat bulgare : pied arrière sur le banc, retour au centre, changement de jambe.","oppositeFile":"amber-f-split-squat-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
+ 'amber-f:split-squat':{"file":"amber-f-split-squat-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"oppositeFile":"amber-f-split-squat-below-b-r2.webp","centreFile":"amber-f-split-squat-above-b-r2.webp","poseCycle":"split-squat-lateral","labels":["Départ côté A","Descente côté A","Descente côté B","Départ côté B"],"note":"Pied arrière sur le banc, pied avant à plat. Termine le mouvement d’un côté avant de changer de jambe."},
  'amber-f:reverse-lunge':{"file":"amber-f-reverse-lunge-r1.webp","rev":1,"width":1448,"height":724,"columns":2,"note":"Fente arrière en alternance : pied avant à plat, buste face caméra, retour debout entre les côtés.","oppositeFile":"amber-f-reverse-lunge-opposite-r1.webp","labels":["Centre","Côté A","Côté B"]},
  'amber-f:strideCorePlay-2':{"file":"amber-f-bird-r1.webp","rev":2,"width":1448,"height":724,"columns":2,"note":"Variante de gainage Bird dog : retours au centre, appuis opposés.","oppositeFile":"amber-f-bird-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'amber-f:smithbench':{"file":"amber-f-smithbench-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé guidé : deux butées orange fixes, une sur chaque rail ; seule la barre descend."},
@@ -1812,9 +1812,10 @@ export function mount(panel,{future=false}={}){
    frame.setAttribute('role','group');
    frame.setAttribute('aria-label',count===1?'Illustration de l’exercice':'Image interactive : toucher pour alterner les poses');
    const width=v.width??1440,height=v.height??720;
-   const requestedPlay='playSequence' in v;
+   const splitPlay=x.id==='split-squat'&&v.poseCycle==='split-squat-lateral'&&v.columns===2&&count===4&&width===2*height&&Number.isInteger(height)&&height>0&&new Set([v.file,v.oppositeFile,v.centreFile]).size===3&&[v.file,v.oppositeFile,v.centreFile].every(f=>/^[a-z0-9][a-z0-9-]*\.webp$/i.test(f))&&Array.isArray(v.labels)&&v.labels.length===4&&new Set(v.labels).size===4&&v.labels.every(label=>typeof label==='string'&&label.trim().length>0&&label.length<=48);
+   const requestedPlay='playSequence' in v||'poseCycle' in v;
    const customPlay=requestedPlay&&validFourPosePlay(v);
-   const optionOrder=customPlay&&v.centreFile?(v.stepUpTopSource===0?[3,1,0,2]:[3,0,1,2]):undefined;
+   const optionOrder=splitPlay?[0,1,3,2]:customPlay&&v.centreFile?(v.stepUpTopSource===0?[3,1,0,2]:[3,0,1,2]):undefined;
    const requestedCompare=v.compareOrder;
    const comparisonOnly=Array.isArray(requestedCompare)&&requestedCompare.length===count
     &&keys.every((_,i)=>requestedCompare.includes(i))?requestedCompare:undefined;
@@ -1830,15 +1831,15 @@ export function mount(panel,{future=false}={}){
     for(const b of toggles.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',String(b.value===pose));
    };
    const stopLoop=()=>{clearInterval(poseTimer);poseTimer=undefined;if(loopButton)loopButton.setAttribute('aria-pressed','false');};
-   const loopButton=(customPlay||(!requestedPlay&&v.oppositeFile))?document.createElement('button'):null;
+   const loopButton=(splitPlay||customPlay||(!requestedPlay&&v.oppositeFile))?document.createElement('button'):null;
    const centre=v.centreFile?keys[sourceCount+1]:keys[v.centreSource??0];
    const sideA=keys[v.centreSource===1?0:1],sideB=keys[sourceCount];
-   const cycle=customPlay?v.playSequence.map(index=>keys[index]):loopButton?[centre,sideA,centre,sideB]:null;
+   const cycle=splitPlay?[keys[0],keys[1],keys[0],keys[3],keys[2],keys[3]]:customPlay?v.playSequence.map(index=>keys[index]):loopButton?[centre,sideA,centre,sideB]:null;
    let step=cycle?cycle.indexOf(pose):-1;
    const selectCycle=n=>{step=n;pose=cycle[step];selectPose()};
    if(loopButton){
-    frame.setAttribute('aria-label',customPlay?'Toucher ou appuyer sur Entrée pour avancer : départ au sol, montée, retour au sol, puis autre côté':'Toucher pour avancer : centre, côté A, centre, côté B');
-    loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label',customPlay?'Lire la montée et la descente des deux côtés, depuis le sol':'Lire la boucle des deux côtés avec retour au centre');
+    frame.setAttribute('aria-label',splitPlay?'Toucher ou appuyer sur Entrée : départ, descente et retour du même côté, puis changement de jambe':customPlay?'Toucher ou appuyer sur Entrée pour avancer : départ au sol, montée, retour au sol, puis autre côté':'Toucher pour avancer : centre, côté A, centre, côté B');
+    loopButton.type='button';loopButton.textContent='Boucle';loopButton.setAttribute('aria-label',splitPlay?'Lire les deux côtés du squat bulgare':customPlay?'Lire la montée et la descente des deux côtés, depuis le sol':'Lire la boucle des deux côtés avec retour au centre');
     const startLoop=()=>{
      stopLoop();selectCycle(0);loopButton.setAttribute('aria-pressed','true');
      poseTimer=setInterval(()=>{
