@@ -1,0 +1,466 @@
+name: QA CH8 CH9 Pages module version warm offline and rollback
+on:
+  push:
+    branches: [qa/personnalisation-demo-module-version]
+    paths: [.github/workflows/qa-personnalisation-demo-module-version.yml]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Cold origin after exact build worker upgrades, preserve in-progress local plan and copy
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=40e340f2c3b7cd04a8ad43e76ff9c74c5d43aaeb
+          candidate=ca92d555e3cdbc979756b4ed65a6f3e165fcadc2
+          git fetch --no-tags --depth=1 origin "$base" "$candidate"
+          test "$(git diff --name-only "$base" "$candidate" -- demo2 ops | sort | paste -sd, -)" = demo2/onestride-creations.js,ops/build-stride-demo-catalogue.py
+          for arm in base candidate; do
+            ref="${!arm}"
+            mkdir -p "/tmp/onestride-$arm"
+            git archive "$ref" demo2 ops/build-stride-demo-catalogue.py ops/stride_catalogue_build.py ops/stride-official-catalogue.js | tar -xf - -C "/tmp/onestride-$arm"
+          done
+          PYTHONPATH=/tmp/onestride-candidate/ops python3 - <<'PY'
+          from pathlib import Path
+          import shutil, subprocess, hashlib
+          scratch=Path('/tmp/pack-build-contract')
+          src=Path('/tmp/onestride-candidate/demo2')
+          builder=src.parent/'ops/build-stride-demo-catalogue.py'
+          for arm in ('one','two','broken','absent'):
+              shutil.copytree(src,scratch/arm,ignore=shutil.ignore_patterns('tests','exercise-art','avatar-pack'))
+          (scratch/'two'/'onestride-creations.js').open('ab').write(b'\n// QA test digest changes when only JS bytes change\n')
+          sw=scratch/'broken'/'sw.js'
+          sw.write_text(sw.read_text().replace("'./onestride-creations.js?v=manual-native-2',", ""))
+          for file in ('index.html','sw.js'):
+              f=scratch/'absent'/file
+              s=f.read_text().replace('<script src="./onestride-creations.js?v=manual-native-2"></script>', '').replace("'./onestride-creations.js?v=manual-native-2',", "")
+              f.write_text(s)
+          (scratch/'absent'/'onestride-creations.js').unlink()
+          for arm in ('one','two','broken','absent'):
+              r=subprocess.run(['python3',str(builder),str(scratch/arm)],capture_output=True,text=True)
+              if arm=='broken':
+                  assert r.returncode and 'requires exactly one loader, one precache entry and the staged module' in r.stderr
+                  continue
+              assert not r.returncode,r.stderr
+              if arm!='absent':
+                  d=hashlib.sha256((scratch/arm/'onestride-creations.js').read_bytes()).hexdigest()
+                  for f in ('index.html','sw.js'):
+                      assert (scratch/arm/f).read_text().count('./onestride-creations.js?v='+d) == 1
+          assert (scratch/'one'/'index.html').read_bytes()!=(scratch/'two'/'index.html').read_bytes()
+          assert (scratch/'one'/'sw.js').read_bytes()!=(scratch/'two'/'sw.js').read_bytes()
+          print('PACK_BUILD_CONTRACT_OK: module-only delta rotates URL/cache; partial rejects; no-module stock supported')
+          PY
+          for arm in base candidate; do
+            rm -rf "/tmp/onestride-$arm/demo2/tests"
+            python3 "/tmp/onestride-$arm/ops/build-stride-demo-catalogue.py" "/tmp/onestride-$arm/demo2"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "/tmp/onestride-$arm/demo2/sw.js"
+            sha256sum "/tmp/onestride-$arm/demo2/index.html" "/tmp/onestride-$arm/demo2/sw.js" "/tmp/onestride-$arm/demo2/onestride-creations.js"
+          done
+          test "$(sha256sum /tmp/onestride-base/demo2/onestride-creations.js | cut -d' ' -f1)" = 246cb40efb8d0fc9de551c1f818fa3c3480b175fd0ee19ae4f8dbac94e5ddecb
+          test "$(git hash-object /tmp/onestride-candidate/demo2/onestride-creations.js)" = 1cdf64f07369ab64bdf2722f57386da1a9d32382
+          ! cmp -s /tmp/onestride-base/demo2/index.html /tmp/onestride-candidate/demo2/index.html
+          ! cmp -s /tmp/onestride-base/demo2/sw.js /tmp/onestride-candidate/demo2/sw.js
+          npm --prefix /tmp/onestride-test-node install --no-package-lock --no-audit --no-fund playwright@1.51.0
+          export NODE_PATH=/tmp/onestride-test-node/node_modules
+          export CHROME_BIN="$(command -v google-chrome)"
+          cat >/tmp/onestride-ch8-ch9.cjs <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
+          const {chromium}=require('playwright');
+          const paths={base:path.resolve(process.argv[2]),candidate:path.resolve(process.argv[3])};
+          const wanted=process.argv[4];assert(['before','after'].includes(wanted));let edition='base',root=paths.base;
+          const keys=Object.fromEntries(Object.entries(paths).map(([k,v])=>[k,/const C='([^']+)'/.exec(fs.readFileSync(v+'/sw.js','utf8'))[1]]));
+          const transitions=[],checks=[];
+          if(wanted==='after')assert.notEqual(keys.base,keys.candidate);
+          const mime={js:'application/javascript',css:'text/css',html:'text/html',json:'application/json',webmanifest:'application/manifest+json',webp:'image/webp',png:'image/png'};
+          const server=http.createServer((req,res)=>{
+           const name=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html',file=path.resolve(root,name);
+           if(!file.startsWith(root+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();
+           res.writeHead(200,{'Content-Type':mime[name.split('.').pop()]||'application/octet-stream','Cache-Control':'no-store'}).end(fs.readFileSync(file));
+          });
+          const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
+          const listen=(port=0)=>new Promise(r=>server.listen(port,'127.0.0.1',r));
+          const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
+          (async()=>{
+          const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--no-sandbox','--disable-background-networking','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
+          const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+          ctx.setDefaultTimeout(12000);
+          let p;const alerts=[],errors=[];
+          ctx.on('page',q=>{q.on('dialog',async x=>{alerts.push(x.message());await x.accept()});q.on('pageerror',e=>errors.push(String(e)))});
+          try{
+          
+           await listen();
+           const port=server.address().port,url='http://127.0.0.1:'+port+'/';
+           p=await ctx.newPage();await p.goto(url);
+           const assure=async(page,want)=>{
+            for(let n=0;n<450;n++){
+             if(await page.evaluate(async k=>{
+              const reg=await navigator.serviceWorker.getRegistration(),owned=(await caches.keys()).filter(x=>x.startsWith('stride-demo-current-'));
+              return reg?.active?.state==='activated'&&navigator.serviceWorker.controller?.state==='activated'&&!reg.installing&&!reg.waiting&&owned.length===1&&owned[0]===k;
+             },keys[want]))return;
+             await new Promise(r=>setTimeout(r,100));
+            }
+            throw Error('Active worker never matched '+want+' '+keys[want]);
+           };
+           const cut=async()=>{
+            await stop();assert(!server.listening);await ctx.setOffline(true);
+            assert.equal(await p.evaluate("navigator.onLine||fetch('/uncached-copy-sentinel').then(()=>true,()=>false)"),false);
+           };
+           const probe=async(page,who,where)=>{
+            const res=await page.goto(url+'?qa='+where,{waitUntil:'domcontentloaded'});
+            assert.equal(res.fromServiceWorker(),true);
+            const html=hash(await res.body());assert.equal(html,hash(fs.readFileSync(paths[who]+'/index.html')));
+            await assure(page,who);
+            const dig=await page.evaluate(async ()=>{
+             const src=[...document.scripts].find(x=>x.src.includes('onestride-creations.js')).src;
+             const res=await fetch(src);
+             const wanted=new URL(src).searchParams.get('v'),stored=await caches.match(src);
+             if(!stored||!res.ok)throw Error('Versioned module not precached');
+             if(wanted!=='manual-native-2'){
+              const placeholder=new URL(src); placeholder.searchParams.set('v','manual-native-2');
+              if(await caches.match(placeholder.href))throw Error('Legacy module still cached');
+             }
+             return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await res.arrayBuffer()))].map(n=>n.toString(16).padStart(2,'0')).join('');
+            });
+            assert.equal(dig,hash(fs.readFileSync(paths[who]+'/onestride-creations.js')));
+            assert.equal(await page.evaluate('navigator.onLine'),false);
+            checks.push({who,where,key:keys[who],html,module:dig});
+           };
+           const flip=async(who)=>{
+            edition=who;root=paths[who];
+            await listen(port);await ctx.setOffline(false);
+            const res=await p.request.get(url+'sw.js'),sw=hash(await res.body());
+            assert.equal(sw,hash(fs.readFileSync(root+'/sw.js')));
+            await p.evaluate(async()=>{window.previousWorker=navigator.serviceWorker.controller;const r=await navigator.serviceWorker.getRegistration();await r.update()});
+            await p.waitForFunction("navigator.serviceWorker.controller!==window.previousWorker&&window.previousWorker?.state==='redundant'",null,{timeout:45000});
+            await assure(p,who);
+            const online=await ctx.newPage();
+            try{
+             await online.goto(url+'?qa=online-'+who,{waitUntil:'domcontentloaded'});
+             const loaded=await online.evaluate(()=>[...document.scripts].find(x=>x.src.includes('onestride-creations.js')).src);
+             const version=who==='base'?'manual-native-2':hash(fs.readFileSync(root+'/onestride-creations.js'));
+             assert.equal(new URL(loaded).searchParams.get('v'),version);
+             assert.equal(hash(await (await online.request.get(loaded)).body()),hash(fs.readFileSync(root+'/onestride-creations.js')));
+            }finally{await online.close()}
+            await cut();
+            transitions.push({who,sw,retired:'redundant'});
+           };
+           await assure(p,'base');await cut();
+           let num=0;
+           const openPage=async()=>{await p.close();p=await ctx.newPage();await probe(p,edition,'primary-'+(++num))};
+           await openPage();
+           const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
+           const disk=()=>ev('localStorage.getItem(profileKey)');
+           const st=()=>ev('JSON.stringify([d.manualPlans,d.active,d.history,d.program,d.health,d.strideHomeGear])');
+           const senderId='SYNTHETIC_SOURCE_QA_NOT_SHARED',receiverId='SYNTHETIC_DEST_QA_LOCAL';
+           const sourceGym='SALLE_ORIGINE_PRIVEE_QA',destGym='Salle Destinataire QA';
+           const phaseNames=['INITIATION_PRIVEE_ORIGINE','PROGRESSION_PRIVEE_ORIGINE','RETOUR_PRIVEE_ORIGINE'];
+           const planName='PLAN SOURCE PRIVE QA',planGoal='OBJECTIF_SOURCE_NON_PARTAGE';
+           const baselineSource=()=>p.evaluate(id=>JSON.stringify(profiles.items[id]),senderId);
+           const settle=()=>p.waitForFunction("!document.querySelector('#creations[data-pending]')");
+           const op=async(a,i=0)=>{await p.locator('[data-op="'+a+'"]').nth(i).click();await settle()};
+           const lib=async()=>{
+            if(await p.locator('#goaldialog[open]').count())await p.keyboard.press('Escape');
+           await p.waitForFunction('!document.querySelector("#goaldialog[open]")');
+           await ev("show('home')");await click('◎ Objectifs');await click('Mes créations · Créer une séance');
+            await p.waitForSelector('#creations[open]');
+           };
+           const closeLib=async()=>{if(await p.locator('#creations[open]').count()){await p.keyboard.press('Escape');await p.waitForFunction('!document.querySelector("#creations[open]")')}if(await p.locator('#goaldialog[open]').count())await p.keyboard.press('Escape')};;
+           const submit=async()=>{await p.locator('#creations [type=submit]').click();await settle()};
+           const fill=(sel,v)=>p.locator(sel).fill(String(v));
+           const files={
+            from:(b)=>({name:'copie.json',mimeType:'application/json',buffer:b}),
+            json:(o)=>({name:'copie.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(o))})
+           };
+           const file=async entry=>{
+            const chosen=p.waitForEvent('filechooser');
+            await p.getByRole('button',{name:'Importer une copie',exact:true}).click();
+            await (await chosen).setFiles(entry);
+           };
+           const end=async()=>{await click('Terminer la séance');await click('Enregistrer mon bilan');await p.waitForFunction('!d.active')};
+           const slot=async(i,exercise,title,kg,reps=8,count=1)=>{
+            await op('slot-new',i);
+            await fill('#manualName',title);
+            await p.selectOption('[aria-label=Catalogue]',exercise);
+            await op('add');
+            await fill('[data-key=kg]',kg);await fill('[data-key=reps]',reps);
+            await fill('[data-key=count]',count);await fill('[data-key=rest]',0);
+            await submit();
+           };
+           async function profile(id){
+            await p.evaluate(id=>{switchProfile(id);show('home')},id);
+            await p.waitForFunction(id=>profiles.current===id,id);
+           }
+           await p.evaluate(({senderId,receiverId,sourceGym,destGym})=>{
+            const adult=(id,gym,n)=>({name:id,gym,birthDate:'1990-01-01',level:'regular',coachScreen:'none',
+             strideGymConfirmed:true,strideGoalsConfirmed:true,strideHomeGear:{items:['mat','dumbbells'],details:{dumbbells:[5+n]},address:'VENTE_PRIVEE_MAISON_INTERDITE_QA'},
+             goalText:'NOTES_SOURCE_CONFIDENTIELLES_QA',history:[],active:null,health:[{weight:71+n,date:100}],readiness:[],
+             program:{id:n,completed:0,weeks:4,total:8,frequency:2,focus:'upper',started:Date.now(),sessions:[],changes:[]}});
+            d=adult(senderId,sourceGym,25);
+            profiles={current:senderId,items:{[senderId]:{name:'SOURCE_SYNTHETIQUE_PRIVEE',data:d},
+              [receiverId]:{name:'DESTINATAIRE_SYNTHETIQUE',data:adult(receiverId,destGym,30)}}};
+            gyms={[sourceGym]:{present:['press','row'],absent:[]},[destGym]:{present:['press','row'],absent:[]}};
+            save();show('home');
+           },{senderId,receiverId,sourceGym,destGym});
+           await lib();await op('plan');await fill('#planName',planName);await fill('#planGoal',planGoal);await fill('#planStart','2030-03-25');
+           await fill('[data-plan=phase]',phaseNames[0]);await slot(0,'press','MODELE_PRIVE_ORIGINE_1',37.5);
+           await op('repeat');await p.locator('[data-week="1"] [data-plan=phase]').fill(phaseNames[1]);
+           await p.locator('[data-week="1"] [data-plan=day]').selectOption('2');
+           await slot(1,'row','MODELE_PRIVE_ORIGINE_2',22.5,9,2);
+           await op('repeat',1);await p.locator('[data-week="2"] [data-plan=phase]').fill(phaseNames[2]);
+           await p.locator('[data-week="2"] [data-plan=place]').selectOption('Maison');
+           await slot(2,'bird','MODELE_PRIVE_ORIGINE_MAISON',0,10);
+           await op('repeat',0);await op('save-plan');
+           const calendar=await ev('d.manualPlans[0].schedule.weeks.map(w=>w.phase)');
+           assert.deepEqual(calendar,[...phaseNames,phaseNames[0]]);
+           await op('continue');assert.equal(await p.inputValue('#kg'),'37.5');
+           await p.click('#strideWorkSetAction');await end();
+           const frozenSender=await baselineSource();
+           await lib();
+           const download=p.waitForEvent('download');
+           await p.locator('[data-op="copy"][data-type="program"]').click();
+           const raw=fs.readFileSync(await (await download).path()),data=JSON.parse(raw);
+           assert.deepEqual(Object.keys(data).sort(),['kind','sessions','type','version','weeks']);
+           assert.deepEqual(data.weeks,[[0],[1],[2],[0]]);
+           assert.deepEqual(data.sessions.map(x=>x.place),['gym','gym','home']);
+           for(const item of data.sessions){
+            assert.deepEqual(Object.keys(item).sort(),['exercises','place','rounds']);
+            for(const ex of item.exercises){
+             assert.deepEqual(Object.keys(ex).sort(),['exercise','restAfter','series']);
+             for(const set of ex.series)assert.deepEqual(Object.keys(set).sort(),['reps','rest']);
+            }
+           }
+           const notAllowed=[senderId,sourceGym,planGoal,planName,...phaseNames,'MODELE_PRIVE','SOURCE_SYNTHETIQUE_PRIVEE','VENTE_PRIVEE_MAISON_INTERDITE_QA','NOTES_SOURCE_CONFIDENTIELLES_QA','37.5','22.5','2030-03-25'];
+           assert(notAllowed.every(x=>!raw.includes(x)));
+           assert.equal(await baselineSource(),frozenSender);
+           console.log('source exported: four weeks, three models, public data only');
+           await closeLib();await profile(receiverId);await lib();
+           assert.match(await p.locator('#emptyLibrary').innerText(),/vide/);
+           assert.equal(await p.locator('[data-creation]').count(),0);
+           await fill('#libraryQuery','aucune création test');
+           assert.match(await p.locator('#emptyLibrary').innerText(),/résultat|vide/);
+           await fill('#libraryQuery','');
+           const invalidBefore=await disk();
+           const missing=structuredClone(data);missing.version=2;
+           const withLoad=structuredClone(data);withLoad.sessions[0].exercises[0].series[0].kg=12;
+           const badIndex=structuredClone(data);badIndex.weeks[2]=[3];
+           for(const malformed of [missing,withLoad,badIndex]){
+            const alarm=p.waitForEvent('dialog');await file(files.json(malformed));await alarm;
+            assert.match(alerts.at(-1),/Copie incompatible|Aucun import/);
+            assert.equal(await disk(),invalidBefore);
+            assert.equal(await p.locator('#copyName').count(),0);
+           }
+           console.log('receiver empty state and three unsupported copies rejected');
+           await op('plan');await fill('#planName','Programme local déjà en cours');await fill('#planStart','2031-01-01');
+           await slot(0,'press','Série du destinataire',5,8,2);await op('repeat');await op('save-plan');
+           await op('continue');await p.click('#strideWorkSetAction');
+           await p.click('#strideWorkSetAction');await end();
+           const own=await ev('JSON.stringify(d.manualPlans[0])'),past=await ev('JSON.stringify(d.history)');
+           const oldOwnId=JSON.parse(own).id;
+           await lib();await op('continue');
+           await p.click('#strideWorkSetAction');const activeBefore=await st();const diskActive=await disk();
+           await openPage();
+           assert.equal(await st(),activeBefore);assert.equal(await disk(),diskActive);
+           const availableEntry=await p.getByText('◎ Objectifs',{exact:true}).count();
+           if(availableEntry){
+            await click('◎ Objectifs');
+            if(await p.getByText('Mes créations · Créer une séance',{exact:true}).count())await click('Mes créations · Créer une séance');
+            assert.equal(await p.locator('#copyFile').count(),0);
+           }
+          
+           assert.equal(await disk(),diskActive);assert.equal(await st(),activeBefore);
+           if(await p.locator('#goaldialog[open]').count())await p.keyboard.press('Escape');
+           await p.waitForFunction('!document.querySelector("#goaldialog[open]")');
+           const observe=async(arm,raw,active,label)=>{
+            const peer=await ctx.newPage();
+            await probe(peer,arm,label);
+            assert.equal(await peer.evaluate('localStorage.getItem(profileKey)'),raw);
+            assert.equal(await peer.evaluate('JSON.stringify([d.manualPlans,d.active,d.history,d.program,d.health,d.strideHomeGear])'),active);
+            await peer.close();
+            assert.equal(await disk(),raw);assert.equal(await st(),active);
+           };
+           if(wanted==='after'){
+            await flip('candidate');await probe(p,'candidate','upgrade-active');
+            assert.equal(await disk(),diskActive);assert.equal(await st(),activeBefore);
+            await observe('candidate',diskActive,activeBefore,'candidate-passive');
+           }
+           await ev("show('history')");await p.locator('[onclick="StrideCreations.resume()"]').click();
+           await p.click('.stride-session-menu');await click('Terminer la séance maintenant');await click('Enregistrer mon bilan');await p.waitForFunction('!d.active');
+           assert.equal(await ev('JSON.stringify(d.history.slice(0,1))'),past);
+           console.log('active reader not overwritten; personal plan now has an actual interrupted slot');
+           const ownHistory=await ev('JSON.stringify(d.history)');
+           const coach=await ev('JSON.stringify(d.program)');
+           await p.evaluate(g=>{gyms[g].present=gyms[g].present.filter(k=>k!=='row');gyms[g].absent=['row'];save()},destGym);
+           await lib();let withNoRow=await disk();
+           await file(files.from(raw));await p.waitForSelector('#copyName');
+           const preview=await p.locator('#creations').innerText(),groups=await p.locator('[data-copy-week]').count();
+           assert(notAllowed.every(x=>!preview.includes(x)));assert(preview.includes(destGym)&&preview.includes('Maison'));
+           assert.deepEqual(await p.locator('#creations input[type=number]').evaluateAll(xs=>xs.map(x=>x.value)),['0','0','0']);
+           assert.equal(await disk(),withNoRow);
+           if(wanted==='before')assert.equal(groups,0);
+           if(wanted==='after'){
+            assert.equal(groups,4);
+            assert.equal(await p.getByRole('heading',{name:/^Semaine [1-4]$/}).count(),4);
+            assert.deepEqual(await p.locator('[data-copy-week]').evaluateAll(xs=>xs.map(x=>x.getAttribute('data-copy-week'))),['1','2','3','4']);
+            const outline=await p.locator('[data-copy-week]').allInnerTexts();
+            assert(outline[0].includes(destGym)&&outline[1].includes(destGym)&&outline[2].includes('Maison')&&outline[3].includes(destGym)&&outline[0].includes('Séance reçue 1')&&outline[3].includes('Séance reçue 1'));
+            assert(outline.every(x=>notAllowed.every(y=>!x.includes(y))));
+           }
+           await op('back');assert.equal(await disk(),withNoRow);
+           await file(files.from(raw));await p.waitForSelector('#copyName');
+           await op('accept-copy');assert.match(alerts.at(-1),/indisponible|compatible/);
+           assert.equal(await disk(),withNoRow);assert.equal(await p.locator('#copyName').count(),1);
+           await op('back');assert.equal(await disk(),withNoRow);
+           console.log('preview checked, cancel and missing equipment preflight wrote no profiles');
+           await closeLib();
+           await p.evaluate(g=>{gyms[g].present.push('row');gyms[g].absent=[];save()},destGym);
+           await lib();const beforeImport=await disk();
+           await file(files.from(raw));await p.waitForSelector('#copyName');
+           await p.setViewportSize({width:844,height:390});
+           const bounds=await p.locator('#creations').evaluate(d=>[d.clientWidth,d.scrollWidth]);
+           assert(bounds[1]<=bounds[0]+1,bounds);
+           await p.setViewportSize({width:390,height:844});
+           await fill('#copyName','Reçu · QA');
+           await fill('#load-0-0',12);await fill('#load-1-0',7.5);
+           await ev("window.realWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===profileKey)throw new DOMException('QA','QuotaExceededError');return realWrite.call(this,k,v)}");
+           await op('accept-copy');assert.match(alerts.at(-1),/Stockage/);assert.equal(await disk(),beforeImport);
+           assert.equal(await p.inputValue('#copyName'),'Reçu · QA');
+           assert.equal(await p.inputValue('#load-1-0'),'7.5');
+           await ev('Storage.prototype.setItem=realWrite');
+           await p.locator('[data-op="accept-copy"]').dblclick();await settle();await p.waitForFunction('d.manualPlans.length===2');
+           assert.equal(await ev('JSON.stringify(d.manualPlans[0])'),own);
+           assert.equal(await ev('JSON.stringify(d.history)'),ownHistory);assert.equal(await ev('JSON.stringify(d.program)'),coach);
+           const imported=await ev('d.manualPlans[1]');
+           assert.notEqual(imported.id,oldOwnId);
+           assert.deepEqual(imported.registry.models.map(x=>x.venueRef),[destGym,destGym,'Maison']);
+           assert.deepEqual(imported.registry.models.map(x=>x.draft.exercises[0].series[0].kg),[12,7.5,0]);
+           assert.equal(imported.schedule,undefined);
+           assert.equal(await baselineSource(),frozenSender);
+          
+          
+           assert.equal(imported.received,true);
+           assert.equal(imported.weeks[3][0],imported.weeks[0][0]);
+           const card=(id)=>p.locator('[data-creation="'+id+'"]');
+           const visible=()=>p.locator('#results [data-creation]').evaluateAll(xs=>xs.map(x=>x.dataset.creation));
+           const programmeOp=(id,op)=>card(id).locator('[data-op="'+op+'"]').click().then(settle);
+           await p.check('#onlyReceived');
+           await p.selectOption('#libraryType','program');
+           await p.selectOption('#libraryPlace','home');
+           assert.deepEqual(await visible(),[imported.id]);
+           await p.selectOption('#libraryPlace','gym');assert.deepEqual(await visible(),[imported.id]);
+           await fill('#libraryQuery','recu');assert.deepEqual(await visible(),[imported.id]);
+           await programmeOp(imported.id,'favorite');
+           await p.check('#onlyFavorites');assert.deepEqual(await visible(),[imported.id]);
+           // Cancel a fresh file step in the middle of cumulative filters.
+           const filtered=await disk();
+           await file(files.from(raw));await p.waitForSelector('#copyName');
+           assert.equal(await p.locator('[data-copy-week]').count(),wanted==='after'?4:0);
+           await op('back');assert.deepEqual(await visible(),[imported.id]);assert.equal(await p.inputValue('#libraryQuery'),'recu');
+           assert(await p.isChecked('#onlyReceived'));assert(await p.isChecked('#onlyFavorites'));
+           assert.equal(await disk(),filtered);
+           // Export from a filtered received item: never serialize local loads or provenance.
+           const exportedAgain=p.waitForEvent('download');await programmeOp(imported.id,'copy');
+           const again=fs.readFileSync(await (await exportedAgain).path());
+           assert.deepEqual(JSON.parse(again),data);assert.equal(await disk(),filtered);
+           // A successful clone is intentionally local and immediately excluded by Copies reçues.
+           await ev("window.realWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===profileKey)throw new DOMException('QA','QuotaExceededError');return realWrite.call(this,k,v)}");
+           await programmeOp(imported.id,'duplicate');assert.match(alerts.at(-1),/Stockage/);
+           assert.equal(await disk(),filtered);assert.deepEqual(await visible(),[imported.id]);
+           await ev('Storage.prototype.setItem=realWrite');
+           await programmeOp(imported.id,'duplicate');assert.equal(await p.isChecked('#onlyReceived'),false);
+           await p.check('#onlyReceived');await p.selectOption('#libraryType','program');
+           assert.deepEqual(await visible(),[imported.id]);
+           const clone=await ev('d.manualPlans[2]');
+           assert.notEqual(clone.id,imported.id);assert.equal(clone.received,undefined);
+           assert.equal(clone.weeks[0][0],clone.weeks[3][0]);
+           assert(clone.registry.models.every(m=>!imported.registry.models.some(n=>n.id===m.id)));
+           await programmeOp(imported.id,'edit-plan');
+           await fill('#planName','Reçu · modifié localement');
+           await p.locator('[data-week="0"] [data-plan=phase]').fill('Phase destinataire');
+           await op('slot-edit',0);await fill('[data-key=kg]',13);await submit();await op('save-plan');
+           assert.deepEqual(await ev('d.manualPlans[2]'),clone);
+           assert.equal(await ev('d.manualPlans[1].received'),true);
+           assert.equal(await ev('d.manualPlans[1].registry.models[0].draft.exercises[0].series[0].kg'),13);
+           assert.equal(await ev('JSON.stringify(d.manualPlans[0])'),own);
+           assert.equal(await ev('JSON.stringify(d.history)'),ownHistory);assert.equal(await ev('JSON.stringify(d.program)'),coach);
+           const snapshotBeforeBackup=await disk();
+           await p.getByText('Sauvegarde privée',{exact:true}).click();
+           const downloadPrivate=p.waitForEvent('download');await op('private-save');
+           const backup=fs.readFileSync(await (await downloadPrivate).path());
+           const envelope=JSON.parse(backup);
+           assert.equal(envelope.kind,'stride-profiles-backup-v1');assert.equal(envelope.items.length,1);
+           assert.equal(envelope.items[0].id,receiverId);
+           assert.equal(envelope.items[0].data.manualPlans[1].received,true);
+           assert.deepEqual(envelope.items[0].data.manualFavorites,[imported.id]);
+           assert.equal(JSON.stringify(envelope.items[0].data.history),ownHistory);
+           assert.equal(await disk(),snapshotBeforeBackup);assert.equal(await baselineSource(),frozenSender);
+           console.log('filtered event chain: mixed programme shown in both places, valid replay cancelled, original file identity and local clone verified');
+           await listen(port);
+           const fresh=await browser.newContext({viewport:{width:390,height:844}});
+           const q=await fresh.newPage(),qAlerts=[];let cancelNext=false;
+           q.on('pageerror',e=>errors.push(String(e)));
+           q.on('dialog',async m=>{qAlerts.push({type:m.type(),text:m.message()});if(cancelNext&&m.type()==='confirm'){cancelNext=false;await m.dismiss()}else await m.accept()});
+           try {
+            await q.goto(url);await assure(q,edition);
+            assert.equal(await q.evaluate('profiles.current'),null);
+            await stop();await fresh.setOffline(true);
+            await probe(q,edition,'virgin-before');
+            const localRaw=await q.evaluate('localStorage.getItem(profileKey)');
+            const qFile=async entry=>{
+             const pick=q.waitForEvent('filechooser');await q.getByRole('button',{name:'Restaurer une sauvegarde',exact:true}).click();
+             await (await pick).setFiles(entry);
+             await q.waitForFunction("!document.querySelector('#welcomeRestore')?.value");
+            };
+            await qFile(files.from(raw));assert.equal(await q.evaluate('profiles.current'),null);assert.equal(await q.evaluate('localStorage.getItem(profileKey)'),localRaw);
+            assert(qAlerts.length>0);
+            cancelNext=true;await qFile(files.from(backup));assert.equal(await q.evaluate('profiles.current'),null);assert.equal(await q.evaluate('localStorage.getItem(profileKey)'),localRaw);
+            await q.evaluate("window.qaWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===profileKey)throw new DOMException('QA','QuotaExceededError');return qaWrite.call(this,k,v)}");
+            await qFile(files.from(backup));assert.equal(await q.evaluate('profiles.current'),null);assert.equal(await q.evaluate('localStorage.getItem(profileKey)'),localRaw);
+            assert.match(qAlerts.at(-1).text,/plein|stockage/i);
+            await q.evaluate('Storage.prototype.setItem=qaWrite');
+            await qFile(files.from(backup));
+            await q.waitForFunction('profiles.current!==null');
+            await probe(q,edition,'virgin-restored');
+            const restored=await q.evaluate("({owner:profiles.current,count:Object.keys(profiles.items).length,health:d.health,program:d.program,journal:d.history,plans:d.manualPlans,favorites:d.manualFavorites})");
+            assert.notEqual(restored.owner,receiverId);assert.equal(restored.count,1);
+            assert.equal(JSON.stringify(restored.program),coach);
+            assert.deepEqual(restored.health,envelope.items[0].data.health);
+            assert(restored.journal.every(h=>h.manualOwner===restored.owner));
+            const stripOwn=(h)=>{const x=structuredClone(h);delete x.manualOwner;return x};
+            assert.deepEqual(restored.journal.map(stripOwn),JSON.parse(ownHistory).map(stripOwn));
+            assert(restored.plans.every(x=>x.registry.owner===restored.owner));
+            assert.deepEqual(restored.plans.map(x=>!!x.received),[false,true,false]);
+            assert.deepEqual(restored.favorites,[imported.id]);
+            await q.evaluate("show('home')");
+            await q.getByText('◎ Objectifs',{exact:true}).click();
+            await q.getByText('Mes créations · Créer une séance',{exact:true}).click();
+            await q.waitForSelector('#libraryType');
+            await q.check('#onlyReceived');await q.check('#onlyFavorites');await q.selectOption('#libraryPlace','home');
+            assert.deepEqual(await q.locator('#results [data-creation]').evaluateAll(xs=>xs.map(x=>x.dataset.creation)),[imported.id]);
+           }finally{await fresh.close();if(server.listening)await stop()}
+           assert.equal(await disk(),snapshotBeforeBackup);assert.equal(await baselineSource(),frozenSender);
+           console.log('virgin offline: public file rejected, private cancel and quota without mutation, one private profile restored with received/favourite intact');
+           if(wanted==='after'){
+            await op('clear');
+            await programmeOp(oldOwnId,'continue');
+            assert.equal(await ev('d.active.manualPlanId'),oldOwnId);
+            const beforeBack=await disk(),activeBack=await st();
+            await openPage();assert.equal(await disk(),beforeBack);assert.equal(await st(),activeBack);
+            await flip('base');await probe(p,'base','downgrade-active');
+            assert.equal(await disk(),beforeBack);assert.equal(await st(),activeBack);
+            await observe('base',beforeBack,activeBack,'library-passive');
+            assert.equal(await ev('JSON.stringify(d.history)'),ownHistory);
+            assert.equal(await ev('JSON.stringify(d.program)'),coach);
+           }
+           assert.equal(await baselineSource(),frozenSender);
+           assert.deepEqual(transitions.map(x=>x.who),wanted==='after'?['candidate','base']:[]);
+           assert.deepEqual(errors,[]);
+           console.log('PAGES_CREATIONS_WARM_ROLLBACK_OK',JSON.stringify({mode:wanted,transitions,checks,previewWeeks:wanted==='after'?4:0,
+            copyImmutable:true,receivedFilterAndClone:true,backupScope:1,virginOfflineRestored:true,history:true,activePreserved:true,physicalDevice:false}));
+          }finally{await browser.close();if(server.listening)await stop()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node /tmp/onestride-ch8-ch9.cjs /tmp/onestride-base/demo2 /tmp/onestride-candidate/demo2 after
