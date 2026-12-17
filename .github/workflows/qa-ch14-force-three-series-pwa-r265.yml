@@ -20,6 +20,10 @@ jobs:
           echo "0b6ce96babe1cbc9ff5ec34bcdaa5329e75fdd76c170343b3eab6f3469e2b9ec  $S/index.html" | sha256sum -c
           python3 ops/qa/ch14-salle-force-level-matrix-r265/delta.py "$C/index.html"
           test "$(git hash-object "$C/index.html")" = 94f9f6a63d352a4d703e64d2bf66d478ad40a4ad
+          python3 ops/qa/ch14-force-three-series-pwa-r265/retain.py "$C/index.html"
+          git hash-object "$C/index.html"
+          sha256sum "$C/index.html"
+          for s in coach-safety coach-reset-options coach-end-bonus-advisory coach-recovery-advisory; do node "$C/tests/$s.cjs"; done
           sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-force-three-base-r265/' "$S/sw.js"
           sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-force-three-candidate-r265/' "$C/sw.js"
           python3 -m venv .venv

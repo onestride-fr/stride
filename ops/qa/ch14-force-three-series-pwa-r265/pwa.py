@@ -245,6 +245,7 @@ try:
                 paired=sorted(set(actual['confirmed'])|set(baseline['confirmed']))
                 changes=[(k,baseline['prescription'].get(k,{}).get('sets'), actual['prescription'].get(k,{}).get('sets')) for k in paired if baseline['prescription'].get(k,{}).get('sets')!=actual['prescription'].get(k,{}).get('sets')]
                 print('THREE SERIES VERDICT',json.dumps({'paired':paired,'changes':changes}),flush=True)
+                assert {'press','row','shoulder'}.issubset(paired) and not changes,(baseline,actual)
                 offer.get_by_role('button',name='Retour au parcours').click()
                 assert page.evaluate(read_profile)==durable
                 start()
