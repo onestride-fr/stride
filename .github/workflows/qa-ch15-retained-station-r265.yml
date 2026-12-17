@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: bash ops/qa/ch15-retained-station-r265/prepare.sh
+      - run: bash ops/qa/ch15-venue-selector-composition-r265/prepare.sh
       - env:
           CASE: ${{ matrix.case }}
         run: |
@@ -29,14 +29,15 @@ jobs:
           CH14=07f20b442cd0199826f1216afee8308084d848e6
           git fetch --depth=1 --no-tags origin "$CH14"
           git show "$CH14:demo2/index.html" >/tmp/ch14-source.html
-          python3 ops/qa/ch15-retained-station-r265/cable-push-delta.py "$C/index.html" /tmp/ch14-source.html
-          node ops/qa/ch15-retained-station-r265/ch14-evidence.cjs "$C/index.html"
+          python3 ops/qa/ch15-venue-selector-composition-r265/cable-push-delta.py "$C/index.html" /tmp/ch14-source.html
+          python3 ops/qa/ch15-retained-station-r265/candidate.py "$C/index.html"
+          node ops/qa/ch15-venue-selector-composition-r265/ch14-evidence.cjs "$C/index.html"
           git hash-object "$C/index.html"
           sha256sum "$C/index.html"
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/ch15-retained-station-r265/pulleys-ab.py "$S" "$CASE" 4 | tee /tmp/retain-before.jsonl
-          .venv/bin/python ops/qa/ch15-retained-station-r265/pulleys-ab.py "$C" "$CASE" 4 | tee /tmp/retain-after.jsonl
-          .venv/bin/python ops/qa/ch15-retained-station-r265/cable-compare.py "$CASE"
+          .venv/bin/python ops/qa/ch15-retained-station-r265/native.py "$S" "$CASE" 4 | tee /tmp/retain-before.jsonl
+          .venv/bin/python ops/qa/ch15-retained-station-r265/native.py "$C" "$CASE" 4 | tee /tmp/retain-after.jsonl
+          .venv/bin/python ops/qa/ch15-retained-station-r265/compare.py "$CASE"
