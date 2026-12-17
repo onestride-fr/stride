@@ -1,7 +1,6 @@
 name: QA CH15 missing target transparency without changing prescription
 on:
-  push:
-    branches: [coach/salle-ch15-material-priority-notices-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -9,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [home-none, home-restored, home-unset]
+        case: [dos-none, dos-restored, dos-unknown, dos-restricted, dual-none, chest-none, home-none, home-restored, home-unset]
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:
