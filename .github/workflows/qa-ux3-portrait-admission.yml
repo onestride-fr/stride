@@ -1,0 +1,41 @@
+name: QA UX3 portrait direct CDP cold admission
+on:
+  push:
+    branches: [qa/ux3-portrait-offline-admission-r266]
+    paths: ['ops/qa/ux3-portrait-admission/**','.github/workflows/qa-ux3-portrait-admission.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    name: portrait-${{ matrix.arm }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [stock, candidate]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          s=81f505f0c9e6a55408aae43c57668d6316ab4aad
+          c=fce7c2052f333e99152e51514dc47b3ddd9daee1
+          test "$(git diff --name-only "$s" "$c")" = demo2/index.html
+          tmp=$(mktemp -d)
+          for target in stock candidate; do cp -a demo2 "$tmp/$target"; done
+          git show "$s:demo2/index.html" > "$tmp/stock/index.html"
+          git show "$c:demo2/index.html" > "$tmp/candidate/index.html"
+          sha256sum "$tmp/"{stock,candidate}/index.html
+          for target in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$target"
+            sed -i 's/coach-demo2-/stride-demo-current-/g' "$tmp/$target/sw.js"
+          done
+          test "$(sha256sum "$tmp/stock/index.html" | cut -c1-64)" != "$(sha256sum "$tmp/candidate/index.html" | cut -c1-64)"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          timeout 100s xvfb-run -a .venv/bin/python -u ops/qa/ux3-portrait-admission/native.py "$tmp/stock" "$tmp/candidate"
+        env:
+          QA_ARM: ${{ matrix.arm }}
