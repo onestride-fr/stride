@@ -1,0 +1,19 @@
+import sys,json
+def read(arm):return [x for l in open('/tmp/'+arm+'.jsonl') if (x:=json.loads(l)).get('slot')]
+a,b=read('stock'),read('candidate');case=sys.argv[1]
+assert len(a)==len(b)=={'dos-restored':6,'dos-mixed2':4,'dos-mixed4':8}[case]
+fields=('kind','plan','dose','coverage','estimate','guideTitle','equipmentCopy','previewPresumed')
+for x,y in zip(a,b):
+ assert all(x[k]==y[k] for k in fields),(x,y)
+ print(y['slot'],y['kind'],y['viewBack'],y['previewPresumed'],y['equipmentCopy'],y['material'])
+first,second=b[:len(b)//2],b[len(b)//2:]
+if case=='dos-restored':
+ assert any(x['material'] for x in first) and not any(x['material'] for x in second)
+ assert any('row' in x['viewBack'] for x in second)
+if case=='dos-mixed2':
+ assert not any(x['material'] for x in b)
+ assert any(x['previewPresumed'] and x['equipmentCopy'] for x in first)
+ assert any('row' in x['viewBack'] and 'row' not in x['previewPresumed'] for x in second)
+if case=='dos-mixed4':
+ assert any(x['viewBack'] for x in first) and not any(x['material'] for x in first)
+ assert any(x['material'] for x in second) and not any(x['viewBack'] for x in second)

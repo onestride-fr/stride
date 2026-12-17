@@ -1,0 +1,18 @@
+from pathlib import Path
+import sys,re
+p=Path(sys.argv[1])
+s=p.read_text()
+def swap(old,new):
+ global s
+ assert s.count(old)==1,old
+ s=s.replace(old,new)
+swap('const stridePriorityAdvisoryRegions',"// Report a demonstrated inventory gap, not a guessed reason for a missing group.\nconst strideMaterialPriorityPrefix='Matériel déclaré : ';\nconst strideMaterialPriorityGaps={back:'le dos',chest:'les pectoraux'};\nfunction strideWithMaterialPriorityGap(p,spec){\n const home=strideAtHome(),kind=spec?.kind;\n if(!p||p.onceKind||p.trial||strideJunior()||!spec?.valid||spec.supplemental||\n    !d.strideGymConfirmed||!coachScreenAllows(d.coachScreen)||\n    d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||d.excluded?.length||\n    strideRecentHealthSignal(Date.now())||recentPainPatterns().size||\n    !(home?strideMode()==='classic'&&strideHomeInventoryReady(d)&&spec.homeMuscleRole==='upper':\n      !gyms[gymName()]?.archived&&['upperA','upperB','fullA','fullB','lowerFocus','push','pull'].includes(kind)))return spec;\n const expected=kind==='push'?['chest']:kind==='pull'?['back']:['back','chest'];\n const goals=[...new Set([p.focus,...(p.secondary||[])])].filter(g=>expected.includes(g));\n const absent=gyms[gymName()]?.absent||[];\n const covered=g=>spec.plan.some(k=>!isTimed(k)&&spec.details?.[k]?.sets>0&&muscleFor(k)===g);\n const blocked=g=>{\n  const keys=Object.keys(E).filter(k=>!isTimed(k)&&muscleFor(k)===g&&\n   (home?strideBody.includes(k)||Object.hasOwn(strideHomeDeps,k):!k.startsWith('stride')));\n  return keys.length>0&&keys.every(k=>home?!available(k):\n   absent.includes(k)||(equipmentDeps[k]||[]).some(dep=>!equipmentAvailable(dep)));\n };\n const missing=goals.filter(g=>!covered(g)&&blocked(g));\n if(!missing.length)return spec;\n const names=new Intl.ListFormat('fr',{style:'long',type:'conjunction'}).format(missing.map(g=>strideMaterialPriorityGaps[g]));\n const text=strideMaterialPriorityPrefix+'pas de travail direct pour '+names+' dans cette séance. Tu peux faire les exercices proposés. Vérifie le matériel de ce lieu pour travailler cette priorité.';\n const warnings=(spec.warnings||[]).filter(w=>!w.startsWith(strideMaterialPriorityPrefix)&&\n   !(home&&missing.includes('back')&&w.startsWith('Pas de tirage compatible')));\n return {...spec,warnings:[text,...warnings]};\n}\nfunction strideMaterialPriorityNote(warnings){\n return (warnings||[]).find(w=>w.startsWith(strideMaterialPriorityPrefix))||'';\n}\nfunction strideMaterialPriorityPreview(spec){\n const text=spec?.valid&&strideMaterialPriorityNote(spec.warnings);\n return text?'<p data-stride-material-priority-gap>'+esc(text)+'</p>':'';\n}\n\n"+'const stridePriorityAdvisoryRegions')
+# Compose only routed Salle prescription. Maison donor intentionally stays outside this QA projection.
+a=re.findall(r'^return strideNoticeWithoutDirectTarget\(p,.*\)\}$',s,re.M)
+assert len(a)==1,a
+assert 'plan,details,kind,remaining' in a[0]
+swap(a[0],'return strideWithMaterialPriorityGap(p,'+a[0][7:-1]+')}')
+swap('+strideEquipmentPreviewNote(spec,p,future,equipmentPreviewTrace)', '+strideMaterialPriorityPreview(spec)+strideEquipmentPreviewNote(spec,p,future,equipmentPreviewTrace)')
+swap(" if(recovery)return recovery;", " if(recovery)return recovery;\n const material=strideMaterialPriorityNote(notes);\n if(material)return material;")
+swap("  if(ordinary?.strideRecoveryNeedsChoice)label.textContent+=", "  const material=strideMaterialPriorityNote(spec.warnings);\n  if(material)label.textContent+=' '+material;\n  if(ordinary?.strideRecoveryNeedsChoice)label.textContent+=")
+p.write_text(s)

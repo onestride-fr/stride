@@ -1,0 +1,52 @@
+name: QA CH15 CH23 couverture programme Dos
+on:
+  push:
+    branches: [qa/ch15-ch23-back-coverage-r265]
+    paths: ['.github/workflows/qa-ch15-ch23-back-coverage-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [dos-restored, dos-mixed2, dos-mixed4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: onestride-fr/stride
+          ref: 7b9ef974d01ebb6edaaea59589495ee067216ab7
+          path: qa15
+          persist-credentials: false
+      - run: cd qa15 && bash ops/qa/ch15-release-index-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          C=/tmp/ch15-release
+          python3 ops/qa/ch23-equipment-preview-r265/delta.py "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = 45ab93124b78b6093424e603d959bbf0e77e71a8
+          python3 ops/qa/ch23-lateral-venue-r265/delta.py "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = fcaf67ed8f2487ce1b739991bc76ea63c35c5644
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 ops/qa/ch23-direct-target-coverage-r265/delta.py "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = b6b994cbf3aa3913bcc304b3c15698add2a31bbd
+          D=ops/qa/ch15-ch23-back-coverage-r265
+          B=/tmp/ch23-before-gap
+          cp -a "$C" "$B"
+          python3 "$D/compose.py" "$C/index.html"
+          git hash-object "$C/index.html"; sha256sum "$C/index.html"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
+          for arm in stock candidate; do
+            build="$B"; test "$arm" != candidate || build="$C"
+            .venv/bin/python "$D/native.py" "$build" "$CASE" 2 > "/tmp/$arm.jsonl" || { tail -c 9000 "/tmp/$arm.jsonl"; exit 1; }
+          done
+          python3 "$D/compare.py" "$CASE"
