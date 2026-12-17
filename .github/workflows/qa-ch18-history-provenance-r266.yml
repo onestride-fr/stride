@@ -19,5 +19,6 @@ jobs:
           python -m playwright install --with-deps chromium
       - run: |
           node --check ops/qa/ch18-history-provenance-r266/provenance.js
+          node ops/qa/ch18-history-provenance-r266/contracts.cjs
           python ops/qa/ch18-history-provenance-r266/stage.py
           python ops/qa/ch18-history-provenance-r266/native.py

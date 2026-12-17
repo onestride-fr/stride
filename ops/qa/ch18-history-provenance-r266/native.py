@@ -24,17 +24,18 @@ setup="""([kind,turn])=>{
  for(const x of document.querySelectorAll('dialog[open]'))x.close();
  const now=Date.now(),day=86400000;
  d={...d,gym:'QA',theme:'green',birthDate:'1994-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,
-  lastDuration:60,level:'regular',strideResistanceExperience:'familiar',coachScreen:'none',
+  lastDuration:60,focus:'chest',secondary:[],level:'regular',strideResistanceExperience:'familiar',coachScreen:'none',
   history:[],health:[],photos:[],readiness:[],settings:{},active:null,strideOnce:null,strideBackupRecovery:null};
  profiles={current:'test',items:{test:{name:'Profil fictif',data:d}}};
  gyms={QA:{present:Object.keys(E).filter(k=>!k.startsWith('strideVid_')),absent:[]}};
- const rec=recommendProgram(),p={...rec,id:'qa-ch18-cycle-'+turn,name:'Pectoraux et haut du corps',
- focus:'chest',secondary:[],weeks:6,frequency:3,completed:turn?5:3,total:18,
- started:now-(turn?16:12)*day};
+ const p=strideProgramDraft(6,3,undefined,now-(turn?32:12)*day,'qa-ch18-cycle-'+turn);
+ p.completed=turn?9:3;
+ p.name='Pectoraux et haut du corps';
+ if(turn) d.programHistory=[{...strideProgramDraft(6,3,undefined,now-90*day,'qa-previous-program'),completed:18}];
  d.program=p;
  let target=strideRouteTarget(),spec=strideRouteProgramAt(p,p.completed,target);
  const lead=spec.plan.find(k=>spec.details[k]?.doubleProgressionPriority)||spec.plan.find(k=>!isTimed(k)&&strideCompound(k));
- if(!lead)throw Error('Missing native lead');
+ if(!lead)throw Error('Missing native lead '+JSON.stringify(spec));
  const k=kind==='assistance'||kind==='assistance-ok'?'assistpull':lead,dose=spec.details[k]||{sets:2,reps:'8–12',rest:120};
  if(!Number.isInteger(dose.sets)||!Number.isInteger(dose.rest))throw Error('Invalid dose '+JSON.stringify(dose));
  const alt=Object.keys(E).find(x=>x!==k&&strideEquivalentFormat(k,x));
