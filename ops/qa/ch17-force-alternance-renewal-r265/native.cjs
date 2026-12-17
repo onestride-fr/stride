@@ -116,8 +116,10 @@ const srv=http.createServer((q,s)=>{if(!online){refused++;s.destroy();return;}le
  const shown=await tab.evaluate(({k,want})=>{
    const a=d.active;
    if(JSON.stringify(a.originalPlan)!==JSON.stringify(want.plan)||JSON.stringify(d.history)!==want.history)throw Error('launch mismatch');
-   for(let i=0;i<100&&(a.plan[a.i]!==k||a.rest);i++){
-    if(a.rest){window.forceQaNow(a.rest+1000);document.querySelector('button[onclick="strideFinishExerciseRest(d.active)"]').click();continue;}
+   for(let i=0;i<100;i++){
+    const a=d.active,rest=document.querySelector('button[onclick="strideFinishExerciseRest(d.active)"]');
+    if(rest){window.forceQaNow(Math.max(a.rest||0,Date.now())+1000);rest.click();continue;}
+    if(a.plan[a.i]===k)break;
     const timer=document.querySelector('#strideCardioAction');
     if(!timer){
      if(!document.getElementById('strideWorkSetAction'))show('train');
@@ -130,7 +132,7 @@ const srv=http.createServer((q,s)=>{if(!online){refused++;s.destroy();return;}le
     window.forceQaNow(a.cardioTimer.end+1000);
     strideUpdateCardioAction();document.querySelector('#strideCardioAction').click();
    }
-   if(a.plan[a.i]!==k)throw Error('native repère not reached');
+   if(d.active.plan[d.active.i]!==k)throw Error('native repère not reached');
    return {present:document.getElementById('kg')!==null,kg:document.getElementById('kg')?.value||'',
    reps:document.getElementById('reps')?.value||'',range:a.prescription[k]?.reps,
    history:JSON.stringify(d.history)===want.history,role:a.prescription[k]?.strideForceRole||null};
@@ -164,15 +166,18 @@ const srv=http.createServer((q,s)=>{if(!online){refused++;s.destroy();return;}le
  if(!candidate&&mode==='pause'){
   await tab.evaluate(()=>{
    const a=d.active;
-   for(let i=0;i<130&&a.i<a.plan.length;i++){
-    if(a.rest){window.forceQaNow(a.rest+1000);document.querySelector('button[onclick="strideFinishExerciseRest(d.active)"]').click();continue;}
+   for(let i=0;i<130;i++){
+    const a=d.active;
+    if(a.i>=a.plan.length)break;
+    const rest=document.querySelector('button[onclick="strideFinishExerciseRest(d.active)"]');
+    if(rest){window.forceQaNow(Math.max(a.rest||0,Date.now())+1000);rest.click();continue;}
     const timer=document.querySelector('#strideCardioAction');
     if(timer){timer.click();window.forceQaNow(a.cardioTimer.end+1000);strideUpdateCardioAction();document.getElementById('strideCardioAction').click();continue;}
     const kg=document.getElementById('kg'), reps=document.getElementById('reps'), act=document.getElementById('strideWorkSetAction');
     if(!kg||!reps||!act)throw Error('no native set control '+a.plan[a.i]);
     kg.value='20';reps.value=String(Number(String(a.prescription[a.plan[a.i]].reps).match(/\\d+(?!.*\\d)/)?.[0]||10));act.click();
    }
-   if(a.i<a.plan.length)throw Error('not actually completed');
+   if(d.active.i<d.active.plan.length)throw Error('not actually completed');
   });
   await tab.locator('button[onclick="finish()"]').click({timeout:8000});
   const options=await tab.locator('#ff option').evaluateAll(x=>x.map(z=>z.value));
