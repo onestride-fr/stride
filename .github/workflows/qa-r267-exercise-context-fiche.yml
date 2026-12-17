@@ -1,0 +1,62 @@
+name: QA r267 fiche exercice contexte (no release)
+on:
+  push:
+    branches: [qa/r267-exercise-context-fiche]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Assemble exact r267 and isolated consultation delta
+        run: |
+          set -euo pipefail
+          src=b8172c3af03405dd8694849a77c10462b772eb07
+          qa=06c8c46fb97f0e0f0af6e401839b5494a6414f18
+          git fetch --no-tags --depth=1 origin "$src" "$qa"
+          scope=ops/qa/r267-exercise-context-fiche
+          git show "$qa:ops/qa/ux-parcours-programme-r267/fixture.py" > "$scope/fixture.py"
+          test "$(git rev-parse "$src:demo2/index.html")" = eef04a8744548fad2f32b116e5619ffc07013ebc
+          node --check "$scope/context.js"
+          for arm in stock candidate; do
+            stage="$RUNNER_TEMP/fiche-r267-$arm"
+            mkdir -p "$stage"
+            git archive "$src" demo2 | tar -x -C "$stage"
+            if [ "$arm" = candidate ]; then
+              python "$scope/stage.py" "$stage/demo2/index.html"
+            fi
+            python ops/build-stride-demo-catalogue.py "$stage/demo2"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$stage/demo2/sw.js"
+            sha256sum "$stage/demo2/index.html"
+          done
+          (cd "$RUNNER_TEMP/fiche-r267-stock/demo2"; echo '68151aed80184dda0b4d06efb4dc3683bf4635eb51b7fe0d20b4b107bb0de83e  index.html' | sha256sum -c)
+          python - <<'PY'
+          from pathlib import Path
+          import os,hashlib
+          roots=[Path(os.environ['RUNNER_TEMP'])/f'fiche-r267-{x}'/'demo2' for x in ('stock','candidate')]
+          def inv(p):return {str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).digest() for x in p.rglob('*') if x.is_file()}
+          a,b=map(inv,roots)
+          assert a.keys()==b.keys()
+          changed={x for x in a if a[x]!=b[x]}
+          # Only HTML content and its staging cache identity; no deployable release version changes.
+          assert changed=={'index.html','sw.js'},changed
+          PY
+      - name: Real Parcours and Journal, 320, 390 and landscape
+        run: |
+          set -euo pipefail
+          python -m pip install playwright
+          export CHROME="$(command -v google-chrome)"
+          export FICHE_OUTPUT="$RUNNER_TEMP/fiche-r267-captures"
+          cd ops/qa/r267-exercise-context-fiche
+          for arm in stock candidate; do
+            FICHE_ARM="$arm" python native.py "$RUNNER_TEMP/fiche-r267-$arm/demo2" 4 fixture
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r267-shared-exercise-look
+          path: ${{ runner.temp }}/fiche-r267-captures/*.png
