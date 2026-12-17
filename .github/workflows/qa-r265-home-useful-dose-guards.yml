@@ -1,0 +1,21 @@
+name: QA r265 Maison - exact product guard suites
+on:
+  push:
+    branches: [qa/r265-home-useful-dose-guards]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate exact code with existing Maison and REC RESET BONUS suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/553726410d20c5599a2a704a0fef84e3e35dae24/demo2/index.html" -o demo2/index.html
+          test "$(git hash-object demo2/index.html)" = c7c3da22b37da93c11ad390748e54df70f53e1cb
+          sha256sum demo2/index.html
+          for n in coach-home-muscle-roles coach-home-forecast coach-home-mixed-role coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
