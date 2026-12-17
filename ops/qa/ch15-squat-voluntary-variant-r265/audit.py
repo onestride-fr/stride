@@ -99,7 +99,6 @@ with sync_playwright() as p:
     continue
    kg=page.locator('#kg')
    if st['k']=='kbgoblet' and page.evaluate('d.active.s===0'):
-    print(json.dumps({'dispatch':page.evaluate("""()=>({cue:typeof strideHomeGobletEntryCue==='function'?strideHomeGobletEntryCue(d.program,'kbgoblet',d.active.prescription.kbgoblet):null,a:{s:d.active.s,programId:d.active.programId,gym:d.active.gym,once:d.active.once,partial:d.active.partial,hidden:strideHistoryHealthSignal(d.active)},p:{id:d.program.id,started:d.program.started},safety:[readinessState(Date.now()).factor,hardFatigue(Date.now()),eventContext(d.program).stage,safeAvailable('kbgoblet'),safeAvailable('strideSquat'),strideGear('kettlebell'),strideMannequinEntry('strideSquat')?.images?.length,strideMannequinEntry('kbgoblet')?.images?.length],pair:strideRecentAttemptDays('strideSquat',Date.now()).map(({h,logs,hard,interrupted})=>({old:h.originalPrescription?.strideSquat,finished:h.closureKind,feedback:h.feedback,hard,interrupted,gym:h.gym,original:h.originalGym,sub:strideTechniqueWasSubstituted(h,'strideSquat'),logs}))})""")},ensure_ascii=False),flush=True)
     page.get_by_role('button',name='Guide',exact=False).first.click()
     cue=page.locator('#techdialog[open] .techcoach p').first.inner_text()
     page.get_by_role('button',name='Retour à la série').click()
@@ -133,9 +132,9 @@ with sync_playwright() as p:
  for i in range(weeks*frequency):
   day=i//frequency*7+([0,2,4] if frequency==3 else [0,1,3,5])[i%frequency]
   page.clock.set_fixed_time(t0+timedelta(days=day))
-  if i==4 and material in ('upgrade','partial','restricted'):
+  if i==4 and material in ('upgrade','partial','knee-change'):
    page.evaluate("d.strideHomeGear.custom=[{type:'kettlebell',weights:[4]}];save()")
-   if material=="restricted": page.evaluate("d.movementRestrictions=['knee'];save()")
+   if material=="knee-change": page.evaluate("d.movementRestrictions=['knee'];save()")
   before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
   page.evaluate("show('journey')")
   page.locator('button[onclick="strideUpcomingSession()"]').click()
@@ -164,7 +163,7 @@ with sync_playwright() as p:
   card=dlg.locator('[data-stride-progression]')
   cardtxt=card.first.inner_text() if card.count() else None
   dlg.evaluate('(x)=>x.close()')
-  if material=='restricted' and i>=4:
+  if material=='knee-change' and i>=4:
    assert 'kbgoblet' not in desired['plan']
    print(json.dumps({'cue':cardtxt,'slot':i+1,'plan':desired['plan'],'details':desired['details']},ensure_ascii=False),flush=True)
    break

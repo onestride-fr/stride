@@ -16,7 +16,7 @@ jobs:
           - 'legs 3 upgrade 40 3 regular new home'
           - 'legs 3 absent 40 3 regular new home'
           - 'legs 3 partial 40 3 regular new home'
-          - 'legs 3 restricted 40 3 regular new home'
+          - 'legs 3 knee-change 40 3 regular new home'
     steps:
       - uses: actions/checkout@v6
         with:

@@ -2,7 +2,7 @@ import sys,json
 def trace(arm):
  return [x for line in open('/tmp/'+arm+'.log') if 'cue' in (x:=json.loads(line))]
 a,b=trace('stock'),trace('candidate')
-assert len(a)==len(b)==(5 if sys.argv[1]=='restricted' else 9)
+assert len(a)==len(b)==(5 if sys.argv[1]=='knee-change' else 9)
 changed=[]
 for x,y in zip(a,b):
  assert {k:v for k,v in x.items() if k!='cue'}=={k:v for k,v in y.items() if k!='cue'},(x,y)
