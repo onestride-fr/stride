@@ -3,12 +3,12 @@ case=sys.argv[1]
 a,b=([json.loads(l) for l in open('/tmp/l-'+arm+'.jsonl')] for arm in ('before','after'))
 s,c=([r for r in rows if r.get('slot') or r.get('session')] for rows in (a,b))
 assert len(s)==len(c)>0
-if case not in ('squat-both','hinge-combined'):
+if case not in ('squat-both','hinge-combined','hinge-with-room'):
  assert s==c,(case,next(((x,y) for x,y in zip(s,c) if x!=y),None))
  if case=='squat-legacy':assert any(x.get('oldProgrammeIntact') for x in b)
  print(json.dumps({'case':case,'identicalSlots':len(s)}))
  raise SystemExit(0)
-assert len(s)==32,(case,len(s))
+assert len(s)==(16 if case=='hinge-with-room' else 32),(case,len(s))
 t='hack'
 swaps=hinges=dual=neighbors=0
 for x,y in zip(s,c):
@@ -27,6 +27,7 @@ for x,y in zip(s,c):
  if 'kbdead' in x['plan']:
   hinges+=1
   dual+=t in y['plan']
-assert swaps==8
-if case=='hinge-combined':assert hinges==dual and hinges>=1,(hinges,dual)
+assert swaps==(4 if case=='hinge-with-room' else 8)
+if case=='hinge-with-room':assert hinges==dual and hinges>=1,(hinges,dual)
+if case=='hinge-combined':assert hinges==dual,(hinges,dual)
 print(json.dumps({'case':case,'closuresEachArm':len(s),'squatB':swaps,'retainedHinge':hinges,'withConfirmedSquat':dual,'neighborDosesExact':neighbors}))

@@ -19,7 +19,10 @@ python3 -m venv .venv
 .venv/bin/pip -q install playwright==1.51.0
 P=.venv/bin/python
 export STRIDE_CHROMIUM="$(command -v google-chrome)"
-if test "$CASE" = hinge-combined; then
+if test "$CASE" = hinge-with-room; then
+ "$P" "$D/hinge-sparse.py" "$O" balanced 1 4 hinge-known 60 4 "" advanced | tee /tmp/l-before.jsonl
+ "$P" "$D/hinge-sparse.py" "$C" balanced 1 4 hinge-known 60 4 "" advanced | tee /tmp/l-after.jsonl
+elif test "$CASE" = hinge-combined; then
  "$P" "$D/hinge.py" "$O" balanced 1 8 hinge-known 60 4 "" advanced | tee /tmp/l-before.jsonl
  "$P" "$D/hinge.py" "$C" balanced 1 8 hinge-known 60 4 "" advanced | tee /tmp/l-after.jsonl
 else

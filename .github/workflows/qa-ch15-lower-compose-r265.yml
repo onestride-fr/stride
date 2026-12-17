@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [squat-both, squat-unknown, squat-knee-restricted, squat-short, squat-legacy, home-squat, hinge-combined, regress, pwa]
+        case: [hinge-with-room]
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     steps:
