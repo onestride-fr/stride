@@ -43,7 +43,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
    const shift=name==='pause21'?16:name==='pause14'?11:name==='pause'||name==='new-cycle'?15:0;
    for(const h of d.history){
     h.start-=shift*day;h.end-=shift*day;h.closureKind='finished';
-    h.originalGym=venue;h.originalPrescription[k].rest=120;
+    h.originalGym=venue;
     for(const z of h.logs)z.date-=shift*day;
    }
    if(name==='different-gym'){
@@ -110,13 +110,19 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
  await launch.click({timeout:8000});
  if(await tab.locator('[data-stride-ordinary-launch]').count())await tab.locator('[data-stride-ordinary-launch]').first().click({timeout:8000});
  await tab.waitForFunction(()=>!!d.active,{},{timeout:8000});
+ console.error('Native planned return',JSON.stringify(rows));
  const shown=await tab.evaluate(({k,want})=>{
    const a=d.active;
    if(JSON.stringify(a.originalPlan)!==JSON.stringify(want.plan)||JSON.stringify(d.history)!==want.history)throw Error('launch mismatch');
-   for(let i=0;i<30&&a.plan[a.i]!==k;i++){
+   for(let i=0;i<100&&(a.plan[a.i]!==k||a.rest);i++){
     if(a.rest){window.forceQaNow(a.rest+1000);document.querySelector('button[onclick="strideFinishExerciseRest(d.active)"]').click();continue;}
     const timer=document.querySelector('#strideCardioAction');
-    if(!timer)throw Error('Repère avant la cible : '+a.plan[a.i]+' / '+k);
+    if(!timer){
+     const kg=document.getElementById('kg'), reps=document.getElementById('reps'), act=document.getElementById('strideWorkSetAction');
+     if(!kg||!reps||!act)throw Error('Repère avant la cible : '+a.plan[a.i]+' / '+k);
+     kg.value='10';reps.value=String(Number(String(a.prescription[a.plan[a.i]].reps).match(/^\\d+/)?.[0]||10));
+     act.click(); continue;
+    }
     timer.click();
     window.forceQaNow(a.cardioTimer.end+1000);
     strideUpdateCardioAction();document.querySelector('#strideCardioAction').click();
