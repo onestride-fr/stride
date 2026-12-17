@@ -13,8 +13,9 @@ with sync_playwright() as w:
   p.locator('#qa-open').click();d=p.locator('.qa-adjust')
   assert d.locator('select').input_value()=='8' and d.locator('input:checked').input_value()=='3'
   assert d.get_by_role('button',name='Ajuster mon programme',exact=True).is_disabled()
-  assert d.evaluate('(e)=>e.scrollHeight<=e.clientHeight+1 && e.scrollWidth<=e.clientWidth+1')
   p.screenshot(path=f'/tmp/ajuster-{width}-{height}-initial.png')
+  dims=d.evaluate('(e)=>[e.scrollHeight,e.clientHeight,e.scrollWidth,e.clientWidth]')
+  assert dims[0]<=dims[1]+1 and dims[2]<=dims[3]+1,(width,height,dims)
   d.locator('select').select_option('10');d.locator('input[value="4"] + span').click()
   assert d.locator('.weeks').inner_text()=='8 → 10' and d.locator('.sessions').inner_text()=='3 → 4'
   assert '3 jours déclarés' in d.locator('.note').inner_text()
