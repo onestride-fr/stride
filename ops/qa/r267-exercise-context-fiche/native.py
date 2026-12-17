@@ -26,8 +26,8 @@ def exercise(p,row,w,h,state,label=None,exercise_key=''):
  else:expect(context).to_have_count(0)
  front,back=sheet.locator('.stride-bike-pilot-front'),sheet.locator('.stride-bike-pilot-back')
  expect(front).to_be_visible();expect(back).to_be_visible()
- colors=[x.evaluate("el=>getComputedStyle(el).backgroundColor") for x in [front,back]]
- if arm=='candidate':assert colors==['rgb(56, 59, 62)']*2,colors
+ colors=[x.evaluate("el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopWidth,s.boxShadow]}") for x in [front,back]]
+ if arm=='candidate':assert colors==[['rgba(0, 0, 0, 0)','0px','none']]*2,colors
  track=sheet.locator('.stride-mannequin-track');expect(track).to_be_visible()
  panels=sheet.locator('[data-stride-zone-inline]')
  assert panels.count()==1 and panels.get_attribute('data-stride-zone-inline')==exercise_key
@@ -48,7 +48,9 @@ def exercise(p,row,w,h,state,label=None,exercise_key=''):
   fmt='atlas'
  else:fmt='media fallback'
  choices=sheet.locator('[data-consult-choice]:visible')
- if arm=='candidate':assert choices.count()>=3,choices.count()
+ if arm=='candidate':
+  if w==390:assert sheet.locator('[data-consult-step]:visible').count()==3,context.inner_text()
+  else:assert choices.count()>=3,choices.count()
  for i in range(choices.count()):
   choices.nth(i).click()
   assert sheet.locator('[data-consult-current]').first.inner_text().strip()

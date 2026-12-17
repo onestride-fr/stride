@@ -37,6 +37,22 @@ once(line,line.replace(a,b))
 a="""<button class="ux266-journal-exercise" type="button" onclick="""
 b="""<button class="ux266-journal-exercise" type="button"'+strideConsultJournalAttrs(item,x,targetLabel,labels[status])+' onclick="""
 once(a,b)
+old=""" dlg.addEventListener('close',()=>{dlg.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true})},{once:true});
+ document.body.appendChild(dlg);dlg.showModal();dlg.querySelector('h2').focus({preventScroll:true});
+}
+function strideMuscleBadge"""
+new=""" const fitConsultation=()=>{
+  if(!dlg.isConnected){window.removeEventListener('resize',fitConsultation);return}
+  if(!dlg.querySelector('[data-stride-consult-context]'))return;
+  dlg.removeAttribute('data-consult-compact');
+  if(dlg.scrollHeight>dlg.clientHeight+1)dlg.setAttribute('data-consult-compact','');
+ };
+ dlg.addEventListener('close',()=>{window.removeEventListener('resize',fitConsultation);dlg.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true})},{once:true});
+ document.body.appendChild(dlg);dlg.showModal();dlg.querySelector('h2').focus({preventScroll:true});
+ fitConsultation();window.addEventListener('resize',fitConsultation);
+}
+function strideMuscleBadge"""
+once(old,new)
 for m in re.finditer(r'<script(?:\s[^>]*)?>(.*?)</script>',s,re.S):
  body=m.group(1).strip()
  if not body or '<script type="application/json"' in m.group(0)[:50]:continue
