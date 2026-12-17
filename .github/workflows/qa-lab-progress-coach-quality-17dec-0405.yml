@@ -14,7 +14,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 1a31c68ee2440442fd4519a4fcb4f0963a85a474
+          ref: 11ba816643c8234256def90715909a4c8421ed98
           path: candidate
           fetch-depth: 5
           persist-credentials: false
@@ -25,7 +25,7 @@ jobs:
           import json,subprocess
           from pathlib import Path
           b='1edcb6c8b4530798d23091641291644a5a68c6c1'
-          c='1a31c68ee2440442fd4519a4fcb4f0963a85a474'
+          c='11ba816643c8234256def90715909a4c8421ed98'
           path='animation-lab/project-coach/progress.json'
           git=lambda *args:subprocess.check_output(['git',*args],text=True)
           assert set(git('diff','--name-only',b,c).splitlines())=={path,'animation-lab/quality-reliability/progress.json'}
@@ -90,7 +90,7 @@ jobs:
                 ['15. Bibliothèque et variété',['01c1ca6d','49948864680','49951541722','f31ac40d','49952408061','49953730728','49955912667']],
                 ['16. Bisets, supersets et techniques avancées',['121894ca','Codex 1 Cloud','27 parcours','Non activé.']],
                 ['17. Progression et périodisation',['97228692','49945285261','49940918269','49941395089','49956469762','8871cd8e']],
-                ['20. Entraînement à domicile',['11cd986d','49950298196','49951044946','49954123714','53a06f5c','49964234208']]
+                ['20. Entraînement à domicile',['11cd986d','49950298196','49951044946','49954123714','53a06f5c','49964234208','49964645982']]
               ]){
                 const card=rows.filter({has:page.getByText(title,{exact:true})});
                 assert.equal(await card.count(),1,title);
@@ -115,7 +115,10 @@ jobs:
               assert(await rows.filter({has:page.getByText('6. Programme personnalisé',{exact:true})}).getByText(/n.existe pas encore/i).isVisible());
              }
              if(count===15){
-              for(const marker of ['146ca47f','49959723690','49960933341','non intégré']) assert(await first.getByText(new RegExp(marker,'i')).first().isVisible(),marker);
+              const backup=rows.filter({has:page.getByText('1. Sauvegarde des données utilisateur',{exact:true})});
+              assert.equal(await backup.count(),1);
+              if(!await backup.evaluate(e=>e.open))await backup.locator('summary').click();
+              for(const marker of ['146ca47f','49959723690','49960933341','non intégré']) assert(await backup.getByText(new RegExp(marker,'i')).first().isVisible(),marker);
               const protect=rows.filter({has:page.getByText('2. Protection contre les pertes de données',{exact:true})});
               if(!await protect.evaluate(e=>e.open))await protect.locator('summary').click();
               assert(await protect.getByText(/ancien onglet peut encore écrire/i).isVisible());
