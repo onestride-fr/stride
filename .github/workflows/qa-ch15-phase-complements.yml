@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [admission]
+        suite: [warm]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -29,7 +29,10 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
-          if [[ "$SUITE" == admission ]]; then
+          if [[ "$SUITE" == warm ]]; then
+            .venv/bin/python "$Q/phase-preview.py" "$C" stock /tmp/phasewarm-base
+            .venv/bin/python "$Q/phase-preview.py" "$B" candidate /tmp/phasewarm-test
+          elif [[ "$SUITE" == admission ]]; then
             node "$Q/admission.cjs" "$B/coach-salle-exercise-variation.js"
           elif [[ "$SUITE" == panel ]]; then
             for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$B/tests/$s.cjs" "$B"; done
