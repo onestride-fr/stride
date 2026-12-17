@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.215",
+  "currentVersion": "1.0.216",
   "entries": [
+    {
+      "version": "1.0.216",
+      "displayVersion": "1.0.216",
+      "summary": [
+        "Mon parcours réunit la séance en cours ou à venir, les semaines et leurs séances.",
+        "Les fiches d’exercice affichent l’illustration, les silhouettes et la prescription prévue ou les résultats consignés au Journal.",
+        "Les séances partagées acceptées et les adaptations du Coach restent accessibles depuis Mon parcours."
+      ]
+    },
     {
       "version": "1.0.215",
       "displayVersion": "1.0.215",
