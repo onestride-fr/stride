@@ -58,7 +58,9 @@ def validated_detail(p,dlg,key):
      for kind,x in [('touchStart',x0),('touchMove',x1),('touchEnd',x1)]:
       cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[{'x':x,'y':y}] if kind!='touchEnd' else []})
      expect(dots.get_by_role('button').first).to_have_attribute('aria-current','page')
-    dlg.get_by_role('button',name='Retour',exact=True).tap()
+     cdp.detach()
+    dlg.get_by_role('button',name='Résumé',exact=True).press('Enter')
+    expect(dlg.locator('[data-rm-details]')).to_have_attribute('aria-expanded','false')
 with sync_playwright() as pw:
  br=pw.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
  for w,h in [(320,568),(390,844),(430,932),(667,375)]:
