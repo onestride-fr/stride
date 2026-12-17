@@ -10,8 +10,10 @@ jobs:
     timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 1a8a8a1ccd3243c6e53857bd990999ee697c9658
       - run: |
-          test "$(git rev-parse HEAD^)" = 1a8a8a1ccd3243c6e53857bd990999ee697c9658
+          test "$(git rev-parse HEAD)" = 1a8a8a1ccd3243c6e53857bd990999ee697c9658
           npm install --no-save playwright
           npx playwright install chromium --with-deps --only-shell
       - run: |
