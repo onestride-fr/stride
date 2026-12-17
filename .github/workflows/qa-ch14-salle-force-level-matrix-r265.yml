@@ -17,17 +17,24 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Comparer l’aperçu visible et la séance habituelle réellement maintenue
+      - name: Avant/après exact, profils et préscriptions réellement lancées
         env:
           SAMPLE: ${{ matrix.sample }}
         run: |
           set -euo pipefail
           echo "0b6ce96babe1cbc9ff5ec34bcdaa5329e75fdd76c170343b3eab6f3469e2b9ec  demo2/index.html" | sha256sum -c
+          cp -a demo2 /tmp/ch14-candidate
+          python3 ops/qa/ch14-salle-force-level-matrix-r265/delta.py /tmp/ch14-candidate/index.html
+          sha256sum /tmp/ch14-candidate/index.html
+          git hash-object /tmp/ch14-candidate/index.html
+          for s in coach-safety coach-reset-options coach-end-bonus-advisory coach-recovery-advisory; do node "/tmp/ch14-candidate/tests/$s.cjs"; done
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           IFS=: read -r F D L <<< "$SAMPLE"
           for p in "beginner new" "regular new" "regular familiar"; do
             read -r LEVEL EXPERIENCE <<< "$p"
-            .venv/bin/python ops/qa/ch14-salle-force-level-matrix-r265/native.py demo2 "$LEVEL-$EXPERIENCE" 2 "$LEVEL" "$EXPERIENCE" "$F" "$D" "$L"
+            .venv/bin/python ops/qa/ch14-salle-force-level-matrix-r265/native.py demo2 "$LEVEL-$EXPERIENCE" 2 "$LEVEL" "$EXPERIENCE" "$F" "$D" "$L" | tee /tmp/stock
+            .venv/bin/python ops/qa/ch14-salle-force-level-matrix-r265/native.py /tmp/ch14-candidate "$LEVEL-$EXPERIENCE" 2 "$LEVEL" "$EXPERIENCE" "$F" "$D" "$L" | tee /tmp/new
+            python3 ops/qa/ch14-salle-force-level-matrix-r265/compare.py /tmp/stock /tmp/new
           done
