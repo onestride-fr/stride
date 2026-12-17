@@ -200,7 +200,7 @@ with sync_playwright() as p:
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
    if st['k'] in ('press','barbench','cablepress') and page.evaluate('d.active.s===0'):
     print(json.dumps({'workStation':st['k'],'slot':page.evaluate('d.active.sessionNumber'),'firstLoad':kg.input_value()}),flush=True)
-   kg.fill('0' if st['k'] in ('trxpress','strideWallPush') else ('8' if st['k'] in ('hack','belt','cablefly','dblateral','cablebarcurl') else '20'))
+   kg.fill('11' if variant=='pulley-push-venue' and page.evaluate("d.active.gym==='Salle provisoire'") else '0' if st['k'] in ('trxpress','strideWallPush') else ('8' if st['k'] in ('hack','belt','cablefly','dblateral','cablebarcurl') else '20'))
    page.locator('#reps').fill('10')
    page.locator('#strideWorkSetAction').click()
   assert page.evaluate('d.active.i>=d.active.plan.length')
