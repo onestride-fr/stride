@@ -46,7 +46,11 @@ setup="""([kind,turn])=>{
  if(kind==='partial')h.logs[0].status='partial';
  if(kind==='once')h.once={profile:'Ponctuel'};
  if(kind==='shared')h.isSharedWorkout=true;
- if(kind==='replacement')h.skipEvents=[{k:alt,replacement:k,reason:'replacement'}];
+ if(kind==='replacement'){
+   const from=alt&&alt!==k?alt:k==='row'?'press':'row';
+   h.originalPlan=[from];
+   h.skipEvents=[{k:from,replacement:k,reason:'replacement',date:h.start,completed:0}];
+ }
  if(kind==='bonus'){h.logs.push({...h.logs[0],setNumber:dose.sets+1});}
  if(kind==='added')h.originalPlan=[alt];
  if(kind==='team')h.resumeEvents=[{fromGym:'Other',toGym:'QA'}];
@@ -106,7 +110,7 @@ with sync_playwright() as pw:
       const lead=spec.plan.find(k=>spec.details[k]?.doubleProgressionPriority)||spec.plan.find(k=>!isTimed(k)&&strideCompound(k));
       return {lead,dose:spec.details[lead]}}""")
      shift=kind=='multiple' and projected['lead']==seed['lead'] and any(projected['dose'][field]!=seed['dose'][field] for field in ('sets','reps','rest'))
-     assert got[0]==('changed' if shift else expected),(turn,kind,got,projected,seed)
+     assert got[0]==('changed' if shift else expected),(turn,kind,got,projected,seed,p.evaluate('d.history'))
     plan=dlg.locator('.stride-route-preview-row').all_inner_texts()
     cue=dlg.locator('[data-stride-progression] p').all_inner_texts()
     assert before==snapshot(p),(kind,'preview mutation')

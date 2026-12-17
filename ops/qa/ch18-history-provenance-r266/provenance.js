@@ -6,7 +6,11 @@ function strideHistoryProvenance(p,k,dose,now=Date.now()){
     !exercisePresent(k)||d.strideGymConfirmed!==true)return null;
  const a=d.active,gym=gymName(),assisted=['assistpull','assistdip'].includes(k);
  const rows=value=>Array.isArray(value)?value:[];
- const moved=h=>strideTechniqueWasSubstituted({...h,resumeEvents:rows(h.resumeEvents),skipEvents:rows(h.skipEvents)});
+ const moved=h=>rows(h.resumeEvents).some(z=>z&&z.fromGym!==z.toGym)||
+   rows(h.skipEvents).some(z=>z&&(z.k===k||z.replacement===k)&&(
+    z.replacement&&z.replacement!==z.k||
+    ['replacement','venue_adaptation','not_found','absent','still_occupied'].includes(z.reason)
+   ));
  if(a&&(a.programId!==p.id||a.gym!==gym||a.once||a.supplemental||a.isSharedWorkout||
        !Array.isArray(a.originalPlan)||!a.originalPlan.includes(k)||moved(a)))return null;
  const topics=new Set(), sourceDays=new Set();
@@ -25,12 +29,12 @@ function strideHistoryProvenance(p,k,dose,now=Date.now()){
      continue;
    }
    if(h.once||h.isSharedWorkout||h.supplemental){topics.add('outside');continue;}
-   if(rows(h.strideBonusOutsideKeys).includes(k)||!Array.isArray(h.originalPlan)||!h.originalPlan.includes(k)){
-     topics.add(Array.isArray(h.originalPlan)?'added':'unknown');continue;
-   }
    if(!h.gym||logs.some(z=>!z.gym)){topics.add('unknown');continue;}
    if(h.gym!==gym||logs.some(z=>z.gym!==gym)){topics.add('other');continue;}
    if(moved(h)){topics.add('substituted');continue;}
+   if(rows(h.strideBonusOutsideKeys).includes(k)||!Array.isArray(h.originalPlan)||!h.originalPlan.includes(k)){
+     topics.add(Array.isArray(h.originalPlan)?'added':'unknown');continue;
+   }
    if(h.partial||h.shortened||h.feedback?.stopReason||strideHistoryHealthSignal(h)||
       rows(h.skipEvents).some(z=>z?.k===k)||rows(h.skips).includes(k)||
       logs.some(z=>z.status==='partial'||z.feel==='pain')){topics.add('partial');continue;}
