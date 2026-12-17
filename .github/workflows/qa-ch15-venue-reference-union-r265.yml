@@ -1,0 +1,23 @@
+name: 'QA CH15 chapitre : changement de salle et repères locaux'
+on:
+  push:
+    branches: [qa/ch15-venue-reference-union-r265]
+    paths: ['.github/workflows/qa-ch15-venue-reference-union-r265.yml']
+permissions:
+  contents: read
+jobs:
+  recipe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [union, pwa, control-three, lower-confirmed, upper-confirmed, home-floor]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch15-venue-reference-union-r265/rebuild.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: bash ops/qa/ch15-venue-reference-union-r265/run.sh
