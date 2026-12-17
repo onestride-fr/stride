@@ -37,7 +37,36 @@ jobs:
           set -o pipefail
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           export NODE_PATH="/tmp/ch17-slot-pw/node_modules"
-          timeout -k 5s 110s node ops/qa/ch17-slot-r265/native.cjs demo2 "$WEEKS" stock "$FOCUS" "$LEVEL" "$STATION" | tee /tmp/ch17-slot-stock.json
+          STAGE=3e04ae9c5a0d9bee89266bf9aff35eede7b9dd64
+          PRECEDENT=7899eda52ce50b4180da84c8d38ca6e0650dc203
+          SLOT=97228692362edec627bafc95d313e4c98c1ab8a3
+          git fetch --no-tags --depth=1 origin "$STAGE" "$PRECEDENT" "$SLOT"
+          test "$(git diff --name-only "$PRECEDENT" "$SLOT")" = demo2/index.html
+          test "$(git rev-parse "$SLOT:demo2/index.html")" = bd1531c0433b7e61fd85cddac5475ebaf0a896b6
+          git show "$STAGE:ops/qa/ch17-unified-r265/stage.sh" > /tmp/ch17-stage.sh
+          bash /tmp/ch17-stage.sh
+          mkdir /tmp/ch17-unified/slot
+          cp -a /tmp/ch17-unified/full/demo2 /tmp/ch17-unified/slot/
+          git diff "$PRECEDENT" "$SLOT" -- demo2/index.html > /tmp/slot.patch
+          patch --dry-run --directory=/tmp/ch17-unified/slot --fuzz=0 --batch --forward -p1 < /tmp/slot.patch
+          patch --directory=/tmp/ch17-unified/slot --fuzz=0 --batch --forward -p1 < /tmp/slot.patch
+          sha256sum /tmp/ch17-unified/slot/demo2/index.html
+          for package in /tmp/ch17-unified/full/demo2 /tmp/ch17-unified/slot/demo2; do
+            for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$package/tests/$s.cjs"; done
+          done
+          bench=ops/qa/ch17-slot-r265/native.cjs
+          timeout -k 5s 110s node "$bench" /tmp/ch17-unified/full/demo2 "$WEEKS" stock "$FOCUS" "$LEVEL" "$STATION" > /tmp/ch17-slot-stock.json
+          timeout -k 5s 110s node "$bench" /tmp/ch17-unified/slot/demo2 "$WEEKS" candidate "$FOCUS" "$LEVEL" "$STATION" --offline > /tmp/ch17-slot-candidate.json
+          node - <<'NODE'
+          const a=require('/tmp/ch17-slot-stock.json'),b=require('/tmp/ch17-slot-candidate.json'), s=require('node:assert/strict');
+          const prescriptions=r=>r.out.map(x=>[x.name,x.plan,x.doseProjection]);
+          s.deepEqual(prescriptions(a),prescriptions(b));
+          s.deepEqual(a.launched,b.launched);
+          const changed=b.out.filter((x,i)=>JSON.stringify(x.target)!==JSON.stringify(a.out[i].target)).map(x=>x.name);
+          s.deepEqual(changed,['gain','fresh-cycle']);
+          s(b.offline.active&&b.offline.worker&&b.offline.refusedAfterCut>0);
+          console.log(JSON.stringify({profile:[b.focus,b.level,b.station],scenarios:a.out.length,modifiedAdvice:changed,plans:'identiques',launched:b.launched,offline:b.offline}));
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
