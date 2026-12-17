@@ -1,0 +1,54 @@
+name: QA CH14 choix explicite de l’expérience et préférence de séries
+on:
+  push:
+    branches: ['qa/ch14-learning-controls-r265']
+    paths: ['ops/qa/ch14-salle-continued-learning-proof-r265/extra-controls.py','.github/workflows/qa-ch14-learning-controls.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: {scenario: [regular, advanced]}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - env:
+          LEVEL: ${{ matrix.scenario }}
+          EPISODE: difficulty
+        run: |
+          set -euo pipefail
+          U=ops/qa/ch14-ch15-salle-union-r265
+          D=ops/qa/ch14-salle-proven-anchors-levels-r265
+          P=ops/qa/ch14-salle-continued-learning-proof-r265
+          bash "$U/build.sh"
+          C=/tmp/ch15-release
+          python3 "$U/back-only.py" "$C/index.html"
+          python3 "$U/cable-only.py" "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = df603688867db8970bd4835ceefdc6e23a49c80c
+          python3 "$D/delta.py" "$C/index.html"
+          A=/tmp/ch14-pre
+          cp -a "$C" "$A"
+          python3 "$P/delta.py" "$C/index.html"
+          git hash-object "$A/index.html" "$C/index.html"
+          sha256sum "$A/index.html" "$C/index.html"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
+          python3 "$P/expand-probe.py" "$D/native.py" /tmp/continued.py
+          python3 "$P/extra-controls.py" /tmp/continued.py
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for root in "$A" "$C"; do .venv/bin/python /tmp/continued.py "$root" pref-controls 4 "$LEVEL" new glutes 4 50 | tee "$root.out"; done
+          python3 - "$A.out" "$C.out" <<'PY'
+          import sys,json
+          def last(path):return [json.loads(x) for x in open(path) if x.startswith('{')][-1]['native']
+          a,b=map(last,sys.argv[1:]); assert len(a)==len(b)==16
+          assert all(row['preference']=='two' for row in a+b)
+          assert a[:8]==b[:8] and a[12:]==b[12:]
+          assert 'press' not in a[13]['technique'] and 'press' not in b[13]['technique']
+          assert any(v[0]=='press' and v[2]=='8–10' for v in b[9]['dose'])
+          print('2 x 16, préférence « deux » conservée et changement volontaire de profil sans réécriture')
+          PY
