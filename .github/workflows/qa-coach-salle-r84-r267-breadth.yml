@@ -1,0 +1,384 @@
+name: QA Coach Salle r84 and r267 breadth
+on:
+  push:
+    branches: [qa/coach-salle-r84-r267-breadth]
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          git clone https://github.com/onestride-fr/onestride-officiel.git release
+          git -C release checkout --detach b44031f754b72bc3fda6f144249f31b7c38908be
+      - name: Préparer le site officiel
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE=c09d7a02c4fd312ed67ed3e0c54ec39e1cf4b6f5
+          OFFICIAL=807ae0648d5354d0847ab6acbc5de8fda3dacfd0
+          git init -q source
+          git -C source remote add origin https://github.com/onestride-fr/stride.git
+          git -C source fetch --no-tags --depth=1 origin "$SOURCE" "$OFFICIAL"
+          git -C source checkout -q --detach "$SOURCE"
+          test "$(git -C source rev-parse "$OFFICIAL:demo2")" = 'fb2fe92c39639e073c6b8fb07b345eb34d1884ca'
+          mkdir snapshot
+          git -C source archive --format=tar "$OFFICIAL" demo2 | tar -xf - -C snapshot
+          python3 release/prepare.py snapshot/demo2 source/ops site
+          printf '%s\n' "$OFFICIAL" > site/BUILD.txt
+          rm -f site/avatars-test.html
+          touch site/.nojekyll
+          test ! -d site/demo2
+          test ! -d site/animation-lab
+          cd site
+          sha256sum --check <<'CHECKSUMS'
+          3db2be9bc59ebec1b1af1d4cf0a67a324c811c23350c2ea90d92a9c6877fd1b5  index.html
+          9aa7a37e75e64f0af51b3eafed6ebaed8f4448cdc4bf23c0498f40d7d8edefc6  sw.js
+          085298cdb19827813d62b27931b2a4a179bf192a8302e31cc64295430d898cf7  manifest.webmanifest
+          CHECKSUMS
+      - name: Activer les comptes OneStride sur le domaine officiel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 release/pilot/prepare.py site
+          python3 release/pilot/shared_home.py site
+          python3 release/pilot/shared_journal.py site
+          gzip -dc release/pilot/session_fixes.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/rest_preview.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/restore_cards.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/workout_lock.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/workout_scale.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/workout_parity.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/rest_top_hold.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/rest_top_approved.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/regular_three.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/onestride_icon.patch.gz | patch --batch --forward -p1 --directory=site
+          gzip -dc release/pilot/regular_recovery.patch.gz | patch --batch --forward -p1 --directory=site
+          install -m 0644 release/pilot/onestride-touch-r1.png site/apple-touch-icon.png
+          install -m 0644 release/pilot/onestride-touch-r1.png site/onestride-touch-r1.png
+          install -m 0644 release/pilot/onestride-192-r1.png site/icon-192.png
+          install -m 0644 release/pilot/onestride-192-r1.png site/onestride-192-r1.png
+          install -m 0644 release/pilot/onestride-512-r1.png site/icon-512.png
+          install -m 0644 release/pilot/onestride-512-r1.png site/onestride-512-r1.png
+          CARD_ART=7c7d6c8927b1a9d5de08840bef3ecc8cd08254a5
+          git -C source fetch --no-tags --depth=1 origin "$CARD_ART"
+          mkdir -p card-art/demo2
+          cp site/stride-home-card-roster.js card-art/demo2/
+          node source/ops/build-stride-home-card-art.cjs source card-art "$CARD_ART"
+          ( cd card-art && echo "b2d01fe7465a68cbaa5b9c151ab0d985ccd69e5763c07e526e9a002f3b2e41f2  home-card-art/v181/manifest.json" | sha256sum --check )
+          test "$(find card-art/home-card-art/v181 -maxdepth 1 -name '*.webp' | wc -l)" -eq 232
+          test ! -e site/home-card-art
+          mv card-art/home-card-art site/
+          cd site
+          sha256sum --check <<'PILOT_CHECKSUMS'
+          77922a8ca08f557c5ab1979324e47f815b604fd6b30b13e287ce80b780d13d90  account-ui.js
+          b22ff09e2c6799b766a359b52db3e1a4b65b12f4884c11faa48c0a8346c89a93  connected-entry.bundle.mjs
+          f46eb4d0fd02a229a3613170ca68b9b7b728ec6726ac03b04127f37c4f8fc8f3  index.html
+          72ab805675027852359a371bb25e1c5179c17e1f38f46fa45ca0f5f899f07f3d  sw.js
+          67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32  onestride-journal-swipe.js
+          bfc0482b22585297085f36c29e0371a21d5d518fb1f3a72c73b615fd9f33daea  CHANGELOG.md
+          2fb14ba10c99a1a31386dcdd15c1d972d4dd088082270348fa86ccf0556fac42  release-history.json
+          3b3e8b11869dd97325372b0072eb819b0040a009074701ec8521c0fec381de1f  release-history.js
+          22e988bfb2127d8584cc829f76868c2c85e138af32fe0989b29f7580b88a00a5  VERSION
+          556c3158e0ea3b7f3d6beb2592b5c65cdd1b9f7b9583f7a2b1c6a193f3362059  BUILD_REVISION
+          27d56043698e1212dd60a1f7f9e67a80a5bcc17ae323080e1bc1972c266a4d6b  stride-session-ui.js
+          e4fd0ed1f1feb0d5f55e9c869f02876e8c5a17ffe546e7254c12810c1b938d3f  stride-session-ui.css
+          7da1ed219ba174357d7c767c760af20cd6d5b93f75173d3af34426569cc41229  manifest.webmanifest
+          73607226576afdc0c2eb3840eb3a3b46040a612cb2288f8b102c7eac3c88f477  apple-touch-icon.png
+          65a5cd67712f8235164796ce88fb71b1eac04c3b81f2f13d6c17717e269fa00e  icon-192.png
+          7f84299a0e781f96b5e6d2588997624f8905eafc87e89f76ec24f4fe93338371  icon-512.png
+          73607226576afdc0c2eb3840eb3a3b46040a612cb2288f8b102c7eac3c88f477  onestride-touch-r1.png
+          65a5cd67712f8235164796ce88fb71b1eac04c3b81f2f13d6c17717e269fa00e  onestride-192-r1.png
+          7f84299a0e781f96b5e6d2588997624f8905eafc87e89f76ec24f4fe93338371  onestride-512-r1.png
+          c020ed6f81c0f42e916ec728e484df2c61a2271a09f89cdb8a89dab086083e2f  avatar-amethyste-v1.js
+          f6e3d631873a4858a38ff8ae08bfce1b660769b76687ebae5dad39ae2f4f3b05  avatar-roster-v1.js
+          bc0768ffc1dbf1b1627e03d3df9c3780b967a6e6b1a80567c26a123b4c21edb6  avatars-validated.js
+          adb6c9e0b7bc7dea11dde111411af4f9dc5e460889603ac8f684ee98913cb645  exercise-mannequins-v7.js
+          0944b0f6058ea6b8aaa140c4139aa4b78af5e7ea7070b231cacd1d9cf9db9dad  stride-coach-stock.js
+          f9f48d2e1327d30a2d36c80bf373cd81a2a27089574d0c2da551c55efe235f4b  stride-gym-reports.js
+          b514363a59bd1e287433101ebc91dfb6399971d07ee35988add543b2b1d0304e  stride-home-card-roster.js
+          e19bfc8d1a191a79ebb7a79b170889160efb7a3440320c1935062f5bf05ec341  stride-home-card.js
+          4ac11a2492773f9e40522a19ed4e5c3706035a1c8a2649b6c8d743dca1bfa80b  stride-muscle-zone-data.js
+          911cbaaa696e31b4d01701207b0d5d18b598125c8c4d352147ef95ba14249074  stride-muscle-zone-display.js
+          709bc4bb84b203ef85d04ef30fb19ba9e7f31e063469589b1828ef24c9b534ad  stride-offline-media.js
+          PILOT_CHECKSUMS
+      - name: Rafraîchir les URL des trois scripts affectés
+        shell: bash
+        run: |
+          python3 - site <<'PY'
+          from pathlib import Path
+          import hashlib, sys
+          root = Path(sys.argv[1])
+          aliases = {
+           'release-history.js': 'release-history.js',
+           'stride-coach-stock.js?v=1.1.2': 'stride-coach-stock.js',
+           'stride-session-ui.js?v=r68-demo-framing': 'stride-session-ui.js',
+          }
+          for file in ('index.html', 'sw.js'):
+           path = root / file
+           text = path.read_text()
+           for old, original in aliases.items():
+            data = (root / original).read_bytes()
+            if not data:
+             raise RuntimeError(f'Empty script: {original}')
+            name = original[:-3] + '.' + hashlib.sha256(data).hexdigest()[:12] + '.js'
+            (root / name).write_bytes(data)
+            closing = chr(34) if file == 'index.html' else chr(39)
+            token = './' + old + closing
+            if text.count(token) != 1:
+             raise RuntimeError(f'Unexpected script reference in {file}: {old}')
+            text = text.replace(token, './' + name + closing)
+           if file == 'sw.js':
+            old = 'stride-officiel-shell-v1.2.14-catalogue-5-accueil-1-officiel-compte-v26'
+            if text.count(old) != 1:
+             raise RuntimeError('Unexpected shell cache key')
+            text = text.replace(old, old + '-restore1')
+           path.write_text(text)
+          PY
+      - name: Intégrer le correctif des statistiques et tester le seuil de trois séances
+        shell: bash
+        run: |
+          set -euo pipefail
+          gzip -dc release/pilot/personal_index.patch.gz | patch --batch --forward -p1 --directory=site
+          node release/pilot/personal-index-test.cjs site
+          cd site
+          sha256sum --check <<'STATS_CHECKSUMS'
+          a61f2411fa85f4f0e1578763ef51538dfa920119b19cb078b0b158f368a84008  index.html
+          8c39106d9d95158ada3feb8deceb258701802b7c905fc09c15f81db0ae61eec0  sw.js
+          091d55b64de2013341ba60beea22ca1392e1c258d68ff2aa2e8f901cf9723d63  VERSION
+          3d4341b573a5f0b1b76f3c37086bc51ef2bab0d143f9605286ff8f63081944d7  BUILD_REVISION
+          e9193d45a4116abf08de3445b46c9143fd90130c27e427f9fcf1f565f212d455  CHANGELOG.md
+          aef1fc1324e8cbaa30e3b95d109414dbea48e68590820223b72268ceb71b8a10  release-history.json
+          STATS_CHECKSUMS
+      - name: Intégrer uniquement les illustrations approuvées (1.2.20 r80)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ART=042497dd514495f59de2bd50de0771a8b049e3da
+          git -C source fetch --no-tags --depth=1 origin "$ART"
+          test "$(git -C source rev-parse "$ART:animation-lab/exercise-images/review.js")" = '46adb67fa58ac1b4bed844263bed90f07331573c'
+          python3 release/pilot/prepare-approved-exercise-art.py site --source-repo source
+          node release/pilot/approved-exercise-art-test.cjs site
+          cd site
+          sha256sum --check <<'ART_CHECKSUMS'
+          1a86bf628970b59559ff7dbb46b8b7c708273b2fd7851ec287cddbf1a8703eaa  index.html
+          734ac92aab5ca31bb1dba2b1aaef13286fca8206b75eecd0c85a466f1fbf4de3  sw.js
+          5bf3b3a21387ef9be48e428492643f087b7388a97fe4121aee6c425bcea9a1ce  VERSION
+          68318def57e607169450d72a20a509bba37f78d9c288751da81ee05f8a919298  BUILD_REVISION
+          3e83c27f0c2e68f1b20f5865ff47289083ef20c99e0663d014069ff79471ceac  stride-official-art-r80.3e83c27f0c2e.js
+          3b73e08123c1f8b9152ec126975e1ccc987be8f555c7a7e8b229dbee8f774cc3  stride-session-ui.3b73e08123c1.js
+          744a4c05a4860394645fe11c6e7397172cc6336cbcf7f4ef171eae4cc423a3f6  stride-offline-media.744a4c05a486.js
+          e6fd445e1274711d482cff58f8609789133415adb336614242e667c319f9192b  exercise-art/approved-r80/manifest.json
+          ART_CHECKSUMS
+      - name: Ajouter uniquement les illustrations approuvées d’Azura (1.2.21 r81)
+        shell: bash
+        run: |
+          set -euo pipefail
+          AZURA=8f3cca0be5144f4168528cf62a0d287afab54470
+          git -C source fetch --no-tags --depth=1 origin "$AZURA"
+          python3 release/pilot/prepare-azura-exercise-art.py site --source-repo source
+          node release/pilot/approved-azura-exercise-art-test.cjs site
+          node release/pilot/personal-index-test.cjs site
+      - name: Autoriser le saut du retour au calme après travail complet (1.2.22 r82)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - site <<'PY'
+          from pathlib import Path
+          import base64, hashlib, json, sys, zlib
+          root = Path(sys.argv[1])
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          delta = json.loads(zlib.decompress(base64.b64decode(
+              'eNrVWWtzo8oR/S/+ep27MDDA3Kp8WMnW27KtF4hbqRQzAwIJEGuE9Ujlv+cMyLLl9Sb5mFStjARMTz9Od5+e/cdN'
+              'a94f3f19cr/oT/uP45s//nHDw2j7Et78ccMjGgidG7ohzTCgkhpMk1ZEeeAQ2zFpRJmjBVEYSJtpoWPrkR5ppiCh'
+              'Exi65YQ3tzdBtAtfIMoyKdMCLqRhW5RLYeiOSTSpO46ls4A5OoscJllADGYKk1vcNGTESSQ0ZgszUqKKYCfisLz5'
+              '488/ya1xe/Ow+utfb/72t3/e3rR738fd+9Fj9/dMXhng2FHEDJuGAXa1bEJkFASUwwDd1IRtWY6mSxISZmuawRgj'
+              'kWNpTApqsSi0pPhggCEINLINIah0hCWpRSIK0TS0A2aGNLKcgIUmE7oV6JToDDYJy7KFEVoRc6JrA3TTulWfm3by'
+              'sO53lofRul/h23A0bc2Caav0py1NZB2ydNOy32sdA5euA68V83YrFcbzSnYXR+6m1d7a4PlExzup9FYr0e2cBFkc'
+              '+91D2u8NUtllukhasZy21kv3sIPc09Klp36vo6s9lvi9t9KYZ2O8P34NvOfVkhxiYTzd/XDnSt5RdtOUQ95otd31'
+              '7yG3W7xKb1At3T3eZZXaT2bzFe/OlV470XtYifKx8N1D6bt6yvPnle/6me+ONSkei1HSWnC8L5zHArqsoUeB/V+5'
+              '1yr3Vqz5jf1H3xvj+37lQyfeXZz6XbyTjwuf0FQcWxu/0X0NXQr58Fj0uxS6jbeQmfsu1eCTWBzNYQOSxf3kJ4BT'
+              'RgNpMMsxdBthC5gd2MQ0eCiocGzOqQxJRKQVOA7VtdBmtsGow0zKGfBvOx/wQSmROteAcKzGcmEA0RyQdqhlRoYZ'
+              'AnphFMrAwrqQ6SGnJjZlBrIhpEZwjQ96a30EeJLL8PB7vMvSK/VN6ggaQEONMJ0IEUY6J4IT4jBDRKY0JUyj0hCG'
+              'RJ5FjukENHQks62QBjxkH9TnjiWkcHTNsgIhuGMHwtZMwplOkZCcw3bN0R2VAYEIJJY7AHcQOToSHXlzrb5hareG'
+              'qb+ZcPsnMR2DkltcTEehPvN1RFwLXFYBdUB6uvHniC453HNDVnOyKwQQ7bfjeOiVwxrJPSA+abU5YUBVpxp277+N'
+              '8vELsqIjs0Ulew/q9yt359twrf0WJvTlaaaxgfFR/j4fJL41ygfp0sPvtcaepvJV9CYFJzTmHbYPkEH+VBRRbz/s'
+              't1vx05GWnMgTridO9HTY27KnfFsFp3rtSfYGhd9d3Cm9Bsdlhn2P0A/vmgz759xo1XYi+yLRjWNB5vlwurHbuTb0'
+              '80W1NNTe5koYE2T5JJ2rDNbefQE7i3C/bTINmR+cdKXTnnc7Fa58OaWFN4OPumk2bHfiqHfYjLLOGllL/Ok9e3I7'
+              'TtS9r86ZHPPewcGaOrue1i08K2Ol59v+z4S98rYoRLbQVJb3uz7WjNNH6BC4y63fZWvZZHXlk4U2cQ8pd+H/+wGd'
+              'us/bAfFT393nw5lTyaxTSnde+wH7FzwRRUgOr/5xVTwal5hm8M3J97Q3G9acdNZBZ7yGDinfdEreBaCPMewavy7d'
+              '8XZOxvDxohp6BwfvxH43rWDPaW5MYtmdb4dTWvqen/K7c4y6bD8wDk7fG8d+tmhBrwL+S1CxtsExdaLv21W//X0F'
+              'v9Sx/oQjVK5F2WCpFQeumcPHnzG0R6Wu1B6f4w/9aoyc45wrndvJ95XC1r/Dr3s8yzzuf5LhIebIH/h2gkoYv+uS'
+              'bIqht8P+dON7/e1whu/eRBeZufIRC1Rq1k5a8C89Sewv7/T7pTdJRxl9lSomNc46exUXf55WqsuIfLHHdbPopjsl'
+              'czndf4npUbejDWscAmsqf+8XRFVhcXK+PS128pF8ug8MS2+8HfZ2L6Pemy+3v5Bdx9Vaes8l8mAn0I2UTo/rFnvb'
+              'M5iWL/UeJ22vsCWMxc6fT1LE+wj/bVQePRrjGJ2q8csXPoKPdR/youcik+hMyBf4tHWV4xNgkW904IB63Bi8QG4J'
+              'fWK+1hHPVrl0zTpfVa4Ab/++tk3Tn/Y+dzmtj3xdkrgANjZPXi23QhesfGOyVVh8mC6zet+03Huzr2vRs4e/3qYK'
+              'vHFL5IM4nMaxwkrjm7c4bLJBBr8pjCGvJypv8slplCGvM6kFd+YeNfO8nhZC68CfHQq7K9iPbpyqWD2rejR8Rh7d'
+              'sXiUMdQSCYx2ynntm6KuV48f6hj2O0gX9rvPjGcLo98ZpxI+Edl4G0AHv02zwD1oKkaotb8Fx/uPNnpLb7BTNn66'
+              'f7Z9UzxeYgB7vYWqZxvkVxFm8y9r26W+ZmBMGXrBnf6DG6hPsGHixSn0KpA/pxpHeP8io1NWI5XzXkcPsJff0SpV'
+              'e0S+afR+k9d+6x+DV4n7ImPGKCtRI/QX+PfIDYH9gfPe4lTXGtIwIuAjbewp2HXf/BrjqK/wY+vlyVU1X+Fjh3ik'
+              'Tf6daowirqgjmZxBtuproMO6E919t5W/UAP3KjeA73yO+i6OwK+r8m2++umZvnvxPP0qVwKS7odv+ZyktUxVowX8'
+              '29jVScDQNqqOwe73XoV+0eSRU7nkGZiCnfAj9Cu+xvd77vy6d77LQZ2oqQgmD0ezb8+Xm6u2dz95lYSOVdldEED4'
+              'qFJ0mTXLMEgYt+fLf1w26p69nyDq3RQcd7Wv772ty1iF6teGl1KwgWxwJkoGYRiUbs+X/1o7BnbG6C0mGMpg1Bc1'
+              '1BroX04De2gAFr1ZDZELS2NRStRxxKwYHA/xMutU6PfVYyI7IXrBkihL3tdwA5hwB5geJq88s+9+TAXq1OCk6grW'
+              'jJfe7O4H2LmvJoXzfchF3ZhEPvKCZ8/WQNNjVefURBCoeoT76M+qN+eqLygvLglw3sj8qAdqh67qyhq6qB4BLHRq'
+              'uz3Uf7+3WKO2QD7uq2lkepkYztPOCBPOBDmr8usALLVeRf5c+0l02bGZKBaqRoC3XK/F+69LMtYFJiP/bpvPXPAV'
+              'xUGmreb+g9pPlEL16+4Bg+wYU0qraPR5t1fFo64P+cOqeedOTV2wW9XgReqRzmbpYUrz6r6PtVe/V0tPTV1pinhu'
+              'zG3br+t51rt7yWjDydpC9XxMhMjNlNU8SKi+mcjZxQ/dc5/P0Fd7i7Mv6r7V5DR68vyaf9Rx525HgwzAc1EqGU1f'
+              'Vv4flMp2qfjCrPZNhfqLfSbw+SRFTTv12w5ire9VXGSu+ruP/p7m4Iqw8fId95kWQDfo25Le5Aj/7oCdwk8kGy52'
+              '4DGT1AOfGhzldW28TKiHN7yAXz5sw3Zqo4eit4KDGg/si/5oou+pZ8WTsUK/Zbk4Fdybov41HO3rNdc8rl57zYFq'
+              'GQ1nnzf9EzX5dJYFvRo+P5wx88whLFfXyvf+uv+Frp/6bLL5BlmviF2OXMI88y4rIAuK+s9HCXjEe79tfr/vU6rf'
+              'MzL4oab1UbZLw9pvVzIVPsDN032Njxyc19CKUdusRhuWBNliLdv0xffS07AHP6gcBl+Hf+rYgDvb0XRT79NUyL3q'
+              'n2/+rYCr/WXGOjbv1XE40t3S+36Z7YZTtc5UutU9R4B7w87Cm6ZylCFngTWRxO/z4geeV/viLE/16HPPRA/GnOfW'
+              '8a/8LC1VXlzNe25ZjLoL8uReOOyFo3ycOZXeiOcJ/DqVCY1le7V7gM2opSd/pl/H7ZN/Lv34C981z7Qmt8CbgIU5'
+              '8khxSfjjgLowyH3vmZ2ff5vli90S3GDYnbyiB3wbZXqBugJ9gdH192/ITS1oU9gNXtmON9wYpx/e+TFefy8eN1Tn'
+              '7kD5svZP7dvs+c3eGrfA0wZ8QM0VG3Ey98O3Xo465ANnilv5yAvEvpLuofwgU+VOKu87myBHjenqNfc82/mtftY7'
+              '6/pmi/ILuMezO/mBDqrVda43Vu/X98FnrZ/s/kpO8+znNWf5uPfbwx17BCdO6vgCZ4ovDWdFbQPmnTW4muKJWh2D'
+              'O9b4Jz/3nulqy5ODNZxpv/Gk3L7JV3k/ydJK9R1gC35BfarrOZ0h59BH1R4MvXOyRSzisA3m8Mv3tnvkAfxdvMem'
+              'wb31NKNvfAk8D1dv/IDZNgcutmECxgFM+2q+bt+/z6/N+cVJcQDpPcTnub05N2iL4jITtA/1+08euCxyBdwOXKLe'
+              '04IOav7/MPNLYHlbXXHA8xytZmHfW16v/2quRj75XrxXTAp+m6l8f3qvuyfgCvUVtRE8lPcWG1Xr67keufpppr5w'
+              'GjVXf8GTaham67auUf22vlogVF8e9pycfH45blUAUw2utVWUbnDaXp7VA7xqBmjGv5LzXxHYqbCa48CXMA2DMvxL'
+              'nJS77cvx93W5za8OBnVigd8GZmgwzoU0LZPrUUik6diRZgemCBwqGR470gotG39Majk8cCTRbRnoHw4GiR1x4ZiM'
+              '2erEj4owwKshJOk8tG2DROpEU+NCF5ptBFitTg0JE3YoZCisT+eaxLkl7P1Y0LRv8e9GHb30exh91VV9cjU+jRXV'
+              'SB6T78nD1DyO1v1jP9m/v4MRRhhob17qAt6nuu2vMX6u76uHxDw+JP2yOWZRn4EabVHuB1S94+63q4uc9uB/98D9'
+              'ygZ8Nv93h+/JRf+O1sSup5Xty8F2uQd4r6Ab2IFFQ4NowjTMyCEBkCxZaAtLhhGnGsDMbGoCqSbjOoAY4KoRzRYR'
+              'kyQ0PkKX27YwIksPddsmliUpw99InZNHXP03j0ODUGfcZKYk3KE6loeYabHIEZr56f+cDGBVHcon+vHxrq+wpI3c'
+              'OlM3KlOVPf/8FzRbGSM='
+          )))
+          allowed = {'BUILD_REVISION', 'CHANGELOG.md', 'VERSION', 'index.html', 'release-history.json', 'sw.js'}
+          assert set(delta) == allowed
+          assert (root / 'VERSION').read_text().strip() == '1.2.21'
+          assert (root / 'BUILD_REVISION').read_text().strip() == 'r81'
+          def snapshot():
+              return {p.relative_to(root).as_posix(): digest(p.read_bytes()) for p in root.rglob('*') if p.is_file()}
+          before = snapshot()
+          assert before['stride-coach-stock.0944b0f6058e.js'] == '0944b0f6058ea6b8aaa140c4139aa4b78af5e7ea7070b231cacd1d9cf9db9dad'
+          manifests = {
+              'approved-r80': (393, 'e6fd445e1274711d482cff58f8609789133415adb336614242e667c319f9192b'),
+              'approved-r81': (99, 'a697bfddd6944f7f1db34801f9b7cc761c5b28dd53506d84223d3753360728f2'),
+          }
+          for pack, (count, manifest_sha) in manifests.items():
+              directory = 'exercise-art/' + pack
+              manifest = directory + '/manifest.json'
+              assert before[manifest] == manifest_sha
+              entries = json.loads((root / manifest).read_text())['files']
+              assert len(entries) == count
+              assert {p.name for p in (root / directory).glob('*.webp')} == set(entries)
+              assert all(before[directory + '/' + name] == sha for name, sha in entries.items())
+          out = {}
+          for rel, patch in delta.items():
+              old = (root / rel).read_bytes()
+              assert digest(old) == patch['before'], rel
+              parts, pos = [], 0
+              for start, end, payload in patch['patches']:
+                  assert 0 <= pos <= start <= end <= len(old), rel
+                  parts.extend((old[pos:start], base64.b64decode(payload)))
+                  pos = end
+              rendered = b''.join((*parts, old[pos:]))
+              assert digest(rendered) == patch['after'], rel
+              out[rel] = rendered
+          assert digest(out['index.html']) == 'b86cdc81066accb87ac7042b91594cbbe790818df73acad5ab8667af8116892f'
+          assert digest(out['sw.js']) == '2b77c3f61e177266d59266fcceffb09dc85ae19b494d2b8512e3e0c17c38c04e'
+          for rel, rendered in out.items():
+              (root / rel).write_bytes(rendered)
+          after = snapshot()
+          assert set(before) == set(after)
+          assert {p for p in before if before[p] != after[p]} == allowed
+          print('OneStride 1.2.22 r82 : six chemins approuvés; Coach et 492 illustrations inchangés.')
+          PY
+      - name: Réorganiser Objectifs sans changer le Coach (1.2.23 r83)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node - site site <<'JS'
+          const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+          const root=process.argv[2],out=process.argv[3];
+          const src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+          assert.equal(crypto.createHash('sha256').update(src).digest('hex'),'b86cdc81066accb87ac7042b91594cbbe790818df73acad5ab8667af8116892f');
+          const helper="function strideOfficialArrangeGoals(dlg){\n const label=id=>dlg.querySelector('#'+id)?.closest('label');\n const section=(title,nodes)=>{\n  const el=document.createElement('section');el.className='stride-off-goal-card';\n  const heading=document.createElement('h3');heading.textContent=title;el.append(heading);\n  for(const node of nodes)if(node)el.append(node);return el;\n };\n const before=dlg.querySelector('button[onclick=\"saveGoals()\"]');\n if(!before||before.parentNode!==dlg)return;\n const free=document.createElement('details');free.open=true;\n free.innerHTML='<summary>Dis ce que tu veux accomplir</summary><p>Par exemple : « Je veux renforcer le haut du corps, deux fois par semaine ». Tu peux aussi choisir directement ci-dessous.</p>';\n for(const id of ['goaltext','aibutton','aistatus']){\n  const node=dlg.querySelector('#'+id);\n  if(id==='goaltext')node.setAttribute('aria-label','Ton objectif avec tes mots');\n  if(id==='aibutton')node.textContent='Proposer mes objectifs';\n  free.append(node);\n }\n const priority=label('focus'),also=label('secondaryPicker'),chips=dlg.querySelector('#secondary');\n priority.firstChild.replaceWith('Ta priorité');\n also.firstChild.replaceWith('Ce que tu veux aussi travailler');\n const training=label('level');training.firstChild.replaceWith('Ton expérience actuelle');\n const freq=label('sportfreq'),freqHint=freq.nextElementSibling;\n const event=dlg.querySelector('#eventdate').closest('details');\n const additional=document.createElement('details');additional.innerHTML='<summary>Autres sports ou épreuve (facultatif)</summary>';\n additional.append(label('sports'),label('sportpriority'),freq,freqHint,event);\n const health=dlg.querySelector('fieldset'),healthBox=document.createElement('details');\n healthBox.innerHTML='<summary>Restrictions et sécurité</summary>';\n healthBox.open=(d.coachRestrictions||[]).length>0||(d.movementRestrictions||[]).length>0||d.coachScreen==='review';\n healthBox.append(health);\n const hint=document.createElement('p');hint.textContent='Lieu utilisé : '+strideGymLabel(gymName())+'. Règle la durée et le lieu depuis l’Accueil.';\n const preview=document.createElement('div');preview.className='stride-off-goal-preview';preview.id='strideOfficialWeek';preview.dataset.strideWeekExample='';\n preview.setAttribute('aria-live','polite');\n const weekButton=document.createElement('button');weekButton.type='button';\n weekButton.textContent='Voir l’explication de la semaine type';weekButton.setAttribute('aria-controls',preview.id);\n weekButton.onclick=()=>strideOfficialGoalPreview(dlg,preview);\n dlg.insertBefore(section('1. Ce que tu veux travailler',[free,priority,also,chips]),before);\n dlg.insertBefore(section('2. Ta semaine',[label('preferredfreq'),hint]),before);\n dlg.insertBefore(section('3. Ton point de départ',[training,additional,healthBox]),before);\n dlg.insertBefore(section('Ce que le Coach a compris',[weekButton,preview]),before);\n const top=Array.from(dlg.children).find(el=>el.tagName==='H2');\n const subtitle=top?.nextElementSibling;\n if(subtitle?.tagName==='P')subtitle.textContent='Choisis ce que tu veux travailler. Tu peux consulter un aperçu avant d’enregistrer.';\n const entry=dlg.querySelector('.stride-once-entry');\n if(entry&&top){entry.querySelector('b').textContent='Séance ponctuelle';entry.querySelector('button').textContent='Préparer une séance ponctuelle';subtitle?.after(entry);}\n const clear=()=>{delete dlg.dataset.strideOfficialWeek;preview.replaceChildren();};\n dlg.addEventListener('change',clear);dlg.addEventListener('input',clear);\n new MutationObserver(clear).observe(chips,{childList:true});\n}\nfunction strideOfficialGoalPreview(dlg,preview){\n if(!dlg?.isConnected||!preview?.isConnected)return;\n const value=id=>dlg.querySelector('#'+id).value;\n const prior=d,focus=value('focus'),secondary=[...new Set(secondaryDraft)].filter(k=>k!==focus&&Object.hasOwn(goalNames,k));\n const show=t=>{preview.textContent=t;};\n if(prior.active)return show('Ta séance ouverte reste inchangée. Termine-la pour voir un nouvel aperçu de ton programme.');\n if(prior.program?.trial)return show('Quitte d’abord ton essai pour préparer un autre programme.');\n if(!Object.hasOwn(goalNames,focus)||(strideJunior()&&!strideJuniorGoals.includes(focus)))return show('Choisis une priorité compatible avec ton profil.');\n if(strideGoalRequiresReview(value('goaltext'))||!coachScreenAllows(value('coachscreen')))return show('Aperçu indisponible : vérifie tes restrictions et les indications de sécurité avant de préparer une séance.');\n const fields={focus,secondary,preferredFrequency:Number(value('preferredfreq'))||0,level:value('level'),sports:value('sports'),coachScreen:value('coachscreen'),\n  sportPriority:value('sportpriority'),sportFrequency:Number(value('sportfreq'))||0,eventName:value('eventname').trim().slice(0,80),eventDate:value('eventdate'),\n  coachRestrictions:['lower','upper','core'].filter(k=>dlg.querySelector('#restriction_'+k).checked),\n  movementRestrictions:Object.keys(restrictedPatterns).filter(k=>dlg.querySelector('#movement_'+k)?.checked)};\n const old=prior.program;\n const update=old&&old.completed<old.total&&goalFamily(old.focus)===goalFamily(focus)&&(['glutes','legs'].includes(old.focus)===['glutes','legs'].includes(focus));\n let rows,frequency,minutes,from=0,place='',weeks,checkpoints=[],position='start',sameProgram=false;\n try{\n  // Read only: the real createProgram/saveGoals functions write data. Do not invoke either here.\n  d={...structuredClone(prior),...fields};\n  const rec=recommendProgram();from=update?old.completed:0;\n  frequency=update?old.frequency:rec.frequency;\n  const p={...(update?structuredClone(old):{id:'onestride-goal-preview',weeks:rec.weeks,total:rec.weeks*frequency,completed:0,sessions:[]}),...fields,frequency};\n  p.method=methodFor(p);d.program=p;minutes=strideRouteTarget();place=strideGymLabel(gymName());\n  weeks=Math.ceil(p.total/frequency);\n  const started=update?old.completed:0,startWeek=Math.floor(started/frequency);\n  checkpoints=[['start',startWeek,'Première semaine ou semaine actuelle'],['middle',Math.max(startWeek,Math.floor((weeks-1)/2)),'Milieu du programme'],['last',weeks-1,'Dernière semaine']]\n   .filter((entry,i,all)=>entry[1]>=0&&entry[1]<weeks&&all.findIndex(x=>x[1]===entry[1])===i);\n  const selected=checkpoints.find(entry=>entry[0]===dlg.dataset.strideOfficialWeek)||checkpoints[0];\n  if(!selected)return show('Aucune semaine à venir avec les réglages actuels.');\n  position=selected[0];\n  const compute=week=>Array.from({length:Math.max(0,Math.min(p.total,(week+1)*frequency)-Math.max(started,week*frequency))},(_,j)=>{\n   const spec=strideRouteProgramAt(p,Math.max(started,week*frequency)+j,minutes);\n   const labels={upperA:'Haut du corps',upperB:'Haut du corps',lowerA:'Jambes',lowerB:'Jambes',push:'Poussées · pectoraux, épaules et triceps',pull:'Tirages · dos et biceps',fullA:'Corps entier',fullB:'Corps entier',endurance:'Endurance cardio',combined:'Renforcement et endurance',mobility:'Mobilité douce',recovery:'Récupération active'};\n   const kind=spec?.kind;\n   return {label:labels[kind]||'Séance adaptée',valid:!!spec?.valid&&!!spec.plan?.length,warning:spec?.warnings?.[0],\n    signature:spec?.valid?(spec.plan||[]).map(k=>[k,spec.details?.[k]?.sets,spec.details?.[k]?.reps,spec.details?.[k]?.rest,spec.details?.[k]?.minutes,spec.videoMeta?.[k]?.seconds]):null,\n    items:spec?.valid?(spec.plan||[]).map(k=>({name:E[k]?.[0]||spec.videoMeta?.[k]?.title||'Activité guidée',muscle:muscleFor(k),dose:spec.details?.[k],videoSeconds:spec.videoMeta?.[k]?.seconds,work:!isTimed(k),cardio:k!=='strideCool'&&k!=='strideWarm'&&!!(spec.videoMeta?.[k]?.kind==='cardio'||['gymBike','walkmill','rower','elliptical','airBike','homeBike','homeElliptical','homeTreadmill'].includes(k))})):[]};\n  });\n  from=Math.max(started,selected[1]*frequency);\n  rows=compute(selected[1]);\n  if(position!=='start'){\n   const first=compute(startWeek);\n   sameProgram=rows.length===first.length&&rows.length>0&&rows.every((row,i)=>row.valid&&first[i].valid&&row.label===first[i].label&&JSON.stringify(row.signature)===JSON.stringify(first[i].signature));\n  }\n }catch{return show('Impossible de calculer un aperçu pour l’instant. Aucun changement n’a été enregistré.');}\n finally{d=prior;}\n preview.replaceChildren();\n const put=(tag,value,parent=preview)=>{\n  const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;\n };\n const chosen=goalNames[focus];\n put('p','Ta priorité : '+chosen.charAt(0).toLocaleLowerCase('fr-FR')+chosen.slice(1)+'.').style.marginBottom='.45rem';\n if(update)put('p','Aperçu du programme actuel. Son rythme est conservé.');\n if(checkpoints.length>1){\n  const field=put('label','Semaine à afficher'),select=put('select','',field);\n  select.id='strideOfficialWeekPosition';\n  for(const [key,week,name] of checkpoints){\n   const opt=put('option',name+' · Semaine '+(week+1)+' / '+weeks,select);opt.value=key;\n  }\n  select.value=position;\n  // The dialog also clears stale previews when inputs change. Stop propagation for this display-only selector.\n  select.addEventListener('input',event=>event.stopPropagation());\n  select.addEventListener('change',event=>{\n   event.stopPropagation();dlg.dataset.strideOfficialWeek=select.value;\n   strideOfficialGoalPreview(dlg,preview);preview.querySelector('#strideOfficialWeekPosition')?.focus({preventScroll:true});\n  });\n }\n if(sameProgram)put('p','Même programme que dans la première vue : mêmes exercices, séries, répétitions et temps prévus.');\n if(!rows.length||rows.every(row=>!row.valid)){\n  put('p','Aucune séance complète dans cet aperçu avec les réglages actuels.');\n  const warning=rows.find(row=>row.warning)?.warning;if(warning)put('p',warning);\n  return;\n }\n put('p',position==='start'?'Voici les séances que le Coach actuel propose pour ta priorité et tes créneaux.':'Projection à réglages et historique actuels, sans présumer tes performances futures.');\n put('h3',from%frequency?'Ce qu’il te reste cette semaine':'Ta semaine en un coup d’œil').style.marginBottom='.25rem';\n const time=put('small',rows.length+' '+(rows.length===1?'séance':'séances')+' de '+minutes+' min · '+place);\n time.style.display='block';\n const list=put('ol','');list.setAttribute('aria-label','Séances proposées dans l’ordre');\n list.style.cssText='padding-inline-start:1.75rem;margin:.5rem 0 1rem';\n for(const row of rows){\n  const li=put('li',row.valid?row.label:'Séance à adapter',list);\n  li.style.cssText='padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.1);overflow-wrap:anywhere';\n  if(row.warning&&!row.valid)put('small',row.warning,li);\n  if(row.valid){\n   const more=put('details','',li);put('summary','Voir les exercices proposés',more);\n   const exercises=put('ul','',more);exercises.setAttribute('aria-label','Exercices et prescriptions proposées');\n   const format=(num,unit)=>Number.isFinite(num)&&num>=0?num.toLocaleString('fr-FR',{maximumFractionDigits:2})+' '+unit:'';\n   for(const item of row.items){\n    const exercise=put('li','',exercises);put('b',item.name,exercise);\n    const dose=item.dose||{},fields=[];\n    if(Number.isInteger(dose.sets)&&dose.sets>0)fields.push('Séries : '+dose.sets);\n    if((typeof dose.reps==='number'&&dose.reps>0)||(typeof dose.reps==='string'&&dose.reps.trim()))fields.push('Répétitions : '+dose.reps);\n    if(Number.isFinite(dose.rest)&&(dose.rest>0||Number(dose.sets)>1))fields.push('Repos : '+format(dose.rest,'s'));\n    if(Number.isFinite(item.videoSeconds)&&item.videoSeconds>0)fields.push('Durée : '+format(item.videoSeconds,'s'));\n    else if(Number.isFinite(dose.minutes)&&dose.minutes>0)fields.push((item.work?'Durée estimée : ':'Durée : ')+format(dose.minutes,'min'));\n    if(fields.length){const line=put('small',fields.join(' · '),exercise);line.dataset.strideOfficialWeekDose='';line.style.display='block';}\n   }\n  }\n }\n const evidence=put('section','');evidence.dataset.strideGoalEvidence='';\n put('h3','Ce que chaque objectif change',evidence);\n const valid=rows.filter(row=>row.valid),all=valid.flatMap(row=>row.items),strength=all.some(x=>x.work);\n for(const key of [focus,...secondary]){\n  const muscles=goalMuscles[key]||[];\n  const labels=[...new Set(all.filter(x=>x.work&&muscles.includes(x.muscle)).map(x=>x.name))];\n  const count=valid.filter(row=>row.items.some(x=>x.work&&muscles.includes(x.muscle))).length;\n  let message='Le Coach actuel ne détaille pas l’effet propre de cet objectif dans cet aperçu.';\n  if(muscles.length) message=count?'Travail ciblé proposé sur '+count+' séance'+(count===1?'':'s')+' : '+labels.slice(0,3).join(', ')+'.':'Aucun travail ciblé visible dans les séances proposées.';\n  else if(key==='fat')message=(all.some(x=>x.cardio)?'Une activité cardio est visible dans l’aperçu. ':'')+'La perte de masse grasse ne dépend pas d’une seule séance : l’activité quotidienne et l’alimentation comptent aussi.';\n  else if(key==='strength')message=strength?'Renforcement prévu. L’aperçu ne distingue pas les séries dédiées à la force de celles proposées pour les autres objectifs.':message;\n  else if(['balanced','muscle','maintenance'].includes(key)&&strength)message='Du renforcement est prévu. L’aperçu n’attribue pas chaque exercice à un objectif particulier.';\n  const card=put('div','',evidence);put('b',goalNames[key],card);put('p',message,card);\n }\n put('small','Aperçu avec le Coach actuel et les réglages du jour. Rien ne change avant l’enregistrement ; la récupération, le lieu et la durée peuvent modifier les exercices.');\n}\n";
+          const style='<style>#goaldialog .stride-off-goal-card{display:grid;gap:.65rem;margin:1rem 0;padding:.85rem;border:1px solid rgba(150,160,175,.35);border-radius:1rem}#goaldialog .stride-off-goal-card h3{margin:0}#goaldialog .stride-off-goal-card details > summary{cursor:pointer;padding:.3rem 0}#goaldialog .stride-off-goal-card label{margin:.35rem 0}#goaldialog .stride-off-goal-card #secondary{display:flex;flex-wrap:wrap;gap:.3rem}#goaldialog .stride-off-goal-preview:empty{display:none}#goaldialog .stride-off-goal-preview ol{padding-inline-start:1.5em}#goaldialog .stride-off-goal-preview li+li{margin-block-start:.5em}</style>';
+          const anchor='secondaryDraft=[...(d.secondary||[])];renderSecondary();dlg.showModal()}\nlet localEngine;';
+          assert.equal(src.split(anchor).length,2);
+          const index=src.replace('<meta name="application-version" content="1.2.22">','<meta name="application-version" content="1.2.23">').replace('</head>',style+'\n</head>').replace(anchor,'secondaryDraft=[...(d.secondary||[])];renderSecondary();strideOfficialArrangeGoals(dlg);dlg.showModal()}\n'+helper+'\nlet localEngine;');
+          assert.notEqual(src,index);
+          for(const m of index.matchAll(/<script(?:\s[^>]*?)?>([\s\S]*?)<\/script>/gi)){if(m[0].startsWith('<script type="application'))continue;new Function(m[1]);}
+          const extract=(str,name)=>{const start=str.indexOf('function '+name+'(');assert.ok(start>=0,name);return str.slice(start,str.indexOf('\nfunction ',start+1));};
+          for(const name of ['strideOnceDialog','strideOnceRead','strideGoalRequiresReview','saveGoals','coachPrescription','strideRouteOrdered','recommendProgram']) assert.equal(extract(index,name),extract(src,name),name);
+          const sums={'index.html':'b86cdc81066accb87ac7042b91594cbbe790818df73acad5ab8667af8116892f','sw.js':'2b77c3f61e177266d59266fcceffb09dc85ae19b494d2b8512e3e0c17c38c04e',
+           'VERSION':'552d1b0bcdbecc5cc39f8b9d98564f34edfaefeda6478e91eb54176935bde53a','BUILD_REVISION':'64590abcd3765bdc318420d188619a9819f89d9a2394c4b6b43dfb2fc097c4fe',
+           'CHANGELOG.md':'3c23df73cc5d8c6d562f53755e7a94e5f68a9e49c16a15219981c667c3e6f98f','release-history.json':'27fbc84997b8665cea456ed481be7732fda640bc1c073a17d042b29c7ecdec6a'};
+          const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
+          const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+          for(const [f,h] of Object.entries(sums))assert.equal(digest(read(f)),h,f);
+          const notes=['La page Objectifs est réorganisée et affiche un aperçu de la semaine avec le Coach actuel.',
+           'La séance ponctuelle et le partage OneStride restent disponibles comme avant. Tes programmes, ton historique et les illustrations ne changent pas.'];
+          const json=read('release-history.json').replace('"currentVersion": "1.2.22"','"currentVersion": "1.2.23"').replace('"entries": [','"entries": [\n'+JSON.stringify({version:'1.2.23',displayVersion:'1.2.23',summary:notes},null,2).split('\n').map(l=>'    '+l).join('\n')+',');
+          assert.deepEqual(JSON.parse(json).entries.slice(1),JSON.parse(read('release-history.json')).entries);
+          const files={'index.html':index,'sw.js':read('sw.js').replace("const C='stride-officiel-shell-v1.2.22-r82-art-cooldown'","const C='stride-officiel-shell-v1.2.23-r83-goals'"),'VERSION':'1.2.23\n','BUILD_REVISION':'r83\n',
+           'CHANGELOG.md':read('CHANGELOG.md').replace('## V1.2.22','## V1.2.23\n'+notes.map(n=>'- '+n).join('\n')+'\n\n## V1.2.22'),'release-history.json':json};
+          fs.mkdirSync(out,{recursive:true});
+          for(const [f,v] of Object.entries(files)){assert.notEqual(sums[f],digest(v),f);fs.writeFileSync(path.join(out,f),v);console.log(digest(v),f);}
+          
+          console.log('PASS byte identity: stock sharing, saving, safety and prescription functions. Candidate HTML only.');
+          JS
+      - name: Intégrer la parité des séances validée (1.2.24 r84)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ( cd site && sha256sum --check <<'R83_CHECKSUMS'
+          9052c160995db1893e4ddd17da03fc895fe5140f3787db5c37c996c877a59c02  BUILD_REVISION
+          9d645ef4f78e6492539fe822721f5c6e5d2e28734e0b02fb4dab270912dd3270  CHANGELOG.md
+          246b82376b3d8d6ec04a7c1866ac13662246ef31a7ff03434752d1aacaf68cc7  VERSION
+          1c992d3f8e0e7d442f35b70ffc38a3bda4aa78267526b1100c5f7a664a6e7923  index.html
+          2ffa71038872406c647437ed0a14746ddce2efbad639edb02e7e2e75fdc26747  release-history.json
+          27d56043698e1212dd60a1f7f9e67a80a5bcc17ae323080e1bc1972c266a4d6b  stride-session-ui.27d56043698e.js
+          3b73e08123c1f8b9152ec126975e1ccc987be8f555c7a7e8b229dbee8f774cc3  stride-session-ui.3b73e08123c1.js
+          7c1ddae78177965b5bf4c17afa94369404146ebe17e798d8a4d5e06442fdb9b8  stride-session-ui.7c1ddae78177.js
+          e4fd0ed1f1feb0d5f55e9c869f02876e8c5a17ffe546e7254c12810c1b938d3f  stride-session-ui.css
+          27d56043698e1212dd60a1f7f9e67a80a5bcc17ae323080e1bc1972c266a4d6b  stride-session-ui.js
+          1a27e0d98fba1cae636cd195f08f7af247e6cc5d47a397f80333d73c343003c9  sw.js
+          R83_CHECKSUMS
+          )
+          ( cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum ) > /tmp/onestride-r83-sums
+          node release/pilot/session-parity-r84.cjs site
+          node release/pilot/session-policy-r84.cjs site
+          ( cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum ) > /tmp/onestride-r84-sums
+          python3 - <<'PY'
+          from pathlib import Path
+          def read(p): return {line[66:]:line[:64] for line in Path(p).read_text().splitlines()}
+          a,b=read('/tmp/onestride-r83-sums'),read('/tmp/onestride-r84-sums')
+          changed={k for k in a.keys()|b.keys() if a.get(k)!=b.get(k)}
+          expected={'./index.html','./sw.js','./VERSION','./BUILD_REVISION','./CHANGELOG.md','./release-history.json','./stride-session-ui.css','./stride-session-ui.r84.js'}
+          assert changed == expected, changed
+          print('PASS: all other files identical, including accounts, sharing, stock coach script and approved artwork')
+          PY
+          node release/pilot/personal-index-test.cjs site
+          node release/pilot/coach-recovery-r84.cjs site
+          node release/pilot/coach-bonus-r84.cjs site
+          npm install --no-save playwright
+          npx playwright install chromium
+          NODE_PATH="$PWD/node_modules" node release/pilot/session-parity-r84-browser.cjs site
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = eef04a8744548fad2f32b116e5619ffc07013ebc
+          python3 ops/build-stride-demo-catalogue.py demo2
+          git -C release rev-parse HEAD
+          sha256sum site/index.html site/sw.js demo2/index.html demo2/sw.js
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          for arm in site demo2; do
+            .venv/bin/python ops/qa/coach-salle-r84-r267-breadth/calculated.py "$arm" >"$arm.json" || { cat "$arm.json"; exit 1; }
+          done
+          python3 ops/qa/coach-salle-r84-r267-breadth/report.py site.json demo2.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plans-and-counts
+          path: |
+            site.json
+            demo2.json
