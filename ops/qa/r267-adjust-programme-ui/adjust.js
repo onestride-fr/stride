@@ -6,7 +6,7 @@ window.openAdjustQA=(p,active,trigger)=>{
  for(let i=4;i<=12;i++)q('select').append(new Option(i+' semaines',i,i===old.weeks,i===old.weeks));
  for(let i=1;i<=7;i++){const l=document.createElement('label');l.innerHTML='<input type="radio" name="frequency" value="'+i+'"'+(i===old.frequency?' checked':'')+'><span>'+i+'</span>';q('.freq').append(l);}
  const render=()=>{
-  const w=+q('select').value,f=+q(':checked').value,week=Math.floor(old.completed/old.frequency)+1;
+  const w=+q('select').value,f=+q('input:checked').value,week=Math.floor(old.completed/old.frequency)+1;
   const pair=(a,b)=>a===b?String(a):a+' → '+b;
   q('.weeks').textContent=pair(old.weeks,w);q('.sessions').textContent=pair(old.frequency,f);
   q('.rest').textContent=old.completed+' / '+old.total+' créneaux parcourus · '+(old.total-old.completed)+' restants actuellement.';
