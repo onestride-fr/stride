@@ -9,6 +9,10 @@ jobs:
   role:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [back, legs, cold]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -30,5 +34,15 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs" "$C"; done
-          .venv/bin/python "$Q/screen.py" "$S" stock /tmp/ch15-role-base
-          .venv/bin/python "$Q/screen.py" "$C" candidate /tmp/ch15-role-candidate
+          if [[ "$STRIDE_ROLE" == cold ]]; then
+            sed -e "s/'glutes','chest','shoulders','strength'/'back','legs','shoulders','strength'/" -e 's/range(4\*c\[2\])/range(6*c[2])/' ops/qa/ch27-variety-measure/native.py > /tmp/role-cold.py
+            sed 's/==4\*n/==6*n/' ops/qa/ch27-variety-measure/compare.py > /tmp/role-compare.py
+            .venv/bin/python /tmp/role-cold.py "$S" stock /tmp/role-base
+            .venv/bin/python /tmp/role-cold.py "$C" candidate /tmp/role-candidate
+            python3 /tmp/role-compare.py /tmp/role-base /tmp/role-candidate
+          else
+            .venv/bin/python "$Q/native.py" "$S" stock /tmp/role-base
+            .venv/bin/python "$Q/native.py" "$C" candidate /tmp/role-candidate
+          fi
+        env:
+          STRIDE_ROLE: ${{ matrix.suite }}
