@@ -98,6 +98,7 @@ def browsercase(page,c,native):
   launched={'slot':i,'visible':visible,'plan':after['plan']}
   print('NATIVE27',arm,c,launched['slot'],launched['plan'],flush=True)
  return {'cfg':c,'rows':rows,'native':launched}
+A='Salle fictive'; B='Salle provisoire fictive'
 rest='button[onclick="strideFinishExerciseRest(d.active)"]'
 def date(page,day):page.clock.set_fixed_time(t0+timedelta(days=day))
 def advance(page,ms):page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
