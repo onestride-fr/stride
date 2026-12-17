@@ -4,6 +4,7 @@ on:
     branches: [qa/ch17-force-alternance-renewal-r265]
     paths:
       - '.github/workflows/qa-ch17-force-alternance-renewal.yml'
+      - 'ops/qa/ch17-force-alternance-renewal-r265/native.cjs'
 permissions:
   contents: read
 jobs:
