@@ -45,5 +45,9 @@ jobs:
             return [{k:x[k] for k in ('cycle','session','kind','plan','dose','ledger')} for row in open(name) if 'ledger' in (x:=json.loads(row))]
           a,b=rows('stock.log'),rows('candidate.log')
           assert len(a)==len(b)==24 and a==b
+          def inputs(name):
+            return [x for row in open(name) if 'first_venue_prefill' in (x:=json.loads(row))]
+          assert inputs('stock.log') and inputs('stock.log')==inputs('candidate.log')
+          print('EXISTING_VENUE_INPUTS',inputs('stock.log'))
           print('AB_COMPARISON',len(a),'closed sessions, identical plans, dose and actual logs')
           PY
