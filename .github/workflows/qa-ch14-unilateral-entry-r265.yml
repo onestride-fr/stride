@@ -1,0 +1,39 @@
+name: QA CH14 unilateral count preview
+on:
+  push:
+    branches: [coach/qa-ch14-unilateral-entry-r265]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 5
+      - run: |
+          set -euo pipefail
+          P="$PWD/demo2/tests/experiments/ch14-unilateral-entry"
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse 7d0d87b8dcb5b37e748d6acfd883f3b2adc00dc7:demo2/index.html)"
+          test "$(git diff --name-only e6a379c4593c5d20365b9171e067dd21e4151b86 7d0d87b8dcb5b37e748d6acfd883f3b2adc00dc7)" = demo2/index.html
+          sha256sum demo2/index.html
+          tmp=$(mktemp -d)
+          cp -a demo2 "$tmp/stock"
+          cp -a demo2 "$tmp/candidate"
+          git show e6a379c4593c5d20365b9171e067dd21e4151b86:demo2/index.html > "$tmp/stock/index.html"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for suite in coach-recovery-pass coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$suite.cjs" "$tmp/candidate"; done
+          for variant in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$variant"
+            .venv/bin/python "$P/native.py" "$tmp/$variant" "$variant" | tee "$tmp/$variant.out"
+          done
+          python3 - "$tmp/stock.out" "$tmp/candidate.out" <<'PY'
+          import sys,json
+          def data(p):return json.loads(next(l.split('CH14_GUIDANCE ',1)[1] for l in open(p) if l.startswith('CH14_GUIDANCE ')))
+          a,b=map(data,sys.argv[1:])
+          assert a==b
+          print('PRESCRIPTION_IDENTICAL',len(a),'; UI preview checks and single-counter storage verified')
+          PY
