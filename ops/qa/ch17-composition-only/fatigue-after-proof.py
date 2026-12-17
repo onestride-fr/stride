@@ -24,7 +24,7 @@ change("function strideCycleWorkTarget({attempts,key,dose,gym,program,now,phase,
      h.gym!==gym||(h.originalGym!==undefined&&h.originalGym!==gym)||
      h.resumeEvents!==undefined&&(!Array.isArray(h.resumeEvents)||h.resumeEvents.some(e=>e?.fromGym!==gym||e?.toGym!==gym))||
      !Array.isArray(h.originalPlan)||h.originalPlan.filter(z=>z===k).length!==1||
-     h.strideRestInserted?.includes(k)||!Array.isArray(h.logs)||h.logs.some(z=>z?.k===k))return false;
+     h.strideRestInserted!=null&&(!Array.isArray(h.strideRestInserted)||h.strideRestInserted.includes(k))||!Array.isArray(h.logs)||h.logs.some(z=>z?.k===k))return false;
   const prior=h.originalPrescription?.[k];
   return prior?.sets===dose.sets&&prior.reps===dose.reps&&prior.rest===dose.rest&&
     h.logs.some(z=>z?.gym===gym&&z.status==='complete'&&(z.reps>0||z.durationSeconds>0));
