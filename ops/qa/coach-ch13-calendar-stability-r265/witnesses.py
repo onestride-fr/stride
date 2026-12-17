@@ -205,6 +205,20 @@ with sync_playwright() as p:
   if os.environ.get('EXPECT_UPDATE')=='yes':
    assert after['profileFrequency']==before['profileFrequency'] and after['profileDays']==before['profileDays']
    assert next_scope=='new' and any('ne changent pas ce programme' in t for t in current_preview['message']),current_preview
+  if variant=='started54':
+   page.evaluate("show('journey')")
+   page.locator('button[onclick="strideUpcomingSession()"]').click()
+   proposal=page.locator('#strideUpcomingSession[open]')
+   skip=proposal.get_by_role('button',name='Passer cette récupération')
+   if skip.count():
+    skip.click()
+    page.wait_for_function('n=>d.program.completed===n',arg=after['done']+1)
+    assert program()['history']==after['history']
+   else:proposal.evaluate('(x)=>x.close()')
+   expected=page.evaluate('sessionKind(d.program,d.program.completed)')
+   launch()
+   assert page.evaluate('d.active.programId')==after['id'] and page.evaluate('d.active.sessionKind')==expected and page.evaluate('d.active.mins')==55
+   print(json.dumps({'scenario':variant,'nextRoleAfterUpdate':expected,'nativeNextBudget':55,'historyKept':True}),flush=True)
  elif variant.startswith('ambiguous'):
   assert next_scope=='current' and after['days']==before['days'] and after['frequency']==before['frequency'] and after['duration']==55
   print(json.dumps({'scenario':variant,'ambiguousNoCalendarWrite':True,'durationOnly':True}),flush=True)

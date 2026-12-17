@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenarios: ['new34 started34 new33 started33', 'new45 started45 started43', 'new53 started53 started35']
+        scenarios: ['new43 new54 started54', 'archives54 ppl35 ambiguous34']
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
