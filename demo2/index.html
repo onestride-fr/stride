@@ -4760,6 +4760,43 @@ if(kind==='lowerB'&&p.frequency===4&&['muscle','balanced'].includes(p.focus)&&p.
  const variation=strideLyingCurlComplement(p,strideLowerRows,pool,allocateStrideLower,now,mins);
  if(variation){strideAutoLyingCurl=true;strideLowerRows=variation;warnings.push("Après le leg curl assis de la première séance jambes, le leg curl allongé travaille les ischio-jambiers dans une autre position. Le hip thrust et la presse à cuisses restent tes repères ; ne reprends pas la charge d’une autre machine.");}
  }
+// A distinct hip-hinge exposure on the second lower-body day. Preserve
+// both compound repères and the ordinary allocator; this is not an accessory
+// support swap and does not add a seventh exercise or another set.
+if(kind==='lowerB'&&p?.id&&p.id===d.program?.id&&!d.active&&!p.onceKind&&!p.trial&&!p.closed&&
+   !strideAtHome()&&!strideJunior()&&strideAge()>=18&&d.strideGymConfirmed&&
+   !gyms[gymName()]?.archived&&(!p.gym||p.gym===gymName())&&p.frequency===3&&
+   ['glutes','legs'].includes(p.focus)&&['regular','advanced'].includes(d.level)&&
+   d.strideResistanceExperience==='familiar'&&!strength&&!intro&&!strideProgramLayout(p)&&
+   mins>=45&&mins<=65&&!p.stridePendingLayout&&!(p.secondary||[]).some(g=>['sport','endurance','mobility'].includes(g))&&
+   !opts.forceCheck&&!opts.curlShadow&&!opts.chooseTraining&&!tired&&!ext.hard&&!ext.muscles.size&&
+   factor===1&&ready.factor===1&&event.stage==='none'&&!hardFatigue(now)&&
+   !strideRecentHealthSignal(now)&&coachScreenAllows(d.coachScreen)&&
+   !d.coachRestrictions?.length&&!d.movementRestrictions?.length&&!d.painExcluded?.length){
+ const dayOfWeek=p.completed%p.frequency,venue=gymName(),role='kbdead';
+ const relevant=(d.history||[]).filter(h=>h?.programId===p.id&&!h.once&&!h.supplemental&&!h.isSharedWorkout&&
+  Number.isInteger(h.sessionNumber)&&h.sessionNumber>0&&(h.sessionNumber-1)%p.frequency===dayOfWeek);
+ const continuing=relevant.length>0&&relevant.every(h=>h.sessionNumber<=p.completed&&h.gym===venue&&
+  (!h.originalGym||h.originalGym===venue)&&h.closureKind==='finished'&&!h.partial&&!h.shortened&&
+  !h.feedback?.stopReason&&!strideHistoryHealthSignal(h)&&h.originalPlan?.includes(role)&&!h.originalPlan.includes('legext')&&
+  h.logs?.some(z=>z?.k===role&&z.gym===venue&&strideSeriesLogged(z)&&z.feel!=='pain'));
+ const adding=relevant.length===0&&p.completed<p.frequency;
+ const old=strideLowerRows.find((r,i)=>i>0&&r.k==='legext'&&!r.strideForceRole&&!r.techniqueGuidance&&!r.techniqueHandoff);
+ const stationsAreConfirmed=strideLowerRows.some(r=>movementPatterns[r.k]==='squat'&&exercisePresent(r.k))&&
+  strideLowerRows.some(r=>movementPatterns[r.k]==='hipExt'&&exercisePresent(r.k));
+ if((continuing||adding)&&old&&pool.includes(old.k)&&stationsAreConfirmed&&exercisePresent(role)&&safeAvailable(role)&&
+    !!strideMannequinEntry(role)?.images?.length&&
+    ![...pool,...strideLowerRows.map(r=>r.k)].some(k=>movementPatterns[k]==='hinge')){
+  const alternative=allocateStrideLower(pool.map(k=>k===old.k?role:k));
+  const next=alternative.find(r=>r.k===role);
+  if(next&&next.sets===old.sets&&!next.strideForceRole&&!next.techniqueIntro&&!next.techniqueHandoff&&
+      alternative.length===strideLowerRows.length&&strideLowerRows.every((r,i)=>
+       r===old?alternative[i]===next:JSON.stringify(r)===JSON.stringify(alternative[i]))){
+   strideLowerRows=alternative;
+   warnings.push('Deuxième séance jambes : le soulevé de terre à la kettlebell ajoute une flexion de hanche. La presse et le hip thrust restent tes repères. Commence avec une charge adaptée à ce mouvement.');
+  }
+ }
+}
 const strideLowerReference=strideLowerComplementScope(p,kind,now,opts,factor,tired,ext,ready,event);
 if(strideLowerReference){
  const complement=strideHypertrophyLowerComplement.chooseComplement({history:d.history,programId:p.id,sessionNumber:strideLowerReference,venue:gymName(),now,
