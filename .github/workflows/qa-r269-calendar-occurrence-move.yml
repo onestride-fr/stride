@@ -1,0 +1,36 @@
+name: QA r269 calendrier par occurrence sans écriture
+on:
+  push:
+    branches: [qa/r269-calendar-occurrence-move-contract]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/r269-calendar-occurrence-move
+          persist-credentials: false
+      - run: |
+          set -eux
+          test "$(cat demo2/BUILD_REVISION)" = r269
+          test "$(git hash-object demo2/index.html)" = 75d914d4ab12dc503aa6dae0ebdcd792a6e6aab8
+          cd ops/qa/r269-calendar-occurrence-move
+          node --check contract.js
+          node --check rehearsal.js
+          node contract.test.cjs
+          python3 -m py_compile native.py
+          cd ../../..
+          python3 -m venv .venv
+          .venv/bin/pip install playwright==1.51.0
+          .venv/bin/python ops/qa/r269-calendar-occurrence-move/native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r269-calendar-move-qa
+          path: /tmp/qa-dnd-*.png
