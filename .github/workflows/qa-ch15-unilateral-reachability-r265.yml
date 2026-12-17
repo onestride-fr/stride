@@ -1,7 +1,7 @@
 name: QA CH15 next coverage diagnosis, active unilateral cable row
 on:
   push:
-    branches: [qa/ch15-unilateral-reachability-r265]
+    branches: [coach/salle-ch15-unilateral-complement-r265]
 permissions:
   contents: read
 jobs:
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [unilateral-all, unilateral-only, unilateral-short, unilateral-four]
+        case: [unilateral-all, unilateral-only, unilateral-short, unilateral-four, unilateral-handle-presumed, unilateral-restricted, unilateral-old]
     runs-on: ubuntu-24.04
     timeout-minutes: 7
     steps:
@@ -20,8 +20,22 @@ jobs:
           CASE: ${{ matrix.case }}
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          git fetch --no-tags --depth=1 origin aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          mkdir -p /tmp/stock
+          git archive aa755d1f867e1552e5397082cbdd9b6f91a4ae11 demo2 | tar -xf - -C /tmp/stock
+          git hash-object demo2/index.html
+          sha256sum demo2/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/ch15-lower-compose-r265/unilateral.py demo2 "$CASE" 2
+          P=.venv/bin/python
+          W=2
+          case "$CASE" in unilateral-all|unilateral-four) W=0;; esac
+          "$P" ops/qa/ch15-unilateral-reachability-r265/unilateral.py /tmp/stock/demo2 "$CASE" "$W" | tee /tmp/u-before.jsonl
+          if test "$CASE" = unilateral-old; then
+           STRIDE_CH15_NEXT_ROOT=demo2 "$P" ops/qa/ch15-unilateral-reachability-r265/unilateral.py /tmp/stock/demo2 "$CASE" "$W" | tee /tmp/u-after.jsonl
+          else
+           "$P" ops/qa/ch15-unilateral-reachability-r265/unilateral.py demo2 "$CASE" "$W" | tee /tmp/u-after.jsonl
+          fi
+          python3 ops/qa/ch15-unilateral-reachability-r265/compare.py "$CASE"
