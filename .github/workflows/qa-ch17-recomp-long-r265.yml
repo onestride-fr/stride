@@ -1,0 +1,61 @@
+name: Coach 17 · recomposition sur deux cycles natifs · QA
+on:
+  push:
+    branches: [qa/ch17-recomposition-trajectories-r265]
+    paths:
+      - '.github/workflows/qa-ch17-recomp-long-r265.yml'
+      - 'ops/qa/ch17-long-closures-r265/longitudinal.py'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {focus: fat, secondary: chest, level: regular, station: press, weeks: 4}
+          - {focus: fat, secondary: glutes, level: advanced, station: hip, weeks: 6}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          FOCUS: ${{ matrix.focus }}
+          LEVEL: ${{ matrix.level }}
+          STATION: ${{ matrix.station }}
+          SECONDARY: ${{ matrix.secondary }}
+          WEEKS: ${{ matrix.weeks }}
+        run: |
+          set -euo pipefail
+          bash ops/qa/ch17-adaptive-cycle-r265/stage.sh
+          cp -a /tmp/ch17-unified/final/demo2 /tmp/ch17-recomp-candidate
+          python3 ops/qa/ch17-composition-only/recomposition.py /tmp/ch17-recomp-candidate/index.html
+          python3 -m venv /tmp/ch17-slot-long-pw
+          /tmp/ch17-slot-long-pw/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          bench=ops/qa/ch17-long-closures-r265/longitudinal.py
+          EXPECT_ADVICE=no /tmp/ch17-slot-long-pw/bin/python -u "$bench" /tmp/ch17-unified/final/demo2 "$FOCUS" 0 "$WEEKS" "$STATION" switch "$LEVEL" | tee /tmp/ch17-slot-long-stock.jsonl
+          EXPECT_ADVICE=yes /tmp/ch17-slot-long-pw/bin/python -u "$bench" /tmp/ch17-recomp-candidate "$FOCUS" 1 "$WEEKS" "$STATION" switch "$LEVEL" | tee /tmp/ch17-slot-long-candidate.jsonl
+          python3 - <<'PY'
+          import json,os
+          def read(path):
+              return [json.loads(l) for l in open(path) if l.startswith('{')]
+          a,b=(read('/tmp/ch17-slot-long-'+p+'.jsonl') for p in ('stock','candidate'))
+          rows=lambda s:[r for r in s if 'plan' in r]
+          before,after=map(rows,(a,b))
+          n=int(os.environ['WEEKS'])*6
+          assert len(before)==len(after)==n
+          props=('cycle','session','kind','plan','dose','sets','ledger')
+          for x,y in zip(before,after):
+              assert all(x[k]==y[k] for k in props),(x,y)
+          counts=lambda z:next(r['numbered_targets'] for r in z if 'numbered_targets' in r)
+          assert counts(a)==[0,0] and any(counts(b)),(counts(a),counts(b))
+          print(json.dumps(dict(profile=os.environ['FOCUS'],level=os.environ['LEVEL'],key=os.environ['STATION'],closuresPerArm=n,matchedDosesAndJournal=n,adviceByCycle=[counts(a),counts(b)])))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch17-slot-cycles-${{ matrix.station }}
+          path: /tmp/ch17-slot-long-*.jsonl
