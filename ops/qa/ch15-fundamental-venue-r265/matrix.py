@@ -84,7 +84,7 @@ with sync_playwright() as p:
    if(variant==='venue-home')d.strideHomeGear={items:['mat','kettlebell','box'],custom:[]};
    const present=[...gyms[gym].present];
    const omit = ['venue-leg-presumed','venue-leg-belt','venue-leg-local'].includes(variant)?[]:variant==='venue-knee'||variant==='venue-sparse'||variant==='venue-knee-restricted'?['leg']:variant==='venue-upper'?['press','incline']:variant==='venue-pull'?['row','lat']:[];
-   gyms['Salle provisoire']={present:present.filter(k=>!omit.includes(k)&&!(variant==='venue-leg-presumed'&&k==='leg')),absent:[...omit]};
+   gyms['Salle provisoire']={present:present.filter(k=>!omit.includes(k)&&!(['venue-leg-presumed','venue-leg-belt','venue-leg-local'].includes(variant)&&k==='leg')),absent:[...omit]};
    const venue=gyms['Salle provisoire'];
    if(variant==='venue-upper')venue.present.push('eq_bench','eq_dumbbells','dbpress');
    if(variant==='venue-pull')venue.present.push('eq_lowpulley','eq_highpulley','eq_handle','eq_straightbar','cablelatbar','cableone');
