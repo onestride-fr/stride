@@ -1,0 +1,24 @@
+name: QA CH15 livraison composée et empreintes exactes
+on:
+  push:
+    branches: [qa/ch15-release-index-r265]
+    paths: ['.github/workflows/qa-ch15-release-index-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [union, pulley-push, pulley-push-two, pulley-push-equipment-lost, pulley-push-pain, vertical-practiced, vertical-short, vertical-incomplete, posterior-sparse-cap, posterior-sparse-cap-pont, posterior-gap-pain, posterior-gap-presumed, posterior-gap-partial, pull-vertical-cable, pull-five, pull-six, home-floor, short-two, pwa]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch15-release-index-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: bash ops/qa/ch15-release-index-r265/run.sh
