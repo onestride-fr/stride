@@ -1,0 +1,41 @@
+name: Coach 17 · end-of-cycle plateau evidence · QA
+on:
+  push:
+    branches: [qa/ch17-cycle-reviewed-plateau-r265]
+    paths:
+      - '.github/workflows/qa-ch17-cycle-plateau-r265.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {focus: strength, secondary: '', level: advanced, station: press, weeks: 8}
+          - {focus: glutes, secondary: '', level: advanced, station: hip, weeks: 12}
+          - {focus: fat, secondary: chest, level: regular, station: press, weeks: 8}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          FOCUS: ${{ matrix.focus }}
+          LEVEL: ${{ matrix.level }}
+          STATION: ${{ matrix.station }}
+          SECONDARY: ${{ matrix.secondary }}
+          WEEKS: ${{ matrix.weeks }}
+        run: |
+          set -euo pipefail
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          npm install --prefix /tmp/ch17-plateau-pw playwright@1.53.0 --ignore-scripts
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export NODE_PATH="/tmp/ch17-plateau-pw/node_modules"
+          timeout -k 5s 110s node ops/qa/ch17-cycle-reviewed-plateau-r265/native.cjs /tmp/ch17-compose-q/joint "$FOCUS" "$SECONDARY" "$STATION" "$WEEKS" "$LEVEL" baseline | tee /tmp/ch17-plateau-before.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plateau-${{ matrix.focus }}
+          path: /tmp/ch17-plateau-*.json
