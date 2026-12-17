@@ -189,9 +189,9 @@ jobs:
            page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
           
           def backup_dlg(page):
-           page.locator('nav [data-route="home"]').click()
            old=page.locator('#healthbackup[open]')
            if old.count():return old
+           page.locator('nav [data-route="home"]').click()
            page.locator('button[onclick="routeMenu()"]').click()
            page.get_by_role('button',name='Sauvegarde et restauration',exact=True).click()
            dlg=page.locator('#healthbackup[open]');dlg.wait_for();return dlg
@@ -296,12 +296,21 @@ jobs:
             assert renewed['data']['history'][0]['feedback']['note']=='Marqueur QA format ancien'
             downloadEvents=[]
             page.on('download',lambda dl:downloadEvents.append(dl.suggested_filename))
+            page.wait_for_timeout(600)
             origUrls=page.evaluate('qaFault.downloads')
             dlg.get_by_role('button',name='Exporter le profil actif',exact=True).dblclick()
             page.wait_for_timeout(250)
             duplicate={'handoffRequests':page.evaluate('qaFault.downloads')-origUrls,'nativeDownloads':len(downloadEvents)}
             assert disk(page)==raw
-            print(json.dumps({'doubleClick':duplicate,'quota':quota,'storageProtection':protection,'exportMessages':exp,'uncaughtExport':captured,'cancelNoWrite':True,'exactDurability':True,'neighborUntouched':True,'legacyReplayedNoDuplicate':True,'nativeDownloadVerified':True,'notes':notes},ensure_ascii=False),flush=True)
+            print('EXPORT_OBSERVED',exp,captured,duplicate,flush=True)
+            stable=json.loads(raw)
+            read_file(page,dlg,all_valid)
+            assert page.evaluate('Object.keys(profiles.items).length')==4
+            after=disk(page)
+            assert all(json.loads(after)['items'][k]==row for k,row in stable['items'].items())
+            page.reload(wait_until='domcontentloaded')
+            assert disk(page)==after and page.evaluate('d.history.length')==1
+            print(json.dumps({'multiRetryCreatesOnlyCopies':True,'doubleClick':duplicate,'quota':quota,'storageProtection':protection,'exportMessages':exp,'uncaughtExport':captured,'cancelNoWrite':True,'exactDurability':True,'neighborUntouched':True,'legacyReplayedNoDuplicate':True,'nativeDownloadVerified':True,'notes':notes},ensure_ascii=False),flush=True)
           finally:srv.shutdown()
           PY
           .venv/bin/python -u /tmp/r265-local-backups.py "$PWD/demo2"
