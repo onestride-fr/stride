@@ -1,0 +1,66 @@
+name: Coach 17 · deux cycles natifs par série · QA
+on:
+  push:
+    branches: [qa/ch17-slot-advice-hypertrophy-r265]
+    paths:
+      - '.github/workflows/qa-ch17-slot-long-r265.yml'
+      - 'ops/qa/ch17-slot-r265/longitudinal.py'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {focus: chest, level: regular, station: press}
+          - {focus: glutes, level: advanced, station: hip}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          FOCUS: ${{ matrix.focus }}
+          LEVEL: ${{ matrix.level }}
+          STATION: ${{ matrix.station }}
+        run: |
+          set -euo pipefail
+          STAGE=3e04ae9c5a0d9bee89266bf9aff35eede7b9dd64
+          PRECEDENT=7899eda52ce50b4180da84c8d38ca6e0650dc203
+          SLOT=97228692362edec627bafc95d313e4c98c1ab8a3
+          git fetch --no-tags --depth=1 origin "$STAGE" "$PRECEDENT" "$SLOT"
+          git show "$STAGE:ops/qa/ch17-unified-r265/stage.sh" > /tmp/ch17-stage.sh
+          bash /tmp/ch17-stage.sh
+          mkdir /tmp/ch17-unified/slot
+          cp -a /tmp/ch17-unified/full/demo2 /tmp/ch17-unified/slot/
+          git diff "$PRECEDENT" "$SLOT" -- demo2/index.html > /tmp/slot.patch
+          patch --directory=/tmp/ch17-unified/slot --fuzz=0 --batch --forward -p1 < /tmp/slot.patch
+          sha256sum /tmp/ch17-unified/slot/demo2/index.html
+          python3 -m venv /tmp/ch17-slot-long-pw
+          /tmp/ch17-slot-long-pw/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          bench=ops/qa/ch17-slot-r265/longitudinal.py
+          /tmp/ch17-slot-long-pw/bin/python -u "$bench" /tmp/ch17-unified/full/demo2 "$FOCUS" 0 4 "$STATION" switch "$LEVEL" | tee /tmp/ch17-slot-long-stock.jsonl
+          /tmp/ch17-slot-long-pw/bin/python -u "$bench" /tmp/ch17-unified/slot/demo2 "$FOCUS" 1 4 "$STATION" switch "$LEVEL" | tee /tmp/ch17-slot-long-candidate.jsonl
+          python3 - <<'PY'
+          import json,os
+          def read(path):
+              return [json.loads(l) for l in open(path) if l.startswith('{')]
+          a,b=(read('/tmp/ch17-slot-long-'+p+'.jsonl') for p in ('stock','candidate'))
+          rows=lambda s:[r for r in s if 'plan' in r]
+          before,after=map(rows,(a,b))
+          assert len(before)==len(after)==24
+          props=('cycle','session','kind','plan','dose','sets','ledger')
+          for x,y in zip(before,after):
+              assert all(x[k]==y[k] for k in props),(x,y)
+          counts=lambda z:next(r['numbered_targets'] for r in z if 'numbered_targets' in r)
+          assert counts(a)==[0,0] and all(counts(b)),(counts(a),counts(b))
+          print(json.dumps(dict(profile=os.environ['FOCUS'],level=os.environ['LEVEL'],key=os.environ['STATION'],closuresPerArm=24,matchedDosesAndJournal=24,adviceByCycle=[counts(a),counts(b)])))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch17-slot-cycles-${{ matrix.station }}
+          path: /tmp/ch17-slot-long-*.jsonl
