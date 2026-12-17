@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +38,8 @@ jobs:
           sha256sum "$QA"/*.html
           cd "$QA"
           npm install --no-audit --no-fund --save-exact playwright@1.58.2
-          npx playwright install chromium
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          test -x "$STRIDE_CHROMIUM"
           cat > native.cjs <<'EOF'
           const assert = require('node:assert/strict');
           const fs = require('node:fs');
@@ -75,7 +76,7 @@ jobs:
            await new Promise(r=>server.listen(0,'127.0.0.1',r));
            const origin='http://127.0.0.1:'+server.address().port;
            const launch=origin+scope;
-           const browser=await chromium.launch({args:['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost']});
+           const browser=await chromium.launch({executablePath:process.env.STRIDE_CHROMIUM,args:['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost']});
            try{
             const c=await browser.newContext();
             await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
