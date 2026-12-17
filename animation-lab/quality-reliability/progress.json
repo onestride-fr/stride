@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17T00:35:00Z",
+  "date": "2026-12-17T18:27:50Z",
   "rows": [
     {
       "id": 1,
@@ -69,10 +69,10 @@
       "live": "Démo 1.0.199 : si le stockage est plein, l’archive reste au Journal. La reprise n’est ouverte qu’après l’enregistrement.",
       "tests": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement. Clôture et rechargement rejoués sur la Démo 1.0.176, sans doublon ni perte de séries. Reprise dans une autre salle, réessai et rechargement vérifiés en Chromium à partir de profils fictifs.",
       "next": "Vérifier davantage de statuts, les séances ponctuelles et partagées ainsi que les filtres.",
-      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "blocker": "Ancien onglet écrivain : l’activité extérieure du Journal et les Réglages ne sont pas admissibles sur la Démo tant qu’une protection compatible n’est pas validée. Ne concerne pas la feuille de route en lecture seule r266.",
       "owner": "José · Qualité et fiabilité",
-      "inProgress": "Réglages et statut partiel sur branche (941b1d0d), en attente de revue GPT.",
-      "validation": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement. Clôture et rechargement rejoués sur la Démo 1.0.176, sans doublon ni perte de séries. Reprise dans une autre salle, réessai et rechargement vérifiés en Chromium à partir de profils fictifs. Candidat : réglages préremplis, aucun enregistrement sans changement, aperçu avant confirmation. Partielle reprise et clôturée sans double crédit ; PWA portrait/paysage (50105591728).",
+      "inProgress": "Réglages et statut partiel (941b1d0d) restent en branche. Activité extérieure depuis le Journal : bloquée en cas de deux onglets écrivains. Une saisie peut disparaître si un ancien onglet en enregistre une autre (50124914577). Export/restauration stock vert (50125977293), sans lever le blocage. Non intégrée.",
+      "validation": "420 séances fictives précédentes conservées ; les séries, la progression et le Journal restent exacts après double validation et rechargement. Clôture et rechargement rejoués sur la Démo 1.0.176, sans doublon ni perte de séries. Reprise dans une autre salle, réessai et rechargement vérifiés en Chromium à partir de profils fictifs. Candidat : réglages préremplis, aucun enregistrement sans changement, aperçu avant confirmation. Partielle reprise et clôturée sans double crédit ; PWA portrait/paysage (50105591728). Témoin distinct : sur l’UX composée, une validation dans un document r265 déjà ouvert a écrasé le rythme confirmé dans le nouveau document (50117043582). Les 11 entrées du Journal et le profil voisin sont restés intacts dans ce cas précis.",
       "demoStatus": "Démo 1.0.199 : si le stockage est plein, l’archive reste au Journal. La reprise n’est ouverte qu’après l’enregistrement.",
       "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
@@ -95,15 +95,15 @@
       "id": 7,
       "title": "Ergonomie générale",
       "percent": null,
-      "built": "Candidat de retour Parcours–Journal et vue Mon programme séparée de Parcours. Aucune refonte intégrée.",
-      "live": "Aucune livraison attribuée à ce chapitre.",
+      "built": "Séparation native de Parcours et Mon programme. Sélecteur de semaine et fiche d’exercice améliorée testés en branches séparées, non intégrées.",
+      "live": "Démo 1.0.213 r266 en ligne : Parcours (prochaine séance et progression) et Mon programme (feuille de route) séparés. Seule cette navigation de consultation est livrée ; pas de migration, pas de changement du moteur Coach.",
       "tests": "Chromium : 4 scénarios UX2, vrai hors ligne en portrait et reprise active en paysage ; données intactes.",
-      "next": "Rejouer les tests sur la composition et mettre à disposition sur la Démo après revue GPT.",
-      "blocker": "Composition et cache de la future Démo non encore validés.",
+      "next": "Revue GPT des suites indépendantes et validation sur appareil physique. L’ancien calendrier reste disponible ; la refonte Objectifs est distincte.",
+      "blocker": "Aucun blocage confirmé pour la consultation seule livrée en r266. Le composé Réglages reste bloqué ; l’activité du Journal est suivie séparément.",
       "owner": "José · Qualité et fiabilité",
-      "inProgress": "Raccordement natif Parcours / Mon programme prêt pour revue GPT ; Objectifs reste le lot suivant.",
-      "validation": "Chromium : 4 scénarios UX2, vrai hors ligne en portrait et reprise active en paysage ; données intactes. Retours UX1 et Réglages/partielle testés séparément ; recette du candidat assemblé à faire. Aucun téléphone physique.",
-      "demoStatus": "Aucune livraison attribuée à ce chapitre.",
+      "inProgress": "Sélecteur de semaine : testé pour revue GPT sur 5aa638f7 (50122303991). Trois séances affichées au lieu de 36 sur le scénario 12 × 3 ; semaine consultée et séance active conservées, aucune écriture à la consultation. Non intégré. Fiche exercice : testée pour revue GPT sur fce7c205. Silhouettes face/dos, mouvement et zoom natifs, vélo et elliptique fixes. Portrait (50125620611) et paysage (50123676852) hors ligne avec médias préchargés ; reprise et Journal intacts, zéro écriture. Non intégrée, pas de téléphone physique.",
+      "validation": "Chromium : 4 scénarios UX2, vrai hors ligne en portrait et reprise active en paysage ; données intactes. Retours UX1 et Réglages/partielle testés séparément ; recette du candidat assemblé à faire. Aucun téléphone physique. Publication r266 contrôlée (50125128027). Sélecteur de semaine : testé pour revue GPT sur 5aa638f7 (50122303991). Trois séances affichées au lieu de 36 sur le scénario 12 × 3 ; semaine consultée et séance active conservées, aucune écriture à la consultation. Non intégré. Fiche exercice : testée pour revue GPT sur fce7c205. Silhouettes face/dos, mouvement et zoom natifs, vélo et elliptique fixes. Portrait (50125620611) et paysage (50123676852) hors ligne avec médias préchargés ; reprise et Journal intacts, zéro écriture. Non intégrée, pas de téléphone physique.",
+      "demoStatus": "Démo 1.0.213 r266 en ligne : Parcours (prochaine séance et progression) et Mon programme (feuille de route) séparés. Seule cette navigation de consultation est livrée ; pas de migration, pas de changement du moteur Coach.",
       "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre."
     },
     {
