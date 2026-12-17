@@ -4048,6 +4048,41 @@ function strideConfirmedChestGymContext(p,now){
   coachScreenAllows(d.coachScreen)&&!(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length&&
   !hardFatigue(now)&&!strideRecentHealthSignal(now)&&readinessState(now).factor===1&&!externalExposure(now).muscles.size;
 }
+// A completed station stays the reference at its own venue. A temporary
+// venue can use a confirmed mechanically comparable station for this slot
+// without changing the stored programme or falling back to a guessed machine.
+function strideTemporaryKneeStation(p,kind,mins,now,opts,baseline,pool,allocate){
+ if(!['lowerA','lowerB'].includes(kind)||p.frequency!==4||!['balanced','muscle'].includes(p.focus)||
+    (p.secondary||[]).some(g=>!['balanced','muscle','maintenance'].includes(g))||methodFor(p)!=='upperlower'||
+    p.completed<p.frequency||p.onceKind||p.trial||p.stridePendingLayout||strideProgramLayout(p)||
+    d.level!=='advanced'||d.strideResistanceExperience!=='familiar'||!(strideAge()>=18)||strideAtHome()||
+    !d.strideGymConfirmed||d.active||opts.strength||opts.protectRecent||mins<55||
+    (d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length||
+    !coachScreenAllows(d.coachScreen)||!safeAvailable('leg')||exercisePresent('leg'))return null;
+ const venue=gymName(),inv=gyms[venue],box=['hack','belt'];
+ const old=baseline.find(x=>x.k==='leg');
+ if(!inv||inv.archived||!Array.isArray(inv.present)||!old||old.sets<2||
+    old.strengthPhase||old.strideForceRole||!pool.includes('leg'))return null;
+ const history=recordedSessions();
+ const validSet=(z,k)=>z?.k===k&&strideSeriesLogged(z)&&z.feel!=='pain'&&z.status!=='partial';
+ // Unknown location is not evidence that we may displace a reference.
+ if(history.some(h=>h.logs.some(z=>validSet(z,'leg')&&(!(z.gym||h.gym)||(z.gym||h.gym)===venue))))return null;
+ const family=history.filter(h=>h.programId===p.id&&h.sessionKind===kind&&
+  !h.once&&!h.supplemental&&!h.isSharedWorkout&&!h.partial&&h.closureKind==='finished'&&
+  Number.isSafeInteger(h.sessionNumber)&&h.sessionNumber<=p.completed&&Number.isFinite(h.end)&&h.end<=now&&
+  h.gym&&(!h.originalGym||h.originalGym===h.gym)&&!strideHistoryHealthSignal(h));
+ if(!family.some(h=>h.gym!==venue&&h.logs.filter(z=>validSet(z,'leg')&&(z.gym||h.gym)===h.gym).length>=2))return null;
+ const prior=family.find(h=>h.gym===venue&&h.logs.some(z=>box.some(k=>validSet(z,k))));
+ const set=prior?.logs.find(z=>box.some(k=>validSet(z,k)))?.k;
+ const key=(set?[set]:box).find(k=>inv.present.includes(k)&&safeAvailable(k)&&
+   strideMannequinEntry(k)?.images?.length&&!pool.includes(k)&&!baseline.some(r=>r.k===k));
+ if(!key)return null;
+ const proposal=allocate(pool.map(k=>k==='leg'?key:k));
+ const expected=baseline.map(r=>r===old?{...r,k:key}:r);
+ return proposal.length===expected.length&&proposal.every((r,i)=>JSON.stringify(r)===JSON.stringify(expected[i]))?
+  {rows:proposal,key}:null;
+}
+
 function strideConfirmedInclineFallback(p,kind,mins,now,opts,factor,tired,ext,ready,event,baseline,pool,allocate){
  if((p.strideWeekStrategy||strideRuntimeGymStrategy(p))!==STRIDE_CHEST_GYM_FALLBACK||
     !['fullA','fullB','upperA','upperB'].includes(kind)||mins<30||mins>60||
@@ -4542,6 +4577,11 @@ let strideLowerRows=allocateStrideLower(pool);
 if(!d.active&&!opts.curlShadow&&!opts.forceCheck&&!chooseTraining&&!tired&&!ext.hard&&!ext.muscles.size&&factor===1&&ready.factor===1&&event.stage==='none'&&!hardFatigue(now)&&!strideRecentHealthSignal(now)){
  const extra=strideCompactOppositeRows(p,kind,mins,pool,strideLowerRows,allocateStrideLower);
  if(extra){strideLowerRows=extra;warnings.push("Créneau court : ta priorité est conservée et ton objectif complémentaire a une place aujourd’hui.");}
+ const local=strideTemporaryKneeStation(p,kind,mins,now,strideLowerOptions,strideLowerRows,pool,allocateStrideLower);
+ if(local){
+  strideLowerRows=local.rows;
+  warnings.push(strideExerciseTitle(local.key)+' est confirmé dans ce lieu, contrairement à la presse. Même dose pour cette séance ; ta charge de l’autre salle n’est pas reprise.');
+ }
 }
 let strideAutoLyingCurl=false;
 if(kind==='lowerB'&&p.frequency===4&&['muscle','balanced'].includes(p.focus)&&p.completed===3&&d.level==='regular'&&
