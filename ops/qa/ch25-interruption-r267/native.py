@@ -211,6 +211,8 @@ with sync_playwright() as p:
    assert page.evaluate("h=>JSON.stringify(d.history.slice(0,-1))===h",hist)
    assert page.evaluate('d.program.completed')==i+1
   closed=page.evaluate("JSON.stringify(d.history)")
+  previous_program=page.evaluate("d.program")
+  prev_archived=page.evaluate("(d.programHistory||[]).length")
   page.evaluate("show('home')")
   page.get_by_role('button',name='Bilan et prochain programme',exact=False).first.click()
   entry=page.get_by_role('button',name='Actualiser ou confirmer mes objectifs',exact=False)
@@ -220,6 +222,22 @@ with sync_playwright() as p:
   assert confirm.count()==1
   confirm.click()
   assert page.evaluate("JSON.stringify(d.history)")==closed
-  print(json.dumps({'newCyclePreparationReached':True,'newCycleNotAssumed':True,'journalPreserved':True,'workerOfflineReload':True}),flush=True)
+  still_old=page.evaluate("d.program")
+  assert still_old==previous_program
+  accept=page.get_by_role('button',name='Accepter mon programme',exact=True)
+  accept.click()
+  page.wait_for_function("id=>d.program.id!==id",arg=previous_program['id'])
+  assert page.evaluate("d.program.completed===0 && !d.active")
+  assert page.evaluate("JSON.stringify(d.history)")==closed
+  assert page.evaluate("(d.programHistory||[]).length")==prev_archived+1
+  archived=page.evaluate("d.programHistory.at(-1)")
+  assert archived.pop('closed')>0 and archived==previous_program
+  outcome=page.evaluate("JSON.stringify([d.program,d.programHistory,d.history,d.active])")
+  for _ in range(2):
+   page.reload(wait_until='domcontentloaded')
+   assert page.evaluate("JSON.stringify([d.program,d.programHistory,d.history,d.active])")==outcome
+   assert not page.get_by_role('button',name='Accepter mon programme',exact=True).count()
+  print(json.dumps({'newCycleCreatedByClick':True,'initialProgress':0,'oldCycleArchivedOnce':True,'previousJournalIncludingLoadsExact':True,
+   'twoReloadsNoDuplicate':True,'workerOfflineReloadBeforeClosure':True}),flush=True)
  b.close()
 srv.shutdown()

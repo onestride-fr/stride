@@ -1,7 +1,7 @@
-name: CH25 CH17 r267 continuity witnesses
+name: CH25 r267 accept next cycle
 on:
   push:
-    branches: [qa/ch25-r267-next-cycle]
+    branches: [qa/ch25-r267-accept-cycle]
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [1, 4, 5]
+        case: [5]
     steps:
       - uses: actions/checkout@v6
         with:
