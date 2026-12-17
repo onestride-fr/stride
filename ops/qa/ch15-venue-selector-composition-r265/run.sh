@@ -5,7 +5,7 @@ S=/tmp/ch15-compose-stock/demo2
 R=/tmp/ch15-selector-before-venue/demo2
 V=/tmp/ch15-venue-only/demo2
 case "$CASE" in
-  press-*|rank-*|dos|upper-*|lower-*) bash ops/qa/ch15-selector-arbitration-r265/run.sh; exit;;
+  press-*|rank-*|dos|upper-*|lower-*|both-confirmed) bash ops/qa/ch15-selector-arbitration-r265/run.sh; exit;;
   squat-both|hinge-combined) bash ops/qa/ch15-lower-compose-r265/run.sh; exit;;
   pwa)
    python3 -m venv .venv
