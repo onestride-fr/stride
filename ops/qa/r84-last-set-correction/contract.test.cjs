@@ -60,6 +60,9 @@ test('annulation, zéro charge, valeurs invalides et no-op',()=>{
 test('ticket invalide et séance archivée : refus sans exception',()=>{
  const v=rest();assert.deepEqual(amend({...v,active:null},{ownerId:v.ownerId},{reps:8}),{ok:false,reason:'stale'});
 });
+test('reprise depuis le Journal et tentative partagée : hors premier périmètre',()=>{
+ for(const a of [{resumedFrom:'closed-1'},{stoppedAt:100},{sharedInviteId:'invite'}])assert.equal(open(rest(a)).reason,'archived_or_shared_origin');
+});
 test('poids du corps ne peut pas devenir une charge implicite',()=>{
  const v=rest();Object.assign(v.active.logs[1],{kg:0,loadKind:'bodyweight'});const t=open(v).ticket;expectRefusal(v,t,{kg:1},'invalid_dose');assert.equal(amend(v,t,{reps:13}).view.active.logs[1].kg,0);
 });
