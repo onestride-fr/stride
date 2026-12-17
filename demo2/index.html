@@ -3865,11 +3865,11 @@ function strideGymCoreFamily(p,kind,now,plan,details,eligible){
  if(current.some(h=>(h.sessionNumber-1)%p.frequency===slot&&did(h,'pal'))||
     !current.some(h=>h.sessionNumber>=p.completed-slot+1&&h.end>=now-7*86400000&&
      h.closureKind==='finished'&&!h.partial&&!strideHistoryHealthSignal(h)&&did(h,'pal')))return 0;
- // This machine has its own load. If its sole recorded load is from another
- // place (or no place), don't introduce it as this slot's new station.
- const history=recordedSessions();
- if(!history.some(h=>did(h,'crunch'))&&history.some(h=>h.logs?.some(z=>
-   z?.k==='crunch'&&strideSeriesLogged(z))))return 0;
+ // The existing reader may use a same-key memory across venues for this
+ // machine. Do not admit it here if any stored working set is foreign or
+ // of unknown origin, even when a local set also exists.
+ if(recordedSessions().some(h=>h.logs?.some(z=>z?.k==='crunch'&&
+    strideSeriesLogged(z)&&(z.gym||h.gym)!==venue)))return 0;
  const old=details.pal,reps='10–12',minutes=strideSeriesMinutes(old.sets,old.rest,reps);
  if(!(minutes>0&&minutes<=old.minutes&&old.sets>=2))return 0;
  plan[plan.indexOf('pal')]='crunch';
