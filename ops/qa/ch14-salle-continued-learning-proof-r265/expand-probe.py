@@ -25,6 +25,8 @@ replace("  page.clock.set_fixed_time(t0+timedelta(days=offset))\n  state=program
     if(episode==='venue'&&j===3*freq)d.gym=gym;
     save();
    }""" + '"""' + """,[episode,j,freq])
+  if episode=='partial' and j==2*freq:
+   page.evaluate('()=>{const h=d.history.find(x=>x.sessionNumber===6);h.partial=true;h.closureKind="partial";save();}')
   state=program()""")
 replace("  if j==freq:resume_paq()","  if j in (freq,2*freq):resume_paq()")
 replace("  summary.append({'technique'", "  summary.append({'gym':page.evaluate('d.gym'),'preference':page.evaluate('d.strideSeriesPreference||null'),'technique'")
