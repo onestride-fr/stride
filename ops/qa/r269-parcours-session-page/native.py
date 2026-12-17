@@ -94,6 +94,8 @@ with sync_playwright() as pw:
      expect(handles.nth(1).locator('xpath=..').locator('.os-sheet-exercise b')).to_have_text(marker)
     assert p.evaluate("(k)=>Object.keys(d.strideSessionOrders).length===1 && !!d.strideSessionOrders[k]",key)
     assert p.evaluate('JSON.stringify([d.program,d.active,d.history])')==json.dumps(json.loads(before)[:3],ensure_ascii=False,separators=(',',':'))
+    if width>height:
+     p.wait_for_timeout(240) # New physical tap after the synthetic drag has fully released.
     close_planned(dlg,row);dlg,row=open_planned(p)
     expect(dlg.locator('[data-route-handle]').nth(1).locator('xpath=..').locator('.os-sheet-exercise b')).to_have_text(marker)
    close_planned(dlg,row)
