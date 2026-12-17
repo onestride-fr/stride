@@ -296,6 +296,8 @@ try:
   cut=True
   assert not page.evaluate("fetch('/qa-sentinel-uncached').then(()=>true,()=>false)")
   ctx.set_offline(True)
+  offline_load(page,activeRoot,'source-active')
+  assert disk(page)==disk_before and snap(page)==snap_active
   dlg=find_app_backup(page)
   multi_bytes=native_down(page,dlg,'Exporter tous les profils')
   single_bytes=native_down(page,dlg,'Exporter le profil actif')
