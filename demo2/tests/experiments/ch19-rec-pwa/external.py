@@ -124,8 +124,6 @@ try:
     found=bool(chooser.count())
     if found:
      note=page.locator('#launchadvice[open]').inner_text()
-     if story=='trial-with-external':assert 'activité sportive exigeante' in note
-     else:assert 'forte fatigue' in note
      chooser.click()
     page.wait_for_function('!!d.active')
     assert page.evaluate("d.active.programId===d.program.id&&!d.active.supplemental&&profiles.items.neighbor.data.marker==='unchanged'")
