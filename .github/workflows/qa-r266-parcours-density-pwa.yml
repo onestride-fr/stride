@@ -1,0 +1,47 @@
+name: QA r266 Parcours adaptive pagination offline
+on:
+  push:
+    branches: [qa/r266-parcours-density-pwa]
+    paths: ['.github/workflows/qa-r266-parcours-density-pwa.yml','ops/qa/r266-parcours-density-pwa/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/r266-parcours-integral
+            ops/qa/r266-parcours-density-pwa
+            ops/qa/r266-parcours-density
+      - run: |
+          set -euo pipefail
+          p="$PWD/demo2"
+          stock="$RUNNER_TEMP/r266-parcours-stock"
+          cand="$RUNNER_TEMP/r266-parcours-candidate"
+          mkdir -p "$stock" "$cand"
+          for f in "$p"/*; do
+            case "${f##*/}" in index.html|sw.js) cp "$f" "$stock/"; cp "$f" "$cand/";; *) ln -s "$f" "$stock/"; ln -s "$f" "$cand/";; esac
+          done
+          cd ops/qa/r266-parcours-integral
+          cp "$p/index.html" b.html
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/5aa638f7cc1e40aa4495ef3d233b292540363e9d/demo2/index.html -o w.html
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/fce7c2052f333e99152e51514dc47b3ddd9daee1/demo2/index.html -o f.html
+          python compose.py
+          cp index.html "$cand/index.html"
+          python ../r266-parcours-density/apply.py "$cand/index.html"
+          echo "395621d89d25be22ee0c05f2cb8ef74917597827f84df9c0a273e750d2f36b97  $cand/index.html" | sha256sum -c
+          python - "$cand/sw.js" <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path(sys.argv[1]); s=p.read_text()
+          old="const C='coach-demo2-v1.0.213-r266'"
+          assert s.count(old)==1
+          p.write_text(s.replace(old,"const C='coach-demo2-v1.0.213-r266-qa-parcours-density'"))
+          PY
+          pip install playwright==1.53.0
+          STRIDE_CHROMIUM="$(command -v google-chrome)" python ../r266-parcours-density-pwa/pwa.py "$stock" "$cand"
