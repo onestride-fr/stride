@@ -33,10 +33,16 @@ const orig={name:sentinel,authId:sentinel,photos:['data:image/png,'+sentinel],hi
   await assert.rejects(C.readField(malformed));
  }
  assert(!C.sameOwner({owner:'A',actualOwner:'B',expected:'0',actual:'0'}));assert(!C.sameOwner({owner:'A',actualOwner:'A',expected:'0',actual:'1'}));
+ for(const context of ['work-seated','work-standing','work-physical']){
+  const v={version:1,habits:{work:{context}}};assert.deepEqual((await C.readField(await C.encodeField({strideDailyActivity:v},{now}))).value,v);
+ }
  const historical={health:[],history:Array.from({length:411},(_,i)=>({start:now-i*86400000,plan:['press','row'],logs:[{k:'press',kg:20+i%7,reps:10},{k:'row',kg:27+i%11,reps:12}]}))};
  const measured=(await codec.encode(historical,{now})).envelope;
  const activityBytes=C.bytes(JSON.stringify(file)), oldBytes=C.bytes(JSON.stringify(measured));
  await assert.rejects(C.encodeField(orig,{now,budget:activityBytes-1}),/Budget|limite/);
  assert.equal(C.bytes(JSON.stringify(await C.encodeField(orig,{now,budget:activityBytes}))),activityBytes);
- console.log(JSON.stringify({activityBytes,syntheticV4JournalBytes:oldBytes,colocatedAccounting:activityBytes+oldBytes,referenceOnlyLimit:220000,cases:'versions, absence, clear, values, opaque local, private, stale, boundary'}));
+ const hash=x=>require('node:crypto').createHash('sha256').update(x).digest('hex');
+ const noisy={health:[],history:Array.from({length:420},(_,i)=>({logs:[],feedback:{note:Array.from({length:14},(_,j)=>hash(i+':'+j)).join(' ')}}))};
+ await assert.rejects(codec.encode(noisy,{now}),/dépasse la limite/);
+ console.log(JSON.stringify({noisyV4FixtureRejected:true,activityBytes,syntheticV4JournalBytes:oldBytes,colocatedAccounting:activityBytes+oldBytes,referenceOnlyLimit:220000,cases:'versions, absence, clear, values, opaque local, private, stale, boundary'}));
 })().catch(e=>{console.error(e);process.exitCode=1});

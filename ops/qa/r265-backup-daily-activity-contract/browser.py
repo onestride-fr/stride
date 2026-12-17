@@ -76,7 +76,7 @@ with sync_playwright() as pw:
  q.evaluate("""()=>{window.rawSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===profileKey)throw new DOMException('QA','QuotaExceededError');return rawSet.call(this,k,v)}}""")
  target.locator('[data-qa-apply]').click()
  assert 'Stockage indisponible' in target.locator('[data-qa-status]').inner_text() and snapshot(q)==dst0
- q.evaluate('Storage.prototype.setItem=window.rawSet')
+ q.evaluate('()=>{Storage.prototype.setItem=window.rawSet;delete window.rawSet;}')
  stage(q,target,full,'Vérifie')
  # Simulated second-device sync arrival; there is no real sync server involved.
  remote={'version':1,'habits':{'walk':{'context':'walk','minutes':39}}}
@@ -103,6 +103,11 @@ with sync_playwright() as pw:
  # Legacy stock saves ordinary preferences without rewriting the opaque field.
  assert q.evaluate("!('StrideSalleDailyContext' in window) && typeof qaC==='undefined'")
  q.evaluate('save()');assert field(q,'other')==unknown
- print(json.dumps({'bytes':[len(full),len(absent),len(clear)],'r265LegacyRejected':True,'r265UnknownPreserved':True,'v4NoChange':True,'explicitClearOnly':True,'staleSimulatedConflictRefused':True,'differentContext':True,'quotaAndMalformedPreserved':True,'peerExact':True},ensure_ascii=False),flush=True)
+ q.evaluate('profilePicker()');q.get_by_role('button',name='Témoin opaque',exact=False).click()
+ q.wait_for_function("profiles.current==='other'")
+ peer_before=snapshot(q);peer=open_backup(q)
+ stage(q,peer,full,'autre version conservé')
+ assert peer.locator('[data-qa-apply]').is_disabled() and snapshot(q)==peer_before
+ print(json.dumps({'bytes':[len(full),len(absent),len(clear)],'r265LegacyRejected':True,'r265UnknownPreserved':True,'v4NoChange':True,'explicitClearOnly':True,'staleSimulatedConflictRefused':True,'differentContext':True,'quotaAndMalformedPreserved':True,'peerExact':True,'unknownTargetRefused':True},ensure_ascii=False),flush=True)
  b.close()
 srv.shutdown()
