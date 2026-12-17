@@ -1,7 +1,6 @@
 name: QA CH15 active fundamental family reachability stock
 on:
-  push:
-    branches: [coach/salle-ch15-verified-family-pair-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
