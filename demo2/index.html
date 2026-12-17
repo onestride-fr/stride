@@ -4744,6 +4744,8 @@ function strideConfirmManualProgram(){
 }
 function strideReviewProgramRhythm(p,weeks,freq,source){
  const total=weeks*freq,owner=profiles.current,baseline=JSON.stringify(p);
+ let storageBefore;
+ try{storageBefore=localStorage.getItem(profileKey);}catch{return alert('Réglages non appliqués : le stockage est indisponible.');}
  if(total<=p.completed)return alert('Ce réglage ne laisse aucune séance à venir. Choisis une durée ou une fréquence qui laisse au moins une étape après tes '+p.completed+' étapes validées.');
  if(document.getElementById('strideReviewProgramRhythm'))return;
  const dlg=document.createElement('dialog');dlg.id='strideReviewProgramRhythm';
@@ -4760,11 +4762,25 @@ function strideReviewProgramRhythm(p,weeks,freq,source){
   dlg.close();
   if(!source.isConnected||profiles.current!==owner||d.program!==p||d.active||d.pendingGoalReview||JSON.stringify(p)!==baseline)
    return alert('Le programme ou la séance a changé. Rouvre les réglages avant de réessayer.');
-  const oldFrequency=p.frequency;
-  p.weeks=weeks;p.frequency=freq;p.total=total;
-  if(oldFrequency!==freq)p.method=chooseMethod(p.focus,freq);
-  (p.changes??=[]).push('Réglages ajustés à '+weeks+' semaines et '+freq+' séances par semaine après confirmation. Étapes déjà validées conservées.');
-  save();source.remove();render();
+  const item=profiles.items[owner],current=d;
+  if(!item||item.data!==current)return alert('Le profil a changé. Rouvre les réglages avant de réessayer.');
+  const changes=Array.isArray(p.changes)?p.changes:!Object.hasOwn(p,'changes')?[]:null;
+  if(!changes)return alert('Réglages non appliqués : les anciennes modifications du programme sont illisibles.');
+  const nextProgram={...p,weeks,frequency:freq,total,changes:[...changes,
+   'Réglages ajustés à '+weeks+' semaines et '+freq+' séances par semaine après confirmation. Étapes déjà validées conservées.']};
+  if(p.frequency!==freq)nextProgram.method=chooseMethod(p.focus,freq);
+  const next={...current,program:nextProgram},nextProfiles={...profiles,items:{...profiles.items,[owner]:{...item,data:next}}};
+  try{
+   const raw=localStorage.getItem(profileKey),disk=JSON.parse(raw||'null');
+   if(raw!==storageBefore||disk?.current!==owner||JSON.stringify(disk.items?.[owner]?.data?.program)!==baseline)
+    return alert('Les données enregistrées ont changé. Rouvre l’application avant de réessayer.');
+   localStorage.setItem(profileKey,JSON.stringify(nextProfiles));
+  }catch{return alert('Réglages non appliqués : le stockage est indisponible ou plein. Ton programme reste inchangé.');}
+  profiles=nextProfiles;d=next;
+  // Canonical profile is already durable; these existing follow-ups do not decide its success.
+  if(owner==='initial')try{localStorage.setItem(key,JSON.stringify(d));}catch{}
+  try{window.StrideBackupPilot?.queue();window.StrideGooglePilot?.queue();}catch{}
+  source.remove();render();
  };
  document.body.appendChild(dlg);dlg.showModal();
 }
