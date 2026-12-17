@@ -24,6 +24,7 @@ with sync_playwright() as w:
   p=browser_page(wide);prep(p)
   p.wait_for_function('!!navigator.serviceWorker.controller',timeout=20000)
   if wide:
+   nav(p,'home')
    p.get_by_role('button',name='C’est parti',exact=False).first.click()
    p.wait_for_function('!!d.active')
   state=p.evaluate(snapshot)
@@ -51,6 +52,7 @@ with sync_playwright() as w:
   cut=True
   p.reload(wait_until='domcontentloaded')
   nav(p,'history');expect(cta).to_be_visible()
+  p.clock.set_fixed_time(t0+timedelta(minutes=5))
   cta.click();add(p,'hiking',22)
   assert p.evaluate('externalSportEvents().length')==2 and p.evaluate(snapshot)==state
   p.reload(wait_until='domcontentloaded');nav(p,'history')
@@ -64,6 +66,7 @@ with sync_playwright() as w:
  A=bctx.new_page();prep(A)
  B=bctx.new_page(); B.goto(origin,wait_until='domcontentloaded')
  date(B,0)
+ A.clock.set_fixed_time(t0+timedelta(minutes=5))
  nav(A,'history');nav(B,'history')
  A.get_by_role('button',name='Ajouter une activité',exact=True).click()
  B.get_by_role('button',name='Ajouter une activité',exact=True).click()
