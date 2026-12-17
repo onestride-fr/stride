@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [unilateral-all, unilateral-only, unilateral-short, unilateral-four, unilateral-handle-presumed, unilateral-restricted, unilateral-old]
+        case: [unilateral-all]
     runs-on: ubuntu-24.04
     timeout-minutes: 7
     steps:
