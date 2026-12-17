@@ -99,10 +99,10 @@
       "live": "Non publié.",
       "tests": "À tester.",
       "next": "Conserver le lieu et valider un changement ponctuel sans réécrire le plan.",
-      "blocker": "Aucun blocage confirmé dans ce suivi.",
+      "blocker": "Sur le lecteur existant, le lancement ponctuel reprend 22,5 kg de l’autre salle. L’aperçu ne lance pas et ne corrige pas ce défaut.",
       "owner": "Codex 2 · revue GPT, suivi José",
-      "inProgress": "Vérifier que l’adaptation ponctuelle au changement de matériel ne réécrit pas le programme prévu ni les séances déjà réalisées.",
-      "validation": "49945886804 : lancement mixte Salle → Maison, inventaire et doses contrôlés sur le premier candidat. ecb4e52a : adaptation ponctuelle et séances par lieu présentes sur branche ; revue complète en cours.",
+      "inProgress": "Aperçu de changement exceptionnel testé sur branche : réserve de charge à corriger avant tout lancement.",
+      "validation": "49945886804 : lancement mixte Salle → Maison, inventaire et doses contrôlés sur le premier candidat. ecb4e52a : adaptation ponctuelle et séances par lieu présentes sur branche ; revue complète en cours. Capsule sans écriture 8be0aebe : A/B Chromium totalement hors ligne (50106999716) ; inventaire confirmé, présumé et absent, annulation et réouverture sans altérer la semaine ni le Journal.",
       "demoStatus": "Non publié.",
       "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },

@@ -354,13 +354,14 @@
           "id": "CH15-L4",
           "label": "Catalogue inactif : pompes, fentes, RDL, variantes",
           "status": "todo",
-          "evidence": "Validation catalogue, matériel, visuels"
+          "evidence": "Catalogue actif audité Salle et Maison (7 contrôles, 38 séances). Pompes classiques/genoux/inclinées, fentes/Bulgare, donkey kick et RDL barre non actifs ; aucun ajout.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50105861540"
         },
         {
           "id": "CH15-L5",
           "label": "Composition et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15/17 testée : repères, variantes compatibles, charges séparées. Revue GPT et téléphone à faire.",
+          "evidence": "Composition CH14/15/17 testée, preuves ciblées revues par GPT : repères, variantes compatibles, charges séparées. Pas d’intégration ni téléphone.",
           "url": "https://github.com/onestride-fr/stride/actions/runs/50100931213"
         }
       ]
