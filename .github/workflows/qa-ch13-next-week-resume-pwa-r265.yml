@@ -1,0 +1,28 @@
+name: QA CH13 — reprise et retour PWA
+on:
+  push:
+    branches: [qa/ch13-next-week-resume-pwa-r265]
+    paths: ['.github/workflows/qa-ch13-next-week-resume-pwa-r265.yml']
+permissions:
+  contents: read
+jobs:
+  pwa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          S=/tmp/ch13-stock; C=/tmp/ch13-resume
+          cp -a demo2 "$S"; cp -a demo2 "$C"
+          python3 ops/qa/ch13-next-week-resume-r265/apply.py "$C/index.html"
+          test "$(git hash-object "$S/index.html")" = c0946665f3904760cc4aaa23e335083954ecc64b
+          test "$(git hash-object "$C/index.html")" = 6711decfba056d9a300791b9bd16d6092e77cf63
+          sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-next-week-stock-r265/' "$S/sw.js"
+          sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-next-week-resume-r265/' "$C/sw.js"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch13-next-week-resume-pwa-r265/pwa.py "$S" "$C" "resume"
