@@ -1,0 +1,3 @@
+# Baltan step-up latéral, QA isolée
+
+R2 reste publiée et son avis n’est pas lu ni modifié. Montage local en CI uniquement ; sources de QA (planche 2×2 et B de correction), aucun fichier produit engagé. La 4e case de la planche est ignorée (répétition de A). Entrée réelle Atelier Images, Choisir, comparaison avec Émeraude et Azura ; avis r2 fictif et plage de contrôle portrait/paysage. Test d’affichage, pas de validation anatomique physique. Avant proposition de mise en ligne, contrôler indépendamment les jambes de A et B et la stabilité stricte du plateau et de sa base : légère différence de l'appareil dans le cadre B isolé encore à arbitrer. Aucun déploiement.
