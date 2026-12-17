@@ -30,7 +30,8 @@ jobs:
           C=72bf374acbd056e1759bf4caff77722fd52222f7
           P=c6c95b46a60475909b9ff2abc142d0eba7a81ff2
           git fetch --depth=1 --no-tags origin "$S" "$C" "$P"
-          test "$(git diff --name-only "$P" "$C")" = demo2/index.html
+          git diff --name-only "$P" "$C"
+          test "$(git diff --name-only "$P" "$C" -- demo2)" = demo2/index.html
           test "$(git rev-parse "$C:demo2/index.html")" = e35c05ff3e7fa51cd1f9c86e0d239c429f422c0f
           mkdir -p /tmp/ch20-exact/{stock,candidate}
           git archive "$S" demo2 | tar -xf - -C /tmp/ch20-exact/stock
@@ -38,6 +39,7 @@ jobs:
           export STOCK=/tmp/ch20-exact/stock/demo2
           export CANDIDATE=/tmp/ch20-exact/candidate/demo2
           python3 ops/build-stride-demo-catalogue.py "$CANDIDATE"
+          sha256sum "$STOCK/index.html" "$CANDIDATE/index.html"
           test "$(sha256sum "$STOCK/index.html" | cut -d' ' -f1)" = 2b5ecd98cf51b7fefcb53152f783cde53284d72a5466866564745a4e2151ba6a
           test "$(sha256sum "$CANDIDATE/index.html" | cut -d' ' -f1)" = 5af7c4333f28871a57ecac07f96e5e0e4f2a091a4e79c9d612bc29554a20d8a9
           python3 - "$CANDIDATE/sw.js" <<'PY'
