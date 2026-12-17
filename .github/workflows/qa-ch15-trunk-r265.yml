@@ -26,4 +26,11 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          .venv/bin/python ops/qa/ch15-trunk-families-r265/matrix.py demo2 "$CASE" 2
+          mkdir /tmp/candidate
+          git fetch --no-tags --depth=1 origin eb6f4d926627ef4daedd339c78045b8403d69527
+          git archive FETCH_HEAD demo2 | tar -xf - -C /tmp/candidate
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do STRIDE_INDEX_HTML=/tmp/candidate/demo2/index.html node "/tmp/candidate/demo2/tests/$s.cjs"; done
+          W=2; case "$CASE" in trunk-advanced|home-floor) W=4 ;; esac
+          .venv/bin/python ops/qa/ch15-trunk-families-r265/matrix.py demo2 "$CASE" "$W" | tee /tmp/before.jsonl
+          .venv/bin/python ops/qa/ch15-trunk-families-r265/matrix.py /tmp/candidate/demo2 "$CASE" "$W" | tee /tmp/after.jsonl
+          python3 ops/qa/ch15-trunk-families-r265/compare.py "$CASE"
