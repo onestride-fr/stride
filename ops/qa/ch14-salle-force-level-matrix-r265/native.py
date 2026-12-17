@@ -89,6 +89,8 @@ with sync_playwright() as p:
   assert 'Semaine 1' in pr.inner_text() and pr.locator(':scope > details').count()==freq
  page.locator('#goaldialog[open]').get_by_role('button',name='Enregistrer',exact=True).click()
  page.wait_for_function('!!d.program')
+ summary_dialog=page.locator('#programdialog[open]')
+ if summary_dialog.count():summary_dialog.get_by_role('button',name='Retour',exact=True).click()
  assert page.evaluate("d.program.frequency")==freq and page.evaluate("d.program.completed===0 && !d.history.length")
  assert page.evaluate("d.program.strideWeekdays")==days
  assert page.evaluate("d.program.sportPriority")==sport_type
