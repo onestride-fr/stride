@@ -1,0 +1,42 @@
+name: QA only - OneStride Lab dashboard milestones
+on:
+  push:
+    branches: [qa/lab-coach-milestones-17dec-native]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Vérifier le périmètre exact
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          b='9f7057f4f6597e81bb0106a994381f3a43bf727c'
+          c='7cc822e5a3590f424e817abe23da10ccb9a04720'
+          path='animation-lab/project-coach/progress.json'
+          git=lambda *args:subprocess.check_output(['git',*args],text=True)
+          assert git('diff','--name-only',b,c).splitlines()==[path]
+          before=json.loads(git('show',b+':'+path))
+          after=json.loads(Path(path).read_text())
+          assert after==json.loads(git('show',c+':'+path))
+          assert after['demo']==before['demo'] and after['official']==before['official']
+          assert [r['percent'] for r in after['rows']]==[r['percent'] for r in before['rows']]
+          assert [r['id'] for r in after['rows']]==list(range(1,38))
+          assert len(after['history']['daily'])==3
+          assert after['history']['morning']['date'].startswith('2026-12-16')
+          assert after['history']['daily'][-1]['date']=='2026-12-16T22:35:00Z'
+          print('JSON exact, 37 scores et les éditions préservés; 16/12 dernier relevé, pas de relevé matin 17/12.')
+          PY
+      - name: Vérifier les ateliers du Lab dans Chrome
+        run: |
+          npm install --no-package-lock --no-save playwright-core@1.51.0
+          export LAB_CHROME="$(command -v google-chrome)"
+          python3 -m http.server 8765 & trap 'kill $!' EXIT
+          node ops/qa/lab-coach-milestones-17dec.cjs
