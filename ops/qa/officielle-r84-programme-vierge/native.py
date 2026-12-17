@@ -194,7 +194,15 @@ try:
    # Native Objectifs produces the untouched program, never the manual editor.
    prep(pg)
    date(pg,28)
-   assert pg.evaluate('d.program.completed===0&&!d.active&&!d.history.length')
+   pg.evaluate("""({days,movement})=>{
+    d.stridePreferredWeekdays=days;
+    const gym=gymName(),end=Date.now()-15*86400000;
+    d.history.push({programId:'ancien-programme-fixture',sessionNumber:1,sessionKind:'fullA',gym,originalGym:gym,start:end-3600000,end,
+     closureKind:'finished',originalPlan:[movement],originalPrescription:{[movement]:{sets:2,rest:90,reps:'8–12'}},feedback:{fatigue:'medium',difficulty:'easy'},
+     skips:[],skipEvents:[],logs:[1,2].map(setNumber=>({k:movement,gym,kg:17,reps:9,feel:'easy',status:'complete',setNumber,date:end}))});save();
+   }""",{'days':[1,3,5] if freq==3 else [1,2,4,6],'movement':'press' if focus=='chest' else 'hip'})
+   prior=pg.evaluate("JSON.stringify([d.history[0],d.stridePreferredWeekdays,d.lastDuration,d.gym,d.focus,d.secondary])")
+   assert pg.evaluate('d.program.completed===0&&!d.active&&d.history.length===1')
    pg.evaluate("show('journey')")
    pg.locator('button[onclick="strideUpcomingSession()"]').click()
    dlg=pg.locator('#strideUpcomingSession[open]');dlg.wait_for()
@@ -217,7 +225,8 @@ try:
    s=planned(pg,0)
    assert pg.evaluate('!!d.active') and not projection(pg).get('stock')
    batch(pg);finish(pg)
-   assert pg.evaluate('d.program.completed===1&&d.history.length===1&&!d.active')
+   assert pg.evaluate('d.program.completed===1&&d.history.length===2&&!d.active')
+   assert pg.evaluate("JSON.stringify([d.history[0],d.stridePreferredWeekdays,d.lastDuration,d.gym,d.focus,d.secondary])")==prior
    after=state(pg)
    assert not projection(pg).get('stock') and state(pg)==after
    assert not errors,errors
