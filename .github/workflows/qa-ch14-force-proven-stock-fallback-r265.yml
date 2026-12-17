@@ -1,0 +1,35 @@
+name: QA CH14 — plafond responsable du Shoulder Press
+on:
+  push:
+    branches: [qa/ch14-force-proven-stock-fallback-r265]
+    paths: ['.github/workflows/qa-ch14-force-proven-stock-fallback-r265.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          S=/tmp/ch14-stock; C=/tmp/ch14-force
+          cp -a demo2 "$S"; cp -a demo2 "$C"
+          echo "0b6ce96babe1cbc9ff5ec34bcdaa5329e75fdd76c170343b3eab6f3469e2b9ec  $S/index.html" | sha256sum -c
+          python3 ops/qa/ch14-salle-force-level-matrix-r265/delta.py "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = 94f9f6a63d352a4d703e64d2bf66d478ad40a4ad
+          python3 ops/qa/ch14-force-three-series-pwa-r265/retain.py "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = fe076cd9af8d4bb6d3030163f8d478556fb51b91
+          python3 ops/qa/ch14-force-proven-stock-fallback-r265/instrument.py "$C/index.html"
+          git hash-object "$C/index.html"
+          sha256sum "$C/index.html"
+          for s in coach-safety coach-reset-options coach-end-bonus-advisory coach-recovery-advisory; do node "$C/tests/$s.cjs"; done
+          sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-force-three-base-r265/' "$S/sw.js"
+          sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-force-three-candidate-r265/' "$C/sw.js"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m py_compile ops/qa/ch14-force-proven-stock-fallback-r265/pwa-diagnosis.py
+          .venv/bin/python ops/qa/ch14-force-proven-stock-fallback-r265/pwa-diagnosis.py "$S" "$C" three
