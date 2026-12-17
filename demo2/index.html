@@ -4773,27 +4773,31 @@ if(kind==='lowerB'&&p?.id&&p.id===d.program?.id&&!d.active&&!p.onceKind&&!p.tria
    factor===1&&ready.factor===1&&event.stage==='none'&&!hardFatigue(now)&&
    !strideRecentHealthSignal(now)&&coachScreenAllows(d.coachScreen)&&
    !d.coachRestrictions?.length&&!d.movementRestrictions?.length&&!d.painExcluded?.length){
- const dayOfWeek=p.completed%p.frequency,venue=gymName(),role='kbdead';
+ const dayOfWeek=p.completed%p.frequency,venue=gymName(),hasIllustration=k=>k==='rdl'?
+  (typeof strideAvatarAtlasEntry==='function'&&(strideAvatarAtlasEntry(k)?.images?.length||0)>=2):
+  !!strideMannequinEntry(k)?.images?.length;
+ const eligible=k=>movementPatterns[k]==='hinge'&&exercisePresent(k)&&safeAvailable(k)&&hasIllustration(k);
  const relevant=(d.history||[]).filter(h=>h?.programId===p.id&&!h.once&&!h.supplemental&&!h.isSharedWorkout&&
   Number.isInteger(h.sessionNumber)&&h.sessionNumber>0&&(h.sessionNumber-1)%p.frequency===dayOfWeek);
- const continuing=relevant.length>0&&relevant.every(h=>h.sessionNumber<=p.completed&&h.gym===venue&&
+ const compatible=(role)=>relevant.length>0&&relevant.every(h=>h.sessionNumber<=p.completed&&h.gym===venue&&
   (!h.originalGym||h.originalGym===venue)&&h.closureKind==='finished'&&!h.partial&&!h.shortened&&
   !h.feedback?.stopReason&&!strideHistoryHealthSignal(h)&&h.originalPlan?.includes(role)&&!h.originalPlan.includes('legext')&&
   h.logs?.some(z=>z?.k===role&&z.gym===venue&&strideSeriesLogged(z)&&z.feel!=='pain'));
  const adding=relevant.length===0&&p.completed<p.frequency;
+ const role=(d.level==='advanced'?['rdl','kbdead']:['kbdead']).find(k=>eligible(k)&&(adding||compatible(k)));
  const old=strideLowerRows.find((r,i)=>i>0&&r.k==='legext'&&!r.strideForceRole&&!r.techniqueGuidance&&!r.techniqueHandoff);
  const stationsAreConfirmed=strideLowerRows.some(r=>movementPatterns[r.k]==='squat'&&exercisePresent(r.k))&&
   strideLowerRows.some(r=>movementPatterns[r.k]==='hipExt'&&exercisePresent(r.k));
- if((continuing||adding)&&old&&pool.includes(old.k)&&stationsAreConfirmed&&exercisePresent(role)&&safeAvailable(role)&&
-    !!strideMannequinEntry(role)?.images?.length&&
+ if(role&&old&&pool.includes(old.k)&&stationsAreConfirmed&&
     ![...pool,...strideLowerRows.map(r=>r.k)].some(k=>movementPatterns[k]==='hinge')){
-  const alternative=allocateStrideLower(pool.map(k=>k===old.k?role:k));
+  const ceilings=Object.fromEntries(strideLowerRows.map(r=>[r===old?role:r.k,r.sets]));
+  const alternative=allocateStrideLower(pool.map(k=>k===old.k?role:k),ceilings);
   const next=alternative.find(r=>r.k===role);
   if(next&&next.sets===old.sets&&!next.strideForceRole&&!next.techniqueIntro&&!next.techniqueHandoff&&
       alternative.length===strideLowerRows.length&&strideLowerRows.every((r,i)=>
        r===old?alternative[i]===next:JSON.stringify(r)===JSON.stringify(alternative[i]))){
    strideLowerRows=alternative;
-   warnings.push('Deuxième séance jambes : le soulevé de terre à la kettlebell ajoute une flexion de hanche. La presse et le hip thrust restent tes repères. Commence avec une charge adaptée à ce mouvement.');
+   warnings.push('Deuxième séance jambes : '+E[role][0]+' remplace l’extension du genou pour travailler la charnière de hanche. Tes repères de presse et de poussée de hanche restent en place ; utilise une charge adaptée à ce mouvement.');
   }
  }
 }

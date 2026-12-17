@@ -21,11 +21,11 @@ with sync_playwright() as w:
  const polyvalent=['cablelatbar','cablefly','cableflylow','cableflyhigh','dbpress','dbrow','barbench','kbgoblet','kbdead','stepup','pushup','pushupknee','plank','pal','dead','eq_highpulley','eq_lowpulley','eq_singlepulley','eq_handle','eq_latbar','eq_barbell','eq_bench','eq_dumbbells','eq_kettlebell','eq_box'];
  const gear=k=>k==='bike'||isTimed(k)?'aerobic':(/^db|^kb/.test(k)?'free':/^bar/.test(k)?'bar':/^cable|^pal$/.test(k)?'pulley':/pushup|plank|dead|bird/.test(k)?'body':'machine');
  const known=Object.keys(E);
- for(const focus of ['upper','glutes','legs'])for(const mixed of [false,true])for(const sets of [2,3])for(const restricted of [false])for(const experience of ['new','familiar'])for(const mode of ['normal','presumed','restricted','established','short','held-hinge']){
- const gym='Fixture QA',present=[...machines,...(mixed?polyvalent:[])].filter(k=>known.includes(k)||k.startsWith('eq_')).filter(k=>mode!=='presumed'||!['kbdead','eq_kettlebell'].includes(k));
+ for(const focus of ['upper','glutes','legs'])for(const mixed of [false,true])for(const sets of [2,3])for(const restricted of [false])for(const experience of ['new','familiar'])for(const mode of ['normal','presumed','restricted','established','short','held-hinge','bar-confirmed','bar-presumed']){
+ const gym='Fixture QA',present=[...machines,...(mixed?polyvalent:[])].filter(k=>known.includes(k)||k.startsWith('eq_')).filter(k=>(mode!=='presumed'||!['kbdead','eq_kettlebell'].includes(k))&&(mode!=='bar-presumed'||k!=='eq_barbell'));
  const absent=mixed?[]:known.filter(k=>['free','bar','pulley','body'].includes(gear(k)));
  const secondary=focus==='upper'?['chest','core']:['upper'];
- d={gym,birthDate:'1984-04-07',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,lastDuration:60,preferredFrequency:3,level:'regular',strideResistanceExperience:experience,strideSeriesPreference:sets===2?'two':'three',sports:'Padel',sportFrequency:1,coachScreen:'none',movementRestrictions:restricted?['overhead']:mode==='restricted'?['hinge']:[],coachRestrictions:[],history:[],health:[],photos:[],readiness:[],settings:{}};
+ d={gym,birthDate:'1984-04-07',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,lastDuration:60,preferredFrequency:3,level:['bar-confirmed','bar-presumed'].includes(mode)?'advanced':'regular',strideResistanceExperience:experience,strideSeriesPreference:sets===2?'two':'three',sports:'Padel',sportFrequency:1,coachScreen:'none',movementRestrictions:restricted?['overhead']:mode==='restricted'?['hinge']:[],coachRestrictions:[],history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Fixture QA',data:d}}};gyms={[gym]:{present,absent}};
  createProgram(8,3);d.program.started=T;
  const p0=d.program;

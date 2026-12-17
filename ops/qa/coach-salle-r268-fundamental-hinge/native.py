@@ -18,20 +18,20 @@ with sync_playwright() as w:
  p.on('dialog',lambda d:d.accept())
  from datetime import datetime,timezone,timedelta
  base=datetime(2026,1,5,18,tzinfo=timezone.utc)
- for focus,mixed in [('glutes',True),('glutes',False),('upper',True)]:
+ for focus,mixed,level in [('legs',True,'regular'),('glutes',False,'regular'),('upper',True,'regular'),('legs',True,'advanced')]:
   p.clock.set_fixed_time(base)
-  p.evaluate("""({focus,mixed})=>{
+  p.evaluate("""({focus,mixed,level})=>{
  const machines=['bike','walkmill','ergellip','ergrow','press','row','lat','leg','ham','pec','shoulder','curl','tri','hip','kick','abduct','legext','calf','highrow','lowrow'];
  const polyvalent=['cablelatbar','cablefly','cableflylow','cableflyhigh','dbpress','dbrow','barbench','kbgoblet','kbdead','stepup','pushup','pushupknee','plank','pal','dead','eq_highpulley','eq_lowpulley','eq_singlepulley','eq_handle','eq_latbar','eq_barbell','eq_bench','eq_dumbbells','eq_kettlebell','eq_box'];
  const gear=k=>k==='bike'||isTimed(k)?'aerobic':(/^db|^kb/.test(k)?'free':/^bar/.test(k)?'bar':/^cable|^pal$/.test(k)?'pulley':/pushup|plank|dead|bird/.test(k)?'body':'machine');
 
    const gym='Salle fictive',present=[...machines,...(mixed?polyvalent:[])];
-   const secondary=focus==='upper'?['chest','core']:['upper'];
-   d={gym,birthDate:'1984-04-07',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,lastDuration:60,preferredFrequency:3,level:'regular',strideResistanceExperience:'familiar',strideSeriesPreference:'two',sports:'Padel',sportFrequency:1,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+   const secondary=focus==='upper'?['chest','core']:[];
+   d={gym,birthDate:'1984-04-07',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,lastDuration:60,preferredFrequency:3,level,strideResistanceExperience:'familiar',strideSeriesPreference:'two',sports:'Padel',sportFrequency:1,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
    profiles={current:'synthetic',items:{synthetic:{name:'Fixture QA',data:d}}};
    gyms={[gym]:{present,absent:mixed?[]:Object.keys(E).filter(k=>/^db|^kb|^bar|^cable|^pushup|^plank/.test(k))}};
    createProgram(8,3);show('home');save();
-  }""",{'focus':focus,'mixed':mixed})
+  }""",{'focus':focus,'mixed':mixed,'level':level})
   baseline=0
   for i in range(3):
    p.clock.set_fixed_time(base+timedelta(days=i*2))
@@ -62,6 +62,6 @@ with sync_playwright() as w:
    baseline+=1
    assert p.evaluate("h=>JSON.stringify(d.history.slice(0,-1))===h",old)
    assert p.evaluate("i=>d.program.completed===i&&d.history.length===i",baseline)
-   print(json.dumps({'focus':focus,'mixed':mixed,'slot':i+1,'actual':initial,'journal':p.evaluate('d.history.at(-1)')},ensure_ascii=False),flush=True)
+   print(json.dumps({'focus':focus,'mixed':mixed,'slot':i+1,'level':level,'actual':initial,'journal':p.evaluate('d.history.at(-1)')},ensure_ascii=False),flush=True)
  b.close()
 srv.shutdown()
