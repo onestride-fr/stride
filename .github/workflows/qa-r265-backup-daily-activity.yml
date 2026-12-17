@@ -1,0 +1,25 @@
+name: QA r265 — contrat de sauvegarde activité quotidienne
+on:
+  push:
+    branches: [qa/r265-backup-daily-activity-contract]
+    paths: ['ops/qa/r265-backup-daily-activity-contract/**', '.github/workflows/qa-r265-backup-daily-activity.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Sources exactes, modèle non activé
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 522523bbab2f54d068056af4f6873b57c148c93c 11e9a61368c58fdd72f7d46c38ec21456fd70947 aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          mkdir -p /tmp/field-contract /tmp/field-stock
+          git show 522523bbab2f54d068056af4f6873b57c148c93c:demo2/tests/experiments/backup-budget-v2/codec-v4.cjs > /tmp/field-contract/v4.cjs
+          git show 11e9a61368c58fdd72f7d46c38ec21456fd70947:demo2/tests/experiments/salle-activity-ch14/activity-context.cjs > /tmp/field-contract/model.cjs
+          git archive aa755d1f867e1552e5397082cbdd9b6f91a4ae11 demo2 | tar -x -C /tmp/field-stock
+          test "$(git hash-object /tmp/field-stock/demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          node ops/qa/r265-backup-daily-activity-contract/contract.test.cjs /tmp/field-contract/v4.cjs /tmp/field-contract/model.cjs
