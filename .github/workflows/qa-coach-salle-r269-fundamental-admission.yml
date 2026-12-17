@@ -12,24 +12,32 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 4
           sparse-checkout: |
             demo2
-            ops/qa/coach-salle-r269-exact-fundamental-admission
+            ops/qa/coach-salle-r269-fundamental-admission
       - run: |
           set -euo pipefail
           BASE=be390d5e9b5de5eb9afde8d5d1847ebf3c4be8bf
           test "$(git rev-parse "$BASE:demo2/index.html")" = 75d914d4ab12dc503aa6dae0ebdcd792a6e6aab8
           test "$(git rev-parse "$BASE:demo2/sw.js")" = ad09e77f81e980bb8de17e789f9d1b3a4d12ec31
           mkdir stock evidence
-          git archive "$BASE" demo2 | tar -xf - -C stock
+          mkdir candidate
+          git archive "$BASE" demo2 animation-lab ops | tar -xf - -C stock
+          git archive HEAD demo2 animation-lab | tar -xf - -C candidate
+          for arm in stock candidate; do
+            rm -rf "$arm/demo2/tests"
+            python3 stock/ops/build-stride-demo-catalogue.py "$arm/demo2"
+            python3 stock/ops/build-stride-lab-cards.py "$arm/demo2" "$arm/animation-lab"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$arm/demo2/sw.js"
+          done
           sha256sum stock/demo2/index.html stock/demo2/sw.js | tee evidence/stock-sha256.txt
           grep -q '^c1847c59' evidence/stock-sha256.txt
           grep -q '^29d5de5a' evidence/stock-sha256.txt
           git diff --name-only "$BASE" HEAD -- demo2 > evidence/product-files.txt
           diff -u <(printf '%s\n' demo2/index.html demo2/sw.js) evidence/product-files.txt
           python3 -m pip install playwright==1.58.0
-          python3 ops/qa/coach-salle-r269-exact-fundamental-admission/pwa.py stock/demo2 demo2 | tee evidence/offline.jsonl
+          python3 ops/qa/coach-salle-r269-fundamental-admission/pwa.py stock/demo2 candidate/demo2 | tee evidence/offline.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:

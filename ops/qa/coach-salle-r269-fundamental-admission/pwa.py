@@ -23,12 +23,12 @@ srv=ThreadingHTTPServer(('127.0.0.1',0),Local)
 srv.build=stock;srv.cut=False;srv.rejected=0
 Thread(target=srv.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{srv.server_port}/'
-stockkey='coach-demo2-v1.0.216-r269'
+stockkey='stride-demo-current-v1.0.216-r269'
 candkey=stockkey+'-qa-hinge-orders'
 base=datetime(2026,1,5,18,tzinfo=timezone.utc)
 def sw(p,key):
  p.wait_for_function("""async key=>!!navigator.serviceWorker.controller &&
-  (await caches.keys()).filter(k=>k.startsWith('coach-demo2-')).length===1 &&
+  (await caches.keys()).filter(k=>k.startsWith('stride-demo-current-')).length===1 &&
   (await caches.keys()).includes(key) && !!(await (await caches.open(key)).match('./index.html'))""",arg=key,timeout=15000)
 def reload_offline(p):
  rejected=srv.rejected
