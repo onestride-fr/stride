@@ -1,0 +1,49 @@
+name: Coach 17 · transition PWA et retour r265 · QA
+on:
+  push:
+    branches: [qa/ch17-unified-r265]
+    paths:
+      - '.github/workflows/qa-ch17-unified-rollback.yml'
+      - 'ops/qa/ch17-unified-r265/rollback.py'
+permissions:
+  contents: read
+jobs:
+  rollback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          bash ops/qa/ch17-unified-r265/stage.sh | tee /tmp/ch17-hashes.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('/tmp/ch17-unified/full/demo2')
+          for file in ('index.html','sw.js'):
+              p=root/file
+              b=p.read_bytes()
+              assert b.count(b'./stride-coach-force.js?v=3')==1
+              b=b.replace(b'./stride-coach-force.js?v=3',b'./stride-coach-force.js?v=4')
+              if file=='sw.js':
+                  import re
+                  b,n=re.subn(rb"const C='[^']+'",b"const C='coach-demo2-qa-ch17-unified-r265'",b,count=1)
+                  assert n==1
+              p.write_bytes(b)
+          PY
+          sha256sum /tmp/ch17-unified/full/demo2/{index.html,stride-coach-force.js,sw.js} | tee /tmp/ch17-transition-hashes.txt
+          python3 -m venv /tmp/ch17-rollback
+          /tmp/ch17-rollback/bin/pip -q install playwright==1.51.0
+      - run: |
+          set -euo pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          /tmp/ch17-rollback/bin/python -u ops/qa/ch17-unified-r265/rollback.py /tmp/ch17-unified/stock/demo2 /tmp/ch17-unified/full/demo2 | tee /tmp/ch17-transition.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch17-pwa-transition-two-tabs
+          path: |
+            /tmp/ch17-hashes.txt
+            /tmp/ch17-transition-hashes.txt
+            /tmp/ch17-transition.log
