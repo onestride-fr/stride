@@ -34,3 +34,6 @@
  #strideExerciseInfo .stride-bike-pilot-media .stride-bike-pilot-side{height:clamp(100px,42dvh,165px)}
  #strideExerciseInfo .stride-consult-guide section{font-size:.88rem}
 }
+.ux266-tabs,.ux266-preview-toolbar{grid-auto-columns:minmax(0,1fr)}
+.ux266-tabs button,.ux266-preview-toolbar button{min-width:0;white-space:normal;overflow-wrap:anywhere;padding-inline:3px}
+.ux266-tabs:has([data-ux-tab=itinerary]){grid-template-columns:minmax(0,1.24fr) repeat(3,minmax(0,1fr))}
