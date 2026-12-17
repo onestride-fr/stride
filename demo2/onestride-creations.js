@@ -461,7 +461,7 @@ function open(){guard(()=>{
  const owner=profiles.current;
  check(owner);
  const cat=catalogue();let db=library(owner,d);
- let registry=db.read(),draft,id,venue,pending,received=false;
+ let registry=db.read(),draft,id,venue,pending,received=false,fileRequest=0;
  const defaults={libraryQuery:'',libraryType:'',libraryPlace:'',librarySort:'',onlyFavorites:false,onlyReceived:false};
  const filters={...defaults};
  let scroll=0;
@@ -495,13 +495,13 @@ function open(){guard(()=>{
   '<option '+(place===k?'selected ':'')+'value="'+esc(k)+'">'+esc(k)+'</option>').join('');
  const newSlot=(m=registry.models[0],day=0)=>({model:m?structuredClone(m):null,place:m?.venueRef||d.gym||strideHome,day,minutes:30});
  const newWeek=()=>({phase:'Base',slots:[newSlot()]});
- function planEditor(plan,source){
+ function planEditor(plan,source,incoming=false){
   const calendar=plan?.schedule;
   const count=plan?.weeks.flat().length||0;
-  const next=plan&&nextSlot(plan);
-  const completed=plan?(next?next.slot+Number(!!latestAttempt(plan,next)):count):0;
+  const next=plan&&!incoming&&nextSlot(plan);
+  const completed=plan&&!incoming?(next?next.slot+Number(!!latestAttempt(plan,next)):count):0;
   let position=0;
-  planner={source:plan,completed,name:plan?.name||'',goal:calendar?.goal||'',start:calendar?.start||localDay(Date.now()),
+  planner={source:incoming?null:plan,received:incoming,completed,name:plan?.name||'',goal:calendar?.goal||'',start:calendar?.start||localDay(Date.now()),
    weeks:plan?plan.weeks.map((week,w)=>({
     phase:calendar?.weeks[w].phase||'Base',
     slots:week.map((key,i)=>({...newSlot(plan.registry.models.find(m=>m.id===key),i),
@@ -652,7 +652,7 @@ function open(){guard(()=>{
     return m.id;
    });
   });
-  const updated={...prior?.received?{received:true}:{},id:prior?.id||uid(),version,name:p.name.trim(),weeks,schedule,
+  const updated={...(prior?.received||p.received)?{received:true}:{},id:prior?.id||uid(),version,name:p.name.trim(),weeks,schedule,
    registry:{version:1,owner,revision:version,models:[...models.values()]}};
   const plans=structuredClone(d.manualPlans||[]);
   if(prior){
@@ -716,11 +716,11 @@ function open(){guard(()=>{
  function protectedPlan(plan){
   return d.active?.manualPlanId===plan.id||d.history.some(h=>h.manualPlanId===plan.id);
  }
- function structure(m){
+ function structure(m,preview=false){
   const draft=m.draft;
   return '<details><summary>Structure · '+(draft.rounds??1)+' tour(s)</summary><ol>'+
    draft.exercises.map(x=>{
-    const dose=s=>(x.mode==='timed'?s.seconds+' s':s.reps+' rép.'+(s.kg!=null?' à '+s.kg+' kg':''))+' · repos '+s.rest+' s';
+    const dose=s=>(x.mode==='timed'?s.seconds+' s':s.reps+' rép.'+(!preview&&s.kg!=null?' à '+s.kg+' kg':''))+' · repos '+s.rest+' s';
     const sets=x.series.map(dose);
     return '<li><b>'+esc(cat[x.exercise]?.title||x.exercise)+'</b><br>'+
      (new Set(sets).size===1?sets.length+' × '+sets[0]:sets.join('<br>'))+
@@ -819,6 +819,7 @@ function open(){guard(()=>{
   filterList();box.scrollTop=scroll;
  }
  async function restorePrivate(input){
+  const request=++fileRequest;
   const file=input.files?.[0];input.value='';
   if(!file)return;
   let payload;
@@ -827,10 +828,12 @@ function open(){guard(()=>{
    if(x.kind===strideAllBackupKind)payload=x;
    else if(strideBackupKindAllowed(x.kind))payload={version:1,items:[{name:'Copie locale · '+(x.data?.name||'Profil').slice(0,60),data:x.data}]};
    else throw Error();
-  }catch{return alert('Sauvegarde incompatible. Aucun profil ajouté.')}
-  if(!input.isConnected)return;
+  }catch{if(request===fileRequest&&input.isConnected)alert('Sauvegarde incompatible. Aucun profil ajouté.');return}
+  if(request!==fileRequest||!input.isConnected)return;
   writeLocked(box,owner,async()=>{
    try{
+    if(request!==fileRequest||!input.isConnected)return;
+    if(JSON.stringify(db.read())!==JSON.stringify(registry))return alert(messages.conflict);
     const before=profiles;
     await strideRestoreAll(payload);
     if(before!==profiles){box.close();alert('Restauration terminée. Choisis le profil ajouté.')}
@@ -844,6 +847,7 @@ function open(){guard(()=>{
  function edit(){return atVenue(venue,renderEditor)}
  function renderEditor(){
   box.innerHTML='<h2>Ma séance · '+esc(venue)+'</h2>'+
+   (received?'<p>Copie reçue sans charges. Vérifie tes valeurs. Enregistrer ajoute une séance indépendante, même si le nom existe déjà.</p>':'')+
    (editing?.plan?'<p>Adaptation ponctuelle · le modèle sera conservé.</p><label>Lieu de cette séance<select id="oncePlace">'+places(venue)+'</select></label>':'')+
    '<form><label>Nom<input required maxlength="80" id="manualName" value="'+esc(draft.title)+'"></label>'+
    '<label>Tours du circuit<input id="rounds" type="number" min="1" max="20" required value="'+(draft.rounds??1)+'"></label>'+
@@ -868,37 +872,50 @@ function open(){guard(()=>{
   }
   if(t.id==='privateFile')return restorePrivate(t);
   if(e.target.id!=='copyFile')return;
-  const file=e.target.files?.[0];
+  const request=++fileRequest,file=e.target.files?.[0];
   e.target.value='';
   if(!file)return;
   let payload;
   try{
    if(file.size>4194304)throw Error();
    payload=JSON.parse(await file.text());
-  }catch{return alert(messages.copy)}
+  }catch{if(request===fileRequest&&e.target.isConnected)alert(messages.copy);return}
   guard(()=>{
-   if(!box.open||!e.target.isConnected)return;
+   if(request!==fileRequest||!box.open||!e.target.isConnected)return;
    check(owner);
    const inbound=parseCopy(payload);
-   if(payload.sessions.some(s=>s.place==='gym')&&(!d.gym||strideAtHome()))fail('gym');
+   // Resolve foreign venues only in a local draft. Never change profile settings.
+   const rooms=venues().filter(v=>v!==strideHome);
+   if(payload.sessions.some(s=>s.place==='gym')&&(!rooms.includes(d.gym)||rooms.length>1)){
+    if(!rooms.length)fail('gym');
+    box.innerHTML='<h2>Salle de la copie</h2><p>Le lieu actif reste inchangé. Tu pourras adapter chaque étape du programme.</p>'+
+     '<label>Salle locale<select id="copyGym">'+rooms.map(v=>'<option '+(v===d.gym?'selected ':'')+'value="'+esc(v)+'">'+esc(v)+'</option>').join('')+
+     '</select></label><button data-op="bind-room">Vérifier la copie</button><button data-op="back">Retour sans enregistrer</button>';
+    pending={payload,inbound};
+    return;
+   }
+   previewCopy(inbound);
+  });
+ };
+ function previewCopy(inbound){
    if(!inbound.weeks.length){
     const model=inbound.sessions[0];
-    if(d.gym!==model.venueRef)fail('venue');
-    received=true;id=model.id;draft=model.draft;venue=d.gym;
-    edit();
-    box.querySelector('h2').insertAdjacentHTML('afterend','<p>Copie sans charges. Vérifie tes valeurs avant d’enregistrer.</p>');
-    return;
+    received=true;id=model.id;draft=model.draft;venue=model.venueRef;
+    return edit();
    }
    pending=inbound;
    box.innerHTML='<h2>Programme reçu</h2><p>'+pending.weeks.length+' semaine(s) · Copie sans charges. Renseigne tes valeurs locales.</p>'+
+    '<p>Cette copie sera ajoutée sans remplacer tes programmes. Un même numéro conserve les mêmes réglages à chaque passage.</p>'+
+    '<ol id="copyWeeks">'+pending.weeks.map(week=>'<li>'+week.map(key=>esc(pending.sessions.find(m=>m.id===key).draft.title)).join(' → ')+'</li>').join('')+'</ol>'+
     '<label>Nom<input id="copyName" value="Programme reçu" maxlength="80"></label>'+
-    pending.sessions.map((m,i)=>'<section><h3>'+esc(m.draft.title)+' · '+esc(m.venueRef)+'</h3>'+
+    pending.sessions.map((m,i)=>'<section><h3>'+esc(m.draft.title)+' · '+esc(m.venueRef)+'</h3>'+structure(m,true)+
+     (atVenue(m.venueRef,()=>m.draft.exercises.some(x=>!eligible(x.exercise)))?'<p role="alert">Matériel incompatible. Adapte les séances avant de sauvegarder.</p>':'')+
      m.draft.exercises.map((x,j)=>'<p>'+esc(cat[x.exercise].title)+' · '+x.series.length+' × '+(x.series[0].seconds?x.series[0].seconds+' s':x.series[0].reps)+'</p>'+
       (x.mode==='reps'?'<label>Charge (kg)<input type="number" id="load-'+i+'-'+j+'" value="0" min="0" max="400" step="0.5" required></label>':'')).join('')+'</section>').join('')+
-    '<button data-op="accept-copy" class="primary">Enregistrer la copie</button><button data-op="back">Retour sans enregistrer</button>';
-  });
- };
- function acceptCopy(){
+    '<button data-op="adapt-copy">Adapter le calendrier et les séances</button><button data-op="accept-copy" class="primary">Enregistrer la copie</button><button data-op="back">Retour sans enregistrer</button>';
+ }
+ function acceptCopy(adapt){
+  if(JSON.stringify(db.read())!==JSON.stringify(registry))fail('conflict');
   const name=box.querySelector('#copyName').value.trim();
   const copy={owner,version:1,revision:1,models:pending.sessions};
   for(const [i,m] of pending.sessions.entries()){
@@ -910,9 +927,10 @@ function open(){guard(()=>{
    }
    // The native inventory reads the current venue synchronously. Inspect
    // another venue in a temporary view, without saving or changing settings.
-   atVenue(m.venueRef,()=>inspect(copy,m.id));
+   if(!adapt)inspectAt(owner,m);
   }
   const plan={name,received:true,id:crypto.randomUUID(),weeks:pending.weeks,registry:copy};
+  if(adapt)return planEditor(plan,null,true);
   const plans=[...structuredClone(d.manualPlans||[]),plan];
   validatePlans(plans,owner);persist({...d,manualPlans:plans});db=library(owner,d);list(true);
  }
@@ -939,8 +957,8 @@ function open(){guard(()=>{
   e.preventDefault();
   writeLocked(box,owner,()=>{
    if(editing)return submitSlot();
-   if(venue!==d.gym)fail('venue');
-   inspect({owner,revision:1,version:1,models:[{id,draft,venueRef:venue}]},id);
+   if(!received&&venue!==d.gym)fail('venue');
+   inspectAt(owner,{id,draft,venueRef:venue});
    const created=!registry.models.some(m=>m.id===id);
    registry=db.save({id,venueRef:venue,draft,received,expectedRevision:registry.revision});
    list(created);
@@ -971,7 +989,15 @@ function open(){guard(()=>{
   if(op==='private-load')return box.querySelector('#privateFile').click();
   if(op==='import')return box.querySelector('#copyFile').click();
   if(op==='copy')return exportCopy(t.dataset.type==='program'?d.manualPlans[i]:m,t.dataset.type);
-  if(op==='accept-copy')return acceptCopy();
+  if(op==='bind-room'){
+   const room=box.querySelector('#copyGym').value;
+   if(!venues().includes(room)||room===strideHome)fail('gym');
+   const {payload,inbound}=pending;
+   payload.sessions.forEach((s,i)=>{if(s.place==='gym')inbound.sessions[i].venueRef=room});
+   pending=null;
+   return previewCopy(inbound);
+  }
+  if(op==='accept-copy'||op==='adapt-copy')return acceptCopy(op==='adapt-copy');
   if(op==='favorite'||op==='duplicate'){
    const program=t.dataset.type==='program',item=program?d.manualPlans[i]:m;
    if(op==='favorite'){
@@ -1078,7 +1104,8 @@ function independentCopy(draft){
 // Public file contract. Never spread a private draft, profile or exercise log
 // into the file. References are array positions within this single copy.
 function exportCopy(item,type){
- const program=type==='program',models=program?item.registry.models:[item];
+ const program=type==='program',used=program&&new Set(item.weeks.flat());
+ const models=program?item.registry.models.filter(m=>used.has(m.id)):[item];
  const sessions=models.map(m=>{
   const clean=independentCopy(m.draft);
   return {place:m.venueRef===strideHome?'home':'gym',rounds:clean.rounds,
@@ -1120,10 +1147,11 @@ function parseCopy(payload){
   if(!Array.isArray(week)||!integer(week.length,1,7)||week.some(n=>!integer(n,0,sessions.length-1)))fail('copy');
   return week.map(n=>sessions[n].id);
  });
+ if(program&&new Set(weeks.flat()).size!==sessions.length)fail('copy');
  return {sessions,weeks};
 }
 messages.copy='Copie incompatible ou données privées détectées. Aucun import.';
-messages.gym='Sélectionne ta salle avant d’importer une copie contenant des exercices en salle.';
+messages.gym='Ajoute une salle avant d’importer une copie contenant des exercices en salle.';
 // Canonical storage is committed before the in-memory pointer changes.
 function persist(data){
  const owner=profiles.current;

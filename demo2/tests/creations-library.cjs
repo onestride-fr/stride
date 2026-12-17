@@ -121,6 +121,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert.notEqual(savedPlans[1].weeks[0][0],firstPlan.weeks[0][0]);
  assert.equal(savedPlans[1].registry.models[0].draft.exercises[0].series[0].kg,4);
  console.log('Contrat de copie v1 contrôlé par liste blanche. Double import séance et programme, identifiants distincts, santé rejetée, aucune substitution.');
+ if(process.argv.includes('--contrat')){
+  await require('./copies-contrat.cjs')({p,ev,op,upload,plan,session,dialogs,settle,open});
+  assert.deepEqual(errors,[]);return;
+ }
  await op('continue');assert.equal(await p.inputValue('#kg'),'7.5');
  assert.equal(await ev("JSON.stringify([profiles.items.qa,localStorage.getItem('onestride.manual.templates.v1:qa')])"),source);
  assert.equal(await ev("JSON.parse(localStorage.getItem('onestride.manual.templates.v1:qb')).models[0].draft.exercises[0].series[0].kg"),9);

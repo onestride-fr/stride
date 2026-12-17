@@ -35,7 +35,7 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  try{
  await listen(0);
  const port=server.address().port,url='http://127.0.0.1:'+port+'/';
- const rootKey='coach-demo2-v1.0.211-r264',base=library?'coach-demo2-v1.0.212-r265':rootKey+(programmes?'-personalisation-native-2':''),native=rootKey+'-personalisation-bibliotheque-1';
+ const rootKey='coach-demo2-v1.0.211-r264',base=library?'coach-demo2-v1.0.212-r265':rootKey+(programmes?'-personalisation-native-2':''),native=rootKey+'-personalisation-copies-locales-1';
  let p=await ctx.newPage();
  const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
  const activate=async key=>{
