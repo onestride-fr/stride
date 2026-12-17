@@ -1,0 +1,39 @@
+name: Coach 17 · Parcours Force hors ligne · QA
+on:
+  push:
+    branches: [coach/ch17-force-cycle-native-r265]
+    paths:
+      - '.github/workflows/qa-ch17-force-cycle-offline.yml'
+      - 'ops/qa/force-cycle-evidence-r265/offline.cjs'
+permissions:
+  contents: read
+jobs:
+  reopen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        weeks: [8, 12]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix /tmp/onestride-force-pw playwright@1.53.0 --ignore-scripts
+      - env:
+          WEEKS: ${{ matrix.weeks }}
+        run: |
+          set -o pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export NODE_PATH="/tmp/onestride-force-pw/node_modules"
+          sha256sum demo2/stride-coach-force.js
+          timeout -k 5s 110s node ops/qa/force-cycle-evidence-r265/offline.cjs demo2 "$WEEKS" candidate | tee /tmp/ch17-offline.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: force-conseil-hors-ligne-${{ matrix.weeks }}
+          path: /tmp/ch17-offline.json
