@@ -1,4 +1,4 @@
-name: QA r265 — composition native CH14 et CH15 Salle 
+name: QA r265 — composition CH14 et CH15, helper partagé unique 
 on:
   push:
     branches: [qa/ch14-ch15-salle-union-r265]
