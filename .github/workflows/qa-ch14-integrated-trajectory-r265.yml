@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 24
+          fetch-depth: 0
       - run: |
           set -euo pipefail
           test "$(git hash-object demo2/index.html)" = "$(git rev-parse 49dc28c4e9b811fbd557eb7d883ac704f14285a3:demo2/index.html)"
