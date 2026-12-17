@@ -1,0 +1,36 @@
+name: CH13 — témoins adjacents du split 5 jours
+on:
+  push:
+    branches: [coach/salle-ch13-r265-sport-secondaire]
+    paths: ['ops/qa/salle-ch13-sport-secondaire-r265/adjacent.py']
+permissions: {}
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - name: Cas appariés dans Objectifs, Parcours et lecteur
+        shell: bash
+        env:
+          PROFILES: 'hike5-legs-none hike5-legs-absent'
+        run: |
+          set -euo pipefail
+          mkdir code stock
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/aa755d1f867e1552e5397082cbdd9b6f91a4ae11" | tar -xz --strip-components=1 -C stock
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA}" | tar -xz --strip-components=1 -C code
+          cd code
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.212 r265'
+          for base in "$PWD/demo2" "$PWD/../stock/demo2"; do python3 ops/build-stride-demo-catalogue.py "$base"; done
+          for guard in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node demo2/tests/$guard.cjs; done
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for name in $PROFILES; do
+            waves=2
+            case "$name" in hike4|hike5-legs|racket3|racket4|racket5) waves=4;; esac
+            for root in ../stock/demo2 demo2; do
+              suffix=base; test "$root" != demo2 || suffix=candidate
+              .venv/bin/python ops/qa/salle-ch13-sport-secondaire-r265/adjacent.py "$root" "$name" "$waves" > "/tmp/$name-$suffix.jsonl"
+            done
+            python3 ops/qa/salle-ch13-sport-secondaire-r265/compare.py "/tmp/$name-base.jsonl" "/tmp/$name-candidate.jsonl" "$name" "$waves"
+          done

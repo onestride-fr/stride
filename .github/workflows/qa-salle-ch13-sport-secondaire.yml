@@ -2,6 +2,7 @@ name: CH13 — spécialisation sportive secondaire Salle
 on:
   push:
     branches: [coach/salle-ch13-r265-sport-secondaire]
+    paths: ['demo2/index.html', 'ops/qa/salle-ch13-sport-secondaire-r265/matrix.py', 'ops/qa/salle-ch13-sport-secondaire-r265/compare.py']
 permissions: {}
 jobs:
   native:
