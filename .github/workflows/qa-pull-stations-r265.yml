@@ -1,7 +1,6 @@
 name: QA Coach CH15 confirmed horizontal and vertical pulling
 on:
-  push:
-    branches: [coach/salle-ch15-pull-stations-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -9,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fixture: [pull-highrow, pull-vertical-cable]
+        fixture: [pull-highrow, pull-presumed, pull-vertical-cable, pull-both-confirmed, pull-restricted, pull-old]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
