@@ -1,0 +1,47 @@
+name: QA r265 — composition CH14 et CH15, reprise du repère poulie et garde Dos 
+on:
+  push:
+    branches: [qa/ch14-ch15-salle-union-r265]
+    paths: ['.github/workflows/qa-ch14-ch15-salle-union-final-r265.yml']
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [force, pwa, back]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch14-ch15-salle-union-r265/build.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          C=/tmp/ch15-release
+          A=/tmp/ch15-alone
+          R=ops/qa/ch14-ch15-salle-union-r265
+          test "$(git hash-object "$C/index.html")" = 8a521e0864c5cb374059547728985388b7d9091e
+          python3 "$R/back-only.py" "$C/index.html"
+          python3 "$R/cable-only.py" "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = df603688867db8970bd4835ceefdc6e23a49c80c
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
+          if test "$CASE" = pwa; then bash ops/qa/ch15-release-index-r265/run.sh; exit; fi
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          P=.venv/bin/python
+          if test "$CASE" = force; then
+            V=/tmp/ch14-ch15-before-force
+            sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-ch14-ch15-before-force/' "$V/sw.js"
+            sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-ch14-ch15-with-force/' "$C/sw.js"
+            "$P" /tmp/ch14-force/pwa-fallback.py "$V" "$C" three
+          else
+            "$P" ops/qa/salle-r265-ch15-combined-native/pull.py "$C" back3 5 | tee /tmp/back-final
+            "$P" ops/qa/salle-r265-ch15-combined-native/pull.py "$C" back3-unavailable 1 | tee /tmp/back-absent
+            "$P" "$R/check-back-guard.py" /tmp/back-final /tmp/back-absent
+          fi
