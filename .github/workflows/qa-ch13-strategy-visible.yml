@@ -16,7 +16,7 @@ jobs:
           python3 -m venv /tmp/ch13-strategy
           /tmp/ch13-strategy/bin/pip install playwright==1.53.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          python3 ops/build-stride-demo-catalogue.py
+          python3 ops/build-stride-demo-catalogue.py demo2
           /tmp/ch13-strategy/bin/python -u ops/qa/ch13-strategy-visible/native.py demo2 baseline
           if test -f ops/qa/ch13-strategy-visible/visible.py; then
             python3 ops/qa/ch13-strategy-visible/visible.py demo2/index.html
