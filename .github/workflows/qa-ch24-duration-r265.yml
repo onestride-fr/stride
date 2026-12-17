@@ -1,0 +1,14 @@
+name: QA CH24 durée r265
+on:
+  push:
+    branches: [qa/coach-ch24-duration-parcours-r265]
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install chromium
+      - run: python demo2/tests/experiments/ch24-duration-r265.py demo2
