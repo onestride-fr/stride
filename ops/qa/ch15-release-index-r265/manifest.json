@@ -7,5 +7,9 @@
   "hingeBlob": "98586031cafd701e6c87ffb4d530ede85203756a",
   "verticalRef": "1bce7e26ba52946dafed8be1fac23b55e66fe6e1",
   "verticalBlob": "d73d007511a8f5cf62d0e536a636f4f8d6b8f76d",
-  "seam": "Leg curl + développé haltères: insertion commune dans le filtre des messages de l’aperçu; conserver les deux conditions et toutes les précédentes."
+  "seam": "Leg curl + développé haltères: insertion commune dans le filtre des messages de l’aperçu; conserver les deux conditions et toutes les précédentes.",
+  "candidateBlob": "6192f148f4a65776516cc2a5c566c8ebf9f20591",
+  "candidateSHA256": "6b638b6e0961e3c5b693bd1d9791a10e7377aead079fb078bf14d67340de0a8e",
+  "run": 49962023886,
+  "testedCommit": "6a9738914dc465625ed34a02da4bb3a9dbb1de11"
 }
