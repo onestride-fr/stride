@@ -1,0 +1,44 @@
+name: Recette Lab 3 ateliers 17 décembre
+on:
+  push:
+    branches: [qa/lab-suivi-portrait-paysage-17dec]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(git rev-parse HEAD^)" = 1a8a8a1ccd3243c6e53857bd990999ee697c9658
+          npm install --no-save playwright
+          npx playwright install chromium --with-deps --only-shell
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lab-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS -o /dev/null http://127.0.0.1:8765/animation-lab/ && break; sleep 1; done
+          cat > lab-smoke.cjs <<'EOF'
+          const { chromium }=require('playwright');
+          const assert=require('node:assert/strict');
+          const exit=e=>{console.error(e);process.exit(1);};
+          (async()=>{let b=await chromium.launch({args:['--no-sandbox']});
+          for(const [width,height] of [[320,568],[667,375]]) {
+          const p=await b.newPage({viewport:{width,height},hasTouch:true,serviceWorkers:'block'});const errors=[],requests=[];
+          p.on('request', req=>requests.push(new URL(req.url()).pathname));
+          p.on('pageerror', e=>errors.push(e.message));
+          await p.goto('http://127.0.0.1:8765/animation-lab/'); 
+          for(const [tab, panel, card, count, marker, filename] of [
+          ['projet-coach','labProjectCoach','details.project-coach-card:not(.project-coach-related)',37,'Catalogue actif audité Salle et Maison','project-coach/lots.json'],
+          ['qualite-fiabilite','labQualityReliability','details.quality-reliability-card',15,'Raccordement natif Parcours / Mon programme','quality-reliability/progress.json'],
+          ['personnalisation-partage','labPersonalisationPartage','details.quality-reliability-card',19,'22,5 kg de l’autre salle','personalisation-partage/progress-v2.json']]){
+          await p.locator('#labMenuButton').click();await p.locator('#lab-tab-'+tab).click();const panelLoc=p.locator('#'+panel);
+          await panelLoc.locator(card).last().waitFor({state:'visible',timeout:5000});assert.equal(await panelLoc.locator(card).count(),count);
+          const el=panelLoc.locator(card).filter({hasText:marker});assert.equal(await el.count(),1);
+          await el.locator('summary').first().click();assert.equal(await el.getAttribute('open'),'');
+          assert.ok(requests.includes('/animation-lab/'+filename));const sz=await p.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);assert.ok(sz[1]<=sz[0]+1,JSON.stringify({tab,sz}));
+          console.log('PASS',width,height,tab,count);
+          }
+          console.log('PAGE ERRORS',JSON.stringify(errors));await p.close();
+          }await b.close();})().catch(exit);
+          EOF
+          timeout 75s node lab-smoke.cjs
