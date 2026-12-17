@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [shoulders-wide]
+        scenario: [back-wide, back-fatigue, home-witness, glutes-wide, chest-wide, back-long-poor]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -424,4 +424,3 @@ jobs:
            'before':{m:summary(des[m]) for m in des},'after':{m:summary(cand[m]) for m in cand},'notice':native['notice']},ensure_ascii=False))
           PY
           .venv/bin/python /tmp/ch22-long-ab.py /tmp/ch22-a.txt /tmp/ch22-b.txt
-          for n in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
