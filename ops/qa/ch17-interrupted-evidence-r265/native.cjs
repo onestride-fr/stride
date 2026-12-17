@@ -142,6 +142,36 @@ const srv=http.createServer((q,s)=>{if(!online){refusedAfterCut++;s.destroy();re
   assert.equal(await indexCacheHash(),indexExpected);
   rows.offline={refusedAfterCut,worker:true,active:true,indexSha256:indexExpected};
  }
+ // Stop a genuinely launched workout after its native cardio timer, before the repère.
+ const timer=tab.locator('#strideCardioAction');
+ await timer.click();
+ const finishAt=await tab.evaluate(()=>d.active.cardioTimer?.end);
+ assert(Number.isFinite(finishAt));
+ await tab.evaluate(at=>{const Old=Date;window.Date=class extends Old{constructor(...a){super(...(a.length?a:[at]));}static now(){return at;}};strideUpdateCardioAction();},finishAt+1000);
+ await timer.click();
+ const menu=tab.getByRole('button',{name:'Options de la séance',exact:true});
+ tab.once('dialog',dlg=>dlg.accept());
+ if(await menu.isVisible()){
+   await menu.click();await tab.getByRole('button',{name:'Terminer la séance maintenant',exact:true}).click();
+ }else await tab.getByRole('button',{name:'Terminer',exact:true}).click();
+ await tab.locator('#stopreason').selectOption('fatigue');
+ await tab.getByRole('button',{name:'Enregistrer mon bilan',exact:true}).click();
+ await tab.waitForFunction(()=>!d.active);
+ const nativeStop=await tab.evaluate(({k,i,mins})=>{
+  const h=d.history.at(-1),past=JSON.stringify(d.history),before=d.program.completed;
+  const returnAt=h.end+3*864e5,Old=Date;window.Date=class extends Old{constructor(...a){super(...(a.length?a:[returnAt]));}static now(){return returnAt;}};
+  const proposed=strideRouteProgramAt(d.program,i,mins);
+  show('journey');document.querySelector('button[onclick="strideUpcomingSession()"]').click();
+  const box=document.querySelector('#strideUpcomingSession[open]');
+  return {advance:before!==i||d.program.completed!==before,ledgerStayed:JSON.stringify(d.history)===past,
+    didWork:h.logs.some(z=>z.durationSeconds>0||z.reps>0),masteryAttempted:h.logs.some(z=>z.k===k),
+    planned:h.originalPlan.includes(k),reason:h.feedback.stopReason,target:proposed.details[k]?.cycleTarget,presentation:box?.textContent||''};
+ },{k:rows.fixture.k,i:rows.fixture.i,mins:rows.fixture.minutes});
+ assert(nativeStop.ledgerStayed&&nativeStop.didWork&&nativeStop.planned&&!nativeStop.masteryAttempted&&!nativeStop.advance);
+ assert.equal(nativeStop.reason,'fatigue');
+ assert.equal(nativeStop.target?.action,candidate?'hold':'reps_advisory',JSON.stringify(nativeStop));
+ if(candidate)assert(nativeStop.presentation.includes('arrêt pour fatigue')&&nativeStop.target.reason==='recent_planned_fatigue');
+ rows.nativeStop={...nativeStop,presentation:undefined};
  console.log(JSON.stringify({...rows,launched}));
  assert.deepEqual(failures,[]);
  }finally{await browser?.close();srv.close();}
