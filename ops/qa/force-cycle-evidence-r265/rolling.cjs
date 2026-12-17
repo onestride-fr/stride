@@ -27,7 +27,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
   const all=Object.keys(E).filter(k=>!k.startsWith('strideVid_')&&!k.startsWith('strideWarm'));
   const target=['press','row','lat'];
   for(const weeks of [${weeks}]) for(const [focus,frequency,level,history] of [['strength',4,'advanced','progress'],['strength',4,'advanced','stalled'],['strength',4,'advanced','break'],['strength',4,'advanced','resumed'],['strength',4,'advanced','fatigue'],['strength',4,'regular','stalled'],['strength',4,'beginner','stalled'],['muscle',4,'advanced','stalled'],['strength',2,'advanced','stalled'],['strength',3,'advanced','stalled']]){
-   const duration=90,id=[weeks,focus,frequency,level,history].join(':'),venue='Salle test A';
+   const duration=focus==='strength'&&frequency===4&&level==='advanced'?30:90,id=[weeks,focus,frequency,level,history].join(':'),venue='Salle test A';
    const p={id,focus,secondary:[],frequency,weeks,completed:0,total:weeks*frequency,started:t0-day,sessions:[],changes:[],strideWeekdays:(frequency===4?[1,2,4,6]:frequency===3?[1,3,5]:[1,4]),coachSplit:''};
    d={name:'Profil fictif',history:[],programHistory:[],health:[],photos:[],settings:{},active:null,focus,secondary:[],level,preferredFrequency:frequency,birthDate:'1990-01-01',gym:venue,coachScreen:'none',lastDuration:duration,strideResistanceExperience:'experienced',readiness:[],externalSports:[],strideGymConfirmed:true,strideGoalsConfirmed:true,program:p};
    profiles.items={fixture:{name:d.name,data:d}};profiles.current='fixture';
