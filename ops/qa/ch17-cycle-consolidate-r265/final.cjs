@@ -23,7 +23,9 @@ const srv=http.createServer((q,s)=>{if(!online){refusedAfterCut++;s.destroy();re
  if(offline)await tab.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:20000});
  const forceCacheHash=()=>tab.evaluate(async()=>{const r=await caches.match('./stride-coach-force.js?v=3');if(!r)throw Error('Module Force absent du cache');const b=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')});
  const expectedCacheHash=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'stride-coach-force.js'))).digest('hex');
- if(offline)assert.equal(await forceCacheHash(),expectedCacheHash);
+ const indexExpected=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'index.html'))).digest('hex');
+ const indexCacheHash=()=>tab.evaluate(async()=>{const r=await caches.match('./index.html');if(!r)throw Error('Index absent du cache');const b=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')});
+ if(offline){assert.equal(await forceCacheHash(),expectedCacheHash);assert.equal(await indexCacheHash(),indexExpected);}
  const rows=await tab.evaluate(({weeks,candidate})=>{
   const day=864e5,t0=Date.UTC(2026,1,16,14),venue='Salle fictive',keys=Object.keys(E).filter(k=>!k.startsWith('strideVid_'));
   let now=t0+(weeks-2)*7*day;
@@ -127,7 +129,8 @@ const srv=http.createServer((q,s)=>{if(!online){refusedAfterCut++;s.destroy();re
   assert.equal(await persistent(),saved);
   assert.equal(await tab.evaluate(()=>navigator.onLine),false);
   assert.equal(await forceCacheHash(),expectedCacheHash);
-  rows.offline={refusedAfterCut,worker:true,active:true};
+  assert.equal(await indexCacheHash(),indexExpected);
+  rows.offline={refusedAfterCut,worker:true,active:true,indexSha256:indexExpected};
  }
  console.log(JSON.stringify({...rows,launched}));
  assert.deepEqual(failures,[]);
