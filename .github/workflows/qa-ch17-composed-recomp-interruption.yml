@@ -1,0 +1,84 @@
+name: Coach 17 · combined recomp and interruption · QA
+on:
+  push:
+    branches: [qa/ch17-composed-recomp-interruption-r265]
+    paths:
+      - '.github/workflows/qa-ch17-composed-recomp-interruption.yml'
+      - 'ops/qa/ch17-composed-recomp-interruption-r265/**'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {focus: fat, secondary: chest, level: regular, station: press, weeks: 8}
+          - {focus: glutes, secondary: '', level: advanced, station: hip, weeks: 6}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          FOCUS: ${{ matrix.focus }}
+          LEVEL: ${{ matrix.level }}
+          STATION: ${{ matrix.station }}
+          SECONDARY: ${{ matrix.secondary }}
+          WEEKS: ${{ matrix.weeks }}
+        run: |
+          set -euo pipefail
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          for package in /tmp/ch17-compose-q/{mixed,joint}; do
+            for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$package/tests/$s.cjs"; done
+          done
+          python3 -m venv /tmp/ch17-compose-q/pw
+          /tmp/ch17-compose-q/pw/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          bench=ops/qa/ch17-composed-recomp-interruption-r265/longitudinal.py
+          for arm in mixed joint; do
+            mode=0; if test "$arm" = joint; then mode=1; fi
+            EXPECT_ADVICE=yes /tmp/ch17-compose-q/pw/bin/python -u "$bench" "/tmp/ch17-compose-q/$arm" "$FOCUS" "$mode" "$WEEKS" "$STATION" switch "$LEVEL" | tee "/tmp/ch17-compose-result-$arm.jsonl"
+          done
+          python3 - <<'PY'
+          import json,os
+          def read(name):
+              return [json.loads(l) for l in open('/tmp/ch17-compose-result-'+name+'.jsonl') if l.startswith('{')]
+          a,b=map(read,('mixed','joint'))
+          a0,b0=([r for r in results if 'plan' in r] for results in (a,b))
+          assert len(a0)==len(b0)==int(os.environ['WEEKS'])*6
+          props=('cycle','session','kind','plan','dose','sets','ledger')
+          for x,y in zip(a0,b0):
+              assert all(x[k]==y[k] for k in props),(x,y)
+          xa,xb=(next(r for r in branch if 'stopProof' in r) for branch in [a,b])
+          assert xa['stopProof']==xb['stopProof']
+          assert xa['returnAdvice']['action']=='reps_advisory'
+          assert xb['returnAdvice']['reason']=='recent_planned_fatigue'
+          rec=next(r for r in b if 'reopenedAfterFresh' in r)
+          assert rec['reopenedAfterFresh']>=2 and rec['reopenedAdvice']['action']=='reps_advisory'
+          print(dict(closuresPerArm=len(a0),before=xa['returnAdvice'],after=xb['returnAdvice'],reopened=rec))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch17-joint-${{ matrix.station }}
+          path: /tmp/ch17-compose-result-*.jsonl
+  immutable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          for g in stride-coach-force.js sw.js; do cmp /tmp/ch17-compose-q/{mixed,joint}/"$g"; done
+          if test -f /tmp/ch17-compose-q/joint/tests/coach-force-pilot.cjs; then
+            node /tmp/ch17-compose-q/joint/tests/coach-force-pilot.cjs
+          else
+            FORCE=/tmp/ch17-compose-q/joint/stride-coach-force.js node - <<'NODE'
+          const s=require('node:assert/strict'), x=require(process.env.FORCE);
+          for(const k of ['historyEvidence','forceRoleAdvice','followsRotation'])s.equal(typeof x[k],'function');
+          NODE
+          fi
