@@ -55,6 +55,7 @@ with sync_playwright() as w:
   nav(p,'history');expect(cta).to_be_visible()
   p.clock.set_fixed_time(t0+timedelta(minutes=5))
   cta.click();add(p,'hiking',22)
+  expect(opened(p)).to_have_count(0)
   assert p.evaluate('externalSportEvents().length')==2 and p.evaluate(snapshot)==state
   p.reload(wait_until='domcontentloaded');nav(p,'history')
   expect(p.locator('[data-stride-journal-activity]')).to_contain_text('22 min')
@@ -72,8 +73,10 @@ with sync_playwright() as w:
  A.get_by_role('button',name='Ajouter une activité',exact=True).click()
  B.get_by_role('button',name='Ajouter une activité',exact=True).click()
  add(B,'team',28)
+ expect(opened(B)).to_have_count(0)
  assert B.evaluate('externalSportEvents().length')==1
  add(A,'cycling',31)
+ expect(opened(A)).to_have_count(0)
  B.reload(wait_until='domcontentloaded');nav(B,'history')
  vals=B.evaluate('externalSportEvents().map(x=>x.type).sort()')
  print('ADMISSION_MULTI_TAB',{'before':'team','after':vals,'verdict':'HOLD lost outing written in peer tab' if vals==['cycling'] else 'review'},flush=True)
