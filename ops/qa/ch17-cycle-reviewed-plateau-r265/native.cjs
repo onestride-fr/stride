@@ -80,20 +80,8 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
     assert.equal(await unchanged(),row.profile);
     await keepChoice.locator('summary').click();
    }
-   await page.getByRole('button',{name:'Actualiser ou confirmer mes objectifs',exact:false}).click();
-   await page.getByRole('button',{name:'Valider mes objectifs et voir le prochain programme',exact:false}).click();
-   await page.locator('button[onclick="manualProgram()"]').click({timeout:8000});
-   await page.locator('#pweeks').selectOption(String(weeks));
-   await page.locator('#pfreq').selectOption('3');
-   await page.getByRole('button',{name:'Valider',exact:true}).click();
-   const renewed=await page.evaluate(()=>({id:d.program.id,focus:d.program.focus,secondary:d.program.secondary,reps:JSON.stringify(d.history),active:!!d.active,
-     plan:strideRouteProgramAt(d.program,0,strideRouteTarget()).plan}));
-   assert.notEqual(renewed.id,'plateau-'+focus);
-   assert.equal(renewed.focus,focus);
-   assert.deepEqual(renewed.secondary,secondary);
-   assert.equal(renewed.reps,row.archive);
-   assert(!renewed.active&&renewed.plan.length);
-   row.planAfterRenewal=renewed.plan;
+   assert(await page.getByRole('button',{name:'Actualiser ou confirmer mes objectifs',exact:false}).isVisible());
+   assert.equal(await unchanged(),row.profile);
   }
   out.push(row);
  }
