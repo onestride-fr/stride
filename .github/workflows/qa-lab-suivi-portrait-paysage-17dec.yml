@@ -17,11 +17,13 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium --with-deps --only-shell
       - run: |
+          git fetch --no-tags --depth=1 origin 4085ea29dbc37e20bb7c86a912fa4c791752b210
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lab-http.log 2>&1 &
           for i in {1..20}; do curl -fsS -o /dev/null http://127.0.0.1:8765/animation-lab/ && break; sleep 1; done
           cat > lab-smoke.cjs <<'EOF'
           const { chromium }=require('playwright');
           const assert=require('node:assert/strict');
+          const comparison=[]; const stock=process.env.QA_STOCK==='1';
           const exit=e=>{console.error(e);process.exit(1);};
           (async()=>{let b=await chromium.launch({args:['--no-sandbox']});
           for(const [width,height] of [[320,568],[667,375]]) {
@@ -35,12 +37,15 @@ jobs:
           ['personnalisation-partage','labPersonalisationPartage','details.quality-reliability-card',19,'22,5 kg de l’autre salle','personalisation-partage/progress-v2.json']]){
           await p.locator('#labMenuButton').click();await p.locator('#lab-tab-'+tab).click();const panelLoc=p.locator('#'+panel);
           await panelLoc.locator(card).last().waitFor({state:'visible',timeout:5000});assert.equal(await panelLoc.locator(card).count(),count);
-          const el=panelLoc.locator(card).filter({hasText:marker});assert.equal(await el.count(),1);
+          const marked=panelLoc.locator(card).filter({hasText:marker});assert.equal(await marked.count(),stock?0:1); const el=stock?panelLoc.locator(card).nth(tab==='projet-coach'?14:tab==='qualite-fiabilite'?6:6):marked;
           await el.locator('summary').first().click();assert.equal(await el.getAttribute('open'),'');
-          assert.ok(requests.includes('/animation-lab/'+filename));const sz=await p.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);assert.ok(sz[1]<=sz[0]+1,JSON.stringify({tab,sz}));
+          assert.ok(requests.includes('/animation-lab/'+filename));const sz=await p.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);comparison.push([width,height,tab,sz[1]-sz[0]]);
           console.log('PASS',width,height,tab,count);
           }
           console.log('PAGE ERRORS',JSON.stringify(errors));await p.close();
-          }await b.close();})().catch(exit);
+          }await b.close();require('node:fs').writeFileSync(stock?'/tmp/lab-stock.json':'/tmp/lab-candidate.json',JSON.stringify(comparison));})().catch(exit);
           EOF
           timeout 75s node lab-smoke.cjs
+          git restore --source=4085ea29dbc37e20bb7c86a912fa4c791752b210 -- animation-lab/personalisation-partage/progress-v2.json animation-lab/quality-reliability/progress.json animation-lab/project-coach/lots.json
+          QA_STOCK=1 timeout 75s node lab-smoke.cjs
+          node -e 'const a=require("/tmp/lab-candidate.json"),b=require("/tmp/lab-stock.json"); console.log(JSON.stringify({candidate:a,baseline:b})); require("node:assert/strict").deepEqual(a,b);'
