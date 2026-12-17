@@ -1,0 +1,54 @@
+"""Supplemental proof: no seeded Journal, all sets/completions use the native reader."""
+from pathlib import Path
+import os,sys
+os.environ['QA_LEVEL']='regular'
+helper=Path(__file__).with_name('fixture.py').read_text()
+exec(helper.split('\ntry:\n with sync_playwright()',1)[0])
+# The helper serves the candidate exact packaged demo from a local origin.
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
+ ctx=browser.new_context(viewport={'width':390,'height':844},timezone_id='UTC')
+ page=ctx.new_page();page.set_default_timeout(12000);page.on('dialog',lambda box:box.accept())
+ page.goto(origin,wait_until='domcontentloaded');date(page,0)
+ page.evaluate("""()=>{
+ const now=Date.now();
+ d={gym:'QA',theme:'green',birthDate:'1994-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,
+  lastDuration:60,focus:'chest',secondary:[],level:'regular',strideResistanceExperience:'familiar',coachScreen:'none',
+  history:[],health:[],photos:[],readiness:[],settings:{},active:null};
+ profiles={current:'native-history',items:{'native-history':{name:'Fictif',data:d}}};
+ gyms={QA:{present:Object.keys(E).filter(k=>!k.startsWith('strideVid_')),absent:[]}};
+ localStorage.setItem(gymKey,JSON.stringify(gyms));
+ d.program=strideProgramDraft(6,2,undefined,now,'qa-real-native-closures');show('home');save();
+ }""")
+ def start():
+  page.locator('nav [data-route="home"]').click()
+  page.get_by_role('button',name='C’est parti',exact=False).first.click()
+  page.wait_for_function("!!d.active || !!document.querySelector('dialog[open]')")
+  if not page.evaluate('!!d.active'):
+   a=page.locator('dialog[open]').last
+   b=a.locator('[data-stride-ordinary-launch]')
+   if not b.count():b=a.get_by_role('button',name=re.compile('maintenir ma séance|séance habituelle|séance normale|séance prévue|continuer quand même|démarrer le renforcement adapté',re.I))
+   b.first.click()
+  page.wait_for_function('!!d.active')
+ rows=[]
+ for i,day in enumerate([0,3,7,10,14,32]):
+  date(page,day)
+  start();before=page.evaluate("JSON.stringify([d.program,d.active,d.history])")
+  # Find a genuinely logged recent repère in this active plan through the same projection that the UI will show.
+  proof=page.evaluate("""()=>d.active.plan.flatMap(k=>{
+   const note=strideHistoryProvenance(d.program,k,d.active.prescription[k]);
+   return note?.code==='noted'?[{k,describe:note.message}]:[];
+  })""")
+  if i==5:assert not proof,proof
+  payload=batch(page);finish(page,'low')
+  rows.append({'day':day,'before':proof,'sets':payload['sets'],'index':page.evaluate('d.program.completed'),
+   'history':page.evaluate('d.history.length')})
+  assert rows[-1]['history']==i+1 and not page.evaluate('d.active'),rows[-1]
+  if i==1:
+   previous=page.evaluate("JSON.stringify([d.program,d.history])")
+   page.reload(wait_until='domcontentloaded')
+   assert page.evaluate("JSON.stringify([d.program,d.history])")==previous
+ assert page.evaluate('new Set(d.history.map(x=>x.id)).size===d.history.length')
+ assert len([x for x in rows if x['before']])>=1,rows
+ print('NATIVE JOURNAL CLOSURES',json.dumps(rows,ensure_ascii=False),flush=True)
+ browser.close()
