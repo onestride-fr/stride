@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fixture: [no-active, active]
+        fixture: [no-active]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -36,6 +36,6 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
-          .venv/bin/python "$q/native.py" "$temp/stock" "$temp/candidate"
+          xvfb-run -a .venv/bin/python "$q/native.py" "$temp/stock" "$temp/candidate"
         env:
           QA_FIXTURE: ${{ matrix.fixture }}

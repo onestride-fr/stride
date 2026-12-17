@@ -191,10 +191,19 @@ def cold(ctx,prior,live):
   v=e['response']
   if e.get('type')=='Document' and v.get('url','').startswith(origin):events.append([v['status'],v.get('fromServiceWorker')])
  cdp.on('Network.responseReceived',response)
+ cdp.send('Page.enable');frames=[];requests=[]
+ cdp.on('Page.frameNavigated',lambda e:frames.append(e['frame']['url'].replace(origin,'/')))
+ cdp.on('Network.requestWillBeSent',lambda e:requests.append((e.get('type'),e['request']['url'].replace(origin,'/'))) if e.get('type')=='Document' else None)
  network_off=True
  cdp.send('Network.emulateNetworkConditions',{'offline':True,'latency':0,'downloadThroughput':0,'uploadThroughput':0,'connectionType':'none'})
  assert page.evaluate("!navigator.onLine")
- visit(page,True)
+ try:
+  nav=cdp.send('Page.navigate',{'url':origin})
+  assert not nav.get('errorText'),nav
+  page.wait_for_function("""()=>typeof strideProgramRoadmap==='function' && !navigator.onLine && navigator.serviceWorker.controller?.state==='activated'""",timeout=15000)
+ except Exception:
+  print('CDP heading trace: root',page.url,'documents',requests,events,'frames',frames,'refused',rejected-rejected_before,'accepted',len(hits)-initial,flush=True)
+  raise
  assert page.evaluate("!navigator.onLine && navigator.serviceWorker.controller?.state==='activated'")
  assert events==[[200,True]],events
  check_cache(page,NEW,candidate)
@@ -206,7 +215,7 @@ def cold(ctx,prior,live):
  page.close();network_off=False
 try:
  with sync_playwright() as p:
-  browser=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
+  browser=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],headless=False,args=['--no-sandbox','--no-proxy-server','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
   ctx=browser.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},has_touch=True,is_mobile=True,device_scale_factor=3)
   stock_tab=ctx.new_page();visit(stock_tab,False);stock_tab.set_default_timeout(10000);worker(stock_tab,OLD);check_cache(stock_tab,OLD,stock)
   fixture(stock_tab,'qa')
