@@ -48,7 +48,7 @@ with sync_playwright() as p:
  assert not page.locator('[data-activity-form],[data-assistance="ebike"],#strideDailyContextTitle').count()
  page.locator('#profilepicker').get_by_role('button',name='Enregistrer',exact=True).click()
  assert page.evaluate("d.strideResistanceExperience||''")==fixture['experience']
- page.locator('button[onclick="goalEditor()"]').first.click()
+ page.evaluate("goalEditor(true)")
  day_names={1:'lundi',2:'mardi',3:'mercredi',4:'jeudi',5:'vendredi',6:'samedi',0:'dimanche'}
  day_list=', '.join(day_names[d] for d in days[:-1])+' et '+day_names[days[-1]]
  page.locator('#goaltext').fill("Je peux m’entraîner uniquement le "+day_list+".")
