@@ -1,0 +1,19 @@
+name: UX2 Parcours et Mon programme Chromium
+on:
+  push:
+    branches: ['qa/ux-parcours-programme-maquette-r265']
+    paths: ['ops/qa/ux-parcours-programme-maquette-r265/**','.github/workflows/qa-ux-parcours-programme.yml']
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-package-lock --no-save @playwright/test@1.57.0
+      - run: npx playwright install chromium --with-deps
+      - run: |
+          python3 -m http.server 8156 --bind 127.0.0.1 > /tmp/ux2-http.log 2>&1 &
+          printf 'module.exports={use:{baseURL:"http://127.0.0.1:8156"},timeout:25000};\n' > playwright.config.cjs
+          npx playwright test ops/qa/ux-parcours-programme-maquette-r265/ux2.spec.js
