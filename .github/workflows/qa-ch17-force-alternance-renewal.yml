@@ -1,0 +1,39 @@
+name: Coach 17 · alternating force and renewal · QA
+on:
+  push:
+    branches: [qa/ch17-force-alternance-renewal-r265]
+    paths:
+      - '.github/workflows/qa-ch17-force-alternance-renewal.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {weeks: 8, mode: pause}
+          - {weeks: 12, mode: new-cycle}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          WEEKS: ${{ matrix.weeks }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          python3 ops/qa/ch17-cycle-reviewed-plateau-r265/stage-plateau.py /tmp/ch17-compose-q/joint/index.html
+          test "$(sha256sum /tmp/ch17-compose-q/joint/index.html | cut -d' ' -f1)" = c130dd2c2186d6229194b3a2f830bab3979ed8499dcd12f824c1e4cbeac9c382
+          npm install --prefix /tmp/ch17-force-renewal-pw playwright@1.53.0 --ignore-scripts
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export NODE_PATH="/tmp/ch17-force-renewal-pw/node_modules"
+          timeout -k 5s 120s node ops/qa/ch17-force-alternance-renewal-r265/native.cjs /tmp/ch17-compose-q/joint "$WEEKS" baseline "$MODE" | tee /tmp/ch17-force-baseline.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: force-renewal-${{ matrix.weeks }}
+          path: /tmp/ch17-force-*.json
