@@ -1,4 +1,4 @@
-name: QA r265 — composition CH14 et CH15, reprise du repère poulie et garde Dos 
+name: QA r265 — composition CH14 et CH15, reprise du repère poulie et continuité prouvée Dos 
 on:
   push:
     branches: [qa/ch14-ch15-salle-union-r265]
