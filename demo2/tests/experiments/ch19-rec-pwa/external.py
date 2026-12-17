@@ -96,7 +96,7 @@ try:
     }""",[story,age])
     # Native Parcours → programme → saisie effort récent (history stays synthetic).
     page.locator('nav [data-route="journey"]').click()
-    page.get_by_role('button',name='Consulter le programme complet').click()
+    page.get_by_role('button',name='Consulter le programme',exact=True).click()
     page.get_by_role('button',name='Sport hors OneStride').click()
     activity=page.locator('#activitydialog[open]')
     activity.locator('#exttype').select_option('cycling')

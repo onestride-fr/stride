@@ -2,6 +2,7 @@ name: QA CH19 REC feedback provenance
 on:
   push:
     branches: [coach/qa-ch19-rec-fatigue-narrow-r265]
+    paths: ['demo2/tests/experiments/ch19-rec-fatigue/**', 'demo2/index.html']
 permissions:
   contents: read
 jobs:
