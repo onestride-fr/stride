@@ -1002,3 +1002,24 @@ html body.training #strideEndBonusDialog.stride-end-bonus-compact[open]{
  #strideEndBonusDialog .stride-end-bonus-list .stride-exercise-picker-label b{font-size:14px;}
  #strideEndBonusDialog.stride-end-bonus-compact h2{font-size:19px!important;}
 }
+
+/* One quiet cue for media positions and the roadmap pages; only the marker is small. */
+:root{--os-quiet-dot-size:7px;--os-quiet-dot-selected:9px;--os-quiet-dot-idle:.40;--os-quiet-dot-active:.88}
+html #strideExerciseInfo.stride-exercise-consultation .stride-mannequin-dots button{background:transparent!important;box-shadow:none!important;border:0!important;min-width:44px;min-height:44px;padding:0}
+html #strideExerciseInfo.stride-exercise-consultation .stride-mannequin-dots button::after,
+html #strideProgramRoadmap[open] .os-rm-dots button::before,
+#strideLargeViewer .os-quiet-indicators i{
+ width:var(--os-quiet-dot-size);height:var(--os-quiet-dot-size);border-radius:50%;
+ background:currentColor;opacity:var(--os-quiet-dot-idle);border:0;box-shadow:none;
+}
+html #strideExerciseInfo.stride-exercise-consultation .stride-mannequin-dots button[aria-current="true"]::after,
+html #strideProgramRoadmap[open] .os-rm-dots button[aria-current="page"]::before,
+#strideLargeViewer .os-quiet-indicators i.is-current{
+ width:var(--os-quiet-dot-selected);height:var(--os-quiet-dot-selected);background:currentColor;opacity:var(--os-quiet-dot-active)
+}
+#strideLargeViewer .slv-caption{
+ grid-column:2;grid-row:1;display:grid;min-width:0;justify-items:center;align-content:center;gap:4px;
+ text-align:center;line-height:1.15;
+}
+#strideLargeViewer .slv-phase{grid-column:auto;grid-row:auto;max-width:100%;overflow-wrap:anywhere}
+#strideLargeViewer .os-quiet-indicators{display:flex;align-items:center;justify-content:center;gap:5px;min-height:10px}

@@ -1,0 +1,27 @@
+name: QA quiet image indicators
+on:
+  push:
+    branches: [qa/r269-quiet-image-indicators]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          node --check demo2/stride-session-ui.js
+          git archive HEAD demo2 | tar -x -C "$RUNNER_TEMP"
+          B="$RUNNER_TEMP/demo2"
+          python ops/build-stride-demo-catalogue.py "$B"
+          cd ops/qa/quiet-image-indicators
+          mkdir screens
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          python browser.py "$B" 4 matrix
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quiet-indicators-portrait-and-landscape
+          path: ops/qa/quiet-image-indicators/screens
