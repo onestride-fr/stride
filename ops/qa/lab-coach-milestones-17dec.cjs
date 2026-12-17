@@ -29,7 +29,7 @@ const assert=require('node:assert/strict');
     for(const [title,expected] of [
       ['14. Niveaux sportifs',['49934843941','49936698274']],
       ['15. Bibliothèque et variété',['49934315903','49935713175','49936772211']],
-      ['16. Bisets, supersets et techniques avancées',['121894ca','27 parcours','Non activé.']],
+      ['16. Bisets, supersets et techniques avancées',['Codex 1 Cloud','27 parcours','Non activé.']],
       ['17. Progression et périodisation',['49904148713','49936698274'].slice(0,1)]
     ]){
       const card=rows.filter({has:page.getByText(title,{exact:true})});
