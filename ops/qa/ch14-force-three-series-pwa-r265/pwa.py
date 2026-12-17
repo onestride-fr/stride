@@ -102,7 +102,7 @@ try:
         def day_shift(days):
             current=datetime.fromtimestamp(page.evaluate("Date.now()")/1000,timezone.utc)
             page.clock.set_fixed_time(current.replace(hour=18,minute=0,second=0,microsecond=0)+timedelta(days=days))
-        def resume()        def fixed_training_day(i):
+        def fixed_training_day(i):
             offset=7*(i//3)+[0,2,4][i%3]
             page.clock.set_fixed_time(datetime(2026,1,5,18,tzinfo=timezone.utc)+timedelta(days=offset))
         def trace_3():
@@ -121,7 +121,7 @@ try:
              }
              return {plan:s.plan,confirmed,prescription:s.details,kind:s.kind};
             }""")
-:
+        def resume():
             page.get_by_role('button',name='Reprendre →',exact=True).click()
         for index,current in enumerate([stock,candidate,stock,candidate,stock]):
             offline=False

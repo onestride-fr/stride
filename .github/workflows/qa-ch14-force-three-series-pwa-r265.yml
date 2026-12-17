@@ -25,4 +25,5 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m py_compile ops/qa/ch14-force-three-series-pwa-r265/pwa.py
           .venv/bin/python ops/qa/ch14-force-three-series-pwa-r265/pwa.py "$S" "$C" three
