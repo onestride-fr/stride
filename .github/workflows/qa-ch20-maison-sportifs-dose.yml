@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = f436f62f7f4c28908fb249c73b16b1a3689fe463
+          test "$(git hash-object demo2/index.html)" = 6efcdfe70d2ddd8d4a393c307e5f14d116632eb1
           cp -a --reflink=auto demo2 /tmp/composed-athlete
           curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/5960c3c89bfb945165a5a753e2491d63e8df237a/demo2/index.html" -o /tmp/composed-athlete/index.html
           test "$(git hash-object /tmp/composed-athlete/index.html)" = 6cbc453ec8b37bac34b7e408429c03a842fd9723
@@ -114,7 +114,7 @@ jobs:
            displayed=dlg.locator('.stride-route-preview-row').all_inner_texts()
            gap=dlg.locator('[data-stride-home-role-gap]').all_inner_texts()
            warnings=dlg.locator('p').all_inner_texts()
-           warnings=[s for s in warnings if re.search(r'tirage|directement|inventaire|estim',s,re.I)][:14]
+           warnings=[s for s in warnings if re.search(r'tirage|direct|inventaire|estim',s,re.I)][:14]
            desired=page.evaluate("""n=>{const p=d.program;const raw=strideRouteProgramAt(p,p.completed,n);const ordinary=strideQaOrdinaryChoice(raw,n,p);const v=ordinary?strideRouteOrdered(ordinary,strideRouteProgramKey(p,n),strideRouteFull(ordinary)):raw;return {plan:v.plan,details:v.details,rawPlan:raw.plan,ordinary:!!ordinary,estimate:strideEstimateTarget(v,n).planned};}""",target)
            dlg.evaluate('(x)=>x.close()')
            page.evaluate("show('home')")
@@ -277,6 +277,8 @@ jobs:
              assert any('ne contient pas de travail direct des fessiers' in ' '.join(x['warnings']) for x in cand['specs'])
           print(json.dumps({'scenario':case,'closuresEachArm':cand['journal'],'volumeMatched':same,'complementaryUnilateralAt':variants,'additionalRealRepWork':extra,'unlabelledDosesChangedByHistory':diff,'minutes_before':[x['total'] for x in stock['specs']],'minutes_after':[x['total'] for x in cand['specs']]},ensure_ascii=False),flush=True)
           PY
+          dump() { tail -2 stock.log candidate.log 2>/dev/null | cut -c1-5500 || true; }
+          trap dump ERR
           .venv/bin/python -u /tmp/ch20-athlete-dose.py /tmp/composed-athlete "$SCENARIO" > stock.log
           .venv/bin/python -u /tmp/ch20-athlete-dose.py "$PWD/demo2" "$SCENARIO" > candidate.log
           .venv/bin/python -u /tmp/ch20-athlete-compare.py stock.log candidate.log
