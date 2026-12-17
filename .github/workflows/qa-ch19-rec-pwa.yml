@@ -1,0 +1,50 @@
+name: QA CH19 exact PWA and external effort
+on:
+  push:
+    branches: [coach/qa-ch19-rec-fatigue-narrow-r265]
+    paths: ['demo2/tests/experiments/ch19-rec-pwa/**', '.github/workflows/qa-ch19-rec-pwa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [pwa, external]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          c=c9edab1b480d75e64b467f2b3e79e0bd5622ca88
+          s=e6a379c4593c5d20365b9171e067dd21e4151b86
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse "$c:demo2/index.html")"
+          test "$(git diff --name-only "$s" "$c")" = demo2/index.html
+          echo "e658041b5ec604f6f476c4c81567632dcc2e38557a0ce4058d002f2cd0733c9c  demo2/index.html" | sha256sum -c
+          tmp=$(mktemp -d)
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          for id in stock candidate; do cp -a demo2 "$tmp/$id"; done
+          git show "$s:demo2/index.html" > "$tmp/stock/index.html"
+          for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$id"; done
+          qa=demo2/tests/experiments/ch19-rec-pwa
+          if [[ "$SUITE" == pwa ]]; then
+            python3 "$qa/cache.py" "$tmp/candidate"
+            .venv/bin/python "$qa/offline.py" "$tmp/stock" "$tmp/candidate"
+          else
+            for id in stock candidate; do .venv/bin/python "$qa/external.py" "$tmp/$id" "$id" | tee "$tmp/$id.log"; done
+            python3 - "$tmp/stock.log" "$tmp/candidate.log" <<'PY'
+          import sys,json
+          def parse(p):return json.loads(next(x[6:] for x in open(p) if x.startswith('REC19 ')))
+          a,b=map(parse,sys.argv[1:]); assert len(a)==len(b)==16
+          for x,y in zip(a,b):
+            assert x[:2]==y[:2] and x[3:5]==y[3:5],(x,y)
+            print('EXTERNAL19',x[0],x[1],x[2],y[2], 'ext?', 'activité sportive exigeante' in x[-1], 'activité sportive exigeante' in y[-1])
+          PY
+          fi
+        env:
+          SUITE: ${{ matrix.suite }}
