@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  page=ctx.new_page();page.set_default_timeout(10000);page.on('dialog',lambda box:box.accept())
  page.goto(origin,wait_until='domcontentloaded');date(page,0)
  page.evaluate("""()=>{
-  d={gym:'QA',theme:'green',birthDate:'1994-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,lastDuration:75,focus:'balanced',secondary:[],
+  d={gym:'QA',theme:'green',birthDate:'1994-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,lastDuration:45,focus:'balanced',secondary:[],
    level:'beginner',strideResistanceExperience:'new',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{},active:null};
   profiles={current:'qa-actual',items:{'qa-actual':{name:'Fictif',data:d}}};
   gyms={QA:{present:Object.keys(E).filter(k=>!k.startsWith('strideVid_')),absent:[]}};
