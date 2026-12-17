@@ -19,5 +19,5 @@ jobs:
           test -x "$STRIDE_CHROMIUM"
           test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
           python3 -m http.server 8156 --bind 127.0.0.1 > /tmp/ux2-http.log 2>&1 &
-          printf 'module.exports={use:{baseURL:"http://127.0.0.1:8156",launchOptions:{executablePath:process.env.STRIDE_CHROMIUM}}},timeout:25000};\n' > playwright.config.cjs
+          printf 'module.exports={use:{baseURL:"http://127.0.0.1:8156",launchOptions:{executablePath:process.env.STRIDE_CHROMIUM}},timeout:25000};\n' > playwright.config.cjs
           npx playwright test ops/qa/ux-parcours-programme-maquette-r265/ux2.spec.js
