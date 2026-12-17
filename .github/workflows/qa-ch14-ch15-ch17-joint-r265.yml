@@ -33,7 +33,8 @@ jobs:
             S=/tmp/ch15-compose-stock/demo2
             for key in stock union; do
               A="$S"; if test "$key" = union; then A="$C"; fi
-              python3 -c "import re,sys;from pathlib import Path;p=Path(sys.argv[1]);s,n=re.subn(r\"const C='[^']+'\"",\"const C='coach-demo2-joint-\"+sys.argv[2]+\"'\",p.read_text(),count=1);assert n==1;p.write_text(s)" "$A/sw.js" "$key"
+              sed -E -i "s@const C='[^']+'@const C='coach-demo2-joint-$key'@" "$A/sw.js"
+              grep -q "const C='coach-demo2-joint-$key'" "$A/sw.js"
             done
             "$P" -u ops/qa/ch14-ch15-ch17-selector-r265/warm.py "$C" 8 adapter "$S"
           elif test "$CASE" = future-learning; then
