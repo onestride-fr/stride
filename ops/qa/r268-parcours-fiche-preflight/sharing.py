@@ -21,7 +21,7 @@ def bcard(p,new):
   dlg.get_by_role('button',name='Carte suivante').tap()
   return dlg.locator('.journey-summary').filter(has_text='Témoin Beta')
  p.get_by_role('button',name='Options',exact=True).tap()
- return p.locator('.journey-summary').filter(has_text='Témoin Beta')
+ return p.locator('[data-ux-options] > .journey-summary').filter(has_text='Témoin Beta')
 def inspect(p,card,active):
  expect(card).to_be_visible()
  card.get_by_role('button',name='Voir les exercices').tap()
