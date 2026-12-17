@@ -34,4 +34,8 @@ one(" if(step.state==='recover'&&dose?.cycleTarget?.action!=='ease')return",
   if(local?.reason==='force_reestablish')return strideCycleTargetText(local);
  }
  if(step.state==='recover'&&dose?.cycleTarget?.action!=='ease')return""")
+one(" const lead=spec.plan.find(k=>spec.details[k]?.homeStrengthAnchor)||spec.plan.find(k=>spec.details[k]?.doubleProgressionPriority)||spec.plan.find(k=>!isTimed(k)&&strideCompound(k));",
+""" const lead=spec.plan.find(k=>spec.details[k]?.homeStrengthAnchor)||
+  spec.plan.find(k=>spec.details[k]?.cycleTarget?.reason==='force_reestablish')||
+  spec.plan.find(k=>spec.details[k]?.doubleProgressionPriority)||spec.plan.find(k=>!isTimed(k)&&strideCompound(k));""")
 p.write_bytes(s.encode());print(sha256(p.read_bytes()).hexdigest())
