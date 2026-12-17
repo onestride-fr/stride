@@ -55,7 +55,7 @@ def complete(page,idx,venue):
  return recalls,resumed
 
 
-cases=['neutral','trial','supplement','bonus','interrupted','programmed','one-off','legacy']
+cases=['neutral','trial','supplement','bonus','interrupted','programmed','one-off','legacy','trial-with-external']
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
@@ -79,7 +79,7 @@ try:
       programId:p.id,sessionNumber:1,sessionKind:'lowerA',closureKind:'finished',
       originalPlan:['hip'],originalPrescription:{hip},feedback:{difficulty:'extreme',fatigue:'high'}};
      a.logs=[1,2].map(n=>({k:'hip',gym,setNumber:n,kg:18,reps:9,status:'complete',feel:'normal'}));
-     if(story==='trial'){a.programId='trial';d.programHistory=[{id:'trial',trial:true}];a.logs.splice(1);}
+     if(story.startsWith('trial')){a.programId='trial';d.programHistory=[{id:'trial',trial:true}];a.logs.splice(1);}
      if(story==='supplement'){a.supplemental=true;a.logs.splice(1);}
      if(story==='bonus'){a.originalPlan=['leg'];a.logs.splice(1);}
      if(story==='interrupted'){a.partial=true;a.closureKind='interrupted';a.logs.splice(1);}
@@ -91,6 +91,7 @@ try:
       originalPrescription:{hip,leg:hip,ham:hip},feedback:{difficulty:'normal',fatigue:'medium'},
       logs:['hip','leg','ham'].flatMap(k=>[1,2,3].map(setNumber=>({k,gym,setNumber,kg:18,reps:9,status:'complete',feel:'normal'})))}));
      if(story!=='neutral')d.history.push(a);
+     if(story==='trial-with-external')d.externalSports=[{id:now-3600000,date:now-3600000,type:'cycling',minutes:55,effort:'hard'}];
      document.querySelector('nav').style.visibility='';show('home');save();
     }""",[story,age])
     before=page.evaluate("JSON.stringify([d.program,d.history])")
@@ -105,7 +106,9 @@ try:
     chooser=page.locator('#launchadvice[open] [data-stride-ordinary-launch]')
     found=bool(chooser.count())
     if found:
-     assert 'forte fatigue' in page.locator('#launchadvice[open]').inner_text()
+     note=page.locator('#launchadvice[open]').inner_text()
+     if story=='trial-with-external':assert 'activité sportive exigeante' in note
+     else:assert 'forte fatigue' in note
      chooser.click()
     page.wait_for_function('!!d.active')
     assert page.evaluate("d.active.programId===d.program.id&&!d.active.supplemental&&profiles.items.neighbor.data.marker==='unchanged'")
