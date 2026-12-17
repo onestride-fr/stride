@@ -6598,7 +6598,7 @@ function roleIsLongAthleteHome(p,role,target){
 }
 function strideHomeUseAthleteEvidence(p,role,target,now){
  if(!role||role.region==='recovery'||(!role.secondaryGoal&&!role.pair))return false;
- return !!p?.id&&!p.trial&&!p.onceKind&&!d.active&&target>=45&&target<=60&&[2,3].includes(p.frequency)&&
+ return !!p?.id&&!p.trial&&!p.onceKind&&!d.active&&target>=45&&target<=strideMax()&&[2,3].includes(p.frequency)&&
   ['regular','advanced'].includes(d.level)&&['new','returning'].includes(d.strideResistanceExperience)&&
   externalSportFrequency(p)>=2&&d.strideGymConfirmed===true&&strideHomeInventoryReady(d)&&
   ['build','progress'].includes(cyclePhase(p).phase)&&!strideRecentHealthSignal(now);
