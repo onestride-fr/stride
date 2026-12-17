@@ -48,7 +48,12 @@ jobs:
           test "$(git hash-object /tmp/review/ham-only)" = e5174a89355c63de86340af36504c09819faeb1f
           python3 "$D/delta.py" "$C/index.html"
           echo "COMPOSED"; git hash-object "$C/index.html"; sha256sum "$C/index.html"
-          # No changes to product modules, storage, service worker or assets.
+          # Builder varies the cache key by shell hash; no other SW code may change.
+          diff -u "$S/sw.js" "$C/sw.js" || true
+          sed -E "1s/^const C='[^']*'/const C='QA'/" "$S/sw.js" >/tmp/review/sw-stock
+          sed -E "1s/^const C='[^']*'/const C='QA'/" "$C/sw.js" >/tmp/review/sw-candidate
+          cmp /tmp/review/sw-stock /tmp/review/sw-candidate
+          cp "$S/sw.js" "$C/sw.js"
           diff -qr "$S" "$C" | tee /tmp/review/differences || test ${PIPESTATUS[0]} -eq 1
           test "$(wc -l </tmp/review/differences)" -eq 1
           grep -F 'index.html' /tmp/review/differences
