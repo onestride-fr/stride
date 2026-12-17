@@ -6,6 +6,7 @@ const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
 function pick(v) {
  const a=v?.active;
  if(!a || a.partial || a.closed || v.screen!=='rest' || !Number.isFinite(a.restUntil) || a.restUntil<=0) return bad('not_in_rest');
+ if(a.resumedFrom||a.stoppedAt||a.shared||a.isSharedWorkout||a.sharedInviteId||a.sharedPeer)return bad('archived_or_shared_origin');
  if(!v.ownerId || !a.attemptId || typeof v.revision!=='string' || !v.revision) return bad('missing_writer_identity');
  if(!Array.isArray(a.logs)) return bad('missing_series');
  const entry=a.logs.at(-1);
