@@ -1,0 +1,10 @@
+# CH18 : provenance du Journal dans les conseils Salle, r266
+
+Candidate isolated from production. Source `77571df79deee7e68af3a420e382cbfe07e8a547`, HTML blob `e0c4583133787f910861fc69f2d048bf52c5aa9f`, build published r266 proof SHA-256 `9b88ca04cf7690087b44608cac244f7beef9d7808d743fbb253469a1ccb9ea73`. The stage script overlays a uniquely matched delta onto the exact source HTML; no path under `demo2/` in this branch is written.
+
+- Read-only addendum at the actual Guide opening, and in the native Parcours preview’s existing « Ton repère » section (non-force-specific ordinary Salle branch only). Timing, dose, reps, load, program and Journal are not edited.
+- Distinguish recorded easy/well-tolerated complete comparable-shaped sets from examples from another room/program, an equipment-equivalent movement (never a load equivalent), replacements, interruptions/partials, bonus/one-off/shared or supplementary work, changed prescriptions and uncertain history.
+- Assistance is accepted as evidence only when explicitly tagged as assistance. Ordinary load with no legacy tag can be observed if the rest of the provenance is present. No stable machine ID exists in r266; same exercise label plus same venue is not proof of the same physical station. The display says so, and never authorizes or attempts load transfer.
+- This is _not_ a new progression filter and does not resolve the shared state/writer or the known lateral-station prefill HOLD. It does not interpret fixed reps as a new physical workout outcome. No user data, CH16 or official changes.
+
+Native Playwright exercise matrix repeats the same source variants in two regular-cycle contexts; poses the absent-identity cases with fictitious seeded Journal rows; opens the real Parcours preview and Guide controls. Active target is selected with a synthetic one-movement snapshot (not a claimed native workout completion). Candidate and stock must keep identical preview plan, dose, stock advice and profile state across reads. Assistance exercised in Guide. CI result, physical test and independent GPT review must be reported separately.

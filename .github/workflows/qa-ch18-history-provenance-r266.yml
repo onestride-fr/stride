@@ -1,0 +1,23 @@
+name: OneStride - CH18 provenance history r266 (QA only)
+on:
+  push:
+    branches:
+      - qa/ch18-history-provenance-r266
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: |
+          node --check ops/qa/ch18-history-provenance-r266/provenance.js
+          python ops/qa/ch18-history-provenance-r266/stage.py
+          python ops/qa/ch18-history-provenance-r266/native.py
