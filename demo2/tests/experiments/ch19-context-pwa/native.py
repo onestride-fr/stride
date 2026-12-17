@@ -218,21 +218,7 @@ try:
     switch_app(page,release,name,prior)
     page=go_offline(ctx,page,name);date(page,20)
     assert raw(page)==raw(passive)==active and page.evaluate("d.active.logs.some(z=>z.kg===18)")
-    page.get_by_role('button',name=re.compile(r'^Reprendre\s*→
-   # Exercise UI through a genuine Journal commit under the rollback worker.
-   old_entry=page.evaluate('JSON.stringify(d.history[0])')
-   complete(page,4,'Salle fictive')
-   assert page.evaluate("d.program.completed===4&&d.history.length===2&&d.history.at(-1).closureKind==='finished'&&d.history.at(-1).logs.some(z=>z.kg===18&&z.reps===9)&&profiles.items.neighbor.data.marker==='unchanged'")
-   assert page.evaluate('JSON.stringify(d.history[0])')==old_entry
-   durable=raw(page); assert raw(passive)==durable and durable!=active
-   see_journal(page); assert raw(page)==durable
-   reconnect(ctx,page);page.reload(wait_until='domcontentloaded');date(page,20);assert raw(page)==raw(passive)==durable
-   see_journal(page);assert raw(page)==durable
-   print('CONTEXT_PWA19',level,'stock-candidate-stock; planned signal excluded; native active resume and offline journal closure; intact exposed historical row and neighbor',flush=True)
-   ctx.close()
-  browser.close()
-finally:srv.shutdown()
-)).click()
+    page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
     assert raw(page)==raw(passive)==active
     print('ACTIVE_ROUNDTRIP19',level,name,flush=True)
    # Exercise UI through a genuine Journal commit under the rollback worker.
