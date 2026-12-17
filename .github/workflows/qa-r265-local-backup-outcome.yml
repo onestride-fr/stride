@@ -247,6 +247,7 @@ jobs:
             n0=len(notes); read_file(page,dlg,None); assert len(notes)==n0 and disk(page)==original
             changed=json.loads(json.dumps(valid))
             changed['data']['history'][0]['feedback']['note']='Marqueur QA restauration 2026'
+          next(z for z in changed['data']['history'][0]['logs'] if z.get('reps',0)>0)['kg']=17
             legacy=json.loads(json.dumps(changed))
             legacy['kind']='coach-pessac-demo2-web-v1'
             legacy['data']['history'][0]['feedback']['note']='Marqueur QA format ancien'
@@ -264,6 +265,7 @@ jobs:
             assert disk(page)==original and state(page)==before_state
             protection=[x[1] for x in notes[q0:] if x[0]=='alert']
             assert protection and 'Aucun profil ajouté' in protection[0]
+            print('RESTORE_REFUSAL', quota, protection, flush=True)
             page.evaluate("qaFault.key=null");q0=len(notes)
             read_file(page,dlg,changed)
             assert not [x for x in notes[q0:] if x[0]=='alert']
@@ -274,7 +276,7 @@ jobs:
             assert disk(page)==raw and page.evaluate("d.history[0].feedback.note")=='Marqueur QA restauration 2026'
             page.locator('nav [data-route="history"]').click()
             page.locator('#sessionpage button[onclick="sessionDetail(0)"]').click()
-            assert 'Marqueur QA restauration 2026' in page.locator('#sessionpage').inner_text()
+            assert '17 kg × 10' in page.locator('#sessionpage').inner_text()
             assert page.locator('#sessionpage .sessiondetail').count()==1
             install_faults(page); dlg=backup_dlg(page)
             read_file(page,dlg,legacy)
