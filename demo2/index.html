@@ -4482,7 +4482,7 @@ function strideCycleTargetText(step){
  return 'Garde une charge maîtrisée dans la plage prévue. Les données disponibles ne justifient pas de hausse.';
 }
 // One supported hinge for a declared newcomer, without replacing either main glute anchor.
-function strideSupportedNoviceHingeRows(p,kind,rows,now,opts,factor,tired,ext,event){
+function strideSupportedNoviceHingeRows(p,kind,rows,mins,now,opts,factor,tired,ext,event){
  if(!p?.id||p.focus!=='glutes'||p.frequency!==3||!strideIsLowerFocus(p)||kind!=='lowerA'||
     p.trial||p.onceKind||p.closed||d.level!=='regular'||strideJunior()||strideAtHome()||d.active||
     opts.forceCheck||opts.curlShadow||opts.chooseTraining||!d.strideGymConfirmed||
@@ -4505,7 +4505,7 @@ function strideSupportedNoviceHingeRows(p,kind,rows,now,opts,factor,tired,ext,ev
  const established=(Array.isArray(d.history)?d.history:[]).some(h=>!h.once&&!h.supplemental&&!h.isSharedWorkout&&
    h.originalPlan?.includes('kbdead')&&h.logs?.some(z=>z.k==='kbdead'&&z.status==='complete'));
  const fresh=!opts.futurePreview&&p.completed===0&&d.strideResistanceExperience==='new'&&
-   strideUntouchedProgram(p)&&exercisePresent('kbdead')&&!(p.secondary||[]).includes('strength')&&!established&&
+   strideUntouchedProgram(p)&&!Array.isArray(d.strideSessionOrders?.[strideRouteProgramKey(p,mins)])&&exercisePresent('kbdead')&&!(p.secondary||[]).includes('strength')&&!established&&
    factor===1&&!tired&&!ext.hard&&!ext.muscles.size&&event.stage==='none'&&
    !hardFatigue(now)&&!strideRecentHealthSignal(now)&&!d.coachRestrictions?.length&&!d.movementRestrictions?.length;
  if(!kept&&!fresh)return null;
@@ -4633,7 +4633,7 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
    ' varie le travail accessoire de la semaine. Tes repères, la dose et le repos restent identiques. Utilise une charge adaptée à ce mouvement.');
  }
 const ordinaryRows=rankedAccessory?.rows||prescribedRows;
- const supportedHinge=strideSupportedNoviceHingeRows(p,kind,ordinaryRows,now,opts,factor,tired,ext,event);
+ const supportedHinge=strideSupportedNoviceHingeRows(p,kind,ordinaryRows,mins,now,opts,factor,tired,ext,event);
  if(supportedHinge)warnings.push("L’appui au banc permet d’apprendre la charnière de hanche sans avoir à stabiliser une kettlebell. Le hip thrust reste ton repère ; n’utilise pas la charge d’un autre exercice.");
 for(const row of supportedHinge||ordinaryRows){
  const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?'Bloc force : séries plus courtes sur ce mouvement déjà maîtrisé. Garde une marge de 2–3 répétitions ; la charge n’est pas changée.':tired||factor<1?'Très facile, garde 4–5 répétitions en réserve.':row.techniqueHandoff?'Tu retrouves la plage de force sur cet exercice. Garde une charge maîtrisée ; aucune hausse n’est imposée.':row.techniqueGuidance?strideNormalTechniqueCue(row.k):row.techniqueIntro?'Technique d’abord : choisis une résistance facile à contrôler et garde une marge. Arrête la série si le geste se dégrade.':phase.phase==='base'?'Apprends le mouvement : garde 3–4 répétitions en réserve.':'Garde 2–3 répétitions en réserve, sans dégrader la technique.';
