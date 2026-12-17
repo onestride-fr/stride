@@ -56,7 +56,10 @@ with sync_playwright() as pw:
     if stage=='B':
      heading(p,3);expect(p.get_by_role('button',name='Reprendre ma séance',exact=True)).to_be_visible()
      bounds=layout(p);print('VIEW',key,bounds,flush=True)
-     if w in (390,430):assert bounds['bottom']<=bounds['nav']+1,bounds
+     if w in (390,430):
+      assert bounds['bottom']<=bounds['nav']+1,bounds
+      expect(p.locator('.os-par-row:visible')).to_have_count(3)
+     assert p.locator('.os-par-rail [aria-pressed=true]').evaluate("e=>getComputedStyle(e).backgroundColor")!=p.locator('.os-par-rail [aria-pressed=false]').first.evaluate('e=>getComputedStyle(e).backgroundColor')
      again=state(p);p.get_by_role('button',name='Voir l’itinéraire de la séance',exact=True).tap()
      active=p.locator('#strideJourneyItinerary[open]');expect(active).to_be_visible()
      expect(active.locator('[data-stride-route-list] .stride-route-preview-row').first).to_be_visible()

@@ -22,8 +22,8 @@ jobs:
           git archive c237138fd72ae9de04cc19a194e6212f2f047cc4 demo2 | tar -x -C "$C"
           python ops/qa/parcours-rail/apply.py "$B/demo2/index.html"
           python ops/qa/parcours-rail/apply.py "$C/demo2/index.html"
-          test "$(git hash-object "$B/demo2/index.html")" = "e03038c88f9f887d18bcd542bbbb0936cf553109"
-          test "$(git hash-object "$C/demo2/index.html")" = "e3f53282a75acab75ef76f477a160babd04145ad"
+          test "$(git hash-object "$B/demo2/index.html")" = "c2cf70363be19a42d1f228f667e9d929d7cdb1e1"
+          test "$(git hash-object "$C/demo2/index.html")" = "ce5802309fa87fbb2f714190942538ed2aa33ff4"
           for p in "$A/demo2" "$B/demo2" "$C/demo2";do
             rm -rf "$p/tests"
             python ops/build-stride-demo-catalogue.py "$p"
