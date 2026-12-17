@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          fetch-depth: 5
+          fetch-depth: 6
           sparse-checkout: |
             demo2
             ops/qa/coach-salle-r269-fundamental-admission
@@ -34,6 +34,8 @@ jobs:
           sha256sum stock/demo2/index.html stock/demo2/sw.js | tee evidence/stock-sha256.txt
           grep -q '^c1847c59' evidence/stock-sha256.txt
           grep -q '^29d5de5a' evidence/stock-sha256.txt
+          grep -q 'The separate stock barbell pilot remains untouched' candidate/demo2/index.html
+          sha256sum candidate/demo2/index.html candidate/demo2/sw.js | tee evidence/candidate-sha256.txt
           git diff --name-only "$BASE" HEAD -- demo2 > evidence/product-files.txt
           diff -u <(printf '%s\n' demo2/index.html demo2/sw.js) evidence/product-files.txt
           python3 -m pip install playwright==1.58.0

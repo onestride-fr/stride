@@ -1,4 +1,4 @@
-import json,sys,socket
+import json,sys,socket,hashlib
 from pathlib import Path
 from threading import Thread
 from functools import partial
@@ -30,11 +30,16 @@ def sw(p,key):
  p.wait_for_function("""async key=>!!navigator.serviceWorker.controller &&
   (await caches.keys()).filter(k=>k.startsWith('stride-demo-current-')).length===1 &&
   (await caches.keys()).includes(key) && (await (await caches.open(key)).keys()).some(r=>new URL(r.url).pathname.endsWith('/index.html'))""",arg=key,timeout=15000)
-def reload_offline(p):
+def reload_offline(p,expected):
  rejected=srv.rejected
  response=p.reload(wait_until='domcontentloaded')
  assert response is not None and response.from_service_worker, 'The offline document must come from service worker'
  assert srv.rejected>rejected, 'Network fallback was not truly cut'
+ actual=hashlib.sha256(response.body()).hexdigest()
+ want=hashlib.sha256((expected/'index.html').read_bytes()).hexdigest()
+ print(json.dumps({'offlineDocument':actual,'expected':want,'serviceWorker':response.from_service_worker}),flush=True)
+ assert actual==want,'Offline navigation must receive the exact built shell'
+
  p.wait_for_function('typeof coachPrescription==="function" && !!d.program')
 def select60(p):
  p.evaluate("show('home')")
@@ -91,15 +96,11 @@ with sync_playwright() as w:
     p.evaluate("async ()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
     sw(p,candkey)
     srv.cut=True
-    reload_offline(p)
+    reload_offline(p,candidate)
     assert p.evaluate("JSON.stringify({journal:d.history,program:d.program})")==persisted
     assert p.evaluate('key=>d.strideSessionOrders?.[key]||null',key)==order
     assert p.evaluate("exercisePresent('kbdead') && safeAvailable('kbdead')"), 'fictitious venue inventory must survive reload'
-    assert p.evaluate("""async key=>{
-     const cache=await caches.open(key), req=(await cache.keys()).find(r=>new URL(r.url).pathname.endsWith('/index.html'));
-     const response=req&&await cache.match(req);
-     return !!response&&(await response.text()).includes('The separate stock barbell pilot remains untouched');
-    }""",candkey), 'cached document must be the exact candidate'
+
     launchState="""()=>{
      let s=coachPrescription(60,d.program),e=externalExposure(Date.now());
      return {plan:s.plan,warnings:s.warnings,confirmed:exercisePresent('kbdead'),allowed:safeAvailable('kbdead'),
@@ -128,7 +129,7 @@ with sync_playwright() as w:
      assert 'kbdead' in initial['plan'] and 'rdl' not in initial['plan'] and 'legext' not in initial['plan'],initial['plan']
     assert all(x in initial['plan'] for x in ('leg','hip'))
     before=p.evaluate("JSON.stringify({plan:d.active.plan,prescription:d.active.prescription,logs:d.active.logs})")
-    reload_offline(p)
+    reload_offline(p,candidate)
     assert p.evaluate("JSON.stringify({plan:d.active.plan,prescription:d.active.prescription,logs:d.active.logs})")==before
     p.evaluate("show('train')")
    early_rest=False
@@ -160,12 +161,12 @@ with sync_playwright() as w:
     if not manual:
      assert p.evaluate("d.history.at(-1).logs.some(z=>z.k==='kbdead'&&z.status==='complete'&&z.kg===10&&z.reps===10)")
     closed=p.evaluate("JSON.stringify({journal:d.history,program:d.program})")
-    reload_offline(p)
+    reload_offline(p,candidate)
     assert p.evaluate("JSON.stringify({journal:d.history,program:d.program})")==closed
     # Roll back the local isolated shell, never production.
     srv.cut=False;srv.build=stock
     p.evaluate("async ()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
-    sw(p,stockkey);srv.cut=True;reload_offline(p)
+    sw(p,stockkey);srv.cut=True;reload_offline(p,stock)
     assert p.evaluate("JSON.stringify({journal:d.history,program:d.program})")==closed
     assert p.evaluate('!d.active && d.program.completed===3 && d.history.length===3')
     assert p.evaluate('key=>d.strideSessionOrders?.[key]||null',key)==order
