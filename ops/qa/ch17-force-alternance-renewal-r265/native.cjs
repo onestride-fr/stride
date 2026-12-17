@@ -5,20 +5,22 @@ const root=path.resolve(process.argv[2]);
 const weeks=Number(process.argv[3]),candidate=process.argv[4]==='candidate',mode=process.argv[5]||'pause';
 assert([8,12].includes(weeks));
 const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'};
-const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://127.0.0.1').pathname);if(p.endsWith('/'))p+='index.html';if(!p.startsWith(root+'/')||!fs.existsSync(p)||!fs.statSync(p).isFile()){s.writeHead(404).end();return} s.setHeader('content-type',mime[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(s)});
+let online=true,refused=0;
+const srv=http.createServer((q,s)=>{if(!online){refused++;s.destroy();return;}let p=path.join(root,new URL(q.url,'http://127.0.0.1').pathname);if(p.endsWith('/'))p+='index.html';if(!p.startsWith(root+'/')||!fs.existsSync(p)||!fs.statSync(p).isFile()){s.writeHead(404).end();return} s.setHeader('content-type',mime[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(s)});
 (async()=>{
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
  let browser;
  try{
  browser=await chromium.launch({executablePath:process.env.STRIDE_CHROMIUM||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server']});
- const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block',timezoneId:'Europe/Paris'});
+ const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:candidate?'allow':'block',timezoneId:'Europe/Paris'});
  const origin='http://127.0.0.1:'+srv.address().port;
- await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ if(!candidate)await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  const tab=await ctx.newPage(),failures=[];
  tab.on('pageerror',err=>failures.push(err.message));
  console.error('qa: browser ready');
  await tab.goto(origin,{waitUntil:'domcontentloaded'});
  await tab.waitForFunction(()=>typeof strideRouteProgramAt==='function'&&typeof strideHomePreview==='function');
+ if(candidate)await tab.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:20000});
  const rows=await Promise.race([tab.evaluate(`(async()=>{
   let qaNow;const day=86400000,t0=Date.UTC(2026,10,9,14),now=t0+${weeks*7-11}*day;
   qaNow=now;Date.now=()=>qaNow;window.forceQaNow=n=>qaNow=n;
@@ -81,7 +83,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
    const memory=dose?stridePrefillWorkSet(a,k):null;
    scope.push({name,role:dose?.strideForceRole||null,dose:dose?.reps||null,kg:memory?.kg??null,reps:memory?.reps??null,
       advice:!!box.querySelector('[data-stride-force-rep-cue]'),plan:spec.plan,readOnly:before===JSON.stringify([d.program,d.history,d.active,d.focus]),
-      explanation:box.textContent.includes('séries de force et de technique')});
+      explanation:box.textContent.includes('séries de force et de technique'),doseUnchanged:dose?Object.fromEntries(Object.entries(dose).filter(([k])=>!['strideForceReset','strideForceContextBreak'].includes(k))):null});
    box.close();box.remove();
   }
   setup('current');
@@ -134,8 +136,30 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
  },{k:rows.k,want:rows.launch});
  assert(shown.present&&shown.history);
  assert.equal(shown.range,rows.launch.dose.reps);
+ if(candidate)assert(['','0','0.0','0.00'].includes(shown.kg),JSON.stringify(shown));
+ else assert.equal(shown.kg,'24',JSON.stringify(shown));
  rows.visible=shown;
  delete rows.launch;
+ if(candidate){
+  const state=()=>tab.evaluate(()=>JSON.stringify([d.program,d.history,d.active]));
+  const before=await state(), expected=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'index.html'))).digest('hex');
+  online=false;
+  await ctx.setOffline(true);
+  const response=await tab.reload({waitUntil:'domcontentloaded',timeout:15000});
+  assert(response.fromServiceWorker());
+  assert.equal(require('node:crypto').createHash('sha256').update(await response.body()).digest('hex'),expected);
+  assert.equal(await state(),before);
+  const cached=await tab.evaluate(async()=>{const r=await caches.match('./index.html');const bytes=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());return [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('')});
+  assert.equal(cached,expected);
+  const probe=origin+'/not-preloaded-'+Math.random();
+  assert(await tab.evaluate(async u=>{try{await fetch(u);return false}catch{return true}},probe));
+  assert(refused>0);
+  await tab.getByRole('button',{name:'Reprendre',exact:false}).first().click({timeout:8000});
+  const after=await tab.evaluate(k=>({kg:document.getElementById('kg')?.value||'',reset:d.active.prescription[k].strideForceReset===true}),rows.k);
+  assert(after.reset&&['','0','0.0','0.00'].includes(after.kg),JSON.stringify(after));
+  assert.equal(await state(),before);
+  rows.offline={cached,refused,activeUntouched:true,kg:after.kg};
+ }
  console.log(JSON.stringify(rows));
  assert.deepEqual(failures,[]);
  }finally{await browser?.close();srv.close();}
