@@ -1,0 +1,16 @@
+name: QA only Pyrr step-up stock and candidate contract
+on:
+  push:
+    branches: [qa/lab-pyrr-stepup-stock-and-future-r2]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0
+      - run: python qa-lab/pyrr-stepup/check.py
