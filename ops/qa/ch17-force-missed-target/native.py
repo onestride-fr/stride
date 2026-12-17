@@ -92,6 +92,7 @@ def planned(page,idx):
  gap=dlg.locator('[data-stride-home-role-gap]').all_inner_texts()
  warnings=dlg.locator('p').all_inner_texts()
  warnings=[s for s in warnings if re.search(r'tirage|direct|inventaire|estim',s,re.I)][:14]
+ cue=' '.join(dlg.locator('[data-stride-progression]').all_inner_texts())
  desired=page.evaluate("""n=>{const p=d.program;const raw=strideRouteProgramAt(p,p.completed,n);const ordinary=strideQaOrdinaryChoice(raw,n,p);const v=ordinary?strideRouteOrdered(ordinary,strideRouteProgramKey(p,n),strideRouteFull(ordinary)):raw;return {plan:v.plan,details:v.details,rawPlan:raw.plan,ordinary:!!ordinary,estimate:strideEstimateTarget(v,n).planned};}""",target)
  dlg.evaluate('(x)=>x.close()')
  page.evaluate("show('home')")
@@ -116,7 +117,7 @@ def planned(page,idx):
  seen['preview']={'plan':desired['plan'],'rawPlan':desired['rawPlan'],'displayed':displayed,'ordinary':desired['ordinary'],'exact':desired['plan']==seen['plan'] and desired['details']==seen['details']}
  print(json.dumps({'observation':'preview','i':page.evaluate('d.program.completed'),'venue':seen['gym'],'target':target,'actual':seen['plan'],'preview':seen['preview'],'recovery':advisory},ensure_ascii=False),flush=True)
  assert not seen['unsafe'],seen
- seen['day']=date_view
+ seen['cue']=cue;seen['day']=date_view
  seen['advisory']=advisory;seen['gap']=gap;seen['warnings']=warnings;seen['estimate']=desired['estimate']
  return seen
 def snapshot(page):
@@ -178,7 +179,22 @@ try:
    if dose:
     prev=pg.evaluate("""k=>strideRecentAttemptDays(k,Date.now()).map(({h,logs,hard,interrupted})=>({hard,interrupted,kind:h.sessionKind,feedback:h.feedback,range:h.originalPrescription?.[k]?.reps,sets:h.originalPrescription?.[k]?.sets,rest:h.originalPrescription?.[k]?.rest,reps:logs.map(z=>z.reps)}))""",k)
     print('CH17_NATIVE_FORCED_PATTERN',i,dose.get('reps'),dose.get('sets'),dose.get('rest'),dose.get('cycleTarget'),prev,flush=True)
-   style='under' if 2<=i<7 else 'normal'
+   if i in (4,5,6):
+    assert dose and dose['reps']==('8–12' if level=='beginner' else '6–8'),(i,dose)
+    if i in (4,5):
+     reason='force_reestablish' if trial=='candidate' else 'recover'
+     assert dose.get('cycleTarget',{}).get('reason')==reason,(i,dose,seen['cue'])
+     if trial=='candidate':assert ('Deux passages comparables difficiles' if i==4 else 'Premier passage de reprise confirmé') in seen['cue'],(i,seen['cue'])
+    else:assert dose.get('cycleTarget',{}).get('reason')!='force_reestablish'
+    if i==4 and trial=='candidate':
+     denied=pg.evaluate("""dose=>{
+       const key='press',gym=gymName(),program=d.program,now=Date.now(),attempts=strideRecentAttemptDays(key,now);
+       const run=f=>{const a=structuredClone(attempts);f(a.at(-1));return strideCycleWorkTarget({attempts:a,dose,key,gym,program,now,phase:cyclePhase(program).phase,decision:{state:'recover'}}).reason;};
+       return [run(x=>x.h.partial=true),run(x=>x.h.originalPlan=[]),run(x=>x.h.strideRestInserted=[key]),run(x=>x.h.gym='Autre salle'),run(x=>x.logs[0].kg=99),run(x=>x.h.originalPrescription[key].rest+=30)];
+     }""",dose)
+     assert 'force_reestablish' not in denied,denied
+    if i==6 and trial=='candidate' and weeks==8:assert dose['cycleTarget']['action'] in ('load','reps'),dose
+   style='under' if 2<=i<4 else 'normal'
    batch(pg,style=style);finish(pg,'high' if style=='under' and dose else 'medium')
    assert identity(pg)==p_id and pg.evaluate('d.program.completed')==i+1
    assert pg.evaluate("(raw)=>JSON.stringify(d.history.slice(0,-1))===raw",h)
