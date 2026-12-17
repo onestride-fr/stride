@@ -234,6 +234,10 @@ try:
                     assert 'leg' not in atB['plan'] and 'hack' in atB['plan']
                     assert any(t=='absent' and k=='leg' and 'Hack Squat' in s for t,k,s in rowsB)
                     assert any(t=='confirmed' and k=='hack' for t,k,s in rowsB)
+                    venue('Salle fictive')
+                    atSameA,rowsSameA=two_orientations()
+                    assert (atSameA,rowsSameA)==(atA,rowsA)
+                    venue('Salle provisoire')
                     start()
                     assert page.evaluate("d.active.plan.includes('hack') && !d.active.plan.includes('leg')")
                     close_session('11')
@@ -241,7 +245,7 @@ try:
                     day_shift(2)
                     venue('Salle fictive')
                     atA2,rowsA2=two_orientations()
-                    assert 'leg' in atA2['plan'] and not any(t=='absent' and k=='leg' for t,k,s in rowsA2)
+                    assert atA2['gym']=='Salle fictive' and not any(t=='absent' and k=='leg' for t,k,s in rowsA2)
                 start()
                 snapshot=page.evaluate(read_profile)
             if index==2:

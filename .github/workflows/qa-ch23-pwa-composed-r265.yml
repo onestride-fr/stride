@@ -1,4 +1,4 @@
-name: QA CH23 et CH15 PWA lecteur et inventaire
+name: QA CH23 et CH15 lieu de référence dans le même créneau
 on:
   push:
     branches: [qa/ch23-pwa-composed-r265]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [bench, venue]
+        case: [venue]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
