@@ -1,0 +1,26 @@
+name: QA r266 Journal activity concurrency
+on:
+  push:
+    branches: [qa/r266-journal-activity-concurrency]
+    paths: ['.github/workflows/qa-r266-journal-activity-concurrency.yml','ops/qa/r266-journal-activity/*.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/r266-journal-activity
+      - run: |
+          set -euo pipefail
+          python ops/qa/r266-journal-activity/stage.py demo2/index.html
+          python ops/qa/r266-journal-activity/fix.py demo2/index.html
+          sha256sum demo2/index.html demo2/sw.js
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/f43529eed1741e3445876d692af9b9f3144b999e/ops/qa/ch17-force-missed-target/native.py -o fixture.py
+          pip install playwright==1.53.0 
+          CHROME="$(command -v google-chrome)" python ops/qa/r266-journal-activity/native.py demo2 4 candidate

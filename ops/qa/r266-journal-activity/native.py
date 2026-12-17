@@ -78,4 +78,39 @@ with sync_playwright() as w:
  vals=B.evaluate('externalSportEvents().map(x=>x.type).sort()')
  print('ADMISSION_MULTI_TAB',{'before':'team','after':vals,'verdict':'HOLD lost outing written in peer tab' if vals==['cycling'] else 'review'},flush=True)
  assert vals==['cycling','team'],vals
+ # Another tab writes a non-activity change. A stale save must fail visibly,
+ # leave its form open, and not touch the entire stored profile.
+ nav(A,'history')
+ A.get_by_role('button',name='Ajouter une activité',exact=True).click()
+ B.evaluate("d.health.push({date:Date.now(),weight:92});save()")
+ stable=B.evaluate("localStorage.getItem(profileKey)")
+ add(A,'hiking',20)
+ expect(opened(A).get_by_role('alert')).to_contain_text('n’a pas été enregistrée')
+ expect(opened(A).locator('#extminutes')).to_have_value('20')
+ assert B.evaluate("localStorage.getItem(profileKey)")==stable
+ A.reload(wait_until='domcontentloaded');nav(A,'history')
+ assert A.evaluate('d.health.at(-1).weight')==92
+ # Same timestamp, both forms submitted before the next page reload.
+ date(A,0);date(B,0)
+ for tab,sport in [(A,'hiking'),(B,'cycling')]:
+  tab.get_by_role('button',name='Ajouter une activité',exact=True).click()
+  opened(tab).locator('#exttype').select_option(sport)
+  opened(tab).locator('#extminutes').fill('23')
+  opened(tab).locator('#exteffort').select_option('easy')
+ for tab in [A,B]:
+  tab.evaluate("document.querySelector('#activitydialog button[onclick=\"saveExternalSport()\"]').click()")
+ for tab in [A,B]:expect(opened(tab)).to_have_count(0)
+ B.reload(wait_until='domcontentloaded');nav(B,'history')
+ ids=B.evaluate('d.externalSports.map(x=>x.id)')
+ assert len(ids)==len(set(ids))==4
+ # Storage error is never reported as a successful save.
+ B.get_by_role('button',name='Ajouter une activité',exact=True).click()
+ before=B.evaluate("localStorage.getItem(profileKey)")
+ B.evaluate("""()=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){
+  if(k===profileKey)throw new DOMException('QA full','QuotaExceededError');return set.call(this,k,v)}}""")
+ add(B,'hiking',24)
+ expect(opened(B).get_by_role('alert')).to_contain_text('Enregistrement impossible')
+ assert B.evaluate("localStorage.getItem(profileKey)")==before
+ assert B.evaluate('d.externalSports.length')==4
+ print('ACTIVITY_GUARDS',{'uniqueActivities':len(ids),'preservesPeerChange':True,'storageFailureReported':True},flush=True)
  browser.close()
