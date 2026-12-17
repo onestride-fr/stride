@@ -1,0 +1,76 @@
+name: GPT review r84 CH15 — reconstruction read only and missing RESET
+on:
+  push:
+    branches: [qa/gpt-r265-r84-phase-reset-review]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Rebuild pinned r84 in temporary directory (no deployment)
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          DONOR=4944631300c1c7ab75b276c6742d432bb3046e2f
+          git fetch --depth=1 --no-tags origin "$BASE" "$DONOR"
+          git diff --exit-code "$BASE" HEAD -- demo2 animation-lab
+          mkdir -p /tmp/gpt-r84-scripts /tmp/gpt-r84-rebuild
+          for x in rebuild-r84.sh stage.py; do git show "$DONOR:ops/qa/officielle-r84-phase-continuite/$x" >"/tmp/gpt-r84-scripts/$x"; done
+          TMPDIR=/tmp/gpt-r84-rebuild bash /tmp/gpt-r84-scripts/rebuild-r84.sh | tee /tmp/gpt-r84-build.log
+          ROOT="$(head -1 /tmp/gpt-r84-build.log)"
+          test -d "$ROOT/site"
+          echo "ROOT=$ROOT" >> "$GITHUB_ENV"
+          cp -a "$ROOT/site" "$ROOT/candidate"
+          python3 /tmp/gpt-r84-scripts/stage.py "$ROOT/candidate"
+          echo "adf3808912ba7981a454f02943bd5a5fb841dcf04a092d15e6ed3e4364565423  $ROOT/candidate/index.html" | sha256sum -c
+          echo "9ae5c601a936dcf4d420931650c2d30790b7f344dff3d0f46766148c4b4cd80b  $ROOT/candidate/sw.js" | sha256sum -c
+      - name: RESET stock and candidate — compare exact same assertions
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo GPT_RESET_STOCK
+          node demo2/tests/coach-reset-options.cjs "$ROOT/site"
+          echo GPT_RESET_CANDIDATE
+          node demo2/tests/coach-reset-options.cjs "$ROOT/candidate"
+          echo GPT_RESET_BOTH_PASS
+      - name: Targeted new boundary cases on candidate helper (VM only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node - "$ROOT/candidate/index.html" <<'JS'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const html=fs.readFileSync(process.argv[2],'utf8');
+          const fn=html.slice(html.indexOf('function strideR84PhaseComplement('),html.indexOf('function coachPrescription('));
+          const now=Date.UTC(2026,11,17),day=86400000;
+          const p={id:'p',frequency:3,completed:9,weeks:5,focus:'chest',started:now-25*day,gym:'A'};
+          const records=(k,n,dayAgo,id='p')=>({programId:id,sessionNumber:n,sessionKind:'upperA',gym:'A',end:now-dayAgo*day,closureKind:'finished',
+            originalPlan:[k],originalPrescription:{[k]:{sets:2}},feedback:{fatigue:'medium',difficulty:'normal'},
+            logs:[1,2].map(setNumber=>({k,gym:'A',status:'complete',kg:7,reps:10,feel:'normal',setNumber}))});
+          const d={program:p,level:'regular',strideGymConfirmed:true,history:[records('pec',7,7),records('pec',4,14),records('cableflylow',1,5,'previous'),records('cableflylow',2,10,'previous')]};
+          const rows=[{k:'press',sets:3,reps:'8–12',rest:90},{k:'pec',sets:2,reps:'10–15',rest:75}];
+          const ctx={d,E:{pec:['','',''],cableflylow:['','',''],press:['','','']},gyms:{A:{}},gymName:()=> 'A',strideAtHome:()=>false,strideJunior:()=>false,strideAge:()=>30,
+            exercisePresent:()=>true,safeAvailable:()=>true,strideCompound:k=>k==='press',strideUsesEffortClock:()=>false,
+            movementPatterns:{pec:'fly',cableflylow:'fly'},muscleCredits:()=>['chest'],strideMannequinEntry:()=>({images:['example']}),
+            muscleFor:()=> 'chest',localDay:x=>Math.floor(x/day)};
+          vm.createContext(ctx);vm.runInContext(fn,ctx);
+          const alloc=(from,to)=>rows.map(r=>({...r,k:r.k===from?to:r.k}));
+          const call=(a=alloc)=>ctx.strideR84PhaseComplement(p,'upperA',{phase:'progress'},now,rows,a);
+          assert.equal(call()?.key,'cableflylow');
+          const cases=[
+            ['active',()=>{d.active={}},()=>delete d.active],
+            ['wrong venue',()=>{d.history[0].gym='B'},()=>d.history[0].gym='A'],
+            ['pain',()=>{d.history[0].feedback.pain=true},()=>delete d.history[0].feedback.pain],
+            ['unavailable',()=>ctx.safeAvailable=k=>k!=='cableflylow',()=>ctx.safeAvailable=()=>true],
+            ['duplicate day',()=>d.history[3].end=d.history[2].end,()=>d.history[3].end=now-10*day],
+            ['current already closed',()=>d.history.push(records('pec',10,1)),()=>d.history.pop()],
+            ['no art',()=>ctx.strideMannequinEntry=()=>null,()=>ctx.strideMannequinEntry=()=>({images:['example']})]
+          ];
+          for(const [name,set,reset] of cases){set();assert.equal(call(),null,name);reset();}
+          assert.equal(call((from,to)=>alloc(from,to).map(r=>({...r,sets:r.sets+1}))),null,'dose changed');
+          assert.equal(call()?.key,'cableflylow');
+          console.log('GPT_R84_PHASE_HELPER 1 acceptance, 8 vetoes; mocked VM not browser');
+          JS
