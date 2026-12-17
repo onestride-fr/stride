@@ -1,4 +1,4 @@
-name: QA CH15 arbitrage du sélecteur GPT
+name: QA CH15 arbitrage du sélecteur GPT (arbitrage protégé)
 on:
   push:
     branches: [qa/ch15-selector-arbitration-r265]
