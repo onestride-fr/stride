@@ -16,5 +16,9 @@ one("    const next=base+where('upperB');","""    // A future pairing must use t
     const next=base+where('upperB');""")
 one("{forceCheck:check,eventNow:opts.eventNow}","{...pathway,forceCheck:check,eventNow:opts.eventNow}")
 one("{forceCheck:check,eventNow:at}","{...pathway,forceCheck:check,eventNow:at}")
+one(" const pilot=choice&&(!selected||choice.k===selected)?choice:null;", """ // The same anchor remains locked for its complementary Technique slot.
+ // Do not remove the independent ordinary anchor when it is another movement;
+ // the second range is technique only and the role never chooses a load.
+ const pilot=choice&&(!selected||choice.k===selected||choice.decision.role==='technique')?choice:null;""")
 p.write_bytes(s.encode())
 print(sha256(p.read_bytes()).hexdigest())
