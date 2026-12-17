@@ -3840,6 +3840,38 @@ function strideGoalWeekPreview(button){
  }finally{d=original;}
 }
 
+// A new trunk role is supplemental to the agreed split, not equivalence
+// between flexion, anti-rotation and static work.
+function strideCoreFamilyContext(p,now){
+ return p&&!p.trial&&!p.onceKind&&!d.active&&strideAge()>=18&&
+  !(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length&&
+  !strideRecentHealthSignal(now)&&!hardFatigue(now)&&!externalExposure(now).muscles.size&&
+  readinessState(now).factor===1&&eventContext(p,now).stage==='none';
+}
+function strideGymCoreFamily(p,kind,now,plan,details,eligible){
+ if(!eligible||kind!=='upperB'||p.frequency!==4||methodFor(p)!=='upperlower'||strideProgramLayout(p)||
+    d.level!=='advanced'||!['balanced','muscle'].includes(p.focus)||!p.secondary?.includes('core')||
+    p.secondary.some(g=>!['core','balanced','muscle','maintenance'].includes(g))||
+    !strideCoreFamilyContext(p,now)||!details.pal||details.pal.cycleTarget||details.pal.strengthPhase||
+    !safeAvailable('crunch')||!(gyms[gymName()]?.present||[]).includes('crunch')||
+    !strideMannequinEntry('crunch')?.images?.length||plan.includes('crunch'))return 0;
+ const venue=gymName(),slot=p.completed%p.frequency;
+ const did=(h,k)=>h.logs?.some(z=>z?.k===k&&(z.gym||h.gym)===venue&&
+  strideSeriesLogged(z)&&z.feel!=='pain'&&z.status!=='partial');
+ const current=recordedSessions().filter(h=>h.programId===p.id&&h.progressionAdvanced===true&&
+  Number.isInteger(h.sessionNumber)&&h.sessionNumber<=p.completed);
+ // The repeated slot has not established its own Pallof repère. Keep the
+ // week’s actual anti-rotation before proposing a separately measured station.
+ if(current.some(h=>(h.sessionNumber-1)%p.frequency===slot&&did(h,'pal'))||
+    !current.some(h=>h.sessionNumber>=p.completed-slot+1&&did(h,'pal')))return 0;
+ const old=details.pal,reps='10–12',minutes=strideSeriesMinutes(old.sets,old.rest,reps);
+ if(!(minutes>0&&minutes<=old.minutes&&old.sets>=2))return 0;
+ plan[plan.indexOf('pal')]='crunch';
+ details.crunch={sets:old.sets,rest:old.rest,reps,minutes,
+  intensity:'Flexion contrôlée du tronc, sans élan. Choisis une charge propre à cette machine et garde une marge.'};
+ delete details.pal;
+ return old.minutes-minutes;
+}
 function strideSportCoreSlot(p,kind,mins){
  if(kind!=='combined'||mins<40||p.focus!=='sport'||!p.secondary?.includes('core')||p.trial||p.onceKind||
     strideJunior()||strideAtHome()||!['running','cycling','racket','ski'].includes(sportType(p)))return false;
@@ -4669,6 +4701,8 @@ if(heldAnchor){
   details[heldAnchor]={...row,sets:prior,minutes:shorter,doubleProgressionPriority:true};
  }
 }
+remaining+=strideGymCoreFamily(p,kind,now,plan,details,mins>=70&&factor===1&&ready.factor===1&&
+ !tired&&!chooseTraining&&!opts.forceCheck&&!opts.curlShadow);
 strideApplyCycleStrategy(plan,details,p,phase.phase,now);
 return strideNoticeWithoutDirectTarget(p,{plan,details,kind,remaining,warnings,valid:true,...(qaColdVolume?{qaColdVolume}:{})},mins,now,opts,factor,ready,event,tired,ext)}
 function recoveryAlternative(mins,p,now=Date.now(),eventNow=now){if(!coachScreenAllows(d.coachScreen)||readinessState(now).level==='stop'||eventContext(p,eventNow).stage==='event')return null;let k=coachCardio([],p,false);if(!k)return null;let duration=Math.min(10,Math.max(5,Math.floor(mins*.25)));return {plan:[k],details:{[k]:{sets:1,rest:0,reps:'',minutes:duration,intensity:'Récupération très douce, respiration confortable. Arrête si douleur, malaise ou fatigue inhabituelle.'}},kind:'recovery',remaining:mins-duration,warnings:['Récupération complémentaire : cette activité ne valide pas la séance de renforcement prévue.'],valid:true,supplemental:true}}
@@ -6676,6 +6710,16 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
    Object.assign(details[row.k],{homeStrengthAnchor:true,rest:row.rest,
     intensity:'Exercice repère pour la force. Utilise une charge que tu maîtrises, avec une marge de 2 à 3 répétitions. Pas de hausse imposée.'});
   }
+ }
+ // Tapis seul : un repère ventral mesurable, sans retirer un mouvement
+ // ni gagner du temps au détriment des repos ou du retour au calme.
+ if(mode==='classic'&&goal==='balanced'&&!(p.secondary||[]).length&&homeRole?.full&&
+    homeWeekSlot===0&&target>=40&&!chooseTraining&&!tired&&homeFactor===1&&
+    strideGear('mat')&&!plan.some(k=>muscleFor(k)==='core')&&plan.some(k=>!isTimed(k))&&
+    strideCoreFamilyContext(p,now)&&!homeRecent.has('core')&&
+    (weeklyCounts(now,true).core||0)+2<=goalCap(p,'core')&&strideMannequinEntry('plank')?.images?.length){
+  const seconds=d.level==='beginner'?20:25,minutes=strideSeriesMinutes(2,60,'');
+  if(remaining>=3+reserve+minutes&&add('plank',minutes,2,''))details.plank.holdSeconds=seconds;
  }
  homeStrengthLimited=!!eligibleAnchor&&!Object.values(details).some(x=>x.homeStrengthAnchor);
  if(homeStrengthLimited)warnings.push(strideHomeStrengthLimitText);
