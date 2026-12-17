@@ -14,7 +14,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 86fa5748554cc7a1a02749c7e8f3b0d7c47ca121
+          ref: 75e324d399fc07f8d0de3bf17a96308dfd41f92a
           path: candidate
           fetch-depth: 5
           persist-credentials: false
@@ -25,7 +25,7 @@ jobs:
           import json,subprocess
           from pathlib import Path
           b='92766b1f4698a16b9ef304b2e984605d3f90841e'
-          c='86fa5748554cc7a1a02749c7e8f3b0d7c47ca121'
+          c='75e324d399fc07f8d0de3bf17a96308dfd41f92a'
           path='animation-lab/project-coach/progress.json'
           git=lambda *args:subprocess.check_output(['git',*args],text=True)
           assert git('diff','--name-only',b,c).splitlines()==[path,'animation-lab/quality-reliability/progress.json']
@@ -39,7 +39,7 @@ jobs:
             if before!=after:
               changed.append(after['id'])
               assert {k:v for k,v in before.items() if k not in ('inProgress','validation')}=={k:v for k,v in after.items() if k not in ('inProgress','validation')}
-          assert changed==[15,17,19,23],changed
+          assert changed==[15,16,17,19,23],changed
           qpath='animation-lab/quality-reliability/progress.json'
           qb=json.loads(git('show',b+':'+qpath))
           qc=json.loads(git('show',c+':'+qpath))
@@ -107,6 +107,7 @@ jobs:
                 ["23. Matériel et remplacements",["49971747205","Sur branche, pas intégré"]],
                 ["27. Qualité sportive",["49972059230","Sur branche, pas intégré"]],
                 ["15. Bibliothèque et variété",["49973779629","49974425851"]],
+                ["16. Bisets, supersets et techniques avancées",["aa6dc3ba","24 changements réels","Aucune intégration"]],
                 ["17. Progression et périodisation",["49975344011","49975817617"]],
                 ["19. Récupération et adaptation",["49974909786"]],
                 ["23. Matériel et remplacements",["49974909786"]]
