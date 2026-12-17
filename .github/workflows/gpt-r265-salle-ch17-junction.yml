@@ -17,8 +17,8 @@ jobs:
           BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
           UNION=70adad170422b9f73180eba3c708ed637c65d1c2
           FORCE=1a1c96fbc5aad026ec23237b2c221aa6a94aa544
-          test "$(git rev-parse HEAD^)" = "$BASE" || git diff --exit-code "$BASE" HEAD -- demo2 animation-lab
           git fetch --depth=1 --no-tags origin "$BASE" "$UNION" "$FORCE"
+          git diff --exit-code "$BASE" HEAD -- demo2 animation-lab
           git show "$BASE:demo2/index.html" >/tmp/gpt-junction-stock.html
           git worktree add --detach /tmp/gpt-junction-union "$UNION"
           git worktree add --detach /tmp/gpt-junction-force "$FORCE"
