@@ -74,7 +74,8 @@ def fixture(pg,mode):
    closureKind:full?'finished':'interrupted',partial:!full,progressionAdvanced:true,
    logs:Array.from({length:full?2:1},(_,i)=>({k,kg:12+i,reps:10,setNumber:i+1,date:end-500,gym,status:'complete',feel:'normal'})),
    feedback:{difficulty:'normal',fatigue:'medium'},skips:[],skipEvents:[]});
- d.history=[work('hip',6,now-3*86400000,false),work('hip',7,now-2*86400000,true)];
+ const old=Array.from({length:9},(_,i)=>({...work('press',i+1,now-(20-i)*86400000,true),programId:'archive-older',programName:'Programme ancien fictif'}));
+ d.history=[...old,work('hip',6,now-3*86400000,false),work('hip',7,now-2*86400000,true)];
  gyms={[gym]:{present:['bike','hip','row','press','lat','leg','ham','shoulder','eq_mat','eq_latbar'],absent:[]}};
  profiles={current:'fixture',items:{fixture:{name:d.name,data:d},neighbor:{name:'Voisin fictif',data:{marker:'intact',history:[]}}}};
  document.querySelector('nav').style.visibility='';show('home');save();
@@ -106,7 +107,7 @@ def native_read(pg,is_new):
  pg.locator('nav [data-route="history"]').click()
  group=pg.locator('.journalgroup').first
  assert group.get_attribute('open') is not None
- pg.locator('.sessiontile').last.click();entry(pg).wait_for()
+ group.locator('.sessiontile').last.click();entry(pg).wait_for()
  back_app(pg)
  assert group.count()
  pg.locator('nav [data-route="home"]').click()
@@ -119,9 +120,37 @@ def native_read(pg,is_new):
   print('STOCK: retour du détail mène au Journal générique et perd la semaine 3')
  else:
   assert 'Semaine 3 / 8' in programme(pg).inner_text()
-  programme(pg).get_by_role('button',name='Voir le journal').last.click()
-  entry(pg).wait_for();pg.go_back(wait_until='commit');programme(pg).wait_for()
-  assert 'Semaine 3 / 8' in programme(pg).inner_text()
+  p=programme(pg)
+  link=p.get_by_role('button',name='Voir le journal').last
+  link.scroll_into_view_if_needed()
+  before_scroll=p.evaluate('el=>el.scrollTop')
+  link.click();entry(pg).wait_for();pg.go_back(wait_until='commit');p.wait_for()
+  assert 'Semaine 3 / 8' in p.inner_text()
+  assert abs(p.evaluate('el=>el.scrollTop')-before_scroll)<=1,(p.evaluate('el=>el.scrollTop'),before_scroll)
+  p.get_by_role('button',name='Semaine suivante ›').click()
+  row=p.locator('.stride-exercise-row').last
+  row.scroll_into_view_if_needed();pos=p.evaluate('el=>el.scrollTop')
+  row.click();info=pg.locator('#strideExerciseInfo[open]');info.wait_for()
+  pg.keyboard.press('Escape');info.wait_for(state='detached')
+  assert 'Semaine 4 / 8' in p.inner_text()
+  assert abs(p.evaluate('el=>el.scrollTop')-pos)<=1
+  row.click();info.wait_for();pg.go_back(wait_until='commit');info.wait_for(state='detached')
+  assert 'Semaine 4 / 8' in p.inner_text()
+  pg.keyboard.press('Escape');p.wait_for(state='hidden')
+  pg.locator('nav [data-route="journey"]').click()
+  row=pg.locator('.journey-step').filter(has_text='Séance 6 ·').first
+  row.scroll_into_view_if_needed();pos=pg.evaluate('document.scrollingElement.scrollTop')
+  row.click();entry(pg).wait_for();back_app(pg);row.wait_for()
+  assert abs(pg.evaluate('document.scrollingElement.scrollTop')-pos)<=1
+  pg.locator('nav [data-route="history"]').click()
+  archived=pg.locator('.journalgroup').last
+  archived.locator('summary').click();assert archived.get_attribute('open') is not None
+  the_old=archived.locator('.sessiontile').last
+  the_old.scroll_into_view_if_needed();pos=pg.evaluate('document.scrollingElement.scrollTop')
+  the_old.click();entry(pg).wait_for();pg.go_back(wait_until='commit')
+  the_old.wait_for();assert archived.get_attribute('open') is not None
+  assert abs(pg.evaluate('document.scrollingElement.scrollTop')-pos)<=1
+  print('CANDIDATE: Programme S3 via app/browser; exercise S4 via Escape/browser; Parcours and native Journal restored')
  assert raw(pg)==baseline and state(pg)==before
 try:
  with sync_playwright() as pw:
@@ -129,6 +158,15 @@ try:
   dims=(390,844) if os.environ['STRIDE_MODE']=='portrait' else (844,390)
   ctx=browser.new_context(timezone_id='Europe/Paris',viewport={'width':dims[0],'height':dims[1]})
   pg=ctx.new_page();pg.set_default_timeout(10000);visit(pg,False);fixture(pg,'qa')
-  native_read(pg,False)
+  worker(pg,OLD);check_cache(pg,OLD,stock);native_read(pg,False)
+  pending=raw(pg)
+  switch_app(pg,candidate,NEW,OLD);pg=go_offline(ctx,pg,NEW)
+  assert raw(pg)==pending
+  native_read(pg,True)
+  reconnect(ctx,pg);switch_app(pg,stock,OLD,NEW);pg=go_offline(ctx,pg,OLD)
+  assert raw(pg)==pending
+  pg.locator('nav [data-route="history"]').click()
+  assert pg.locator('.sessiontile').count()==11
+  print('PWA r265 -> candidate -> r265, offline each arm, original stored profile/Journal exactly preserved')
   browser.close()
 finally:srv.shutdown()

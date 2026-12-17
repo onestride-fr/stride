@@ -25,6 +25,8 @@ jobs:
           git show "$s:demo2/index.html" > "$tmp/stock/index.html"
           for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$id"; done
           q=ops/qa/ux-nav
+          python3 "$q/cache.py" "$tmp/candidate"
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse "d17971a916d0b84de111e87000e4dec0b71974ef:demo2/index.html")"
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
