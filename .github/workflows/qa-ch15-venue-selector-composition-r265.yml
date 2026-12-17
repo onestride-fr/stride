@@ -1,4 +1,4 @@
-name: QA CH15 place et sélecteur exacts
+name: QA CH15 place et sélecteur, ancres exactes
 on:
   push:
     branches: [qa/ch15-venue-selector-composition-r265]

@@ -16,8 +16,9 @@ for left,right in (
 ):
  block=before(src,left,right)
  i=one(a,right)
- a=a[:i]+block+a[i:]
-marker="w.startsWith('La presse horizontale est déclarée absente ici.'))"
+ prefix='\n' if left.startswith(' const local') else ''
+ a=a[:i]+prefix+block+a[i:]
+marker="w.startsWith('La presse reste ton repère sur la première séance jambes.'))"
 i=one(a,marker)
 a=a[:i]+marker[:-1]+"||w.startsWith('Presse à cuisses présumée dans ce lieu :'))"+a[i+len(marker):]
 assert 'function strideHypertrophyCadenceConsolidates(' not in a
