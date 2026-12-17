@@ -1,0 +1,42 @@
+name: QA CH23 et CH15 PWA lecteur et inventaire
+on:
+  push:
+    branches: [qa/ch23-pwa-composed-r265]
+    paths: ['.github/workflows/qa-ch23-pwa-composed-r265.yml']
+permissions:
+  contents: read
+jobs:
+  pwa:
+    name: ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [bench, venue]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: onestride-fr/stride
+          ref: 7b9ef974d01ebb6edaaea59589495ee067216ab7
+          path: qa15
+          persist-credentials: false
+      - run: cd qa15 && bash ops/qa/ch15-release-index-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          S=/tmp/ch15-compose-stock/demo2; C=/tmp/ch15-release
+          test "$(git hash-object "$C/index.html")" = 6192f148f4a65776516cc2a5c566c8ebf9f20591
+          python3 ops/qa/ch23-equipment-preview-r265/delta.py "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = 45ab93124b78b6093424e603d959bbf0e77e71a8
+          sha256sum "$S/index.html" "$C/index.html"
+          sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-stock-r265/' "$S/sw.js"
+          sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-ch23-exact-r265/' "$C/sw.js"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch23-pwa-composed-r265/pwa.py "$S" "$C" "$CASE"
