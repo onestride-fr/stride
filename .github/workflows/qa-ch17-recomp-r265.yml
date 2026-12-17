@@ -1,0 +1,50 @@
+name: Coach 17 · recomp and hypertrophy trajectories · QA
+on:
+  push:
+    branches: [qa/ch17-recomposition-trajectories-r265]
+    paths:
+      - '.github/workflows/qa-ch17-recomp-r265.yml'
+      - 'ops/qa/ch17-recomposition-r265/**'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {weeks: 8, focus: fat, secondary: chest, level: regular, station: press, experience: familiar, expected: 'no'}
+          - {weeks: 12, focus: fat, secondary: glutes, level: advanced, station: hip, experience: familiar, expected: 'no'}
+          - {weeks: 8, focus: fat, secondary: '', level: regular, station: press, experience: familiar, expected: 'no'}
+          - {weeks: 12, focus: glutes, secondary: fat, level: advanced, station: hip, experience: familiar, expected: 'yes'}
+          - {weeks: 8, focus: fat, secondary: chest, level: regular, station: press, experience: new, expected: 'no'}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix /tmp/ch17-recomp-pw playwright@1.53.0 --ignore-scripts
+      - env:
+          WEEKS: ${{ matrix.weeks }}
+          FOCUS: ${{ matrix.focus }}
+          LEVEL: ${{ matrix.level }}
+          STATION: ${{ matrix.station }}
+          SECONDARY: ${{ matrix.secondary }}
+          EXPERIENCE: ${{ matrix.experience }}
+          EXPECT_ADVICE: ${{ matrix.expected }}
+        run: |
+          set -o pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export NODE_PATH="/tmp/ch17-recomp-pw/node_modules"
+          bash ops/qa/ch17-adaptive-cycle-r265/stage.sh
+          bench=ops/qa/ch17-recomposition-r265/native.cjs
+          timeout -k 5s 110s node "$bench" /tmp/ch17-unified/final/demo2 "$WEEKS" baseline "$FOCUS" "$LEVEL" "$STATION" | tee /tmp/ch17-recomp-baseline.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch17-recomp-${{ matrix.focus }}-${{ matrix.station }}-${{ matrix.experience }}-${{ matrix.secondary || 'none' }}
+          path: /tmp/ch17-recomp-*.json
