@@ -3863,8 +3863,13 @@ function strideGymCoreFamily(p,kind,now,plan,details,eligible){
  // The repeated slot has not established its own Pallof repère. Keep the
  // week’s actual anti-rotation before proposing a separately measured station.
  if(current.some(h=>(h.sessionNumber-1)%p.frequency===slot&&did(h,'pal'))||
-    !current.some(h=>h.sessionNumber>=p.completed-slot+1&&h.closureKind==='finished'&&!h.partial&&
-     !strideHistoryHealthSignal(h)&&did(h,'pal')))return 0;
+    !current.some(h=>h.sessionNumber>=p.completed-slot+1&&h.end>=now-7*86400000&&
+     h.closureKind==='finished'&&!h.partial&&!strideHistoryHealthSignal(h)&&did(h,'pal')))return 0;
+ // This machine has its own load. If its sole recorded load is from another
+ // place (or no place), don't introduce it as this slot's new station.
+ const history=recordedSessions();
+ if(!history.some(h=>did(h,'crunch'))&&history.some(h=>h.logs?.some(z=>
+   z?.k==='crunch'&&strideSeriesLogged(z))))return 0;
  const old=details.pal,reps='10–12',minutes=strideSeriesMinutes(old.sets,old.rest,reps);
  if(!(minutes>0&&minutes<=old.minutes&&old.sets>=2))return 0;
  plan[plan.indexOf('pal')]='crunch';
