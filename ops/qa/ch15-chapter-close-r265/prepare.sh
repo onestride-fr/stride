@@ -19,6 +19,8 @@ test "$(git hash-object /tmp/ch15-trunk.html)" = 8afe9b604d0a7c1a68682b761ba2094
 python3 "$D/compose.py" "$S/index.html" "$C/index.html" /tmp/ch15-rank.html /tmp/ch15-trunk.html
 git hash-object "$C/index.html"
 sha256sum "$C/index.html"
+test "$(git hash-object "$C/index.html")" = bd40c0c12a5899f5b3aa63d58238ab3ef16df3ce
+printf '%s  %s\n' 5edaea997b4057842f3e74ff248edef304a7407c7105842ee47ecc147d12b026 "$C/index.html" | sha256sum -c -
 diff -u "$R/index.html" "$C/index.html" >/tmp/ch15-final-layer.diff || test "$?" = 1
 # Write the conflict to logs; do not change the externally-reviewed source.
 mkdir -p /tmp/ch15-gpt/demo2
