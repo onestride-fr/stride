@@ -29,7 +29,7 @@ base=datetime(2026,1,5,18,tzinfo=timezone.utc)
 def sw(p,key):
  p.wait_for_function("""async key=>!!navigator.serviceWorker.controller &&
   (await caches.keys()).filter(k=>k.startsWith('coach-demo2-')).length===1 &&
-  (await caches.keys()).includes(key) && !!(await (await caches.open(key)).match('./index.html'))""",key,timeout=15000)
+  (await caches.keys()).includes(key) && !!(await (await caches.open(key)).match('./index.html'))""",arg=key,timeout=15000)
 def reload_offline(p):
  rejected=srv.rejected
  response=p.reload(wait_until='domcontentloaded')
