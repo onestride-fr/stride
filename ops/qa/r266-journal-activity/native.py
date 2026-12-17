@@ -27,6 +27,7 @@ with sync_playwright() as w:
    nav(p,'home')
    p.get_by_role('button',name='C’est parti',exact=False).first.click()
    p.wait_for_function('!!d.active')
+   p.locator('.routeworkhead .routejourneybutton').click()
   state=p.evaluate(snapshot)
   nav(p,'history')
   cta=p.get_by_role('button',name='Ajouter une activité',exact=True)
