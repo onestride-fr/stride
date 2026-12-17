@@ -1,0 +1,30 @@
+name: QA CH17 r269 progression portfolio (no release)
+on:
+  push:
+    branches: [qa/coach-r269-ch17-progression-portfolio]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild exact r269 stock and candidate
+        run: |
+          set -euo pipefail
+          src=be390d5e9b5de5eb9afde8d5d1847ebf3c4be8bf
+          git fetch --no-tags --depth=1 origin "$src"
+          test "$(git rev-parse "$src:demo2/index.html")" = 75d914d4ab12dc503aa6dae0ebdcd792a6e6aab8
+          for arm in stock candidate; do
+            tmp="$RUNNER_TEMP/qa-ch17/$arm"
+            mkdir -p "$tmp"
+            git archive "$src" demo2 | tar -x -C "$tmp"
+            if [ "$arm" = candidate ]; then python ops/qa/ch17-r269-progression-portfolio/stage.py "$tmp/demo2/index.html"; fi
+            python ops/build-stride-demo-catalogue.py "$tmp/demo2"
+            sha256sum "$tmp/demo2/index.html"
+          done
+      - name: Progressive native trajectories and exclusions
+        run: |
+          python -m pip install playwright
+          CHROME="$(command -v google-chrome)" python ops/qa/ch17-r269-progression-portfolio/native.py "$RUNNER_TEMP/qa-ch17"
