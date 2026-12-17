@@ -12,18 +12,21 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Isolated exact versions, independent Chromium, private synthetic profiles
         shell: bash
         run: |
           set -euo pipefail
           stock=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
           candidate=ecb4e52ac05e75fb7e0e812cd189366395ae2cee
-          git diff --exit-code 5352d1c9e66b4fda5fdbe1bc2f89aab2b1e06604 "$candidate" -- demo2/index.html demo2/sw.js demo2/onestride-creations.js
+          product=5352d1c9e66b4fda5fdbe1bc2f89aab2b1e06604
+          git fetch --no-tags --depth=1 origin "$stock" "$candidate" "$product"
+          git diff --exit-code "$product" "$candidate" -- demo2/index.html demo2/sw.js demo2/onestride-creations.js
           for arm in stock candidate; do
             ref="${!arm}"
             mkdir -p "/tmp/onestride-$arm"
-            git archive "$ref" demo2 ops/build-stride-demo-catalogue.py | tar -xf - -C "/tmp/onestride-$arm"
+            git archive "$ref" demo2 ops/build-stride-demo-catalogue.py ops/stride_catalogue_build.py ops/stride-official-catalogue.js | tar -xf - -C "/tmp/onestride-$arm"
+            head -1 "/tmp/onestride-$arm/demo2/sw.js"
             python3 "/tmp/onestride-$arm/ops/build-stride-demo-catalogue.py" "/tmp/onestride-$arm/demo2"
             sha256sum "/tmp/onestride-$arm/demo2/index.html" "/tmp/onestride-$arm/demo2/sw.js"
             printf '%s %s %s\n' "$ref" "$(cat "/tmp/onestride-$arm/demo2/VERSION")" "$(cat "/tmp/onestride-$arm/demo2/BUILD_REVISION")"
@@ -192,7 +195,10 @@ jobs:
           const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
           const {chromium}=require('playwright');
           const roots={stock:path.resolve(process.argv[2]),candidate:path.resolve(process.argv[3])};
-          const keys={stock:'coach-demo2-v1.0.212-r265',candidate:'coach-demo2-v1.0.211-r264-personalisation-programmes-2'};
+          const keys=Object.fromEntries(Object.entries(roots).map(([k,r])=>[k,/const C='([^']+)'/.exec(fs.readFileSync(path.join(r,'sw.js'),'utf8'))[1]]));
+          assert.match(keys.stock,/^coach-demo2-v1\.0\.212-r265-catalogue-5-/);
+          assert.match(keys.candidate,/^coach-demo2-v1\.0\.211-r264-catalogue-5-/);
+          assert.notEqual(keys.stock,keys.candidate);
           const mime={html:'text/html',json:'application/json',webmanifest:'application/manifest+json',js:'application/javascript',css:'text/css',png:'image/png',webp:'image/webp'};
           const modPath='onestride-creations.js?v=manual-native-2',filename=modPath.split('?')[0];
           let edition='stock';
