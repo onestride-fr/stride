@@ -3858,12 +3858,13 @@ function strideGymCoreFamily(p,kind,now,plan,details,eligible){
  const venue=gymName(),slot=p.completed%p.frequency;
  const did=(h,k)=>h.logs?.some(z=>z?.k===k&&(z.gym||h.gym)===venue&&
   strideSeriesLogged(z)&&z.feel!=='pain'&&z.status!=='partial');
- const current=recordedSessions().filter(h=>h.programId===p.id&&h.progressionAdvanced===true&&
-  Number.isInteger(h.sessionNumber)&&h.sessionNumber<=p.completed);
+ const current=recordedSessions().filter(h=>h.programId===p.id&&!h.once&&!h.supplemental&&!h.isSharedWorkout&&
+  Number.isInteger(h.sessionNumber)&&h.sessionNumber<=p.completed&&Number.isFinite(h.end)&&h.end<=now);
  // The repeated slot has not established its own Pallof repère. Keep the
  // week’s actual anti-rotation before proposing a separately measured station.
  if(current.some(h=>(h.sessionNumber-1)%p.frequency===slot&&did(h,'pal'))||
-    !current.some(h=>h.sessionNumber>=p.completed-slot+1&&did(h,'pal')))return 0;
+    !current.some(h=>h.sessionNumber>=p.completed-slot+1&&h.closureKind==='finished'&&!h.partial&&
+     !strideHistoryHealthSignal(h)&&did(h,'pal')))return 0;
  const old=details.pal,reps='10–12',minutes=strideSeriesMinutes(old.sets,old.rest,reps);
  if(!(minutes>0&&minutes<=old.minutes&&old.sets>=2))return 0;
  plan[plan.indexOf('pal')]='crunch';
