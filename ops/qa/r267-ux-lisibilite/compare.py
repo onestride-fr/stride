@@ -89,7 +89,7 @@ with sync_playwright() as pw:
      assert state(p)==before and not errs,errs
      # Real start adds the fourth Parcours tab; do not seed the active reader.
      route(p,'home');p.get_by_role('button',name='C’est parti',exact=False).first.tap();p.wait_for_function('!!d.active')
-     p.evaluate("show('journey')")
+     p.evaluate("d.active.sessionName='Renforcement musculaire complet avec progression des mouvements repères pour le haut du corps';show('journey')")
      tl=tab_lines(p);shot(p,key+'-parcours-actif')
      if stage=='B':
       assert len(tl)==4 and all(x['lines']==1 and min(x['min'],x['h'])>=44 for x in tl),tl
