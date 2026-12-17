@@ -32,7 +32,7 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  try{
  await listen(0);
  const port=server.address().port,url='http://127.0.0.1:'+port+'/';
- const rootKey='coach-demo2-v1.0.211-r264',base=rootKey+(programmes?'-personalisation-native-2':''),native=rootKey+'-personalisation-programmes-1';
+ const rootKey='coach-demo2-v1.0.211-r264',base=rootKey+(programmes?'-personalisation-native-2':''),native=rootKey+'-personalisation-programmes-2';
  let p=await ctx.newPage();
  const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
  const activate=async key=>{
@@ -137,6 +137,20 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  await other.close();await reopen();
  assert.equal(await ev('localStorage.getItem(profileKey)'),disk);
  assert.equal(await ev('JSON.stringify(d.history)'),rollbackJournal);
+ const digest=require('node:crypto').createHash;
+ for(const name of ['index.html','onestride-creations.js']){
+  const cached=await pageDigest(name);
+  assert.equal(cached,digest('sha256').update(previous.get(name)).digest('hex'));
+  console.log('rollback SHA-256 verified',name,cached);
+ }
+ async function pageDigest(name){
+  return p.evaluate(async name=>{
+   const url=name==='index.html'?location.href:[...document.scripts].find(s=>s.src.includes(name)).src;
+   const response=await fetch(url);
+   const hash=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());
+   return [...new Uint8Array(hash)].map(n=>n.toString(16).padStart(2,'0')).join('');
+  },name);
+ }
  assert.deepEqual(errors,[]);
  console.log('rollback offline, profile store byte-identical, alerts',alerts);
  }finally{await browser.close();if(server.listening)await stop()}

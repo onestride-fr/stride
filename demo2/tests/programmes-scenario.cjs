@@ -98,6 +98,10 @@ module.exports=async({ctx,url,ev,click,reopen,page,alerts})=>{
  assert.deepEqual(await ev('[d.active.prescription.press.sets,d.active.logs.length,d.active.manualResumedFrom===d.history[1].start]'),[2,0,true]);
  await page().click('#strideWorkSetAction');
  console.log('Parcours 1/3, native stop and archived feedback, offline resumption of exactly 2 remaining sets');
+ await ev('routeBackup()');
+ const pendingFile=page().waitForEvent('download');await click('Exporter le profil actif');
+ const activeBackup=require('node:fs').readFileSync(await (await pendingFile).path());
+ await click('Fermer');
  const during=await ev('localStorage.getItem(profileKey)');
  const second=await ctx.newPage();await second.goto(url);await second.evaluate("show('history')");
  const conflict=second.waitForEvent('dialog');
@@ -141,6 +145,20 @@ module.exports=async({ctx,url,ev,click,reopen,page,alerts})=>{
  assert.deepEqual(await ev('Object.values(profiles.items)[2].data.manualPlans.map(p=>[p.version,p.schedule.goal])'),[[2,'Endurance locale'],[1,'Endurance locale']]);
  assert.equal(await ev(stable),original);
  console.log('temporary replacement cancelled then confirmed, template intact, independent copy, backup restored, two synthetic profiles preserved');
+ await ev('routeBackup()');
+ await page().setInputFiles('#restorefile',{name:'active.json',mimeType:'application/json',buffer:activeBackup});
+ await page().waitForFunction('Object.keys(profiles.items).length===4');
+ const restored=await ev('Object.keys(profiles.items)[3]');
+ await ev("switchProfile("+JSON.stringify(restored)+")");await reopen();
+ await page().click('[data-route=journey]');
+ await page().locator(card+' button').click();
+ assert.equal(await page().inputValue('#kg'),'25');
+ assert.equal(await ev('d.active.logs.length'),1);
+ await page().click('#strideWorkSetAction');await end();
+ assert.equal(await ev('d.history[2].logs.length'),2);
+ await ev("switchProfile('qa')");
+ assert.equal(await ev(stable),original);
+ console.log('restored active program offline, owner remapped, final set completed in independent profile');
  // Both pages submit from the same revision. Either is allowed to win.
  await reopen();await open();await op('edit-plan');
  const rival=await ctx.newPage();await rival.goto(url);await open(rival);await op('edit-plan',0,rival);

@@ -1,12 +1,15 @@
 activated coach-demo2-v1.0.211-r264-personalisation-native-2
-activated coach-demo2-v1.0.211-r264-personalisation-programmes-1
+activated coach-demo2-v1.0.211-r264-personalisation-programmes-2
 portrait / empty library, embedded editor, duplicate week, quota and retry, week 1 closed
 landscape / future edit only, version 1 archived, concurrent stale save rejected
 Parcours 1/3, native stop and archived feedback, offline resumption of exactly 2 remaining sets
 offline / second reader refused, closed and reopened at set 2, original Journal unchanged
 temporary replacement cancelled then confirmed, template intact, independent copy, backup restored, two synthetic profiles preserved
+restored active program offline, owner remapped, final set completed in independent profile
 two simultaneous writes / one accepted version, one visible conflict, losing draft retained
 activated coach-demo2-v1.0.211-r264-personalisation-native-2
+rollback SHA-256 verified index.html a2c897e6999ad2618dcb6264831651c745926b170544e67b332f4ecdd3739a37
+rollback SHA-256 verified onestride-creations.js bfad01abebf1543e5024473761c4d2f214c1a4d625b0c7b789877b534767b042
 rollback offline, profile store byte-identical, alerts [
   'Crée ou sélectionne une séance dans chaque créneau.',
   'Stockage indisponible ou plein.',
@@ -16,6 +19,7 @@ rollback offline, profile store byte-identical, alerts [
   'Remplacer par Chest Press ? Vérifie les séries et la charge remise à zéro.',
   'Remplacer par Chest Press ? Vérifie les séries et la charge remise à zéro.',
   'Lancer cette adaptation à QA uniquement pour cette séance ? Le programme restera inchangé.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
   'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
   'Un autre onglet a modifié les données. Aucun écrasement. Recharge avant de continuer.'
 ]

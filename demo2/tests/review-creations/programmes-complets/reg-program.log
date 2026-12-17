@@ -11,13 +11,13 @@ coach-shared-preview
 Coach partage : 7 scénarios santé et matériel, vérification commune au lancement et à l’aperçu.
 exit 0
 quality-profile-restore
-✔ successful import persists once, survives reload and leaves the other profile intact (3.207171ms)
-✔ quota failure leaves disk, in-memory state and rendered view unchanged (0.94195ms)
-✔ restore guard active (0.746566ms)
-✔ restore guard switchDuringRead (0.579069ms)
-✔ restore guard inputData (0.551803ms)
-✔ invalid nested state is rejected before profile storage (0.634034ms)
-✔ invalid nested state is rejected before profile storage (1.048672ms)
+✔ successful import persists once, survives reload and leaves the other profile intact (3.039369ms)
+✔ quota failure leaves disk, in-memory state and rendered view unchanged (0.845324ms)
+✔ restore guard active (1.093752ms)
+✔ restore guard switchDuringRead (1.306655ms)
+✔ restore guard inputData (1.030636ms)
+✔ invalid nested state is rejected before profile storage (1.115725ms)
+✔ invalid nested state is rejected before profile storage (1.261246ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 7
@@ -25,10 +25,10 @@ quality-profile-restore
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 13.558171
+ℹ duration_ms 15.36652
 exit 0
 quality-restore-cache
-{"oldCache":"coach-demo2-v1.0.211-r264-personalisation-native-2","newCache":"coach-demo2-v1.0.211-r264-personalisation-programmes-1","failedImportPreserved":true,"successfulImportPreserved":true,"offlineReload":true,"rollbackPreserved":true,"isolated":true,"cached":"a2c897e6999ad2618dcb6264831651c745926b170544e67b332f4ecdd3739a37","rejected":120}
+{"oldCache":"coach-demo2-v1.0.211-r264-personalisation-native-2","newCache":"coach-demo2-v1.0.211-r264-personalisation-programmes-2","failedImportPreserved":true,"successfulImportPreserved":true,"offlineReload":true,"rollbackPreserved":true,"isolated":true,"cached":"233a0e207aafb5606eb56b79891069b69153abbfef2d6c96d0f9bd957c62430a","rejected":121}
 exit 0
 local-sharing-smoke
 Démo locale : unicité, recherche préfixe, refus et glisser, deux réponses, plan identique, départ indépendant, restrictions et journal validés.
@@ -54,7 +54,7 @@ export/import JSON local sans données privées, champ kg refusé, deux profils 
 exit 0
 creations-offline
 activated coach-demo2-v1.0.211-r264
-activated coach-demo2-v1.0.211-r264-personalisation-programmes-1
+activated coach-demo2-v1.0.211-r264-personalisation-programmes-2
 offline tab closed and reopened at step 3
 native 6 occurrences, 2 rounds, quota on set and finish, protected data OK
 backup download, failed restore, non-destructive restore OK

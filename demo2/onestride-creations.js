@@ -405,9 +405,11 @@ function releaseReader(){
 }
 function ownReader(owner,fn,silent=false){
  if(held?.owner===owner)return guard(fn);
+ if(held&&held.owner!==profiles.current)releaseReader();
  if(!navigator.locks)return alert(messages.lock);
  return navigator.locks.request(profileKey+'-manual-reader-'+owner,{ifAvailable:true},lock=>{
   if(!lock){if(!silent)alert(messages.reader);return}
+  if(profiles.current!==owner)return alert(messages.profile);
   let unlock;
   const untilClosed=new Promise(resolve=>{unlock=resolve});
   held={owner,unlock};
@@ -479,7 +481,8 @@ function open(){guard(()=>{
    weeks:plan?plan.weeks.map((week,w)=>({
     phase:calendar?.weeks[w].phase||'Base',
     slots:week.map((key,i)=>({...newSlot(plan.registry.models.find(m=>m.id===key),i),
-      ...calendar?.weeks[w].slots[i],locked:position++<completed}))
+      day:calendar?.weeks[w].slots[i].day??i,minutes:calendar?.weeks[w].slots[i].minutes??30,
+      locked:position<completed,finished:position++<(next?.slot??count)}))
    })):[newWeek()]};
   drawPlan();
  }
@@ -532,9 +535,10 @@ function open(){guard(()=>{
  }
  function slotMarkup(s,w,i){
   const m=s.model,date=day=>validDate(planner.start)?dateAt(planner.start,w*7+day):'Jour '+(day+1);
-  if(s.locked)return '<p>✓ '+date(s.day)+' · '+esc(m.draft.title)+' · '+esc(s.place)+' · '+s.minutes+' min</p>';
-  const items=registry.models.map((x,j)=>'<option value="'+j+'" '+(m?.id===x.id?'selected':'')+'>'+esc(x.draft.title)+' · '+esc(x.venueRef)+'</option>').join('');
-  const privateSlot=!registry.models.some(x=>x.id===m?.id);
+  if(s.locked)return '<p>'+(s.finished?'✓ ':'Interrompue · ')+date(s.day)+' · '+esc(m.draft.title)+' · '+esc(s.place)+' · '+s.minutes+' min</p>';
+  const sameSnapshot=x=>x.id===m?.id&&x.venueRef===m.venueRef&&JSON.stringify(m.draft)===JSON.stringify(x.draft);
+  const items=registry.models.map((x,j)=>'<option value="'+j+'" '+(sameSnapshot(x)?'selected':'')+'>'+esc(x.draft.title)+' · '+esc(x.venueRef)+'</option>').join('');
+  const privateSlot=!registry.models.some(sameSnapshot);
   const problem=m&&atVenue(s.place,()=>m.draft.exercises.some(x=>!compatible(x)));
   return '<fieldset data-slot="'+i+'" style="min-width:0"><legend>Séance '+(i+1)+'</legend>'+
    '<label>Mes créations<select data-plan="model">'+(privateSlot?'<option value="">'+esc(m?.draft.title||'Nouvelle séance')+'</option>':'')+items+'</select></label>'+
@@ -561,6 +565,8 @@ function open(){guard(()=>{
   if(t.dataset.plan==='model'&&t.value!==''){
    const model=registry.models[Number(t.value)];
    slot.model=structuredClone(model);slot.place=model.venueRef;
+   const stored=planner.source?.registry.models.find(x=>x.id===model.id);
+   if(stored&&JSON.stringify(stored)!==JSON.stringify(model))slot.model.id=uid();
   }
  }
  function editSlot(slot,create){
@@ -607,6 +613,8 @@ function open(){guard(()=>{
    return week.slots.map((slot,i)=>{
     if(!slot.model)fail('empty');
     const m=structuredClone(slot.model);
+    // A reference selected before its library source changed is still private.
+    if(!slot.locked&&models.has(m.id)&&JSON.stringify(models.get(m.id))!==JSON.stringify(m))m.id=uid();
     if(slot.locked){
      if(prior.weeks[w][i]!==m.id)fail('protected');
     }else{
@@ -929,7 +937,7 @@ function verify(a){
  }
 }
 function resume(){
- if(d.active?.manualPlanId&&!held)return ownReader(profiles.current,()=>show('train'));
+ if(d.active?.manualPlanId&&held?.owner!==profiles.current)return ownReader(profiles.current,()=>show('train'));
  show('train');
 }
 // Local export boundary only. No free text, venue, identity, loads or execution data.
@@ -1056,6 +1064,7 @@ function options(){
 function finish(a){
  return guard(()=>{
   if(a.manualOwner!==profiles.current||a.start!==d.active?.start)fail('profile');
+  if(a.manualPlanId&&held?.owner!==profiles.current)fail('reader');
   const archived={...a,end:a.stoppedAt||Date.now()};
   persist({...d,active:null,history:[...d.history,archived]});
   if(a.manualPlanId)releaseReader();
@@ -1116,6 +1125,12 @@ function rebind(data,owner){
    if(!rule||!dose||rule.plannedKg!==step.rule.plannedKg||rule.restAfter!==step.rule.restAfter||
     dose.rest!==step.dose.rest||dose.reps!==step.dose.reps||dose.holdSeconds!==step.dose.holdSeconds||
     dose.sets!==(a.setAdjustments?.[step.k]?.sets??step.dose.sets)||!integer(a.s,0,dose.sets-1))fail('invalid');
+  }
+  if(a.manualPlanId){
+   const plan=data.manualPlans?.find(p=>p.id===a.manualPlanId);
+   if(!plan||!integer(a.manualSlot,0,plan.weeks.flat().length-1)||
+      plan.weeks.flat()[a.manualSlot]!==a.manualModelId||
+      !integer(a.manualPlanVersion??1,1,planVersion(plan)))fail('invalid');
   }
   a.manualOwner=owner;
  }
