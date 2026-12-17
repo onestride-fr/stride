@@ -1,5 +1,5 @@
 import json,sys
-case=sys.argv[1];positives=('posterior-no-curl','posterior-hardcase')
+case=sys.argv[1];positives=('posterior-sparse-cap','posterior-sparse-cap-pont')
 def load(side):
  vals=[json.loads(l) for l in open('/tmp/hinge-'+side+'.jsonl')]
  return [x for x in vals if 'plan' in x and 'dose' in x],vals[-1]['naturalClosures']

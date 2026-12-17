@@ -1,4 +1,4 @@
-name: QA CH15 diagnostic de la garde chaîne postérieure
+name: QA CH15 charnière dans le seuil existant, cas et contre-exemples
 on:
   push:
     branches: [qa/ch15-posterior-hinge-family-r265]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [posterior-no-curl, posterior-hardcase]
+        case: [posterior-no-curl, posterior-hardcase, posterior-sparse-cap, posterior-sparse-cap-pont, posterior-gap-no-kb, posterior-gap-pain, posterior-gap-partial, posterior-gap-foreign, posterior-gap-presumed]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -32,5 +32,6 @@ jobs:
           git hash-object /tmp/ch15-hinge-gap/index.html
           sha256sum /tmp/ch15-hinge-gap/index.html
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/ch15-hinge-gap/tests/$s.cjs"; done
-          python3 "$D/probe.py" /tmp/ch15-hinge-gap/index.html
-          .venv/bin/python "$D/native.py" /tmp/ch15-hinge-gap "$CASE" 1
+          .venv/bin/python "$D/native.py" /tmp/ch15-reference-union "$CASE" 4 | tee /tmp/hinge-base.jsonl
+          .venv/bin/python "$D/native.py" /tmp/ch15-hinge-gap "$CASE" 4 | tee /tmp/hinge-cand.jsonl
+          python3 "$D/compare.py" "$CASE"

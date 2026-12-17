@@ -7,6 +7,13 @@ root=Path(sys.argv[1]).resolve()
 variant=sys.argv[2]
 waves=int(sys.argv[3])
 keys={
+ 'posterior-gap-no-kb':('advanced','glutes',['upper'],3,[1,3,5],75,''),
+ 'posterior-gap-pain':('advanced','glutes',['upper'],3,[1,3,5],75,''),
+ 'posterior-gap-partial':('advanced','glutes',['upper'],3,[1,3,5],75,''),
+ 'posterior-gap-foreign':('advanced','glutes',['upper'],3,[1,3,5],75,''),
+ 'posterior-gap-presumed':('advanced','glutes',['upper'],3,[1,3,5],75,''),
+ 'posterior-sparse-cap':('advanced','glutes',['upper'],3,[1,3,5],75,''),
+ 'posterior-sparse-cap-pont':('advanced','glutes',['upper'],3,[1,3,5],75,''),
  'posterior-known':('advanced','glutes',["upper"],3,[1,3,5],75,''),
  'posterior-no-hip':('advanced','glutes',["upper"],3,[1,3,5],75,''),
  'posterior-no-curl':('advanced','glutes',["upper"],3,[1,3,5],75,''),
@@ -125,19 +132,22 @@ with sync_playwright() as p:
   const inv=gyms[gym];
   inv.present=inv.present.filter(k=>!['hip','hipglute','ham','lyingham','standingham','glutebridge','backext','strideHinge','eq_kettlebell','kbdead','legext'].includes(k));
   inv.present.push('kbdead','eq_kettlebell','glutebridge');
-  if(!['posterior-no-curl','posterior-hardcase'].includes(variant))inv.present.push('ham');
-  if(['posterior-no-hip','posterior-hardcase'].includes(variant))inv.absent.push('hip','hipglute');
-  if(['posterior-no-curl','posterior-hardcase'].includes(variant))inv.absent.push('ham','lyingham','standingham');
-  if(variant==='posterior-no-kb')inv.absent.push('eq_kettlebell','kbdead');
+  if(!['posterior-no-curl','posterior-hardcase'].includes(variant)&&!variant.startsWith('posterior-gap-')&&!variant.startsWith('posterior-sparse-cap'))inv.present.push('ham');
+  if(['posterior-no-hip','posterior-hardcase','posterior-sparse-cap-pont'].includes(variant))inv.absent.push('hip','hipglute');
+  if(['posterior-no-curl','posterior-hardcase'].includes(variant)||variant.startsWith('posterior-gap-')||variant.startsWith('posterior-sparse-cap'))inv.absent.push('ham','lyingham',...(variant==='posterior-gap-presumed'?[]:['standingham']));
+  if(['posterior-no-kb','posterior-gap-no-kb'].includes(variant))inv.absent.push('eq_kettlebell','kbdead');
+  if(variant.startsWith('posterior-gap-')||variant.startsWith('posterior-sparse-cap')){
+   const away=['abduct','kick','cablekick']; inv.present=inv.present.filter(k=>!away.includes(k)); inv.absent.push(...away);
+  }
   if(!['posterior-no-kb','posterior-low-back'].includes(variant)){
    for(const ago of [12,8]){
-    const end=Date.now()-ago*86400000,k='kbdead';
+    const end=Date.now()-ago*86400000,k='kbdead',where=variant==='posterior-gap-foreign'?'Autre salle fictive':gym;
     d.history.push({programId:'ancien-fictif',once:true,gym,originalGym:gym,start:end-100000,end,closureKind:'finished',
        originalPlan:[k],originalPrescription:{[k]:{sets:2,reps:'10–12',rest:90}},feedback:{difficulty:'normal',fatigue:'normal'},
-       logs:[1,2].map(setNumber=>({k,kg:17,reps:10,feel:'normal',status:'complete',gym,setNumber,date:end-1000*setNumber}))});
+       logs:[1,2].map(setNumber=>({k,kg:17,reps:10,feel:'normal',status:'complete',gym:where,setNumber,date:end-1000*setNumber}))});
    }
   }
-  if(variant==='posterior-low-back')d.painExcluded=['kbdead','backext','strideHinge'];
+  if(['posterior-low-back','posterior-gap-pain'].includes(variant))d.painExcluded=['kbdead','backext','strideHinge'];
  }
  if(variant.startsWith('rank-')){
   const inv=gyms[gym],names=['rank-fly','rank-fly-gear-unknown','rank-target-present','rank-legacy'].includes(variant)?['pec']:['rank-curl','rank-bar-presumed'].includes(variant)?['curl']:['lateral','pec','curl'];
@@ -342,7 +352,6 @@ with sync_playwright() as p:
     const usual=strideQaOrdinaryChoice(advised,target,p);
     return usual?strideRouteOrdered(usual,strideRouteProgramKey(p,target),strideRouteFull(usual)):advised;
   }""",target)
-  if 'lowerB'==kind:print(json.dumps({'GAPTRACE':page.evaluate('window.ch15HingeTrace')}),flush=True)
   estimate=page.evaluate('([s,t])=>strideEstimateTarget(s,t)',[expected,target])
   surface=page.locator('#strideDurationPreview').inner_text()
   page.get_by_role('button',name='C’est parti',exact=False).first.click()
