@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Profil fictif</title>
+<h1>Recette locale · Maison</h1>
+<p>Exemple synthétique, développé épaules puis curl marteau.</p>
+<button>Préparer A1 à 8 kg</button><p id="info"></p>
+<script>
+document.querySelector('button').onclick=()=>{
+ const key='stride-demo-web-v1-profiles';
+ if(localStorage.length){document.querySelector('#info').textContent='Espace déjà utilisé. Aucun changement.';return}
+ const originalPlan=['dbshoulder','dblateral','hammercurl'];
+ const prescription=Object.fromEntries(originalPlan.map(k=>[k,{sets:3,reps:'8–10',rest:90}]));
+ const active={gym:'Maison',start:Date.now(),i:0,s:0,originalPlan,plan:['hammercurl','dbshoulder','dblateral'],
+  prescription,originalPrescription:prescription,pendingSets:{dbshoulder:1},once:{focus:'upper'},
+  logs:[{status:'complete',k:'dbshoulder',partner:'hammercurl',biset:'A',technique:'super',setNumber:1,
+   kg:8,reps:9,movedFrom:2,afterIndex:0,feel:'normal'}]};
+ const data={active,history:[],painExcluded:[],coachScreen:'none'};
+ localStorage.setItem(key,JSON.stringify({current:'test',items:{test:{name:'Test',data}}}));
+ location.replace('/');
+};
+</script></html>

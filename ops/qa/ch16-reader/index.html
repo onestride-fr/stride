@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>CH16 · Lecteur de recette</title>
+<style>body{max-width:46rem;margin:4vh auto;padding:1rem;background:#f3f6f4;color:#18312b;font:16px/1.5 system-ui}button{padding:12px;border:0;border-radius:8px;background:#15574e;color:white;margin:4px;font:inherit}button:disabled{opacity:.45}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:12px}output{display:block;color:#842816;font-weight:bold}summary{cursor:pointer}</style>
+<small>CH16 / QA · PROFIL FICTIF · HOLD</small><h1>Lecteur de transition</h1>
+<p id="status"></p><output id="message" role="alert"></output>
+<button id="refresh">Relire</button><button id="import">Importer une fois</button>
+<button id="keep">Conserver la génération isolée</button>
+<pre id="active"></pre>
+<button id="B1">Valider B1 · 6 kg × 9</button><button id="EXTRA">Ajouter une série</button>
+<button id="RESET">Recommencer la séance</button><button id="CLOSE">Clôturer</button>
+<button id="backup">Exporter une copie QA</button>
+<details><summary>Consulter le Journal</summary><pre id="journal"></pre></details>
+<details><summary>Ancien espace en lecture seule</summary><button id="inspect">Relire les octets</button><pre id="legacy"></pre></details>
+<script>const BUILD=__BUILD__;</script><script src="./store.js"></script><script src="./reader.js"></script></html>

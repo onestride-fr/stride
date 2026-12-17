@@ -1,0 +1,12 @@
+node demo2/tests/coach-recovery-advisory.cjs
+141 REC-001 checks, 5 wiring checks
+node demo2/tests/coach-reset-options.cjs
+45 reset option checks passed
+node demo2/tests/coach-end-bonus-advisory.cjs
+BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK
+node demo2/tests/coach-rest-complements.cjs
+Rest checks: glutes, material, aliases, no padding, staged budget, visual preview, insertion and timer.
+node demo2/tests/coach-recovery-session-actions.cjs
+Coach recovery session actions: 34 assertions passed with fictional active sessions.
+node demo2/tests/coach-extra-series.cjs
+Coach série supplémentaire : 6 dossiers santé sans modification, durée des deux côtés et prescription d’origine préservée.
