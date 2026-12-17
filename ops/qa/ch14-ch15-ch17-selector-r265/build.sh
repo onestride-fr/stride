@@ -30,11 +30,8 @@ S=/tmp/ch15-compose-stock/demo2
 diff -qr "$S" "$F" | grep -E 'Only in|Files' | head -c 4500 || true
 python3 "$D/compose.py" "$C/index.html" /tmp/ch-join-r265.html "$F/index.html" /tmp/ch-join.html
 cp "$S/stride-coach-force.js" /tmp/ch-join-stock-force.js
-if ! cmp "$S/coach-salle-exercise-variation.js" "$F/coach-salle-exercise-variation.js"; then
- diff -u "$S/coach-salle-exercise-variation.js" "$F/coach-salle-exercise-variation.js" | head -n 160 || true
- exit 26
-fi
-cmp "$S/sw.js" "$F/sw.js"
+cmp "$C/coach-salle-exercise-variation.js" "$F/coach-salle-exercise-variation.js"
+cmp "$C/sw.js" "$F/sw.js"
 cp "$F/stride-coach-force.js" "$C/stride-coach-force.js"
 cp /tmp/ch-join.html "$C/index.html"
 sha256sum "$C/index.html" "$C/stride-coach-force.js" "$C/coach-salle-exercise-variation.js"
