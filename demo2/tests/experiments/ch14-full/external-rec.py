@@ -58,13 +58,13 @@ def complete(page,idx,venue):
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
-  ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
-  ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
-  page=ctx.new_page();page.set_default_timeout(12000);page.on('dialog',lambda dialog:dialog.accept())
   out=[]
   for experience in ('new','familiar'):
    for freq in (2,3,4,5,6):
     for effort in ('neutral','moderate','hard','hard-light'):
+     ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
+     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
+     page=ctx.new_page();page.set_default_timeout(12000);page.on('dialog',lambda dialog:dialog.accept())
      page.goto(origin,wait_until='domcontentloaded');date(page,20)
      page.evaluate(r"""([experience,freq])=>{
       localStorage.clear();const gym='Salle fictive',now=Date.now(),day=86400000;
@@ -110,14 +110,16 @@ try:
       if effort=='hard-light' and short.count():short.click();selection='light'
       else:maintain.click();selection='maintained'
      else:selection='direct'
-     page.wait_for_function('!!d.active')
+     try:page.wait_for_function('!!d.active')
+     except Exception as e:
+      print('FAIL_STATE',experience,freq,effort,selection,page.locator('#launchadvice[open]').all_inner_texts(),page.evaluate('d.externalSports'),flush=True);raise
      assert page.evaluate("!d.active.supplemental && d.active.plan.length && d.history.length===0")
      assert page.evaluate("d.active.programId===d.program.id&&profiles.items.neighbor.data.marker==='unchanged'")
      result={'experience':experience,'frequency':freq,'effort':effort,'selection':selection,'normalPreview':bool(normal_preview),'plan':page.evaluate('d.active.plan'),'dose':page.evaluate('d.active.prescription')}
-     out.append(result);print('SCENARIO',experience,freq,effort,selection,flush=True)
+     out.append(result);print('SCENARIO',experience,freq,effort,selection,flush=True);ctx.close()
   assert any(r['selection']=='maintained' and r['effort']=='hard' for r in out),out
   assert all(r['selection']=='direct' for r in out if r['effort'] in ('neutral','moderate')),out
   assert any(r['selection']=='light' and r['effort']=='hard-light' for r in out),out
   print('EXTERNAL_REC '+json.dumps(out,ensure_ascii=False),flush=True)
-  ctx.close();b.close()
+  b.close()
 finally:srv.shutdown()
