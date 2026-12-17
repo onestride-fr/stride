@@ -60,6 +60,9 @@ try:
         def start(require_maintain=False):
             page.evaluate("show('home')")
             page.locator('#duration').select_option('60')
+            if require_maintain:
+                rs=page.evaluate("""()=>{const p=d.program,s=strideRouteProgramAt(p,p.completed,60),o=strideQaOrdinaryChoice(s,60,p);return {reasons:o?.strideRecoveryReasons,need:o?.strideRecoveryNeedsChoice,hard:externalExposure().hard,completed:p.completed,counts:strideGymTargetWeeklyCounts(p,Date.now())}}""")
+                print('PWA REC CHECK',json.dumps(rs),flush=True)
             page.get_by_role('button',name='C’est parti',exact=False).first.click()
             if require_maintain:
                 dlg=page.locator('#launchadvice[open]')
@@ -91,7 +94,8 @@ try:
             page.get_by_role('button',name='Enregistrer mon bilan').click()
             page.wait_for_function('!d.active')
         def day_shift(days):
-            now_shift(page.evaluate("Date.now()")+days*86400000)
+            current=datetime.fromtimestamp(page.evaluate("Date.now()")/1000,timezone.utc)
+            page.clock.set_fixed_time(current.replace(hour=18,minute=0,second=0,microsecond=0)+timedelta(days=days))
         def resume():
             page.get_by_role('button',name='Reprendre →',exact=True).click()
         def external():
@@ -179,7 +183,7 @@ try:
                     focus,secondary:['legs'],preferredFrequency:0,lastDuration:60,level:'advanced',
                     strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
                   profiles={current:'synthetic',items:{synthetic:{name:'Fictif matériel',data:d}}};
-                  const present=['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box','eq_dumbbells','facepull','rear','lowrow','highrow','dbrow','pullover','straightpull','dblateral','cablecurl','hammercurl','neutralpulldown','dbshoulder','eq_doublepulley','eq_handle','eq_bench','eq_mat','eq_rope','eq_latbar'];
+                  const present=[...['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box','eq_bench','eq_dumbbells','facepull','rear','lowrow','highrow','dbrow','pullover','straightpull','dblateral','rear','cablecurl','hammercurl','neutralpulldown'],'assisted','assistpull','assistdip','eq_box','box','stepup','standingham','seatedcalf','cablekick','wallpress','dbshoulder','eq_highpulley','eq_straightbar','overheadtri','facepull','trxpress','eq_trx','backext','kbgoblet','eq_doublepulley','eq_lowpulley','eq_handle'];
                   const absent=['press','barbench','decline','cablepress','trxpress','dbpress','strideWallPush','pushup','pushupknee','pushupincline'];
                   gyms={[gym]:{present:[...present],absent:[]},'Salle provisoire':{present:present.filter(k=>!absent.includes(k)),absent}};
                   show('home');save();goalEditor(true);

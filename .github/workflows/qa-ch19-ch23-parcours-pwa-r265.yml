@@ -1,4 +1,4 @@
-name: QA CH19 et CH23 PWA composition exacte et retour stock
+name: QA CH19 et CH23 PWA créneaux identiques au témoin REC
 on:
   push:
     branches: [qa/ch19-ch23-parcours-pwa-r265]
