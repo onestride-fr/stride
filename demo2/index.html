@@ -2099,6 +2099,7 @@ function strideProgramDraft(weeks=5,frequency=3,layout,now=Date.now(),id=String(
  if(compact&&strideCompactOppositeContext(program))program.strideCompactOppositeV1={main:program.focus,complement:compact};
  const roles=strideNewUpperRoles(program);
  if(roles)program.strideUpperRoles=roles;
+ if(strideHomeNewPairedGoals(program))program.strideHomePair='pecs-dos-v1';
  program.method=methodFor(program);return program}
 function createProgram(weeks=5,frequency=3,layout){delete d.strideProgramRemoved;d.program=strideProgramDraft(weeks,frequency,layout);save();return d.program}
 const trainingMethods={concurrent:'Endurance et renforcement combinés',mobility:'Mobilité et récupération',lowerfocus:'Cycle surtout bas du corps',lowerpriority:'Répartition bas du corps prioritaire',upperpriority:'Répartition haut du corps prioritaire',mixed:'Renforcement et récupération active',splitmixed:'Split musculaire et récupération active',balancedfive:'Deux séances haut, deux séances jambes et une récupération active',full:'Full Body',targeted:'Full Body ciblé',upperlower:'Haut / bas du corps',ppl:'Push / Pull / Legs',endurance:'Endurance et renforcement'};
@@ -6404,9 +6405,29 @@ function strideHomeRoleForGoal(key){
  if(['legs','glutes'].includes(key))return 'lower';
  return '';
 }
+function strideHomePairedGoals(p){
+ const opposite=p?.focus==='chest'?'back':p?.focus==='back'?'chest':'';
+ return !!opposite&&Array.isArray(p.secondary)&&p.secondary.length===1&&p.secondary[0]===opposite&&
+  Number.isInteger(p.frequency)&&p.frequency>=2&&p.frequency<=4;
+}
+function strideHomeNewPairedGoals(p){
+ return strideAtHome()&&strideMode()==='classic'&&strideAge()>=18&&d.strideGymConfirmed===true&&
+  strideHomeInventoryReady(d)&&!d.active&&!p.trial&&!p.onceKind&&strideHomePairedGoals(p)&&
+  !(p.eventDate||p.eventName)&&!strideSportPreference(p)&&!d.coachRestrictions?.length&&
+  !d.movementRestrictions?.length&&!d.painExcluded?.length&&coachScreenAllows(d.coachScreen);
+}
 function strideHomeMuscleRole(p,i,mode){
  if(!p||mode!=='classic'||!strideAtHome()||!(strideAge()>=18)||p.onceKind||p.trial||
     !Number.isInteger(p.frequency)||p.frequency<1||p.frequency>7||!Number.isInteger(i)||i<0)return null;
+ if(p.strideHomePair==='pecs-dos-v1'&&strideHomePairedGoals(p)){
+  // Two actual press/pull exposures, not four copies of the same volume:
+  // two full-body days, or two upper days and complementary lower work.
+  const slot=i%p.frequency,slotRoles=p.frequency===2?['upper','upper']:
+   p.frequency===3?['upper','lower','upper']:['upper','lower','upper','lower'];
+  const region=slotRoles[slot],variant=slotRoles.slice(0,slot).filter(x=>x===region).length%2;
+  return {pair:true,region,variant,primary:'upper',opposite:'lower',
+   focus:region==='lower'?'legs':p.focus,both:p.frequency===2,full:p.frequency===2,singleLower:p.frequency===3};
+ }
  const secondary=Array.isArray(p.secondary)?p.secondary:[];
  const primary=strideHomeRoleForGoal(p.focus);
  // Keep general home programmes full-body, but alternate the movement
@@ -6453,6 +6474,20 @@ function strideHomeMuscleRolePool(role,candidates){
  const upperA=[['dbpress','trxpress','strideWallPush'],['dbrow','trxrow'],['dbshoulder','dblateral'],['hammercurl']],
        upperB=[['trxrow','dbrow'],['trxpress','dbpress','strideWallPush'],['dblateral','dbshoulder'],['hammercurl']];
  const regional=(r,v)=> (r==='lower'?(v?lowerB:lowerA):(v?upperB:upperA)).map(any).filter(Boolean);
+ if(role.pair){
+  const push=any(['dbpress','trxpress','strideWallPush']),pull=any(['dbrow','trxrow']);
+  const first=(role.focus==='back')!==!!role.variant?[pull,push]:[push,pull];
+  const shoulders=any(role.variant?['dblateral','dbshoulder']:['dbshoulder','dblateral']);
+  const arms=any(['hammercurl']), lower=regional('lower',role.variant);
+  // One weekly legs slot must not drop the hinge when the hip-extension
+  // option is available. Preserve both patterns at their normal doses.
+  if(role.singleLower&&role.region==='lower'){
+   const hinge=any(['kbdead','strideHinge']);
+   if(hinge&&!lower.some(k=>movementPatterns[k]==='hinge'))lower.push(hinge);
+  }
+  const keys=role.region==='lower'?lower:[...first,...(role.both?lower:[]),shoulders,arms];
+  return [...new Set(keys)].filter(Boolean);
+ }
  const primary=role.focus==='glutes'?[any(['glutebridge','kbdead','strideHinge']),...regional('lower',role.variant)]:
    role.focus==='chest'?[any(role.single&&role.variant?['trxpress','dbpress','strideWallPush']:['dbpress','trxpress','strideWallPush']),...regional('upper',role.variant)]:
    role.focus==='back'?[any(role.single&&role.variant?['trxrow','dbrow']:['dbrow','trxrow']),...regional('upper',role.variant)]:
@@ -6713,7 +6748,7 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
   return {plan:[],details:{},videoMeta:{},kind:'guided',remaining:target,warnings:['Aucun exercice ne couvre la zone prévue avec les réglages actuels. Vérifie ton matériel et tes restrictions sans les retirer à tort.'],valid:false,reason:homeCompatible?'volume_or_time':'equipment',duration:0};
  if(actualHomeRole?.both&&!(high.some(m=>groups.has(m))&&low.some(m=>groups.has(m))))
   warnings.push('Ce créneau ne permet pas de travailler directement les deux zones demandées avec le matériel disponible.');
- if(actualHomeRole?.region==='upper'&&!groups.has('back')&&['upper','back'].includes(actualHomeRole.focus))
+ if(actualHomeRole?.region==='upper'&&!groups.has('back')&&((actualHomeRole.pair&&!actualHomeRole.full)||['upper','back'].includes(actualHomeRole.focus)))
   warnings.push('Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');
  if(actualHomeRole?.full&&!groups.has('back')&&hasUpper)
   warnings.push('Pas de tirage dans ce créneau avec ton inventaire et tes réglages : cette séance ne prévoit pas de travail direct du dos.');
