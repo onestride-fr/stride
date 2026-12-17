@@ -41,6 +41,18 @@ replace(line,""" const rotation=strideCycleLowerAccessoryTurn(order,details,p,ph
  const baseline=strideCycleSessionStrategy(phase,order,k=>strideCycleEarnedTarget(k,details[k],p,now,gym));
  const strategy=strideCycleSessionStrategy(phase,rotation,k=>strideCycleEarnedTarget(k,details[k],p,now,gym));
  while(strategy.selected.size>baseline.selected.size)strategy.selected.delete([...strategy.selected].at(-1));""")
+line=" const attempts=strideRecentAttemptDays(k,now);\n // Do not turn manual additions, substitutions"
+replace(line,""" const attempts=strideRecentAttemptDays(k,now);
+ // An older Journal may omit the skip/replacement event. For these confirmed
+ // accessories, do not jump over a later planned exposure whose real sets
+ // all concern another machine or were never validated.
+ if(['calf','adduct'].includes(k)&&attempts.length===2&&recordedSessions(true).some(h=>{
+  const at=h.end||h.start;
+  return !h.once&&!h.supplemental&&!h.isSharedWorkout&&h.programId===p.id&&Number.isFinite(at)&&
+   at>attempts[0].h.end&&at<=now&&Array.isArray(h.originalPlan)&&h.originalPlan.includes(k)&&
+   !h.logs.some(z=>z?.k===k);
+ }))return null;
+ // Do not turn manual additions, substitutions""")
 for m in re.finditer(r'<script(?:\s[^>]*)?>(.*?)</script>',s,re.S):
  code=m.group(1).strip()
  if code and '<script type="application/json"' not in m.group(0)[:50]:subprocess.run(['node','--check','--input-type=commonjs'],input=code,text=True,check=True)
