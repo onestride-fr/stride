@@ -132,7 +132,7 @@ def setup(pg):
  save();
  }""")
 def route(pg):pg.locator('nav [data-route="journey"]').click()
-def entry(pg,key):return pg.locator(f"#app .stride-exercise-row[onclick*=\"('{key}')\"]").first
+def entry(pg,key):return pg.locator(f"#app .stride-exercise-row[onclick*=\"('{key}'\"]").first
 def panel(pg):return pg.locator('#strideExerciseInfo[open]')
 def engage(pg,key):
  row=entry(pg,key);row.scroll_into_view_if_needed()
@@ -172,7 +172,7 @@ def check_consult(pg,full):
   if k!='hip':assert track.locator('.stride-mannequin-slide').count()==1
   track.locator('[data-pose-state="ready"]').first.wait_for()
   if full:
-   dims=bounds(d);assert dims['f']['width']>=38 and dims['b']['width']>=38,dims
+   dims=bounds(d); print('candidate geometry',k,dims,flush=True);assert dims['f']['width']>=38 and dims['b']['width']>=38,dims
    assert dims['f']['right']<=dims['t']['left']+1 and dims['b']['left']>=dims['t']['right']-1,dims
    assert dims['width']<=1 and dims['scroll']<=1,dims
    assert d.locator('.stride-consult-guide section:visible').count()>=1
@@ -195,8 +195,8 @@ def check_consult(pg,full):
    stage=gallery.locator('.slv-stage')
    stage.locator('[data-pose-state="ready"]').wait_for()
    if k=='hip':
-    state=stage.evaluate("el=>el.querySelector('.stride-atlas-pose').getAttribute('aria-label')")
-    pg.wait_for_function("""then=>document.querySelector('#strideLargeViewer .stride-atlas-pose').getAttribute('aria-label')!==then""",arg=state,timeout=5500)
+    state=stage.evaluate("el=>el.querySelector('.stride-atlas-pose').style.getPropertyValue('--stride-pose-left')")
+    pg.wait_for_function("""then=>document.querySelector('#strideLargeViewer .stride-atlas-pose').style.getPropertyValue('--stride-pose-left')!==then""",arg=state,timeout=5500)
    else:
     assert gallery.locator('button[aria-label="Image suivante"]').is_disabled() or not gallery.locator('button[aria-label="Image suivante"]').is_visible()
    gallery.get_by_role('button',name='Fermer',exact=True).click();gallery.wait_for(state='hidden')
