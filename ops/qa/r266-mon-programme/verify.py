@@ -20,7 +20,7 @@ class Handler(BaseHTTPRequestHandler):
 srv=ThreadingHTTPServer(('127.0.0.1',0),Handler)
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 env=f'http://127.0.0.1:{srv.server_port}'
-probe="""()=>{let x=document.querySelector('#strideProgramRoadmap'), y=x.querySelector('.os-rm-display');return {vw:innerWidth,vh:innerHeight,h:x.clientHeight,sh:x.scrollHeight,w:x.clientWidth,sw:x.scrollWidth,bh:y.clientHeight,bsh:y.scrollHeight,visible:x.innerText,off:x.getBoundingClientRect().bottom>innerHeight}}"""
+probe="""()=>{let x=document.querySelector('#strideProgramRoadmap'), y=x.querySelector('.os-rm-display');return {vw:innerWidth,vh:innerHeight,h:x.clientHeight,sh:x.scrollHeight,w:x.clientWidth,sw:x.scrollWidth,bh:y.clientHeight,bsh:y.scrollHeight,visible:x.innerText,off:x.getBoundingClientRect().bottom>innerHeight,children:[...x.children].map(c=>[c.className,c.clientWidth,c.scrollWidth,Math.round(c.getBoundingClientRect().right)])}}"""
 with sync_playwright() as pw:
  br=pw.chromium.launch(args=['--no-sandbox'])
  for w,h,theme,state in [(320,568,'green','long'),(667,375,'purple','active'),(844,390,'opale','complete'),(320,568,'blue','none'),(390,844,'red','ordinary')]:
@@ -68,7 +68,7 @@ with sync_playwright() as pw:
    assert dlg.get_by_text('Ajustements après la séance en cours.').is_visible()
   if state=='complete':assert dlg.get_by_role('button',name='Bilan du programme').is_visible()
   dlg.get_by_role('button',name='Retour',exact=True).click()
-  assert pg.locator('[data-stride-program-roadmap]').evaluate('b=>document.activeElement===b')
+  pg.wait_for_function("document.activeElement===document.querySelector('[data-stride-program-roadmap]')")
   assert before==pg.evaluate("JSON.stringify([d.program,d.history,d.active])")
   print('ERRORS:',errors,flush=True)
   c.close()
