@@ -160,7 +160,7 @@ try:
   b=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
   ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='allow')
   ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) else r.abort())
-  page=ctx.new_page();err=[];page.on('pageerror',lambda e:err.append(str(e)))
+  page=ctx.new_page();page.set_default_timeout(12000);err=[];page.on('pageerror',lambda e:err.append(str(e)))
   prep(page)
   page.wait_for_function('!!navigator.serviceWorker.controller')
   assert page.evaluate('d.program.weeks')==5
@@ -212,8 +212,8 @@ try:
    # Moving out of the rest screen doesn't write a series.
    rest=page.get_by_role('button',name='Reprendre maintenant',exact=True)
    if rest.count() and rest.first.is_visible():rest.first.click()
-   page.get_by_role('button',name='Options',exact=True).first.click()
-   dlg=page.locator('#strideResetOptionsDialog[open]');dlg.wait_for()
+   page.get_by_role('button',name='Options de la séance',exact=True).first.click()
+   dlg=page.locator('#optionsdialog[open]');dlg.wait_for()
    dlg.get_by_role('button',name='Recommencer l’exercice' if only else 'Recommencer la séance',exact=True).click()
    dlg.wait_for(state='detached')
   snapshots=history(page);assert old is not None
