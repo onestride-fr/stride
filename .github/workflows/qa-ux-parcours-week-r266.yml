@@ -1,0 +1,29 @@
+name: QA UX Parcours par semaine A-B r266
+on:
+  push:
+    branches: ['qa/ux-parcours-semaine-r266']
+    paths: ['ops/qa/ux-parcours-semaine-r266/browser.py','.github/workflows/qa-ux-parcours-week-r266.yml']
+permissions:
+  contents: read
+jobs:
+  weekly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 81f505f0c9e6a55408aae43c57668d6316ab4aad 5aa638f7cc1e40aa4495ef3d233b292540363e9d
+          for pair in "old 81f505f0c9e6a55408aae43c57668d6316ab4aad" "new 5aa638f7cc1e40aa4495ef3d233b292540363e9d"; do
+            read -r tag sha <<< "$pair"
+            mkdir -p "/tmp/ux-week-$tag"
+            git archive "$sha" demo2 | tar -x -C "/tmp/ux-week-$tag"
+            sha256sum "/tmp/ux-week-$tag/demo2/index.html"
+          done
+          test "$(git diff --name-only 81f505f0c9e6a55408aae43c57668d6316ab4aad 5aa638f7cc1e40aa4495ef3d233b292540363e9d)" = demo2/index.html
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ux-parcours-semaine-r266/browser.py /tmp/ux-week-old/demo2 /tmp/ux-week-new/demo2
