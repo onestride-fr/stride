@@ -1,0 +1,86 @@
+name: Coach 17 · fatigue réelle et reprise dans l’assemblage final · QA
+on:
+  push:
+    branches: [qa/ch17-adaptive-cycle-final-r265]
+    paths:
+      - '.github/workflows/qa-ch17-adaptive-cycle-final-r265.yml'
+      - 'ops/qa/ch17-adaptive-cycle-r265/native.py'
+      - 'ops/qa/ch17-adaptive-cycle-r265/stage.sh'
+permissions:
+  contents: read
+jobs:
+  episode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {weeks: 8, focus: chest, level: regular, mode: ordinary}
+          - {weeks: 8, focus: chest, level: regular, mode: light}
+          - {weeks: 12, focus: glutes, level: advanced, mode: ordinary}
+          - {weeks: 12, focus: glutes, level: advanced, mode: light}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          bash ops/qa/ch17-adaptive-cycle-r265/stage.sh | tee /tmp/ch17-hashes.txt
+          python3 -m venv /tmp/ch17-pw
+          /tmp/ch17-pw/bin/pip -q install playwright==1.51.0
+      - env:
+          WEEKS: ${{ matrix.weeks }}
+          FOCUS: ${{ matrix.focus }}
+          LEVEL: ${{ matrix.level }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          /tmp/ch17-pw/bin/python -u ops/qa/ch17-adaptive-cycle-r265/native.py /tmp/ch17-unified/final/demo2 "$WEEKS" "$MODE" "$FOCUS" "$LEVEL" | tee /tmp/ch17-adaptive.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adaptive-${{ matrix.weeks }}-${{ matrix.mode }}
+          path: |
+            /tmp/ch17-adaptive.jsonl
+            /tmp/ch17-hashes.txt
+  rollback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          bash ops/qa/ch17-adaptive-cycle-r265/stage.sh | tee /tmp/ch17-hashes.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('/tmp/ch17-unified/final/demo2')
+          for file in ('index.html','sw.js'):
+              p=root/file
+              b=p.read_bytes()
+              assert b.count(b'./stride-coach-force.js?v=3')==1
+              b=b.replace(b'./stride-coach-force.js?v=3',b'./stride-coach-force.js?v=4')
+              if file=='sw.js':
+                  b,n=re.subn(rb"const C='[^']+'",b"const C='coach-demo2-qa-ch17-adaptive-r265'",b,count=1)
+                  assert n==1
+              p.write_bytes(b)
+          PY
+          sha256sum /tmp/ch17-unified/final/demo2/{index.html,stride-coach-force.js,sw.js} | tee /tmp/ch17-transition-hashes.txt
+          python3 -m venv /tmp/ch17-pw
+          /tmp/ch17-pw/bin/pip -q install playwright==1.51.0
+      - run: |
+          set -euo pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          /tmp/ch17-pw/bin/python -u /tmp/ch17-rollback.py /tmp/ch17-unified/stock/demo2 /tmp/ch17-unified/final/demo2 | tee /tmp/ch17-transition.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pwa-adaptive
+          path: |
+            /tmp/ch17-hashes.txt
+            /tmp/ch17-transition-hashes.txt
+            /tmp/ch17-transition.log
