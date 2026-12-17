@@ -6563,6 +6563,82 @@ function strideHomeMixedExtra(v,role,room,target,beginner=false){
   Array.isArray(v.targets)&&(role.full?
    v.targets.includes('upper')&&v.targets.includes('legs'):v.targets.includes(role.focus));
 }
+
+function roleIsLongAthleteHome(p,role,target){
+ return !!role&&target>=45&&target<=60&&[2,3].includes(p.frequency)&&externalSportFrequency(p)>=2;
+}
+function strideHomeUseAthleteEvidence(p,role,target,now){
+ if(!role||role.region==='recovery'||(!role.secondaryGoal&&!role.pair))return false;
+ return !!p?.id&&!p.trial&&!p.onceKind&&!d.active&&target>=45&&target<=60&&[2,3].includes(p.frequency)&&
+  ['regular','advanced'].includes(d.level)&&['new','returning'].includes(d.strideResistanceExperience)&&
+  externalSportFrequency(p)>=2&&d.strideGymConfirmed===true&&strideHomeInventoryReady(d)&&
+  ['build','progress'].includes(cyclePhase(p).phase)&&!strideRecentHealthSignal(now);
+}
+function strideHomeAthleteSamples(p,k,dose,now,loaded){
+ const samples=strideRecentAttemptDays(k,now),gym=gymName();
+ if(samples.length!==2)return null;
+ const minDate=Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0,now-15*86400000);
+ const marker=dose.reps,sets=dose.sets;
+ const bound=/^(\d+)–(\d+)( par côté)?$/.exec(marker);
+ if(!bound||!Number.isInteger(sets)||sets<2||sets>4||Number(bound[2])>12)return null;
+ const loadOptions=loaded?strideHomeLoadOptions(k):[];
+ const comparable=samples.map(({h,logs,interrupted,hard})=>{
+   const before=h.originalPrescription?.[k];
+   if(interrupted||hard||h.programId!==p.id||h.gym!==gym||(h.end||h.start)<minDate||
+      h.feedback?.difficulty!=='easy'||!['low','medium'].includes(h.feedback?.fatigue)||
+      before?.sets!==sets||before?.rest!==dose.rest||logs.length!==sets)return null;
+   const isBase=before.reps===marker,keep=before.homeAthleteBase===marker;
+   if(!isBase&&!keep)return null;
+   const prior=/^(\d+)–(\d+)( par côté)?$/.exec(before.reps);
+   if(!prior||prior[3]!==bound[3])return null;
+   const kg=logs[0]?.kg;
+   if(!(loaded?loadOptions.includes(kg)&&kg>0:kg===0))return null;
+   if(logs.some((z,i)=>(Object.hasOwn(z,'gym')?z.gym:h.gym)!==gym||z.status!=='complete'||
+      z.setNumber!==i+1||z.feel!=='easy'||z.durationSeconds||z.kg!==kg||
+      !Number.isInteger(z.reps)||z.reps>(+prior[2])||z.reps<(keep?+prior[1]:+prior[2])))return null;
+   return {kg,isBase,keep};
+ });
+ if(comparable.some(x=>!x)||comparable[0].kg!==comparable[1].kg)return null;
+ return {low:+bound[1],high:+bound[2],side:bound[3]||'',load:comparable[1].kg};
+}
+function strideHomeAthleteAdapt(p,role,plan,details,target,room,now){
+ if(!strideHomeUseAthleteEvidence(p,role,target,now))return 0;
+ const actualGroups=new Set(plan.filter(k=>!isTimed(k)).map(muscleFor));
+ // Keep the focus honest when the limiting pattern has no confirmed equipment.
+ if(role.region==='upper'&&role.focus==='back'&&!actualGroups.has('back'))return 0;
+ const squat=details.strideSquat;
+ if(role.region==='lower'&&role.primary==='lower'&&role.variant===1&&p.frequency===3&&
+    squat&&!plan.includes('reverse-lunge')&&!safeAvailable('kbgoblet')&&!safeAvailable('stepup')&&safeAvailable('reverse-lunge')&&
+    strideHomeAthleteSamples(p,'strideSquat',squat,now,false)){
+   const k='reverse-lunge',sets=2,rest=squat.rest,reps='6–8 par côté',minutes=strideSeriesMinutes(sets,rest,reps);
+   const used=weeklyCounts(now,true),credit=muscleCredits(k);
+   const fits=Object.entries(credit).every(([m,v])=>v*sets<=Math.min(
+      goalCap(p,m)-(used[m]||0),Math.ceil(strideWeeklyTarget(p,m)/Math.min(3,p.frequency))+2)-
+      plan.filter(x=>x!=='strideSquat').reduce((n,x)=>n+(muscleCredits(x)[m]||0)*(details[x]?.sets||0),0)+1e-8);
+   if(fits&&minutes-squat.minutes<=room){
+    plan[plan.indexOf('strideSquat')]=k;delete details.strideSquat;
+    details[k]={sets,reps,minutes,rest,intensity:'Dans ce créneau complémentaire, essaie la fente arrière au poids du corps, avec contrôle et sans douleur. Le squat reste ton repère de la semaine.',homeAthleteVariant:true};
+    return minutes-squat.minutes;
+   }
+ }
+ const baseKeys=role.region==='lower'?['glutebridge','strideSquat','kbgoblet','kbdead']:['strideWallPush','dbpress','dbrow','trxrow','trxpress'];
+ const focus=goalMuscles[role.focus]||[];
+ for(const k of [...baseKeys].sort((a,b)=>Number(focus.includes(muscleFor(b)))-Number(focus.includes(muscleFor(a)))) {
+  const dose=details[k];if(!dose||!safeAvailable(k))continue;
+  const loaded=['dbpress','dbrow','kbgoblet','kbdead'].includes(k);
+  const proof=strideHomeAthleteSamples(p,k,dose,now,loaded);
+  if(!proof||proof.high>=15)continue;
+  const extra=Math.max(1,Math.ceil(dose.sets*2*(proof.side?2:1)*3/60)); // estimate of the added repetitions only
+  if(extra>room)continue;
+  const mark=dose.reps;
+  Object.assign(dose,{reps:(proof.low+1)+'–'+(proof.high+2)+proof.side,minutes:dose.minutes+extra,homeAthleteBase:mark,
+    intensity:'Tes deux passages comparables étaient faciles. '+(loaded?'Garde la même charge. ':'')+
+      'Essaie un peu plus de répétitions si le geste reste maîtrisé. Tu peux conserver la fourchette précédente.'});
+  return extra;
+ }
+ return 0;
+}
+
 function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
 
  const chooseTraining=!!opts.chooseTraining&&strideCanChooseTraining(p,now);
@@ -6745,6 +6821,11 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
     intensity:'Exercice repère pour la force. Utilise une charge que tu maîtrises, avec une marge de 2 à 3 répétitions. Pas de hausse imposée.'});
   }
  }
+ // This modifies an explicitly prospective native dose, not an open workout.
+ if(homeRole&&mode==='classic'&&kind==='strength'&&!ski&&strengthContext&&
+    readinessState(now).factor===1&&!ordinaryVolume){
+  remaining-=strideHomeAthleteAdapt(p,homeRole,plan,details,target,remaining-reserve,now);
+ }
  // In a split Maison, the global frequency is not the exposure count
  // of an upper muscle. Keep the primary rows; consider only a different
  // shoulders pattern in their spare time after they have been budgeted.
@@ -6808,6 +6889,9 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
   (homeRole.full?hasLower||hasUpper:(homeRole.region==='lower'?hasLower:hasUpper))?homeRole:null;
  if(homeRole&&homeRole.region!=='recovery'&&!actualHomeRole&&!tired&&kind==='strength')
   return {plan:[],details:{},videoMeta:{},kind:'guided',remaining:target,warnings:['Aucun exercice ne couvre la zone prévue avec les réglages actuels. Vérifie ton matériel et tes restrictions sans les retirer à tort.'],valid:false,reason:homeCompatible?'volume_or_time':'equipment',duration:0};
+ if(actualHomeRole?.region==='lower'&&!actualHomeRole.lowerPair&&roleIsLongAthleteHome(p,homeRole,target)&&
+    (p.focus==='glutes'||p.secondary?.includes('glutes'))&&!groups.has('glutes')&&!safeAvailable('glutebridge'))
+  warnings.push('Squat et charnière contribuent au renforcement. Cette séance ne contient pas de travail direct des fessiers avec le matériel déclaré.');
  if(actualHomeRole?.lowerPair&&!groups.has('glutes')&&(p.focus==='glutes'||p.secondary?.includes('glutes'))&&!safeAvailable('glutebridge'))
   warnings.push('Travailler directement les fessiers nécessite un mouvement compatible. Avec ce matériel, squat et charnière contribuent au renforcement sans remplacer un exercice direct.');
  if(actualHomeRole?.both&&!(high.some(m=>groups.has(m))&&low.some(m=>groups.has(m))))
