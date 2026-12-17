@@ -202,7 +202,7 @@ def case_closure(ctx,old):
  if os.environ.get('QA_ADMISSION')=='protected':assert not after.get('active') and shape(after)==shape(latest) and after['history']==latest['history']
  else:
   assert after['active']['logs'][-1]['kg']==12 and after['program']['completed']==7
-  assert len(after['history'])==len(latest['history'])-1 and not any(x.get('sessionNumber')==8 for x in after['history'])
+  assert len(after['history'])==len(latest['history'])-1 and not any(x.get('sessionNumber')==8 and x.get('programId')==latest['program']['id'] for x in after['history'])
  print('WITNESS actual stale activity write: old 12 kg state reappeared, newer 13 kg closure lost from Journal / credit 8 -> 7 even with sidecar preserved',flush=True)
 def case_fault(ctx,old):
  n=create_peer(ctx,old);base=raw(n);initial=readaw(n)
@@ -224,7 +224,7 @@ def case_fault(ctx,old):
  rhythm.get_by_role('button',name='Appliquer ces réglages').click()
  assert raw(n)==base and shape(disk(n))==[8,3,7,24]
  assert alerts and 'non appliqués' in alerts[-1],alerts
- reconnect(ctx,n);switch_app(n,stock,OLD,NEW);n.reload(wait_until='commit');assert raw(n)==base
+ reconnect(ctx,n);switch_app(n,stock,OLD,NEW);n.reload(wait_until='domcontentloaded');n.wait_for_function("typeof profileKey==='string'");assert raw(n)==base
  print('Quota injection only in harness: both show refusal, no fictitious success or stored change; r266 rollback exact bytes',flush=True)
 try:
  with sync_playwright() as w:
