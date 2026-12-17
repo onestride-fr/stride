@@ -1,0 +1,33 @@
+name: QA only Pyrr exact Lab candidate native
+on:
+  push:
+    branches: [qa/lab-pyrr-stepup-r2-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        include:
+          - revision: stock
+            checkout: d4fee560659f5d8268d936242085915710f10abd
+            r2: '0'
+          - revision: candidate
+            checkout: 3fdaa60212b4abbc5c54cf744e1430394a2f2dea
+            r2: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.checkout }}
+          path: tested
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0
+      - run: mkdir -p tested/qa-lab/pyrr-stepup && cp qa-lab/pyrr-stepup/check.py tested/qa-lab/pyrr-stepup/
+      - run: python tested/qa-lab/pyrr-stepup/check.py
+        env:
+          PYRR_R2: ${{ matrix.r2 }}
