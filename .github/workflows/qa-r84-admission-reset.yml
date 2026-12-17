@@ -1,0 +1,24 @@
+name: QA r84 admission stale stock tab
+on:
+  push:
+    branches: ['qa/officielle-r84-admission-reset-onglet']
+    paths: ['.github/workflows/qa-r84-admission-reset.yml','ops/qa/officielle-r84-admission-reset-onglet/native.py']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          set -euo pipefail
+          python3 -m venv /tmp/stride-r84-pw
+          /tmp/stride-r84-pw/bin/pip install playwright==1.53.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          bash ops/qa/officielle-r84-phase-continuite/rebuild-r84.sh | tee /tmp/stride-r84-rebuilt
+          ROOT="$(head -1 /tmp/stride-r84-rebuilt)"
+          test -f "$ROOT/site/index.html"
+          cp -a "$ROOT/site" "$ROOT/candidate"
+          python3 ops/qa/officielle-r84-phase-continuite/stage.py "$ROOT/candidate"
+          /tmp/stride-r84-pw/bin/python -u ops/qa/officielle-r84-admission-reset-onglet/native.py "$ROOT/site" "$ROOT/candidate"
