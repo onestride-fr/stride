@@ -40,7 +40,7 @@ with sync_playwright() as pw:
   held=caption.text_content();p.wait_for_timeout(1250);assert caption.text_content()==held
   side=1 if nxt.is_enabled() else -1
   gesture(p,stage,-68*side,0);expect(caption).not_to_have_text(held)
-  held=caption.text_content();p.wait_for_timeout(500);stage.tap()
+  held=caption.text_content();stage.press('Space')
   assert not stage.evaluate("(e)=>stridePoseState(e).paused")
   expect(caption).not_to_have_text(held,timeout=4500)
   p.screenshot(path=f'screens/fullscreen-{w}.png')
