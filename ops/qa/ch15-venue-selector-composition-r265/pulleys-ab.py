@@ -89,11 +89,13 @@ with sync_playwright() as p:
   d.homeMode='classic';d.strideHomeGear={items:variant==='home-floor'?['mat']:['mat','kettlebell','box'],custom:[]};
  }
  if(variant.startsWith('free-push')||variant.startsWith('pulley-push')){
-  const inv=gyms[gym],key=variant==='pulley-push'?'cablepress':variant==='free-push-machine'?'press':'barbench';
+  const inv=gyms[gym],key=variant.startsWith('pulley-push')&&variant!=='pulley-push-local-press'?'cablepress':(['free-push-machine','pulley-push-local-press'].includes(variant)?'press':'barbench');
   inv.present=inv.present.filter(k=>k!=='press');
   if(variant==='free-push-absent-machine'){inv.absent.push('press','dbpress','trxpress','decline','cablepress');}
-  if(variant==='pulley-push')inv.present.push('cablepress','eq_doublepulley','eq_handle');
+  if(variant.startsWith('pulley-push'))inv.present.push('cablepress','eq_doublepulley','eq_handle');
   else if(variant!=='free-push-unknown')inv.present.push('barbench','eq_rack','eq_barbell','eq_bench');
+  if(variant==='pulley-push-unknown')inv.present=inv.present.filter(k=>!['cablepress','eq_doublepulley','eq_handle'].includes(k));
+  if(variant==='pulley-push-missing-handle')inv.absent.push('eq_handle');
   if(!['free-push-norep','free-push-restricted','pulley-push-norep','pulley-push-restricted'].includes(variant))
    for(const ago of [12,8]){
     const end=Date.now()-ago*86400000,where=['free-push-foreign','pulley-push-foreign'].includes(variant)?'Autre salle fictive':gym;
