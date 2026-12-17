@@ -14,6 +14,15 @@ class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
  def end_headers(self):
   self.send_header('Cache-Control','no-store');super().end_headers()
+ def do_POST(self):
+  # The noncached POST probe must really fail when the origin is cut, not receive HTTP 501.
+  global rejected
+  if network_off:
+   rejected+=1;self.close_connection=True
+   try:self.connection.shutdown(socket.SHUT_RDWR)
+   except OSError:pass
+   return
+  self.send_error(405)
  def do_GET(self):
   global rejected
   if network_off:
@@ -240,7 +249,7 @@ def cold_portrait(ctx,pg,cache,root):
  cdp=ctx.new_cdp_session(tab)
  cdp.send('Network.enable')
  cdp.on('Network.loadingFailed',lambda e:events.append({'failed':e.get('errorText'),'type':e.get('type')}))
- cdp.on('Network.responseReceived',lambda e:events.append({'url':e.get('response',{}).get('url'),'sw':e.get('response',{}).get('fromServiceWorker')}))
+ cdp.on('Network.responseReceived',lambda e:events.append({'url':str(e.get('response',{}).get('url',''))[:180],'sw':e.get('response',{}).get('fromServiceWorker')}))
  try:
   start=monotonic();visit(tab,cache==NEW)
   print('GPT_DIFFERENTIAL_ORIGIN_REFUSED',cache,'seconds',round(monotonic()-start,2),'events',json.dumps(events[-20:]),flush=True)
