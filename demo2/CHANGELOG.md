@@ -4,6 +4,13 @@ Pour se repérer, les premières démos V1 à V9 sont présentées ici comme V0.
 
 Sources : [journal de la première Démo](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo/CHANGELOG.md) et [journal de la Démo 2 avant consolidation](https://github.com/KamiKazzeV2/stride/blob/b6145048b51904b4c1290329088f0bedc52f883d/demo2/CHANGELOG.md). Les entrées reconstituées sont liées aux commits correspondants.
 
+## V1.0.214
+
+- Mon parcours et Mon programme ont chacun leur écran : la semaine choisie et la séance en cours restent accessibles.
+- Les listes utilisent la place disponible avant de paginer. En paysage, plusieurs éléments peuvent être consultés côte à côte.
+- Les fiches exercices réunissent illustration, silhouettes et consignes. Retour du Journal au point de départ.
+- Les réglages et l’enregistrement d’activités extérieures ne changent pas dans cette version.
+
 ## V1.0.213
 - Accueil : Mon programme présente ses objectifs, son rythme et sa répartition.
 - Parcours : prochaine action, itinéraire en cours et progression compacte ; détail des semaines toujours accessible.
