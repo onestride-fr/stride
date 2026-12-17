@@ -49,7 +49,7 @@ def exercise(p,row,w,h,state,label=None,exercise_key=''):
  else:fmt='media fallback'
  choices=sheet.locator('[data-consult-choice]:visible')
  if arm=='candidate':
-  if w==390:assert sheet.locator('[data-consult-step]:visible').count()==3,context.inner_text()
+  if w>=390 and h>w:assert sheet.locator('[data-consult-step]:visible').count()==3,context.inner_text()
   else:assert choices.count()>=3,choices.count()
   if w>h:
    for choice in choices.all():
