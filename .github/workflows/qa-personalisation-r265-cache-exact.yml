@@ -1,0 +1,140 @@
+name: QA Personalisation r265 exact offline rollback
+on:
+  push:
+    branches: [qa/personalisation-r265-cache-exact]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install browser driver
+        run: python3 -m pip install playwright==1.51.0
+      - name: Check two offline rollbacks using real Chrome and exact service workers
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pair in stock:aa755d1f867e1552e5397082cbdd9b6f91a4ae11 candidate:a1317de5ded70044dfcc203eb1b72c56417c126c; do
+            stage=${pair%:*}; sha=${pair#*:}; mkdir "$stage"
+            for file in sw.js index.html; do
+              curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/$sha/demo2/$file" -o "$stage/$file"
+            done
+          done
+          curl -fsSL 'https://raw.githubusercontent.com/onestride-fr/stride/a1317de5ded70044dfcc203eb1b72c56417c126c/demo2/onestride-creations.js' -o candidate/onestride-creations.js
+
+
+          git hash-object stock/sw.js stock/index.html candidate/sw.js candidate/index.html candidate/onestride-creations.js
+          python3 -u - <<'PY'
+          from hashlib import sha256
+          from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+          from threading import Thread
+          from urllib.parse import urlsplit
+          from shutil import which
+          from playwright.sync_api import sync_playwright
+          import re, time
+          mode = 'stock'
+          disconnected = False
+          seen_offline = 0
+          variant = 'exact'
+          module = 'onestride-creations.js?v=manual-native-2'
+          stages = {tag:{p.name:p.read_bytes() for p in Path(tag).iterdir()} for tag in ('stock','candidate')}
+          keys = {tag:re.search(rb"const C='([^']+)'",stages[tag]['sw.js']).group(1).decode() for tag in stages}
+          assert keys['stock'] == 'coach-demo2-v1.0.212-r265'
+          assert keys['candidate'] == 'coach-demo2-v1.0.211-r264-personalisation-native-2'
+          assert module.encode() in stages['candidate']['sw.js'] and module.encode() in stages['candidate']['index.html']
+          assert b'onestride-creations.js' not in stages['stock']['index.html']
+          intro = b'<meta charset=utf-8><title>Local cache probe</title><script>window.changes=[];navigator.serviceWorker.addEventListener("controllerchange",()=>window.changes.push(Date.now()));</script>'
+          class Local(BaseHTTPRequestHandler):
+              def log_message(self, *args): pass
+              def do_GET(self):
+                  global seen_offline
+                  if disconnected:
+                      seen_offline += 1
+                      self.close_connection=True
+                      return
+                  file = urlsplit(self.path).path.removeprefix('/demo2/')
+                  if file == 'probe':
+                      content, kind, status = intro, 'text/html', 200
+                  elif file == 'onestride-creations.js' and mode == 'stock':
+                      content, kind, status = b'not on stock', 'text/plain', 404
+                  elif file in ('sw.js','index.html','onestride-creations.js'):
+                      content = stages[mode][file]
+                      kind, status = ('text/html' if file.endswith('.html') else 'application/javascript'), 200
+                      if file == 'sw.js' and mode == 'candidate' and variant == 'shared-negative':
+                          content = content.replace(keys['candidate'].encode(), keys['stock'].encode(),1)
+                  else:
+                      # Only unrelated install dependencies are fixtures. The product HTML is fetched, not executed.
+                      content, kind, status = b'fixture', 'text/plain', 200
+                  self.send_response(status)
+                  self.send_header('Cache-Control','no-store')
+                  self.send_header('Content-Type', kind)
+                  self.send_header('Content-Length',str(len(content)))
+                  self.end_headers()
+                  self.wfile.write(content)
+          http = ThreadingHTTPServer(('127.0.0.1',0),Local)
+          Thread(target=http.serve_forever,daemon=True).start()
+          def digest(tag, file):
+              return sha256(stages[tag][file]).hexdigest()
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(executable_path=which('google-chrome'), args=['--no-sandbox'])
+              for variant in ('exact','shared-negative'):
+                  mode = 'stock'
+                  disconnected = False
+                  ctx = browser.new_context()
+                  page = ctx.new_page()
+                  url = f'http://127.0.0.1:{http.server_port}/demo2/probe'
+                  page.goto(url)
+                  page.evaluate("async ()=>{window.reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}")
+                  page.wait_for_function("navigator.serviceWorker.controller && window.changes.length === 1")
+                  def update(to, count):
+                      global mode
+                      mode = to
+                      page.evaluate("async ()=>{window.previous=navigator.serviceWorker.controller;await window.reg.update()}")
+                      page.wait_for_function("([n])=>window.changes.length===n&&navigator.serviceWorker.controller!==window.previous&&window.previous.state==='redundant'&&navigator.serviceWorker.controller.state==='activated'",arg=[count],timeout=15000)
+                  def fetch_hash(resource, test_page=None):
+                      return (test_page or page).evaluate("""async r=>{try {const x=await fetch(r);if (!x.ok) return 'HTTP '+x.status;return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await x.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');} catch(e){return 'offline-miss'}}""",resource)
+                  def snapshot(label, test_page=None):
+                      state=(test_page or page).evaluate("""async m=>({events:window.changes??[],worker:navigator.serviceWorker.controller?.state??null, keys:await Promise.all((await caches.keys()).sort().map(async k=>({name:k,hasModule:!!(await (await caches.open(k)).match('/demo2/'+m))})))})""",module)
+                      print(variant,label,state)
+                      return state
+                  def app_keys(state):
+                      return [x['name'] for x in state['keys'] if x['name'].startswith('coach-demo2-')]
+                  assert app_keys(snapshot('stock activated'))==[keys['stock']]
+                  disconnected=True
+                  assert fetch_hash('index.html')==digest('stock','index.html')
+                  assert fetch_hash(module)=='offline-miss'
+                  disconnected=False
+                  update('candidate', 2)
+                  ckey=keys['candidate'] if variant=='exact' else keys['stock']
+                  assert app_keys(snapshot('candidate activated'))==[ckey]
+                  disconnected=True
+                  assert fetch_hash('index.html')==digest('candidate','index.html')
+                  assert fetch_hash(module)==digest('candidate','onestride-creations.js')
+                  assert app_keys(snapshot('candidate offline requests'))==[ckey]
+                  disconnected=False
+                  update('stock',3)
+                  assert app_keys(snapshot('stock reactivated before fetch'))==[keys['stock']]
+                  assert fetch_hash(module)=='HTTP 404'
+                  assert app_keys(snapshot('stock reactivated after 404'))==[keys['stock']]
+                  disconnected=True
+                  assert fetch_hash('index.html')==digest('stock','index.html')
+                  expected='offline-miss' if variant=='exact' else digest('candidate','onestride-creations.js')
+                  assert fetch_hash(module)==expected
+                  assert app_keys(snapshot('stock offline after requests'))==[keys['stock']]
+                  # Try a fresh controlled document. The test origin is still cut; a cached stock navigation must win.
+                  # Avoid executing the application: serve a probe from the browser HTTP cache only while reopening.
+                  disconnected=False
+                  second=ctx.new_page()
+                  second.goto(url)
+                  second.wait_for_function("navigator.serviceWorker.controller?.state==='activated'")
+                  disconnected=True
+                  assert fetch_hash('index.html',second)==digest('stock','index.html')
+                  assert fetch_hash(module,second)==expected
+                  assert app_keys(snapshot('stock offline reopened',second))==[keys['stock']]
+                  assert seen_offline>0
+                  print('PASS', variant, 'offline origin failures',seen_offline,'candidate served after rollback:',expected!='offline-miss')
+                  ctx.close()
+              browser.close()
+          PY
