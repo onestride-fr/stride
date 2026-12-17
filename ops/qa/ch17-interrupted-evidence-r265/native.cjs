@@ -63,7 +63,7 @@ const srv=http.createServer((q,s)=>{if(!online){refusedAfterCut++;s.destroy();re
   if(!fixture)throw Error('Repère non trouvé sur ce trajet exact : '+focus+'/'+level+'/'+station);
   const {minutes,i,k,dose}=fixture,lo=+parse(dose.reps)[1];
   const suite=[
-   ['planned-fatigue',1,{},{}],['planned-time',1,{},{}],['different-station',1,{},{}],['other-venue',1,{},{}],['bonus-only',1,{},{}],['reset-not-in-journal',1,{},{}],
+   ['planned-fatigue',1,{},{}],['fatigue-between',1,{},{}],['two-fresh-after-fatigue',1,{},{}],['fatigue-no-work',1,{},{}],['fatigue-different-dose',1,{},{}],['planned-time',1,{},{}],['different-station',1,{},{}],['other-venue',1,{},{}],['bonus-only',1,{},{}],['reset-not-in-journal',1,{},{}],
    ['gain',1,{},{}],
    ['stalled',1,{}, {swing:0}],
    ['fatigue',1,{}, {spent:true}],
@@ -82,14 +82,14 @@ const srv=http.createServer((q,s)=>{if(!online){refusedAfterCut++;s.destroy();re
    const p=place(minutes,i,cycle);
    const oldRecords=cycle===2&&name==='fresh-cycle'?[planned(p,k,dose,19,i-6,{old:true}),planned(p,k,dose,15,i-4,{old:true,swing:1})]:[];
    d.history=[...oldRecords,planned(p,k,dose,name==='stale-exposure'?25:9,i-3,oldOpts),planned(p,k,dose,name==='stale-exposure'?20:4,i-1,{swing:1,...newOpts})];
-   if(['planned-fatigue','planned-time','different-station','other-venue','bonus-only'].includes(name)){
-    const end=now-3*day, gym=name==='other-venue'?'Autre salle fictive':venue;
+   if(['planned-fatigue','fatigue-between','two-fresh-after-fatigue','fatigue-no-work','fatigue-different-dose','planned-time','different-station','other-venue','bonus-only'].includes(name)){
+    const end=now-(name==='fatigue-between'?7:name==='two-fresh-after-fatigue'?12:3)*day, gym=name==='other-venue'?'Autre salle fictive':venue;
     const plannedStation=name==='different-station'?(k==='press'?'hip':'press'):k;
-    d.history.push({programId:p.id,sessionNumber:i+1,sessionKind:'fullA',gym,originalGym:gym,start:end-10*60000,end,
+    d.history.push({programId:p.id,sessionNumber:name==='fatigue-between'?i-2:name==='two-fresh-after-fatigue'?i-4:i+1,sessionKind:'fullA',gym,originalGym:gym,start:end-10*60000,end,
       closureKind:'interrupted',partial:true,...(name==='bonus-only'?{supplemental:true}:{}),
       feedback:{difficulty:'normal',fatigue:name==='planned-time'?'medium':'high',stopReason:name==='planned-time'?'time':'fatigue'},
-      originalPlan:['bike',plannedStation],originalPrescription:{[plannedStation]:dose},
-      logs:[{k:'bike',gym,kg:0,reps:0,durationSeconds:360,date:end-60000,setNumber:1,status:'complete',feel:'normal'}]});
+      originalPlan:['bike',plannedStation],originalPrescription:{[plannedStation]:{...dose,rest:dose.rest+(name==='fatigue-different-dose'?15:0)}},
+      logs:name==='fatigue-no-work'?[]:[{k:'bike',gym,kg:0,reps:0,durationSeconds:360,date:end-60000,setNumber:1,status:'complete',feel:'normal'}]});
    }
    const pre=snapshot(),spec=strideRouteProgramAt(p,i,minutes);
    show('journey');document.querySelector('button[onclick="strideUpcomingSession()"]').click();
@@ -109,13 +109,13 @@ const srv=http.createServer((q,s)=>{if(!online){refusedAfterCut++;s.destroy();re
   return {weeks,focus,level,station,fixture,out,launch:{plan:next.plan,dose:next.details[k],key:k,journal:JSON.stringify(d.history),repsBefore:lo+2,target:lo+3}};
  },{weeks,candidate,focus,level,station,secondary,experience});
  const find=name=>rows.out.find(x=>x.name===name);
- for(const name of ['gain','fresh-cycle','planned-time','different-station','other-venue','bonus-only','reset-not-in-journal',...(candidate?[]:['planned-fatigue'])]){
+ for(const name of ['gain','fresh-cycle','planned-time','different-station','other-venue','bonus-only','reset-not-in-journal','two-fresh-after-fatigue','fatigue-no-work','fatigue-different-dose',...(candidate?[]:['planned-fatigue','fatigue-between'])]){
   assert.equal(find(name).target?.action==='reps_advisory',expected,JSON.stringify(find(name)));
   if(expected){assert.equal(find(name).target?.slot,2);assert.equal(find(name).target?.target,rows.launch.target);assert(find(name).optional);}
  }
- for(const other of rows.out.filter(x=>!['gain','fresh-cycle','planned-time','different-station','other-venue','bonus-only','reset-not-in-journal',...(candidate?[]:['planned-fatigue'])].includes(x.name))){
+ for(const other of rows.out.filter(x=>!['gain','fresh-cycle','planned-time','different-station','other-venue','bonus-only','reset-not-in-journal','two-fresh-after-fatigue','fatigue-no-work','fatigue-different-dose',...(candidate?[]:['planned-fatigue','fatigue-between'])].includes(x.name))){
   assert.notEqual(other.target?.action,'reps_advisory',JSON.stringify(other));
-  if(candidate&&other.name==='planned-fatigue')assert.equal(other.target?.reason,'recent_planned_fatigue',JSON.stringify(other));
+  if(candidate&&['planned-fatigue','fatigue-between'].includes(other.name))assert.equal(other.target?.reason,'recent_planned_fatigue',JSON.stringify(other));
  }
  const launch=tab.locator('button[onclick="start()"]').first();
  await launch.click({timeout:8000});
