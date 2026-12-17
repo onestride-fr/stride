@@ -164,6 +164,7 @@ with sync_playwright() as p:
  prior_worker=activate(producer)
  assert digest_state()==initial
  if not control:
+  page.evaluate('goalEditor(false)')
   choose_layout({'ppl6':'ppl6','split6':'prioritysplit','split5':'prioritysplit','full2':'fullbody','full-new':'fullbody','upper-new':'upperlower'}[variant])
   page.get_by_role('button',name='Commencer un nouveau programme',exact=True).click()
  expected=week()

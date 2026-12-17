@@ -27,6 +27,8 @@ jobs:
           sed -i 's|coach-demo2-|stride-demo-current-|g' stock/sw.js
           cp -a stock producer
           python3 ops/qa/ch13-advanced-layout-admission-r266/prepare.py
+          (cd "$GITHUB_WORKSPACE"; node ops/qa/ch13-advanced-layout-admission-r266/contract.cjs)
+          for t in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "stock/tests/$t.cjs" producer; done
           which google-chrome
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
