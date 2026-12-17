@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.214",
+  "currentVersion": "1.0.215",
   "entries": [
+    {
+      "version": "1.0.215",
+      "displayVersion": "1.0.215",
+      "summary": [
+        "Mon programme présente la répartition et la progression en deux vues navigables.",
+        "Les séances déjà validées sont lues dans le Journal sans les reclasser lorsque le rythme change.",
+        "Le dernier ajustement n’est affiché que si sa trace est suffisamment claire."
+      ]
+    },
     {
       "version": "1.0.214",
       "displayVersion": "1.0.214",
