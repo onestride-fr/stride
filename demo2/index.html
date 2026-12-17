@@ -4202,6 +4202,59 @@ function strideNoticeWithoutDirectTarget(p,spec,mins,now,opts,factor,ready,event
  const notice="Pas de travail direct pour ta priorité ("+target[1]+") dans la séance actuelle, avec la durée et le volume récents. Tu peux la faire telle quelle ou laisser ce créneau du programme en attente.";
  return {...spec,priorityAdvisory:{notice,alternative:recoveryAlternative(mins,p,now,opts.eventNow??now)},warnings:[notice,...spec.warnings]};
 }
+// Alternate only the repeated B slot. A physical row can remain a benchmark while
+// the available pulley supplies actual per-side work; history has no left/right readings.
+function strideConfirmedUnilateralBackComplement(p,kind,mins,now,options,plan,details,remaining){
+ const k='cableone',source='row',venue=gymName(),inv=gyms[venue],old=details[source];
+ const route=methodFor(p),eligible=p.frequency===3&&route==='upperpriority'&&p.focus==='back'&&
+    (p.secondary||[]).includes('legs')&&(p.secondary||[]).every(g=>['legs','balanced'].includes(g))||
+    p.frequency===4&&route==='upperlower'&&['balanced','muscle'].includes(p.focus)&&
+    (p.secondary||[]).every(g=>['balanced','muscle','maintenance'].includes(g));
+ if(kind!=='upperB'||!eligible||mins<55||!p.id||p.id!==d.program?.id||p.completed!==d.program.completed||
+    p.closed||p.trial||p.onceKind||p.stridePendingLayout||strideProgramLayout(p)||p.gym&&p.gym!==venue||
+    d.active||strideAtHome()||strideJunior()||!(strideAge()>=18)||!['regular','advanced'].includes(d.level)||
+    d.strideResistanceExperience!=='familiar'||!d.strideGymConfirmed||!inv||inv.archived||
+    !options.safe||!coachScreenAllows(d.coachScreen)||strideRecentHealthSignal(now)||
+    d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||
+    !inv.present?.includes(source)||!safeAvailable(source)||
+    !inv.present.includes(k)||!inv.present.includes('eq_handle')||
+    !inv.present.some(eq=>['eq_singlepulley','eq_doublepulley'].includes(eq))||!safeAvailable(k)||!strideMannequinEntry(k)?.images?.length||
+    !old||old.sets<2||old.strideForceRole||old.strengthPhase||old.techniqueIntro||old.techniqueGuidance||
+    old.techniqueHandoff||old.doubleProgressionPriority||old.replacementBaseline||
+    movementPatterns[k]!=='pullH'||!strideKnownUnilateral(k)||
+    JSON.stringify(muscleCredits(k))!==JSON.stringify(muscleCredits(source))||
+    plan.filter(x=>movementPatterns[x]==='pullH').length!==1||
+    !plan.some(x=>movementPatterns[x]==='pullV'&&exercisePresent(x)&&safeAvailable(x))||
+    plan.some(x=>movementPatterns[x]==='pullover'))return null;
+ const roles=weekKinds(p),first=roles.indexOf('upperA'),slot=p.completed%p.frequency;
+ if(first<0||first>=slot)return null;
+ const weekA=p.completed-slot+first+1;
+ const logs=(d.history||[]).filter(h=>h?.programId===p.id&&!h.once&&!h.supplemental&&!h.isSharedWorkout);
+ const a=logs.filter(h=>h.sessionNumber===weekA);
+ const clean=h=>h.gym===venue&&(!h.originalGym||h.originalGym===venue)&&h.closureKind==='finished'&&
+  Number.isFinite(h.end)&&h.end<=now&&strideComparableProgramSample(h)&&
+  !h.resumeEvents?.some(z=>z.fromGym!==venue||z.toGym!==venue)&&
+  ['easy','normal'].includes(h.feedback?.difficulty)&&h.feedback?.fatigue!=='high';
+ function completed(h,key){
+  const count=h?.originalPrescription?.[key]?.sets,entries=(h?.logs||[]).filter(z=>z.k===key);
+  return !!h&&clean(h)&&h.originalPlan?.includes(key)&&!h.strideRestInserted?.includes(key)&&
+    Number.isInteger(count)&&count>=2&&entries.length===count&&
+    new Set(entries.map(z=>z.setNumber)).size===count&&
+    entries.every(z=>z.gym===venue&&z.status==='complete'&&Number.isInteger(z.reps)&&z.reps>0&&
+      Number.isInteger(z.setNumber)&&z.setNumber>=1&&z.setNumber<=count&&['easy','normal'].includes(z.feel));
+ }
+ if(a.length!==1||a[0].sessionKind!=='upperA'||a[0].end<now-7*86400000||!completed(a[0],source))return null;
+ const previous=logs.filter(h=>Number.isInteger(h.sessionNumber)&&h.sessionNumber>0&&h.sessionNumber<=p.completed&&
+   (h.sessionNumber-1)%p.frequency===slot&&h.sessionKind==='upperB');
+ if(previous.some(h=>h.originalPlan?.includes(source)||!completed(h,k)))return null;
+ const reps='8–10 par côté',minutes=strideSeriesMinutes(old.sets,old.rest,reps);
+ if(!Number.isFinite(minutes)||minutes>old.minutes+remaining)return null;
+ return {k,reps,minutes};
+}
+function strideUnilateralComplementPreview(spec){
+ const note=spec.warnings?.find(w=>w.startsWith('Le rowing bilatéral reste ton repère.'));
+ return note?'<p data-stride-unilateral-complement>'+esc(note)+'</p>':'';
+}
 function stridePriorityAdvisoryStamp(spec){
  const a=spec.priorityAdvisory;
  return a?JSON.stringify([a.notice,spec.kind,spec.plan,spec.details,a.alternative?.plan,a.alternative?.details]):'';
@@ -4668,6 +4721,16 @@ if(heldAnchor){
   remaining+=row.minutes-shorter;
   details[heldAnchor]={...row,sets:prior,minutes:shorter,doubleProgressionPriority:true};
  }
+}
+const unilateralBack=strideConfirmedUnilateralBackComplement(p,kind,mins,now,{safe:!opts.forceCheck&&!opts.futurePreview&&!opts.chooseTraining&&
+ !opts.curlShadow&&!tired&&!protectRecent&&!ext.hard&&!ext.muscles.size&&factor===1&&ready.factor===1&&event.stage==='none'&&!hardFatigue(now)},plan,details,remaining);
+if(unilateralBack){
+ const source=details.row,{cycleTarget:_target,cycleIntent:_intent,...dose}=source;
+ plan[plan.indexOf('row')]=unilateralBack.k;
+ details[unilateralBack.k]={...dose,reps:unilateralBack.reps,minutes:unilateralBack.minutes};
+ delete details.row;
+ remaining+=source.minutes-unilateralBack.minutes;
+ warnings.push('Le rowing bilatéral reste ton repère. Aujourd’hui, fais le tirage à la poulie des deux côtés, avec une charge que tu maîtrises sur ce poste. Ne reprends pas les kilos du rowing.');
 }
 strideApplyCycleStrategy(plan,details,p,phase.phase,now);
 return strideNoticeWithoutDirectTarget(p,{plan,details,kind,remaining,warnings,valid:true,...(qaColdVolume?{qaColdVolume}:{})},mins,now,opts,factor,ready,event,tired,ext)}
@@ -5858,11 +5921,12 @@ function strideUpperRoleCopy(p,spec){
 }
 function strideSessionIntent(p,spec){
  if(!spec?.valid||strideAtHome()||strideJunior()||p.trial||p.onceKind)return '';
+ const unilateral=strideUnilateralComplementPreview(spec);
  const intro=strideIntroWeek(p);
  if(intro)return '<section data-stride-gym-intro><small>TON RYTHME EN SALLE</small><p>Trois séances de musculation, avec des créneaux facultatifs pour récupérer. Objectif : répartir le travail du haut et du bas sur la semaine. Selon ta durée et le matériel, vérifie les exercices prévus.</p></section>';
  const layout=strideProgramLayout(p),explicit=layout&&
   strideLayoutChoices({focus:p.focus,secondary:p.secondary||[],level:d.level,frequency:p.frequency,coachScreen:d.coachScreen}).some(([value])=>value===layout);
- if(!explicit&&!['upperlower','balancedfive'].includes(methodFor(p)))return '';
+ if(!explicit&&!['upperlower','balancedfive'].includes(methodFor(p)))return unilateral;
  const lead=spec.plan.find(k=>!isTimed(k)&&spec.details[k]?.sets>0);if(!lead)return '';
  const roleCopy=strideUpperRoleCopy(p,spec);
 
@@ -5870,13 +5934,13 @@ function strideSessionIntent(p,spec){
  const expected={lowerFocus:['glutes','quads','chest','back'],push:['chest','shoulders','triceps'],pull:['back','biceps'],
   lowerSplit:lower,lowerA:['glutes','hamstrings','quads','calves'],lowerB:lower,upperA:upper,upperB:upper,
   fullA:[...upper,...lower],fullB:[...upper,...lower]}[spec.kind];
- if(roleCopy)return '<section data-stride-upper-role><small>LE RÔLE DE CETTE SÉANCE</small><p>'+esc(roleCopy)+'</p></section>';
+ if(roleCopy)return unilateral+'<section data-stride-upper-role><small>LE RÔLE DE CETTE SÉANCE</small><p>'+esc(roleCopy)+'</p></section>';
  if(!expected)return '';
  const story=strideSessionMuscleStory(spec,expected);
  const list=new Intl.ListFormat('fr',{style:'long',type:'conjunction'});
  const notes=[['Exercices ciblés',story.direct],['Muscles qui participent à d’autres mouvements',story.support],
   ['Pas prévus dans cet aperçu',story.notPlanned]].filter(([,xs])=>xs.length);
- return '<section data-stride-session-intent><small>CE QUE CETTE SÉANCE TRAVAILLE</small>'+
+ return unilateral+'<section data-stride-session-intent><small>CE QUE CETTE SÉANCE TRAVAILLE</small>'+
   notes.map(([label,xs])=>'<p><b>'+esc(label)+' :</b> '+esc(list.format(xs))+'.</p>').join('')+
   '<p><b>Premier exercice de renforcement :</b> '+esc(strideExerciseTitle(lead))+'</p></section>';
 }
