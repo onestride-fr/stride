@@ -17,14 +17,20 @@ jobs:
           set -euo pipefail
           base=7ddcec439208d412fd2b33dcde14e787f492f75b
           packaging=ca92d555e3cdbc979756b4ed65a6f3e165fcadc2
-          git fetch --no-tags --depth=1 origin "$base" "$packaging"
-          mkdir -p /tmp/onestride-base
-          git archive "$base" demo2 ops/stride_catalogue_build.py ops/stride-official-catalogue.js | tar -xf - -C /tmp/onestride-base
-          git show "$packaging:ops/build-stride-demo-catalogue.py" >/tmp/onestride-base/ops/build-stride-demo-catalogue.py
-          python3 /tmp/onestride-base/ops/build-stride-demo-catalogue.py /tmp/onestride-base/demo2
-          sed -i 's|coach-demo2-|stride-demo-current-|g' /tmp/onestride-base/demo2/sw.js
+          candidate=8be0aebe28157387e8b56aa83811ac74dd47dda9
+          git fetch --no-tags --depth=1 origin "$base" "$packaging" "$candidate"
+          test "$(git diff --name-only "$base" "$candidate" -- demo2)" = demo2/onestride-creations.js
+          for arm in base candidate; do
+            ref="${!arm}"
+            mkdir -p "/tmp/onestride-$arm"
+            git archive "$ref" demo2 ops/stride_catalogue_build.py ops/stride-official-catalogue.js | tar -xf - -C "/tmp/onestride-$arm"
+            git show "$packaging:ops/build-stride-demo-catalogue.py" >"/tmp/onestride-$arm/ops/build-stride-demo-catalogue.py"
+            python3 "/tmp/onestride-$arm/ops/build-stride-demo-catalogue.py" "/tmp/onestride-$arm/demo2"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "/tmp/onestride-$arm/demo2/sw.js"
+            sha256sum "/tmp/onestride-$arm/demo2/"{index.html,sw.js,onestride-creations.js}
+          done
           test "$(git hash-object /tmp/onestride-base/demo2/onestride-creations.js)" = 02a4ea11c7d54e4ff2bded508bdd101f5e6d974c
-          sha256sum /tmp/onestride-base/demo2/{index.html,sw.js,onestride-creations.js}
+          test "$(git hash-object /tmp/onestride-candidate/demo2/onestride-creations.js)" = 58cc12095fb52edf97c830b0b300e20396ab4cc5
           npm --prefix /tmp/onestride-test-node install --no-package-lock --no-audit --no-fund playwright@1.51.0
           export NODE_PATH=/tmp/onestride-test-node/node_modules
           export CHROME_BIN="$(command -v google-chrome)"
@@ -32,7 +38,7 @@ jobs:
           const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
           const {chromium}=require('playwright');
           const paths={base:path.resolve(process.argv[2]),candidate:path.resolve(process.argv[3])};
-          const wanted=process.argv[4];assert(['before','after'].includes(wanted));let edition='base',root=paths.base;
+          const wanted=process.argv[4];assert(['before','after'].includes(wanted));let edition=wanted==='after'?'candidate':'base',root=paths[edition];
           const keys=Object.fromEntries(Object.entries(paths).map(([k,v])=>[k,/const C='([^']+)'/.exec(fs.readFileSync(v+'/sw.js','utf8'))[1]]));
           const transitions=[],checks=[];
           if(wanted==='after')assert.notEqual(keys.base,keys.candidate);
@@ -109,7 +115,7 @@ jobs:
             await cut();
             transitions.push({who,sw,retired:'redundant'});
            };
-           await assure(p,'base');await cut();
+           await assure(p,edition);await cut();
            let num=0;
            const openPage=async()=>{await p.close();p=await ctx.newPage();await probe(p,edition,'primary-'+(++num))};
            await openPage();
@@ -212,6 +218,28 @@ jobs:
            await p.locator('[data-route=journey]').click();
            const journey=await p.locator('[data-manual-progress="0"]').innerText();
            assert(journey.includes('Lancer cette étape'));assert(!journey.includes('Adapter pour cette fois'));
+           const browse=p.getByRole('button',{name:'Vérifier le matériel selon le lieu',exact:true});
+           if(wanted==='before')assert.equal(await browse.count(),0);
+           else{
+            await browse.click();
+            const preview=p.locator('#strideVenuePreview[open]');
+            await p.selectOption('#strideVenueCompare','Maison');
+            assert.match(await preview.innerText(),/Matériel non confirmé ou incompatible/);
+            assert.match(await preview.innerText(),/Aucune charge de référence n’est transférée/);
+            assert(!(/\b22[,.]5\b/).test(await preview.innerText()));
+            await p.selectOption('#strideVenueCompare','Salle Confirmée Absence QA');
+            assert.match(await preview.innerText(),/Aucune alternative proche confirmée|Alternatives proches confirmées/);
+            await p.selectOption('#strideVenueCompare','Salle Présumée QA');
+            assert.match(await preview.innerText(),/Matériel non confirmé ou incompatible/);
+            await p.selectOption('#strideVenueCompare',destGym);
+            assert.match(await preview.innerText(),/Compatible avec le matériel confirmé/);
+            await p.setViewportSize({width:844,height:390});
+            assert(await p.getByRole('button',{name:'Fermer sans rien changer'}).isVisible());
+            await p.getByRole('button',{name:'Fermer sans rien changer'}).click();
+            assert.equal(await preview.count(),0);
+            await p.setViewportSize({width:390,height:844});
+            assert.equal(await disk(),unchanged);
+           }
            await openPage();
            assert.equal(await ev('JSON.stringify(d.manualPlans)'),program);
            assert.equal(await ev('JSON.stringify(d.history)'),journal);assert.equal(await ev('JSON.stringify(d.program)'),coach);
@@ -230,8 +258,9 @@ jobs:
            assert.equal(await disk(),beforeCancel);
            assert.equal(await ev('JSON.stringify(d.manualPlans)'),program);assert.equal(await ev('JSON.stringify(d.program)'),coach);
            assert.deepEqual(errors,[]);
-           console.log('CH7_NATIVE_DIAGNOSTIC_OK',JSON.stringify({gymLoad,onlyConfirmedHomeOptions:alt,readonlyCancel:true,journal:true,coach:true,reversePath:true,noJourneyAdaptation:true,noPublication:true}));
+           console.log('CH7_NATIVE_DIAGNOSTIC_OK',JSON.stringify({gymLoad,onlyConfirmedHomeOptions:alt,readonlyCancel:true,journal:true,coach:true,reversePath:true,noJourneyLaunchChanged:true,readOnlyPreview:wanted==='after',noPublication:true}));
           }finally{await browser.close();if(server.listening)await stop()}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
-          node /tmp/onestride-ch8-ch9.cjs /tmp/onestride-base/demo2 /tmp/onestride-base/demo2 before
+          node /tmp/onestride-ch8-ch9.cjs /tmp/onestride-base/demo2 /tmp/onestride-candidate/demo2 before
+          node /tmp/onestride-ch8-ch9.cjs /tmp/onestride-base/demo2 /tmp/onestride-candidate/demo2 after
