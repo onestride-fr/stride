@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        scenario: [chest-general2, chest-general3, chest-back4, glutes-general3, glutes-legs4, glutes-upper-core3, upper-legs-back4, chest-general-body3]
+        scenario: [chest-back2, chest-back3-beginner, chest-back3-poor, chest-back4, back-chest3, chest-back-legacy, gym-chest-back, chest-general2, glutes-legs4, glutes-upper-core3, upper-legs-back4]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -42,6 +42,13 @@ jobs:
           import threading,sys,json,hashlib,os,re
           root=Path(sys.argv[1]).resolve(); scenario=sys.argv[2]
           configs={
+           'chest-back2':('chest',['back'],'light',60,'regular','new',2,2),
+           'chest-back3-beginner':('chest',['back'],'light',45,'beginner','new',0,3),
+           'chest-back3-poor':('chest',['back'],'body',45,'beginner','new',0,3),
+           'back-chest3':('back',['chest'],'light',60,'regular','new',0,3),
+           'chest-back-legacy':('chest',['back'],'light',60,'regular','new',0,4),
+           'gym-chest-back':('chest',['back'],'gym',60,'regular','new',0,4),
+          
            'chest-general2':('chest',['balanced'],'light',60,'regular','new',0,2),
            'chest-general3':('chest',['balanced'],'light',45,'regular','new',0,3),
            'chest-back4':('chest',['back'],'light',60,'regular','new',0,4),
@@ -171,12 +178,16 @@ jobs:
             b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage'])
             ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
             ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
-            page=ctx.new_page();prep(page);id0=identity(page); rows=[]
+            page=ctx.new_page();prep(page)
+            if scenario=='chest-back-legacy':page.evaluate("delete d.program.strideHomePair;save()")
+            expectedPair=page.evaluate("d.program.strideHomePair || null")
+            id0=identity(page); rows=[]
             for idx in range(freq*4):
              date(page,(idx//freq)*7+([0,3] if freq==2 else [0,2,4] if freq==3 else [0,2,4,6])[idx%freq])
              if scenario=='lower-tired' and idx==1: add_fatigue(page)
              seen=planned(page,idx)
              assert identity(page)==id0
+             assert page.evaluate("d.program.strideHomePair || null")==expectedPair
              pre,skipped,resumed=complete(page,idx)
              prior=page.evaluate("d.history.at(-1)")
              assert prior['originalPlan']==seen['plan']
@@ -192,10 +203,103 @@ jobs:
              assert row['closure']=='finished' and row['progress']==idx+1 and row['journalLabel']=='Terminée',row
              assert row['previewExact'],row
              assert row['estimate']<=lt,row
-            print(json.dumps({'scenario':scenario,'mode':mode,'focus':focus,'level':level,'experience':experience,'durationTarget':lt,'closures':len(rows),'resumes':sum(r['resumed'] for r in rows),'chrome':b.version,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest(),'nativeAgenda':[[r['lower'],r['upper']] for r in rows],'workMinutes':[r['workMinutes'] for r in rows], 'workKeys':[r['work'] for r in rows], 'weeklyCredits':[ {m:sum(r['credits'].get(m,0) for r in rows[i:i+freq]) for m in ['chest','back','quads','hamstrings','glutes','core']} for i in range(0,len(rows),freq)],'previewExact':sum(r['previewExact'] for r in rows),'optionalSkips':sum(len(r['optionalSkipped']) for r in rows)},ensure_ascii=False),flush=True)
+            print(json.dumps({'scenario':scenario,'mode':mode,'focus':focus,'level':level,'experience':experience,'durationTarget':lt,'strategy':expectedPair,'closures':len(rows),'resumes':sum(r['resumed'] for r in rows),'chrome':b.version,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest(),'nativeAgenda':[[r['lower'],r['upper']] for r in rows],'workMinutes':[r['workMinutes'] for r in rows], 'workKeys':[r['work'] for r in rows], 'weeklyCredits':[ {m:sum(r['credits'].get(m,0) for r in rows[i:i+freq]) for m in ['chest','back','quads','hamstrings','glutes','core']} for i in range(0,len(rows),freq)],'previewExact':sum(r['previewExact'] for r in rows),'optionalSkips':sum(len(r['optionalSkipped']) for r in rows)},ensure_ascii=False),flush=True)
             ctx.close();b.close()
           finally:srv.shutdown()
           
           PY
+          cat > "$P/pair-patch.py" <<'PY'
+          import sys
+          from pathlib import Path
+          src=Path(sys.argv[1]);s=src.read_text()
+          a=""" if(roles)program.strideUpperRoles=roles;
+           program.method=methodFor(program);return program}"""
+          b=""" if(roles)program.strideUpperRoles=roles;
+           if(strideHomeNewPairedGoals(program))program.strideHomePair='pecs-dos-v1';
+           program.method=methodFor(program);return program}"""
+          c="""function strideHomeMuscleRole(p,i,mode){"""
+          d="""function strideHomePairedGoals(p){
+           const opposite=p?.focus==='chest'?'back':p?.focus==='back'?'chest':'';
+           return !!opposite&&Array.isArray(p.secondary)&&p.secondary.length===1&&p.secondary[0]===opposite&&
+            Number.isInteger(p.frequency)&&p.frequency>=2&&p.frequency<=4;
+          }
+          function strideHomeNewPairedGoals(p){
+           return strideAtHome()&&strideMode()==='classic'&&strideAge()>=18&&d.strideGymConfirmed===true&&
+            strideHomeInventoryReady(d)&&!d.active&&!p.trial&&!p.onceKind&&strideHomePairedGoals(p)&&
+            !(p.eventDate||p.eventName)&&!strideSportPreference(p)&&!d.coachRestrictions?.length&&
+            !d.movementRestrictions?.length&&!d.painExcluded?.length&&coachScreenAllows(d.coachScreen);
+          }
+          function strideHomeMuscleRole(p,i,mode){"""
+          e=""" const secondary=Array.isArray(p.secondary)?p.secondary:[];"""
+          f=""" if(p.strideHomePair==='pecs-dos-v1'&&strideHomePairedGoals(p)){
+            // Two actual press/pull exposures, not four copies of the same volume:
+            // two full-body days, or two upper days and complementary lower work.
+            const slot=i%p.frequency,slotRoles=p.frequency===2?['upper','upper']:
+             p.frequency===3?['upper','lower','upper']:['upper','lower','upper','lower'];
+            const region=slotRoles[slot],variant=slotRoles.slice(0,slot).filter(x=>x===region).length%2;
+            return {pair:true,region,variant,primary:'upper',opposite:'lower',
+             focus:region==='lower'?'legs':p.focus,both:p.frequency===2,full:p.frequency===2};
+           }
+           const secondary=Array.isArray(p.secondary)?p.secondary:[];"""
+          g=""" const regional=(r,v)=> (r==='lower'?(v?lowerB:lowerA):(v?upperB:upperA)).map(any).filter(Boolean);"""
+          h=g+"""
+           if(role.pair){
+            const push=any(['dbpress','trxpress','strideWallPush']),pull=any(['dbrow','trxrow']);
+            const first=(role.focus==='back')!==!!role.variant?[pull,push]:[push,pull];
+            const shoulders=any(role.variant?['dblateral','dbshoulder']:['dbshoulder','dblateral']);
+            const arms=any(['hammercurl']), lower=regional('lower',role.variant);
+            const keys=role.region==='lower'?lower:[...first,...(role.both?lower:[]),shoulders,arms];
+            return [...new Set(keys)].filter(Boolean);
+           }"""
+          warning="""if(actualHomeRole?.region==='upper'&&!groups.has('back')&&['upper','back'].includes(actualHomeRole.focus))"""
+          warning_new="""if(actualHomeRole?.region==='upper'&&!groups.has('back')&&((actualHomeRole.pair&&!actualHomeRole.full)||['upper','back'].includes(actualHomeRole.focus)))"""
+          for x,y in [(a,b),(c,d),(g,h),(warning,warning_new)]:
+           assert s.count(x)==1,x
+           s=s.replace(x,y)
+          pos=s.index(c)
+          n=s.index(e,pos)
+          assert n-pos<500
+          s=s[:n]+s[n:].replace(e,f,1)
+          src.write_text(s)
+          
+          PY
+          cat > "$P/compare-pair.py" <<'PY'
+          import json,sys,sys
+          def load(path):return [json.loads(l) for l in open(path) if l.startswith('{')]
+          aa,bb=map(load,sys.argv[1:]); summaryA=aa.pop(); summaryB=bb.pop()
+          aa=[x for x in aa if x.get('closure')=='finished'];bb=[x for x in bb if x.get('closure')=='finished']
+          n=summaryA['scenario'];assert len(aa)==len(bb) and len(aa)>4
+          active=['chest-back2','chest-back3-beginner','chest-back3-poor','back-chest3','chest-back4']
+          assert summaryA['strategy'] is None
+          if n not in active:
+           assert summaryB['strategy'] is None
+           assert aa==bb,(n,aa,bb)
+           print(json.dumps({'scenario':n,'closuresPerArm':len(aa),'unchanged':True}))
+          else:
+           assert summaryB['strategy']=='pecs-dos-v1'
+           f=len(bb)//4
+           assert len(set(tuple(x['work']) for x in bb))>=2
+           for i in range(0,len(bb),f):
+            chunk=bb[i:i+f]
+            assert all(x['closure']=='finished' and x['progress']==i+index+1 for index,x in enumerate(chunk))
+            chest=['dbpress'] if n!='chest-back3-poor' else ['strideWallPush']
+            assert sum(any(k in x['plan'] for k in chest) for x in chunk)==2,(n,chunk)
+            assert all(not('dbpress' in x['plan'] and 'strideWallPush' in x['plan']) for x in chunk)
+            assert n=='chest-back3-poor' or sum('dbrow' in x['plan'] for x in chunk)==2
+            assert n!='chest-back3-poor' or all(not x['credits'].get('back') for x in chunk)
+            assert n!='chest-back3-poor' or all(x['lower'] or x['gap'] for x in chunk)
+            assert any(x['lower'] for x in chunk)
+            if f>=3:assert sum(x['lower']>0 and x['upper']==0 for x in chunk)==f-2
+            if n=='back-chest3':assert chunk[0]['firstWork']=='back'
+            elif n!='chest-back3-poor':assert chunk[0]['firstWork']=='chest'
+           assert all(x['previewExact'] and x['estimate']<=summaryA['durationTarget'] for x in bb)
+           assert sum(x['resumed'] for x in bb)==summaryA['resumes'] and summaryA['optionalSkips']==summaryB['optionalSkips']
+           print(json.dumps({'scenario':n,'closuresPerArm':len(aa),'before':summaryA['weeklyCredits'],'after':summaryB['weeklyCredits'],'variantsBefore':len(set(tuple(x['work']) for x in aa)),'variantsAfter':len(set(tuple(x['work']) for x in bb))}))
+          
+          PY
           .venv/bin/python "$P/quality-dose.py" demo2 "$SCENARIO" > stock.log || { tail -30 stock.log; exit 1; }
-          cat stock.log
+          .venv/bin/python "$P/pair-patch.py" demo2/index.html
+          .venv/bin/python "$P/quality-dose.py" demo2 "$SCENARIO" > candidate.log || { tail -30 candidate.log; exit 1; }
+          tail -1 stock.log
+          tail -1 candidate.log
+          .venv/bin/python "$P/compare-pair.py" stock.log candidate.log
