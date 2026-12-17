@@ -1,0 +1,36 @@
+/* Adaptive layout for the composed Parcours; no data or session-player styles. */
+.ux266-journey [data-ux-panel=today]{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.ux266-journey .journey-summary h2{color:inherit;overflow-wrap:anywhere;line-height:1.16}
+.ux266-journey .journey-step,:is(#strideUpcomingSession.ux266-preview,.ux266-journey) .journey-summary button{min-height:44px}
+.ux266-journey .journey-step b,#strideUpcomingSession.ux266-preview .journey-step b{line-height:1.2;overflow-wrap:anywhere}
+.ux266-journey .journey-step small,#strideUpcomingSession.ux266-preview .journey-step small{line-height:1.2;overflow-wrap:anywhere}
+.ux266-journey :is([data-stride-journey-week-rows],[data-ux-itinerary]),#strideUpcomingSession.ux266-preview [data-stride-route-list]{display:grid;grid-template-columns:minmax(0,1fr);gap:3px 8px;align-content:start}
+.ux266-journey :is([data-stride-journey-week-rows],[data-ux-itinerary])>.journey-step,#strideUpcomingSession.ux266-preview [data-stride-route-list]>.stride-route-preview-row{margin:0!important;min-width:0}
+#strideUpcomingSession.ux266-preview .ux266-order button{min-width:44px;min-height:44px}
+#strideUpcomingSession.ux266-preview .ux266-order{grid-template-columns:44px}
+#strideUpcomingSession.ux266-preview button[data-route-handle]{min-width:44px;min-height:44px}
+#strideExerciseInfo.stride-exercise-consultation[open]{color:inherit!important;background:var(--stride-surface,#1b2320);border-color:var(--stride-border,#394641)}
+#strideExerciseInfo .stride-mannequin-frame{width:100%;height:clamp(116px,31dvh,286px)}
+#strideExerciseInfo .stride-bike-pilot-media{grid-template-columns:minmax(44px,.5fr) minmax(0,1.72fr) minmax(44px,.5fr);gap:3px}
+#strideExerciseInfo .stride-bike-pilot-media .stride-bike-pilot-side{height:clamp(88px,24dvh,170px);font-size:.76rem}
+#strideExerciseInfo .stride-consult-guide section{font-size:.86rem;line-height:1.25}
+@media (min-height:730px) and (orientation:portrait){
+ #strideExerciseInfo .stride-mannequin-frame{height:clamp(210px,37dvh,345px)}
+ #strideExerciseInfo .stride-bike-pilot-media .stride-bike-pilot-side{height:clamp(128px,25dvh,184px)}
+ #strideExerciseInfo .stride-consult-guide section{padding:9px 10px;font-size:.93rem}
+}
+@media (max-width:375px), (orientation:landscape) and (max-height:550px){
+ #strideExerciseInfo .stride-consult-instruction-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:4px;align-content:center}
+ #strideExerciseInfo .stride-consult-instruction-controls button{min-height:44px;font-size:.8rem;margin:0;padding:4px;line-height:1.15;overflow-wrap:anywhere}
+}
+@media (orientation:landscape) and (max-height:550px){
+ .ux266-journey :is([data-stride-journey-week-rows],[data-ux-itinerary]),#strideUpcomingSession.ux266-preview:not(.ux266-sorting) [data-stride-route-list]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ux266-journey [data-ux-panel=today]{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:4px 12px}
+ .ux266-journey [data-ux-panel=today] :is(small,h2,p){grid-column:1}
+ .ux266-journey [data-ux-panel=today]>button{grid-column:2;grid-row:1 / span 3}
+ .ux266-journey [data-ux-panel=today]>.ux266-progress{grid-column:1/-1}
+ #strideExerciseInfo .stride-consult-layout{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:10px}
+ #strideExerciseInfo .stride-mannequin-frame{height:clamp(126px,52dvh,240px)}
+ #strideExerciseInfo .stride-bike-pilot-media .stride-bike-pilot-side{height:clamp(100px,42dvh,165px)}
+ #strideExerciseInfo .stride-consult-guide section{font-size:.88rem}
+}
