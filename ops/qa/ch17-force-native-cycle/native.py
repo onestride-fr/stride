@@ -208,7 +208,7 @@ try:
      saved_index=(root/'index.html').read_bytes()
      response=page.reload(wait_until='domcontentloaded')
      assert response.from_service_worker and response.body()==saved_index
-     response2=page.evaluate("""async()=>{const r=await caches.match('./stride-coach-force.js');return r?await r.text():null}""")
+     response2=page.evaluate("""async()=>{const src=[...document.scripts].find(x=>x.src.includes('/stride-coach-force.js'))?.src;const r=src?await caches.match(src):null;if(!r)throw Error('Force module missing from cache: '+src);return await r.text()}""")
      assert hashlib.sha256(response2.encode()).hexdigest()=='cf91dc3dfa9a2dff823593b944a61f212a91494c60a807134c408941059204ac'
      assert page.evaluate('JSON.stringify([d.program,d.history,d.active])')==state
      assert page.evaluate("!!d.active && Object.values(d.active.prescription).some(x=>x.strideForceRole==='technique')")
