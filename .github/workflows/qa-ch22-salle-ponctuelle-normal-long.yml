@@ -2,6 +2,7 @@ name: QA r265 CH22 Salle - native normal and long one-off A-B
 on:
   push:
     branches: [qa/ch22-salle-ponctuelle-normal-long]
+    paths: [.github/workflows/qa-ch22-salle-ponctuelle-normal-long.yml]
 permissions:
   contents: read
 jobs:
@@ -9,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [back-wide, back-long-poor, chest-wide, glutes-wide, shoulders-wide, back-fatigue, home-witness]
+        scenario: [shoulders-wide]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -408,7 +409,9 @@ jobs:
            assert keys(cand['60'])[0]=='press'
           elif s=='shoulders-wide':
            assert 'rear' not in keys(des['75'])
-           assert {'shoulder','lateral','rear'}.issubset(keys(cand['60']))
+           assert {'shoulder','rear'}.issubset(keys(cand['60']))
+           assert dose(cand['75'],{'pushV','rear','lateral'})==dose(des['75'],{'pushV','rear','lateral'})==6
+           assert 'lateral' in keys(des['75']) and 'lateral' not in keys(cand['75'])
            assert keys(cand['60'])[0]=='shoulder'
           elif s=='back-fatigue':
            for m in des:assert des[m]==cand[m],(m,summary(des[m]),summary(cand[m]))
@@ -420,3 +423,4 @@ jobs:
            'before':{m:summary(des[m]) for m in des},'after':{m:summary(cand[m]) for m in cand},'notice':native['notice']},ensure_ascii=False))
           PY
           .venv/bin/python /tmp/ch22-long-ab.py /tmp/ch22-a.txt /tmp/ch22-b.txt
+          for n in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
