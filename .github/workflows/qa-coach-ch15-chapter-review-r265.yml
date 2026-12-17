@@ -1,0 +1,22 @@
+name: QA Coach CH15 chapter integrated composition r265
+on:
+  push:
+    branches: [qa/coach-ch15-chapter-review-r265]
+permissions:
+  contents: read
+jobs:
+  qa:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [offline, trx-salle, muur, box, dos, pull-vertical-cable, hinge, pull-four, pull-five, pull-six, pull-empty]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/coach-ch15-chapter-review-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: bash ops/qa/coach-ch15-chapter-review-r265/native.sh
