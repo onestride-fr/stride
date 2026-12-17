@@ -1,0 +1,20 @@
+name: Coach 17 · composed Force controls · QA
+on:
+  push:
+    branches: [qa/ch17-composed-recomp-interruption-r265]
+    paths:
+      - '.github/workflows/qa-ch17-force-composed-control.yml'
+permissions:
+  contents: read
+jobs:
+  force:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          for g in stride-coach-force.js sw.js; do cmp /tmp/ch17-compose-q/{mixed,joint}/"$g"; done
+          node ops/qa/ch17-composed-recomp-interruption-r265/force.cjs /tmp/ch17-compose-q/{mixed,joint}/stride-coach-force.js
