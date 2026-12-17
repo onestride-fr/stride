@@ -241,7 +241,7 @@ with sync_playwright() as p:
     offer=page.locator('#strideUpcomingSession[open]')
     toggle=offer.locator('[data-stride-arm-recall-toggle]')
     print(json.dumps({'entry':variant,'week':week+1,'preview':offer.inner_text().split('\n')[2],'offer':bool(toggle.count()),'wanted':os.environ.get('RHYTHM_MINS','45')},ensure_ascii=False),flush=True)
-    wants=os.environ.get('ARMS_UI')=='yes' and variant=='glutesarms3' and week>0
+    wants=os.environ.get('ARMS_UI')=='yes' and variant=='glutesarms3' and (week>0 or os.environ.get('RHYTHM_MINS')=='65')
     if wants:
      assert toggle.count()==1,offer.inner_text()
      assert toggle.inner_text()=='Ajouter le rappel bras'
@@ -268,7 +268,7 @@ with sync_playwright() as p:
    assert report['plan'] and any(g and g not in ('cardio','mobility') for g in report['groups']),report
    # Only explicit hardware absence is forbidden; presumed availability remains legitimate in stock.
    assert not page.evaluate("d.active.plan.some(k=>(gyms[d.gym].absent||[]).includes(k))"),report
-   if not any(x['week']==week+1 for x in attempted):
+   if (variant=='glutesarms3' and expected=='lowerFocus') or (variant!='glutesarms3' and not any(x['week']==week+1 for x in attempted)):
     resume_paq();resume_count+=1
    complete()
    after=program()
@@ -276,7 +276,7 @@ with sync_playwright() as p:
    assert after['id']==old['id'] and after['days']==before['days'] and after['layout']==before['layout']
    if expected=='lowerFocus' and variant=='glutesarms3':
     log=page.evaluate('d.history.at(-1)?.logs?.filter(z=>[\'curl\',\'tri\'].includes(z.k)).map(z=>z.k)||[]')
-    if os.environ.get('ARMS_UI')=='yes' and week>0:assert set(log)=={'curl','tri'},log
+    if os.environ.get('ARMS_UI')=='yes' and (week>0 or os.environ.get('RHYTHM_MINS')=='65'):assert set(log)=={'curl','tri'},log
    total+=1
    attempted.append({'week':week+1,'day':day,'warning':nonblock,'room':margin,**report})
  targets={'arms':{'biceps','triceps'},'back':{'back'},'core':{'core'},'glutes':{'glutes'}}

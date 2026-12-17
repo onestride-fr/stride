@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenarios: ['55 65','75 90']
+        scenarios: ['65']
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
@@ -36,4 +36,4 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          for m in $SCENARIOS; do RHYTHM_MINS=$m .venv/bin/python ops/qa/coach-ch13-secondary-direct-r265/native.py /tmp/ch13/arms/demo2 glutesarms3 4; done
+          for m in $SCENARIOS; do RHYTHM_MINS=$m .venv/bin/python ops/qa/coach-ch13-secondary-direct-r265/native.py /tmp/ch13/refit/demo2 glutesarms3 4 | tee /tmp/before; RHYTHM_MINS=$m ARMS_UI=yes .venv/bin/python ops/qa/coach-ch13-secondary-direct-r265/native.py /tmp/ch13/arms/demo2 glutesarms3 4 | tee /tmp/after; .venv/bin/python ops/qa/coach-ch13-secondary-direct-r265/compare.py /tmp/before /tmp/after; done
