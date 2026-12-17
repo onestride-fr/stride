@@ -66,4 +66,13 @@ test('reprise depuis le Journal et tentative partagée : hors premier périmètr
 test('poids du corps ne peut pas devenir une charge implicite',()=>{
  const v=rest();Object.assign(v.active.logs[1],{kg:0,loadKind:'bodyweight'});const t=open(v).ticket;expectRefusal(v,t,{kg:1},'invalid_dose');assert.equal(amend(v,t,{reps:13}).view.active.logs[1].kg,0);
 });
+test('RESET-001 r84 : le hash de contenu ne reconnaît plus l’export antérieur à la correction',()=>{
+ const {createHash}=require('node:crypto');
+ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+ const old=rest(), corrected=amend(old,open(old).ticket,{kg:40}).view;
+ const oldPrefix=old.active.logs.map(hash), restartMarker=corrected.active.logs.map(hash);
+ assert.equal(oldPrefix[0],restartMarker[0]);assert.notEqual(oldPrefix[1],restartMarker[1]);
+ assert.equal(oldPrefix.every((x,i)=>x===restartMarker[i]),false);
+ // Expected incompatibility, not an implementation of a RESET fix.
+});
 console.log(checks+' QA contract scenarios green (no application integration)');
