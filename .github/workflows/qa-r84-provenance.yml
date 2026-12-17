@@ -24,7 +24,7 @@ jobs:
           sha256sum ops/qa/officielle-r84-phase-continuite/native.py ops/qa/officielle-r84-provenance-temoin/native.py
           for g in chest glutes; do
             set +e
-            QA_GOAL="$g" /tmp/stride-r84-pw/bin/python -u ops/qa/officielle-r84-provenance-temoin/native.py "$ROOT/site" "$ROOT/candidate" | tee "/tmp/stride-provenance-evidence/$g.log"
+            QA_GOAL="$g" /tmp/stride-r84-pw/bin/python -u ops/qa/officielle-r84-provenance-temoin/native.py "$ROOT/site" "$ROOT/candidate" 2>&1 | tee "/tmp/stride-provenance-evidence/$g.log"
             status=${PIPESTATUS[0]}
             set -e
             printf '%s %s\n' "$g" "$status" | tee -a /tmp/stride-provenance-evidence/exits.txt
