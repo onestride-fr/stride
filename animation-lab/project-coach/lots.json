@@ -285,7 +285,8 @@
           "id": "CH13-L6",
           "label": "Recette du paquet final et téléphone",
           "status": "todo",
-          "evidence": "Non validée"
+          "evidence": "Non validée Dernière preuve r269 sur branche : 34 clôtures Chromium, 10 récupérations facultatives sans Journal ni incrément, 8 reprises ; exercices et doses inchangés. PPL6 et Split5/6 restent hors lot. Revue GPT, cache et appareil physique non vérifiés. Aucune nouvelle intégration.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50183615491"
         }
       ]
     },
@@ -363,8 +364,8 @@
           "id": "CH15-L5",
           "label": "Composition et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15/17 testée, preuves ciblées revues par GPT : repères, variantes compatibles, charges séparées. Pas d’intégration ni téléphone. Cas ischios/Leg Curl vérifiés en composition isolée ; pas en Démo. Lots échauffement / kettlebell testés séparément. Pas de preuve barre, d’admission, ni d’intégration de ces deux lots.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50100931213"
+          "evidence": "Composition CH14/15/17 testée, preuves ciblées revues par GPT : repères, variantes compatibles, charges séparées. Pas d’intégration ni téléphone. Cas ischios/Leg Curl vérifiés en composition isolée ; pas en Démo. Lots échauffement / kettlebell testés séparément. Pas de preuve barre, d’admission, ni d’intégration de ces deux lots. Dernière preuve r269 sur branche : Sur la r269 exacte, deux parcours fictifs, six clôtures dont deux hors ligne, ordre personnalisé préservé et retour au stock sans perte ni doublon. Barre hors lot ; revue GPT et téléphone à faire. Aucune nouvelle intégration.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50181781570"
         }
       ]
     },
@@ -438,8 +439,8 @@
           "id": "CH17-L4",
           "label": "Composition, recette mobile et terrain",
           "status": "todo",
-          "evidence": "Candidat composé CH14/15/17 : alternance Force/Technique et réouverture hors ligne testées. Écriture depuis une ancienne version, recette mobile et terrain non validés.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50100513335"
+          "evidence": "Candidat composé CH14/15/17 : alternance Force/Technique et réouverture hors ligne testées. Écriture depuis une ancienne version, recette mobile et terrain non validés. Dernière preuve r269 sur branche : 40 comparaisons sur 4/8/12 semaines, quatre conseils visibles, quatre démarrages/reprises hors ligne et protections REC/RESET/BONUS. Mollets et adducteurs non attestés de bout en bout ; revue GPT à faire. Aucune nouvelle intégration.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50183930119"
         }
       ]
     },
@@ -450,8 +451,8 @@
           "id": "CH18-L1",
           "label": "Repères par appareil/cycle et rôle",
           "status": "delivered",
-          "evidence": "La provenance et la comparabilité sont documentées dans l’aperçu et le Guide sur candidat lecture seule ; 21 tests de logique + 38 comparaisons Chromium. Identifiant matériel et intégration non couverts.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50146427161"
+          "evidence": "La provenance et la comparabilité sont documentées dans l’aperçu et le Guide sur candidat lecture seule ; 21 tests de logique + 38 comparaisons Chromium. Identifiant matériel et intégration non couverts. Dernière preuve r269 sur branche : 46 comparaisons sur deux cycles, vrai hors-ligne, six clôtures et 108 séries conservées. Deux repères comparables restitués, pas de conseil récent après 31 jours. Poste exact non identifiable ; revue GPT à faire. Aucune nouvelle intégration.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50182934286"
         },
         {
           "id": "CH18-L2",
