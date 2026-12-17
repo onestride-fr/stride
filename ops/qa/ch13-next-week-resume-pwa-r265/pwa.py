@@ -215,13 +215,23 @@ try:
                 first.get_by_role('button',name='Annuler',exact=True).click()
                 assert page.evaluate(read_profile)==snapshot
                 second,view=draft('portrait')
-                view.click()
+                if os.environ.get('BOUNDARY'):
+                    day_shift(4)
+                    view.click()
+                    pane=second.locator('[data-stride-resume-week]')
+                    assert pane.get_by_role('status').inner_text().startswith('La semaine a changé')
+                    assert not view.is_enabled()
+                    select=pane.get_by_role('combobox')
+                    assert select.input_value()=='' and select.locator('option').all_text_contents()==['Choisir un jour','mardi 20 janvier','jeudi 22 janvier','samedi 24 janvier']
+                    select.select_option('3')
+                    view.evaluate('b=>{b.click();b.click()}')
+                else:view.click()
                 offer=page.locator('#strideUpcomingSession[open]')
                 assert offer.count()==1 and 'Séance 2' in offer.locator('h2').inner_text()
                 offer.get_by_role('button',name='Retour au parcours').click()
                 assert page.evaluate(read_profile)==snapshot
-                print('OFFLINE: choix jeudi 15 janvier abandonné en paysage puis aperçu natif en portrait',flush=True)
-                day_shift(7)
+                print('OFFLINE: choix abandonné en paysage puis aperçu natif en portrait après garde de date',flush=True)
+                day_shift(10 if os.environ.get('BOUNDARY') else 7)
                 start()
                 assert page.evaluate('d.active.sessionNumber===2 && d.history.length===1')
                 close_session('19',single=True)
