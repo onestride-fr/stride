@@ -1,6 +1,6 @@
 # CH15 — Tirage unilatéral complémentaire, sans déplacer le repère bilatéral
 
-Base r265 `aa755d1f867e1552e5397082cbdd9b6f91a4ae11`. Seul commit produit `3ab66bd02a3635b4a2e06369344d17274e86e6a9`, limité à `demo2/index.html`. Branche indépendante de la composition Jambes et des branches des autres intervenants ; aucun déploiement.
+Blob Git testé `7951653489d6b05dd7f887dc8016b17878221e70`. Base r265 `aa755d1f867e1552e5397082cbdd9b6f91a4ae11`. Seul commit produit `3ab66bd02a3635b4a2e06369344d17274e86e6a9`, limité à `demo2/index.html`. Branche indépendante de la composition Jambes et des branches des autres intervenants ; aucun déploiement.
 
 ## Déclenchement et limites
 [Stock r265 49940602888](https://github.com/onestride-fr/stride/actions/runs/49940602888), quatre profils fictifs : tirage unilatéral poulie `cableone` confirmé, éligible, fiche active illustrée (deux phases et cinq packs observés). Dans trois profils avec rowing possible, aucun `cableone` sur les quatre créneaux haut de chacun, malgré la station exacte confirmée. Sans les horizontales bilatérales, la vraie voie de secours le prescrit sur les quatre créneaux haut, 3×8–10 par côté. L'éligibilité n'est donc pas en cause ; la complémentarité est le besoin.
