@@ -1,0 +1,2 @@
+# CH13 admission r269
+Reprend le banc 24ca8ef8. Guide aligné sur la méthode admise, sans nouveau format ni modification des programmes enregistrés. PPL 3 explicitement choisi reste autorisé ; PPL6/Split5/Split6 explicites restent HOLD, voir 50144032345. Passer une récupération change uniquement le curseur, sans résultat ni Journal. Témoin construit comme Pages, aucune publication.

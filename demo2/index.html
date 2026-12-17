@@ -5070,7 +5070,7 @@ function strideSetupProjection(current,weeks,frequency){
 function strideUpdateSetupRhythm(current){
  const weeks=Number(document.getElementById('pweeks').value),freq=Number(document.getElementById('pfreq').value);
  const draft=strideSetupProjection(current,weeks,freq),week=strideRecoveryWeekSummary(draft);
- document.getElementById('methodname').textContent=trainingMethods[draft.method]||'';
+ document.getElementById('methodname').textContent=trainingMethods[!strideAtHome()&&!strideJunior()&&(!current||freq===current.frequency)?methodFor(draft):draft.method]||'';
  document.getElementById('strideProgramSetupRhythm').innerHTML='<div><b>'+weeks+'</b> semaines</div><div><b>'+draft.total+'</b> '+(week?'créneaux':'séances')+'</div><div><b>'+freq+'</b> / semaine</div>';
  document.getElementById('programcount').textContent=week?'Par semaine : '+week+'. Les créneaux incluent la récupération ; elle n’est pas obligatoire.':'Fréquence choisie : '+freq+' '+(freq===1?'séance':'séances')+' par semaine.';
 }
