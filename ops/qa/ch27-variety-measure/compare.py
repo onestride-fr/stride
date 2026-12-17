@@ -63,7 +63,7 @@ for u,v in zip(a,b):
     parts[k]['duration_over_candidate']+=y['planned']>budget
   if delta and any(delta):changed[str(delta)]+=1
   if x['valid'] and y['valid']:
-   for s,z in zip(exposure,[x,y]):s.update(m['k'] for m in z['all'] if not m['timed'])
+   for catalogue,z in zip(exposure,[x,y]):catalogue.update(m['k'] for m in z['all'] if not m['timed'])
 print('METRICS27 '+json.dumps(parts,sort_keys=True))
 print('ROTATIONS27 '+json.dumps(dict(changed),sort_keys=True))
 print('COVERAGE27',len(exposure[0]),len(exposure[1]),sorted(exposure[1]-exposure[0]),sorted(exposure[0]-exposure[1]))
