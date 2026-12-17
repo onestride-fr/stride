@@ -30,7 +30,21 @@ jobs:
           set -o pipefail
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           export NODE_PATH="/tmp/onestride-cycle-pw/node_modules"
-          timeout -k 5s 110s node ops/qa/ch17-cycle-consolidate-r265/native.cjs demo2 "$WEEKS" stock | tee /tmp/ch17-repeat-stock.json
+          git worktree add --detach /tmp/ch17-stock aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          sha256sum /tmp/ch17-stock/demo2/index.html demo2/index.html
+          bench=ops/qa/ch17-cycle-consolidate-r265/native.cjs
+          timeout -k 5s 110s node "$bench" /tmp/ch17-stock/demo2 "$WEEKS" stock | tee /tmp/ch17-repeat-stock.json
+          timeout -k 5s 110s node "$bench" demo2 "$WEEKS" candidate --offline | tee /tmp/ch17-repeat-candidate.json
+          node - <<'NODE'
+          const a=require('/tmp/ch17-repeat-stock.json'),b=require('/tmp/ch17-repeat-candidate.json'), s=require('node:assert/strict');
+          const prescriptions=r=>r.out.map(x=>[x.name,x.states,x.plan]);
+          s.deepEqual(prescriptions(a),prescriptions(b));
+          s.deepEqual(a.launched,b.launched);
+          const changed=b.out.filter((x,i)=>JSON.stringify(x.target)!==JSON.stringify(a.out[i].target)).map(x=>x.name);
+          s.deepEqual(changed,['repeated','hold-after-hold']);
+          s(b.offline.active&&b.offline.worker&&b.offline.refusedAfterCut>0);
+          console.log(JSON.stringify({scenarios:a.out.length,modifiedAdvice:changed,plans:'identiques',launched:b.launched,offline:b.offline}));
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
