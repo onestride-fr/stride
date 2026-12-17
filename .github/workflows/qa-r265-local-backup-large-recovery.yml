@@ -1,0 +1,48 @@
+name: QA r265 — sauvegarde locale volumineuse, vraie saturation
+on:
+  push:
+    branches: [qa/r265-local-backup-large-recovery]
+    paths: ['ops/qa/r265-local-backup-large-recovery/native.py']
+permissions:
+  contents: read
+jobs:
+  continuity:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [stock, candidate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Sauvegarde locale et vraie saturation sur données fictives
+        env:
+          ARM: ${{ matrix.arm }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 146ca47fe3b3602f7fecc439695c535fcb025abb
+          git show 146ca47fe3b3602f7fecc439695c535fcb025abb:demo2/index.html > demo2/index.html
+          test "$(git hash-object demo2/index.html)" = e7f36797fbe754071fbe4d8126cfd713c3c04f48
+          cp -a --reflink=auto demo2 /tmp/backup-stock-r265
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/aa755d1f867e1552e5397082cbdd9b6f91a4ae11/demo2/index.html" -o /tmp/backup-stock-r265/index.html
+          test "$(git hash-object /tmp/backup-stock-r265/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          python3 ops/build-stride-demo-catalogue.py /tmp/backup-stock-r265
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          test "$(sha256sum /tmp/backup-stock-r265/index.html | cut -d' ' -f1)" = 545a5745e07eddf6997c84c11f811e6539e9d48b200bea4330adfcf77ab5b9fe
+          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = d004f5dd4d8b0e375ea76260665a24c58b39311b5235f94247bc2453ee31cc45
+          # Temporary origin and QA namespace; worker logic stays native. Attest that the only patch is the prefix.
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in (Path('/tmp/backup-stock-r265/sw.js'),Path('demo2/sw.js')):
+            src=p.read_bytes()
+            assert b'coach-demo2-qa-backup-' not in src and src.count(b'coach-demo2-')>=2
+            target=src.replace(b'coach-demo2-',b'coach-demo2-qa-backup-')
+            assert target.replace(b'coach-demo2-qa-backup-',b'coach-demo2-')==src
+            p.write_bytes(target)
+          PY
+          sha256sum /tmp/backup-stock-r265/{index.html,sw.js} demo2/{index.html,sw.js}
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python -u ops/qa/r265-local-backup-large-recovery/native.py /tmp/backup-stock-r265 "$PWD/demo2" "$ARM"
