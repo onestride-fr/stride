@@ -29,7 +29,7 @@ base=datetime(2026,1,5,18,tzinfo=timezone.utc)
 def sw(p,key):
  p.wait_for_function("""async key=>!!navigator.serviceWorker.controller &&
   (await caches.keys()).filter(k=>k.startsWith('stride-demo-current-')).length===1 &&
-  (await caches.keys()).includes(key) && !!(await (await caches.open(key)).match('./index.html'))""",arg=key,timeout=15000)
+  (await caches.keys()).includes(key) && (await (await caches.open(key)).keys()).some(r=>new URL(r.url).pathname.endsWith('/index.html'))""",arg=key,timeout=15000)
 def reload_offline(p):
  rejected=srv.rejected
  response=p.reload(wait_until='domcontentloaded')
@@ -95,7 +95,11 @@ with sync_playwright() as w:
     assert p.evaluate("JSON.stringify({journal:d.history,program:d.program})")==persisted
     assert p.evaluate('key=>d.strideSessionOrders?.[key]||null',key)==order
     assert p.evaluate("exercisePresent('kbdead') && safeAvailable('kbdead')"), 'fictitious venue inventory must survive reload'
-    assert p.evaluate("""async key=>(await (await (await caches.open(key)).match('./index.html')).text()).includes('The separate stock barbell pilot remains untouched')""",candkey), 'cached document must be the exact candidate'
+    assert p.evaluate("""async key=>{
+     const cache=await caches.open(key), req=(await cache.keys()).find(r=>new URL(r.url).pathname.endsWith('/index.html'));
+     const response=req&&await cache.match(req);
+     return !!response&&(await response.text()).includes('The separate stock barbell pilot remains untouched');
+    }""",candkey), 'cached document must be the exact candidate'
     launchState="""()=>{
      let s=coachPrescription(60,d.program),e=externalExposure(Date.now());
      return {plan:s.plan,warnings:s.warnings,confirmed:exercisePresent('kbdead'),allowed:safeAvailable('kbdead'),
