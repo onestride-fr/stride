@@ -17,9 +17,23 @@ jobs:
           /tmp/ch13-strategy/bin/pip install playwright==1.53.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           python3 ops/build-stride-demo-catalogue.py demo2
-          /tmp/ch13-strategy/bin/python -u ops/qa/ch13-strategy-visible/native.py demo2 baseline
+          /tmp/ch13-strategy/bin/python -u ops/qa/ch13-strategy-visible/native.py demo2 baseline | tee /tmp/ch13-control
           if test -f ops/qa/ch13-strategy-visible/visible.py; then
             python3 ops/qa/ch13-strategy-visible/visible.py demo2/index.html
-            /tmp/ch13-strategy/bin/python -u ops/qa/ch13-strategy-visible/native.py demo2 candidate
+            /tmp/ch13-strategy/bin/python -u ops/qa/ch13-strategy-visible/native.py demo2 candidate | tee /tmp/ch13-candidate
+            python3 - <<'PY'
+          import json
+          def load(path):
+              return json.loads(next(x.removeprefix('STRATEGY_NATIVE ') for x in open(path) if x.startswith('STRATEGY_NATIVE ')))
+          a,b=map(load,('/tmp/ch13-control','/tmp/ch13-candidate'))
+          assert a['mismatches']==[['balanced',5,'before'],['balanced',5,'afterClose']],a['mismatches']
+          assert b['mismatches']==[]
+          for left,right in zip(a['result'],b['result'],strict=True):
+              for phase in ('before','afterClose'):
+                  left[phase].pop('setup')
+                  right[phase].pop('setup')
+              assert left==right,(left,right)
+          print('PAIRED: six exact programmes, Calendars, actual doses and saved prescriptions; only the current method label differs')
+          PY
           fi
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$s.cjs"; done
