@@ -52,7 +52,7 @@ with sync_playwright() as pw:
      dlg.get_by_role('button',name='Retour au parcours').tap()
      assert state(p)==before and not errs,errs
     route(p,'home');p.get_by_role('button',name='C’est parti',exact=False).first.tap();p.wait_for_function('!!d.active')
-    route(p,'journey');shot(p,key+'-active')
+    p.evaluate("show('journey')");shot(p,key+'-active')
     if stage=='B':
      heading(p,3);expect(p.get_by_role('button',name='Reprendre ma séance',exact=True)).to_be_visible()
      bounds=layout(p);print('VIEW',key,bounds,flush=True)
