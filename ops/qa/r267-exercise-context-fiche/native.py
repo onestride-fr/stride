@@ -38,7 +38,7 @@ def exercise(p,row,w,h,state,label=None,exercise_key=''):
   expect(sheet.locator('[data-pose-state="ready"]').first).to_be_visible(timeout=8000)
   art=atlas.get_attribute('data-pose-original')
   assert art==p.evaluate('k=>strideAvatarAtlasEntry(k).images[0].url',exercise_key),art
-  if w==390:
+  if w==390 or w>h:
    gallery_button=track.locator('.stride-avatar-frame-button').first
    gallery_button.click()
    gallery=p.locator('#strideLargeViewer[open]');gallery.wait_for()
@@ -51,6 +51,10 @@ def exercise(p,row,w,h,state,label=None,exercise_key=''):
  if arm=='candidate':
   if w==390:assert sheet.locator('[data-consult-step]:visible').count()==3,context.inner_text()
   else:assert choices.count()>=3,choices.count()
+  if w>h:
+   for choice in choices.all():
+    metrics=choice.evaluate("""el=>{const range=document.createRange();range.selectNodeContents(el);const rect=el.getBoundingClientRect();return {text:el.innerText,lines:range.getClientRects().length,font:parseFloat(getComputedStyle(el).fontSize),w:rect.width,h:rect.height,overflow:el.scrollWidth>el.clientWidth}}""")
+    assert metrics['font']>=14 and metrics['w']>=44 and metrics['h']>=44 and metrics['lines']==1 and not metrics['overflow'],metrics
  for i in range(choices.count()):
   choices.nth(i).click()
   assert sheet.locator('[data-consult-current]').first.inner_text().strip()
