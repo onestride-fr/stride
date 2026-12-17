@@ -1,0 +1,33 @@
+name: QA CH13 – reprise la semaine suivante
+on:
+  push:
+    branches: [qa/ch13-next-week-resume-r265]
+    paths: ['.github/workflows/qa-ch13-next-week-resume-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [glutes3, glutes4, chest3]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Même navigateur, stock puis candidat
+        env:
+          CASE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          cp -a demo2 /tmp/qa-next
+          python3 ops/qa/ch13-next-week-resume-r265/apply.py /tmp/qa-next/index.html
+          git hash-object demo2/index.html /tmp/qa-next/index.html
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          ARM=stock .venv/bin/python ops/qa/ch13-next-week-resume-r265/native.py demo2 "$CASE" 1 | tee /tmp/ch13-stock
+          ARM=candidate .venv/bin/python ops/qa/ch13-next-week-resume-r265/native.py /tmp/qa-next "$CASE" 1 | tee /tmp/ch13-candidate
+          python3 ops/qa/ch13-next-week-resume-r265/compare.py /tmp/ch13-stock /tmp/ch13-candidate
