@@ -36,5 +36,9 @@ change("    !['muscle','upper','chest','back','arms','shoulders','legs','glutes'
 "    (!mixed&&!['muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(program.focus))||\n    program.secondary?.includes('strength')")
 change(" if(!p.id||p.onceKind||p.trial||!(ordinary||runningStrength)||",
 " if(!p.id||p.onceKind||p.trial||!(ordinary||runningStrength||strideCycleMixedGrowthGoal(p,k))||")
+change(" if(restricted||p.gym&&p.gym!==gym||strideRecentHealthSignal(now))return accessory?null:{action:'hold',reason:'reference'};",
+       " if(restricted||p.gym&&p.gym!==gym||strideRecentHealthSignal(now))return accessory||p.focus==='fat'?null:{action:'hold',reason:'reference'};")
+change(" return accessory&&!['load','reps'].includes(target.action)?null:target;",
+       " return (accessory&&!['load','reps'].includes(target.action)||p.focus==='fat'&&target.action!=='reps_advisory')?null:target;")
 file.write_bytes(s.encode())
 print(sha256(file.read_bytes()).hexdigest())
