@@ -1,4 +1,4 @@
-name: QA CH14 Force expérimenté, preuve de départ
+name: QA CH14 Force expérimenté, A/B trajectoires Dose Force
 on:
   push:
     branches: ['qa/ch14-expert-vs-experienced-r266']
@@ -18,5 +18,12 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          git hash-object demo2/index.html
-          .venv/bin/python ops/qa/ch14-expert-vs-experienced-r266/probe.py demo2
+          git fetch --no-tags --depth=1 origin 72fb6dfa3797c83f0e7f25c7d99a989c1b496ccd 8748a457752d7c750e0e1b5d4d148ff3d5dba4c0
+          mkdir -p /tmp/expert-base /tmp/expert-child
+          git archive 72fb6dfa3797c83f0e7f25c7d99a989c1b496ccd demo2 | tar -x -C /tmp/expert-base
+          git archive 8748a457752d7c750e0e1b5d4d148ff3d5dba4c0 demo2 | tar -x -C /tmp/expert-child
+          git hash-object /tmp/expert-base/demo2/index.html /tmp/expert-child/demo2/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/expert-child/demo2/tests/$s.cjs"; done
+          set -o pipefail
+          .venv/bin/python ops/qa/ch14-expert-vs-experienced-r266/probe.py /tmp/expert-base/demo2 /tmp/expert-child/demo2 | tee /tmp/result
+          python3 ops/qa/ch14-expert-vs-experienced-r266/compare.py /tmp/result
