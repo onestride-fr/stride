@@ -1,4 +1,4 @@
-name: QA r265 CH22 Salle - native normal and long one-off diagnosis
+name: QA r265 CH22 Salle - native normal and long one-off A-B
 on:
   push:
     branches: [qa/ch22-salle-ponctuelle-normal-long]
@@ -14,24 +14,23 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Identify measurable CH22 normal/long generation gaps in actual preview and workout
+      - name: Native preview, execution and Journal A/B on exact builds
         env:
           SCENARIO: ${{ matrix.scenario }}
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = ccd085a100b6c4243527a602b875d718e549756c
+          test "$(git hash-object demo2/index.html)" = 8d50b31a8e384700cbc634d18c8efef813126f18
           cp -a --reflink=auto demo2 /tmp/once-salle-prior
-          curl -fsSL --connect-timeout 9 --max-time 25 --retry 2 "https://raw.githubusercontent.com/onestride-fr/stride/aa755d1f867e1552e5397082cbdd9b6f91a4ae11/demo2/index.html" -o /tmp/once-salle-prior/index.html
-          test "$(git hash-object /tmp/once-salle-prior/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          curl -fsSL --connect-timeout 9 --max-time 25 --retry 2 "https://raw.githubusercontent.com/onestride-fr/stride/860dc2dd0e6b24523140a1bbd0df3a1c99dbf1d0/demo2/index.html" -o /tmp/once-salle-prior/index.html
+          test "$(git hash-object /tmp/once-salle-prior/index.html)" = ccd085a100b6c4243527a602b875d718e549756c
           python3 ops/build-stride-demo-catalogue.py /tmp/once-salle-prior
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          test "$(sha256sum /tmp/once-salle-prior/index.html | cut -d' ' -f1)" = 545a5745e07eddf6997c84c11f811e6539e9d48b200bea4330adfcf77ab5b9fe
+          test "$(sha256sum /tmp/once-salle-prior/index.html | cut -d' ' -f1)" = 8be59b95f4da4096f11582a6ccd87693e880f3d198f21951bfd04765b15444f7
           sha256sum /tmp/once-salle-prior/index.html demo2/index.html
           python3 -m venv .venv
           .venv/bin/pip -q --timeout 15 --retries 2 install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = 8be59b95f4da4096f11582a6ccd87693e880f3d198f21951bfd04765b15444f7
           cat >/tmp/ch22-long.py <<'PY'
           """Synthetic isolated native end-to-end r265 fixture. The calendar is simulated; UI and saves are native."""
           from pathlib import Path
@@ -335,7 +334,7 @@ jobs:
            const options=Object.fromEntries(keys.map(k=>[k,movementPatterns[k]]));
            const encode=s=>({ok:s.valid,duration:s.duration,remaining:s.remaining,supplemental:!!s.supplemental,reason:s.reason,
             warnings:s.warnings,plan:s.plan.map(k=>({k,m:muscleFor(k),f:movementPatterns[k],timed:isTimed(k),c:exercisePresent(k),safe:safeAvailable(k),...s.details[k]}))});
-           return {options,ready:readinessState(),durations:Object.fromEntries([20,30,35,45,60,75].map(min=>[min,encode(strideOncePrescription(min,q,true))]))};
+           return {options,ready:readinessState(),durations:Object.fromEntries([20,30,35,45,60,75,90,120].map(min=>[min,encode(strideOncePrescription(min,q,true))]))};
            }""")
           def set_inventory(page):
            if scenario=='home-witness':return
@@ -374,4 +373,50 @@ jobs:
             ctx.close();b.close()
           finally:srv.shutdown()
           PY
-          .venv/bin/python /tmp/ch22-long.py "$PWD/demo2" "$PWD/demo2" "$SCENARIO"
+          .venv/bin/python /tmp/ch22-long.py /tmp/once-salle-prior /tmp/once-salle-prior "$SCENARIO" | tee /tmp/ch22-a.txt
+          .venv/bin/python /tmp/ch22-long.py "$PWD/demo2" "$PWD/demo2" "$SCENARIO" | tee /tmp/ch22-b.txt
+          cat >/tmp/ch22-long-ab.py <<'PY'
+          import json,sys
+          def fields(path,key):
+           line=next(l for l in open(path) if l.startswith(key+' '))
+           return json.loads(line.split(' ',1)[1])
+          base,new=(fields(x,'LONG_DIAGNOSE') for x in sys.argv[1:3])
+          native0,native=(fields(x,'LONG_NATIVE') for x in sys.argv[1:3])
+          s=new['scenario'];des=base['profiles']['durations'];cand=new['profiles']['durations']
+          def work(x):return [y for y in x['plan'] if not y['timed']]
+          def keys(x):return [y['k'] for y in work(x)]
+          def dose(x,tags):return sum(y['sets'] for y in work(x) if y['f'] in tags)
+          def summary(x):return [x['duration'],[(y['k'],y['sets'],y['reps'],y['rest']) for y in work(x)]]
+          for m in des:
+           assert cand[m]['duration']<=int(m),(m,summary(cand[m]))
+           assert all(y['safe'] for y in work(cand[m])), (m,cand[m])
+           if int(m)<=30 or s=='home-witness':assert des[m]==cand[m],(s,m,des[m],cand[m])
+           if int(m)>=35 and s!='home-witness':assert all(y['c'] or y['k'] in {'glutebridge','dead','bird','plank','sideplank','pushup','pushupknee'} for y in work(cand[m])),(s,m,cand[m])
+          assert native['progress']==native0['progress'],(native0,native)
+          if s=='back-long-poor':
+           for m in ('35','45','60','75','90','120'):
+            assert 'trxrow' in keys(des[m]) and 'trxrow' not in keys(cand[m]),(m,keys(des[m]),keys(cand[m]))
+            assert any('Pas de travail direct' in w for w in cand[m]['warnings']), (m,cand[m])
+           assert 'même' not in native['notice'] and 'Pas de travail direct' in native['notice'] and native['actual']['once']
+          elif s=='back-wide':
+           assert 'straightpull' not in keys(des['45']) and 'straightpull' in keys(cand['45'])
+           assert {'row','lat','straightpull'}.issubset(keys(cand['60']))
+           assert keys(cand['60'])[0]=='row' and dose(cand['45'],{'pullH','pullV','pullover'})>=dose(des['45'],{'pullH','pullV','pullover'})
+          elif s=='chest-wide':
+           assert 'trxrow' in keys(des['60']) and 'trxrow' not in keys(cand['60'])
+           assert {'press','pec','incline'}.issubset(keys(cand['60']))
+           assert keys(cand['60'])[0]=='press'
+          elif s=='shoulders-wide':
+           assert 'rear' not in keys(des['75'])
+           assert {'shoulder','lateral','rear'}.issubset(keys(cand['60']))
+           assert keys(cand['60'])[0]=='shoulder'
+          elif s=='back-fatigue':
+           for m in des:assert des[m]==cand[m],(m,summary(des[m]),summary(cand[m]))
+           assert new['profiles']['ready']['level']=='low'
+          elif s=='glutes-wide':
+           for m in des:assert keys(des[m])==keys(cand[m]),(m,keys(des[m]),keys(cand[m]))
+           assert dose(cand['60'],{'hipExt','abduct','kick'})==dose(des['60'],{'hipExt','abduct','kick'})
+          print('LONG_AB_OK',json.dumps({'scenario':s,'configured':native['configured'],'progress':native['progress'],'uiLaunched':bool(native['actual']),
+           'before':{m:summary(des[m]) for m in des},'after':{m:summary(cand[m]) for m in cand},'notice':native['notice']},ensure_ascii=False))
+          PY
+          .venv/bin/python /tmp/ch22-long-ab.py /tmp/ch22-a.txt /tmp/ch22-b.txt
