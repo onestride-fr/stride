@@ -11,7 +11,7 @@ const srv=http.createServer((q,s)=>{if(!online){refusedAfterCut++;s.destroy();re
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
  let browser;
  try{
- browser=await chromium.launch({executablePath:process.env.STRIDE_CHROMIUM||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost']});
+ browser=await chromium.launch({executablePath:process.env.STRIDE_CHROMIUM||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost']});
  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'allow',timezoneId:'Europe/Paris'});
  const origin='http://127.0.0.1:'+srv.address().port;
 
