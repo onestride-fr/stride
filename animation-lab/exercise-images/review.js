@@ -219,7 +219,7 @@ const variants={
  'amber-f:ergstairs':{"file":"amber-f-ergstairs-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Pose les pieds sur les marches et utilise les rampes légèrement pour l’équilibre."},
  'amber-f:ergair':{"file":"amber-f-ergair-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Pédale en accompagnant le mouvement des poignées, avec les deux pieds bien en appui."},
  'amber-f:plank':{"file":"amber-f-plank-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Place les coudes sous les épaules et tiens le corps aligné, sans bloquer la respiration."},
- 'amber-f:highrow':{"file":"amber-f-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Ramène les poignées vers le buste en gardant la poitrine contre le support."},
+ 'amber-f:highrow':{"file":"amber-f-highrow-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Ramène les poignées vers le buste en gardant la poitrine contre le support."},
  'amber-f:strideCircuit-3':{"file":"amber-f-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Alterne les appuis à gauche et à droite, genou souple à chaque réception."},
  'amber-f:strideDance':{"file":"amber-f-strideDance-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Transfère ton poids sur le côté en accompagnant le pas avec les bras."},
  'amber-f:strideRope':{"file":"amber-f-strideRope-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Fais tourner la corde avec les poignets et saute juste assez pour la laisser passer."},
