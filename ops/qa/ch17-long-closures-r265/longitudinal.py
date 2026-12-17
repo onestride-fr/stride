@@ -2,7 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from datetime import datetime,timezone,timedelta
-import threading,sys,json,os
+import threading,sys,json,os,math
 root=Path(sys.argv[1]).resolve()
 focus=sys.argv[2]
 secondary=(os.environ.get('SECONDARY') or '').split(',') if os.environ.get('SECONDARY') else []
@@ -80,7 +80,8 @@ with sync_playwright() as p:
     low=int(row['reps'].split()[0].split('–')[0].split('-')[0])
     local_index=i%(weeks*3)
     high=int(row['reps'].split()[0].split('–')[-1].split('-')[-1])
-    target_rep=low if slot!=2 else min(high-1, low+min(exposures,max(1,high-low-1)))
+    first_progress=math.ceil(weeks*.45)*3
+    target_rep=low if slot!=2 else min(high-1,low+1+int(local_index>=first_progress-2)+int(local_index>=first_progress+3))
     page.locator('#feel').select_option('easy' if slot==2 else 'normal')
     page.locator('#reps').fill(str(target_rep))
    else:
@@ -121,7 +122,7 @@ with sync_playwright() as p:
    renew=page.evaluate('d.program.started')
   # 18 idle days before a later slot of each cycle, with remaining dates shifted.
   pos=i%(weeks*3)
-  gap_slot=weeks*3-5
+  gap_slot=weeks*3-2
   ordinary_day=pos//3*7+[0,2,4][pos%3]+(18 if pos>=gap_slot else 0)
   if i>=weeks*3:
    now_shift(renew+ordinary_day*86400000)
