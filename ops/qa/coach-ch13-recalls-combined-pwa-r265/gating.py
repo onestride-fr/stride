@@ -340,7 +340,8 @@ with sync_playwright() as p:
   edit_pulley('absent')
   gate_snapshot=page.evaluate("()=>({confirmed:exercisePresent('pal'),safe:safeAvailable('pal'),deps:equipmentDeps.pal,present:gyms[gymName()].present,absent:gyms[gymName()].absent})")
   print(json.dumps({'gate':'pulley-absent','snapshot':gate_snapshot}),flush=True)
-  assert gate_snapshot['confirmed'] is False and gate_snapshot['safe'] is False,gate_snapshot
+  # A past Pallof log may retain the exercise-confirmed badge; the absent dependency must still veto it.
+  assert 'eq_singlepulley' in gate_snapshot['absent'] and gate_snapshot['safe'] is False,gate_snapshot
   no_trunk_option()
   edit_pulley('present')
   assert page.evaluate("exercisePresent('pal')===true")
