@@ -1,0 +1,57 @@
+name: QA CH7 reprise inter-lieux (preuve seule)
+on:
+  push:
+    branches: [qa/personnalisation-ch7-reprise-interlieux]
+permissions:
+  contents: read
+jobs:
+  witness:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [base, candidate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Exact historical package, same builder as prior CH7 proof
+        shell: bash
+        env:
+          ARM: ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          base=7ddcec439208d412fd2b33dcde14e787f492f75b
+          packaging=ca92d555e3cdbc979756b4ed65a6f3e165fcadc2
+          candidate=8be0aebe28157387e8b56aa83811ac74dd47dda9
+          ref="${!ARM}"
+          git fetch --no-tags --depth=1 origin "$base" "$packaging" "$candidate"
+          test "$(git diff --name-only "$base" "$candidate" -- demo2)" = demo2/onestride-creations.js
+          root=/tmp/onestride-resume-ch7
+          mkdir -p "$root"
+          git archive "$ref" demo2 ops/stride_catalogue_build.py ops/stride-official-catalogue.js | tar -xf - -C "$root"
+          git show "$packaging:ops/build-stride-demo-catalogue.py" >"$root/ops/build-stride-demo-catalogue.py"
+          python3 "$root/ops/build-stride-demo-catalogue.py" "$root/demo2"
+          sed -i 's|coach-demo2-|stride-demo-current-|g' "$root/demo2/sw.js"
+          if [ "$ARM" = base ]; then
+            test "$(git hash-object "$root/demo2/onestride-creations.js")" = 02a4ea11c7d54e4ff2bded508bdd101f5e6d974c
+            (cd "$root/demo2"; echo '1fb2c1d1cb5ad54b7ffdb1a4f1418924816860846243a8451b59dc74329b684c  index.html' | sha256sum -c)
+          else
+            test "$(git hash-object "$root/demo2/onestride-creations.js")" = 58cc12095fb52edf97c830b0b300e20396ab4cc5
+            (cd "$root/demo2"; echo '4a6dfeacd0c45ba0305332ac274cf7ffc1d3e488aeeefabdd8880760b69006ca  index.html' | sha256sum -c)
+          fi
+          sha256sum "$root/demo2/"{index.html,sw.js,onestride-creations.js}
+      - name: Native manual program, interruption and cold offline resume
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm --prefix /tmp/onestride-test-node install --no-package-lock --no-audit --no-fund playwright@1.51.0
+          export NODE_PATH=/tmp/onestride-test-node/node_modules
+          export CHROME_BIN="$(command -v google-chrome)"
+          node --check ops/qa/personnalisation-ch7-reprise-interlieux/native.cjs
+          exitcode=0
+          for name in same gym-home home-gym gym-gym; do
+            node ops/qa/personnalisation-ch7-reprise-interlieux/native.cjs /tmp/onestride-resume-ch7/demo2 "$name" || exitcode=1
+          done
+          exit "$exitcode"
