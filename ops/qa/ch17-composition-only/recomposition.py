@@ -34,7 +34,7 @@ change(" if(index>=0)return {action:'reps',slot:index+1,target:decision.target,k
 " if(index>=0&&!mixed)return {action:'reps',slot:index+1,target:decision.target,kg:b[index].kg,reason:'comparable'};")
 change("    !['muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(program.focus)||\n    program.secondary?.includes('strength')",
 "    (!mixed&&!['muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(program.focus))||\n    program.secondary?.includes('strength')")
-change(" if(!p.id||p.onceKind||p.trial||!['strength','muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus)||",
-" if(!p.id||p.onceKind||p.trial||(!strideCycleMixedGrowthGoal(p,k)&&!['strength','muscle','upper','chest','back','arms','shoulders','legs','glutes'].includes(p.focus))||")
+change(" if(!p.id||p.onceKind||p.trial||!(ordinary||runningStrength)||",
+" if(!p.id||p.onceKind||p.trial||!(ordinary||runningStrength||strideCycleMixedGrowthGoal(p,k))||")
 file.write_bytes(s.encode())
 print(sha256(file.read_bytes()).hexdigest())
