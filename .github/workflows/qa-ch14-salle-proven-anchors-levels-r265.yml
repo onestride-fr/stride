@@ -1,0 +1,37 @@
+name: QA CH14 — repères et apprentissage Salle longitudinal
+on:
+  push:
+    branches: [qa/ch14-salle-proven-anchors-levels-r265]
+    paths: ['.github/workflows/qa-ch14-salle-proven-anchors-levels-r265.yml']
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        goal: ["chest:2:35","glutes:4:50"]
+        user: ["beginner:new","regular:familiar","advanced:familiar"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          U=ops/qa/ch14-ch15-salle-union-r265
+          bash "$U/build.sh"
+          C=/tmp/ch15-release
+          python3 "$U/back-only.py" "$C/index.html"
+          python3 "$U/cable-only.py" "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = df603688867db8970bd4835ceefdc6e23a49c80c
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          IFS=: read -r F D L <<< "$GOAL"
+          IFS=: read -r LEVEL EXP <<< "$USERCASE"
+          .venv/bin/python ops/qa/ch14-salle-proven-anchors-levels-r265/native.py "$C" "$LEVEL-$EXP" 3 "$LEVEL" "$EXP" "$F" "$D" "$L"
+        env:
+          GOAL: ${{ matrix.goal }}
+          USERCASE: ${{ matrix.user }}
