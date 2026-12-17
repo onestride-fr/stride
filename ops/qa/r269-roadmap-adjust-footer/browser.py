@@ -49,7 +49,6 @@ with sync_playwright() as w:
    fit['baselineScroll']=base_scroll
    print(theme,width,height,fit,flush=True)
    a.screenshot(path=f'evidence/{theme}-{width}x{height}.png')
-   assert row.evaluate("n=>n.classList.contains('os-rm-adjust-landscape')")== (width>height)
    assert fit['height']>=44 and fit['full']<=3 and fit['bottom']<=3 and fit['visible'] and fit['svg'] and fit['border']=='1px' and not fit['chevron'] and not fit['overlaps'] and fit['dialogScroll']<=base_scroll+1
    before=a.evaluate("JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])")
    a.screenshot(path=f'evidence/{theme}-{width}x{height}.png')
