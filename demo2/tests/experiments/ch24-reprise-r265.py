@@ -65,7 +65,8 @@ with sync_playwright() as p:
      shift(st['now']+10800000)
      page.get_by_role('button',name='Reprendre',exact=False).first.click()
     else:
-     page.locator('.routeworkhead button[onclick="stopSession()"]').first.click()
+     page.get_by_role('button',name='Options de la séance',exact=True).click()
+     page.locator('#optionsdialog button[onclick*="stopSession()"]').click()
      page.get_by_role('button',name='Enregistrer mon bilan').click()
      page.wait_for_function('!d.active')
      shift(st['now']+10800000)
