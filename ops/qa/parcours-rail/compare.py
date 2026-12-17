@@ -56,8 +56,8 @@ with sync_playwright() as pw:
     if stage=='B':
      heading(p,3);expect(p.get_by_role('button',name='Reprendre ma séance',exact=True)).to_be_visible()
      bounds=layout(p);print('VIEW',key,bounds,flush=True)
+     assert bounds['bottom']<=bounds['nav']+1,bounds
      if w in (390,430):
-      assert bounds['bottom']<=bounds['nav']+1,bounds
       expect(p.locator('.os-par-row:visible')).to_have_count(3)
      assert p.locator('.os-par-rail [aria-pressed=true]').evaluate("e=>getComputedStyle(e).backgroundColor")!=p.locator('.os-par-rail [aria-pressed=false]').first.evaluate('e=>getComputedStyle(e).backgroundColor')
      again=state(p);p.get_by_role('button',name='Voir l’itinéraire de la séance',exact=True).tap()
@@ -67,4 +67,13 @@ with sync_playwright() as pw:
      active.get_by_role('button',name='Retour au parcours').tap()
      assert state(p)==again and not errs,errs
     ctx.close()
+ ctx=br.new_context(viewport={'width':320,'height':568},has_touch=True,is_mobile=True,timezone_id='UTC',service_workers='block')
+ p=ctx.new_page();seed(p,'green')
+ title='Renforcement progressif pour retrouver une routine et préparer durablement les jambes, les épaules et les fessiers avec les disponibilités du programme'
+ p.evaluate("name=>{d.program.name=name;show('journey')}",title)
+ expect(p.locator('.os-par-cycle h3')).to_have_text(title)
+ assert p.locator('.os-par-cycle h3').evaluate('e=>e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1')
+ p.get_by_role('button',name='Semaine 8 · à venir',exact=True).tap()
+ heading(p,8);expect(p.locator('.os-par-row:visible').first).to_be_visible()
+ shot(p,'B-green-320-long-title-and-week-8');ctx.close()
  print('PARCOURS_RAIL_NATIVE_VISUAL_MATRIX',flush=True)
