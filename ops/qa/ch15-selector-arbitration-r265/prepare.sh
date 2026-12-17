@@ -16,6 +16,7 @@ python3 /tmp/ch15-risk.py /tmp/ch15-before-arbitrage/demo2/index.html /tmp/ch15-
 python3 ops/qa/ch15-selector-arbitration-r265/compose.py "$Q/index.html" /tmp/ch15-d0.html
 git hash-object "$Q/index.html"
 sha256sum "$Q/index.html" "$Q/coach-salle-exercise-variation.js"
+test "$(git hash-object "$Q/index.html")" = f31ac40d259c59adaf71df5a7d245b07e846a19a
 R=/tmp/ch15-pre-forecast/demo2
 mkdir -p "$R"; cp -a "$Q/." "$R/"
 python3 - "$R/index.html" "$Q/index.html" <<'PY'
