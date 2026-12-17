@@ -16,6 +16,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
  await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  const tab=await ctx.newPage(),failures=[];
  tab.on('pageerror',err=>failures.push(err.message));
+ console.error('qa: browser ready');
  await tab.goto(origin,{waitUntil:'domcontentloaded'});
  await tab.waitForFunction(()=>typeof strideRouteProgramAt==='function'&&typeof strideHomePreview==='function');
  const rows=await Promise.race([tab.evaluate(`(async()=>{
@@ -76,11 +77,13 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
   result.trace={plan:preview.plan,dose:preview.details[k],key:k,journalBefore};
   return result;
  })()`),new Promise((_,no)=>{setTimeout(()=>no(Error('Time out: UI préparation et Parcours')),25000).unref();})]);
+ console.error('qa: previews read');
  const launch=tab.locator('button[onclick="start()"]').first();
  await launch.click({timeout:8000});
  const flow=await tab.waitForFunction(()=>!!d.active||!!document.querySelector('[data-stride-ordinary-launch]'),{},{timeout:8000});
  if(await tab.locator('[data-stride-ordinary-launch]').count())await tab.locator('[data-stride-ordinary-launch]').first().click({timeout:8000});
  await tab.waitForFunction(()=>!!d.active,{},{timeout:8000});
+ console.error('qa: launch opened');
  rows.launch=await tab.evaluate(({plan,dose,key,journalBefore})=>({
   ok:!!d.active,samePlan:JSON.stringify(d.active?.originalPlan)===JSON.stringify(plan),
   sameDose:JSON.stringify(d.active?.originalPrescription?.[key])===JSON.stringify(dose),
@@ -100,5 +103,5 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
  assert(!rows.scope.find(x=>x.name==='ouverte').modal);
  console.log(JSON.stringify(rows));
  assert.deepEqual(failures,[]);
- }finally{child.kill();srv.close();}
+ }finally{await browser?.close();srv.close();}
 })().catch(err=>{console.error(err);process.exitCode=1});
