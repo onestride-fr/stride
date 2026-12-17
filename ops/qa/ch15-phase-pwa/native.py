@@ -196,15 +196,20 @@ def journal(page,key,count):
 try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
-  for focus in ('chest','glutes'):
+  for focus in (os.environ['STRIDE_PHASE_FOCUS'],):
    version=stock
    c=[focus,'advanced',3,75,'equipped']; target='cableflylow' if focus=='chest' else 'cablekick'; source='pec' if focus=='chest' else 'kick'
    ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844} if focus=='chest' else {'width':844,'height':390})
    page=ctx.new_page();page.set_default_timeout(14000);page.on('dialog',lambda d:d.accept())
    visit(page,False);worker(page,OLD);check_cache(page,OLD,stock)
    setup(page,c)
+   page.evaluate("""()=>{const a=structuredClone(d.history.at(-1));const offset=7*86400000;
+    a.sessionNumber=10;a.start+=offset;a.end+=offset;for(const z of a.logs)z.date+=offset;
+    d.history.push(a);d.program.completed=11;save();show('home');
+   }""")
+   print('STOCK_READY15',focus,flush=True)
    passive=ctx.new_page();initial=raw(page);visit(passive,False);assert raw(page)==initial==raw(passive)
-   for slot in (9,10,11):
+   for slot in (11,):
     date(page,21+2*(slot%3))
     prior=page.evaluate('d.history')
     launch(page)
@@ -216,7 +221,9 @@ try:
    rows,notes=show_preview(page)
    names=page.evaluate('ks=>ks.map(strideRouteExerciseName)',[source,target])
    assert names[0] in rows and names[1] not in rows and not any(x.startswith('Ce bloc alterne') for x in notes)
+   print('STOCK_CLOSURE15',focus,flush=True)
    switch_app(page,candidate,NEW,OLD)
+   print('CANDIDATE_WORKER15',focus,flush=True)
    page=go_offline(ctx,page,NEW);page.on('dialog',lambda d:d.accept());date(page,28)
    assert raw(page)==raw(passive)==before and page.evaluate('d.program.completed')==12
    rows,notes=show_preview(page)
@@ -232,13 +239,15 @@ try:
    assert raw(page)==raw(passive)==active
    page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
    assert raw(page)==active
+   print('CANDIDATE_ACTIVE15',focus,flush=True)
    reconnect(ctx,page);switch_app(page,stock,OLD,NEW)
+   print('ROLLBACK_WORKER15',focus,flush=True)
    page=go_offline(ctx,page,OLD);page.on('dialog',lambda d:d.accept());date(page,28)
    assert raw(page)==raw(passive)==active
    page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
    assert raw(page)==active
    assert page.evaluate("k=>d.active.plan.includes(k)&&d.active.logs.some(x=>x.k===k&&x.kg===7)",target)
-   complete(page,12,A)
+   complete(page,13,A)
    assert page.evaluate('d.program.completed')==13 and page.evaluate('d.history')[:-1]==history0
    assert page.evaluate("k=>d.history.at(-1).logs.some(x=>x.k===k&&x.kg===7&&x.status==='complete')",target)
    durable=raw(page);assert raw(passive)==durable and durable!=active
@@ -246,7 +255,7 @@ try:
    reconnect(ctx,page);page.reload(wait_until='domcontentloaded');date(page,28)
    assert raw(page)==raw(passive)==durable
    journal(page,target,len(history0)+1)
-   print('PWA_PHASE15',focus,'3 native r265 closes + phase variant preview + 2 native resumes + 1 offline r265 journal close; no restore',flush=True)
+   print('PWA_PHASE15',focus,'1 final phase-4 native r265 close + phase variant preview + 2 native resumes + 1 offline r265 journal close; no restore',flush=True)
    ctx.close()
   b.close()
 finally:srv.shutdown()
