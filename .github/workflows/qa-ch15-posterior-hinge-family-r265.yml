@@ -1,0 +1,31 @@
+name: QA CH15 chaîne postérieure Salle
+on:
+  push:
+    branches: [qa/ch15-posterior-hinge-family-r265]
+    paths: ['.github/workflows/qa-ch15-posterior-hinge-family-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [posterior-known, posterior-no-hip, posterior-no-curl, posterior-hardcase, posterior-limited, posterior-jan, posterior-no-kb, posterior-low-back]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch15-venue-reference-union-r265/rebuild.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for dir in /tmp/ch15-compose-stock/demo2 /tmp/ch15-reference-union; do
+            .venv/bin/python ops/qa/ch15-posterior-hinge-family-r265/native.py "$dir" "$CASE" 4
+          done
