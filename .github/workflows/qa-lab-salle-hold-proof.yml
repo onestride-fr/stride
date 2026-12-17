@@ -1,0 +1,60 @@
+name: QA Lab editorial evidence Salle and common writer HOLD
+on:
+  push:
+    branches: [qa/lab-releve-salle-hold-proof]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          stock=4f3c6dc5885891b9d0b93ec0e42722d994b65363
+          candidate=d4fee560659f5d8268d936242085915710f10abd
+          coach=animation-lab/project-coach/progress.json
+          quality=animation-lab/quality-reliability/progress.json
+          test "$(git diff --name-only "$stock" "$candidate")" = "$(printf '%s\n%s' "$coach" "$quality")"
+          for path in "$coach" "$quality"; do
+            test "$(git hash-object "$path")" = "$(git rev-parse "$candidate:$path")"
+          done
+          PYTHONUTF8=1 python3 - <<'PY'
+          import json,subprocess,copy
+          s='4f3c6dc5885891b9d0b93ec0e42722d994b65363'
+          c='d4fee560659f5d8268d936242085915710f10abd'
+          names=['project-coach/progress.json','quality-reliability/progress.json','personalisation-partage/progress-v2.json']
+          def get(commit,path): return json.loads(subprocess.check_output(['git','show',commit+':animation-lab/'+path]))
+          allowed={
+           0:{14:['validation','inProgress'],15:['validation'],19:['validation']},
+           1:{5:['validation','blocker']},
+           2:{}
+          }
+          header={0:[],1:[],2:[]}
+          for i,path in enumerate(names):
+           a,b=get(s,path),get(c,path)
+           n=[37,15,19][i]
+           assert len(a['rows'])==len(b['rows'])==n
+           assert [r['id'] for r in a['rows']]==[r['id'] for r in b['rows']]
+           for key in set(a)|set(b):
+            if key!='rows' and key not in header[i]: assert a.get(key)==b.get(key),(path,key)
+           for old,new in zip(a['rows'],b['rows']):
+            assert {k for k in old if old[k]!=new[k]}==set(allowed[i].get(old['id'],[])),(path,old['id'])
+            assert set(old)==set(new)
+          assert get(s,'project-coach/lots.json')==get(c,'project-coach/lots.json')
+          assert get(s,names[0])['demo']=='1.0.213 r266'
+          assert get(c,names[0])['demo']=='1.0.213 r266'
+          print('Dashboard only, same 37/15/19 rows, exact scores, indicators, lots, history, official and artwork assets')
+          PY
+          npm install --no-save playwright@1.51.1
+          export QA_CHROME="$(command -v google-chrome)"
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lab-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS -o /dev/null http://127.0.0.1:8765/animation-lab/ && break; sleep 1; done
+          cp ops/qa/lab-salle-hold-proof/native.cjs ./qa-lab-native.cjs
+          timeout 75s node qa-lab-native.cjs
+          git restore --source="$stock" -- "$coach" "$quality"
+          QA_STOCK=1 timeout 75s node qa-lab-native.cjs
+          node -e 'const a=require("/tmp/lab-candidate.json"),b=require("/tmp/lab-stock.json"); console.log(JSON.stringify({candidate:a,baseline:b})); require("node:assert/strict").deepEqual(a,b);'
