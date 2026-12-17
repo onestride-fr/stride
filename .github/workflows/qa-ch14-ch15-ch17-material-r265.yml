@@ -1,0 +1,30 @@
+name: QA jointure Salle — repères locaux et variété utile
+on:
+  push:
+    branches: [qa/ch14-ch15-ch17-selector-r265]
+    paths: ['.github/workflows/qa-ch14-ch15-ch17-material-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - run: |
+          set -euo pipefail
+          D=ops/qa/ch14-ch15-ch17-selector-r265
+          MATERIAL_COMPARISON=1 bash "$D/build.sh"
+          C=/tmp/ch15-release
+          test "$(git hash-object "$C/index.html")" = 157dc5784b2d891b6290ac5f823197cbc059d539
+          A=/tmp/ch14-ch15-independent
+          B="$C"
+          test "$(git hash-object "$A/index.html")" = df603688867db8970bd4835ceefdc6e23a49c80c
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.53.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for T in "$A" "$B"; do
+            .venv/bin/python ops/qa/ch15-venue-reference-union-r265/union-native.py "$T" pulley-push-knee-union 3 | tee "$T.trace"
+          done
+          python3 "$D/material.py" "$A.trace" "$B.trace"

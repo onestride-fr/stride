@@ -25,6 +25,7 @@ echo "c38c0df64d134f1eddd29cbe94308b1314ff06daf81ad44c2b0b7b933aae75ce  $R/index
 echo "cf91dc3dfa9a2dff823593b944a61f212a91494c60a807134c408941059204ac  $R/stride-coach-force.js" | sha256sum -c
 
 C=/tmp/ch15-release
+if test "${MATERIAL_COMPARISON:-0}" = 1; then cp -a "$C" /tmp/ch14-ch15-independent; fi
 F=/tmp/ch17-compose-q/joint
 S=/tmp/ch15-compose-stock/demo2
 diff -qr "$S" "$F" | grep -E 'Only in|Files' | head -c 4500 || true
