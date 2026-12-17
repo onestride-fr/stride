@@ -8,6 +8,15 @@ python3 -m venv .venv
 .venv/bin/pip -q install playwright==1.51.0
 P=.venv/bin/python
 case "$CASE" in
+ upper-*|lower-*)
+  part="${CASE%%-*}"; E="${CASE#*-}"
+  cp "$S/coach-salle-exercise-variation.js" "$R/coach-salle-exercise-variation.js"
+  F=arms; N=3
+  if test "$part" = lower; then F=glutes; N=4; fi
+  "$P" "$D/$part-native.py" "$R" "$F" 0 2 "$E" 90 "$N" | tee /tmp/u-stock
+  "$P" "$D/$part-native.py" "$Q" "$F" 1 2 "$E" 90 "$N" | tee /tmp/u-candidate
+  "$P" "$D/$part-compare.py" /tmp/u-stock /tmp/u-candidate "$E"
+  ;;
  both-confirmed)
   export CH15_COEXIST=1
   "$P" ops/qa/ch15-selector-arbitration-r265/press-coexist.py /tmp/ch15-no-confirmed-accessory/demo2 chest 1 2 confirmed 90 3 after | tee /tmp/both-before
