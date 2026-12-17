@@ -161,10 +161,12 @@ with sync_playwright() as p:
   intents={v['cycleIntent'] for v in desired['details'].values() if v.get('cycleIntent')}
   if intents:
    assert len(intents)==1 and next(iter(intents)) in dlg.inner_text(),(i+1,intents,dlg.inner_text())
+  card=dlg.locator('[data-stride-progression]')
+  cardtxt=card.first.inner_text() if card.count() else None
   dlg.evaluate('(x)=>x.close()')
   if material=='restricted' and i>=4:
    assert 'kbgoblet' not in desired['plan']
-   print(json.dumps({'cue':None,'slot':i+1,'plan':desired['plan'],'details':desired['details']},ensure_ascii=False),flush=True)
+   print(json.dumps({'cue':cardtxt,'slot':i+1,'plan':desired['plan'],'details':desired['details']},ensure_ascii=False),flush=True)
    break
   page.evaluate("show('home')")
   page.get_by_role('button',name='C’est parti',exact=False).first.click()
@@ -181,7 +183,7 @@ with sync_playwright() as p:
    assert held==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
   archived=page.evaluate('JSON.stringify(d.history)')
   cue=complete()
-  print(json.dumps({'cue':cue,'slot':i+1,'plan':seen['plan'],'details':seen['details']},ensure_ascii=False),flush=True)
+  print(json.dumps({'cue':cardtxt,'guide':cue,'slot':i+1,'plan':seen['plan'],'details':seen['details']},ensure_ascii=False),flush=True)
   assert archived==page.evaluate('JSON.stringify(d.history.slice(0,-1))')
   assert page.evaluate("seed=>d.program.completed===d.history.length-seed && d.history.at(-1).closureKind==='finished'",seed_count)
   prior=page.evaluate("d.history.at(-1)")

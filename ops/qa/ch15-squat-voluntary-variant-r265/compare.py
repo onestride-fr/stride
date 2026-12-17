@@ -10,4 +10,4 @@ for x,y in zip(a,b):
 if sys.argv[1]=='upgrade': 
  assert len(changed)==1 and changed[0][0]==5 and 'deux derniers squats' in changed[0][2],changed
 else: assert not changed,changed
-print('Slot and exact Guide comparison:',changed)
+print('Slot and exact progression card comparison:',changed)
