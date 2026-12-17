@@ -143,8 +143,10 @@ const srv=http.createServer((q,s)=>{if(!online){refusedAfterCut++;s.destroy();re
   rows.offline={refusedAfterCut,worker:true,active:true,indexSha256:indexExpected};
  }
  // Stop a genuinely launched workout after its native cardio timer, before the repère.
+ await tab.evaluate(()=>{const at=d.active.start+60000,Old=Date;window.Date=class extends Old{constructor(...a){super(...(a.length?a:[at]));}static now(){return at;}};});
  const timer=tab.locator('#strideCardioAction');
- await timer.click();
+ if(!await timer.isVisible())await tab.getByRole('button',{name:'Reprendre',exact:false}).first().click({timeout:8000});
+ await timer.click({timeout:8000});
  const finishAt=await tab.evaluate(()=>d.active.cardioTimer?.end);
  assert(Number.isFinite(finishAt));
  await tab.evaluate(at=>{const Old=Date;window.Date=class extends Old{constructor(...a){super(...(a.length?a:[at]));}static now(){return at;}};strideUpdateCardioAction();},finishAt+1000);
