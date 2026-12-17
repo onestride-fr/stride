@@ -1,0 +1,24 @@
+name: QA r265 Maison chest and back - exact product guard suites
+on:
+  push:
+    branches: [qa/r265-home-pair-guards]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate exact code with existing Maison and REC RESET BONUS suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/c5142c5a9d98d995f46f7ea7c943b513bf93d33d/demo2/index.html" -o demo2/index.html
+          test "$(git hash-object demo2/index.html)" = 7daa57121f4878b48b69570b1bcfc697b7a0123a
+          sha256sum demo2/index.html
+          for n in coach-home-muscle-roles coach-home-forecast coach-home-mixed-role coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = 7d939e25e8923b84b02cde5e400ec5fa659b0cc27daf1f1b9b3ceb3eb95b9267
+          sha256sum demo2/index.html
