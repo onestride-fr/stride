@@ -264,7 +264,7 @@ with sync_playwright() as p:
   venue_note=[w for w in desired.get('warnings',[]) if w.startswith('Presse à cuisses présumée dans ce lieu :')]
   if venue_note:
    assert dlg.locator('[data-stride-week-complement]').all_text_contents()==venue_note
-   if explained:
+  if explained:
    assert dlg.locator('[data-stride-week-complement]').all_text_contents()==explained
    assert len(explained)==1 and i%freq==3
    assert any(k in desired['plan'] for k in ('hack','belt'))
