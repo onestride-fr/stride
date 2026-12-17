@@ -41,6 +41,15 @@ def reload_offline(p,expected):
  assert actual==want,'Offline navigation must receive the exact built shell'
 
  p.wait_for_function('typeof coachPrescription==="function" && !!d.program')
+def change_shell(p,expected,key):
+ # Verify what a fresh request receives without the worker, then explicitly
+ # wait for clients.claim() on the open browser page before cutting network.
+ raw=p.request.get(url+'index.html')
+ assert raw.ok
+ assert hashlib.sha256(raw.body()).digest()==hashlib.sha256((expected/'index.html').read_bytes()).digest()
+ p.evaluate("""async ()=>{window.qaPreviousWorker=navigator.serviceWorker.controller; const r=await navigator.serviceWorker.getRegistration();await r.update()}""")
+ p.wait_for_function("!!navigator.serviceWorker.controller && navigator.serviceWorker.controller!==window.qaPreviousWorker",timeout=15000)
+ sw(p,key)
 def select60(p):
  p.evaluate("show('home')")
  p.locator('#duration').select_option('60')
@@ -93,8 +102,7 @@ with sync_playwright() as w:
      dlg.get_by_role('button',name='Fermer',exact=True).click()
     else:order=None
     srv.build=candidate
-    p.evaluate("async ()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
-    sw(p,candkey)
+    change_shell(p,candidate,candkey)
     srv.cut=True
     reload_offline(p,candidate)
     assert p.evaluate("JSON.stringify({journal:d.history,program:d.program})")==persisted
@@ -165,8 +173,8 @@ with sync_playwright() as w:
     assert p.evaluate("JSON.stringify({journal:d.history,program:d.program})")==closed
     # Roll back the local isolated shell, never production.
     srv.cut=False;srv.build=stock
-    p.evaluate("async ()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
-    sw(p,stockkey);srv.cut=True;reload_offline(p,stock)
+    change_shell(p,stock,stockkey)
+    srv.cut=True;reload_offline(p,stock)
     assert p.evaluate("JSON.stringify({journal:d.history,program:d.program})")==closed
     assert p.evaluate('!d.active && d.program.completed===3 && d.history.length===3')
     assert p.evaluate('key=>d.strideSessionOrders?.[key]||null',key)==order
