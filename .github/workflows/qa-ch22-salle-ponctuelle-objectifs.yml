@@ -1,4 +1,4 @@
-name: QA r265 CH22 Salle - native remaining goals diagnosis
+name: QA r265 CH22 Salle - native remaining goals A-B
 on:
   push:
     branches: [qa/ch22-salle-ponctuelle-objectifs-restants]
@@ -21,13 +21,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = bd948479ceae66f1cedf7bc0d4c5b545cd0e4a61
+          test "$(git hash-object demo2/index.html)" = 2156c15bafe4561cf77f116e842c9f0b92f54347
           cp -a --reflink=auto demo2 /tmp/once-salle-prior
-          curl -fsSL --connect-timeout 9 --max-time 25 --retry 2 "https://raw.githubusercontent.com/onestride-fr/stride/860dc2dd0e6b24523140a1bbd0df3a1c99dbf1d0/demo2/index.html" -o /tmp/once-salle-prior/index.html
-          test "$(git hash-object /tmp/once-salle-prior/index.html)" = ccd085a100b6c4243527a602b875d718e549756c
+          curl -fsSL --connect-timeout 9 --max-time 25 --retry 2 "https://raw.githubusercontent.com/onestride-fr/stride/d00634abaa621227105dfad0456cd33e29dbc3c0/demo2/index.html" -o /tmp/once-salle-prior/index.html
+          test "$(git hash-object /tmp/once-salle-prior/index.html)" = bd948479ceae66f1cedf7bc0d4c5b545cd0e4a61
           python3 ops/build-stride-demo-catalogue.py /tmp/once-salle-prior
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          test "$(sha256sum /tmp/once-salle-prior/index.html | cut -d' ' -f1)" = 8be59b95f4da4096f11582a6ccd87693e880f3d198f21951bfd04765b15444f7
+          test "$(sha256sum /tmp/once-salle-prior/index.html | cut -d' ' -f1)" = 9d8d392fbc262cffe5ab72ba34646c24ea1642204d95ceb9b8b997620233e1cd
           sha256sum /tmp/once-salle-prior/index.html demo2/index.html
           python3 -m venv .venv
           .venv/bin/pip -q --timeout 15 --retries 2 install playwright==1.51.0
@@ -284,7 +284,7 @@ jobs:
            changed=False;before_choice=None
            if advice.locator('[data-stride-once-alternative]').count():
             before_choice=page.evaluate("JSON.stringify([d.program,d.history,d.strideOnce])")
-            assert result is None and 'Pas de travail direct' in first_advice
+            assert result is None and first_advice
             if scenario=='back-missing':
              # Change objective is offered, but dismissing this dialog cannot write anything.
              advice.locator('[data-stride-once-change-goal]').click()
@@ -373,18 +373,79 @@ jobs:
             assert page.evaluate("d.level==='regular'&&d.strideResistanceExperience==='new'&&d.program.sportFrequency===2&&d.strideOnce.level==='beginner'")
             assert legacy==page.evaluate("JSON.stringify(d.program)") and prior==history(page)
             print('LONG_DIAGNOSE',json.dumps({'scenario':scenario,'focus':once_goal,'profiles':result},ensure_ascii=False),flush=True)
+            version=sys.argv[4]
+            changed_focus=False; cancelled=False;old_preview=None;new_preview=None
+            if version=='after' and scenario in ('arms-poor','arms-biceps-only','balanced-poor','balanced-no-arm','core-no-arm'):
+             pre=open_chooser(page,True);old_preview=pre.inner_text();pre.evaluate("(d)=>d.close()")
+             assert ('Pas de travail direct' in old_preview or 'partiellement couvert' in old_preview or 'seulement' in old_preview or 'Pas de renforcement compatible' in old_preview),old_preview
+             choose_home(page)
+             conserved=snap(page);raw0=disk(page);goal0=page.evaluate("JSON.stringify(d.strideOnce)")
+             page.get_by_role('button',name='C’est parti',exact=False).first.click()
+             card=page.locator('#launchadvice[open]');card.wait_for()
+             assert page.evaluate('!d.active') and goal0==page.evaluate("JSON.stringify(d.strideOnce)")
+             card.locator('[data-stride-once-cancel]').click()
+             assert conserved==snap(page) and raw0==disk(page)
+             cancelled=True
+             if scenario in ('balanced-no-arm','core-no-arm'):
+              page.get_by_role('button',name='C’est parti',exact=False).first.click()
+              card.wait_for()
+              assert 'sans appui ni charge sur les bras' in card.inner_text() and card.locator('[data-stride-once-alternative]').count()==0
+              card.locator('[data-stride-once-change-goal]').click()
+              dlg=page.locator('#strideOnceDialog[open]');dlg.wait_for()
+              assert dlg.locator('#onceNoArm').is_checked() and dlg.locator('#onceLevel').input_value()=='beginner'
+              dlg.locator('#onceFocus').select_option('endurance')
+              dlg.locator('button[onclick="strideSaveOnce()"]').click()
+              assert page.evaluate("d.strideOnce.noArm&&d.strideOnce.focus==='endurance'&&d.strideOnce.level==='beginner'")
+              verify=open_chooser(page,True);new_preview=verify.inner_text();verify.evaluate("(d)=>d.close()")
+              assert 'Cardio' in new_preview and 'Abdos et gainage' not in new_preview and 'Corps entier' not in new_preview,new_preview
+              assert conserved==snap(page) and goal0!=page.evaluate("JSON.stringify(d.strideOnce)")
+              changed_focus=True
             raw,ids,actual,notice,changed,explicit=visible_and_start(page)
             if scenario!='home-witness':assert ids or notice
             lead=None
             if actual:
              assert actual['once'] and actual['programId'] is None and actual['safe'] and ids==actual['plan']
-             lead=wait_until_work(page);complete(page,1)
+             if not changed_focus:lead=wait_until_work(page)
+             else:assert all(k in ['bike','cardio','walkmill'] for k in actual['plan']),actual
+             complete(page,1)
              assert page.evaluate('!!d.history.at(-1)?.once')
              assert page.evaluate("JSON.stringify(d.history.slice(0,-1))")==prior
             else:assert notice
             assert legacy==page.evaluate("JSON.stringify(d.program)") and not errors,(legacy,errors)
-            print('LONG_NATIVE',json.dumps({'scenario':scenario,'configured':length,'preview':ids,'actual':actual,'notice':notice,'lead':lead,'progress':page.evaluate('d.program.completed')},ensure_ascii=False),flush=True)
+            print('LONG_NATIVE',json.dumps({'scenario':scenario,'configured':length,'preview':ids,'actual':actual,'notice':notice,'lead':lead,'progress':page.evaluate('d.program.completed'),'nativeCancelExact':cancelled,'nativeChangedFocusAndKeptRestriction':changed_focus,'oldPreview':old_preview,'newPreview':new_preview},ensure_ascii=False),flush=True)
             ctx.close();b.close()
           finally:srv.shutdown()
           PY
-          .venv/bin/python /tmp/ch22-long.py "$PWD/demo2" "$PWD/demo2" "$SCENARIO"
+          .venv/bin/python /tmp/ch22-long.py /tmp/once-salle-prior /tmp/once-salle-prior "$SCENARIO" before | tee /tmp/ch22-before.txt
+          .venv/bin/python /tmp/ch22-long.py "$PWD/demo2" "$PWD/demo2" "$SCENARIO" after | tee /tmp/ch22-after.txt
+          cat >/tmp/ch22-qual-ab.py <<'PY'
+          import sys,json
+          def out(name,k):
+           return json.loads(next(l for l in open(name) if l.startswith(k+' ')).split(' ',1)[1])
+          b,a=(out(x,'LONG_DIAGNOSE') for x in sys.argv[1:3])
+          b0,a0=(out(x,'LONG_NATIVE') for x in sys.argv[1:3])
+          s=a['scenario'];before=b['profiles']['durations'];after=a['profiles']['durations']
+          def keys(row):return [x['k'] for x in row['plan'] if not x['timed']]
+          def alert(row,text):return any(text in x for x in row['warnings'])
+          for m,d in after.items():
+           assert d['duration']<=int(m), (s,m,d)
+           assert all(r['safe'] and (r['timed'] or r['sets']<=2) for r in d['plan']),(s,m,d)
+           if s in ('arms-confirmed','core-confirmed','home-witness'):assert before[m]==d,(s,m,before[m],d)
+           elif s=='arms-poor':
+            assert keys(before[m])==keys(d) and alert(d,'Pas de travail direct'),(s,m,d)
+           elif s=='arms-biceps-only':
+            assert keys(before[m])==keys(d) and alert(d,'aucun travail direct des triceps'),(s,m,d)
+           elif s=='balanced-poor':
+            assert 'kbgoblet' not in keys(d) and alert(d,'bas du corps'),(s,m,d)
+            if int(m)>=35:assert 'kbgoblet' in keys(before[m])
+           else:
+            assert not before[m]['ok'] and not d['ok'] and alert(d,'sans appui ni charge sur les bras'), (s,m,d)
+          assert b0['progress']==a0['progress'],(s,b0,a0)
+          if s in ('arms-poor','arms-biceps-only','balanced-poor'):
+           assert a0['nativeCancelExact'] and a0['actual']['once'] and a0['notice'] and not b0['notice'],(s,b0,a0)
+          if s in ('balanced-no-arm','core-no-arm'):
+           assert a0['nativeCancelExact'] and a0['nativeChangedFocusAndKeptRestriction'] and a0['actual']['once'] and not b0['actual'],(s,b0,a0)
+          print('QUAL_AB_OK',json.dumps({'scenario':s,'before':{m:keys(x) for m,x in before.items()},'after':{m:keys(x) for m,x in after.items()},
+           'notice':a0['notice'],'rechoice':a0['nativeChangedFocusAndKeptRestriction'],'cancelExact':a0['nativeCancelExact'],'journalCountUnchangedOutsideOneOff':True,'programmeProgress':a0['progress']},ensure_ascii=False))
+          PY
+          .venv/bin/python /tmp/ch22-qual-ab.py /tmp/ch22-before.txt /tmp/ch22-after.txt
