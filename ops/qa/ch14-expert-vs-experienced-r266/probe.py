@@ -20,7 +20,8 @@ def arm(page,url,case):
  const gym='Salle fictive';
  const level=scenario==='regular'?'regular':'advanced';
  const focus=scenario==='hypertrophy'?'muscle':'strength';
- d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,strideProgramRemoved:true,focus,secondary:[],preferredFrequency:0,lastDuration:75,level,strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+ const duration=scenario==='short'?25:75;
+ d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,strideProgramRemoved:true,focus,secondary:[],preferredFrequency:0,lastDuration:duration,level,strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box'],absent:[]}};
  save();bootProfile();
@@ -32,7 +33,7 @@ def arm(page,url,case):
  dlg.locator('[data-stride-days-draft]').get_by_role('button').click()
  dlg.locator('#focus').select_option('muscle' if case=='hypertrophy' else 'strength')
  assert dlg.locator('#preferredfreq').input_value()=='3'
- dlg.locator('#strideIntakeDuration').select_option('75')
+ dlg.locator('#strideIntakeDuration').select_option('25' if case=='short' else '75')
  dlg.get_by_role('button',name='Enregistrer',exact=True).click()
  try:page.wait_for_function('!!d.program')
  except Exception:
@@ -41,10 +42,12 @@ def arm(page,url,case):
  page.clock.set_fixed_time(now)
  p=page.evaluate("""scenario=>{
  const p=d.program;const progression=Array.from({length:p.total},(_,i)=>i).find(i=>cyclePhase(p,i).phase==='progress');p.completed=progression??2*p.frequency;
- const s=coachPrescription(75,p), key=s.plan.find(k=>s.details[k]?.sets===3&&s.details[k]?.reps==='6–8'&&strideStrengthPhaseAnchors.has(k));
+ const s=coachPrescription(d.lastDuration,p), key=s.plan.find(k=>s.details[k]?.sets===3&&s.details[k]?.reps==='6–8'&&strideStrengthPhaseAnchors.has(k));
  const typical=key?s.details[key]:null;
  if(!key||(scenario==='cold'||scenario==='hypertrophy')){save();return {key,phase:cyclePhase(p).phase,pref:d.level,stock:s.plan,dose:typical}}
  const gym=d.gym;
+ if(scenario==='unconfirmed')gyms[gym].present=gyms[gym].present.filter(k=>k!==key);
+ if(scenario==='newGoal')p.strideVolumeGoalChangedAt=Date.now()-6*86400000;
  const days=scenario==='gap'?[19,4]:[11,4];
  p.started=Math.min(p.started,Date.now()-25*86400000);
  if(scenario==='lateBlock'||scenario==='lateRest')days.splice(0,1);
@@ -55,7 +58,7 @@ def arm(page,url,case):
   const room=scenario==='otherVenue'&&i===0?'Salle témoin B':gym;
   d.history.push({programId:p.id,sessionNumber:i+1,gym:room,start:t,end:t+60000,feedback:{difficulty:'easy',fatigue:'low'},closureKind:'finished',partial:scenario==='partial'&&i===0,
    plan:[key],originalPlan:scenario==='substitute'&&i===0?['dbpress']:[key],originalPrescription:{[key]:{sets:3,reps,rest,...(reps==='5–7'?{strengthPhase:'start'}:{})}},skips:[],skipEvents:[],
-   logs:Array.from({length:scenario==='bonus'&&i===0?4:3},(_,z)=>({k:key,status:'complete',gym:room,reps:reps==='5–7'?6:8,kg:35,feel:'easy',setNumber:z+1,loadKind:'load'}))});
+   logs:Array.from({length:scenario==='bonus'&&i===0?4:3},(_,z)=>({k:key,status:'complete',gym:room,reps:reps==='5–7'?6:8,kg:35,feel:'easy',setNumber:z+1,...(scenario==='wrongKind'&&i===0&&z===0?{loadKind:'assistance'}:{})}))});
  }
  save();
  return {key,phase:cyclePhase(p).phase,pref:d.level,stock:s.plan,dose:typical};
@@ -79,11 +82,34 @@ def arm(page,url,case):
  page.get_by_role('button',name='Reprendre →',exact=True).click()
  expect(page.locator('.routework')).to_be_visible()
  assert page.evaluate('JSON.stringify([d.active,d.program,d.history])')==frozen
- return {'case':case,'probe':p,'predicted':predicted,'active':active}
+ completed=None
+ if case in ('good','mismatch','lateRest'):
+  before_count=page.evaluate('d.history.length')
+  for _ in range(120):
+   st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timed:!!document.querySelector('#strideCardioAction')})""")
+   if st['i']>=st['n']:break
+   if st['rest']:
+    page.clock.set_fixed_time(datetime.fromtimestamp((max(st['now'],st['rest'])+1000)/1000,timezone.utc))
+    page.locator('button[onclick="strideFinishExerciseRest(d.active)"]').click();continue
+   if st['timed']:
+    page.locator('#strideCardioAction').click()
+    end=page.evaluate('d.active.cardioTimer.end')
+    page.clock.set_fixed_time(datetime.fromtimestamp((end+1000)/1000,timezone.utc))
+    page.evaluate('strideUpdateCardioAction()')
+    page.locator('#strideCardioAction').click();continue
+   page.locator('#kg').fill('35')
+   page.locator('#reps').fill(str(page.evaluate("()=>parseInt(d.active.originalPrescription[d.active.plan[d.active.i]]?.reps)||8")))
+   page.locator('#strideWorkSetAction').click()
+  old_progress=page.evaluate('d.program.completed')
+  page.locator('button[onclick="finish()"]').click();page.get_by_role('button',name='Enregistrer mon bilan').click()
+  page.wait_for_function('!d.active')
+  completed=page.evaluate("""()=>({n:d.history.length,done:d.program.completed,closure:d.history.at(-1).closureKind,venue:d.history.at(-1).gym})""")
+  assert completed['n']==before_count+1 and completed['done']==old_progress+1 and completed['closure']=='finished'
+ return {'case':case,'probe':p,'predicted':predicted,'active':active,'closed':completed}
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
  for side,url in enumerate(urls):
-  for case in os.environ.get('EXPERT_CASES','good,mismatch,lateBlock,lateRest,gap,otherVenue,partial,bonus,substitute,cold,regular,hypertrophy').split(','):
+  for case in os.environ.get('EXPERT_CASES','good,mismatch,lateBlock,lateRest,gap,otherVenue,partial,bonus,substitute,unconfirmed,newGoal,wrongKind,short,cold,regular,hypertrophy').split(','):
    ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
    p=ctx.new_page();p.set_default_timeout(9000)
    print(json.dumps({'side':side,**arm(p,url,case)},ensure_ascii=False),flush=True)
