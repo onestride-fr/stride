@@ -1,0 +1,30 @@
+[
+  [
+    "function stridePreviewDeepWeek(dlg,onboarding){",
+    "function strideGymWeekDose(p,rows,first){\n if(!p||strideAtHome()||strideJunior()||p.trial||p.onceKind||!Array.isArray(rows)||!rows.length)return null;\n const x={available:p.frequency,strength:0,recovery:0,other:0,unavailable:0};\n for(let j=0;j<rows.length;j++){\n  const s=rows[j];\n  if(!s?.valid||!s.plan?.length){x.unavailable++;continue;}\n  if(stridePlannedRecovery(p,first+j)){x.recovery++;continue;}\n  if(s.plan.some(k=>!strideRouteFixed(k)&&s.details?.[k]?.sets>0&&muscleFor(k)))x.strength++;\n  else x.other++;\n }\n return x;\n}\nfunction strideGymWeekDoseCopy(x,scope=''){\n const words=(n,s,p)=>n+' '+(n>1?p:s);\n return words(x.available,'créneau hebdomadaire','créneaux hebdomadaires')+' · '+scope+\n  words(x.strength,'séance avec musculation','séances avec musculation')+' · '+\n  words(x.recovery,'récupération facultative','récupérations facultatives')+\n  (x.other?' · '+words(x.other,'séance sans musculation','séances sans musculation'):'')+\n  (x.unavailable?' · '+words(x.unavailable,'créneau sans proposition compatible','créneaux sans proposition compatible'):'')+'.';\n}\nfunction strideWriteGymWeekDose(text,p,rows,i){\n const x=strideGymWeekDose(p,rows,i);if(!x)return;\n const note=text('p',strideGymWeekDoseCopy(x,i%p.frequency?'Sur les créneaux restants : ':''));note.dataset.strideWeekDose='';\n for(const [k,v] of Object.entries(x))note.dataset[k]=String(v);\n if(x.available<5||i%p.frequency)return;\n // Comparison only: the existing strategy, validated sessions and state are never modified.\n const label=text('label','Comparer avec mon nombre de séances de musculation souhaité (facultatif)');\n const select=document.createElement('select');select.dataset.strideWeekDoseWish='';label.append(select);\n select.replaceChildren(new Option('Ne pas comparer',''),...Array.from({length:x.available},(_,k)=>new Option(String(k+1),String(k+1))));\n const advice=text('p','');advice.dataset.strideWeekDoseAdvice='';advice.setAttribute('role','status');\n select.addEventListener('change',()=>{\n  const desired=Number(select.value);\n  if(!desired){advice.textContent='';return;}\n  if(desired>x.strength){\n   advice.textContent='Cet aperçu ne propose pas '+desired+' séances de musculation. Les récupérations ne sont pas des séances de musculation. Compare une autre répartition proposée dans Objectifs, si elle existe, ou garde davantage de jours libres. Rien ne change dans ton programme.';\n  }else if(desired<x.strength)advice.textContent='Cet aperçu prévoit plus de séances de musculation que ton souhait. Si tu veux réduire le rythme, compare un programme avec moins de créneaux. Rien ne change dans ton programme.';\n  else advice.textContent='Cet aperçu correspond à ton nombre de séances de musculation souhaité. Les récupérations restent facultatives.';\n });\n}\nfunction stridePreviewDeepWeek(dlg,onboarding){"
+  ],
+  [
+    "  const weekSpecs=getRows(viewed);\n  strideWriteWeekProgress",
+    "  const weekSpecs=getRows(viewed);\n  strideWriteGymWeekDose(text,p,weekSpecs,first);\n  strideWriteWeekProgress"
+  ],
+  [
+    "Fréquence souhaitée (facultatif)<select id=\"preferredfreq\">",
+    "Créneaux disponibles par semaine (facultatif)<select id=\"preferredfreq\">"
+  ],
+  [
+    "'+n+' fois par semaine</option>').join('')+'</select></label><fieldset>",
+    "'+n+' créneau'+(n>1?'x':'')+'</option>').join('')+'</select><small>Ce nombre correspond à tes disponibilités. L’aperçu distingue musculation, cardio et récupération facultative.</small></label><fieldset>"
+  ],
+  [
+    "  \"Préparer et partager\",\n  [",
+    "  \"Préparer et partager\",\n  [\n   [\"Un créneau disponible est-il une séance de musculation ?\",\"Non : dans l’aperçu détaillé d’Objectifs, les séances avec musculation, les autres séances et les récupérations facultatives sont indiquées séparément. Si tu rates un créneau, reprends la prochaine séance dans Parcours. Passer une récupération facultative ne l’enregistre pas au Journal.\"],"
+  ],
+  [
+    "const shortSummary=strideProgramShortTrainingLabel(spec,target);\n const reduced=",
+    "const shortSummary=strideProgramShortTrainingLabel(spec,target);\n const weekDose=strideGymWeekDose(current,[spec],i);\n const doseKind=weekDose?' <small data-stride-next-dose>'+(\n  weekDose.unavailable?'Créneau sans proposition compatible':weekDose.recovery?'Récupération facultative':weekDose.strength?'Séance avec musculation':'Séance sans musculation')+'</small>':'';\n const reduced="
+  ],
+  [
+    "mins choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent",
+    "mins choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+doseKind+strideSessionIntent"
+  ]
+]
