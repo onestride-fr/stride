@@ -1,6 +1,16 @@
 {
-  "currentVersion": "1.0.213",
+  "currentVersion": "1.0.214",
   "entries": [
+    {
+      "version": "1.0.214",
+      "displayVersion": "1.0.214",
+      "summary": [
+        "Mon parcours et Mon programme ont chacun leur écran : la semaine choisie et la séance en cours restent accessibles.",
+        "Les listes utilisent la place disponible avant de paginer. En paysage, plusieurs éléments peuvent être consultés côte à côte.",
+        "Les fiches exercices réunissent illustration, silhouettes et consignes. Retour du Journal au point de départ.",
+        "Les réglages et l’enregistrement d’activités extérieures ne changent pas dans cette version."
+      ]
+    },
     {
       "version": "1.0.213",
       "displayVersion": "1.0.213",
