@@ -19,7 +19,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  try{
  await p.context().setOffline(true);
  const open=async()=>{await click('◎ Objectifs');await click('Mes créations · Créer une séance')};
- const op=action=>p.locator('[data-op="'+action+'"]').first().click();
+ const settle=()=>p.waitForFunction("!document.querySelector('#creations[data-pending]')");
+ const op=async action=>{await p.locator('[data-op="'+action+'"]').first().click();await settle()};
  const venue=async gym=>ev(`d.gym=${JSON.stringify(gym)};d.strideHomeGear={items:['mat'],custom:[]};save();show('home');void 0`);
  const create=async(name,k)=>{
   await open();await op('new');await p.fill('#manualName',name);
@@ -32,7 +33,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await create('Salle A','press');await home();
  await venue('Maison');await create('Maison B','bird');
  await op('plan');await p.fill('#planName','Mixte');
- await op('week');await p.locator('#weeks select').last().selectOption({index:1});
+ await op('week');await p.locator('#weeks select[data-plan=model]').last().selectOption({index:1});
  await op('save-plan');await op('continue');
  assert.match(dialogs.at(-1),/Lieu/);
  assert.equal(await ev('d.active'),null);
@@ -50,7 +51,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert.deepEqual(await ev('d.history.map(x=>[x.gym,x.manualWeek])'),[['QA',1],['Maison',2]]);
  console.log('2 semaines, lieu incompatible refusé, Salle puis Maison, Journal et Coach OK');
  const libraryAction=(op,i=0)=>p.locator('[data-type=session][data-op="'+op+'"][data-i="'+i+'"]').click();
- await libraryAction('favorite',1);
+ await libraryAction('favorite',1);await settle();
  await p.check('#onlyFavorites');
  assert.equal(await p.locator('[data-creation]:visible').count(),1);
  await libraryAction('duplicate',1);
@@ -59,7 +60,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await p.fill('#libraryQuery','copie maison');
  assert.equal(await p.locator('[data-creation]:visible').count(),1);
  await p.fill('#libraryQuery','');
- await p.locator('[data-op=duplicate][data-type=program]').click();
+ await p.locator('[data-op=duplicate][data-type=program]').click();await settle();
  assert.equal(await ev('d.manualPlans.length'),2);
  assert.equal(await ev('d.manualPlans[0].id!==d.manualPlans[1].id'),true);
  assert.equal(await p.locator('[data-op=continue]').count(),1);

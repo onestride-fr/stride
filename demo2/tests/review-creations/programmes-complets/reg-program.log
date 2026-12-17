@@ -1,0 +1,71 @@
+coach-recovery-advisory
+141 REC-001 checks, 5 wiring checks
+exit 0
+coach-reset-options
+45 reset option checks passed
+exit 0
+coach-end-bonus-advisory
+BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK
+exit 0
+coach-shared-preview
+Coach partage : 7 scénarios santé et matériel, vérification commune au lancement et à l’aperçu.
+exit 0
+quality-profile-restore
+✔ successful import persists once, survives reload and leaves the other profile intact (3.207171ms)
+✔ quota failure leaves disk, in-memory state and rendered view unchanged (0.94195ms)
+✔ restore guard active (0.746566ms)
+✔ restore guard switchDuringRead (0.579069ms)
+✔ restore guard inputData (0.551803ms)
+✔ invalid nested state is rejected before profile storage (0.634034ms)
+✔ invalid nested state is rejected before profile storage (1.048672ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13.558171
+exit 0
+quality-restore-cache
+{"oldCache":"coach-demo2-v1.0.211-r264-personalisation-native-2","newCache":"coach-demo2-v1.0.211-r264-personalisation-programmes-1","failedImportPreserved":true,"successfulImportPreserved":true,"offlineReload":true,"rollbackPreserved":true,"isolated":true,"cached":"a2c897e6999ad2618dcb6264831651c745926b170544e67b332f4ecdd3739a37","rejected":120}
+exit 0
+local-sharing-smoke
+Démo locale : unicité, recherche préfixe, refus et glisser, deux réponses, plan identique, départ indépendant, restrictions et journal validés.
+exit 0
+creations-browser
+édition OK
+Exercice ou matériel indisponible dans ce lieu.
+Termine la séance en cours avant de continuer.
+Lieu différent ou indisponible. Vérifie ton lieu puis modifie la séance.
+Données invalides. Aucune modification effectuée.
+Stockage indisponible ou plein.
+Retour, copie et cinq refus sans écriture OK
+Exercice ou matériel indisponible dans ce lieu.
+Maison, tapis retiré puis rétabli, chrono planche 5 s, durée réelle et bilan mixte OK
+Double clic, recharge, reprise, bilan, programme inchangé et second profil OK
+exit 0
+creations-library
+Lieu différent ou indisponible. Vérifie ton lieu puis modifie la séance.
+2 semaines, lieu incompatible refusé, Salle puis Maison, Journal et Coach OK
+favoris après recharge, recherche, copies de séance et programme indépendantes OK
+Copie incompatible ou données privées détectées. Aucun import.
+export/import JSON local sans données privées, champ kg refusé, deux profils et charges indépendantes OK
+exit 0
+creations-offline
+activated coach-demo2-v1.0.211-r264
+activated coach-demo2-v1.0.211-r264-personalisation-programmes-1
+offline tab closed and reopened at step 3
+native 6 occurrences, 2 rounds, quota on set and finish, protected data OK
+backup download, failed restore, non-destructive restore OK
+active backup restored to a new profile and resumed at step 3
+activated coach-demo2-v1.0.211-r264
+rollback offline, profile store byte-identical, alerts [
+  'Série non enregistrée : stockage indisponible ou plein. Tes valeurs sont conservées sur cet écran ; libère de la place puis réessaie.',
+  'Stockage indisponible ou plein.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Stockage plein. Aucun profil ajouté.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.'
+]
+exit 0

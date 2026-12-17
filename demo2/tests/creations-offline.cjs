@@ -4,8 +4,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
+const programmes=process.argv.includes('--programmes');
+const prior=programmes?'a1317de5':'f2beffa';
 const previous=new Map(['sw.js','index.html','onestride-creations.js'].map(name=>
- [name,execFileSync('git',['show','f2beffa:demo2/'+name],{cwd:root,maxBuffer:16000000})]));
+ [name,execFileSync('git',['show',prior+':demo2/'+name],{cwd:root,maxBuffer:16000000})]));
 let old=true;
 const server=http.createServer((req,res)=>{
  const name=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
@@ -30,7 +32,7 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  try{
  await listen(0);
  const port=server.address().port,url='http://127.0.0.1:'+port+'/';
- const base='coach-demo2-v1.0.211-r264',native=base+'-personalisation-native-2';
+ const rootKey='coach-demo2-v1.0.211-r264',base=rootKey+(programmes?'-personalisation-native-2':''),native=rootKey+'-personalisation-programmes-1';
  let p=await ctx.newPage();
  const ev=x=>p.evaluate(x),click=t=>p.getByText(t,{exact:true}).first().click();
  const activate=async key=>{
@@ -61,6 +63,9 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  health:[{weight:71,date:100}],readiness:[],program:{id:123,completed:0,weeks:4,total:8,frequency:2,focus:'upper',started:Date.now(),sessions:[],changes:[]}};
  profiles={current:'qa',items:{qa:{name:'Ada',data:d},qb:{name:'Ben',data:structuredClone(d)}}};
  gyms={QA:{present:['press','row'],absent:[]}};save();show('home');void 0`);
+ if(programmes){
+  await require('./programmes-scenario.cjs')({ctx,url,ev,click,reopen,page:()=>p,alerts});
+ }else{
  const protectedData="JSON.stringify([d.program,d.health,profiles.items.qb])",before=await ev(protectedData);
  await click('◎ Objectifs');await click('Mes créations · Créer une séance');await click('Créer une séance');
  await p.fill('#manualName','Circuit QA');await p.fill('#rounds','2');
@@ -120,6 +125,8 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  await ev("switchProfile('qa')");
  assert.equal(await ev(protectedData),before);
  console.log('active backup restored to a new profile and resumed at step 3');
+ }
+ const rollbackJournal=await ev('JSON.stringify(d.history)');
  const disk=await ev('localStorage.getItem(profileKey)');
  const other=await ctx.newPage();await other.goto(url);
  assert.equal(await other.evaluate('localStorage.getItem(profileKey)'),disk);
@@ -129,7 +136,7 @@ const stop=()=>new Promise(r=>{server.close(r);server.closeAllConnections()});
  await other.reload();assert.equal(await other.evaluate('localStorage.getItem(profileKey)'),disk);
  await other.close();await reopen();
  assert.equal(await ev('localStorage.getItem(profileKey)'),disk);
- assert.equal(await ev('JSON.stringify(d.history)'),original);
+ assert.equal(await ev('JSON.stringify(d.history)'),rollbackJournal);
  assert.deepEqual(errors,[]);
  console.log('rollback offline, profile store byte-identical, alerts',alerts);
  }finally{await browser.close();if(server.listening)await stop()}

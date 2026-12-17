@@ -32,8 +32,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await p.fill('[data-key=count]','2');
  await p.fill('[data-key=rest]','135');
  await capture('editeur');
- await p.locator('#creations [type=submit]').click();
- await click('Modifier');await p.fill('#manualName','Force B');await p.locator('#creations [type=submit]').click();
+ await p.locator('#creations [type=submit]').click();await p.waitForFunction("!document.querySelector('#creations[data-pending]')");
+ await click('Modifier');await p.fill('#manualName','Force B');await p.locator('#creations [type=submit]').click();await p.waitForFunction("!document.querySelector('#creations[data-pending]')");
  console.log('édition OK');
  await click('Modifier');await p.fill('#manualName','Annulé');await click('Retour sans enregistrer');
  assert.equal(await p.locator('#creations h3').innerText(),'Force B');
@@ -42,7 +42,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert.deepEqual(copy.exercises[0].series,Array(2).fill({rest:135,reps:7}));assert(!JSON.stringify(copy).includes('Force'));
  await ev('window.calls=0;window.put=Storage.prototype.setItem;Storage.prototype.setItem=function(...args){calls++;return put.apply(this,args)};void 0');
  async function refuse(set,restore,reason){
-  await ev(set+';calls=0');await click('Lancer');
+  await ev(set+';calls=0');await click('Lancer');await p.waitForFunction("!document.querySelector('#creations[data-pending]')");
   assert.match(dialogs.at(-1),reason);assert.equal(await ev('calls'),0);
   await ev(restore+';void 0');
  }
@@ -53,7 +53,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await refuse("Storage.prototype.setItem=()=>{throw new Error()}","Storage.prototype.setItem=put",/Stockage/);
  assert.equal(await ev('d.active'),null);
  console.log('Retour, copie et cinq refus sans écriture OK');
- await p.locator('[data-op=start]').dblclick();
+ await p.locator('[data-op=start]').dblclick();await p.waitForSelector('#reps');
  assert.equal(await ev('d.active.manualTitle'),'Force B');
  await capture('lecteur');
  assert.equal(await p.inputValue('#reps'),'7');assert.equal(await p.inputValue('#kg'),'12.5');
@@ -77,11 +77,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await p.selectOption('#creations select','plank');await click('Ajouter');
  await p.fill('[data-key=seconds]','5');
  await p.selectOption('#creations select','bird');await click('Ajouter');
- await p.locator('#creations [type=submit]').click();
+ await p.locator('#creations [type=submit]').click();await p.waitForFunction("!document.querySelector('#creations[data-pending]')");
  await ev("d.strideHomeGear.items=[];save()");
- await click('Lancer');assert.match(dialogs.at(-1),/matériel/);
+ await click('Lancer');await p.waitForFunction("!document.querySelector('#creations[data-pending]')");assert.match(dialogs.at(-1),/matériel/);
  await ev("d.strideHomeGear.items=['mat'];save()");
- await click('Lancer');await p.click('#strideCardioAction');
+ await click('Lancer');await p.waitForFunction("!document.querySelector('#creations[data-pending]')");await p.click('#strideCardioAction');
  assert.equal(await ev('d.active.cardioTimer.end-d.active.cardioTimer.start'),5000);
  await p.waitForFunction('Date.now()>=d.active.cardioTimer.end',null,{timeout:8000});
  await p.click('#strideCardioAction');await click('Reprendre maintenant');

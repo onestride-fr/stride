@@ -1,0 +1,19 @@
+activated coach-demo2-v1.0.211-r264-personalisation-native-2
+activated coach-demo2-v1.0.211-r264-personalisation-programmes-1
+portrait / empty library, embedded editor, duplicate week, quota and retry, week 1 closed
+landscape / future edit only, version 1 archived, concurrent stale save rejected
+offline / second reader refused, closed and reopened at set 2, original Journal unchanged
+temporary replacement cancelled then confirmed, template intact, independent copy, backup restored, two synthetic profiles preserved
+two simultaneous writes / one accepted version, one visible conflict, losing draft retained
+activated coach-demo2-v1.0.211-r264-personalisation-native-2
+rollback offline, profile store byte-identical, alerts [
+  'Crée ou sélectionne une séance dans chaque créneau.',
+  'Stockage indisponible ou plein.',
+  'Un autre onglet a modifié les données. Aucun écrasement. Recharge avant de continuer.',
+  'Cette séance est ouverte dans un autre onglet. Ferme-le puis recharge cette page pour reprendre.',
+  'Remplacer par Chest Press ? Vérifie les séries et la charge remise à zéro.',
+  'Remplacer par Chest Press ? Vérifie les séries et la charge remise à zéro.',
+  'Lancer cette adaptation à QA uniquement pour cette séance ? Le programme restera inchangé.',
+  'Ajouter 1 profil(s) sans écraser les profils existants ? Les verrous doivent être réactivés sur cet appareil.',
+  'Un autre onglet a modifié les données. Aucun écrasement. Recharge avant de continuer.'
+]
