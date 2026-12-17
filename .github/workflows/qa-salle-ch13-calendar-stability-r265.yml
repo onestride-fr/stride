@@ -2,6 +2,7 @@ name: Coach CH13 — changement de disponiblités, stabilité d’un programme e
 on:
   push:
     branches: [qa/coach-ch13-calendar-stability-r265]
+    paths: ['ops/qa/coach-ch13-calendar-stability-r265/stability.py', 'ops/qa/coach-ch13-calendar-stability-r265/refit-calendar-delta.json', 'ops/qa/coach-ch13-calendar-stability-r265/apply.py']
 permissions:
   contents: read
 jobs:
