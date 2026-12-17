@@ -5,6 +5,7 @@ exec(Path('fixture.py').read_text().split('\ntry:\n with sync_playwright()',1)[0
 from playwright.sync_api import expect
 def route(p,n):p.locator(f'body > nav button[data-route="{n}"]').tap()
 def state(p):return p.evaluate('JSON.stringify([d.program,d.active,d.history,d.strideSessionOrders])')
+failures=[]
 with sync_playwright() as pw:
  br=pw.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
  for w,h in [(320,568),(390,844),(430,932),(667,375)]:
@@ -26,8 +27,8 @@ with sync_playwright() as pw:
    box=p.locator('.os-par').evaluate("""e=>({w:e.scrollWidth,cw:e.clientWidth,bottom:e.getBoundingClientRect().bottom,nav:document.querySelector('body > nav').getBoundingClientRect().top,rows:[...e.querySelectorAll('.os-ag-day')].map(r=>r.getBoundingClientRect().bottom)})""")
    print('LAYOUT',w,h,n,box,flush=True)
    if box['w']>box['cw']+1:
-    print('OVERFLOW',p.locator('.os-par').evaluate("""e=>[...e.querySelectorAll('*')].filter(x=>!x.closest('.os-par-rail')&&x.getBoundingClientRect().right>e.getBoundingClientRect().right+.5).map(x=>[x.tagName,x.className,x.getBoundingClientRect().right])"""),flush=True)
-   assert box['w']<=box['cw']+1 and max(box['rows'])<=box['nav']+1,box
+    print('OVERFLOW',p.locator('.os-par').evaluate("""e=>[...e.querySelectorAll('*')].filter(x=>!x.closest('.os-par-rail')&&x.scrollWidth>x.clientWidth+1).map(x=>[x.tagName,x.className,x.getBoundingClientRect().right,x.scrollWidth,x.clientWidth,getComputedStyle(x).overflowX])"""),flush=True)
+   if box['w']>box['cw']+1 or max(box['rows'])>box['nav']+1:failures.append((w,h,n,box))
    p.locator('[data-par-week="0"]').tap();row=p.locator('[data-par-record="0"]');row.tap()
    expect(p.locator('#sessionpage')).to_be_visible()
    p.locator('#sessionpage .sessionback').tap();expect(row).to_be_focused()
@@ -41,3 +42,5 @@ with sync_playwright() as pw:
     p.get_by_role('button',name='Adaptations du Coach').tap()
     expect(p.locator('.os-par-extras[open]')).to_contain_text('Note témoin')
    ctx.close()
+
+assert not failures,failures
