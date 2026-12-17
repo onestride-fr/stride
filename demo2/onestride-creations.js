@@ -358,8 +358,48 @@ function journey(){
    (info.manualDate?'<small>'+esc(info.manualPhase)+' · '+esc(info.manualDate)+' · '+info.manualMinutes+' min</small>':'')+
    (active?btn('Reprendre ma séance','StrideCreations.resume()',true):
     !d.active&&step?btn(paused?'Reprendre les séries restantes':'Lancer cette étape','StrideCreations.fromJourney('+index+')',true):'')+
+   (!active&&!d.active&&step&&!paused?btn('Vérifier le matériel selon le lieu','StrideCreations.previewVenue('+index+')'):'')+
    '</section>';
  }).join('');
+}
+// Read-only compatibility preview. A different room never inherits a
+// machine's load here. The existing explicit adaptation flow owns launching.
+function previewVenue(index){
+ const plan=d.manualPlans?.[index],step=plan&&nextSlot(plan);
+ if(!step||d.active||canContinue(latestAttempt(plan,step)))return;
+ const owner=profiles.current, source=step.model.venueRef;
+ const rooms=[strideHome,...Object.keys(gyms).filter(k=>!gyms[k].archived)];
+ const root=document.createElement('dialog');
+ root.className='programmodal';root.id='strideVenuePreview';
+ root.setAttribute('aria-labelledby','strideVenuePreviewTitle');
+ root.innerHTML='<h2 id="strideVenuePreviewTitle">Matériel pour cette séance</h2>'+
+  '<p>Lieu prévu : '+esc(source)+'. Cet aperçu ne change ni le programme ni le lieu du profil.</p>'+
+  '<label>Comparer avec <select id="strideVenueCompare">'+rooms.map(k=>'<option '+(k===source?'selected ':'')+
+   'value="'+esc(k)+'">'+esc(k)+'</option>').join('')+'</select></label>'+
+  '<p id="strideVenueLoad"></p><ul id="strideVenueRows"></ul>'+
+  '<form method="dialog"><button>Fermer sans rien changer</button></form>';
+ const pick=root.querySelector('select'),rows=root.querySelector('ul'),notice=root.querySelector('#strideVenueLoad');
+ const planned=new Set(step.model.draft.exercises.map(x=>x.exercise)),cat=catalogue();
+ const update=()=>{
+  if(profiles.current!==owner||d.active){root.close();return}
+  const target=pick.value;
+  const snapshot=atVenue(target,()=>step.model.draft.exercises.map(x=>{
+   const k=x.exercise;
+   const ok=eligible(k),xs=!ok?Object.keys(cat).filter(key=>!planned.has(key)&&
+     cat[key].mode===x.mode&&eligible(key)&&(strideEquivalentFormat(k,key)||strideRouteMuscle(k)===strideRouteMuscle(key))).slice(0,5):[];
+   return {title:cat[k]?.title||k,ok,loadMismatch:target===source&&ok&&!validLoad(x),options:xs.map(key=>cat[key].title)};
+  }));
+  notice.textContent=target===source?
+   'Vérifie le matériel et les charges prévues. Cet écran ne lance pas la séance.':
+   'Aucune charge de référence n’est transférée dans cet aperçu. Vérifie les charges au nouveau lieu avant de t’entraîner.';
+  rows.innerHTML=snapshot.map(x=>'<li><strong>'+esc(x.title)+'</strong> · '+
+   (x.loadMismatch?'Charge prévue à revoir':x.ok?'Compatible avec le matériel confirmé':
+    'Matériel non confirmé ou incompatible')+
+   (!x.ok?'<p>'+(x.options.length?'Alternatives proches confirmées : '+esc(x.options.join(', ')):
+    'Aucune alternative proche confirmée pour ce mouvement.')+'</p>':'')+'</li>').join('');
+ };
+ pick.addEventListener('change',update);root.addEventListener('close',()=>root.remove(),{once:true});
+ document.body.append(root);root.showModal();update();
 }
 function fromJourney(index){
  const owner=profiles.current;
@@ -1294,5 +1334,5 @@ function rebind(data,owner){
  }
 }
 
-return {open,journey,fromJourney,resume,options,ready,endRest,independentCopy,advance,finish,timer,journal,snapshot,rebind};
+return {open,journey,previewVenue,fromJourney,resume,options,ready,endRest,independentCopy,advance,finish,timer,journal,snapshot,rebind};
 })();
