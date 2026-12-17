@@ -21,7 +21,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = 8d50b31a8e384700cbc634d18c8efef813126f18
+          test "$(git hash-object demo2/index.html)" = bd948479ceae66f1cedf7bc0d4c5b545cd0e4a61
           cp -a --reflink=auto demo2 /tmp/once-salle-prior
           curl -fsSL --connect-timeout 9 --max-time 25 --retry 2 "https://raw.githubusercontent.com/onestride-fr/stride/860dc2dd0e6b24523140a1bbd0df3a1c99dbf1d0/demo2/index.html" -o /tmp/once-salle-prior/index.html
           test "$(git hash-object /tmp/once-salle-prior/index.html)" = ccd085a100b6c4243527a602b875d718e549756c
@@ -391,8 +391,8 @@ jobs:
           for m in des:
            assert cand[m]['duration']<=int(m),(m,summary(cand[m]))
            assert all(y['safe'] for y in work(cand[m])), (m,cand[m])
-           if int(m)<=30 or s=='home-witness':assert des[m]==cand[m],(s,m,des[m],cand[m])
-           if int(m)>=35 and s!='home-witness':assert all(y['c'] or y['k'] in {'glutebridge','dead','bird','plank','sideplank','pushup','pushupknee'} for y in work(cand[m])),(s,m,cand[m])
+           if (int(m)<=30 and s!='shoulders-wide') or s=='home-witness':assert des[m]==cand[m],(s,m,des[m],cand[m])
+           if (int(m)>=35 or s=='shoulders-wide') and s!='home-witness':assert all(y['c'] or y['k'] in {'glutebridge','dead','bird','plank','sideplank','pushup','pushupknee'} for y in work(cand[m])),(s,m,cand[m])
           assert native['progress']==native0['progress'],(native0,native)
           if s=='back-long-poor':
            for m in ('35','45','60','75','90','120'):
@@ -409,6 +409,7 @@ jobs:
            assert keys(cand['60'])[0]=='press'
           elif s=='shoulders-wide':
            assert 'rear' not in keys(des['75'])
+           assert 'trxrow' in keys(des['30']) and 'trxrow' not in keys(cand['30']) and keys(cand['30'])[0]=='shoulder'
            assert {'shoulder','rear'}.issubset(keys(cand['60']))
            assert dose(cand['75'],{'pushV','rear','lateral'})==dose(des['75'],{'pushV','rear','lateral'})==6
            assert 'lateral' in keys(des['75']) and 'lateral' not in keys(cand['75'])
