@@ -184,7 +184,7 @@ with sync_playwright() as p:
  base_sets=page.evaluate('k=>d.active.prescription[k].sets',k)
  native_add(page)
  assert page.evaluate('k=>d.active.prescription[k].sets',k)==base_sets+1
- assert page.evaluate('d.active.setAdjustments.length')>=1
+ assert page.evaluate('k=>!!d.active.setAdjustments?.[k]',k)
  stock_state=digest_state()
  stock_week=week()
  # This peer retains an independently loaded r265 JavaScript document.
@@ -195,11 +195,13 @@ with sync_playwright() as p:
  legacy.get_by_role('button',name='Reprendre →',exact=True).click()
  fingerprint="()=>({bridge:typeof strideBridgeOwnsFormat==='function',active:!!d.active,period:document.querySelector('meta[name=application-version]')?.content||'',ready:!!navigator.serviceWorker.controller})"
  assert legacy.evaluate(fingerprint)['bridge'] is False
+ legacy.evaluate("window.qaLegacyController=navigator.serviceWorker.controller")
  prior_worker=activate(reader)
  assert digest_state()==stock_state and week()==stock_week
  assert page.evaluate('k=>d.active.prescription[k].sets',k)==base_sets+1
  assert legacy.evaluate(fingerprint)['bridge'] is False
- assert legacy.evaluate("navigator.serviceWorker.controller.scriptURL") == page.evaluate("navigator.serviceWorker.controller.scriptURL")
+ legacy.wait_for_function("navigator.serviceWorker.controller!==window.qaLegacyController")
+ assert legacy.evaluate("navigator.serviceWorker.controller?.state")=='activated'
  def preparation(ack):
   # QA preflight of inspectable pages only, not a feature or a fleet-wide
   # readiness claim. Worker controller alone cannot prove JS document age.
