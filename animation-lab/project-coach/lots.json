@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-17T20:44:00Z",
   "scope": "Inventaire initial GPT, périmètres à confirmer avec José. Aucun total n’est une estimation du temps restant. Les lots sont des capacités distinctes, pas des commits.",
   "rows": {
     "1": {
@@ -322,7 +322,7 @@
           "id": "CH14-L5",
           "label": "Composition complète et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15/17 testée sur Force, Dos, matériel et cache hors ligne. La troisième série sur preuve comparable est un candidat distinct. Revue GPT et téléphone à faire.",
+          "evidence": "Composition CH14/15/17 testée sur Force, Dos, matériel et cache hors ligne. La troisième série sur preuve comparable est un candidat distinct. Revue GPT et téléphone à faire. Composition isolée bas du corps vérifiée sur 8 cas et PWA ; le lot complet et le téléphone restent à valider.",
           "url": "https://github.com/onestride-fr/stride/actions/runs/50100513335"
         }
       ]
@@ -361,7 +361,7 @@
           "id": "CH15-L5",
           "label": "Composition et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15/17 testée, preuves ciblées revues par GPT : repères, variantes compatibles, charges séparées. Pas d’intégration ni téléphone.",
+          "evidence": "Composition CH14/15/17 testée, preuves ciblées revues par GPT : repères, variantes compatibles, charges séparées. Pas d’intégration ni téléphone. Cas ischios/Leg Curl vérifiés en composition isolée ; pas en Démo.",
           "url": "https://github.com/onestride-fr/stride/actions/runs/50100931213"
         }
       ]
@@ -447,8 +447,9 @@
         {
           "id": "CH18-L1",
           "label": "Repères par appareil/cycle et rôle",
-          "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "status": "delivered",
+          "evidence": "La provenance et la comparabilité sont documentées dans l’aperçu et le Guide sur candidat lecture seule ; 21 tests de logique + 38 comparaisons Chromium. Identifiant matériel et intégration non couverts.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50146427161"
         },
         {
           "id": "CH18-L2",
@@ -843,8 +844,9 @@
         {
           "id": "CH36-L1",
           "label": "Déploiement Démo et contrôle public",
-          "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "status": "demo",
+          "evidence": "1.0.214 r267 publique : Parcours et Mon programme, sans nouveau moteur Coach. Finitions petit écran/paysage ouvertes.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50152687549"
         },
         {
           "id": "CH36-L2",
