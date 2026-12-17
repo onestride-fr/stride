@@ -56,7 +56,9 @@ jobs:
           cp "$RUNNER_TEMP/ops/qa/agenda-r269/agenda.py" .
           python agenda.py "$C/demo2" 4 matrix
           cd "$RUNNER_TEMP/ops/qa/r269-parcours-session-page"
-          python native.py "$C/demo2"
+          cp "$P/fixture.py" .
+          python native.py "$C/demo2" 4 candidate
+          cp /tmp/session-*.png "$P/screens/"
           cd "$P"
           git fetch --no-tags --depth=1 origin b359654b227b53c1f68f7483841fa1398ce8b26d
           git show b359654b227b53c1f68f7483841fa1398ce8b26d:ops/qa/r268-parcours-fiche-preflight/sharing.py > sharing.py
