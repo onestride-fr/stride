@@ -1,0 +1,21 @@
+name: QA UX2 natif Parcours et Mon programme
+on:
+  push:
+    branches: ['qa/ux-parcours-programme-native-r265']
+    paths: ['ops/qa/ux-parcours-programme-native-r265/browser.py','demo2/index.html','.github/workflows/qa-ux2-native-r265.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          git hash-object demo2/index.html
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ux-parcours-programme-native-r265/browser.py
