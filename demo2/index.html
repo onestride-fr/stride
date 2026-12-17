@@ -771,6 +771,33 @@ function strideShortOnceTargetNotice(q,mins,plan,now){
  return possible?'Pas de travail direct pour ton objectif « '+named+' » dans ce créneau avec la durée et les réglages actuels. Tu peux reprendre la main sur ce choix.':
   'Pas de travail direct pour ton objectif « '+named+' » avec le matériel confirmé ici. Choisis un autre objectif, ou vérifie l’équipement réellement disponible.';
 }
+// For these one-off objectives, assess the work actually planned, not
+// indirect muscle credits or exercises with unconfirmed equipment.
+function strideOnceGymCoverageScope(q){
+ return !!q&&!q.sharedPlan&&['arms','core','balanced'].includes(q.focus)&&
+  !strideAtHome()&&!strideJunior()&&strideAge()>=18&&d.strideGymConfirmed===true&&
+  Object.hasOwn(gyms,gymName())&&!gyms[gymName()]?.archived;
+}
+function strideOnceGymCoveragePool(pool,q){
+ return strideOnceGymCoverageScope(q)?pool.filter(k=>strideLongOnceGymKnown(k,q)):pool;
+}
+function strideOnceGymCoverageNotice(q,plan,now){
+ if(!strideOnceGymCoverageScope(q)||readinessState(now).level==='stop'||
+    !coachScreenAllows(d.coachScreen)||eventContext(d.program||{},now).stage==='event')return '';
+ const muscles=new Set(plan.filter(k=>!isTimed(k)&&strideLongOnceGymKnown(k,q)).map(muscleFor));
+ const how=q.noArm?' avec « sans appui ni charge sur les bras »':q.noJump?' avec le matériel confirmé, sans sauts ni impacts':' avec le matériel confirmé et tes réglages';
+ const next=' Tu peux choisir un objectif compatible ou vérifier le matériel, sans enlever tes restrictions.';
+ if(q.focus==='arms'){
+  const bi=muscles.has('biceps'),tri=muscles.has('triceps');
+  return bi&&tri?'':bi||tri?'Travail direct des '+(bi?'biceps':'triceps')+' seulement : aucun travail direct des '+(bi?'triceps':'biceps')+how+'.'+next:
+   'Pas de travail direct pour ton objectif « Bras »'+how+'.'+next;
+ }
+ if(q.focus==='core')return muscles.has('core')?'':'Pas de travail direct pour ton objectif « Abdos et gainage »'+how+'.'+next;
+ const upper=['chest','back','shoulders','biceps','triceps'].some(m=>muscles.has(m));
+ const lower=['quads','hamstrings','glutes','calves','adductors'].some(m=>muscles.has(m));
+ return upper&&lower?'':upper||lower?'« Corps entier » partiellement couvert : aucun travail direct du '+(upper?'bas':'haut')+' du corps'+how+'.'+next:
+  'Pas de renforcement compatible pour ton objectif « Corps entier »'+how+'.'+next;
+}
 function strideShortOnceStamp(spec){
  return JSON.stringify([spec.salleShortOnceNotice,spec.kind,spec.plan,spec.details]);
 }
@@ -847,7 +874,7 @@ function strideBuildOncePrescription(mins,q,preview=false){
  const valid=!!spec.valid&&plan.some(k=>!['strideWarm','strideCool'].includes(k))&&(!primary||spec.supplemental||plan.some(k=>!isTimed(k)));
  const duration=plan.reduce((sum,k)=>sum+(Number(details[k]?.minutes)||0),0);
  const warnings=[...(spec.warnings||[])];
- const salleShortOnceNotice=spec.supplemental||spec.reason==='safety'||spec.reason==='event_day'?'':strideShortOnceTargetNotice(q,mins,plan,Date.now());
+ const salleShortOnceNotice=spec.supplemental||spec.reason==='safety'||spec.reason==='event_day'?'':strideShortOnceTargetNotice(q,mins,plan,Date.now())||strideOnceGymCoverageNotice(q,plan,Date.now());
  if(salleShortOnceNotice)warnings.unshift(salleShortOnceNotice);
  if(stronger&&!applied)warnings.push('Effort ramené à ton rythme habituel : récupération, restrictions ou repères insuffisants.');else if(stronger)warnings.push(strideOnceEfforts[effort]+' sur les mouvements bien tolérés, sans augmentation automatique des charges.');if(q.noArm&&strideAtHome()&&valid)warnings.unshift('Avant les exercices, commence par quelques minutes de marche sans appui sur les bras.');if(q.easy&&duration<mins-5)warnings.push('Durée raccourcie pour rester sur une séance douce.');
  return strideRouteOrdered({...spec,plan,details,valid,duration,effortApplied:stronger&&!applied?'normal':effort,remaining:Math.max(0,mins-duration),warnings:valid?warnings:[...warnings,msg],...(salleShortOnceNotice?{salleShortOnceNotice}:{})},strideRouteOnceKey(q,mins),q.focus==='balanced');
@@ -4608,6 +4635,7 @@ const template=pairedWeekTemplate.includes('hip')&&pairedWeekTemplate.includes('
 let pool=resolveGymTemplate(template);
 if(p.onceKind&&strideOncePlanning){
  pool=strideShortOnceGymPool(pool,strideOncePlanning,mins,now);
+ pool=strideOnceGymCoveragePool(pool,strideOncePlanning);
  pool=strideLongOnceGymPool(pool,strideOncePlanning,mins,now,{extend:!tired&&!chooseTraining&&factor===1&&ready.factor===1&&event.stage==='none'&&!ext.hard&&!ext.muscles.size&&!hardFatigue(now)});
 }
 if(intro&&mins<30){const at=p.completed%p.frequency,order=intro.slice(0,at+1).filter(k=>k!=='recovery').length-1;const choices=[['press','dbpress','barbench'],['row','lowrow','dbrow','lat'],['leg','hack','belt']][order];const first=choices?.find(k=>safeAvailable(k)&&exercisePresent(k));if(first)pool=[first,...pool.filter(k=>k!==first)];}
@@ -4633,7 +4661,7 @@ let specificFinish=reserve&&kind==='combined'?coachCardio([],p,true,hikingSpecif
 if(warmup)add(warmup,1,0,'',Math.min(6,Math.max(3,Math.floor(mins*.1))),easy);else {let warmupMinutes=Math.min(5,Math.max(3,Math.floor(mins*.1)));remaining-=warmupMinutes;warnings.push('Avant le renforcement, prévois '+warmupMinutes+' min d’échauffement progressif sans douleur, incluses dans le budget de durée.');}
 const canComplement=mins>=70&&!strideUsesBalancedFive(p)&&!tired&&!chooseTraining&&factor===1&&!ext.hard&&!(strideProgramLayout(p)==='anchors'&&d.level==='beginner');
 const extraSource=canComplement?resolveGymTemplate(strideDurationComplements(kind)):[];
-const extraPool=p.onceKind&&strideOncePlanning?strideLongOnceGymPool(extraSource,strideOncePlanning,mins,now):extraSource;
+const extraPool=p.onceKind&&strideOncePlanning?strideOnceGymCoveragePool(strideLongOnceGymPool(extraSource,strideOncePlanning,mins,now),strideOncePlanning):extraSource;
 const qaColdVolume=!opts.forceCheck&&!opts.curlShadow&&!opts.chooseTraining&&factor===1&&!tired&&!ext.hard&&!protectRecent&&['fullA','fullB'].includes(kind)?strideQaColdFullBody(p,mins,now):'';
 const qaColdCeil=qaColdVolume?(kind==='fullA'?{press:2,row:2,leg:2,ham:2,curl:2,pal:2,calf:2}:{leg:2,shoulder:2,tri:2,pal:2,dead:2,hip:2}):null;
 const strideLowerOptions={strideOrdinaryVolume:ordinaryVolume?strideQaOrdinaryVolumeToken:null,qaColdCeil,counts,recent,factor,protectRecent,strength,chooseTraining,hikingSpecific,futurePreview:!!opts.futurePreview,eventNow:opts.eventNow,forceCheck:opts.forceCheck,forceDuration:mins,budget:remaining-reserve,maxExercises:factor<1?Math.max(1,Math.ceil(pool.length*factor)):pool.length,extraPool,optionalMax:mins>=105?3:2};
