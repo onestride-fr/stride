@@ -26,14 +26,14 @@ jobs:
           git show cb42b1218bb2e7d38639a04516f1521529276f92:ops/qa/r269-roadmap-adjust-footer/browser.py > "$P/footer.py"
           python "$RUNNER_TEMP/ops/qa/r269-parcours-session-page/apply.py" "$C/demo2/index.html"
           python "$P/compose.py" "$C" "$A/demo2/index.html" "$P/agenda.html" "$P/footer.html" 1217f27da62e42760a8a68d68a4dfc41f8fcbb18
-          git fetch --no-tags --depth=1 origin 1cb47438fd78fb2bc1c19bac12d01903fafe32f3
+          git fetch --no-tags --depth=1 origin f58ca3b6d1701a482a8bf587e84dfae3a1098351
           for n in stride-session-ui.js stride-session-ui.css sw.js; do
-            git show 1cb47438fd78fb2bc1c19bac12d01903fafe32f3:"demo2/$n" > "$C/demo2/$n"
+            git show f58ca3b6d1701a482a8bf587e84dfae3a1098351:"demo2/$n" > "$C/demo2/$n"
           done
           sed -i 's|stride-session-ui.js?v=atlas-native-5|stride-session-ui.js?v=atlas-native-6-quiet-dots|g;s|stride-session-ui.css?v=bonus-layout-7|stride-session-ui.css?v=bonus-layout-8-quiet-dots|g' "$C/demo2/index.html"
           git hash-object "$C/demo2/index.html"
           node --check "$C/demo2/stride-session-ui.js"
-          git show 1cb47438fd78fb2bc1c19bac12d01903fafe32f3:ops/qa/quiet-image-indicators/browser.py > "$P/points.py"
+          git show f58ca3b6d1701a482a8bf587e84dfae3a1098351:ops/qa/quiet-image-indicators/browser.py > "$P/points.py"
           python - "$C/demo2/index.html" <<'PY'
           import sys,pathlib,re,subprocess
           for script in re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',pathlib.Path(sys.argv[1]).read_text(),re.S):
