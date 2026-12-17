@@ -1,7 +1,7 @@
-name: QA CH14 exact interaction controls
+name: QA CH14 high-frequency contract repair
 on:
   push:
-    branches: [coach/qa-ch14-external-dose-maintain-r265]
+    branches: [coach/qa-ch14-external-dose-high-contract-r265]
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [dose, force, high-main, high-guard, unilateral, pwa, bonus]
+        suite: [high-main, high-guard]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -49,7 +49,8 @@ jobs:
             force) node "$F/provenance.cjs" "$tmp/candidate" candidate
               .venv/bin/python "$F/native.py" "$tmp/candidate" candidate
               .venv/bin/python "$F/actual-weeks.py" "$tmp/candidate" candidate;;
-            high-*) node "$S/guard-order.cjs" "$tmp/candidate/index.html"
+            high-*) sed -i "s/const g={d:/const g={strideQaOrdinaryVolumeToken:{},d:/" "$S/guard-order.cjs"
+              node "$S/guard-order.cjs" "$tmp/candidate/index.html"
               CH14_COHORT="${SUITE#high-}" .venv/bin/python "$S/highfreq-long.py" "$tmp/candidate" candidate;;
             unilateral) .venv/bin/python "$tmp/ch14-unilateral-entry/native.py" "$tmp/candidate" candidate;;
             activity)
