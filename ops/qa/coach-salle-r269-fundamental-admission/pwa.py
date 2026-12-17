@@ -66,6 +66,7 @@ with sync_playwright() as w:
    d={gym,birthDate:'1984-04-07',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,lastDuration:60,preferredFrequency:3,level,strideResistanceExperience:'familiar',strideSeriesPreference:'two',sports:'Padel',sportFrequency:1,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
    profiles={current:'synthetic',items:{synthetic:{name:'Fixture QA',data:d}}};
    gyms={[gym]:{present,absent:mixed?[]:Object.keys(E).filter(k=>/^db|^kb|^bar|^cable|^pushup|^plank/.test(k))}};
+   localStorage.setItem(gymKey,JSON.stringify(gyms));
    createProgram(8,3);show('home');save();
   }""",{'focus':focus,'mixed':mixed,'level':level})
   baseline=0
@@ -93,6 +94,7 @@ with sync_playwright() as w:
     reload_offline(p)
     assert p.evaluate("JSON.stringify({journal:d.history,program:d.program})")==persisted
     assert p.evaluate('key=>d.strideSessionOrders?.[key]||null',key)==order
+    assert p.evaluate("exercisePresent('kbdead') && safeAvailable('kbdead')"), 'fictitious venue inventory must survive reload'
     assert p.evaluate("""async key=>(await (await (await caches.open(key)).match('./index.html')).text()).includes('The separate stock barbell pilot remains untouched')""",candkey), 'cached document must be the exact candidate'
     launchState="""()=>{
      let s=coachPrescription(60,d.program),e=externalExposure(Date.now());
