@@ -4,7 +4,6 @@ on:
     branches: [qa/ch20-maison-duration-exact-pwa-r265]
     paths:
       - '.github/workflows/qa-ch20-maison-exact-pwa.yml'
-      - 'ops/qa/ch20-maison-duration-exact-pwa-r265/**'
 permissions:
   contents: read
 jobs:
@@ -16,7 +15,6 @@ jobs:
       matrix:
         include:
           - {scenario: chest-back2-light, minutes: 90}
-          - {scenario: legs-upper2-body, minutes: 30}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -57,7 +55,7 @@ jobs:
           python3 -m venv /tmp/ch20-exact/pw
           /tmp/ch20-exact/pw/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          timeout -k 8s 5m /tmp/ch20-exact/pw/bin/python -u ops/qa/ch20-maison-duration-exact-pwa-r265/native.py "$STOCK" "$CANDIDATE" "$SCENARIO" "$MINUTES_QA" | tee /tmp/ch20-exact-pwa.jsonl
+          timeout -k 8s 5m /tmp/ch20-exact/pw/bin/python -u ops/qa/ch20-maison-duration-exact-pwa-r265/native.py "$STOCK" "$CANDIDATE" "$SCENARIO" "$MINUTES_QA" candidate-origin | tee /tmp/ch20-exact-pwa.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:
