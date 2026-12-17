@@ -23,6 +23,20 @@ function strideParcoursSessionSheet(dlg,{source=null,name='',status='',state='fu
   for(const name of ['fontFamily','fontSize','fontWeight','lineHeight'])to[name]=from[name];
  }
  head.replaceChildren(back,card);
+ // Some touch browsers suppress the click after an earlier captured drag. A fresh
+ // short tap on the original back button may still close this exact sheet.
+ let backTap=null;
+ back.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'&&e.isPrimary&&e.button===0)backTap={id:e.pointerId,x:e.clientX,y:e.clientY};
+ });
+ back.addEventListener('pointercancel',()=>{backTap=null});
+ back.addEventListener('pointerup',e=>{
+  const tap=backTap;backTap=null;
+  if(!tap||tap.id!==e.pointerId||e.pointerType!=='touch'||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8||
+    !back.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
+  // Wait for the normal native click first; this is a fallback, not a second route.
+  setTimeout(()=>{if(dlg.isConnected&&dlg.open&&back.isConnected)dlg.close()},100);
+ });
  const notes=document.createElement('details');notes.className='os-sheet-notes';
  const summary=document.createElement('summary');summary.textContent='Infos sur cette séance';notes.append(summary);
  const protectedActions=[];
