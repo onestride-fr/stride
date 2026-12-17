@@ -1,0 +1,28 @@
+name: QA compact Parcours agenda
+on:
+  push:
+    branches: [qa/r269-parcours-agenda-recipe]
+permissions:
+  contents: read
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin b93d48b989678c66358ef8390cef117892bed4a2
+          git archive b93d48b989678c66358ef8390cef117892bed4a2 demo2 | tar -x -C "$RUNNER_TEMP"
+          B="$RUNNER_TEMP/demo2"
+          test "$(git hash-object "$B/index.html")" = "856f7ea7e9027494d90d7d5404d7859b8c4e3e26"
+          python ops/build-stride-demo-catalogue.py "$B"
+          cd ops/qa/agenda-r269
+          mkdir screens
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          python agenda.py "$B" 4 matrix
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r269-agenda-portraits-and-landscape
+          path: ops/qa/agenda-r269/screens
