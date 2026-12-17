@@ -1,0 +1,41 @@
+name: Coach 17 · alternating Force native Objectives · QA
+on:
+  push:
+    branches: [qa/ch17-force-alternance-renewal-r265]
+    paths:
+      - '.github/workflows/qa-ch17-force-native-objectifs.yml'
+      - 'ops/qa/ch17-force-objectifs-r265/**'
+permissions:
+  contents: read
+jobs:
+  renewal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          python3 ops/qa/ch17-cycle-reviewed-plateau-r265/stage-plateau.py /tmp/ch17-compose-q/joint/index.html
+          cp -a /tmp/ch17-compose-q/joint /tmp/ch17-force-objs
+          python3 ops/qa/ch17-force-alternance-renewal-r265/force-return.py /tmp/ch17-force-objs/index.html
+          npm install --prefix /tmp/ch17-force-renew-pw playwright@1.53.0 --ignore-scripts
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export NODE_PATH="/tmp/ch17-force-renew-pw/node_modules"
+          timeout -k 5s 100s node ops/qa/ch17-force-objectifs-r265/native.cjs /tmp/ch17-compose-q/joint 8 baseline objectifs > /tmp/ch17-force-obj-before.json
+          timeout -k 5s 100s node ops/qa/ch17-force-objectifs-r265/native.cjs /tmp/ch17-force-objs 8 candidate objectifs > /tmp/ch17-force-obj-after.json
+          node - <<'NODE'
+          const a=require('/tmp/ch17-force-obj-before.json'),b=require('/tmp/ch17-force-obj-after.json'),s=require('node:assert/strict');
+          s.deepEqual(a.realObjectives,b.realObjectives);
+          s.equal(a.realObjectives.focus,'strength');s(a.realObjectives.archiveUnchanged);
+          s.equal(a.visible.range,b.visible.range);
+          s.equal(a.visible.kg,'24');s(['','0'].includes(b.visible.kg));s(b.offline.activeUntouched);
+          console.log(JSON.stringify({before:a.visible,after:b.visible,realObjectives:a.realObjectives,offline:b.offline}));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: force-objectifs-renouveles
+          path: /tmp/ch17-force-obj-*.json
