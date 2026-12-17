@@ -30,18 +30,23 @@ worked=[]
 for x,y in zip(a,b):
  p,q=[z['actual']['plan'] for z in (x,y)]
  assert (x['slot'],x['focus'],x['mixed'])==(y['slot'],y['focus'],y['mixed'])
+ print(y['focus'],y['mixed'],y['level'],y['slot'],p,'→',q,flush=True)
  assert len(p)==len(q)
  for sample in (x,y):
   assert sample['actual']['plan']==sample['journal']['originalPlan']
   assert sample['journal']['sessionNumber']==sample['slot']
  if p!=q:
   assert y['focus']=='legs' and y['mixed'] and y['slot']==3 and y['actual']['kind']=='lowerB'
-  k=q[p.index('legext')]
-  assert k in {'kbdead','rdl'} and [x if x!='legext' else k for x in p]==q
+  added=set(q)-set(p)
+  assert len(added)==1 and set(p)-set(q)=={'legext'}, (p,q)
+  k=next(iter(added))
+  assert k in {'kbdead','rdl'} and [move for move in p if move!='legext']==[move for move in q if move!=k], (p,q)
+  assert x['actual']['doses']['legext']['sets']==y['actual']['doses'][k]['sets']
+  for common in set(p)&set(q):
+   assert x['actual']['doses'][common]==y['actual']['doses'][common], (common,x['actual']['doses'][common],y['actual']['doses'][common])
   if k=='rdl':assert y['level']=='advanced'
   assert any(z.get('k')==k and z.get('status')=='complete' and z.get('reps',0)>0 for z in y['journal']['logs'])
   worked.append((y['level'],k))
- print(y['focus'],y['mixed'],y['slot'],p,'→',q)
 assert ('regular','kbdead') in worked, worked
 print('Charnières réalisées',worked)
 print('24 clôtures natives ; réaffectation unique avec vrais sets, programme et anciennes entrées préservées')
