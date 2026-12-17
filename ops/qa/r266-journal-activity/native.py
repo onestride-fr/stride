@@ -79,7 +79,7 @@ with sync_playwright() as w:
  expect(opened(A)).to_have_count(0)
  B.reload(wait_until='domcontentloaded');nav(B,'history')
  vals=B.evaluate('externalSportEvents().map(x=>x.type).sort()')
- print('ADMISSION_MULTI_TAB',{'before':'team','after':vals,'verdict':'HOLD lost outing written in peer tab' if vals==['cycling'] else 'review'},flush=True)
+ print('MODERN_MULTI_TAB',{'before':'team','after':vals,'verdict':'HOLD lost outing written in peer tab' if vals==['cycling'] else 'review'},flush=True)
  assert vals==['cycling','team'],vals
  # Another tab writes a non-activity change. A stale save must fail visibly,
  # leave its form open, and not touch the entire stored profile.
@@ -104,16 +104,57 @@ with sync_playwright() as w:
   tab.evaluate("document.querySelector('#activitydialog button[onclick=\"saveExternalSport()\"]').click()")
  for tab in [A,B]:expect(opened(tab)).to_have_count(0)
  B.reload(wait_until='domcontentloaded');nav(B,'history')
- ids=B.evaluate('d.externalSports.map(x=>x.id)')
+ ids=B.evaluate('externalSportEvents().map(x=>x.id)')
  assert len(ids)==len(set(ids))==4
  # Storage error is never reported as a successful save.
  B.get_by_role('button',name='Ajouter une activité',exact=True).click()
  before=B.evaluate("localStorage.getItem(profileKey)")
  B.evaluate("""()=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){
-  if(k===profileKey)throw new DOMException('QA full','QuotaExceededError');return set.call(this,k,v)}}""")
+  if(k===strideActivityKey(profiles.current))throw new DOMException('QA full','QuotaExceededError');return set.call(this,k,v)}}""")
  add(B,'hiking',24)
  expect(opened(B).get_by_role('alert')).to_contain_text('Enregistrement impossible')
  assert B.evaluate("localStorage.getItem(profileKey)")==before
- assert B.evaluate('d.externalSports.length')==4
+ assert B.evaluate('externalSportEvents().length')==4
  print('ACTIVITY_GUARDS',{'uniqueActivities':len(ids),'preservesPeerChange':True,'storageFailureReported':True},flush=True)
+ bctx.close()
+ # Native legacy r266 tab is loaded first, stays open, and saves after the candidate.
+ bctx=browser.new_context(timezone_id='UTC',accept_downloads=True)
+ old=bctx.new_page()
+ old.on('dialog',lambda dialog:dialog.accept())
+ old.goto(origin+'legacy.html',wait_until='domcontentloaded')
+ prep(old,first=False)
+ old.evaluate('activityDialog()')
+ newer=bctx.new_page();newer.goto(origin,wait_until='domcontentloaded');date(newer,0)
+ newer.on('dialog',lambda dialog:dialog.accept())
+ nav(newer,'history')
+ active=newer.evaluate(snapshot)
+ newer.get_by_role('button',name='Ajouter une activité',exact=True).click()
+ add(newer,'team',28)
+ expect(opened(newer)).to_have_count(0)
+ add(old,'cycling',25)
+ old.wait_for_function("externalSportEvents().some(x=>x.type==='cycling')")
+ assert old.evaluate("typeof strideActivityKey")== 'undefined'
+ assert newer.evaluate("JSON.parse(localStorage.getItem(profileKey)).items[profiles.current].data.externalSports.map(x=>x.type)")==['cycling']
+ newer.reload(wait_until='domcontentloaded');date(newer,0);nav(newer,'history')
+ section=newer.locator('[data-stride-journal-activity]')
+ expect(section).to_contain_text('28 min')
+ expect(section).to_contain_text('25 min')
+ assert newer.evaluate(snapshot)==active
+ assert newer.evaluate('externalSportEvents().length')==2
+ with newer.expect_download() as downloaded:
+  newer.evaluate('backup()')
+ export=json.loads(Path(downloaded.value.path()).read_text())
+ assert sorted(x['type'] for x in export['data']['externalSports'])==['cycling','team']
+ # Delete the new entry through its real button, then save again from the unchanged old tab.
+ newer.evaluate('activityDialog()')
+ eid=newer.evaluate("externalSportEvents().find(x=>x.type==='team').id")
+ opened(newer).locator(f'button[onclick="removeExternalSport({eid})"]').click()
+ newer.wait_for_function("!externalSportEvents().some(x=>x.type==='team')")
+ old.clock.set_fixed_time(t0+timedelta(minutes=5))
+ add(old,'hiking',22)
+ old.wait_for_function("externalSportEvents().some(x=>x.type==='hiking')")
+ newer.reload(wait_until='domcontentloaded');date(newer,0);nav(newer,'history')
+ assert newer.evaluate('externalSportEvents().map(x=>x.type).sort()')==['cycling','hiking']
+ assert newer.evaluate(snapshot)==active
+ print('LEGACY_UPDATE_ACTIVITY',{'legacyCode':True,'bothSurvive':True,'localExportIncludesBoth':True,'deletionSurvivesLegacyWrite':True,'snapshotUnchanged':True},flush=True)
  browser.close()

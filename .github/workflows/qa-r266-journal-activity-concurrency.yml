@@ -18,6 +18,7 @@ jobs:
             ops/qa/r266-journal-activity
       - run: |
           set -euo pipefail
+          cp demo2/index.html demo2/legacy.html
           python ops/qa/r266-journal-activity/stage.py demo2/index.html
           python ops/qa/r266-journal-activity/fix.py demo2/index.html
           sha256sum demo2/index.html demo2/sw.js

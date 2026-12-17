@@ -8,6 +8,39 @@ def replace(old,new):
  assert raw.count(old)==1,old
  raw=raw.replace(old,new)
 
+replace("function externalSportEvents(now=Date.now()){return (Array.isArray(d.externalSports)?d.externalSports:[]).filter(x=>validExternalSport(x,now))}",
+'''function strideActivityKey(id){return profileKey+':activity-v1:'+encodeURIComponent(id)}
+function strideActivityLedger(id,data){
+ const epoch=data.strideActivityEpoch??null;
+ const dataText=localStorage.getItem(strideActivityKey(id));
+ if(!dataText)return {epoch,adds:[],removed:[]};
+ const raw=JSON.parse(dataText);
+ if(raw?.epoch!==epoch)return {epoch,adds:[],removed:[]};
+ if(!Array.isArray(raw.adds)||!Array.isArray(raw.removed))throw Error('Journal local invalide');
+ return raw;
+}
+function strideActivityMerged(data,ledger){
+ const out=new Map();
+ for(const x of [...(Array.isArray(data.externalSports)?data.externalSports:[]),...ledger.adds])if(x&&Number.isSafeInteger(x.id))out.set(x.id,x);
+ for(const id of ledger.removed)out.delete(id);
+ return [...out.values()];
+}
+function strideActivityView(id,data){
+ const stored=JSON.parse(localStorage.getItem(profileKey))?.items?.[id]?.data;
+ if(!stored)return Array.isArray(data.externalSports)?data.externalSports:[];
+ if((stored.strideActivityEpoch??null)!==(data.strideActivityEpoch??null))return [];
+ return strideActivityMerged(stored,strideActivityLedger(id,stored));
+}
+function externalSportEvents(now=Date.now()){
+ const current=profiles.current;
+ // Coach simulations substitute d temporarily. They must not inherit the actual journal.
+ let source=Array.isArray(d.externalSports)?d.externalSports:[];
+ if(current&&profiles.items[current]?.data===d){try{source=strideActivityView(current,d)}catch{}}
+ return source.filter(x=>validExternalSport(x,now));
+}
+function strideActivityBackupData(id,data){
+ return {...data,externalSports:strideActivityView(id,data)};
+}''')
 i=raw.index('function saveExternalSport(){')
 j=raw.index('\n',i)
 replace(raw[i:j],'''function strideExternalSportStatus(dlg,message){
@@ -36,14 +69,15 @@ async function saveExternalSport(){
    if(strideActivityProfileShape(latest,id)!==strideActivityProfileShape(memory,id))return 'conflict';
    const latestData=latest.items[id].data;
    if(latestData.externalSports!=null&&!Array.isArray(latestData.externalSports))return 'conflict';
-   const events=latestData.externalSports??[];
-   // Keep the existing numeric identifier contract even when two submissions share a clock tick.
-   while(events.some(entry=>entry?.id===x.id))x.id++;
-   const next=[...events,x];
-   latestData.externalSports=next;
+   const ledger=strideActivityLedger(id,latestData);
+   const idParts=crypto.getRandomValues(new Uint32Array(2));
+   x.id=4503599627370496+(idParts[0]&1048575)*4294967296+idParts[1];
+   const used=new Set([...strideActivityMerged(latestData,ledger).map(row=>row.id),...ledger.removed]);
+   if(used.has(x.id))return 'conflict';
    if(localStorage.getItem(profileKey)!==previousRaw)return 'conflict';
-   localStorage.setItem(profileKey,JSON.stringify(latest));
-   target.externalSports=next;
+   // This is the single durable commit. Legacy open tabs only write profileKey, never this key.
+   ledger.adds.push(x);
+   localStorage.setItem(strideActivityKey(id),JSON.stringify(ledger));
    return 'saved';
   });
   if(result==='cancel')return false;
@@ -59,6 +93,44 @@ async function saveExternalSport(){
  if(dlg.isConnected&&dlg.open&&d===target)activityDialog();
  return true;
 }''')
+i=raw.index('function removeExternalSport(id){')
+j=raw.index('\n',i)
+replace(raw[i:j],'''async function removeExternalSport(activityId){
+ const dlg=document.getElementById('activitydialog'),id=profiles.current,target=d;
+ if(!dlg?.open||dlg.dataset.saving||!confirm('Supprimer cette activité ?'))return;
+ if(!navigator.locks){strideExternalSportStatus(dlg,'Mets ton navigateur à jour pour supprimer cette activité.');return}
+ dlg.dataset.saving='1';
+ try{
+  const applied=await navigator.locks.request(profileKey+':external-activity',()=>{
+   if(!dlg.isConnected||!dlg.open||profiles.current!==id||d!==target)return false;
+   const before=localStorage.getItem(profileKey),latest=JSON.parse(before);
+   const stored=latest?.items?.[id]?.data;
+   if(latest?.current!==id||!stored||(stored.strideActivityEpoch??null)!==(target.strideActivityEpoch??null))return false;
+   const ledger=strideActivityLedger(id,stored);
+   if(!strideActivityMerged(stored,ledger).some(row=>row.id===activityId))return false;
+   const removedFromLedger=ledger.adds.some(row=>row.id===activityId);
+   if(removedFromLedger)ledger.adds=ledger.adds.filter(row=>row.id!==activityId);
+   else ledger.removed=[...new Set([...ledger.removed,activityId])];
+   if(localStorage.getItem(profileKey)!==before)return false;
+   localStorage.setItem(strideActivityKey(id),JSON.stringify(ledger));
+   return true;
+  });
+  if(!applied){strideExternalSportStatus(dlg,'Cette activité n’a pas été supprimée. Actualise la page puis réessaie.');return}
+ }catch{strideExternalSportStatus(dlg,'Suppression impossible. Cette activité est conservée.');return}
+ finally{delete dlg.dataset.saving}
+ try{window.StrideBackupPilot?.queue();window.StrideGooglePilot?.queue()}catch{}
+ if(dlg.isConnected&&dlg.open&&d===target)activityDialog();
+}''')
+replace("function backup(){strideDownloadBackup({kind:strideStorageKey,data:d},'profil')}",
+        "function backup(){strideDownloadBackup({kind:strideStorageKey,data:strideActivityBackupData(profiles.current,d)},'profil')}")
+replace("const items=entries.map(([id,p])=>({id,name:p.name,avatar:p.avatar,data:p.data}));",
+        "const items=entries.map(([id,p])=>({id,name:p.name,avatar:p.avatar,data:strideActivityBackupData(id,p.data)}));")
+replace("const next={...profiles,items:{...profiles.items,[atStart]:{...profiles.items[atStart],data}}};",
+        "data.strideActivityEpoch=crypto.randomUUID();\n   const next={...profiles,items:{...profiles.items,[atStart]:{...profiles.items[atStart],data}}};")
+replace("profiles=next;d=next.items[atStart].data;render();",
+        "profiles=next;d=next.items[atStart].data;localStorage.removeItem(strideActivityKey(atStart));render();")
+replace(" window.StrideGooglePilot?.forgetDeviceProfile(id);",
+        " localStorage.removeItem(strideActivityKey(id));\n window.StrideGooglePilot?.forgetDeviceProfile(id);")
 replace(''' add.onclick=()=>{
   if(!dlg.isConnected||!dlg.open||page!=='history'||profiles.current!==profile)return;
   const before=externalSportEvents().length;
