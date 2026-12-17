@@ -30,10 +30,12 @@ function strideJournalActivity(trigger){
   const before=externalSportEvents().length;
   saveExternalSport();
   if(externalSportEvents().length!==before+1)return;
-  document.getElementById('activitydialog')?.remove();
+  const refreshed=document.getElementById('activitydialog');
+  refreshed?.close();
+  refreshed?.remove();
   const section=document.querySelector('[data-stride-journal-activity]');
   section.outerHTML=strideJournalExternalMarkup();
-  document.querySelector('[data-stride-journal-activity] button').focus();
+  requestAnimationFrame(()=>document.querySelector('[data-stride-journal-activity] button')?.focus());
  };
 }
 function strideJourneyExternalSummary(){''')
