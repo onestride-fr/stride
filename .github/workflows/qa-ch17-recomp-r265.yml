@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qa-ch17-recomp-r265.yml'
       - 'ops/qa/ch17-recomposition-r265/**'
+      - 'ops/qa/ch17-composition-only/recomposition.py'
 permissions:
   contents: read
 jobs:
@@ -15,11 +16,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {weeks: 8, focus: fat, secondary: chest, level: regular, station: press, experience: familiar, expected: 'no'}
+          - {weeks: 8, focus: fat, secondary: chest, level: regular, station: press, experience: familiar, expected: 'no', candidate: 'yes'}
           - {weeks: 12, focus: fat, secondary: glutes, level: advanced, station: hip, experience: familiar, expected: 'no'}
           - {weeks: 8, focus: fat, secondary: '', level: regular, station: press, experience: familiar, expected: 'no'}
-          - {weeks: 12, focus: glutes, secondary: fat, level: advanced, station: hip, experience: familiar, expected: 'yes'}
-          - {weeks: 8, focus: fat, secondary: chest, level: regular, station: press, experience: new, expected: 'no'}
+          - {weeks: 12, focus: glutes, secondary: fat, level: advanced, station: hip, experience: familiar, expected: 'yes', candidate: 'yes'}
+          - {weeks: 8, focus: fat, secondary: chest, level: regular, station: press, experience: new, expected: 'no', candidate: 'no'}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -36,6 +37,7 @@ jobs:
           SECONDARY: ${{ matrix.secondary }}
           EXPERIENCE: ${{ matrix.experience }}
           EXPECT_ADVICE: ${{ matrix.expected }}
+          CANDIDATE_ADVICE: ${{ matrix.candidate }}
         run: |
           set -o pipefail
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
@@ -43,6 +45,20 @@ jobs:
           bash ops/qa/ch17-adaptive-cycle-r265/stage.sh
           bench=ops/qa/ch17-recomposition-r265/native.cjs
           timeout -k 5s 110s node "$bench" /tmp/ch17-unified/final/demo2 "$WEEKS" baseline "$FOCUS" "$LEVEL" "$STATION" | tee /tmp/ch17-recomp-baseline.json
+          cp -a /tmp/ch17-unified/final/demo2 /tmp/ch17-recomp-candidate
+          python3 ops/qa/ch17-composition-only/recomposition.py /tmp/ch17-recomp-candidate/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/ch17-recomp-candidate/tests/$s.cjs"; done
+          EXPECT_ADVICE="$CANDIDATE_ADVICE" timeout -k 5s 110s node "$bench" /tmp/ch17-recomp-candidate "$WEEKS" candidate "$FOCUS" "$LEVEL" "$STATION" --offline | tee /tmp/ch17-recomp-candidate.json
+          node - <<'NODE'
+          const a=require('/tmp/ch17-recomp-baseline.json'),b=require('/tmp/ch17-recomp-candidate.json'), s=require('node:assert/strict');
+          s.deepEqual(a.out.map(x=>[x.name,x.plan,x.doseProjection]),b.out.map(x=>[x.name,x.plan,x.doseProjection]));
+          s.deepEqual(a.launched,b.launched);
+          const newCue=b.out.filter((x,i)=>x.target?.action==='reps_advisory'&&a.out[i].target?.action!=='reps_advisory').map(x=>x.name);
+          const expected=process.env.EXPECT_ADVICE!==process.env.CANDIDATE_ADVICE?['gain','fresh-cycle']:[];
+          s.deepEqual(newCue,expected);
+          s(b.offline.active&&b.offline.worker&&b.offline.refusedAfterCut>0);
+          console.log(JSON.stringify({profile:[b.focus,b.level,b.station],scenarios:a.out.length,newCue,unchangedPlans:true,launched:b.launched,offline:b.offline}));
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
