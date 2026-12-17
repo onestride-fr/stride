@@ -12,9 +12,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 4
       - name: Prove only Lab product paths changed
         run: |
-          git fetch --no-tags --depth=2 origin 72fb6dfa3797c83f0e7f25c7d99a989c1b496ccd
           diffpaths="$(git diff --name-only 72fb6dfa3797c83f0e7f25c7d99a989c1b496ccd 4f3c6dc5885891b9d0b93ec0e42722d994b65363)"
           test "$(printf '%s\n' "$diffpaths" | wc -l)" -eq 8
           test -z "$(printf '%s\n' "$diffpaths" | grep -v '^animation-lab/' || true)"
