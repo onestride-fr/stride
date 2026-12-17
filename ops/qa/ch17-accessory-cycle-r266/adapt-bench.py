@@ -41,13 +41,14 @@ s=s[:start]+"""  if positive and not negatives_done:
     const doseChange=exclude((_,x)=>{x.originalPrescription[k].rest+=30});
     const place=exclude((_,x)=>{x.gym='Autre poste fictif';});
     const repeat=exclude((_,x)=>{for(const row of x.logs){if(row.k===k)row.reps=first.logs.find(z=>z.k===k&&z.setNumber===row.setNumber).reps}});
-    return {positive,stopped,partial,bonus,doseChange,place,repeat,first:first.end,latest:latest.end,now};
+    const stale=strideCycleTargetForRow(p,{...dose,k},now+18*86400000)?.action||'none';
+    return {positive,stopped,partial,bonus,doseChange,place,repeat,stale,first:first.end,latest:latest.end,now};
    }''',key)
-   assert proof['positive']['action']=='reps_advisory' and all(proof[k]!='reps_advisory' for k in ('partial','bonus','doseChange','place','repeat')),proof
+   assert proof['positive']['action']=='reps_advisory' and all(proof[k]!='reps_advisory' for k in ('partial','bonus','doseChange','place','repeat','stale')),proof
    if proof['now']>proof['latest']+120000:assert proof['stopped']!='reps_advisory',proof
    print(json.dumps({'target_controls':proof,'key':key}),flush=True)
    negatives_done=True
 """+s[end:]
-one(" if expect_advice: assert any(counts) and negatives_done and fatigue_at is not None,('no native gain',key,counts,trajectory)"," if expect_advice: assert all(counts) and negatives_done,('no native gain',key,counts,trajectory)")
+one(" if expect_advice: assert any(counts) and negatives_done and fatigue_at is not None,('no native gain',key,counts,trajectory)"," if expect_advice: assert ((all(counts) if key=='hack' else counts[0]>0 and counts[1]==0) and negatives_done),('native gain/hold mismatch',key,counts,trajectory)")
 one(" if candidate:assert native_rebound,('missing true rebound after two post-fatigue workouts',key,counts,trajectory)","")
 p.write_text(s)
