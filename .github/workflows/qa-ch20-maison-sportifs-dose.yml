@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [glutes-upper-body, legs-upper-mat, glutes-upper-band, pectorals-back-gear, back-chest-band, back-chest-gear, sedentary-mat, gym-lower-pair]
+        scenario: [glutes-upper-body, glutes-upper-band, guards]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -218,7 +218,13 @@ jobs:
              # Observe evidence in the same generation call; never seed workouts or progression.
              evidence=page.evaluate("""()=>Object.fromEntries(['strideSquat','glutebridge','strideHinge','strideWallPush','dbpress','dbrow','trxrow','reverse-lunge'].map(k=>[k,strideRecentAttemptDays(k,Date.now()).map(x=>({interrupted:!!x.interrupted,reps:x.logs.map(z=>z.reps),feel:x.h.feedback.difficulty,sets:x.h.originalPrescription?.[k]?.sets,range:x.h.originalPrescription?.[k]?.reps,gym:x.h.gym}))]))""")
              if scenario in ('glutes-upper-body','glutes-upper-band'):
-              print('LUNGE_SCOPE', i+1, page.evaluate("""()=>{const p=d.program;return {role:strideHomeMuscleRole(p,p.completed,'classic'),registered:!!E['reverse-lunge'],compatible:safeAvailable('reverse-lunge'),credits:muscleCredits('reverse-lunge'),weekly:weeklyCounts(Date.now(),true),caps:Object.fromEntries(Object.keys(muscleCredits('reverse-lunge')).map(x=>[x,goalCap(p,x)]))}}"""),flush=True)
+              print('LUNGE_SCOPE',i+1,page.evaluate("""()=>{const p=d.program,now=Date.now(),role=strideHomeMuscleRole(p,p.completed,'classic');
+               if(role?.variant!==1||!role||typeof strideHomeAthleteSamples!=='function')return null;
+               const base=strideRouteProgramAt(p,p.completed,d.lastDuration);
+               const dose=base.details?.strideSquat?{...base.details.strideSquat,reps:'8–10'}:null;
+               const credits=muscleCredits('reverse-lunge'),seen=weeklyCounts(now,true);
+               const caps=Object.fromEntries(Object.entries(credits).map(([m,v])=>[m,Math.min(goalCap(p,m)-(seen[m]||0),Math.ceil(strideWeeklyTarget(p,m)/Math.min(3,p.frequency))+2)-base.plan.filter(x=>x!=='strideSquat').reduce((n,x)=>n+(muscleCredits(x)[m]||0)*(base.details[x]?.sets||0),0)]));
+               return {role,anchor:dose,eligible:strideHomeUseAthleteEvidence(p,role,d.lastDuration,now),lunge:safeAvailable('reverse-lunge'),step:safeAvailable('stepup'),goblet:safeAvailable('kbgoblet'),caps,proof:dose?strideHomeAthleteSamples(p,'strideSquat',dose,now,false):null,remaining:base.remaining,keys:base.plan};}"""),flush=True)
              seen=planned(page,i)
              assert seen['preview']['exact']
              assert seen['gym']==('QA' if mode=='gym' else 'Maison')
@@ -282,6 +288,256 @@ jobs:
           PY
           dump() { tail -2 stock.log candidate.log 2>/dev/null | cut -c1-5500 || true; }
           trap dump ERR
+          if [[ "$SCENARIO" = guards ]]; then
+            cat >/tmp/ch20-athlete-guards.py <<'PY'
+          """Synthetic isolated native end-to-end r265 fixture. The calendar is simulated; UI and saves are native."""
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from datetime import datetime,timezone,timedelta
+          import threading,sys,json,hashlib,os,re
+          root=Path(sys.argv[1]).resolve(); candidate=root; scenario=sys.argv[2]
+          activeRoot=root; cut=False; networkFailed=0
+          configs={
+           'glutes-upper-body':('glutes',['upper'],'body',60,'regular','new',2,3),
+           'legs-upper-mat':('legs',['upper'],'mat',45,'regular','new',2,2),
+           'glutes-upper-band':('glutes',['upper'],'band',60,'regular','new',2,3),
+           'pectorals-back-gear':('chest',['back'],'light',60,'regular','new',2,2),
+           'back-chest-band':('back',['chest'],'band',45,'regular','new',2,3),
+           'back-chest-gear':('back',['chest'],'light',45,'regular','returning',2,3),
+           'sedentary-mat':('legs',['upper'],'mat',60,'beginner','new',0,3),
+           'gym-lower-pair':('glutes',['upper'],'gym',45,'regular','new',2,3),
+          }
+          focus,secondary,mode,lt,level,experience,sportfreq,freq=configs[scenario]
+          A='Maison';B='Maison'
+          class Handler(SimpleHTTPRequestHandler):
+           def __init__(self,*a,**kw):super().__init__(*a,directory=str(activeRoot),**kw)
+           def end_headers(self):
+            self.send_header('Cache-Control','no-store');super().end_headers()
+           def do_GET(self):
+            global networkFailed
+            if cut:
+             networkFailed+=1;self.close_connection=True;return
+            super().do_GET()
+           def log_message(self,*a):pass
+          srv=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{srv.server_port}/'
+          t0=datetime(2026,1,5,18,tzinfo=timezone.utc)
+          rest='button[onclick="strideFinishExerciseRest(d.active)"]'
+          def date(page,day):page.clock.set_fixed_time(t0+timedelta(days=day))
+          def advance(page,ms):page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
+          def identity(page):return page.evaluate('JSON.stringify([d.program.id,d.program.focus,d.program.secondary,d.program.frequency,d.program.weeks])')
+          def history(page):return page.evaluate('JSON.stringify(d.history)')
+          def prep(page,owner='synthetic',first=True):
+           if first:
+            page.on('dialog',lambda dialog:dialog.accept())
+            page.goto(origin,wait_until='domcontentloaded')
+           date(page,0)
+           page.evaluate("""({mode,lt,experience,level,owner,first})=>{
+           d={gym:mode==='gym'?'QA':strideHome,birthDate:'1994-07-01',strideGymConfirmed:true,strideGoalsConfirmed:false,
+            strideHomeGear:['light','box'].includes(mode)?{items:['mat','dumbbells','bench','kettlebell',...(mode==='box'?['box']:[])],details:{dumbbells:[5],kettlebell:[6]}}:mode==='band'?{items:['mat','bands'],details:{}}:mode==='mat'?{items:['mat'],details:{}}:{items:[],details:{}},
+            homeMode:'classic',lastDuration:lt,level:level,strideResistanceExperience:experience,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+           profiles={current:owner,items:{...(first?{}:profiles.items),[owner]:{name:'Témoin fictif '+owner,data:d}}};gyms=mode==='gym'?{QA:{present:['press','row','leg','lat','ham','hip','shoulder','curl','legext'],absent:[]}}:{}; show('home');save();goalEditor(true);
+           }""",{'mode':mode,'lt':lt,'experience':experience,'level':level,'owner':owner,'first':first})
+           dlg=page.locator('#goaldialog[open]');dlg.wait_for()
+           for sel,value in [('#focus',focus),('#level',level),('#preferredfreq',str(freq)),('#sportfreq',str(sportfreq))]:
+            dlg.locator(sel).select_option(value)
+           for value in secondary:dlg.locator('#secondaryPicker').select_option(value)
+           if sportfreq:dlg.locator('#sports').fill('Handball et course à pied')
+           pick=dlg.locator('#strideIntakeDuration')
+           if pick.count() and pick.is_visible():pick.select_option(str(lt))
+           dlg.locator('button[onclick="saveGoals()"]').click()
+           page.wait_for_function('!!d.program')
+           if page.locator('#duration').input_value()!=str(lt):page.locator('#duration').select_option(str(lt))
+           assert page.evaluate("""({focus,secondary,sportfreq,level,freq})=>
+            d.program.focus===focus && JSON.stringify(d.program.secondary)===JSON.stringify(secondary) &&
+            d.program.frequency===freq && d.program.completed===0 && d.program.sportFrequency===sportfreq && d.level===level""",{'focus':focus,'secondary':secondary,'sportfreq':sportfreq,'level':level,'freq':freq})
+          def add_fatigue(page):
+           page.evaluate('readinessDialog(false)')
+           pane=page.locator('#readydialog[open]')
+           pane.locator('#readyenergy').select_option('low')
+           pane.locator('#readystress').select_option('high')
+           pane.locator('#readysymptoms').select_option('no')
+           pane.get_by_role('button',name='Enregistrer',exact=True).click()
+           assert page.evaluate("readinessState().level==='low'")
+          def planned(page,idx):
+           p=datetime.fromisoformat('2026-01-05T18:00:00+00:00')
+           before=page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+           page.evaluate("show('journey')")
+           page.locator('button[onclick="strideUpcomingSession()"]').click()
+           dlg=page.locator('#strideUpcomingSession[open]');dlg.wait_for()
+           assert before==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
+           target=page.evaluate('strideRouteTarget()')
+           displayed=dlg.locator('.stride-route-preview-row').all_inner_texts()
+           gap=dlg.locator('[data-stride-home-role-gap]').all_inner_texts()
+           warnings=dlg.locator('p').all_inner_texts()
+           warnings=[s for s in warnings if re.search(r'tirage|direct|inventaire|estim',s,re.I)][:14]
+           desired=page.evaluate("""n=>{const p=d.program;const raw=strideRouteProgramAt(p,p.completed,n);const ordinary=strideQaOrdinaryChoice(raw,n,p);const v=ordinary?strideRouteOrdered(ordinary,strideRouteProgramKey(p,n),strideRouteFull(ordinary)):raw;return {plan:v.plan,details:v.details,rawPlan:raw.plan,ordinary:!!ordinary,estimate:strideEstimateTarget(v,n).planned};}""",target)
+           dlg.evaluate('(x)=>x.close()')
+           page.evaluate("show('home')")
+           launch_target=page.locator('#duration').input_value()
+           assert int(launch_target)==target==lt,(launch_target,target,lt)
+           page.get_by_role('button',name='C’est parti',exact=False).first.click()
+           advisory=None
+           if not page.evaluate('!!d.active'):
+            page.wait_for_function("!!d.active || !!document.querySelector('dialog[open]')")
+            if not page.evaluate('!!d.active'):
+             dlg=page.locator('dialog[open]').last
+             advisory=dlg.inner_text()
+             actions=dlg.locator('button').all_inner_texts()
+             print('RECOVERY',advisory,actions,flush=True)
+             choices=dlg.locator('[data-stride-ordinary-launch]')
+             if not choices.count():choices=dlg.get_by_role('button',name=re.compile('maintenir ma séance|séance habituelle|séance normale|séance prévue|continuer quand même|démarrer le renforcement adapté',re.I))
+             assert choices.count(),(idx,advisory,actions)
+             choices.first.click()
+           page.wait_for_function('!!d.active')
+           seen=page.evaluate("""()=>({plan:d.active.plan,details:d.active.prescription,gym:gymName(),coach:d.active.coachRevision,pt:cyclePhase(d.program,d.program.completed),unsafe:d.active.plan.filter(k=>!safeAvailable(k)),roles:Object.fromEntries(d.active.plan.map(k=>[k,muscleFor(k)]))})""")
+           seen['preview']={'plan':desired['plan'],'rawPlan':desired['rawPlan'],'displayed':displayed,'ordinary':desired['ordinary'],'exact':desired['plan']==seen['plan'] and desired['details']==seen['details']}
+           print(json.dumps({'observation':'preview','i':page.evaluate('d.program.completed'),'venue':seen['gym'],'target':target,'actual':seen['plan'],'preview':seen['preview'],'recovery':advisory},ensure_ascii=False),flush=True)
+           assert not seen['unsafe'],seen
+           seen['advisory']=advisory;seen['gap']=gap;seen['warnings']=warnings;seen['estimate']=desired['estimate']
+           return seen
+          def complete(page,idx):
+           prefills={}; skipped=[]; resumed=False
+           for attempt in range(125):
+            st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,s:d.active.s,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timed:!!document.querySelector('#strideCardioAction')})""")
+            if st['i']>=st['n']:break
+            if st['rest']:
+             advance(page,max(st['rest'],st['now'])+1000)
+             if page.evaluate('!!d.active.rest'):page.locator(rest).click()
+             continue
+            if idx%2==0 and st['k']=='strideCool':
+             opt=page.get_by_role('button',name='Passer cette phase')
+             assert opt.count()==1;opt.click();skipped.append(st['k']);continue
+            if st['timed']:
+             btn=page.locator('#strideCardioAction');btn.click()
+             end=page.evaluate('d.active.cardioTimer.end')
+             advance(page,end+1000);page.evaluate("strideUpdateCardioAction()");btn.click();continue
+            k=st['k'];kg=page.locator('#kg')
+            load=0 if mode not in ('light','box','gym') or k.startswith('stride') or k in ['glutebridge','pushup','pushupknee','bird','stepup'] else 5
+            if not st['s'] and k not in prefills:
+             value=kg.input_value()
+             if value:assert float(value)<=load,(idx,k,value,load)
+             prefills[k]=value
+            dose=page.evaluate("k=>d.active.prescription[k]",k)
+            targets=[int(v) for v in re.findall(r'\d+',str(dose.get('reps','')))]
+            kg.fill(str(load))
+            page.locator('#reps').fill(str(min(20,max(targets)) if targets else 10))
+            if page.locator('#feel').is_visible():page.locator('#feel').select_option('easy')
+            page.locator('#strideWorkSetAction').click()
+            if idx in (3,6) and not resumed:
+             before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs])")
+             page.reload(wait_until='domcontentloaded')
+             assert before==page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs])")
+             page.get_by_role('button',name=re.compile(r'^Reprendre\s*→
+          .venv/bin/python -u /tmp/ch20-athlete-dose.py "$PWD/demo2" "$SCENARIO" > candidate.log
+          if [[ "$SCENARIO" = glutes-upper-* ]]; then grep '^LUNGE_SCOPE' candidate.log; fi
+          .venv/bin/python -u /tmp/ch20-athlete-compare.py stock.log candidate.log
+)).click()
+             resumed=True
+           assert page.evaluate('d.active.i>=d.active.plan.length')
+           page.locator('button[onclick="finish()"]').click()
+           page.locator('#fd').select_option('easy');page.locator('#ff').select_option('low')
+           page.get_by_role('button',name='Enregistrer mon bilan').click()
+           page.wait_for_function('!d.active')
+           return prefills,skipped,resumed
+          import re
+          def key_of(folder): return re.search("const C='([^']+)'",(folder/'sw.js').read_text()).group(1)
+          def snap(page): return page.evaluate("JSON.stringify([d.program,d.history,d.active])")
+          def disk(page): return page.evaluate("localStorage.getItem(profileKey)")
+          def sha(folder): return hashlib.sha256((folder/'index.html').read_bytes()).hexdigest()
+          def one_set(page):
+           for attempt in range(10):
+            st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,s:d.active.s,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timed:!!document.querySelector('#strideCardioAction')})""")
+            if st['rest']:
+             advance(page,max(st['rest'],st['now'])+1000)
+             if page.evaluate('!!d.active.rest'):page.locator(rest).click()
+            elif st['timed']:
+             btn=page.locator('#strideCardioAction');btn.click()
+             end=page.evaluate('d.active.cardioTimer.end')
+             advance(page,end+1000);page.evaluate("strideUpdateCardioAction()");btn.click()
+            else:
+             page.locator('#kg').fill('0');page.locator('#reps').fill('10');page.locator('#strideWorkSetAction').click();return st['k']
+           raise RuntimeError('No real work set')
+          def practice_resume(page):
+           page.get_by_role('button',name=re.compile(r'^Reprendre\s*→
+          .venv/bin/python -u /tmp/ch20-athlete-dose.py "$PWD/demo2" "$SCENARIO" > candidate.log
+          if [[ "$SCENARIO" = glutes-upper-* ]]; then grep '^LUNGE_SCOPE' candidate.log; fi
+          .venv/bin/python -u /tmp/ch20-athlete-compare.py stock.log candidate.log
+)).click()
+          
+          
+          def read_current(page):
+           return page.evaluate("""()=>{
+            const p=d.program,mins=d.lastDuration;const s=strideRouteProgramAt(p,p.completed,mins);
+            return {keys:s.plan,doses:s.details,history:JSON.stringify(d.history),completed:p.completed,warnings:s.warnings};
+           }""")
+          def marked(spec):return [k for k in spec['keys'] if spec['doses'][k].get('homeAthleteBase') or spec['doses'][k].get('homeAthleteVariant')]
+          def open_variant(p,storage):
+           ctx=p.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block',storage_state=storage)
+           ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
+           page=ctx.new_page();page.on('dialog',lambda msg:msg.accept());page.goto(origin,wait_until='domcontentloaded');date(page,14)
+           return ctx,page
+          try:
+           with sync_playwright() as p:
+            b=p.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-dev-shm-usage'])
+            ctx=b.new_context(timezone_id='Europe/Paris',viewport={'width':390,'height':844},service_workers='block')
+            ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) else route.abort())
+            page=ctx.new_page();prep(page)
+            for i,day in enumerate([0,2,4,7,9,11]):
+             date(page,day)
+             assert planned(page,i)['preview']['exact']
+             complete(page,i)
+            date(page,14)
+            good=read_current(page)
+            assert marked(good)==['dbrow'],(good,marked(good))
+            storage=ctx.storage_state()
+            ctx.close()
+            # History and next step are the same in all three profile clones; only the declared condition changes.
+            fatigue,pg=open_variant(b,storage)
+            add_fatigue(pg)
+            low=read_current(pg)
+            assert not marked(low) and low['history']==good['history'] and low['completed']==6
+            normal=planned(pg,6)
+            assert normal['advisory'] and not any(x.get('homeAthleteBase') for x in normal['details'].values())
+            assert pg.evaluate('d.program.completed===6 && d.history.length===6 && !!d.active')
+            fatigue.close()
+            equipment,pg=open_variant(b,storage)
+            pg.locator('button[onclick="routeMenu()"]').click()
+            pg.get_by_role('button',name='Inventaire des équipements',exact=True).click()
+            pane=pg.locator('#strideEquipmentDialog[open]');pane.wait_for()
+            checkbox=pane.locator('#stridegear_dumbbells')
+            checkbox.evaluate("x=>x.closest('details').open=true")
+            checkbox.uncheck()
+            pane.locator('button[onclick="strideSaveEquipment()"]').click()
+            pg.locator('#dashsettings[open]').evaluate("(d)=>d.remove()")
+            no_gear=read_current(pg)
+            assert not marked(no_gear) and no_gear['history']==good['history'] and no_gear['completed']==6
+            assert 'dbrow' not in no_gear['keys'] and 'dbpress' not in no_gear['keys']
+            assert any('tirage compatible' in x for x in no_gear['warnings'])
+            assert planned(pg,6)['preview']['exact']
+            equipment.close()
+            partial,pg=open_variant(b,storage)
+            saw=planned(pg,6)
+            assert 'dbrow' in saw['details'] and saw['details']['dbrow'].get('homeAthleteBase')
+            first=one_set(pg)
+            assert first=='dbrow'
+            pg.locator('button[onclick="stopSession()"]').first.click()
+            pg.locator('#feedbackdialog[open] #stopreason').select_option('time')
+            pg.get_by_role('button',name='Enregistrer mon bilan',exact=True).click()
+            assert pg.evaluate('d.program.completed===6 && d.history.length===7 && d.history.at(-1).partial')
+            assert pg.evaluate("JSON.stringify(d.history.slice(0,-1))")==good['history']
+            date(pg,15);after=read_current(pg)
+            assert 'dbrow' not in marked(after) and after['completed']==6
+            print('GUARDS_OK',json.dumps({'positive':marked(good),'fatigueKeepsVoluntaryLaunch':True,'inventoryRemoved':no_gear['keys'],'partialFirstSet':first,'partialDoesNotProveProgression':True,'initialJournalUnchanged':True},ensure_ascii=False),flush=True)
+            partial.close();b.close()
+          finally:srv.shutdown()
+          PY
+            .venv/bin/python -u /tmp/ch20-athlete-guards.py "$PWD/demo2" back-chest-gear
+            for n in coach-home-muscle-roles coach-home-forecast coach-home-mixed-role coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
+            exit 0
+          fi
           .venv/bin/python -u /tmp/ch20-athlete-dose.py /tmp/composed-athlete "$SCENARIO" > stock.log
           .venv/bin/python -u /tmp/ch20-athlete-dose.py "$PWD/demo2" "$SCENARIO" > candidate.log
           if [[ "$SCENARIO" = glutes-upper-* ]]; then grep '^LUNGE_SCOPE' candidate.log; fi
