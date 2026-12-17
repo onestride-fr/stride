@@ -1,0 +1,29 @@
+name: CH13 — spécialisation sportive secondaire Salle
+on:
+  push:
+    branches: [coach/salle-ch13-r265-sport-secondaire]
+permissions: {}
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        profiles: ['hike3 hike4 hike5', 'hike2 hike6 hike4-none hike5-legs', 'racket3 racket4 racket5 racket4-none', 'hike4-absent hike4-short hike4-zero hike5-primary']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - name: Cas appariés dans Objectifs, Parcours et lecteur
+        shell: bash
+        env:
+          PROFILES: ${{ matrix.profiles }}
+        run: |
+          set -euo pipefail
+          mkdir code
+          curl -fsSL "https://codeload.github.com/onestride-fr/stride/tar.gz/${GITHUB_SHA}" | tar -xz --strip-components=1 -C code
+          cd code
+          test "$(cat demo2/VERSION) $(cat demo2/BUILD_REVISION)" = '1.0.212 r265'
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for name in $PROFILES; do .venv/bin/python ops/qa/salle-ch13-sport-secondaire-r265/matrix.py demo2 "$name" 2; done
