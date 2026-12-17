@@ -1,0 +1,20 @@
+name: QA CH24 reprise r265
+on:
+  push:
+    branches: [qa/coach-ch24-duration-reprise-r265]
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && playwright install chromium
+      - shell: bash
+        run: python demo2/tests/experiments/ch24-reprise-r265.py demo2 | tee witness.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch24-r265-reprise
+          path: witness.jsonl
