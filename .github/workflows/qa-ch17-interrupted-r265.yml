@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qa-ch17-interrupted-r265.yml'
       - 'ops/qa/ch17-interrupted-evidence-r265/**'
+      - 'ops/qa/ch17-composition-only/fatigue-after-proof.py'
 permissions:
   contents: read
 jobs:
@@ -40,6 +41,18 @@ jobs:
           bash ops/qa/ch17-adaptive-cycle-r265/stage.sh
           bench=ops/qa/ch17-interrupted-evidence-r265/native.cjs
           timeout -k 5s 110s node "$bench" /tmp/ch17-unified/final/demo2 "$WEEKS" baseline "$FOCUS" "$LEVEL" "$STATION" | tee /tmp/ch17-recomp-baseline.json
+          cp -a /tmp/ch17-unified/final/demo2 /tmp/ch17-interrupted-candidate
+          python3 ops/qa/ch17-composition-only/fatigue-after-proof.py /tmp/ch17-interrupted-candidate/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/ch17-interrupted-candidate/tests/$s.cjs"; done
+          timeout -k 5s 110s node "$bench" /tmp/ch17-interrupted-candidate "$WEEKS" candidate "$FOCUS" "$LEVEL" "$STATION" --offline | tee /tmp/ch17-recomp-candidate.json
+          node - <<'NODE'
+          const a=require('/tmp/ch17-recomp-baseline.json'),b=require('/tmp/ch17-recomp-candidate.json'), s=require('node:assert/strict');
+          s.deepEqual(a.out.map(x=>[x.name,x.plan,x.doseProjection]),b.out.map(x=>[x.name,x.plan,x.doseProjection]));
+          s.deepEqual(a.launched,b.launched);
+          s.deepEqual(b.out.filter((x,i)=>JSON.stringify(x.target)!==JSON.stringify(a.out[i].target)).map(x=>x.name),['planned-fatigue']);
+          s(b.offline.active&&b.offline.worker&&b.offline.refusedAfterCut>0);
+          console.log(JSON.stringify({profile:[b.focus,b.level,b.station],scenarios:b.out.length,before:a.nativeStop.target,after:b.nativeStop.target,offline:b.offline}));
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
