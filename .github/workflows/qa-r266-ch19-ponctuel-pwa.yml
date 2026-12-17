@@ -1,0 +1,41 @@
+name: QA r266 CH19 one-off offline rollback
+on:
+  push:
+    branches: [qa/r266-ch19-ponctuel-pwa]
+    paths: ['.github/workflows/qa-r266-ch19-ponctuel-pwa.yml','ops/qa/ch19-ponctuel-context-r266/pwa.py']
+permissions:
+  contents: read
+jobs:
+  pwa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/ch19-ponctuel-context-r266
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/f43529eed1741e3445876d692af9b9f3144b999e/ops/qa/ch17-force-missed-target/native.py -o fixture.py
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/6b4053cf8b34c0a3e26070493fa054bda711d8de/demo2/tests/experiments/ch19-rec-fatigue/native.py -o prior19.py
+          test "$(git hash-object prior19.py)" = f6a8d6fbea4f7355ea24020bb8b3524714d08ec9
+          stock="$RUNNER_TEMP/stride-r266-stock"
+          cand="$RUNNER_TEMP/stride-r266-candidate"
+          mkdir -p "$stock" "$cand"
+          for f in "$PWD"/demo2/*; do
+            case "${f##*/}" in index.html|sw.js) cp "$f" "$stock/"; cp "$f" "$cand/";; *) ln -s "$f" "$stock/"; ln -s "$f" "$cand/";; esac
+          done
+          python ops/qa/ch19-ponctuel-context-r266/stage.py "$cand/index.html"
+          python - "$cand/sw.js" <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path(sys.argv[1]); s=p.read_text()
+          old="const C='coach-demo2-v1.0.213-r266'"
+          assert s.count(old)==1
+          p.write_text(s.replace(old,"const C='coach-demo2-v1.0.213-r266-qa-ch19-effort'"))
+          PY
+          sha256sum "$stock/index.html" "$cand/index.html" "$stock/sw.js" "$cand/sw.js"
+          pip install playwright==1.53.0
+          STRIDE_CHROMIUM="$(command -v google-chrome)" python -u ops/qa/ch19-ponctuel-context-r266/pwa.py "$stock" "$cand"
