@@ -1,0 +1,55 @@
+name: QA Salle — continuité chaude Technique avec observateur CDP
+on:
+  push:
+    branches: [qa/ch14-ch15-ch17-selector-r265]
+    paths: ['.github/workflows/qa-ch14-ch15-ch17-warm-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [warm]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch14-ch15-ch17-selector-r265/build.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.53.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          C=/tmp/ch15-release
+          P=.venv/bin/python
+          if test "$CASE" = force; then
+            "$P" -u /tmp/ch-join-ch17/ops/qa/ch17-force-native-cycle/native.py "$C" 8 adapter
+          elif test "$CASE" = warm; then
+            S=/tmp/ch15-compose-stock/demo2
+            for key in stock union; do
+              A="$S"; if test "$key" = union; then A="$C"; fi
+              sed -E -i "s@const C='[^']+'@const C='coach-demo2-joint-$key'@" "$A/sw.js"
+              grep -q "const C='coach-demo2-joint-$key'" "$A/sw.js"
+            done
+            timeout 150 "$P" -u ops/qa/ch14-ch15-ch17-selector-r265/warm-cdp.py "$C" 8 adapter "$S"
+          elif test "$CASE" = future-learning; then
+            DONOR=83a9ea329f66ea6d32b20db0ecf55e520f5bc5a9
+            git fetch --depth=1 --no-tags origin "$DONOR"
+            source=ops/qa/ch14-salle-proven-anchors-levels-r265
+            for f in native.py compare.py delta.py; do git show "$DONOR:$source/$f" >"/tmp/learn-$f"; done
+            cp -a "$C" /tmp/ch14-ch15-ch17-future-learning
+            python3 /tmp/learn-delta.py /tmp/ch14-ch15-ch17-future-learning/index.html
+            git hash-object "$C/index.html" /tmp/ch14-ch15-ch17-future-learning/index.html
+            for X in "$C" /tmp/ch14-ch15-ch17-future-learning; do "$P" /tmp/learn-native.py "$X" beginner-new 3 beginner new chest 2 35 | tee "$X.learn"; done
+            "$P" /tmp/learn-compare.py "$C.learn" /tmp/ch14-ch15-ch17-future-learning.learn
+            echo 'FUTURE ONLY: 435242e8 scope never loaded into the primary artifact'
+          else
+            "$P" ops/qa/salle-r265-ch15-combined-native/pull.py "$C" back3 5 | tee /tmp/j-back
+            "$P" ops/qa/salle-r265-ch15-combined-native/pull.py "$C" back3-unavailable 1 | tee /tmp/j-absent
+            "$P" ops/qa/ch14-ch15-salle-union-r265/check-back-guard.py /tmp/j-back /tmp/j-absent
+          fi
