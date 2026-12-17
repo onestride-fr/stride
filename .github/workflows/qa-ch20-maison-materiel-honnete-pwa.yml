@@ -295,6 +295,8 @@ jobs:
            complete(page,0)
            assert page.evaluate("JSON.stringify(d.program)")==prior
            assert page.evaluate('d.history.length')==n+1 and page.evaluate('!!d.history.at(-1).once')
+           page.get_by_role('button',name='Revenir à mon programme',exact=True).click()
+           assert page.evaluate("!d.strideOnce && JSON.stringify(d.program)")==prior
            return visible
           try:
            with sync_playwright() as p:
