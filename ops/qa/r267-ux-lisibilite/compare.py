@@ -48,7 +48,7 @@ def tab_lines(p):
 def parse_by_words(text):return ' '.join(text.split())
 def validated_detail(p,dlg,key):
     dlg.get_by_role('button',name='Plus de détails',exact=True).tap()
-    expect(dlg.get_by_text('Programme et répartition',exact=True)).to_be_visible()
+    expect(dlg.get_by_text('Ton programme',exact=True)).to_be_visible()
     assert dlg.locator('.os-rm-detail-display').inner_text()
     dots=dlg.locator('.os-rm-dots')
     if dots.is_visible():
@@ -75,7 +75,6 @@ with sync_playwright() as pw:
      shot(p,key+'-programme')
      if stage=='B':
       fit(dlg)
-      validated_detail(p,dlg,key)
       for attr,text,ctl in [('[data-rm-name]',TITLE,'Lire l’intitulé complet'),('.os-rm-why',REASON,'Lire la stratégie')]:
        item=dlg.locator(attr)
        if item.is_visible():
@@ -86,6 +85,7 @@ with sync_playwright() as pw:
         pieces,_,_=read(p,dlg,key,stage,'direct-title' if attr=='[data-rm-name]' else 'direct-why')
         assert parse_by_words(' '.join(pieces))==parse_by_words(text)
         dlg.get_by_role('button',name='Retour',exact=True).tap();expect(control).to_be_focused()
+     if stage=='B':validated_detail(p,dlg,key)
      dlg.get_by_role('button',name='Plus de détails' if stage=='B' else 'Plan détaillé',exact=True).tap()
      pieces,counts,lanes=read(p,dlg,key,stage,'detail')
      assert parse_by_words(TITLE) in parse_by_words(' '.join(pieces))
@@ -119,7 +119,7 @@ with sync_playwright() as pw:
       shot(p,key+'-programme-vide')
      print('UI',key,json.dumps({'tabs':tl,**got[stage]}),flush=True)
     except Exception:
-     shot(p,key+'-echec');raise
+     shot(p,key+'-echec');print(dlg.locator('.os-rm-main').inner_text(),flush=True);raise
     finally:ctx.close()
    if w==667:assert max(got['B']['lanes'])==2
   # Standard case plus a partial attempt that did advance and duplicate historical completion.

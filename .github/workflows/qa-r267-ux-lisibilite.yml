@@ -22,7 +22,7 @@ jobs:
           cp -a "$A/demo2" "$B/demo2"
           test "$(git hash-object "$A/demo2/index.html")" = "eef04a8744548fad2f32b116e5619ffc07013ebc"
           python ops/qa/r267-ux-lisibilite/apply.py "$B/demo2/index.html"
-          test "$(git hash-object "$B/demo2/index.html")" = "81d12f2623ae78614682c2fd29bb08b207a209c1"
+          test "$(git hash-object "$B/demo2/index.html")" = "872ec9911afef52db8b79b6675f4b5d273028685"
           sha256sum "$A/demo2/index.html" "$B/demo2/index.html"
           for p in "$A/demo2" "$B/demo2";do
             rm -rf "$p/tests"
