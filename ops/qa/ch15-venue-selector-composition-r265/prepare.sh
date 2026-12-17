@@ -17,6 +17,7 @@ test "$(git hash-object "$C/index.html")" = f31ac40d259c59adaf71df5a7d245b07e846
 python3 "$D/compose.py" "$C/index.html" "$V/index.html"
 git hash-object "$C/index.html"
 sha256sum "$C/index.html" "$C/coach-salle-exercise-variation.js"
+test "$(git hash-object "$C/index.html")" = 01c1ca6dcfd0caa2a5fe2635a7d2be44b30a5eb0
 git show "$M:ops/qa/ch15-fundamental-venue-r265/matrix.py" >/tmp/ch15-venue-native.py
 git show "$M:ops/qa/ch15-fundamental-venue-r265/compare.py" >/tmp/ch15-venue-compare.py
 for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
