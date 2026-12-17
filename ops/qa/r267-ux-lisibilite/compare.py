@@ -58,6 +58,9 @@ def validated_detail(p,dlg,key):
      for kind,x in [('touchStart',x0),('touchMove',x1),('touchEnd',x1)]:
       cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[{'x':x,'y':y}] if kind!='touchEnd' else []})
      expect(dots.get_by_role('button').first).to_have_attribute('aria-current','page')
+     for kind,x in [('touchStart',x1),('touchMove',x0),('touchEnd',x0)]:
+      cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[{'x':x,'y':y}] if kind!='touchEnd' else []})
+     expect(dots.get_by_role('button').nth(1)).to_have_attribute('aria-current','page')
      cdp.detach()
     dlg.get_by_role('button',name='Résumé',exact=True).press('Enter')
     expect(dlg.locator('[data-rm-details]')).to_have_attribute('aria-expanded','false')
@@ -141,9 +144,10 @@ with sync_playwright() as pw:
   if w in (390,430):
    expect(dlg.locator('.os-rm-dots button')).to_have_count(2)
    expect(dlg.get_by_text('Répartition · semaine 3',exact=True)).to_be_visible()
+   fit(dlg);shot(p,f'programme-standard-{theme}-{w}-programme')
    dlg.get_by_role('button',name='Lire la suite',exact=True).tap()
    expect(dlg.get_by_text('Ta progression',exact=True)).to_be_visible()
-   expect(dlg.get_by_text('Semaine 1',exact=True)).to_be_visible()
+   expect(dlg.locator('.os-rm-detail-display').get_by_text('Semaine 1',exact=True)).to_be_visible()
    expect(dlg.get_by_text('En cours',exact=True)).to_have_count(1)
    expect(dlg.get_by_text('Dernier ajustement',exact=True)).to_have_count(0)
    fit(dlg);shot(p,f'programme-standard-{theme}-{w}-phases')
