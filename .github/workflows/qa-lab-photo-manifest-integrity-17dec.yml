@@ -1,0 +1,25 @@
+name: QA only verify Lab photo manifest versus Git assets
+on:
+  push:
+    branches: [qa/lab-photo-manifest-integrity-17dec]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4b83185f612edd2bdad7e5b701f59fe39bfc2e79
+          path: tested
+          persist-credentials: false
+      - run: cp qa-lab/photo-manifest-integrity-17dec/check.mjs tested/ && cd tested && node check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manifest-asset-report
+          path: tested/photo-manifest-integrity-report.json
+          retention-days: 7
