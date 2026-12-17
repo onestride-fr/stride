@@ -1,0 +1,25 @@
+name: QA r266 local activity backup
+on:
+  push:
+    branches: [qa/r266-quality-external-activity-backup]
+    paths: ['.github/workflows/qa-r266-activity-backup.yml','ops/qa/r266-activity-backup/*.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/r266-activity-backup
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = e0c4583133787f910861fc69f2d048bf52c5aa9f
+          sha256sum demo2/index.html demo2/sw.js
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/f43529eed1741e3445876d692af9b9f3144b999e/ops/qa/ch17-force-missed-target/native.py -o fixture.py
+          pip install playwright==1.53.0
+          CHROME="$(command -v google-chrome)" python ops/qa/r266-activity-backup/native.py demo2 4 candidate
