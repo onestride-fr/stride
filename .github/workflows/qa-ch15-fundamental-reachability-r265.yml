@@ -1,0 +1,27 @@
+name: QA CH15 active fundamental family reachability stock
+on:
+  push:
+    branches: [qa/ch15-fundamental-reachability-r265]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [rank-fly, rank-lateral, rank-curl, rank-mixed, rank-present, rank-unknown, rank-restricted, rank-low-time, home-floor, home-squat]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch15-fundamental-reachability-r265/matrix.py demo2 "$CASE" 2
