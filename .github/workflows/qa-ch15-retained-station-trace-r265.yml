@@ -1,0 +1,31 @@
+name: QA CH15 conservation du repère - trace de dose
+on:
+  push:
+    branches: [qa/ch15-retained-station-r265]
+    paths: ['.github/workflows/qa-ch15-retained-station-trace-r265.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch15-venue-selector-composition-r265/prepare.sh
+      - run: |
+          set -euo pipefail
+          S=/tmp/ch15-compose-final/demo2
+          C=/tmp/ch15-cable
+          cp -a "$S" "$C"
+          CH14=07f20b442cd0199826f1216afee8308084d848e6
+          git fetch --depth=1 --no-tags origin "$CH14"
+          git show "$CH14:demo2/index.html" >/tmp/ch14-source.html
+          python3 ops/qa/ch15-venue-selector-composition-r265/cable-push-delta.py "$C/index.html" /tmp/ch14-source.html
+          python3 ops/qa/ch15-retained-station-r265/trace.py "$C/index.html"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch15-venue-selector-composition-r265/pulleys-diagnostic.py "$C" pulley-push 4
