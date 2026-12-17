@@ -1,0 +1,43 @@
+name: QA CH19 REC feedback provenance
+on:
+  push:
+    branches: [coach/qa-ch19-rec-fatigue-provenance-r265]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 5
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse d335ffa9295fa1530adde3f03e02e2ed7714b5a5:demo2/index.html)"
+          test "$(git diff --name-only e6a379c4593c5d20365b9171e067dd21e4151b86 d335ffa9295fa1530adde3f03e02e2ed7714b5a5)" = demo2/index.html
+          sha256sum demo2/index.html
+          tmp=$(mktemp -d)
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for id in stock candidate; do
+            cp -a demo2 "$tmp/$id"
+            if [[ "$id" == stock ]]; then git show e6a379c4593c5d20365b9171e067dd21e4151b86:demo2/index.html > "$tmp/$id/index.html"; fi
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$id"
+            .venv/bin/python "demo2/tests/experiments/ch19-rec-fatigue/native.py" "$tmp/$id" "$id" | tee "$tmp/$id.out"
+          done
+          python3 - "$tmp/stock.out" "$tmp/candidate.out" <<'PY'
+          import json,sys
+          read=lambda p: json.loads(next(l.split('REC19 ',1)[1] for l in open(p) if l.startswith('REC19 ')))
+          a,b=map(read,sys.argv[1:]);assert len(a)==len(b)==16
+          changed=[]
+          for x,y in zip(a,b):
+            assert x[:2]==y[:2] and x[3:]==y[3:],(x[0],x[1])
+            if x[2]!=y[2]:
+              assert x[2] and not y[2] and x[0] in ('trial','supplement','bonus','interrupted')
+              changed.append(x[:2])
+            if x[0] in ('programmed','one-off','legacy'):assert x[2] and y[2],x[:2]
+          assert len(changed)>=4,changed
+          print('ONLY_FALSE_MODAL_REMOVED',changed)
+          PY
