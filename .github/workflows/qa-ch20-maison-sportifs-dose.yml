@@ -430,11 +430,7 @@ jobs:
              before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs])")
              page.reload(wait_until='domcontentloaded')
              assert before==page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs])")
-             page.get_by_role('button',name=re.compile(r'^Reprendre\s*→
-          .venv/bin/python -u /tmp/ch20-athlete-dose.py "$PWD/demo2" "$SCENARIO" > candidate.log
-          if [[ "$SCENARIO" = glutes-upper-* ]]; then grep '^LUNGE_SCOPE' candidate.log; fi
-          .venv/bin/python -u /tmp/ch20-athlete-compare.py stock.log candidate.log
-)).click()
+             page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
              resumed=True
            assert page.evaluate('d.active.i>=d.active.plan.length')
            page.locator('button[onclick="finish()"]').click()
@@ -461,11 +457,7 @@ jobs:
              page.locator('#kg').fill('0');page.locator('#reps').fill('10');page.locator('#strideWorkSetAction').click();return st['k']
            raise RuntimeError('No real work set')
           def practice_resume(page):
-           page.get_by_role('button',name=re.compile(r'^Reprendre\s*→
-          .venv/bin/python -u /tmp/ch20-athlete-dose.py "$PWD/demo2" "$SCENARIO" > candidate.log
-          if [[ "$SCENARIO" = glutes-upper-* ]]; then grep '^LUNGE_SCOPE' candidate.log; fi
-          .venv/bin/python -u /tmp/ch20-athlete-compare.py stock.log candidate.log
-)).click()
+           page.get_by_role('button',name=re.compile(r'^Reprendre\s*→$')).click()
           
           
           def read_current(page):
