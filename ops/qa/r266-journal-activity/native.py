@@ -104,7 +104,7 @@ with sync_playwright() as w:
   tab.evaluate("document.querySelector('#activitydialog button[onclick=\"saveExternalSport()\"]').click()")
  for tab in [A,B]:expect(opened(tab)).to_have_count(0)
  B.reload(wait_until='domcontentloaded');nav(B,'history')
- ids=B.evaluate('externalSportEvents().map(x=>x.id)')
+ ids=B.evaluate('strideActivityView(profiles.current,d).map(x=>x.id)')
  assert len(ids)==len(set(ids))==4
  # Storage error is never reported as a successful save.
  B.get_by_role('button',name='Ajouter une activité',exact=True).click()
@@ -114,7 +114,7 @@ with sync_playwright() as w:
  add(B,'hiking',24)
  expect(opened(B).get_by_role('alert')).to_contain_text('Enregistrement impossible')
  assert B.evaluate("localStorage.getItem(profileKey)")==before
- assert B.evaluate('externalSportEvents().length')==4
+ assert B.evaluate('strideActivityView(profiles.current,d).length')==4
  print('ACTIVITY_GUARDS',{'uniqueActivities':len(ids),'preservesPeerChange':True,'storageFailureReported':True},flush=True)
  bctx.close()
  # Native legacy r266 tab is loaded first, stays open, and saves after the candidate.
@@ -153,7 +153,7 @@ with sync_playwright() as w:
  old.clock.set_fixed_time(t0+timedelta(minutes=5))
  add(old,'hiking',22)
  old.wait_for_function("externalSportEvents().some(x=>x.type==='hiking')")
- newer.reload(wait_until='domcontentloaded');date(newer,0);nav(newer,'history')
+ newer.reload(wait_until='domcontentloaded');newer.clock.set_fixed_time(t0+timedelta(minutes=5));nav(newer,'history')
  assert newer.evaluate('externalSportEvents().map(x=>x.type).sort()')==['cycling','hiking']
  assert newer.evaluate(snapshot)==active
  print('LEGACY_UPDATE_ACTIVITY',{'legacyCode':True,'bothSurvive':True,'localExportIncludesBoth':True,'deletionSurvivesLegacyWrite':True,'snapshotUnchanged':True},flush=True)
