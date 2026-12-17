@@ -1,0 +1,41 @@
+name: QA UX3 native exercise consultation portrait / landscape
+on:
+  push:
+    branches: [qa/ux3-exercise-consultation-r266]
+    paths: ['ops/qa/ux3-exercise-consultation/**','.github/workflows/qa-ux3-exercise-consultation.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    name: UX3-${{ matrix.orientation }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        orientation: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          s=81f505f0c9e6a55408aae43c57668d6316ab4aad
+          c=40ea7db9b35d81210e172481cd037be36335c51d
+          test "$(git diff --name-only "$s" "$c")" = demo2/index.html
+          tmp=$(mktemp -d)
+          for target in stock candidate; do cp -a demo2 "$tmp/$target"; done
+          git show "$s:demo2/index.html" > "$tmp/stock/index.html"
+          git show "$c:demo2/index.html" > "$tmp/candidate/index.html"
+          sha256sum "$tmp/"{stock,candidate}/index.html
+          for target in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$target"
+            sed -i 's/coach-demo2-/stride-demo-current-/g' "$tmp/$target/sw.js"
+          done
+          test "$(sha256sum "$tmp/stock/index.html" | cut -c1-64)" != "$(sha256sum "$tmp/candidate/index.html" | cut -c1-64)"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          xvfb-run -a .venv/bin/python ops/qa/ux3-exercise-consultation/native.py "$tmp/stock" "$tmp/candidate"
+        env:
+          QA_ORIENTATION: ${{ matrix.orientation }}
