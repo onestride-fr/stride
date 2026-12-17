@@ -1,0 +1,55 @@
+name: QA GPT composed UX admission
+on:
+  push:
+    branches: [qa/gpt-r265-ux-composite]
+    paths: ['.github/workflows/qa-gpt-r265-ux-composite.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { case: common-portrait, mode: portrait, cold: '', reload: '1' }
+          - { case: common-landscape, mode: landscape, cold: '', reload: '0' }
+          - { case: cold-composed-touch, mode: portrait, cold: candidate, reload: '0' }
+          - { case: manual-and-safety, mode: portrait, cold: '', reload: '0' }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          S=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          C=89f0a5ceb1d6ec3af1fc516fbceb4e8e154aa11d
+          H=7210237852ab6a90ff61f921920449963375831d
+          test "$(git diff --name-only "$S" "$C")" = demo2/index.html
+          test "$(git hash-object demo2/index.html)" = f8ee71903699374582ec625adb5559e462c27891
+          echo '66187555b3853dab2123dd16c9ec7add0f23f7e1d5076864e3526c8a0a25d52f  demo2/index.html' | sha256sum -c
+          tmp=$(mktemp -d)
+          for arm in stock candidate; do cp -a demo2 "$tmp/$arm"; done
+          git show "$S:demo2/index.html" > "$tmp/stock/index.html"
+          for arm in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$arm"; done
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          if [ "$QA_CASE" = manual-and-safety ]; then
+            for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$tmp/candidate/tests/$s.cjs" "$tmp/candidate"; done
+            .venv/bin/python ops/qa/gpt-r265-ux-composite/manual.py "$tmp/candidate" candidate
+          else
+            git show "$H:ops/qa/ux-common-admission/cache.py" > "$tmp/cache.py"
+            git show "$H:ops/qa/ux-common-admission/native.py" > "$tmp/native.py"
+            python3 "$tmp/cache.py" "$tmp/candidate"
+            .venv/bin/python "$tmp/native.py" "$tmp/stock" "$tmp/candidate"
+          fi
+        env:
+          QA_CASE: ${{ matrix.case }}
+          STRIDE_MODE: ${{ matrix.mode }}
+          STRIDE_COLD: ${{ matrix.cold }}
+          STRIDE_RELOAD: ${{ matrix.reload }}
+          STRIDE_REQUIRE_MANUAL: '1'
+          STRIDE_REQUIRE_ROADMAP: '1'
