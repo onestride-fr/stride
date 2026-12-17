@@ -10,14 +10,14 @@ await p.route('**/*',route=>new URL(route.request().url()).origin==='http://127.
 p.on('pageerror', e=>errors.push(e.message));
 await p.goto('http://127.0.0.1:8765/animation-lab/'); 
 for(const [tab,panel,card,count,filename,spots] of [
- ['projet-coach','labProjectCoach','details.project-coach-card:not(.project-coach-related)',37,'project-coach/progress.json',[[5,'Sélecteur de semaine : testé'],[13,'10/10 scénarios natifs testés'],[14,'3/3 tests natifs'],[22,'3/3 tests natifs'],[35,'1.0.213 r266 en ligne']]],
- ['qualite-fiabilite','labQualityReliability','details.quality-reliability-card',15,'quality-reliability/progress.json',[[4,'Activité extérieure depuis le Journal : bloquée'],[6,'Démo 1.0.213 r266 en ligne']]],
+ ['projet-coach','labProjectCoach','details.project-coach-card:not(.project-coach-related)',37,'project-coach/progress.json',[['Bugs et cohérence des parcours','Sélecteur de semaine : testé'],['Niveaux sportifs','10/10 scénarios natifs testés'],['Bibliothèque et variété','3/3 tests natifs'],['Matériel et remplacements','3/3 tests natifs'],['Déploiement réel','1.0.213 r266 en ligne']]],
+ ['qualite-fiabilite','labQualityReliability','details.quality-reliability-card',15,'quality-reliability/progress.json',[['Journal d’entraînement','Activité extérieure depuis le Journal : bloquée'],['Ergonomie générale','Démo 1.0.213 r266 en ligne']]],
  ['personnalisation-partage','labPersonalisationPartage','details.quality-reliability-card',19,'personalisation-partage/progress-v2.json',[]]]){
  await p.locator('#labMenuButton').click();await p.locator('#lab-tab-'+tab).click();
  const panelLoc=p.locator('#'+panel),cards=panelLoc.locator(card);
  await cards.last().waitFor({state:'visible',timeout:5000});assert.equal(await cards.count(),count);
  for(const [index,marker] of spots){
-  const el=cards.nth(index);await el.locator('summary').first().click();
+  const el=cards.filter({has:p.locator('summary').filter({hasText:index})});assert.equal(await el.count(),1,[tab,index]);await el.locator('summary').first().click();
   assert.equal(await el.getAttribute('open'),'');
   const body=await el.innerText();
   assert.equal(body.includes(marker),!stock,[tab,index,marker,body.slice(0,300)].join(' / '));
