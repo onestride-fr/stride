@@ -87,7 +87,7 @@ with sync_playwright() as p:
  if layout:
   pr=choose_layout(layout)
   assert 'Semaine 1' in pr.inner_text() and pr.locator(':scope > details').count()==freq
- page.get_by_role('button',name='Créer mon programme personnalisé').click()
+ page.locator('#goaldialog[open]').get_by_role('button',name='Enregistrer',exact=True).click()
  page.wait_for_function('!!d.program')
  assert page.evaluate("d.program.frequency")==freq and page.evaluate("d.program.completed===0 && !d.history.length")
  assert page.evaluate("d.program.strideWeekdays")==days
@@ -117,7 +117,8 @@ with sync_playwright() as p:
    if st['k'] in ('seatedcalf','overheadtri') and not seen_alt:
     empty_value=kg.input_value();seen_alt=True
    kg.fill('20')
-   page.locator('#reps').fill('10')
+   rep=page.evaluate("()=>parseInt(d.active.originalPrescription[d.active.plan[d.active.i]]?.reps)||10")
+   page.locator('#reps').fill(str(rep))
    page.locator('#strideWorkSetAction').click()
   assert page.evaluate('d.active.i>=d.active.plan.length')
   page.locator('button[onclick="finish()"]').click()
