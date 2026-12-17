@@ -1,0 +1,28 @@
+name: QA CH15 changement de salle et fondamentaux
+on:
+  push:
+    branches: [qa/ch15-fundamental-venue-r265]
+    paths: ['.github/workflows/qa-ch15-fundamental-venue-r265.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [venue-knee, venue-sparse, venue-leg-presumed, venue-knee-restricted, venue-upper, venue-pull, venue-home, home-floor, home-squat]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch15-fundamental-venue-r265/matrix.py demo2 "$CASE" 3
