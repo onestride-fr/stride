@@ -2,7 +2,7 @@ name: UX2 Parcours et Mon programme Chromium
 on:
   push:
     branches: ['qa/ux-parcours-programme-maquette-r265']
-    paths: ['ops/qa/ux-parcours-programme-maquette-r265/**','.github/workflows/qa-ux-parcours-programme.yml']
+    paths: ['ops/qa/ux-parcours-programme-maquette-r265/index.html','ops/qa/ux-parcours-programme-maquette-r265/ux2.spec.js','.github/workflows/qa-ux-parcours-programme.yml']
 permissions:
   contents: read
 jobs:
@@ -10,10 +10,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - run: npm install --no-package-lock --no-save @playwright/test@1.57.0
-      - run: npx playwright install chromium --with-deps
       - run: |
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          test -x "$STRIDE_CHROMIUM"
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
           python3 -m http.server 8156 --bind 127.0.0.1 > /tmp/ux2-http.log 2>&1 &
-          printf 'module.exports={use:{baseURL:"http://127.0.0.1:8156"},timeout:25000};\n' > playwright.config.cjs
+          printf 'module.exports={use:{baseURL:"http://127.0.0.1:8156",launchOptions:{executablePath:process.env.STRIDE_CHROMIUM}}},timeout:25000};\n' > playwright.config.cjs
           npx playwright test ops/qa/ux-parcours-programme-maquette-r265/ux2.spec.js
