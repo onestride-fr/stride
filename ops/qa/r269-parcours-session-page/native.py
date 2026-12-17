@@ -28,13 +28,14 @@ def choose_count(p,n):
   strideQaOrdinaryChoice=(spec,target,p)=>p?.id===live.id&&p.completed===0?null:ordinary(spec,target,p);
   strideRouteProgramAt=(p,i,target)=>{
    if(p?.id!==live.id||i!==0)return original(p,i,target);
-   if(witness)return witness;
+   const k=strideRouteProgramKey(p,target);
+   if(witness)return strideRouteOrdered(witness,k,'preserve');
    const source=[original(p,i,120),...Array.from({length:p.frequency},(_,j)=>original(p,j,120))].filter(x=>x?.valid);
    const plans=source.flatMap(x=>x.plan.map(k=>[k,x.details[k]]));
    const unique=new Map();for(const [k,v] of plans)if(!unique.has(k))unique.set(k,v);
    const rows=[...unique].slice(0,n);
    if(rows.length!==n)throw Error('Insufficient real movements for display stress');
-   return {...source[0],plan:rows.map(x=>x[0]),details:Object.fromEntries(rows)};
+   return strideRouteOrdered({...source[0],plan:rows.map(x=>x[0]),details:Object.fromEntries(rows)},k,'preserve');
   };
  }""",n)
 def open_planned(p):
