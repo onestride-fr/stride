@@ -215,6 +215,7 @@ jobs:
            assert.equal(await disk(),unchanged);
            await op('back');assert.equal(await disk(),unchanged);
            await closeLib();
+           await ev("show('home')");
            await p.locator('[data-route=journey]').click();
            const journey=await p.locator('[data-manual-progress="0"]').innerText();
            assert(journey.includes('Lancer cette étape'));assert(!journey.includes('Adapter pour cette fois'));
