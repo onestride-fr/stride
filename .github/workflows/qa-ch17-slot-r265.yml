@@ -1,0 +1,45 @@
+name: Coach 17 · progression volontaire par série · QA
+on:
+  push:
+    branches: [qa/ch17-slot-advice-hypertrophy-r265]
+    paths:
+      - '.github/workflows/qa-ch17-slot-r265.yml'
+      - 'ops/qa/ch17-slot-r265/native.cjs'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {weeks: 8, focus: chest, level: regular, station: press}
+          - {weeks: 12, focus: back, level: advanced, station: row}
+          - {weeks: 8, focus: legs, level: regular, station: leg}
+          - {weeks: 12, focus: glutes, level: advanced, station: hip}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 15
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix /tmp/ch17-slot-pw playwright@1.53.0 --ignore-scripts
+      - env:
+          WEEKS: ${{ matrix.weeks }}
+          FOCUS: ${{ matrix.focus }}
+          LEVEL: ${{ matrix.level }}
+          STATION: ${{ matrix.station }}
+        run: |
+          set -o pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export NODE_PATH="/tmp/ch17-slot-pw/node_modules"
+          timeout -k 5s 110s node ops/qa/ch17-slot-r265/native.cjs demo2 "$WEEKS" stock "$FOCUS" "$LEVEL" "$STATION" | tee /tmp/ch17-slot-stock.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch17-slot-${{ matrix.station }}
+          path: /tmp/ch17-slot-*.json
