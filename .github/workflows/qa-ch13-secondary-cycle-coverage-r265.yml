@@ -1,0 +1,31 @@
+name: CH13 phases and secondary coverage native baseline
+on:
+  push:
+    branches: [qa/ch13-secondary-cycle-coverage-r265]
+    paths: ['.github/workflows/qa-ch13-secondary-cycle-coverage-r265.yml','ops/qa/ch13-secondary-cycle-coverage-r265/**.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ['special-four 4','special-five 5','special-six 6','special-six-partial 6']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
+          python3 -m venv /tmp/qa
+          /tmp/qa/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          read -r fixture freq <<< "$CASE"
+          D=ops/qa/ch13-secondary-cycle-coverage-r265
+          /tmp/qa/bin/python "$D/native.py" demo2 "$fixture" 4 > /tmp/snapshot.jsonl || { tail -c 9300 /tmp/snapshot.jsonl; exit 1; }
+          python3 "$D/report.py" /tmp/snapshot.jsonl "$freq"
