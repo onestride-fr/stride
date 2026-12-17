@@ -1,4 +1,4 @@
-name: QA CH15 livraison composée et empreintes exactes
+name: QA CH15 livraison composée et preuve des empreintes exactes
 on:
   push:
     branches: [qa/ch15-release-index-r265]

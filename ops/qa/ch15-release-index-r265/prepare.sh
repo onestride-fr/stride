@@ -4,8 +4,8 @@ bash ops/qa/ch15-venue-reference-union-r265/rebuild.sh
 B=/tmp/ch15-reference-union
 C=/tmp/ch15-release
 V=1bce7e26ba52946dafed8be1fac23b55e66fe6e1
+git fetch --depth=1 --no-tags origin "$V" 8937855d41ac1dbf49ff2f7272882d416e399a86
 test "$(git rev-parse HEAD:ops/qa/ch15-posterior-hinge-family-r265/delta.py)" = "$(git rev-parse 8937855d41ac1dbf49ff2f7272882d416e399a86:ops/qa/ch15-posterior-hinge-family-r265/delta.py)"
-git fetch --depth=1 --no-tags origin "$V"
 mkdir /tmp/ch15-vertical-src
 for f in delta.py native.py compare.py; do
  git show "$V:ops/qa/ch15-vertical-push-family-r265/$f" >/tmp/ch15-vertical-src/$f
