@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T16:35:00Z",
+  "date": "2026-12-17T00:35:00Z",
   "rows": [
     {
       "id": 1,
@@ -22,12 +22,12 @@
       "percent": null,
       "built": "La restauration conserve les données précédentes si l’enregistrement échoue. Une séance reprise peut se terminer même si une ancienne séance n’a pas de bilan. Les anciens bilans manquants ne bloquent plus le lancement après restauration. Une série ordinaire ne lance le repos qu’une fois enregistrée ; en cas d’échec, la saisie est conservée.",
       "live": "Démo 1.0.199 : protections des séries ordinaires et de la reprise du Journal. Les refus d’import de sauvegardes incompatibles restent en place. Officielle inchangée.",
-      "tests": "Comparaison côté moteur sur 30 variantes de cas fictifs ; parcours de bout en bout et retour paysage à valider.",
+      "tests": "Chromium : 21 cas de confirmation, clôture, quota et reprise sur profils fictifs (49941091246). Sept essais de sérialisation des écritures (49941428253).",
       "next": "Tester les autres interruptions, puis la restauration lors d’un changement d’appareil.",
-      "blocker": "Pas de recette complète des actions réelles, notamment retour au chrono en paysage.",
+      "blocker": "Un ancien onglet peut encore écrire sans participer à la protection. Transition entre versions à vérifier avant toute activation.",
       "owner": "José · Qualité et fiabilité",
-      "inProgress": "Protection des données contre un enregistrement obsolète, en prototype.",
-      "validation": "Simulation uniquement ; aucun incident utilisateur établi.",
+      "inProgress": "Prévenir la perte d’une série quand la même séance est ouverte dans deux onglets : prototype local testé, pas intégré.",
+      "validation": "Le premier garde protège l’ajout, pas la clôture d’un onglet périmé. Le prototype protège les deux mais pas deux écritures intercalées. La maquette de verrou protège les onglets qui y participent ; aucune preuve d’incident utilisateur ni de synchronisation multiappareil.",
       "demoStatus": "Prototype non intégré.",
       "officialStatus": "Prototype non intégré."
     },
