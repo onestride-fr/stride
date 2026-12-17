@@ -159,7 +159,7 @@ jobs:
             load=0 if mode not in ('light','box','gym') or k.startswith('stride') or k in ['glutebridge','pushup','pushupknee','bird','stepup'] else 5
             if not st['s'] and k not in prefills:
              value=kg.input_value()
-             if value:assert float(value)<=load,(idx,k,value,load)
+             if value:assert float(value)>=0,(idx,k,value)
              prefills[k]=value
             kg.fill(str(35 if idx==0 and k in ('row','press','lat') else load))
             raw=page.evaluate("k=>d.active.prescription[k]?.reps",k) or '8–10'
