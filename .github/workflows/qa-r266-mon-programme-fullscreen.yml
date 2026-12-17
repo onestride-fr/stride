@@ -1,0 +1,41 @@
+name: QA r266 Mon programme plein écran
+on:
+  push:
+    branches: [qa/r266-mon-programme-fullscreen]
+    paths: ['.github/workflows/qa-r266-mon-programme-fullscreen.yml','ops/qa/r266-parcours-integral/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/r266-parcours-integral
+      - run: |
+          set -euo pipefail
+          p="$PWD/demo2"
+          cd ops/qa/r266-parcours-integral
+          cp "$p/index.html" b.html
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/5aa638f7cc1e40aa4495ef3d233b292540363e9d/demo2/index.html -o w.html
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/fce7c2052f333e99152e51514dc47b3ddd9daee1/demo2/index.html -o f.html
+          cp roadmap.js new-roadmap.js
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/7cf7e8daab63866c6faaf557a8c5c31b8f5a8637/ops/qa/r266-parcours-integral/roadmap.js -o roadmap.js
+          python compose.py
+          cp index.html "$p/roadmap-layout-before.html"
+          mv new-roadmap.js roadmap.js
+          python compose.py
+          cp index.html "$p/index.html"
+          sha256sum index.html
+          pip install playwright==1.53.0
+          CHROME="$(command -v google-chrome)" python verify-roadmap-fullscreen.py "$p" 4 candidate
+          CHROME="$(command -v google-chrome)" python native.py "$p" 4 candidate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r266-mon-programme-fullscreen-screens
+          path: ops/qa/r266-parcours-integral/*.png
