@@ -141,7 +141,7 @@ with sync_playwright() as p:
  def now_shift(ms):
   page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
  def complete():
-  empty_value=None;seen_alt=False
+  empty_value=None;seen_alt=False;rowValue=None
   for n in range(110):
    st=page.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timer:d.active.cardioTimer?.end,kind:d.active.sessionKind,timed:!!document.querySelector('#strideCardioAction')})""")
    if st['i']>=st['n']:break
@@ -161,6 +161,10 @@ with sync_playwright() as p:
     empty_value=kg.input_value();seen_alt=True
    if st['k'] in ('pullover','straightpull') and page.evaluate('d.active.s===0') and not page.evaluate("k=>d.history.some(h=>h.logs?.some(z=>z.k===k))",st['k']):
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
+   if st['k']=='row' and page.evaluate('d.active.s===0'):
+    rowValue=kg.input_value()
+    if variant=='dos-mixed4':
+     assert float(rowValue or 0)==(20 if page.evaluate("d.history.some(h=>h.logs.some(l=>l.k==='row'))") else 0),rowValue
    if st['k']=='highrow' and page.evaluate("d.active.s===0&&!d.history.some(h=>h.logs?.some(z=>z.k==='highrow'))"):
     assert kg.input_value() not in ('20','20.0'),(st,kg.input_value())
    kg.fill('8' if st['k'] in ('pullover','straightpull','highrow') else '20')
@@ -170,7 +174,7 @@ with sync_playwright() as p:
   page.locator('button[onclick="finish()"]').click()
   page.get_by_role('button',name='Enregistrer mon bilan').click()
   page.wait_for_function('!d.active')
-  return empty_value
+  return rowValue
  # Explicit PPL was selected and committed through Objectifs, not by an internal write.
  mark=page.evaluate("""()=>({roles:weekKinds(d.program),snapshot:d.program.stridePriorityCalendarV1||null,
    method:methodFor(d.program),days:d.program.strideWeekdays})""")
@@ -192,6 +196,10 @@ with sync_playwright() as p:
     else{const inv=gyms[d.gym];inv.absent=inv.absent.filter(k=>k!=='row');inv.present.push('row');}
     save();
    }""",variant)
+   assert preserved==page.evaluate("JSON.stringify([d.program,d.history,d.active])")
+  if variant=='dos-mixed4' and i==2*freq:
+   preserved=page.evaluate("JSON.stringify([d.program,d.history,d.active])")
+   page.evaluate("""()=>{const inv=gyms[d.gym];inv.absent=inv.absent.filter(k=>k!=='row');inv.present.push('row');save()}""")
    assert preserved==page.evaluate("JSON.stringify([d.program,d.history,d.active])")
   if variant=='pull-old' and i==freq:
    held=page.evaluate("JSON.stringify([d.program,d.history,d.active])")
@@ -238,6 +246,8 @@ with sync_playwright() as p:
   if not variant.startswith('home-'):assert desired['kind']==kind,(i,desired['kind'],kind)
   assert labels==shown,(i+1,labels,shown)
 
+  details=dlg.locator('[data-stride-equipment-note]')
+  if details.count() and not details.evaluate('(e)=>e.open'): details.locator('summary').click()
   contextTitle=dlg.inner_text()
   previewPresumed=page.evaluate("keys=>keys.filter(k=>muscleFor(k)==='back'&&!exercisePresent(k))",desired['plan'])
   back=page.evaluate("keys=>keys.filter(k=>muscleFor(k)==='back')",desired['plan'])
@@ -288,7 +298,7 @@ with sync_playwright() as p:
    assert all(x in surface for x in activeMaterial),(variant,i+1,surface,activeMaterial)
   coverage=page.evaluate('()=>Object.fromEntries(d.active.plan.map(k=>[k,muscleFor(k)]))')
   oldJournal=page.evaluate("JSON.stringify(d.history)")
-  complete()
+  rowDefault=complete()
   assert oldJournal==page.evaluate("JSON.stringify(d.history.slice(0,-1))")
   closed+=1
   assert page.evaluate("d.history.at(-1).closureKind==='finished'") and page.evaluate('d.history.length')==closed
@@ -300,7 +310,7 @@ with sync_playwright() as p:
    page.get_by_role('button',name='Annuler',exact=True).click()
    assert held==page.evaluate("JSON.stringify([d.program,d.history,d.active])")
    print(json.dumps({'draftCancelled':True,'programJournalExact':True}),flush=True)
-  print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'material':material,'activeMaterial':activeMaterial,'guideTitle':guideTitle,'dose':seen['details'],'warnings':desired.get('warnings',[]),'notice':desired.get('strideShortWeekMessage',''),'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface,'viewBack':back,'previewPresumed':previewPresumed,'equipmentCopy':[x for x in contextTitle.splitlines() if 'résumé disponible' in x]},ensure_ascii=False),flush=True)
+  print(json.dumps({'slot':i+1,'kind':kind,'plan':seen['plan'],'coverage':coverage,'material':material,'activeMaterial':activeMaterial,'guideTitle':guideTitle,'dose':seen['details'],'warnings':desired.get('warnings',[]),'notice':desired.get('strideShortWeekMessage',''),'minuteBudget':target,'previewPlan':desired['plan'],'previewBudget':preview_budget,'estimate':estimate,'surface':surface,'viewBack':back,'rowDefault':rowDefault,'previewPresumed':previewPresumed,'equipmentCopy':[x for x in contextTitle.splitlines() if 'résumé disponible' in x]},ensure_ascii=False),flush=True)
  assert resumed<=1 and closed+skipped<=freq*waves
  print(json.dumps({'level':level,'variant':variant,'naturalClosures':closed,'optionalSkipped':skipped,'reloadedActive':resumed,'wholeCycle':freq*waves==total,'programWeeks':total//freq,'sha':hashlib.sha256((root/'index.html').read_bytes()).hexdigest()}),flush=True)
 

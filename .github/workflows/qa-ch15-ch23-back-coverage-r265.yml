@@ -45,8 +45,9 @@ jobs:
           python3 "$D/compose.py" "$C/index.html"
           git hash-object "$C/index.html"; sha256sum "$C/index.html"
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs"; done
+          waves=2; test "$CASE" != dos-mixed4 || waves=3
           for arm in stock candidate; do
             build="$B"; test "$arm" != candidate || build="$C"
-            .venv/bin/python "$D/native.py" "$build" "$CASE" 2 > "/tmp/$arm.jsonl" || { tail -c 9000 "/tmp/$arm.jsonl"; exit 1; }
+            .venv/bin/python "$D/native.py" "$build" "$CASE" "$waves" > "/tmp/$arm.jsonl" || { tail -c 9000 "/tmp/$arm.jsonl"; exit 1; }
           done
           python3 "$D/compare.py" "$CASE"
