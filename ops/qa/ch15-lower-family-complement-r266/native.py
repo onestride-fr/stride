@@ -7,6 +7,9 @@ root=Path(sys.argv[1]).resolve()
 variant=sys.argv[2]
 waves=int(sys.argv[3])
 keys={
+ 'lower-standing-only':('regular','legs',[],3,[1,3,5],60,''),
+ 'lower-standing-new':('regular','legs',[],3,[1,3,5],60,''),
+ 'lower-standing-owner':('regular','legs',[],3,[1,3,5],60,''),
  'lower-legpress-lost':('regular','legs',[],3,[1,3,5],60,''),
  'lower-glute2':('regular','glutes',[],2,[1,4],55,''),
  'lower-legs3':('regular','legs',[],3,[1,3,5],60,''),
@@ -80,6 +83,11 @@ with sync_playwright() as p:
  if(variant.startsWith('lower-')){
    const inv=gyms[gym];
    inv.present.push('hack','belt','lyingham','standingham','seatedcalf','backext','stepup','kbgoblet','cablekick','eq_lowpulley','eq_anklestrap');
+   if(variant==='lower-standing-only'||variant==='lower-standing-new'||variant==='lower-standing-owner'){
+    inv.absent.push('lyingham');
+    if(variant==='lower-standing-only')inv.absent.push('ham');
+    inv.present=inv.present.filter(k=>!inv.absent.includes(k)&&(variant!=='lower-standing-new'||k!=='ham'));
+   }
    if(variant==='lower-legs4-free'){
     inv.absent.push('hack','belt','lyingham','standingham','seatedcalf');inv.present=inv.present.filter(k=>!inv.absent.includes(k));
    }
@@ -196,6 +204,10 @@ with sync_playwright() as p:
  total=page.evaluate('d.program.total')
  skipped=0;closed=0;resumed=0
  for i in range(freq*waves):
+  if i==freq and variant=='lower-standing-owner':
+   preserved=page.evaluate("JSON.stringify([d.program,d.history,d.active])")
+   page.evaluate("gyms[d.gym].present=gyms[d.gym].present.filter(k=>k!=='ham');save()")
+   assert preserved==page.evaluate("JSON.stringify([d.program,d.history,d.active])")
   if i==freq and variant=='lower-legpress-lost':
    protected=page.evaluate("JSON.stringify([d.program,d.history,d.active])")
    page.evaluate("""()=>{let inv=gyms[d.gym];let gone=['leg','hack','belt','ham','lyingham','standingham'];inv.absent=[...new Set([...inv.absent,...gone])];inv.present=inv.present.filter(k=>!gone.includes(k));save()}""")

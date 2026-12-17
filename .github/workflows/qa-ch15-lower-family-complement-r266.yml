@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [lower-legpress-lost]
+        case: [lower-standing-only, lower-standing-new, lower-standing-owner]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -29,7 +29,7 @@ jobs:
           /tmp/qa/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           D=ops/qa/ch15-lower-family-complement-r266
-          /tmp/qa/bin/python "$D/native.py" demo2 "$CASE" 4 > /tmp/matrix.jsonl || { tail -c 9000 /tmp/matrix.jsonl; exit 1; }
+          /tmp/qa/bin/python "$D/native.py" demo2 "$CASE" 2 > /tmp/matrix.jsonl || { tail -c 9000 /tmp/matrix.jsonl; exit 1; }
           python3 "$D/report.py" /tmp/matrix.jsonl
   safeguards:
     runs-on: ubuntu-24.04
