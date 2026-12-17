@@ -1,0 +1,37 @@
+name: QA CH14 — contrat natif des répétitions par côté r266
+on:
+  push:
+    branches: ['qa/ch14-standing-leg-curl-sided-r266']
+    paths: ['ops/qa/ch14-standing-leg-curl-sided-r266/**','.github/workflows/qa-ch14-standing-legged.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix: {scenario: [lower-standing-only, lower-standing-only-novice, lower-standing-new, lower-standing-owner, lower-side-stepup]}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.scenario }}
+        run: |
+          set -euo pipefail
+          OLD=4f3c6dc5885891b9d0b93ec0e42722d994b65363
+          NEW=312a840cc731a9b12fffe7d707410b3c06263460
+          src=1e969f1c
+          git fetch --no-tags --depth=1 origin "$OLD" "$NEW"
+          mkdir -p /tmp/side-A /tmp/side-B
+          git archive "$OLD" demo2 | tar -x -C /tmp/side-A
+          git archive "$NEW" demo2 | tar -x -C /tmp/side-B
+          git hash-object /tmp/side-A/demo2/index.html /tmp/side-B/demo2/index.html
+          python3 ops/qa/ch14-standing-leg-curl-sided-r266/adapt.py ops/qa/ch14-standing-leg-curl-sided-r266/native-source.py /tmp/side-native.py
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/side-B/demo2/tests/$s.cjs"; done
+          for ARM in A B; do SIDE_ARM="$ARM" .venv/bin/python /tmp/side-native.py "/tmp/side-$ARM/demo2" "$CASE" 2 | tee "/tmp/side-$ARM.log"; done
+          python3 ops/qa/ch14-standing-leg-curl-sided-r266/verify.py "$CASE" /tmp/side-A.log /tmp/side-B.log
