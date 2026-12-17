@@ -1,0 +1,26 @@
+name: QA CH14 external effort and explicit REC
+on:
+  push:
+    branches: [coach/qa-ch14-external-rec-native-r265]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 15
+      - run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for id in stock candidate; do
+            cp -a demo2 "$tmp/$id"
+            if [[ "$id" == stock ]]; then git show e6a379c4593c5d20365b9171e067dd21e4151b86:demo2/index.html > "$tmp/$id/index.html"; fi
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$id"
+            .venv/bin/python demo2/tests/experiments/ch14-full/external-rec.py "$tmp/$id" "$id" | tee "$tmp/$id.out"
+          done
