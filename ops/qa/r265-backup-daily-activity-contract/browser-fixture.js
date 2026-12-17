@@ -25,6 +25,7 @@
   input.onchange=async()=>{
    reset();
    const f=input.files?.[0];if(!f)return;
+   set('Lecture du fichier…');
    const owner=profiles.current,expected=raw();
    try{
     const op=await adapter.readField(JSON.parse(await f.text())),actual=raw(),current=JSON.parse(actual);

@@ -19,12 +19,12 @@ unknown={'version':7,'habits':[],'memo':'NE_PAS_EXPORTER_OPAQUE'}
 def seed(page,who,habit):
  page.goto(origin,wait_until='domcontentloaded')
  page.evaluate("""({who,habit,unknown})=>{
-  const defaults={gym:'QA',birthDate:'1990-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,history:[],health:[],photos:[],readiness:[],settings:{},coachScreen:'none',active:null};
+  const defaults={gym:'QA',birthDate:'1990-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,strideProgramRemoved:true,history:[],health:[],photos:[],readiness:[],settings:{},coachScreen:'none',active:null};
   d={...defaults,photos:[{date:'FICTIF',data:'data:image/png;base64,QA_PHOTO_NE_PAS_EXPORTER'}],avatarToken:'PRIVATE_NE_PAS_EXPORTER'};
   if(habit!==null)d.strideDailyActivity=habit;
   gyms={QA:{present:['bike','press','row','leg'],absent:[]}};
   profiles={current:who,items:{[who]:{name:'Fictif '+who+' NOM_NE_PAS_EXPORTER',data:d},other:{name:'Témoin opaque',data:{...defaults,strideDailyActivity:unknown}}}};
-  save();show('home');
+  save();bootProfile();
  }""",{'who':who,'habit':habit,'unknown':unknown})
 def snapshot(p):return p.evaluate('localStorage.getItem(profileKey)')
 def open_backup(p,qa=True):
