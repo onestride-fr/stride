@@ -1,0 +1,40 @@
+name: QA CH14 preserve inexperienced dose after REC choice
+on:
+  push:
+    branches: [coach/qa-ch14-external-dose-maintain-r265]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 15
+      - run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for id in stock candidate; do
+            cp -a demo2 "$tmp/$id"
+            if [[ "$id" == stock ]]; then git show ca0d165ff878df70fee55bee13190a8af50ec712:demo2/index.html > "$tmp/$id/index.html"; fi
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$id"
+            .venv/bin/python demo2/tests/experiments/ch14-full/external-rec.py "$tmp/$id" "$id" | tee "$tmp/$id.out"
+          done
+          python3 - "$tmp/stock.out" "$tmp/candidate.out" <<'PY'
+          import json,sys
+          read=lambda p: json.loads(next(l.split('EXTERNAL_REC ',1)[1] for l in open(p) if l.startswith('EXTERNAL_REC ')))
+          a,b=map(read,sys.argv[1:])
+          assert len(a)==len(b)==20
+          total=lambda x: sum(d['sets'] for d in x['dose'].values() if d['reps'])
+          for x,y in zip(a,b):
+            if x['experience']!='new' or x['effort']!='hard': assert x==y
+            else:
+              normal=next(z for z in b if z['experience']=='new' and z['effort']=='moderate' and z['frequency']==y['frequency'])
+              assert y['selection']=='maintained' and y['dose']['hip']['sets']<=normal['dose']['hip']['sets']
+              assert total(y)<=total(normal),(y['frequency'],total(y),total(normal))
+              print('Maintained',y['frequency'],'total',total(x),'to',total(y),'vs moderate',total(normal))
+          PY
