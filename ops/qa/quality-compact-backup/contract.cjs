@@ -8,6 +8,7 @@ const CAP = 220000, RAW = 8 * 1024 * 1024, MAX_NODES = 1000000;
 const FORMAT = 'onestride-backup-qa', OLD = 'stride-official-1';
 const photoKey = /^(avatar|photo|photos|profilePhoto|avatarPhoto|bodyPhoto|bodyPhotos|progressPhotos|trackingPhotos)$/i;
 const imageData = /^\s*(?:data:image\/|blob:)/i;
+const secretKey = /^(access_token|refresh_token|accessToken|refreshToken|password|secret|apiKey)$/i;
 const forbidden = new Set(['__proto__','prototype','constructor']);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 class Invalid extends Error {
@@ -29,7 +30,7 @@ function validate(x) {
   const keys=Object.keys(v);
   if(Array.isArray(v) && (keys.length!==v.length || keys.some((k,i)=>k!==String(i)))) invalid();
   for(const k of keys){
-   if(forbidden.has(k)) invalid();
+   if(forbidden.has(k)||secretKey.test(k)) invalid();
    if(photoKey.test(k)) fail('PHOTO','Média local interdit dans cette sauvegarde.');
    stack.push([v[k],depth+1]);
   }
@@ -43,7 +44,7 @@ function shape(p){
 function extract(p){
  shape(p);
  // Remove only documented media containers, never filter the local source in place.
- const {avatar,profilePhoto,...profile}=p;
+ const {avatar,profilePhoto,accountId,backupRevision,...profile}=p;
  const {photos,profilePhoto:localPhoto,...data}=p.data;
  const copy={...profile,data};
  validate(copy);
@@ -96,6 +97,10 @@ if(require.main===module){
   assert.equal(JSON.stringify(p),local); assert.equal(p.data.photos.length,2);
   rows.push({sessions:n,measures:p.data.health.length,raw:e.decodedBytes,gzip:Buffer.from(e.payload,'base64').length,wire:Buffer.byteLength(wire),sha256:e.sha256});
  }
+ const linked=fixture(1);linked.accountId='qa-local-link';linked.backupRevision=9;
+ assert(!Object.hasOwn(decode(encode(linked)).snapshot,'accountId'));
+ assert(!Object.hasOwn(decode(encode(linked)).snapshot,'backupRevision'));
+ assert.throws(()=>encode({name:'qa',data:{history:[],access_token:'dummy'}}),e=>e.code==='FORMAT');
  const prev=encode(fixture(24)),next=fixture(468),backupRevision=9;
  let simulatedSaved=prev,simulatedRevision=backupRevision;
  // Represents high-entropy notes/imported IDs, not image payload. Deterministic.
@@ -121,5 +126,5 @@ if(require.main===module){
  assert.equal(Buffer.byteLength(limitFixture),220000);
  assert.deepEqual(decode(limitFixture).snapshot,old);
  assert.throws(()=>decode(limitFixture+' '),e=>e.code==='SIZE');
- console.log(JSON.stringify({limit:CAP,decodedCap:RAW,rows,rejectLarge:true,noOverwrite:true,photosLocal:true,legacyReadOnly:true,negativeChecks:13},null,2));
+ console.log(JSON.stringify({limit:CAP,decodedCap:RAW,rows,rejectLarge:true,noOverwrite:true,photosLocal:true,legacyReadOnly:true,negativeChecks:14},null,2));
 }
