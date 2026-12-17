@@ -48,4 +48,4 @@ jobs:
           block=block.replace(' const bouts=',' console.log(\'CableDebug input\',JSON.stringify({rows:history.map(h=>({venue:h.gym,logs:h.logs.map(z=>[z.k,z.gym,z.status,z.setNumber]),time:h.end,feedback:h.feedback})),venue}));\n const bouts=')
           p.write_text(s[:a]+block+s[b:])
           PY
-          .venv/bin/python ops/qa/ch15-venue-selector-composition-r265/pulleys-diagnostic.py "$C" "$CASE" 1
+          .venv/bin/python ops/qa/ch15-venue-selector-composition-r265/pulleys-diagnostic.py "$C" "$CASE" 3
