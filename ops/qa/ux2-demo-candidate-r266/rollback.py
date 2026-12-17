@@ -19,7 +19,8 @@ def snap(p):return p.evaluate("""()=>({raw:localStorage.getItem(profileKey),d:JS
 def transition(p,ctx,new):
  global mode
  mode=new
- p.evaluate("()=>navigator.serviceWorker.getRegistration().then(r=>r.update())")
+ p.evaluate("""()=>{window.qaControllerChanged=0;navigator.serviceWorker.addEventListener('controllerchange',()=>window.qaControllerChanged++,{once:true});return navigator.serviceWorker.getRegistration().then(r=>r.update());}""")
+ p.wait_for_function('window.qaControllerChanged===1',timeout=18000)
  p.wait_for_function("""async ([key,ver])=>{
   if(!navigator.serviceWorker.controller)return false;
   const entries=(await caches.keys()).filter(k=>k.startsWith('stride-demo-current-'));
