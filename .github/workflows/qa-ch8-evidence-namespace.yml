@@ -1,0 +1,86 @@
+name: QA CH8 as delivered - exact packaged warm namespace witness
+on:
+  push:
+    branches: [qa/personnalisation-ch8-ch9-revue-combinee]
+    paths: [.github/workflows/qa-ch8-evidence-namespace.yml]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify if exact library warm update survives real offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=ecb4e52ac05e75fb7e0e812cd189366395ae2cee
+          lib=40e340f2c3b7cd04a8ad43e76ff9c74c5d43aaeb
+          git fetch --no-tags --depth=1 origin "$base" "$lib"
+          for arm in base lib; do
+            ref="${!arm}"
+            mkdir -p "/tmp/os-$arm"
+            git archive "$ref" demo2 ops/build-stride-demo-catalogue.py ops/stride_catalogue_build.py ops/stride-official-catalogue.js | tar -xf - -C "/tmp/os-$arm"
+            head -1 "/tmp/os-$arm/demo2/sw.js"
+            python3 "/tmp/os-$arm/ops/build-stride-demo-catalogue.py" "/tmp/os-$arm/demo2"
+            head -1 "/tmp/os-$arm/demo2/sw.js"
+            sha256sum "/tmp/os-$arm/demo2/index.html" "/tmp/os-$arm/demo2/sw.js" "/tmp/os-$arm/demo2/onestride-creations.js"
+          done
+          npm --prefix /tmp/onestride-test-node install --no-package-lock --no-audit --no-fund playwright@1.51.0
+          export NODE_PATH=/tmp/onestride-test-node/node_modules
+          export CHROME_BIN="$(command -v google-chrome)"
+          cat >/tmp/os-library-namespace.cjs <<'JS'
+          'use strict';
+          const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+          const trees={base:path.resolve(process.argv[2]),lib:path.resolve(process.argv[3])};
+          const hashes={};for(const [k,p] of Object.entries(trees)){hashes[k]={};for(const f of ['index.html','sw.js','onestride-creations.js'])hashes[k][f]=sha(fs.readFileSync(path.join(p,f)))}
+          assert.equal(hashes.base['sw.js'],hashes.lib['sw.js']);assert.equal(hashes.base['index.html'],hashes.lib['index.html']);assert.notEqual(hashes.base['onestride-creations.js'],hashes.lib['onestride-creations.js']);
+          function sha(bytes){return crypto.createHash('sha256').update(bytes).digest('hex')}
+          let arm='base';const mime={js:'application/javascript',css:'text/css',html:'text/html',json:'application/json',webmanifest:'application/manifest+json',webp:'image/webp',png:'image/png'};
+          const svc=http.createServer((req,res)=>{
+           const name=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
+           const root=trees[arm],file=path.resolve(root,name);
+           if(!file.startsWith(root+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();
+           res.writeHead(200,{'Content-Type':mime[path.extname(file).slice(1)]||'application/octet-stream','Cache-Control':'no-store'}).end(fs.readFileSync(file));
+          });
+          (async()=>{
+           await new Promise(r=>svc.listen(0,'127.0.0.1',r));
+           const url='http://127.0.0.1:'+svc.address().port+'/';
+           const b=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--no-sandbox','--disable-background-networking','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1']});
+           const ctx=await b.newContext();
+           try{
+           const p=await ctx.newPage();await p.goto(url);
+           const key=/const C='([^']+)'/.exec(fs.readFileSync(path.join(trees.base,'sw.js'),'utf8'))[1];
+           await p.waitForFunction("navigator.serviceWorker.controller?.state==='activated'");
+           const show=async()=>{await p.evaluate("show('home')");await p.getByText('◎ Objectifs',{exact:true}).click();await p.getByText('Mes créations · Créer une séance',{exact:true}).click()};
+           const hashModule=async(chosen)=>{
+            const dig=await p.evaluate(async()=>{
+             const u=Array.from(document.scripts).find(s=>s.src.includes('onestride-creations.js')).src;
+             const m=await fetch(u);
+             return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await m.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+            });assert.equal(dig,hashes[chosen]['onestride-creations.js']);return dig;
+           };
+           await p.evaluate("d={...d,name:'Bibliothèque fictive',gym:'QA',strideGymConfirmed:true,strideGoalsConfirmed:true,birthDate:'1994-06-01',coachScreen:'none',health:[],history:[],program:{id:3992,completed:0,weeks:4,total:8,frequency:2,focus:'upper',started:Date.now(),sessions:[],changes:[]}};profiles={current:'qa',items:{qa:{name:'Témoin fictif',data:d}}};gyms={QA:{present:['press'],absent:[]}};save();show('home');void 0");
+           const disk=await p.evaluate('localStorage.getItem(profileKey)');
+           await show();assert.equal(await p.locator('#libraryType').count(),0);const before=await hashModule('base');
+           arm='lib';
+           const notified=await p.evaluate(async()=>{
+            const previous=navigator.serviceWorker.controller,r=await navigator.serviceWorker.getRegistration();
+            let seen=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{seen=true},{once:true});
+            await r.update();await new Promise(resolve=>setTimeout(resolve,1200));
+            return [seen,previous===navigator.serviceWorker.controller,(await caches.keys()).filter(k=>k.startsWith('coach-demo2-'))];
+           });
+           assert.deepEqual(notified,[false,true,[key]]);
+           await p.reload();await show();const online=await hashModule('lib');assert.equal(await p.locator('#libraryType').count(),1);
+           assert.equal(await p.evaluate('localStorage.getItem(profileKey)'),disk);
+           await new Promise(r=>{svc.close(r);svc.closeAllConnections()});await ctx.setOffline(true);
+           assert.equal(await p.evaluate("fetch('/uncached-qa').then(()=>true,()=>false)"),false);
+           const result=await p.reload();assert(result.fromServiceWorker());await show();
+           const offline=await hashModule('base');assert.equal(await p.locator('#libraryType').count(),0);
+           assert.equal(await p.evaluate('localStorage.getItem(profileKey)'),disk);
+           console.log('NAMESPACE_WARM_HOLD',JSON.stringify({key,workerUnchanged:!notified[0],hashes,before,online,offline,libraryFilterOnline:true,libraryFilterOffline:false,profileByteExact:true}));
+           }finally{await b.close();if(svc.listening)await new Promise(r=>svc.close(r))}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node /tmp/os-library-namespace.cjs /tmp/os-base/demo2 /tmp/os-lib/demo2
