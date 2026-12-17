@@ -48,6 +48,7 @@ def exercise(p,row,w,h,state,label=None,exercise_key=''):
   fmt='atlas'
  else:fmt='media fallback'
  choices=sheet.locator('[data-consult-choice]:visible')
+ if arm=='candidate':assert choices.count()>=3,choices.count()
  for i in range(choices.count()):
   choices.nth(i).click()
   assert sheet.locator('[data-consult-current]').first.inner_text().strip()

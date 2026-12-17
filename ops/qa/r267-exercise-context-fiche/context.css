@@ -14,3 +14,11 @@
  #strideExerciseInfo.stride-exercise-consultation .stride-mannequin-frame{height:clamp(88px,31dvh,144px)}
  #strideExerciseInfo.stride-exercise-consultation .stride-bike-pilot-media .stride-bike-pilot-side{height:clamp(63px,26dvh,112px)}
 }
+
+/* The added context takes one row: keep all Guide sections reachable through tabs. */
+#strideExerciseInfo.stride-exercise-consultation:has([data-stride-consult-context]) .stride-consult-instruction-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:4px;margin:0}
+#strideExerciseInfo.stride-exercise-consultation:has([data-stride-consult-context]) .stride-consult-instruction-controls button{min-height:44px;font-size:.8rem;margin:0;padding:4px;line-height:1.15;overflow-wrap:anywhere}
+#strideExerciseInfo.stride-exercise-consultation:has([data-stride-consult-context]) .stride-consult-guide[data-step-picker] section:not([data-consult-current]){display:none}
+@media (min-height:730px) and (orientation:portrait){
+ #strideExerciseInfo.stride-exercise-consultation:has([data-stride-consult-context]) .stride-mannequin-frame{height:clamp(210px,34dvh,315px)}
+}
