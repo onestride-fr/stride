@@ -1,0 +1,78 @@
+name: QA CH14 full native and optional activity overlay
+on:
+  push:
+    branches: [coach/qa-ch14-full-admission-r265]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [dose, force, high-main, high-guard, unilateral, activity, pwa, bonus]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse ca0d165ff878df70fee55bee13190a8af50ec712:demo2/index.html)"
+          test "$(git diff --name-only 07f20b442cd0199826f1216afee8308084d848e6 ca0d165ff878df70fee55bee13190a8af50ec712)" = demo2/index.html
+          tmp=$(mktemp -d)
+          function extracts() { local rev="$1" dir="$2" file; shift 2; mkdir -p "$tmp/$dir"; for file in "$@"; do git show "$rev:demo2/tests/experiments/$dir/$file" > "$tmp/$dir/$file"; done; }
+          extracts 54cc5162b75761aecba844cb60795107eea61bba salle-dose-ch14 compat-cache.py compat-pwa.py
+          extracts 07257db3a9d59a4c886abe62b3fc8a9bc71fb1b8 salle-dose-ch14 guard-order.cjs highfreq-long.py
+          extracts 5ff6ad3a817facc25d3d2aaa6d39a273ee557e91 ch14-force-technique-evidence actual-weeks.py native.py provenance.cjs
+          extracts 628e5406fc5e14867ab4f051b6a9e4178ea68616 ch14-dose-history-source native.py
+          extracts ead6f1d1be38cd7459d27859dd4a399aa1c6b00a ch14-unilateral-entry native.py
+          extracts e99dcafdca5893351513c30ae1dffa4bcde23fe1 salle-activity-ch14 activity-context.cjs instrument.py profile-hook.txt package-pwa.py local-preview.py
+          git show 11e9a61368c58fdd72f7d46c38ec21456fd70947:demo2/tests/experiments/salle-activity-ch14/profile-hook.txt > "$tmp/salle-activity-ch14/previous.txt"
+          cp -a demo2 "$tmp/candidate"
+          cp -a demo2 "$tmp/stock"
+          git show e6a379c4593c5d20365b9171e067dd21e4151b86:demo2/index.html > "$tmp/stock/index.html"
+          cp "$tmp/candidate/index.html" "$tmp/composed.html"
+          git diff 07f20b442cd0199826f1216afee8308084d848e6 ca0d165ff878df70fee55bee13190a8af50ec712 -- demo2/index.html > "$tmp/native.patch"
+          git diff $(git rev-parse 7d0d87b8dcb5b37e748d6acfd883f3b2adc00dc7^) 7d0d87b8dcb5b37e748d6acfd883f3b2adc00dc7 -- demo2/index.html | git patch-id --stable
+          git patch-id --stable < "$tmp/native.patch"
+          sha256sum demo2/index.html
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          S="$tmp/salle-dose-ch14"
+          F="$tmp/ch14-force-technique-evidence"
+          for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$id"; done
+          case "$SUITE" in
+            dose) for suite in coach-recovery-pass coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$suite.cjs" "$tmp/candidate"; done
+              .venv/bin/python "$tmp/ch14-dose-history-source/native.py" "$tmp/candidate" candidate;;
+            force) node "$F/provenance.cjs" "$tmp/candidate" candidate
+              .venv/bin/python "$F/native.py" "$tmp/candidate" candidate
+              .venv/bin/python "$F/actual-weeks.py" "$tmp/candidate" candidate;;
+            high-*) node "$S/guard-order.cjs" "$tmp/candidate/index.html"
+              CH14_COHORT="${SUITE#high-}" .venv/bin/python "$S/highfreq-long.py" "$tmp/candidate" candidate;;
+            unilateral) .venv/bin/python "$tmp/ch14-unilateral-entry/native.py" "$tmp/candidate" candidate;;
+            activity)
+              A="$tmp/salle-activity-ch14"
+              cp -a "$tmp/candidate" "$tmp/before"
+              cp -a "$A" "$tmp/activity-original"
+              cp "$A/previous.txt" "$tmp/activity-original/profile-hook.txt"
+              python3 "$tmp/activity-original/package-pwa.py" "$tmp/before"
+              python3 "$A/package-pwa.py" "$tmp/candidate"
+              .venv/bin/python "$A/local-preview.py" "$tmp/stock" "$tmp/before" before | tee "$tmp/before.out"
+              .venv/bin/python "$A/local-preview.py" "$tmp/stock" "$tmp/candidate" after | tee "$tmp/after.out"
+              python3 - "$tmp/before.out" "$tmp/after.out" <<'PY'
+          import sys,json
+          def data(p):return json.loads(next(l.split('ACTIVITY_LOCAL ',1)[1] for l in open(p) if l.startswith('ACTIVITY_LOCAL ')))
+          def neutral(c):return [c[0],*c[2:]]
+          a,b=map(data,sys.argv[1:])
+          assert list(map(neutral,a))==list(map(neutral,b))
+          print('OVERLAY_PRESCRIPTION_IDENTICAL',len(a),'; BEFORE NOTES',sum(x[1] for x in a),'; AFTER NOTES',sum(x[1] for x in b))
+          PY
+              ;;
+            pwa|bonus) python3 "$S/compat-cache.py" "$tmp/candidate"
+              CH14_TEST="$SUITE" .venv/bin/python "$S/compat-pwa.py" "$tmp/stock" "$tmp/candidate";;
+            *) exit 1;;
+          esac
+        env:
+          SUITE: ${{ matrix.suite }}
