@@ -20,9 +20,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = c5003c69b780d59a8fa2ea3ccd5701080c58d2e1
+          test "$(git hash-object demo2/index.html)" = 38daf3c6073631e60d2446edb293e854bb2a237c
+          cp -a --reflink=auto demo2 /tmp/maison-prior
+          curl -fsSL --connect-timeout 9 --max-time 25 --retry 2 "https://raw.githubusercontent.com/onestride-fr/stride/53a06f5cb117394ce17c745d2cd2c6491c88f894/demo2/index.html" -o /tmp/maison-prior/index.html
+          test "$(git hash-object /tmp/maison-prior/index.html)" = c5003c69b780d59a8fa2ea3ccd5701080c58d2e1
+          python3 ops/build-stride-demo-catalogue.py /tmp/maison-prior
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = aaf3618bdea1a42edd0e48481e44a71255819f3fe30fad5454056271c1800386
+          test "$(sha256sum /tmp/maison-prior/index.html | cut -d' ' -f1)" = aaf3618bdea1a42edd0e48481e44a71255819f3fe30fad5454056271c1800386
+          sha256sum /tmp/maison-prior/index.html demo2/index.html
           python3 -m venv .venv
           .venv/bin/pip -q --timeout 15 --retries 2 install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
@@ -225,6 +230,9 @@ jobs:
             page=ctx.new_page()
             errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
             prep(page)
+            if os.environ.get('QA_LEGACY')=='1':
+             # A pre-existing five-day cycle has no new creation marker, as attested in baseline.
+             page.evaluate("delete d.program.strideHomePair;save()")
             cat=catalogue(page)
             assert cat['activeBack']==({'trx':['trxrow'],'light':['dbrow']}.get(mode,[])),cat
             assert all(not q[1] for q in cat['unmodeled'])
@@ -270,10 +278,92 @@ jobs:
               complete(page,i)
               out.append({'step':i+1,'actual':strength,'preview':preview,'notes':notes,'recovery':False})
              assert page.evaluate('JSON.stringify(d.strideHomeGear)')==configured
-             result={'scenario':scenario,'historyCount':page.evaluate('d.history.length'),'completed':page.evaluate('d.program.completed'),'roles':out,'catalogue':cat}
+             opt=None
+             if scenario=='back-chest2-dbonly' and os.environ.get('QA_MODE')=='candidate':
+              date(page,7)
+              saved=page.evaluate("JSON.stringify([d.program,d.history,d.strideHomeGear])")
+              preview=selected_preview(page)
+              preview.get_by_role('button',name='Vérifier mon matériel Maison',exact=True).click()
+              panel=page.locator('#strideEquipmentDialog[open]')
+              field=panel.locator('#stridegear_bench');field.evaluate("el=>el.closest('details').open=true")
+              assert not field.is_checked()
+              field.check()
+              assert page.evaluate("JSON.stringify([d.program,d.history,d.strideHomeGear])")==saved
+              panel.get_by_role('button',name='Annuler',exact=True).click()
+              page.locator('#dashsettings[open]').evaluate("(d)=>d.remove()")
+              assert page.evaluate("JSON.stringify([d.program,d.history,d.strideHomeGear])")==saved
+              preview=selected_preview(page)
+              preview.get_by_role('button',name='Vérifier mon matériel Maison',exact=True).click()
+              panel=page.locator('#strideEquipmentDialog[open]')
+              field=panel.locator('#stridegear_bench');field.evaluate("el=>el.closest('details').open=true")
+              field.check()
+              panel.get_by_role('button',name='Enregistrer mon matériel',exact=True).click()
+              page.locator('#dashsettings[open]').evaluate("(d)=>d.remove()")
+              assert page.evaluate("strideGear('bench') && d.program.completed===2 && d.history.length===2")
+              assert page.evaluate("JSON.stringify([d.program,d.history])")==json.dumps(json.loads(saved)[:2],ensure_ascii=False,separators=(',',':'))
+              added=planned(page,2);assert added['preview']['exact']
+              assert 'dbrow' in added['plan'] and not any('Pas de tirage compatible' in w for w in added['warnings'])
+              opt={'checkboxDidNotWrite':True,'cancelNoWrite':True,'explicitSaveActivatesDbRow':True,'previewAndReader':added['plan']}
+             result={'scenario':scenario,'historyCount':page.evaluate('d.history.length'),'completed':page.evaluate('d.program.completed'),'roles':out,'catalogue':cat,'opt':opt}
             assert not errors,errors
             print('FINAL_GEAR',json.dumps(result,ensure_ascii=False),flush=True)
             ctx.close();b.close()
           finally:srv.shutdown()
           PY
-          .venv/bin/python -u /tmp/ch20-maison-gear.py "$PWD/demo2" "$SCENARIO"
+          cat >/tmp/ch20-gear-compare.py <<'PY'
+          
+          import json,sys
+          def get(path):
+           return json.loads(next(l.split('FINAL_GEAR ',1)[1] for l in open(path) if l.startswith('FINAL_GEAR ')))
+          old,new=map(get,sys.argv[1:3])
+          case=old['scenario'];assert new['scenario']==case and new['catalogue']==old['catalogue']
+          hint='Vérifier mon matériel Maison'
+          explain='pas de travail direct du dos'
+          bands='Les élastiques seuls n’ont pas encore de tirage illustré'
+          def has_dose(data,m):
+           return any(t[1]==m for t in (data.get('actual') or []))
+          def count(data,m):
+           return sum(has_dose(r,m) for r in data['roles'])
+          if case in ('chest-back5-band','back-chest5-band'):
+           assert old['completed']==new['completed']==5
+           assert old['historyCount']==5 and new['historyCount']==4
+           assert [r['step'] for r in new['roles'] if r['recovery']]==[3]
+           assert new['roles'][2]['noHistory'] and 'facultative' in new['roles'][2]['preview']
+           assert count(old,'chest')==5 and count(new,'chest')==2 and count(new,'back')==0
+           assert all(hint in r['preview'] and explain in r['preview'] and bands in r['preview'] for r in new['roles'] if has_dose(r,'chest'))
+           assert all('Pas de tirage compatible' not in r['preview'] for r in old['roles'])
+           assert all(has_dose(r,'quads') or has_dose(r,'hamstrings') for r in new['roles'] if not r['recovery'] and not has_dose(r,'chest'))
+           if len(sys.argv)>3:
+            legacy=get(sys.argv[3])
+            assert legacy==old,(legacy,old)
+          elif case=='glutes-upper5-band':
+           assert old['completed']==new['completed']==5 and old['historyCount']==new['historyCount']==4
+           assert [r.get('actual') for r in old['roles']]==[r.get('actual') for r in new['roles']]
+           assert all(explain in r['preview'] and bands in r['preview'] and hint in r['preview'] for r in new['roles'] if has_dose(r,'chest'))
+          elif case=='back-chest2-dbonly':
+           assert old['completed']==new['completed']==2 and old['historyCount']==new['historyCount']==2
+           assert [r.get('actual') for r in old['roles']]==[r.get('actual') for r in new['roles']]
+           assert all(hint in r['preview'] and 'aussi un banc' in r['preview'] for r in new['roles'])
+           assert new['opt'] and new['opt']['explicitSaveActivatesDbRow']
+          elif case=='once-back-band':
+           assert new['programNeverAdvanced'] and old['historyCount']==new['historyCount']==1
+           assert old['actual']['plan']==new['actual']['plan'] and not new['actual']['back']
+           assert hint not in old['preview'] and hint in new['preview'] and explain in new['preview'] and bands in new['preview']
+          else:
+           assert old==new,(case,old,new)
+          print('GAIN',json.dumps({'scenario':case,'workBefore':old['historyCount'],'workAfter':new['historyCount'],
+           'stepsBefore':[(r['step'],r.get('recovery'),r.get('actual')) for r in old.get('roles',[])],
+           'stepsAfter':[(r['step'],r.get('recovery'),r.get('actual')) for r in new.get('roles',[])],
+           'oncePreserved':new.get('programNeverAdvanced'),'inventoryConsent':new.get('opt')},ensure_ascii=False))
+          PY
+          dump() { tail -n 2 before.log after.log legacy.log 2>/dev/null | cut -c1-16000 || true; }
+          trap dump ERR
+          QA_MODE=stock .venv/bin/python -u /tmp/ch20-maison-gear.py /tmp/maison-prior "$SCENARIO" > before.log
+          QA_MODE=candidate .venv/bin/python -u /tmp/ch20-maison-gear.py "$PWD/demo2" "$SCENARIO" > after.log
+          if [[ "$SCENARIO" = chest-back5-band ]]; then
+            QA_MODE=candidate QA_LEGACY=1 .venv/bin/python -u /tmp/ch20-maison-gear.py "$PWD/demo2" "$SCENARIO" > legacy.log
+            .venv/bin/python -u /tmp/ch20-gear-compare.py before.log after.log legacy.log
+            for n in coach-home-muscle-roles coach-home-forecast coach-home-mixed-role coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
+          else
+            .venv/bin/python -u /tmp/ch20-gear-compare.py before.log after.log
+          fi
