@@ -12,7 +12,7 @@ def gesture(p,stage,dx,dy):
  c.detach()
 with sync_playwright() as pw:
  br=pw.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
- for w,h in [(390,844),(667,375)]:
+ for w,h in [(320,568),(390,844),(667,375)]:
   ctx=br.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,timezone_id='UTC',service_workers='block',reduced_motion='no-preference')
   p=ctx.new_page();p.set_default_timeout(9000);prep(p)
   p.evaluate("""()=>{Object.assign(d.program,{frequency:3,weeks:8,total:24});save();show('home')}""")
@@ -24,6 +24,7 @@ with sync_playwright() as pw:
   info=p.locator('#strideExerciseInfo[open]')
   dots=info.locator('.stride-mannequin-dots button')
   assert dots.count()>=2
+  expect(info.locator('.stride-mannequin-count')).to_be_hidden()
   sizes=dots.evaluate_all("a=>a.map(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,marker:getComputedStyle(e,'::after').width}))")
   assert all(x['w']>=44 and x['h']>=44 and x['marker'] in ('7px','9px') for x in sizes),sizes
   p.screenshot(path=f'screens/detail-{w}.png')
@@ -43,6 +44,11 @@ with sync_playwright() as pw:
   held=caption.text_content();stage.press('Space')
   assert not stage.evaluate("(e)=>stridePoseState(e).paused")
   expect(caption).not_to_have_text(held,timeout=4500)
+  coords=gallery.evaluate("""e=>{
+   const mid=x=>{const b=x.getBoundingClientRect();return b.x+b.width/2};
+   return [mid(e.querySelector('.slv-stage')),mid(e.querySelector('.slv-footer')),mid(e.querySelector('.slv-phase')),mid(e.querySelector('.slv-position'))]
+  }""")
+  assert max(coords)-min(coords)<=3,coords
   p.screenshot(path=f'screens/fullscreen-{w}.png')
   gesture(p,stage,0,85);expect(gallery).to_have_count(0)
   p.keyboard.press('Escape');p.keyboard.press('Escape')
@@ -50,6 +56,7 @@ with sync_playwright() as pw:
   p.evaluate("strideExerciseInfo('bike')")
   bikeinfo=p.locator('#strideExerciseInfo[open]')
   expect(bikeinfo.locator('.stride-mannequin-dots button')).to_have_count(0)
+  expect(bikeinfo.locator('.stride-mannequin-count')).to_be_hidden()
   bikeinfo.locator('[data-avatar-index]:visible').first.tap()
   expect(gallery.locator('.slv-position')).to_be_hidden()
   expect(gallery.get_by_role('button',name='Image suivante')).to_be_hidden()

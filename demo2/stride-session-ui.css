@@ -23,7 +23,7 @@ body :is(#strideLargeViewer,#strideBikePilotZones)[open]{
  display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;
  gap:8px;font-size:13px;text-align:center;min-height:44px;
 }
-#strideLargeViewer .slv-footer span{grid-column:2;grid-row:1}
+#strideLargeViewer .slv-footer>span{grid-column:2;grid-row:1}
 #strideLargeViewer .slv-footer button:last-child{grid-column:3;grid-row:1}
 :is(#strideLargeViewer,#strideBikePilotZones) button{
  margin:0;padding:0;width:44px;height:44px;min-width:44px;min-height:44px;
@@ -1021,5 +1021,7 @@ html #strideProgramRoadmap[open] .os-rm-dots button[aria-current="page"]::before
  grid-column:2;grid-row:1;display:grid;min-width:0;justify-items:center;align-content:center;gap:4px;
  text-align:center;line-height:1.15;
 }
-#strideLargeViewer .slv-phase{grid-column:auto;grid-row:auto;max-width:100%;overflow-wrap:anywhere}
+#strideLargeViewer .slv-caption>*{grid-area:auto;justify-self:center;text-align:center;max-width:100%}
+#strideLargeViewer .slv-phase{overflow-wrap:anywhere}
+#strideExerciseInfo.stride-exercise-consultation .stride-mannequin-count{display:none!important}
 #strideLargeViewer .os-quiet-indicators{display:flex;align-items:center;justify-content:center;gap:5px;min-height:10px}
