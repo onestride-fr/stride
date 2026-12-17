@@ -1,0 +1,38 @@
+name: QA CH19 context and planned date
+on:
+  push:
+    branches: [coach/qa-ch19-parcours-context-r265]
+    paths: ['demo2/index.html', 'demo2/tests/experiments/ch19-parcours-context/**', '.github/workflows/qa-ch19-parcours-context.yml']
+permissions:
+  contents: read
+jobs:
+  plans:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          s=c9edab1b480d75e64b467f2b3e79e0bd5622ca88
+          c=cce0763368f272a3ee916d36ecb37e4d13f70c49
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse "$c:demo2/index.html")"
+          test "$(git diff --name-only "$s" "$c")" = demo2/index.html
+          sha256sum demo2/index.html
+          tmp=$(mktemp -d)
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          for id in stock candidate; do cp -a demo2 "$tmp/$id"; done
+          git show "$s:demo2/index.html" > "$tmp/stock/index.html"
+          for id in stock candidate; do
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$id"
+            .venv/bin/python demo2/tests/experiments/ch19-parcours-context/native.py "$tmp/$id" "$id" | tee "$tmp/$id.log"
+          done
+          python3 - "$tmp/stock.log" "$tmp/candidate.log" <<'PY'
+          import sys,json
+          def parse(p):return json.loads(next(x[len('CONTEXT19 '):] for x in open(p) if x.startswith('CONTEXT19 ')))
+          a,b=map(parse,sys.argv[1:]); assert len(a)==len(b)==14 and a==b
+          print('Exact plans: 14 paired current/forward previews and starts')
+          PY
