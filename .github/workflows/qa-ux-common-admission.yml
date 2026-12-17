@@ -2,7 +2,7 @@ name: QA shared Programme / Parcours / Journal admission
 on:
   push:
     branches: [qa/ux-common-admission-r265]
-    paths: ['ops/qa/ux-common-admission/**','.github/workflows/qa-ux-common-admission.yml']
+    paths: ['ops/qa/ux-common-admission/candidate.sha']
 permissions:
   contents: read
 jobs:
@@ -34,6 +34,7 @@ jobs:
           INPUT_SHA="$(cat "$q/candidate.sha" 2>/dev/null || true)"
           if [ -n "$INPUT_SHA" ]; then
             [[ "$INPUT_SHA" =~ ^[0-9a-f]{40}$ ]]
+            export STRIDE_REQUIRE_ROADMAP=1
             git show "$INPUT_SHA:demo2/index.html" > "$tmp/candidate/index.html"
             printf 'Source under review: %s\n' "$INPUT_SHA"
           elif [ "$STRIDE_REQUIRE_MANUAL" = 1 ]; then

@@ -198,8 +198,15 @@ def native_read(pg,is_new):
   print('CANDIDATE: Programme S3 via app/browser; exercise S4 via Escape/browser; Parcours and native Journal restored')
  assert raw(pg)==baseline and state(pg)==before and pg.evaluate('window.qaConsultWrites')==0
 def guarded_manual(pg):
- snapshot=raw(pg);before=state(pg)
+ snapshot=raw(pg);before=state(pg);writes=pg.evaluate('window.qaConsultWrites')
  pg.locator('nav [data-route="home"]').click()
+ if os.environ.get('STRIDE_REQUIRE_ROADMAP')=='1':
+  marker=pg.locator('button.routeprogram[data-stride-program-roadmap]')
+  assert marker.count()==1
+  marker.click();overview=pg.locator('#strideProgramRoadmap[open]');overview.wait_for()
+  assert overview.locator('h2').count()==1 and 'Objectif principal' in overview.inner_text()
+  pg.keyboard.press('Escape');overview.wait_for(state='hidden')
+  assert marker.evaluate('el=>el===document.activeElement')
  dlg=open_program(pg)
  dlg.get_by_role('button',name='Ajuster ou réévaluer mon programme').click()
  dlg.get_by_role('button',name='Réglages manuels').click()
@@ -210,10 +217,13 @@ def guarded_manual(pg):
  pg.keyboard.press('Escape')
  pg.locator('nav [data-route="journey"]').click()
  timeline=pg.locator('details[data-stride-program-timeline]')
+ if os.environ.get('STRIDE_REQUIRE_ROADMAP')=='1':
+  assert timeline.count()==1 and timeline.get_attribute('open') is None
+  assert 'Voir toutes les semaines et les séances' in timeline.locator('summary').inner_text()
  if timeline.count() and timeline.get_attribute('open') is None:timeline.locator('summary').click()
  row=pg.locator('.journey-step').filter(has_text='Séance 6 ·').first
  assert 'Partielle' in row.inner_text() and 'étape validée' in row.inner_text()
- assert raw(pg)==snapshot and state(pg)==before
+ assert raw(pg)==snapshot and state(pg)==before and pg.evaluate('window.qaConsultWrites')==writes
  print('Manual and credited partial: true current figures, no save, partial classification remains visible')
 
 def cold_portrait(ctx,pg,cache,root):
