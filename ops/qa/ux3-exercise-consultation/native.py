@@ -135,9 +135,10 @@ def route(pg):pg.locator('nav [data-route="journey"]').click()
 def entry(pg,key):return pg.locator(f"#app .stride-exercise-row[onclick*=\"('{key}')\"]").first
 def panel(pg):return pg.locator('#strideExerciseInfo[open]')
 def engage(pg,key):
- row=entry(pg,key);row.scroll_into_view_if_needed();row.click()
+ row=entry(pg,key);row.scroll_into_view_if_needed()
+ pos=pg.evaluate("document.scrollingElement.scrollTop");row.tap()
  dlg=panel(pg);dlg.wait_for()
- return row,dlg
+ return row,dlg,pos
 def close(pg,dlg):dlg.get_by_role('button',name='Retour à la liste').click();dlg.wait_for(state='hidden')
 def check_offline(ctx,prior):
  global network_off
@@ -165,24 +166,31 @@ def check_consult(pg,full):
  before=raw(pg)
  pg.evaluate("""()=>{const keys=[profileKey,key,gymKey];window.qaWrites=[];for(const n of ['setItem','removeItem','clear']){const w=Storage.prototype[n];Storage.prototype[n]=function(...args){if(this===localStorage)qaWrites.push([n,keys.includes(args[0])]);return w.apply(this,args)}}}""")
  for k in ['hip','bike','ergellip']:
-  row,d=engage(pg,k)
+  row,d,pos=engage(pg,k)
   track=d.locator('.stride-mannequin-track').first
-  assert track.locator('.stride-mannequin-slide').count()>(1 if k=='hip' else 0)
+  assert track.locator('.stride-mannequin-slide').count()>(1 if k=='hip' else 0),k
   if k!='hip':assert track.locator('.stride-mannequin-slide').count()==1
   track.locator('[data-pose-state="ready"]').first.wait_for()
   if full:
    dims=bounds(d);assert dims['f']['width']>=38 and dims['b']['width']>=38,dims
    assert dims['f']['right']<=dims['t']['left']+1 and dims['b']['left']>=dims['t']['right']-1,dims
    assert dims['width']<=1 and dims['scroll']<=1,dims
-   assert d.locator('.stride-consult-guide section').count()>=1
+   assert d.locator('.stride-consult-guide section:visible').count()>=1
+   for button in d.locator('[data-consult-choice]:visible').all():
+    button.tap()
+    assert button.get_attribute('aria-pressed')=='true'
+    assert d.locator('[data-consult-step]:visible').count()==1 and d.locator('[data-consult-step]:visible p').inner_text().strip()
+   move=d.get_by_role('button',name='Mouvement',exact=True)
+   if move.is_visible():move.tap()
    assert not d.get_by_role('button',name='Valider la série').count()
    if k=='hip':
     pg.wait_for_function("""()=>document.querySelector('#strideExerciseInfo .stride-mannequin-track').scrollLeft>2""",timeout=5000)
     d.locator('.stride-bike-pilot-front').click();zones=pg.locator('#strideBikePilotZones[open]');zones.wait_for()
     assert zones.locator('.stride-bike-pilot-pair svg').count()==2
     zones.get_by_role('button',name='Fermer',exact=True).click();zones.wait_for(state='hidden')
-   current=track.locator('.stride-avatar-frame-button').first
-   current.scroll_into_view_if_needed();current.click()
+   i=track.evaluate('el=>Math.round(el.scrollLeft/el.clientWidth)')
+   current=track.locator('.stride-avatar-frame-button').nth(i)
+   current.scroll_into_view_if_needed();current.tap()
    gallery=pg.locator('#strideLargeViewer[open]');gallery.wait_for()
    stage=gallery.locator('.slv-stage')
    stage.locator('[data-pose-state="ready"]').wait_for()
@@ -193,7 +201,9 @@ def check_consult(pg,full):
     assert gallery.locator('button[aria-label="Image suivante"]').is_disabled() or not gallery.locator('button[aria-label="Image suivante"]').is_visible()
    gallery.get_by_role('button',name='Fermer',exact=True).click();gallery.wait_for(state='hidden')
   close(pg,d)
-  if full:assert row.evaluate('el=>el===document.activeElement')
+  if full:
+   assert row.evaluate('el=>el===document.activeElement')
+   assert abs(pg.evaluate('document.scrollingElement.scrollTop')-pos)<=1
  assert raw(pg)==before and pg.evaluate('qaWrites.length===0'),pg.evaluate('qaWrites')
  if full:
   assert pg.evaluate('d.active.sessionNumber===8&&d.active.logs.length===1&&d.active.logs[0].kg===12')
@@ -206,7 +216,7 @@ try:
   dims=(320,568) if os.environ['QA_ORIENTATION']=='portrait' else (667,375)
   ctx=browser.new_context(timezone_id='Europe/Paris',viewport={'width':dims[0],'height':dims[1]},has_touch=True,is_mobile=True,device_scale_factor=2)
   pg=ctx.new_page();pg.set_default_timeout(10000);visit(pg,False);worker(pg,OLD);check_cache(pg,OLD,stock);fixture(pg,'qa');setup(pg);route(pg)
-  _,d=engage(pg,'hip');print('Stock hip presentation',bounds(d),flush=True)
+  _,d,_=engage(pg,'hip');print('Stock hip presentation',bounds(d),flush=True)
   assert d.locator('.stride-bike-pilot-side:visible').count()==0
   close(pg,d)
   old_snapshot=raw(pg);switch_app(pg,candidate,NEW,OLD);assert raw(pg)==old_snapshot
