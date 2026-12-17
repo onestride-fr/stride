@@ -843,6 +843,17 @@ html[data-theme] body[data-page=journey] #app .os-par-session>button{padding:4px
  #app .os-par-has-extras .os-par-adjust{display:none}
  #app .os-ag-rest{min-height:17px}
 }
+@media(max-height:700px) and (orientation:portrait){
+ #app .os-par-week{position:relative}
+ #app .os-par-week-head{margin:0;padding:0;min-height:0}
+ #app .os-par-week-head b{line-height:1;font-size:12px}
+ #app .os-par-phase{position:absolute;inset:0 0 auto auto;max-width:45%;overflow-wrap:anywhere;line-height:1}
+ #app .os-par-week:has(.os-par-adjust){min-width:0}
+ #app .os-par-main,#app .os-par-content{min-width:0;gap:3px}
+ #app .os-par-session>button{width:100%;margin:0}
+ #app .os-par .os-par-adjust{inset-inline-end:3px}
+ #app .os-ag-rest{min-height:13px;line-height:1}
+}
 </style></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
  const root=document.documentElement,portrait=matchMedia('(orientation:portrait)');
