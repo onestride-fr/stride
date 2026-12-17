@@ -8,6 +8,12 @@ python3 -m venv .venv
 .venv/bin/pip -q install playwright==1.51.0
 P=.venv/bin/python
 case "$CASE" in
+ both-confirmed)
+  export CH15_COEXIST=1
+  "$P" ops/qa/ch15-selector-arbitration-r265/press-coexist.py /tmp/ch15-no-confirmed-accessory/demo2 chest 1 2 confirmed 90 3 after | tee /tmp/both-before
+  "$P" ops/qa/ch15-selector-arbitration-r265/press-coexist.py "$Q" chest 1 2 confirmed 90 3 after | tee /tmp/both-after
+  "$P" ops/qa/ch15-selector-arbitration-r265/compare-both.py
+  ;;
  press-*)
   E="${CASE#press-}"
   "$P" "$D/confirm-press-preview.py" "$R" chest 0 2 "$E" 90 3 before | tee /tmp/p-stock

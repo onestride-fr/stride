@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [press-confirmed, press-legacy-anchor, press-db-presumed, rank-fly, rank-lateral, rank-curl, rank-restricted, rank-target-present, dos]
+        case: [press-confirmed, press-legacy-anchor, press-db-presumed, rank-fly, rank-lateral, rank-curl, rank-restricted, rank-target-present, dos, both-confirmed]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

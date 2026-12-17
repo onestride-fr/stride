@@ -14,6 +14,20 @@ git hash-object "$Q/index.html"
 sha256sum "$Q/index.html" "$Q/coach-salle-exercise-variation.js"
 R=/tmp/ch15-pre-forecast/demo2
 mkdir -p "$R"; cp -a "$Q/." "$R/"
-git show "$G:ops/qa/gpt-salle-review-r265-next/control.py" >/tmp/ch15-d0-control.py
-python3 /tmp/ch15-d0-control.py "$R" preview
+python3 - "$R/index.html" "$Q/index.html" <<'PY'
+from pathlib import Path
+import sys,re
+r,q=map(Path,sys.argv[1:])
+s=r.read_text()
+s,n=re.subn(r' const referenceForecast=opts.futurePreview[^\n]+',' const referenceForecast=false;',s)
+assert n==1
+r.write_text(s)
+d=Path('/tmp/ch15-no-confirmed-accessory/demo2');d.mkdir(parents=True)
+import shutil
+shutil.copytree(q.parent,d,dirs_exist_ok=True)
+p=d/'index.html'
+s=p.read_text()
+assert s.count('if(!referenceForecast&&!rankedAccessory)')==1
+p.write_text(s.replace('if(!referenceForecast&&!rankedAccessory)','if(false&&!referenceForecast&&!rankedAccessory)',1))
+PY
 for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$Q/tests/$s.cjs"; done
