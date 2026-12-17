@@ -1,0 +1,25 @@
+name: QA Salle — jointure CH14 CH15 et CH17 exacts
+on:
+  push:
+    branches: [qa/ch14-ch15-ch17-selector-r265]
+    paths: ['.github/workflows/qa-ch14-ch15-ch17-selector-r265.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          bash ops/qa/ch14-ch15-ch17-selector-r265/stage.sh
+          for source in /tmp/ch17-precontract.html /tmp/ch17-compose-q/joint/index.html; do
+            status=0
+            git merge-file --diff3 -L CH14-15 -L r265 -L CH17 -p /tmp/ch15-release/index.html /tmp/ch-join-r265.html "$source" >/tmp/ch17-comments.html || status=$?
+            echo "MERGE STATUS $source: $status"
+            sed -n '/^<<<<<<< CH14-15/,/^>>>>>>> CH17/p' /tmp/ch17-comments.html
+            test "$status" -ge 1
+          done
