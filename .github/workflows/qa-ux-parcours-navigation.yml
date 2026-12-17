@@ -25,11 +25,12 @@ jobs:
           for id in stock candidate; do cp -a demo2 "$tmp/$id"; done
           git show "$s:demo2/index.html" > "$tmp/stock/index.html"
           if [ "$STRIDE_EDITION" = manual-projection ]; then
-            handoff=$(mktemp -d)
-            git worktree add --detach "$handoff" 941b1d0d80b39073c14e6e2f791c118b88b8219b
-            git diff 8c574f210a3e20d43d515354451b9e0b3e780a98 d17971a916d0b84de111e87000e4dec0b71974ef -- demo2/index.html | git -C "$handoff" apply --3way
-            cp "$handoff/demo2/index.html" "$tmp/candidate/index.html"
+            git show 941b1d0d80b39073c14e6e2f791c118b88b8219b:demo2/index.html > "$tmp/manual.html"
+            echo 'dd0c3611591054e3ff99a817078f82e7affd898f3e3522cb95cfdb3de1db87ea  '"$tmp/manual.html" | sha256sum -c
+            python3 ops/qa/ux-nav/project.py "$tmp/manual.html" "$tmp/candidate/index.html"
           fi
+          python3 ops/qa/ux-nav/project.py "$tmp/stock/index.html" "$tmp/check.html"
+          cmp "$tmp/check.html" demo2/index.html
           sha256sum "$tmp/"{stock,candidate}/index.html
           for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$id"; done
           q=ops/qa/ux-nav

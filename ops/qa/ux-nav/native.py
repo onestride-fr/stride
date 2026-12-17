@@ -192,7 +192,7 @@ try:
   reconnect(ctx,pg);switch_app(pg,stock,OLD,NEW);pg=go_offline(ctx,pg,OLD)
   assert raw(pg)==pending
   pg.locator('nav [data-route="history"]').click()
-  assert pg.locator('.compactjournal').count()==11,(pg.locator('.compactjournal').count(),pg.locator('#sessionpage').inner_text())
+  assert pg.locator('.journalgroup .compactjournal').count()==11,(pg.locator('.journalgroup .compactjournal').count(),pg.locator('#sessionpage').inner_text())
   assert pg.evaluate('d.history.length')==11 and not pg.evaluate('!!d.active')
   reconnect(ctx,pg);switch_app(pg,candidate,NEW,OLD)
   active_fixture(pg);existing=raw(pg);pg=go_offline(ctx,pg,NEW);active_read(pg)
