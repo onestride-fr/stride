@@ -1,0 +1,39 @@
+/* Scope: opened Parcours session itinerary only. Reader, rest and Journal untouched. */
+dialog.os-session-sheet[open]{inset:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));width:min(720px,calc(100vw - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right))));max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)));margin:auto;padding:7px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+dialog.os-session-sheet .os-sheet-head{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:stretch;gap:6px;margin:0 0 5px}
+dialog.os-session-sheet .os-sheet-head>button{width:44px;min-height:44px;height:100%;margin:0;padding:0;align-self:stretch}
+dialog.os-session-sheet .os-sheet-session{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;text-align:left;gap:7px;min-height:44px;border:1px solid var(--stride-border,#394641);background:var(--stride-surface,#1b2320);padding:4px 8px;border-radius:12px}
+dialog.os-session-sheet .os-sheet-session>i{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--accent,#79bba4);color:var(--accent,#79bba4);font-size:14px;font-style:normal}
+dialog.os-session-sheet .os-sheet-session h2{color:inherit;font-weight:780;font-size:15px;line-height:1.16;margin:0;overflow-wrap:anywhere}
+dialog.os-session-sheet .os-sheet-session small{display:block;color:inherit;opacity:.82;font-size:12px;line-height:1.1;margin-top:3px}
+dialog.os-session-sheet [data-stride-route-list]{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:3px;margin:0}
+dialog.os-session-sheet[data-os-two-cols] [data-stride-route-list]{grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog.os-session-sheet [data-stride-route-list] .stride-route-preview-row{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr);align-items:stretch;gap:3px;width:100%;min-width:0;margin:0;padding:0 2px;background:var(--stride-surface,#1b2320);border:1px solid var(--stride-border,#394641);border-radius:11px}
+dialog.os-session-sheet [data-stride-route-list] .stride-route-preview-row:has([data-route-handle]){grid-template-columns:16px minmax(0,1fr) 44px}
+dialog.os-session-sheet [data-stride-route-list] .stride-route-preview-row::before{content:var(--os-sheet-number);align-self:center;text-align:center;font-size:11px;opacity:.78;font-variant-numeric:tabular-nums}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise{display:flex;align-items:center;gap:5px;width:100%;min-width:0;min-height:44px;margin:0;padding:2px 3px;border:0!important;border-radius:8px;box-shadow:none;background:transparent!important;color:inherit!important;text-align:left}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise:focus-visible,dialog.os-session-sheet .stride-route-handle:focus-visible{outline:2px solid var(--accent,#79bba4);outline-offset:-2px}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise>div{min-width:0;flex:1}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise b{display:block;color:inherit;font-size:13px;font-weight:730;line-height:1.12;overflow-wrap:anywhere}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise small{display:inline;color:inherit;opacity:.84;font-size:11.5px;line-height:1.16;white-space:normal;overflow-wrap:anywhere}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise small+small::before{content:" · "}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise>span:last-child,dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise .stride-muscle-label{display:none!important}
+dialog.os-session-sheet [data-stride-route-list] .stride-exercise-thumb{width:27px;height:31px;flex:0 0 27px;object-fit:contain;object-position:center;border-radius:5px;margin:0}
+dialog.os-session-sheet .stride-route-handle{display:grid;place-items:center;min-height:44px;min-width:44px;width:44px;height:100%;margin:0;padding:0;color:var(--stride-muted,#a1b0aa)!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:9px;touch-action:none!important;cursor:grab}
+dialog.os-session-sheet .stride-route-handle svg{width:16px;height:24px;pointer-events:none}
+dialog.os-session-sheet .stride-route-dragging{z-index:3;opacity:.92}
+dialog.os-session-sheet .os-sheet-notes{margin:4px 0 0;border:1px solid var(--stride-border,#394641);border-radius:8px;padding:0 7px;font-size:13px}
+dialog.os-session-sheet .os-sheet-notes summary{padding:4px 0;cursor:pointer}
+dialog.os-session-sheet .os-sheet-layout>button[data-stride-pass-recovery]{min-height:44px;font-size:13px;margin:4px 0 0}
+dialog.os-session-sheet .os-sheet-notes :is(p,section,details){font-size:13px;margin:5px 0}
+dialog.os-session-sheet .os-sheet-notes [data-stride-route-status]{display:none}
+dialog.os-session-sheet:not([data-os-overflow]){overflow:hidden}
+@media(min-height:660px){dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise{min-height:48px}dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise b{font-size:14px}dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise small{font-size:12px}dialog.os-session-sheet .os-sheet-session h2{font-size:16px}}
+@media(min-width:560px) and (orientation:landscape){dialog.os-session-sheet{width:min(750px,calc(100vw - 16px));padding:6px}dialog.os-session-sheet .os-sheet-head{margin-bottom:4px}dialog.os-session-sheet [data-stride-route-list]{gap:3px 6px}}
+
+@media(max-width:365px) and (orientation:portrait){
+ dialog.os-session-sheet{padding:5px}
+ dialog.os-session-sheet .os-sheet-head{margin-bottom:4px}
+ dialog.os-session-sheet [data-stride-route-list]{gap:2px}
+ dialog.os-session-sheet [data-stride-route-list] .stride-route-preview-row{border:0;outline:1px solid var(--stride-border,#394641);outline-offset:-1px}
+}

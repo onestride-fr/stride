@@ -1,0 +1,34 @@
+name: QA r269 fiche de séance sur une page
+on:
+  push:
+    branches: [qa/r269-parcours-session-page]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            demo2
+            ops/qa/r269-parcours-session-page
+          persist-credentials: false
+      - run: |
+          set -eux
+          test "$(cat demo2/BUILD_REVISION)" = r269
+          test "$(git hash-object demo2/index.html)" = 75d914d4ab12dc503aa6dae0ebdcd792a6e6aab8
+          cd ops/qa/r269-parcours-session-page
+          node --check sheet.js
+          curl -fsSL https://raw.githubusercontent.com/onestride-fr/stride/2f89e6437b7173f734406e58d231a0a04787f694/ops/qa/r268-parcours-fiche-preflight/fixture.py -o fixture.py
+          python3 apply.py ../../../demo2/index.html
+          sha256sum ../../../demo2/index.html
+          python3 -m pip install playwright==1.53.0
+          CHROME="$(command -v google-chrome)" python3 native.py ../../../demo2 4 candidate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r269-fiche-seance-parcours
+          path: /tmp/session-*.png
