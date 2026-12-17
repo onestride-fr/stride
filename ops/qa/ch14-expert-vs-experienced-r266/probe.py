@@ -20,10 +20,10 @@ def arm(page,url,case):
  const gym='Salle fictive';
  const level=scenario==='regular'?'regular':'advanced';
  const focus=scenario==='hypertrophy'?'muscle':'strength';
- d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary:[],preferredFrequency:0,lastDuration:75,level,strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+ d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,strideProgramRemoved:true,focus,secondary:[],preferredFrequency:0,lastDuration:75,level,strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','abduct','kick','kbdead','stepup','legext','eq_kettlebell','eq_box'],absent:[]}};
- show('home');save();
+ save();bootProfile();
  }""",case)
  page.get_by_role('button',name='Objectifs',exact=False).first.click()
  dlg=page.locator('#goaldialog[open]');dlg.locator('#focus').select_option('muscle' if case=='hypertrophy' else 'strength')
