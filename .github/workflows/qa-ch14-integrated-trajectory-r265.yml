@@ -1,0 +1,53 @@
+name: QA CH14 integrated prospective and offline trajectories
+on:
+  push:
+    branches: [coach/qa-ch14-integrated-trajectory-r265]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [consent, dose, pwa, bonus]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 24
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse 49dc28c4e9b811fbd557eb7d883ac704f14285a3:demo2/index.html)"
+          test "$(git diff --name-only 554bd61e8f42df76cf2e408d47b5f776acfe75da 49dc28c4e9b811fbd557eb7d883ac704f14285a3)" = demo2/index.html
+          sha256sum demo2/index.html
+          tmp=$(mktemp -d)
+          mkdir "$tmp/qa"
+          for file in compat-cache.py compat-pwa.py; do git show 54cc5162b75761aecba844cb60795107eea61bba:demo2/tests/experiments/salle-dose-ch14/$file > "$tmp/qa/$file"; done
+          cp -a demo2 "$tmp/candidate"
+          cp -a demo2 "$tmp/stock"
+          prior=554bd61e8f42df76cf2e408d47b5f776acfe75da
+          if [[ "$SUITE" == pwa || "$SUITE" == bonus ]]; then prior=e6a379c4593c5d20365b9171e067dd21e4151b86; fi
+          git show "$prior:demo2/index.html" > "$tmp/stock/index.html"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$id"; done
+          case "$SUITE" in
+            consent)
+              for id in stock candidate; do .venv/bin/python "demo2/tests/experiments/ch14-integrated-trajectory/native.py" "$tmp/$id" "$id" | tee "$tmp/$id.out"; done
+              python3 - "$tmp/stock.out" "$tmp/candidate.out" <<'PY'
+          import sys,json
+          parse=lambda p: json.loads(next(l.split('EXPERIENCE_REVIEW ',1)[1] for l in open(p) if l.startswith('EXPERIENCE_REVIEW ')))
+          a,b=map(parse,sys.argv[1:]);assert len(a)==len(b)==17 and a==b
+          print('INTEGRATED_COMPARABLE',len(a),'; consent cancellation and next workout same as native profile change in parent')
+          PY
+              ;;
+            dose) for suite in coach-recovery-advisory coach-recovery-pass coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$suite.cjs" "$tmp/candidate"; done
+              .venv/bin/python "demo2/tests/experiments/ch14-integrated-trajectory/dose.py" "$tmp/candidate" candidate;;
+            pwa|bonus) python3 "$tmp/qa/compat-cache.py" "$tmp/candidate"
+              CH14_TEST="$SUITE" .venv/bin/python "$tmp/qa/compat-pwa.py" "$tmp/stock" "$tmp/candidate";;
+            *) exit 1;;
+          esac
+        env:
+          SUITE: ${{ matrix.suite }}
