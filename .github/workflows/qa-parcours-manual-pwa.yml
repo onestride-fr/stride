@@ -1,0 +1,37 @@
+name: QA manual settings exact PWA roundtrip
+on:
+  push:
+    branches: [coach/qa-parcours-manual-pwa-r265]
+    paths: ['ops/qa/parcours-manual-pwa/**','.github/workflows/qa-parcours-manual-pwa.yml']
+permissions:
+  contents: read
+jobs:
+  roundtrip:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          c=941b1d0d80b39073c14e6e2f791c118b88b8219b
+          s=e6a379c4593c5d20365b9171e067dd21e4151b86
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse "$c:demo2/index.html")"
+          echo 'dd0c3611591054e3ff99a817078f82e7affd898f3e3522cb95cfdb3de1db87ea  demo2/index.html' | sha256sum -c
+          tmp=$(mktemp -d)
+          for id in stock candidate; do cp -a demo2 "$tmp/$id"; done
+          git show "$s:demo2/index.html" > "$tmp/stock/index.html"
+          for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$id"; done
+          q=ops/qa/parcours-manual-pwa
+          python3 "$q/cache.py" "$tmp/candidate"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          .venv/bin/python "$q/native.py" "$tmp/stock" "$tmp/candidate"
+        env:
+          STRIDE_MODE: ${{ matrix.mode }}
