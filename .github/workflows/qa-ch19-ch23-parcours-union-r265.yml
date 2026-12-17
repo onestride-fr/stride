@@ -1,0 +1,30 @@
+name: QA CH19 et CH23 composition de l’aperçu Parcours
+on:
+  push:
+    branches: [qa/ch19-ch23-parcours-union-r265]
+    paths: ['.github/workflows/qa-ch19-ch23-parcours-union-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [context, recovery, combined, ch23-push-venue-empty, ch23-push-venue-presumed-alt, ch23-lateral-venue-db]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: onestride-fr/stride
+          ref: 7b9ef974d01ebb6edaaea59589495ee067216ab7
+          path: qa15
+          persist-credentials: false
+      - run: bash ops/qa/ch19-ch23-parcours-union-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: bash ops/qa/ch19-ch23-parcours-union-r265/run.sh
