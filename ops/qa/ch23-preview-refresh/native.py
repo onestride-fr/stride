@@ -106,6 +106,10 @@ try:
     # Positive Guide state for an actually selected, explicitly confirmed machine.
     key=next(k for k in planA['plan'] if k in ('row','lat'))
     assert 'Matériel confirmé' in guide(page,d0,key)
+    assert 'pec' in planA['plan'] and page.evaluate("!exercisePresent('pec')")
+    unknown=page.evaluate("strideRouteExerciseName('pec')")
+    assert unknown in dt.locator('[data-stride-equipment-assumed]').inner_text()
+    assert 'présumée, non confirmée' in guide(page,d0,'pec')
     dt.locator('summary').click()
    settings=open_settings(page,d0)
    settings.locator('select[onchange^="selectGym"]').select_option(B)
@@ -138,6 +142,7 @@ try:
    active=launch(page);assert active=={'plan':after['plan'],'dose':after['dose'],'gym':B},(after,active)
    recalled=seek(page,'cablelatbar')
    assert recalled[0] in ('','0') and all('37' not in t for t in recalled[1]),recalled
+   assert any('31' in t and 'Charge non reprise' in t for t in recalled[1]),recalled
    assert p0(page)==saved
    out.append([size,planA,missing,after,active,recalled])
    print('EQ23',mode,size,'confirmed venue A, no pulls in B, pulley substitute in B with no inherited load',flush=True)
