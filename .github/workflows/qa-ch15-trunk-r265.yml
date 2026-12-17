@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [trunk-regular, trunk-advanced, trunk-legacy, trunk-flexion-unknown, trunk-flexion-absent, trunk-short, trunk-restricted, trunk-gym-mat, home-trunk, home-floor, home-trunk-no-mat]
+        case: [trunk-regular, trunk-advanced, trunk-legacy, trunk-flexion-unknown, trunk-flexion-absent, trunk-flexion-foreign, trunk-short, trunk-restricted, trunk-gym-mat, home-trunk, home-floor, home-trunk-no-mat]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -27,7 +27,7 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           mkdir /tmp/candidate
-          git fetch --no-tags --depth=1 origin f15e6918cd7931edcfa9f1c4a11375b7b8b247e9
+          git fetch --no-tags --depth=1 origin 821ce29d99a8a7e4c068e341c4491e43cedbc276
           git archive FETCH_HEAD demo2 | tar -xf - -C /tmp/candidate
           for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do STRIDE_INDEX_HTML=/tmp/candidate/demo2/index.html node "/tmp/candidate/demo2/tests/$s.cjs"; done
           W=2; case "$CASE" in trunk-advanced|home-floor) W=4 ;; esac
