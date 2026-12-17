@@ -1,0 +1,33 @@
+name: QA CH14 – condition sportive et pratique de la musculation
+on:
+  push:
+    branches: [qa/ch14-salle-force-level-matrix-r265]
+    paths: ['.github/workflows/qa-ch14-salle-force-level-matrix-r265.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: ["strength:2:35","strength:3:45","strength:4:60","chest:3:45","glutes:4:60"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Profils fictifs et deux premières semaines
+        env:
+          SAMPLE: ${{ matrix.sample }}
+        run: |
+          set -euo pipefail
+          echo "0b6ce96babe1cbc9ff5ec34bcdaa5329e75fdd76c170343b3eab6f3469e2b9ec  demo2/index.html" | sha256sum -c
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          IFS=: read -r F D L <<< "$SAMPLE"
+          for p in "beginner new" "regular new" "regular familiar"; do
+            read -r LEVEL EXPERIENCE <<< "$p"
+            .venv/bin/python ops/qa/ch14-salle-force-level-matrix-r265/native.py demo2 "$LEVEL-$EXPERIENCE" 2 "$LEVEL" "$EXPERIENCE" "$F" "$D" "$L"
+          done
