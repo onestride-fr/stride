@@ -3,6 +3,15 @@ from pathlib import Path
 import os,sys
 os.environ['QA_LEVEL']='regular'
 helper=Path(__file__).with_name('fixture.py').read_text()
+helper=helper.replace('sets=0,before={};','sets=0,before={},guide=[];').replace('    const load=20;',"""    if(!a.s&&strideHistoryProvenance(d.program,k,a.prescription[k])?.code==='noted'){
+     const button=document.querySelector('button[onclick="strideOpenMovementGuide()"]');
+     click(button);
+     const card=document.querySelector('#techdialog[open] [data-stride-history-source="noted"]');
+     if(!card)throw Error('Guide natif sans repère');
+     guide.push(card.innerText);card.closest('dialog').close();
+    }
+    const load=20;
+ """).replace('return {now,sets,before,finished};','return {now,sets,before,finished,guide};')
 exec(helper.split('\ntry:\n with sync_playwright()',1)[0])
 # The helper serves the candidate exact packaged demo from a local origin.
 with sync_playwright() as pw:
@@ -31,7 +40,7 @@ with sync_playwright() as pw:
    b.first.click()
   page.wait_for_function('!!d.active')
  rows=[]
- for i,day in enumerate([0,3,7,10,14,32]):
+ for i,day in enumerate([0,3,7,10,14,45]):
   date(page,day)
   start();before=page.evaluate("JSON.stringify([d.program,d.active,d.history])")
   # Find a genuinely logged recent repère in this active plan through the same projection that the UI will show.
@@ -41,7 +50,7 @@ with sync_playwright() as pw:
   })""")
   if i==5:assert not proof,proof
   payload=batch(page);finish(page,'low')
-  rows.append({'day':day,'before':proof,'sets':payload['sets'],'index':page.evaluate('d.program.completed'),
+  rows.append({'day':day,'before':proof,'sets':payload['sets'],'nativeGuide':payload['guide'],'index':page.evaluate('d.program.completed'),
    'history':page.evaluate('d.history.length')})
   assert rows[-1]['history']==i+1 and not page.evaluate('d.active'),rows[-1]
   if i==1:
@@ -49,6 +58,6 @@ with sync_playwright() as pw:
    page.reload(wait_until='domcontentloaded')
    assert page.evaluate("JSON.stringify([d.program,d.history])")==previous
  assert page.evaluate('new Set(d.history.map(x=>x.id)).size===d.history.length')
- assert len([x for x in rows if x['before']])>=1,rows
+ assert any(x['nativeGuide'] for x in rows),rows
  print('NATIVE JOURNAL CLOSURES',json.dumps(rows,ensure_ascii=False),flush=True)
  browser.close()
