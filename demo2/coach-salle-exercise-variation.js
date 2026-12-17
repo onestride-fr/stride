@@ -72,5 +72,58 @@
   }
   return null;
  }
- return {select};
+ // Easy preparation, not a second endurance prescription. Stable by slot;
+ // a never-confirmed device is not used to justify a change of support.
+ function warmup({kind,index,frequency,level,experience,eligible}){
+  const options=kind==='lowerA'?['walkmill','bike','ergellip']:
+   kind==='lowerB'?['bike','walkmill','ergellip']:
+   kind==='upperB'||kind==='pull'?(experience==='familiar'&&level!=='beginner'?['ergellip','walkmill','bike','ergrow']:['walkmill','bike','ergellip']):
+   kind==='fullA'||kind==='fullB'?(index%frequency===0?['bike','walkmill','ergellip']:['walkmill','ergellip','bike']):
+   ['bike','walkmill','ergellip'];
+  return options.find(eligible)||null;
+ }
+ const complementary=Object.freeze({
+  pec:['cableflylow','cablefly'],
+  lateral:['dblateral'],
+  curl:['hammercurl','cablecurl'],
+  tri:['cablebartri'],
+  cablecrunch:['crunch']
+ });
+ const stationFamily=Object.freeze({pec:'machine',cableflylow:'pulley',cablefly:'pulley',lateral:'machine',
+   dblateral:'free',curl:'machine',hammercurl:'free',cablecurl:'pulley',tri:'machine',
+   cablebartri:'pulley',cablecrunch:'pulley',crunch:'body'});
+ function selectComplement({rows,pool,allocate,info,weights,history,programId,venue,frequency,index}){
+  if(!Array.isArray(rows)||rows.length<3||!Array.isArray(history)||!Number.isInteger(index)||index<0||
+     !Number.isInteger(frequency)||frequency<2||frequency>7||!programId||!venue)return null;
+  const records=history.filter(h=>h?.programId===programId&&!h.once&&!h.supplemental&&!h.isSharedWorkout);
+  // Never introduce a swap after a slot has been used unless all recorded
+  // prescriptions for that slot already used exactly that variant.
+  const observed=records.filter(h=>Number.isInteger(h.sessionNumber)&&h.sessionNumber>0&&
+    (h.sessionNumber-1)%frequency===index%frequency);
+  if(observed.some(h=>h.sessionNumber>=index+1||h.partial||h.shortened||h.gym!==venue||
+     h.originalGym&&h.originalGym!==venue||!Array.isArray(h.originalPlan)))return null;
+  if(index>=frequency&&!observed.length)return null;
+  const keys=rows.map(r=>r.k);
+  for(const old of rows.slice(1).filter(r=>complementary[r.k]).sort((a,b)=>
+   (weights[info(b.k)?.muscle]||0)-(weights[info(a.k)?.muscle]||0))){
+   const source=info(old.k);
+   if(!source?.allowed||!source.confirmed||source.compound||source.timed||source.perSide||
+      (weights[source.muscle]||0)<3||!keys.some(k=>info(k)?.compound&&info(k)?.muscle===source.muscle)||
+      !pool.includes(old.k)||old.strideForceRole||old.strengthPhase||old.techniqueIntro||old.techniqueGuidance||old.techniqueHandoff)continue;
+   for(const k of complementary[old.k]){
+    const target=info(k);
+    if(keys.includes(k)||keys.some(x=>stationFamily[x]===stationFamily[k]&&info(x)?.muscle===source.muscle)||
+       !target?.allowed||!target.confirmed||!target.media||target.compound||target.timed||target.perSide||
+       source.pattern!==target.pattern||!equal(sorted(source.credits),sorted(target.credits))||
+       observed.some(h=>h.originalPlan.includes(old.k)||!h.originalPlan.includes(k)))continue;
+    const alternate=allocate(old.k,k);
+    const expected=keys.map(x=>x===old.k?k:x);
+    if(!Array.isArray(alternate)||!equal(alternate.map(x=>x.k),expected)||
+       alternate.some((x,i)=>!equal(doseWithoutKey(x),doseWithoutKey(rows[i]))))continue;
+    return {rows:alternate,key:k,replaces:old.k};
+   }
+  }
+  return null;
+ }
+ return {select,warmup,selectComplement};
 });

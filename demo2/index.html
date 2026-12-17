@@ -540,7 +540,7 @@ body.training:has(#app> :is(.routework:not(.stride-video-work),.routepause.strid
 body.training #app:has(> :is(.routework:not(.stride-video-work),.routepause.stride-gym-pause)){
  overscroll-behavior:none!important;
 }
-</style><script src="./stride-coach-safety.js?v=12"></script><script src="./stride-coach-weekdays.js?v=1"></script><script src="./stride-coach-aerobic.js?v=2"></script><script src="./coach-salle-exercise-variation.js?v=1"></script><style id="stride-parcours-adaptive-density">
+</style><script src="./stride-coach-safety.js?v=12"></script><script src="./stride-coach-weekdays.js?v=1"></script><script src="./stride-coach-aerobic.js?v=2"></script><script src="./coach-salle-exercise-variation.js?v=2"></script><style id="stride-parcours-adaptive-density">
 /* Adaptive layout for the composed Parcours; no data or session-player styles. */
 .ux266-journey [data-ux-panel=today]{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .ux266-journey .journey-summary h2{color:inherit;overflow-wrap:anywhere;line-height:1.16}
@@ -4736,6 +4736,16 @@ const spot=cardioChoice==='gymcardio'&&kind==='lowerA'&&mins>=40&&!tired&&!choos
  ['walkmill','bike','ergellip','cardio','ergrow'].find(k=>safeAvailable(k)):null;
 if(spot)reserve=Math.min(20,Math.floor(mins/4));
 let specificFinish=reserve&&kind==='combined'?coachCardio([],p,true,hikingSpecific):null;let warmup=specificFinish?coachCardio([specificFinish],p,false):spot?coachCardio([spot],p,false):aerobic;if(specificFinish&&['running','cycling','racket'].includes(sportType(p))&&exercisePresent(specificFinish)&&warmup&&!exercisePresent(warmup))warmup=null;
+const strideMixedWarmup=window.OneStrideSalleExerciseVariation?.warmup;
+if(strideMixedWarmup&&p?.id&&!intro&&!p.onceKind&&!p.trial&&!p.closed&&!d.active&&!strideAtHome()&&!strideJunior()&&
+   d.strideGymConfirmed&&!gyms[gymName()]?.archived&&(!p.gym||p.gym===gymName())&&
+   !opts.forceCheck&&!opts.curlShadow&&!chooseTraining&&!tired&&!ext.hard&&factor===1&&ready.factor===1&&
+   event.stage==='none'&&!specificFinish&&!spot&&!reserve&&
+   ![p.focus,...(p.secondary||[])].some(g=>['sport','endurance','mobility'].includes(g))&&
+   ['fullA','fullB','upperA','upperB','lowerA','lowerB','push','pull'].includes(kind)&&!strideRecentHealthSignal(now)){
+ warmup=strideMixedWarmup({kind,index:p.completed,frequency:p.frequency,level:d.level,experience:d.strideResistanceExperience,
+  eligible:k=>safeAvailable(k)&&exercisePresent(k)&&!!strideMannequinEntry(k)?.images?.length});
+}
 if(warmup)add(warmup,1,0,'',Math.min(6,Math.max(3,Math.floor(mins*.1))),easy);else {let warmupMinutes=Math.min(5,Math.max(3,Math.floor(mins*.1)));remaining-=warmupMinutes;warnings.push('Avant le renforcement, prévois '+warmupMinutes+' min d’échauffement progressif sans douleur, incluses dans le budget de durée.');}
 const canComplement=mins>=70&&!strideUsesBalancedFive(p)&&!tired&&!chooseTraining&&factor===1&&!ext.hard&&!(strideProgramLayout(p)==='anchors'&&d.level==='beginner');
 const extraPool=canComplement?resolveGymTemplate(strideDurationComplements(kind)):[];
@@ -4795,17 +4805,25 @@ if(strideChestConfirmed)warnings.push("La presse horizontale est déclarée abse
     !(d.coachRestrictions||[]).length&&!(d.movementRestrictions||[]).length&&!(d.painExcluded||[]).length&&
     !strideRecentHealthSignal(now)&&!hardFatigue(now)){
   const station=k=>({allowed:!!E[k]&&safeAvailable(k),confirmed:exercisePresent(k),media:!!strideMannequinEntry(k)?.images?.length,
-   pattern:movementPatterns[k],credits:muscleCredits(k),compound:strideCompound(k),timed:strideUsesEffortClock(k),
+   pattern:movementPatterns[k],credits:muscleCredits(k),muscle:muscleFor(k),compound:strideCompound(k),timed:strideUsesEffortClock(k),
    perSide:strideKnownUnilateral(k)||/par c[oô]t[eé]/i.test(String(E[k]?.[2]||''))});
   const mapSlot=(keys,from,to)=>keys.filter(k=>k!==to).map(k=>k===from?to:k);
   const replaceAccessory=(from,to)=>strideSeriesBudget(p,mapSlot(pool,from,to),now,
    {...strideLowerOptions,extraPool:mapSlot(extraPool,from,to)});
-  rankedAccessory=variationApi.select({rows:prescribedRows,pool:[...new Set([...pool,...extraPool])],
+  const accessoryContext={rows:prescribedRows,pool:[...new Set([...pool,...extraPool])],
    allocate:replaceAccessory,info:station,history:d.history,
    programId:p.id,venue:gymName(),frequency:p.frequency,index:p.completed,kind,now,
-   since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal});
+   since:Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0),health:strideHistoryHealthSignal};
+  rankedAccessory=variationApi.select(accessoryContext);
+  const ordinaryFocus=['upper','chest','back','arms','shoulders','glutes','legs','core','muscle'];
+  const complement=!rankedAccessory&&!strength&&!reserve&&
+   [p.focus,...(p.secondary||[])].some(g=>ordinaryFocus.includes(g))&&
+   ![p.focus,...(p.secondary||[])].some(g=>['sport','endurance','mobility'].includes(g))?
+   variationApi.selectComplement?.({...accessoryContext,weights:goalWeights(p)}):null;
+  if(complement)rankedAccessory=complement;
   if(rankedAccessory)warnings.push((E[rankedAccessory.key][0]||'Cet exercice')+
-   ' varie le travail accessoire de la semaine. Tes repères, la dose et le repos restent identiques. Utilise une charge adaptée à ce mouvement.');
+   (complement?' complète ton travail prioritaire avec un support différent.':' varie le travail accessoire de la semaine.')+
+   ' Tes mouvements principaux, la dose et le repos restent identiques. Utilise une charge adaptée à ce mouvement.');
  }
 for(const row of rankedAccessory?.rows||prescribedRows){
  const intensity=row.strideForceRole==='technique'?'Consolidation : un peu plus de répétitions, une charge maîtrisée et une marge de 2–3 répétitions.':row.strideForceRole==='force'?'Force : séries courtes, charge maîtrisée et une marge de 2–3 répétitions.':row.strengthPhase?'Bloc force : séries plus courtes sur ce mouvement déjà maîtrisé. Garde une marge de 2–3 répétitions ; la charge n’est pas changée.':tired||factor<1?'Très facile, garde 4–5 répétitions en réserve.':row.techniqueHandoff?'Tu retrouves la plage de force sur cet exercice. Garde une charge maîtrisée ; aucune hausse n’est imposée.':row.techniqueGuidance?strideNormalTechniqueCue(row.k):row.techniqueIntro?'Technique d’abord : choisis une résistance facile à contrôler et garde une marge. Arrête la série si le geste se dégrade.':phase.phase==='base'?'Apprends le mouvement : garde 3–4 répétitions en réserve.':'Garde 2–3 répétitions en réserve, sans dégrader la technique.';

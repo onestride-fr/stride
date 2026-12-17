@@ -1,0 +1,42 @@
+name: QA r268 Coach Salle warm-up and accessory balance
+on:
+  push:
+    branches: [qa/coach-salle-r268-warmup-mix]
+permissions:
+  contents: read
+jobs:
+  native:
+    timeout-minutes: 18
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            demo2
+            ops/qa/coach-salle-r268-warmup-mix
+      - name: Préparer le témoin exact
+        run: |
+          test "$(git rev-parse HEAD^)" = 0b5a1a2745475c9b5da2cec14144ba2a102e7e34
+          test "$(git rev-parse HEAD^:demo2/index.html)" = 93cb172fc4a426d1ea4be9cb5fb16d4e04abbb39
+          mkdir stock evidence
+          git archive HEAD^ demo2 | tar -xf - -C stock
+          git diff --name-only HEAD^ HEAD -- demo2 > evidence/product-files.txt
+          diff -u <(printf '%s\n' demo2/coach-salle-exercise-variation.js demo2/index.html demo2/sw.js) evidence/product-files.txt
+      - name: Règles calculatoires et invariants
+        run: node ops/qa/coach-salle-r268-warmup-mix/contract.cjs
+      - name: Rejouer les huit semaines et douze clôtures
+        run: |
+          python3 -m pip install playwright==1.58.0
+          for arm in stock candidate; do
+            if [ "$arm" = stock ]; then root=stock/demo2; else root=demo2; fi
+            python3 ops/qa/coach-salle-r268-warmup-mix/calculated.py "$root" > "evidence/$arm-projected.json"
+            python3 ops/qa/coach-salle-r268-warmup-mix/native.py "$root" > "evidence/$arm-native.jsonl"
+          done
+          python3 ops/qa/coach-salle-r268-warmup-mix/check.py evidence | tee evidence/report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: warmup-accessory-before-after
+          path: evidence
