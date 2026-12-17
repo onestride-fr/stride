@@ -1,0 +1,37 @@
+name: QA CH14 voluntary experience bridge
+on:
+  push:
+    branches: [coach/qa-ch14-experience-bridge-r265]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 5
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object demo2/index.html)" = "$(git rev-parse 49dc28c4e9b811fbd557eb7d883ac704f14285a3:demo2/index.html)"
+          test "$(git diff --name-only 554bd61e8f42df76cf2e408d47b5f776acfe75da 49dc28c4e9b811fbd557eb7d883ac704f14285a3)" = demo2/index.html
+          sha256sum demo2/index.html
+          tmp=$(mktemp -d)
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          for id in stock candidate; do
+            cp -a demo2 "$tmp/$id"
+            if [[ "$id" == stock ]]; then git show 554bd61e8f42df76cf2e408d47b5f776acfe75da:demo2/index.html > "$tmp/$id/index.html"; fi
+            python3 ops/build-stride-demo-catalogue.py "$tmp/$id"
+            .venv/bin/python "demo2/tests/experiments/ch14-experience-bridge/native.py" "$tmp/$id" "$id" | tee "$tmp/$id.out"
+          done
+          python3 - "$tmp/stock.out" "$tmp/candidate.out" <<'PY'
+          import json,sys
+          read=lambda p: json.loads(next(l.split('EXPERIENCE_REVIEW ',1)[1] for l in open(p) if l.startswith('EXPERIENCE_REVIEW ')))
+          a,b=map(read,sys.argv[1:])
+          assert len(a)==15 and len(b)==16 and a==b[:-1]
+          assert b[-1][0]=='consent' and b[-1][3]=={'declared':'familiar','preserved':True}
+          print('PRESCRIPTION_IDENTICAL',len(a),'; explicit choice persisted separately')
+          PY
