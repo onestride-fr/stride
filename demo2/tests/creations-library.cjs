@@ -33,6 +33,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await create('Salle A','press');await home();
  await venue('Maison');await create('Maison B','bird');
  await op('plan');await p.fill('#planName','Mixte');
+ await p.fill('#planGoal','OBJECTIF_PRIVÉ');await p.fill('#planStart','2031-02-03');
+ await p.fill('[data-plan=phase]','PHASE_PRIVÉE');
  await op('week');await p.locator('#weeks select[data-plan=model]').last().selectOption({index:1});
  await op('save-plan');await op('continue');
  assert.match(dialogs.at(-1),/Lieu/);
@@ -77,11 +79,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   const promise=p.waitForEvent('download');
   await p.locator('[data-op=copy][data-type='+type+']').first().click();
   const raw=fs.readFileSync(await (await promise).path(),'utf8');
-  assert.doesNotMatch(raw,/kg|history|health|QA|Salle A|Ada|Mixte|Maison B|occurrence|owner|manualModelId|birthDate|18/);
+  assert.doesNotMatch(raw,/kg|history|health|QA|Salle A|Ada|Mixte|Maison B|occurrence|owner|manualModelId|birthDate|18|PRIVÉ|2031|schedule|goal|phase|start|logs|versions|profile|date/);
   return JSON.parse(raw);
  };
  const session=await download('session'),plan=await download('program');
+ assert.deepEqual(Object.keys(plan).sort(),['kind','sessions','type','version','weeks']);
  assert.deepEqual(plan.weeks,[[0],[1]]);
+ for(const m of plan.sessions){
+  assert.deepEqual(Object.keys(m).sort(),['exercises','place','rounds']);
+  for(const x of m.exercises){
+   assert.deepEqual(Object.keys(x).sort(),['exercise','restAfter','series']);
+   for(const set of x.series)assert.deepEqual(Object.keys(set).sort(),['reps','rest']);
+  }
+ }
  assert.deepEqual(session.sessions[0].exercises[0].series,[{rest:120,reps:10}]);
  const source=await ev("JSON.stringify([profiles.items.qa,localStorage.getItem('onestride.manual.templates.v1:qa')])");
  await home();await ev("switchProfile('qb')");await venue('QA');await open();
@@ -91,7 +101,26 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert.equal(await ev("localStorage.getItem('onestride.manual.templates.v1:qb')"),null);
  await upload(session);assert.equal(await p.inputValue('[data-key=kg]'),'0');
  await p.fill('[data-key=kg]','9');await p.locator('#creations [type=submit]').click();
+ await settle();
+ const firstSession=await ev("JSON.parse(localStorage.getItem('onestride.manual.templates.v1:qb')).models[0]");
+ await upload(session);await p.fill('[data-key=kg]','3');
+ await p.locator('#creations [type=submit]').click();await settle();
+ const savedSessions=await ev("JSON.parse(localStorage.getItem('onestride.manual.templates.v1:qb')).models");
+ assert.equal(savedSessions.length,2);assert.deepEqual(savedSessions[0],firstSession);
+ assert.notEqual(savedSessions[1].id,firstSession.id);
+ assert.notEqual(savedSessions[1].draft.exercises[0].occurrence,firstSession.draft.exercises[0].occurrence);
  await upload(plan);await p.fill('#load-0-0','7.5');await op('accept-copy');
+ const firstPlan=await ev('d.manualPlans[0]');
+ const unsafe=structuredClone(plan);unsafe.sessions[0].health={weight:78};
+ const rejected=p.waitForEvent('dialog');await upload(unsafe);assert.match((await rejected).message(),/incompatible/);
+ assert.deepEqual(await ev('d.manualPlans'),[firstPlan]);
+ await upload(plan);await p.fill('#load-0-0','4');await op('accept-copy');
+ const savedPlans=await ev('d.manualPlans');
+ assert.equal(savedPlans.length,2);assert.deepEqual(savedPlans[0],firstPlan);
+ assert.notEqual(savedPlans[1].id,firstPlan.id);
+ assert.notEqual(savedPlans[1].weeks[0][0],firstPlan.weeks[0][0]);
+ assert.equal(savedPlans[1].registry.models[0].draft.exercises[0].series[0].kg,4);
+ console.log('Contrat de copie v1 contrôlé par liste blanche. Double import séance et programme, identifiants distincts, santé rejetée, aucune substitution.');
  await op('continue');assert.equal(await p.inputValue('#kg'),'7.5');
  assert.equal(await ev("JSON.stringify([profiles.items.qa,localStorage.getItem('onestride.manual.templates.v1:qa')])"),source);
  assert.equal(await ev("JSON.parse(localStorage.getItem('onestride.manual.templates.v1:qb')).models[0].draft.exercises[0].series[0].kg"),9);
