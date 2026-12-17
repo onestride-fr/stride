@@ -47,3 +47,12 @@
  #strideUpcomingSession.ux266-preview>.ux266-preview-toolbar{grid-column:2;align-self:center}
  #strideUpcomingSession.ux266-preview>:is([data-stride-route-list],.ux266-pager,.ux266-preview-notes){grid-column:1/-1}
 }
+@media (orientation:landscape) and (min-width:600px) and (max-height:550px){
+ .ux266-journey [data-ux-panel=today]:has(>progress){grid-template-areas:"status status" "session session" "work cta" "done cta" "cycle cycle";grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .ux266-journey [data-ux-panel=today]:has(>progress)>small{grid-area:status}
+ .ux266-journey [data-ux-panel=today]:has(>progress)>h2{grid-area:session}
+ .ux266-journey [data-ux-panel=today]:has(>progress)>p{grid-area:work}
+ .ux266-journey [data-ux-panel=today]:has(>progress)>progress{grid-area:done}
+ .ux266-journey [data-ux-panel=today]:has(>progress)>button{grid-area:cta}
+ .ux266-journey [data-ux-panel=today]:has(>progress)>.ux266-progress{grid-area:cycle}
+}

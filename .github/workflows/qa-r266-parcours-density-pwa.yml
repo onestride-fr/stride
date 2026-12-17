@@ -34,7 +34,7 @@ jobs:
           python compose.py
           cp index.html "$cand/index.html"
           python ../r266-parcours-density/apply.py "$cand/index.html"
-          echo "e60bc7c2a0a0b8d0e98948dfe0661f644ae848da96fcdda43050cdfdaa5a4d72  $cand/index.html" | sha256sum -c
+          echo "84db9adf4a7056c62091d453ede462c7d8aa90ef04de5480f80fc7865ff60e2d  $cand/index.html" | sha256sum -c
           python - "$cand/sw.js" <<'PY'
           from pathlib import Path
           import sys
@@ -45,3 +45,4 @@ jobs:
           PY
           pip install playwright==1.53.0
           STRIDE_CHROMIUM="$(command -v google-chrome)" python ../r266-parcours-density-pwa/pwa.py "$stock" "$cand"
+          CHROME="$(command -v google-chrome)" python native.py "$cand" 4 candidate
