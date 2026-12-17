@@ -1,0 +1,34 @@
+name: QA CH17 missed Force targets
+on:
+  push:
+    branches: ['qa/ch17-force-missed-target-r265']
+    paths: ['.github/workflows/qa-ch17-force-miss.yml','ops/qa/ch17-force-missed-target/native.py','ops/qa/ch17-force-missed-target/stage.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - level: beginner
+            weeks: 4
+          - level: regular
+            weeks: 8
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          set -euo pipefail
+          python3 -m venv /tmp/ch17-target-pw
+          /tmp/ch17-target-pw/bin/pip install playwright==1.53.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export QA_LEVEL="${{ matrix.level }}"
+          bash ops/qa/ch14-ch15-ch17-selector-r265/build.sh
+          root=/tmp/ch15-release
+          /tmp/ch17-target-pw/bin/python -u ops/qa/ch17-force-missed-target/native.py "$root" "${{ matrix.weeks }}" baseline
+          if test -f ops/qa/ch17-force-missed-target/stage.py; then
+            python3 ops/qa/ch17-force-missed-target/stage.py "$root/index.html"
+            /tmp/ch17-target-pw/bin/python -u ops/qa/ch17-force-missed-target/native.py "$root" "${{ matrix.weeks }}" candidate
+          fi
