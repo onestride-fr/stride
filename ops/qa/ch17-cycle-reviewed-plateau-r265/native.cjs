@@ -14,7 +14,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
  page.on('pageerror',err=>errors.push(err.message));
  await page.goto('http://127.0.0.1:'+srv.address().port,{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>typeof strideRouteProgramAt==='function');
- const cases=['plateau','partial','missing-load','fatigue','other-room','rest-changed','early-set-gain','effort-improving','bonus','old-cycle','unobserved-target','gap','maintenance-objective','renew-good'];
+ const cases=['plateau','frequent-plateau','partial','missing-load','fatigue','other-room','rest-changed','early-set-gain','effort-improving','bonus','old-cycle','unobserved-target','gap','maintenance-objective','renew-good'];
  const out=[];
  for(const test of cases){
   const row=await page.evaluate(({focus,secondary,level,station,weeks,test})=>{
@@ -34,14 +34,14 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
    if(!planned&&test!=='maintenance-objective')throw Error('Station non prescrite par vrai Parcours : '+focus+'/'+station);
    const dose=planned||{sets:2,reps:'8–12',rest:90,kind:'fullA',lo:8};
    p.completed=p.total;
-   d.history=Array.from({length:4},(_,j)=>{
-    const venue=test==='other-room'&&j===3?'Autre salle fictive':gym,end=now-(22-j*7+(test==='gap'?16:0))*day;
+   d.history=Array.from({length:test==='frequent-plateau'?7:4},(_,j)=>{
+    const venue=test==='other-room'&&j===3?'Autre salle fictive':gym,end=now-((test==='frequent-plateau'?25-j*4:22-j*7)+(test==='gap'?16:0))*day;
     const changed=test==='rest-changed'&&j===3?15:0;
     const originalDose={sets:dose.sets,reps:dose.reps,rest:dose.rest+changed};
     const outside=test==='bonus'&&j===3;
     const reps=i=>dose.lo+(i>0?1:0)+(test==='early-set-gain'&&j>=2&&i===0?1:0)+(test==='renew-good'&&j===3&&i>0?1:0);
     const kg=test==='missing-load'?0:20;
-    return {programId:test==='old-cycle'&&j===3?'autre-cycle':p.id,sessionNumber:p.total-9+j*3,sessionKind:dose.kind,
+    return {programId:test==='old-cycle'&&j===3?'autre-cycle':p.id,sessionNumber:p.total-(test==='frequent-plateau'?18:9)+j*3,sessionKind:dose.kind,
       gym:venue,originalGym:venue,start:end-60e5,end,closureKind:test==='partial'&&j===3?'interrupted':'finished',partial:test==='partial'&&j===3,
       feedback:{difficulty:'normal',fatigue:test==='fatigue'&&j===3?'high':'normal'},
       originalPlan:outside?['bike']:[station],
@@ -63,7 +63,7 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
    console.error('BASELINE',test,row.declaredStable,row.html.slice(0,320));
   }
   if(candidate){
-   assert.equal(row.offer,test==='plateau',test+': '+row.html);
+   assert.equal(row.offer,['plateau','frequent-plateau'].includes(test),test+': '+row.html);
    if(test!=='maintenance-objective')assert(!row.declaredStable,test+': '+row.html);
   }
   if(test==='plateau'){
@@ -82,7 +82,10 @@ const srv=http.createServer((q,s)=>{let p=path.join(root,new URL(q.url,'http://1
    }
    await page.getByRole('button',{name:'Actualiser ou confirmer mes objectifs',exact:false}).click();
    await page.getByRole('button',{name:'Valider mes objectifs et voir le prochain programme',exact:false}).click();
-   await page.getByRole('button',{name:'Accepter mon programme',exact:false}).click();
+   await page.locator('button[onclick="manualProgram()"]').click({timeout:8000});
+   await page.locator('#pweeks').selectOption(String(weeks));
+   await page.locator('#pfreq').selectOption('3');
+   await page.getByRole('button',{name:'Valider',exact:true}).click();
    const renewed=await page.evaluate(()=>({id:d.program.id,focus:d.program.focus,secondary:d.program.secondary,reps:JSON.stringify(d.history),active:!!d.active,
      plan:strideRouteProgramAt(d.program,0,strideRouteTarget()).plan}));
    assert.notEqual(renewed.id,'plateau-'+focus);
