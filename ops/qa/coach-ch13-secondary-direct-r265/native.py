@@ -214,7 +214,7 @@ with sync_playwright() as p:
    if week==0 and j==1:
     page.evaluate('goalEditor(false)')
     d0=program()
-    page.locator('#strideIntakeDuration').select_option('45')
+    page.locator('#strideIntakeDuration').select_option(os.environ.get('RHYTHM_MINS','45'))
     page.get_by_role('button',name='Mettre à jour mon programme actuel',exact=True).click()
     page.wait_for_function("!document.getElementById('goaldialog')")
     d1=program()
@@ -240,6 +240,7 @@ with sync_playwright() as p:
     page.locator('button[onclick="strideUpcomingSession()"]').click()
     offer=page.locator('#strideUpcomingSession[open]')
     toggle=offer.locator('[data-stride-arm-recall-toggle]')
+    print(json.dumps({'entry':variant,'week':week+1,'preview':offer.inner_text().split('\n')[2],'offer':bool(toggle.count()),'wanted':os.environ.get('RHYTHM_MINS','45')},ensure_ascii=False),flush=True)
     wants=os.environ.get('ARMS_UI')=='yes' and variant=='glutesarms3' and week>0
     if wants:
      assert toggle.count()==1,offer.inner_text()
@@ -262,8 +263,8 @@ with sync_playwright() as p:
    if nonblock:
     ordinary.click();warnings+=1
    page.wait_for_function('!!d.active')
-   report=page.evaluate("""()=>{const a=d.active;return {id:a.programId,kind:a.sessionKind,budget:a.mins,plan:a.plan,groups:a.plan.map(muscleFor),dose:a.plan.map(k=>[k,a.originalPrescription[k]?.sets,a.originalPrescription[k]?.reps,a.originalPrescription[k]?.rest]),allowed:a.plan.map(exercisePresent)}}""")
-   assert report['id']==before['id'] and report['kind']==expected and report['budget']==(55 if not total else 45),(variant,week,j,report,expected)
+   report=page.evaluate("""()=>{const a=d.active;return {id:a.programId,kind:a.sessionKind,budget:a.mins,planned:a.plannedMinutes,plan:a.plan,groups:a.plan.map(muscleFor),dose:a.plan.map(k=>[k,a.originalPrescription[k]?.sets,a.originalPrescription[k]?.reps,a.originalPrescription[k]?.rest]),allowed:a.plan.map(exercisePresent)}}""")
+   assert report['id']==before['id'] and report['kind']==expected and report['budget']==(55 if not total else int(os.environ.get('RHYTHM_MINS','45'))),(variant,week,j,report,expected)
    assert report['plan'] and any(g and g not in ('cardio','mobility') for g in report['groups']),report
    # Only explicit hardware absence is forbidden; presumed availability remains legitimate in stock.
    assert not page.evaluate("d.active.plan.some(k=>(gyms[d.gym].absent||[]).includes(k))"),report
