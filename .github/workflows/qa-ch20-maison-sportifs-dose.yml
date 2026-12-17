@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = e6648162a36a924849ca713cd96c7c4c687da906
+          test "$(git hash-object demo2/index.html)" = c5003c69b780d59a8fa2ea3ccd5701080c58d2e1
           cp -a --reflink=auto demo2 /tmp/composed-athlete
           curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/5960c3c89bfb945165a5a753e2491d63e8df237a/demo2/index.html" -o /tmp/composed-athlete/index.html
           test "$(git hash-object /tmp/composed-athlete/index.html)" = 6cbc453ec8b37bac34b7e408429c03a842fd9723
@@ -285,7 +285,7 @@ jobs:
             assert variants
             assert any('strideSquat' in x['work'] for x in cand['specs'] if x['step'] not in variants)
             if case=='glutes-upper-body':
-             assert any('pas de mouvement qui les cible directement' in ' '.join(x['warnings']) for x in cand['specs'])
+             assert any('les sollicite seulement en complément' in ' '.join(x['warnings']) for x in cand['specs'])
           print(json.dumps({'scenario':case,'closuresEachArm':cand['journal'],'volumeMatched':same,'complementaryUnilateralAt':variants,'additionalRealRepWork':extra,'unlabelledDosesChangedByHistory':diff,'minutes_before':[x['total'] for x in stock['specs']],'minutes_after':[x['total'] for x in cand['specs']]},ensure_ascii=False),flush=True)
           PY
           dump() { tail -n 2 stock.log candidate.log 2>/dev/null | cut -c1-5500 || true; }
