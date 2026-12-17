@@ -44,7 +44,7 @@ function strideCycleReturnPreview(p,spec){
   const text=state==='first'
    ?'Cela fait plus de deux semaines depuis ton dernier passage comparable sur ce poste. Retrouve un repère confortable ; le Coach réévaluera après deux passages rapprochés.'
    :'Tu as déjà repris ce mouvement depuis la pause. Garde un repère confortable sur ce deuxième passage ; le Coach réévaluera ensuite avec les deux résultats comparables.';
-  return '<section data-stride-progression data-stride-cycle-return="'+state+'"><small>TON REPÈRE · '+esc(strideExerciseTitle(k))+'</small><p>'+esc(text)+'</p></section>';
+  return '<section data-stride-progression data-stride-cycle-return="'+state+'" data-stride-cycle-return-key="'+esc(k)+'"><small>TON REPÈRE · '+esc(strideExerciseTitle(k))+'</small><p>'+esc(text)+'</p></section>';
  }
  return '';
 }
