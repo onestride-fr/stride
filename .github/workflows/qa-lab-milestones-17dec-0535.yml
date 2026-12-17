@@ -1,0 +1,165 @@
+name: QA only - OneStride Lab Coach proof refresh
+on:
+  push:
+    branches: [qa/lab-milestones-17dec-0535-browser]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 86fa5748554cc7a1a02749c7e8f3b0d7c47ca121
+          path: candidate
+          fetch-depth: 5
+          persist-credentials: false
+      - name: Périmètre exact et conservation des jauges et éditions
+        working-directory: candidate
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          b='92766b1f4698a16b9ef304b2e984605d3f90841e'
+          c='86fa5748554cc7a1a02749c7e8f3b0d7c47ca121'
+          path='animation-lab/project-coach/progress.json'
+          git=lambda *args:subprocess.check_output(['git',*args],text=True)
+          assert git('diff','--name-only',b,c).splitlines()==[path,'animation-lab/quality-reliability/progress.json']
+          a=json.loads(git('show',b+':'+path))
+          n=json.loads(Path(path).read_text())
+          assert n==json.loads(git('show',c+':'+path))
+          assert {k:v for k,v in a.items() if k!='rows'}=={k:v for k,v in n.items() if k!='rows'}
+          assert len(a['rows'])==len(n['rows'])==37
+          changed=[]
+          for before,after in zip(a['rows'],n['rows']):
+            if before!=after:
+              changed.append(after['id'])
+              assert {k:v for k,v in before.items() if k not in ('inProgress','validation')}=={k:v for k,v in after.items() if k not in ('inProgress','validation')}
+          assert changed==[15,17,19,23],changed
+          qpath='animation-lab/quality-reliability/progress.json'
+          qb=json.loads(git('show',b+':'+qpath))
+          qc=json.loads(git('show',c+':'+qpath))
+          assert len(qb['rows'])==len(qc['rows'])==15
+          assert qb['rows'][1:]==qc['rows'][1:]
+          for key in qb['rows'][0]:
+            if key!='validation': assert qb['rows'][0][key]==qc['rows'][0][key],key
+          assert '49976034736' in qc['rows'][0]['validation']
+          print('Scores, dates historiques, éditions et illustrations rigoureusement inchangés.')
+          PY
+      - name: Ateliers natifs et preuve visible en Chrome
+        run: |
+          npm install --no-package-lock --no-save playwright-core@1.51.0
+          export LAB_CHROME="$(command -v google-chrome)"
+          python3 -m http.server 8765 --directory candidate & trap 'kill $!' EXIT
+          cat > lab-test.cjs <<'JAVASCRIPT'
+          const { chromium } = require('playwright-core');
+          const assert=require('node:assert/strict');
+          (async()=>{
+           const n=await chromium.launch({executablePath:process.env.LAB_CHROME});
+           const origin='http://127.0.0.1:8765';
+           let cards=0;
+           for(const viewport of [{width:390,height:844},{width:844,height:390}]){
+            const ctx=await n.newContext({viewport,serviceWorkers:'block'});await ctx.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+            const page=await ctx.newPage();
+            for(const [key,panel,count] of [['projet-coach','labProjectCoach',37],['personnalisation-partage','labPersonalisationPartage',19],['qualite-fiabilite','labQualityReliability',15]]){
+             await page.goto(origin+'/animation-lab/?atelier='+key);
+             const root=page.locator('#'+panel),rows=root.locator('details');
+             await rows.last().waitFor({state:'visible'});
+             assert.equal(await rows.count(),count);
+             const first=rows.first();await first.locator('summary').click();
+             for(const name of ['Responsable','En cours','Réalisé','Reste à développer','Blocages','Validation et tests','Démo','Officielle']){
+              const label=first.getByText(name,{exact:true});assert.equal(await label.count(),1,name);assert(await label.isVisible(),name);
+             }
+             assert(await root.evaluate(e=>e.scrollWidth<=e.clientWidth+1),key+' overflow');
+             if(count===37){
+              assert(await root.getByText('69 %',{exact:true}).first().isVisible());
+              assert.equal(await root.locator('.project-coach-tick').count(),114);
+              assert.equal(await root.locator('.project-coach-tick[data-morning]').count(),0);
+              assert.equal(await root.getByText(/depuis ce matin/i).count(),0);
+              assert(await first.getByText('Historique de la jauge',{exact:true}).isVisible());
+              const titles=await root.locator('.project-coach-tick').evaluateAll(xs=>xs.map(x=>x.title));
+              assert.equal(titles.filter(t=>/16[ /]déc\.?|16\/12/.test(t)).length,38,titles.slice(0,3));
+              assert(titles.every(t=>!/^Ce matin|^17[ /]déc/i.test(t)));
+              for(const [title,expected] of [
+                ['13. Stratégie de programmation',['de27d562','49949770160','877368eb','ca960ff0','49955878106','49956664527']],
+                ['14. Niveaux sportifs',['07f20b44','49949411848','49938802313','49939731222','49940250665','49953282743','49954281669']],
+                ['15. Bibliothèque et variété',['01c1ca6d','49948864680','49951541722','f31ac40d','49952408061','49953730728','49955912667']],
+                ['16. Bisets, supersets et techniques avancées',['121894ca','Codex 1 Cloud','27 parcours','Non activé.']],
+                ['17. Progression et périodisation',['97228692','49945285261','49940918269','49941395089','49956469762','8871cd8e']],
+                ['20. Entraînement à domicile',['11cd986d','49950298196','49951044946','49954123714']],
+                ["13. Stratégie de programmation",['49966602882','Sur branche, pas intégré']],
+                ["14. Niveaux sportifs",['49966308572','Sur branche, pas intégré']],
+                ["15. Bibliothèque et variété",['49962023886','Sur branche, pas intégré']],
+                ["17. Progression et périodisation",['49967004737','Sur branche, pas intégré']],
+                ["20. Entraînement à domicile",['49966084081','Sur branche, pas intégré']],
+                ["22. Séances ponctuelles",['49968016052','Sur branche, pas intégré']],
+                ["23. Matériel et remplacements",['49966751454','Sur branche, pas intégré']],
+                ["24. Estimation de durée",['49967298468','Sur branche, pas intégré']],
+                ["13. Stratégie de programmation",["49972065229","Sur branche, pas intégré"]],
+                ["17. Progression et périodisation",["49971693130","Sur branche, pas intégré"]],
+                ["19. Récupération et adaptation",["49970653849","Sur branche, pas intégré"]],
+                ["20. Entraînement à domicile",["49972115954","Sur branche, pas intégré"]],
+                ["22. Séances ponctuelles",["49970237264","Sur branche, pas intégré"]],
+                ["23. Matériel et remplacements",["49971747205","Sur branche, pas intégré"]],
+                ["27. Qualité sportive",["49972059230","Sur branche, pas intégré"]],
+                ["15. Bibliothèque et variété",["49973779629","49974425851"]],
+                ["17. Progression et périodisation",["49975344011","49975817617"]],
+                ["19. Récupération et adaptation",["49974909786"]],
+                ["23. Matériel et remplacements",["49974909786"]]
+              ]){
+                const card=rows.filter({has:page.getByText(title,{exact:true})});
+                assert.equal(await card.count(),1,title);
+                if(!await card.evaluate(e=>e.open))await card.locator('summary').click();
+                for(const e of expected){
+                  const match=card.getByText(e==='Non activé.'?e:new RegExp(e),{exact:e==='Non activé.'});
+                  assert(await match.first().isVisible(),title+' '+e);
+                }
+              }
+              await root.getByRole('button',{name:'Priorité Salle'}).click();assert.equal(await root.locator('details:visible').count(),11);
+              await root.getByRole('button',{name:'Tous les chapitres'}).click();assert.equal(await root.locator('details:visible').count(),37);
+              assert(await root.getByRole('heading',{name:'Nouveaux développements du Coach 2.0'}).isVisible());
+              assert(await root.getByRole('heading',{name:'Fonctions sportives prioritaires'}).isVisible());
+             }
+             if(count===19){
+              for(const [idx,marker] of [[5,'49945413030'],[6,'49945886804'],[9,'aucune charge'],[15,'49945296010']]){
+               const card=rows.filter({has:page.getByText(new RegExp('^'+idx+'\\. '))});
+               assert.equal(await card.count(),1,'Chapitre '+idx);
+               if(!await card.evaluate(e=>e.open))await card.locator('summary').click();
+               assert(await card.getByText(new RegExp(marker,'i')).first().isVisible(),marker);
+              }
+              assert(await rows.filter({has:page.getByText('6. Programme personnalisé',{exact:true})}).getByText(/n.existe pas encore/i).isVisible());
+             }
+             if(count===15){
+              assert(await first.getByText(/49976034736/).first().isVisible());
+              assert(await first.getByText(/1,14 Mo/).first().isVisible());
+              const protect=rows.filter({has:page.getByText('2. Protection contre les pertes de données',{exact:true})});
+              if(!await protect.evaluate(e=>e.open))await protect.locator('summary').click();
+              assert(await protect.getByText(/ancien onglet peut encore écrire/i).isVisible());
+              assert(await protect.getByText(/aucune preuve d.incident utilisateur/i).isVisible());
+             }
+             cards+=count;
+            }
+            await page.goto(origin+'/animation-lab/?atelier=images');
+            const iroot=page.getByRole('tabpanel',{name:'Images d’exercices'});
+            assert(await iroot.isVisible());
+            await iroot.getByRole('button',{name:'Choisir',exact:true}).click();
+            await iroot.locator('[data-pick=avatar]').selectOption('gold-f');
+            await iroot.locator('[data-pick=move]').selectOption('reverse-lunge');
+            await iroot.getByRole('button',{name:'Voir l’exercice',exact:true}).click();
+            const d=iroot.locator('[data-part=detail]');
+            assert(/Fente arrière/.test(await d.locator('h3').innerText()));
+            assert.equal(await d.locator('small[data-action]').innerText(),'À vérifier');
+            assert(!await page.evaluate(()=>localStorage.getItem('stride-lab-image-reviews-v1')));
+            assert.equal(await page.locator('#labVersion').innerText(),'Lab V1.92.327');
+            console.log('PASS',viewport.width,viewport.height,'Coach/Qualité/Personnalisation/Images, sans avis réel');
+            await ctx.close();
+           }
+           assert.equal(cards,142); console.log('Six ouvertures des ateliers Lab, 142 cartes, détails, filtres et indicateurs, portrait/paysage.');
+           await n.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JAVASCRIPT
+          node lab-test.cjs
