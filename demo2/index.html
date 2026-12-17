@@ -4734,7 +4734,13 @@ function manualProgram(){
  dlg.innerHTML='<h2>Réglages manuels</h2>'+(current?'<p>Programme actuel : '+esc(weeks)+' semaines · '+esc(frequency)+' séances par semaine · '+esc(current.completed)+' / '+esc(current.total)+' étapes validées.</p>':'')+
  '<label>Durée du programme (semaines)<select id="pweeks">'+options(durations,weeks,'semaine')+'</select></label>'+
  '<label>Fréquence (séances par semaine)<select id="pfreq">'+options([1,2,3,4,5,6,7],frequency,'séance')+'</select></label>'+
- btn('Valider','confirmProgram()',true)+btn('Retour au programme','programDialog()');
+ btn('Valider','strideConfirmManualProgram()',true)+btn('Retour au programme','programDialog()');
+}
+function strideConfirmManualProgram(){
+ const dlg=document.getElementById('programdialog'),p=d.program;
+ if(!dlg?.dataset.strideManualProgram||d.active||d.pendingGoalReview)return confirmProgram();
+ if(p&&p.completed<p.total&&p.weeks===+dlg.querySelector('#pweeks').value&&p.frequency===+dlg.querySelector('#pfreq').value){dlg.remove();return}
+ return confirmProgram();
 }
 function strideReviewProgramRhythm(p,weeks,freq,source){
  const total=weeks*freq,owner=profiles.current,baseline=JSON.stringify(p);
