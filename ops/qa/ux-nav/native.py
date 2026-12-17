@@ -104,6 +104,7 @@ def entry(pg):return pg.locator('.sessiondetail')
 def back_app(pg):pg.locator('.sessionback').click()
 def native_read(pg,is_new):
  baseline=raw(pg);before=state(pg)
+ pg.evaluate("""()=>{const set=Storage.prototype.setItem;window.qaConsultWrites=0;Storage.prototype.setItem=function(k,v){if(k===profileKey)++window.qaConsultWrites;return set.call(this,k,v)}}""")
  pg.locator('nav [data-route="history"]').click()
  group=pg.locator('.journalgroup').first
  assert group.get_attribute('open') is not None
@@ -151,7 +152,7 @@ def native_read(pg,is_new):
   the_old.wait_for();assert archived.get_attribute('open') is not None
   assert abs(pg.evaluate('document.scrollingElement.scrollTop')-pos)<=1
   print('CANDIDATE: Programme S3 via app/browser; exercise S4 via Escape/browser; Parcours and native Journal restored')
- assert raw(pg)==baseline and state(pg)==before
+ assert raw(pg)==baseline and state(pg)==before and pg.evaluate('window.qaConsultWrites')==0
 try:
  with sync_playwright() as pw:
   browser=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
@@ -166,7 +167,7 @@ try:
   reconnect(ctx,pg);switch_app(pg,stock,OLD,NEW);pg=go_offline(ctx,pg,OLD)
   assert raw(pg)==pending
   pg.locator('nav [data-route="history"]').click()
-  assert pg.locator('.sessiontile').count()==11
+  assert pg.locator('.compactjournal').count()==11,(pg.locator('.compactjournal').count(),pg.locator('#sessionpage').inner_text())
   print('PWA r265 -> candidate -> r265, offline each arm, original stored profile/Journal exactly preserved')
   browser.close()
 finally:srv.shutdown()
