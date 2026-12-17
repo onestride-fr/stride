@@ -57,6 +57,28 @@ try:
         page.clock.set_fixed_time(datetime(2026,1,5,18,tzinfo=timezone.utc))
         def now_shift(ms):
             page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
+        def complete_workout():
+            for _ in range(120):
+                state=page.evaluate("()=>({i:d.active.i,n:d.active.plan.length,rest:d.active.rest,now:Date.now(),timed:!!document.querySelector('#strideCardioAction')})")
+                if state['i']>=state['n']:break
+                if state['rest']:
+                    now_shift(max(state['rest'],state['now'])+1000)
+                    # Finish the pause through its native button.
+                    page.locator('button[onclick="strideFinishExerciseRest(d.active)"]').click()
+                    continue
+                if state['timed']:
+                    page.locator('#strideCardioAction').click()
+                    now_shift(page.evaluate("d.active.cardioTimer.end")+1000)
+                    page.evaluate("strideUpdateCardioAction()")
+                    page.locator('#strideCardioAction').click()
+                    continue
+                page.locator('#kg').fill('10')
+                page.locator('#reps').fill('10')
+                page.locator('#strideWorkSetAction').click()
+            assert page.evaluate('d.active.i>=d.active.plan.length')
+            page.locator('button[onclick="finish()"]').click()
+            page.get_by_role('button',name='Enregistrer mon bilan').click()
+            page.wait_for_function('!d.active')
         previous=None
         snapshot=None
         read_profile="()=>JSON.stringify([d.program,d.active,d.history])"
@@ -140,6 +162,14 @@ try:
                 page.evaluate("show('home')")
                 page.get_by_role('button',name='C’est parti',exact=False).first.click()
                 page.wait_for_function('!!d.active')
+                complete_workout()
+                assert page.evaluate("d.program.completed===1 && d.history.length===1 && d.history[0].closureKind==='finished'")
+                old_journal=page.evaluate("JSON.stringify(d.history[0])")
+                now_shift(page.evaluate("Date.now()")+2*86400000)
+                page.evaluate("show('home')")
+                page.get_by_role('button',name='C’est parti',exact=False).first.click()
+                if page.locator('[data-stride-ordinary-launch]').count():page.locator('[data-stride-ordinary-launch]').click()
+                page.wait_for_function('!!d.active')
                 snapshot=page.evaluate(read_profile)
             if index==0:
                 witness.goto(origin,wait_until='domcontentloaded')
@@ -199,28 +229,9 @@ try:
             if index==1:
                 page.get_by_role('button',name='Reprendre →',exact=True).click()
                 assert page.evaluate(read_profile)==snapshot
-                for _ in range(120):
-                    state=page.evaluate("()=>({i:d.active.i,n:d.active.plan.length,rest:d.active.rest,now:Date.now(),timed:!!document.querySelector('#strideCardioAction')})")
-                    if state['i']>=state['n']:break
-                    if state['rest']:
-                        now_shift(max(state['rest'],state['now'])+1000)
-                        # Finish the pause through its native button.
-                        page.locator('button[onclick="strideFinishExerciseRest(d.active)"]').click()
-                        continue
-                    if state['timed']:
-                        page.locator('#strideCardioAction').click()
-                        now_shift(page.evaluate("d.active.cardioTimer.end")+1000)
-                        page.evaluate("strideUpdateCardioAction()")
-                        page.locator('#strideCardioAction').click()
-                        continue
-                    page.locator('#kg').fill('10')
-                    page.locator('#reps').fill('10')
-                    page.locator('#strideWorkSetAction').click()
-                assert page.evaluate('d.active.i>=d.active.plan.length')
-                page.locator('button[onclick="finish()"]').click()
-                page.get_by_role('button',name='Enregistrer mon bilan').click()
-                page.wait_for_function('!d.active')
-                assert page.evaluate("d.program.completed===" + ("2" if legacy_four else "1") + " && d.history.length===1 && d.history[0].closureKind==='finished'")
+                complete_workout()
+                assert page.evaluate("d.program.completed===2 && d.history.length===2 && d.history.every(x=>x.closureKind==='finished')")
+                assert page.evaluate("JSON.stringify(d.history[0])")==old_journal
                 snapshot=page.evaluate(read_profile)
                 page.reload(wait_until='domcontentloaded')
                 assert page.evaluate(read_profile)==snapshot
@@ -235,7 +246,8 @@ try:
             if index==2:
                 page.get_by_role('button',name='Reprendre →',exact=True).click()
                 assert page.evaluate(read_profile)==snapshot
-                assert page.evaluate("d.program.completed===" + ("2" if legacy_four else "1") + " && d.history.length===1")
+                assert page.evaluate("d.program.completed===2 && d.history.length===2")
+                assert page.evaluate("JSON.stringify(d.history[0])")==old_journal
                 print('ROLLBACK: active session and closed journal preserved, native resume passed',flush=True)
             previous=v['versionId']
         browser.close()
