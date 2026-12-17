@@ -72,7 +72,7 @@
       "blocker": "Clé distincte et activation complète à vérifier sur le build final ; raccordement natif des doses et restauration des créations non validés. Changements communs au lecteur et à la sauvegarde à coordonner avec le chapitre 16.",
       "owner": "Codex 2 · revue GPT, suivi José",
       "inProgress": "Premier lot livré en branche. Codex 2 reprendra le chapitre Séance personnalisée comme un lot complet ; reprise non confirmée. Quota Codex épuisé jusqu’au 17 décembre à 00 h 26 (Paris), selon l’interface.",
-      "validation": "Recette indépendante de José réussie sur a1317de5. Revue GPT et intégration distinctes.",
+      "validation": "Recette indépendante de José réussie sur a1317de5. Revue GPT et intégration distinctes. Chromium 49945413030 : circuit et reprise hors ligne, restauration en copie, refus de sauvegarde sans perte.",
       "demoStatus": "Prototype en branche seulement. Ni fusion ni publication.",
       "officialStatus": "Non disponible."
     },
@@ -87,7 +87,7 @@
       "blocker": "Le grand lot suivant s’est arrêté sur la limite d’usage Codex ; aucune nouvelle livraison.",
       "owner": "Codex 2 · revue GPT, suivi José",
       "inProgress": "Après l’éditeur : composition des semaines et phases d’un programme manuel.",
-      "validation": "Premier lot relu et testé par José, en attente de revue GPT et d’intégration.",
+      "validation": "Premier lot relu et testé par José, en attente de revue GPT et d’intégration. Chromium 49945886804 : parcours Salle → Maison, inventaire et doses du programme préservés.",
       "demoStatus": "Non publié.",
       "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
@@ -117,7 +117,7 @@
       "blocker": "Dépôt et branche de la nouvelle tâche à confirmer ; les prototypes existants restent isolés.",
       "owner": "Codex 2 · revue GPT, suivi José",
       "inProgress": "Dans le premier lot : raccorder la sauvegarde et la réutilisation de séances.",
-      "validation": "Import de copie testé indépendamment ; ni intégré ni publié.",
+      "validation": "Import de copie testé indépendamment ; ni intégré ni publié. Chromium 49945413030 et 49945886804 : import en copie, sans écrasement.",
       "demoStatus": "Prototype en branche seulement. Ni fusion ni publication.",
       "officialStatus": "Non disponible."
     },
@@ -132,7 +132,7 @@
       "blocker": "Aucun blocage confirmé dans ce suivi.",
       "owner": "Codex 2 · revue GPT, suivi José",
       "inProgress": "Après l’éditeur : partage par copie indépendante, sans données personnelles.",
-      "validation": "Copies locales testées ; partage réseau non développé.",
+      "validation": "Copies locales testées ; partage réseau non développé. Chromium 49945886804 : aucune charge ni donnée personnelle exportée.",
       "demoStatus": "Test local en branche seulement ; partage non disponible.",
       "officialStatus": "Non disponible."
     },
@@ -222,7 +222,7 @@
       "blocker": "Aucun blocage confirmé dans ce suivi.",
       "owner": "José · Pilotage",
       "inProgress": "Pas de lot actif confirmé dans le dernier relevé.",
-      "validation": "Retour à r265 : un cache, module candidat absent, Journal et Coach intacts. L’écriture d’un circuit par r265 n’est pas validée.",
+      "validation": "Retour à r265 : un cache, module candidat absent, Journal et Coach intacts. L’écriture d’un circuit par r265 n’est pas validée. Chromium 49945296010 pour le retour arrière, 49945413030 et 49945886804 pour les parcours fonctionnels séparés.",
       "demoStatus": "Aucun programme personnalisé en ligne.",
       "officialStatus": "Aucun nouveau transfert pour ce volet attesté."
     },
