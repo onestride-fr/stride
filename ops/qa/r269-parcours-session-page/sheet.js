@@ -71,9 +71,13 @@ function strideParcoursSessionSheet(dlg,{source=null,name='',status='',state='fu
  function fit(){
   if(!dlg.isConnected||!dlg.open)return;
   dlg.removeAttribute('data-os-overflow');
+  dlg.toggleAttribute('data-os-dense',list.children.length>=9&&innerWidth<380);
   dlg.toggleAttribute('data-os-two-cols',innerWidth>=560&&innerWidth>innerHeight);
   const over=()=>dlg.scrollHeight>dlg.clientHeight+1||list.scrollWidth>list.clientWidth+1;
-  if(over()&&innerWidth>=310&&!dlg.hasAttribute('data-os-two-cols'))dlg.setAttribute('data-os-two-cols','');
+  if(over()&&innerWidth>=310&&!dlg.hasAttribute('data-os-two-cols')){
+   const singleHeight=dlg.scrollHeight;dlg.setAttribute('data-os-two-cols','');
+   if(over()&&dlg.scrollHeight>=singleHeight)dlg.removeAttribute('data-os-two-cols');
+  }
   if(over())dlg.setAttribute('data-os-overflow','');
  }
  decorate();fit();

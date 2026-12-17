@@ -42,3 +42,7 @@ dialog.os-session-sheet:not([data-os-overflow]){overflow:hidden}
  dialog.os-session-sheet[data-os-two-cols] [data-stride-route-list] .stride-exercise-thumb{display:none!important}
  dialog.os-session-sheet[data-os-two-cols] [data-stride-route-list] .os-sheet-exercise{padding-inline:1px!important}
 }
+
+dialog.os-session-sheet[data-os-dense] [data-stride-route-list] .stride-exercise-thumb{display:none!important}
+dialog.os-session-sheet[data-os-dense] [data-stride-route-list] .os-sheet-exercise{padding-block:0!important}
+dialog.os-session-sheet[data-os-dense] [data-stride-route-list] .os-sheet-exercise b{font-size:12.5px;line-height:1.04}
