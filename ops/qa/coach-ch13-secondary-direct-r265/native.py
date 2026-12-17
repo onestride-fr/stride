@@ -235,6 +235,7 @@ with sync_playwright() as p:
     assert after['history']==old['history'] and after['id']==old['id'] and after['days']==before['days']
     skipped+=1
     continue
+   margin=page.evaluate("()=>{const s=strideRouteProgramAt(d.program,d.program.completed,d.lastDuration);return [s.remaining,strideEstimateTarget(s,d.lastDuration).planned]}")
    page.evaluate("show('home')")
    page.get_by_role('button',name='C’est parti',exact=False).first.click()
    ordinary=page.locator('[data-stride-ordinary-launch]')
@@ -254,7 +255,7 @@ with sync_playwright() as p:
    assert after['done']==old['done']+1 and len(json.loads(after['history']))==len(json.loads(old['history']))+1,(old,after)
    assert after['id']==old['id'] and after['days']==before['days'] and after['layout']==before['layout']
    total+=1
-   attempted.append({'week':week+1,'day':day,'warning':nonblock,**report})
+   attempted.append({'week':week+1,'day':day,'warning':nonblock,'room':margin,**report})
  targets={'arms':{'biceps','triceps'},'back':{'back'},'core':{'core'},'glutes':{'glutes'}}
  for w in range(1,5):
   touches={g for row in attempted if row['week']==w for g in row['groups']}

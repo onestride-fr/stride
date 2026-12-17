@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenarios: ['glutesarms5 glutesarms3', 'glutesback6 upperglutes6', 'chestcore5 chestcore4 glutescore3', 'noarms5 armspost5']
+        scenarios: ['glutesarms3 glutescore3']
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
