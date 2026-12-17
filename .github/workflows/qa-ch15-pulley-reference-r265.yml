@@ -1,4 +1,4 @@
-name: QA CH15 repère poussé double poulie
+name: QA CH15 repère poussé double poulie et maintien dans le cycle
 on:
   push:
     branches: [qa/ch15-venue-selector-composition-r265]
