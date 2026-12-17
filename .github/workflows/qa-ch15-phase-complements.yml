@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [chain]
+        suite: [panel]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -31,9 +31,11 @@ jobs:
           .venv/bin/pip -q install playwright==1.51.0
           if [[ "$SUITE" == panel ]]; then
             for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$B/tests/$s.cjs" "$B"; done
-            .venv/bin/python ops/qa/ch27-variety-measure/native.py "$C" stock /tmp/ch15-phase-stock.json
-            .venv/bin/python ops/qa/ch27-variety-measure/native.py "$B" candidate /tmp/ch15-phase-cand.json
-            python3 ops/qa/ch27-variety-measure/compare.py /tmp/ch15-phase-stock.json /tmp/ch15-phase-cand.json
+            sed 's/range(4\*c\[2\])/range(6*c[2])/' ops/qa/ch27-variety-measure/native.py > /tmp/phase-panel.py
+            sed 's/==4\*n/==6*n/' ops/qa/ch27-variety-measure/compare.py > /tmp/phase-compare.py
+            .venv/bin/python /tmp/phase-panel.py "$C" stock /tmp/ch15-phase-stock.json
+            .venv/bin/python /tmp/phase-panel.py "$B" candidate /tmp/ch15-phase-cand.json
+            python3 /tmp/phase-compare.py /tmp/ch15-phase-stock.json /tmp/ch15-phase-cand.json
           else
             .venv/bin/python "$Q/chain.py" "$C" stock /tmp/ch15-base-chain.json
             .venv/bin/python "$Q/chain.py" "$B" candidate /tmp/ch15-test-chain.json
