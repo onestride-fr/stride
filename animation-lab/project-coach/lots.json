@@ -315,14 +315,15 @@
           "id": "CH14-L4",
           "label": "Activité quotidienne et restauration",
           "status": "blocked",
-          "evidence": "Prototype séparé ; contrat de sauvegarde manquant"
+          "evidence": "Contrat local testé avec anciennes sauvegardes et retrait explicite. Reste à raccorder le stockage réel et à vérifier la synchronisation.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50101223216"
         },
         {
           "id": "CH14-L5",
           "label": "Composition complète et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15 testée (Force, Dos, hors ligne). Un candidat séparé vérifie que la troisième série dépend de résultats comparables. Nouvelle revue et téléphone à faire ; aucune intégration.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50081957133"
+          "evidence": "Composition CH14/15/17 testée sur Force, Dos, matériel et cache hors ligne. La troisième série sur preuve comparable est un candidat distinct. Revue GPT et téléphone à faire.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50100513335"
         }
       ]
     },
@@ -359,8 +360,8 @@
           "id": "CH15-L5",
           "label": "Composition et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15 testée : poulie repère conservée et pullover S1 lorsqu’équivalent. Revue GPT et téléphone restent à faire.",
-          "url": "https://github.com/onestride-fr/stride/blob/0afa320712fde1c29c1d372bd59aec9a8412bdda/ops/qa/ch14-ch15-salle-union-r265/HANDOFF.md"
+          "evidence": "Composition CH14/15/17 testée : repères, variantes compatibles, charges séparées. Revue GPT et téléphone à faire.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50100931213"
         }
       ]
     },
@@ -434,7 +435,8 @@
           "id": "CH17-L4",
           "label": "Composition, recette mobile et terrain",
           "status": "todo",
-          "evidence": "Nouveaux lots pas publiés"
+          "evidence": "Candidat composé CH14/15/17 : alternance Force/Technique et réouverture hors ligne testées. Écriture depuis une ancienne version, recette mobile et terrain non validés.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50100513335"
         }
       ]
     },
