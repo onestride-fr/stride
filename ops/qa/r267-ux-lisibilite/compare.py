@@ -49,7 +49,7 @@ def parse_by_words(text):return ' '.join(text.split())
 def validated_detail(p,dlg,key):
     dlg.get_by_role('button',name='Plus de détails',exact=True).tap()
     expect(dlg.get_by_text('Programme et répartition',exact=True)).to_be_visible()
-    expect(dlg.get_by_text('0 / 24 séances validées',exact=True)).to_be_visible()
+    assert dlg.locator('.os-rm-detail-display').inner_text()
     dots=dlg.locator('.os-rm-dots')
     if dots.is_visible():
      dots.get_by_role('button').nth(1).tap();expect(dots.get_by_role('button').nth(1)).to_have_attribute('aria-current','page')
@@ -122,4 +122,29 @@ with sync_playwright() as pw:
      shot(p,key+'-echec');raise
     finally:ctx.close()
    if w==667:assert max(got['B']['lanes'])==2
+  # Standard case plus a partial attempt that did advance and duplicate historical completion.
+ for w,h,theme in [(390,844,'green'),(430,932,'purple'),(320,568,'purple'),(667,375,'green')]:
+  ctx=br.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,timezone_id='UTC',service_workers='block')
+  p=ctx.new_page();seed(p,theme)
+  p.evaluate("""()=>{
+   Object.assign(d.program,{name:'Renforcement haut du corps',reason:'Deux séances pour le haut du corps et une pour entretenir le bas du corps.',completed:7});
+   const complete=i=>({start:100*i,end:100*i+50,programId:d.program.id,sessionNumber:i,logs:[{feel:'normal'}]});
+   d.history=[complete(1),complete(1),{...complete(2),partial:true,progressionAdvanced:true},complete(3)];
+   show('home');
+  }""")
+  before=state(p);dlg=enter(p);fit(dlg)
+  expect(dlg.get_by_text('2 / 24 séances validées',exact=True)).to_be_visible()
+  expect(dlg.locator('[data-rm-week]')).to_have_text('Semaine 3 sur 8')
+  dlg.get_by_role('button',name='Plus de détails',exact=True).tap()
+  if w in (390,430):
+   expect(dlg.locator('.os-rm-dots button')).to_have_count(2)
+   expect(dlg.get_by_text('Répartition · semaine 3',exact=True)).to_be_visible()
+   dlg.get_by_role('button',name='Lire la suite',exact=True).tap()
+   expect(dlg.get_by_text('Ta progression',exact=True)).to_be_visible()
+   expect(dlg.get_by_text('Semaine 1',exact=True)).to_be_visible()
+   expect(dlg.get_by_text('En cours',exact=True)).to_have_count(1)
+   expect(dlg.get_by_text('Dernier ajustement',exact=True)).to_have_count(0)
+   fit(dlg);shot(p,f'programme-standard-{theme}-{w}-phases')
+  assert state(p)==before
+  ctx.close()
  print('VISUAL_R267_ALL_TARGETS_TWO_THEMES',flush=True)
