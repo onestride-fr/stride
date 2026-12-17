@@ -1,0 +1,38 @@
+name: QA CH23 latéralité brute avec inventaire changeant
+on:
+  push:
+    branches: [qa/ch23-lateral-venue-r265]
+    paths: ['.github/workflows/qa-ch23-lateral-venue-r265.yml']
+permissions:
+  contents: read
+jobs:
+  viewport:
+    name: ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [lateral-venue-db, lateral-venue-cable, lateral-venue-short, lateral-venue-empty, lateral-occupied-guard]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: onestride-fr/stride
+          ref: 7b9ef974d01ebb6edaaea59589495ee067216ab7
+          path: qa15
+          persist-credentials: false
+      - run: cd qa15 && bash ops/qa/ch15-release-index-r265/prepare.sh
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          set -euo pipefail
+          C=/tmp/ch15-release
+          python3 ops/qa/ch23-equipment-preview-r265/delta.py "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = 45ab93124b78b6093424e603d959bbf0e77e71a8
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/ch23-lateral-venue-r265/native.py "$C" "$CASE" 4
