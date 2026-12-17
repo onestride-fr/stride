@@ -82,7 +82,8 @@ try:
       document.querySelector('nav').style.visibility='';show('home');save();
      }""",[experience,freq])
      page.locator('nav button[onclick="show(\'journey\')"]').click()
-     page.get_by_role('button',name='Sport hors OneStride',exact=True).click()
+     page.get_by_role('button',name='Consulter le programme',exact=True).click()
+     page.locator('#programdialog[open]').get_by_role('button',name='Sport hors OneStride',exact=True).click()
      dlg=page.locator('#activitydialog[open]')
      dlg.locator('#exttype').select_option('cycling')
      dlg.locator('#extminutes').fill('55')
@@ -91,6 +92,7 @@ try:
      assert page.evaluate("d.externalSports.length===1 && d.history.length===0")
      assert page.evaluate("externalExposure(Date.now()).hard")==(effort=='hard')
      dlg.get_by_role('button',name='Fermer',exact=True).click()
+     page.keyboard.press('Escape');page.locator('#programdialog[open]').wait_for(state='hidden')
      before=page.evaluate("JSON.stringify([d.program,d.history])")
      page.locator('button[onclick="strideUpcomingSession()"]').click()
      preview=page.locator('#strideUpcomingSession[open]')
