@@ -1,48 +1,57 @@
 import json,sys
 case=sys.argv[1]
-def read(p,marker):
- return [j for l in open('/tmp/retain-'+p+'.jsonl') if marker in (j:=json.loads(l))]
+def read(p,marker):return [j for l in open('/tmp/retain-'+p+'.jsonl') if marker in (j:=json.loads(l))]
 a,b=read('before','plan'),read('after','plan')
 assert len(a)==len(b)>0
-changed=[]
-other=hold_hours=0;retained=[]
+changed=[];neighbors=0;held=[];earned=[];drift=[];all_cable=0
+def dose(row):
+ return {k:v for k,v in row.items() if k not in ('cycleTarget','cycleIntent')}
 for x,y in zip(a,b):
  assert x['slot']==y['slot'] and x['kind']==y['kind'] and x['venue']==y['venue']
  assert y['estimate']['planned']<=y['minuteBudget']
- if x['plan']==y['plan'] and x['dose']==y['dose']:continue
- if x['plan']==y['plan'] and case in ('pulley-push-equipment-lost', 'pulley-push-venue'):
-  # When place/material genuinely changes, sets must stay reasonable;
-  # any phase-reminder/history drift cannot demand a different physical plan.
-  clean=lambda dose:{k:{a:v for a,v in d.items() if a not in ('cycleTarget','cycleIntent')} for k,d in dose.items()}
-  assert clean(x['dose'])==clean(y['dose']),(x['slot'],clean(x['dose']),clean(y['dose']))
-  continue
- assert case in ('pulley-push','pulley-push-two','pulley-push-venue','pulley-push-equipment-lost','pulley-push-confirmed-return'),case
- assert [k if k!='press' else 'cablepress' for k in x['plan']]==y['plan'],(case,x['slot'],x['plan'],y['plan'])
- changed.append(x['slot'])
+ neutral=y['sameHistory']
+ assert neutral is not None
+ was=neutral['plan'];actual=y['plan']
+ switched=was!=actual
+ if not switched:
+  assert neutral['details']==y['dose'],(case,y['slot'],neutral['details'],y['dose'])
+ else:
+  assert [k if k!='press' else 'cablepress' for k in was]==actual,(case,y['slot'],was,actual)
+  changed.append(y['slot'])
+  for k in was:
+   if k=='press':
+    l=dose(neutral['details'][k]);r=dose(y['dose']['cablepress'])
+    n,m=l.pop('sets'),r.pop('sets');l.pop('minutes');r.pop('minutes')
+    assert l==r and abs(n-m)<=1
+    if m<n:held.append([y['slot'],m,n])
+    if m>n:earned.append([y['slot'],m,n])
+   else:
+    assert neutral['details'][k]==y['dose'][k],(case,y['slot'],k)
+    neighbors+=1
+ # Separate histories may evolve naturally. They cannot replace a different
+ # exercise or shift more than one set around the sole observed hip reference.
+ assert [k if k!='press' or 'cablepress' not in actual else 'cablepress' for k in x['plan']]==actual,(case,x['slot'],x['plan'],actual)
  for k in x['plan']:
-  l=x['dose'][k].copy();r=y['dose'][k if k!='press' else 'cablepress'].copy()
-  if k=='press':
-   old=l.pop('cycleTarget',None);new=r.pop('cycleTarget',None)
-   l.pop('cycleIntent',None);r.pop('cycleIntent',None)
-   assert old is None or old.get('action')=='hold'
-   assert new is None or new.get('action')=='hold'
-   stock,target=l.pop('sets'),r.pop('sets')
-   assert abs(stock-target)<=1,(x['slot'],stock,target)
-   if target<stock:retained.append((x['slot'],target,stock))
-   l.pop('minutes');r.pop('minutes')
-  else:other+=1
-  assert l==r,(k,x['slot'],l,r)
+  if k=='press' and 'cablepress' in actual:continue
+  left=dose(x['dose'][k]);right=dose(y['dose'][k])
+  if left!=right:
+   left_n,right_n=left.pop('sets'),right.pop('sets')
+   left.pop('minutes');right.pop('minutes')
+   assert (k=='hip' and y['slot']>3 or k=='press' and case in ('pulley-push-equipment-lost','pulley-push-venue') and y['slot']>3) and abs(left_n-right_n)<=1 and left==right,(case,k,y['slot'],x['dose'][k],y['dose'][k])
+   drift.append([y['slot'],k,left_n,right_n])
+ all_cable+=int('cablepress' in actual)
 if case in ('pulley-push','pulley-push-two','pulley-push-confirmed-return'):
  assert changed==list(range(1,len(a)+1)),(case,changed)
 elif case=='pulley-push-equipment-lost':
- assert changed==[1,2,3]
+ assert changed==[1,2,3],changed
 elif case=='pulley-push-venue':
  assert changed==[1,2,3,7,8,9,10,11,12],changed
-else:assert not changed and all('cablepress' not in j['plan'] for j in b)
-if changed:
+else:assert not changed and not all_cable
+if all_cable:
  recall=read('after','workStation')
  cable=[s for s in recall if s['workStation']=='cablepress']
- assert len(cable)==len(changed) and cable[0]['firstLoad'] in ('37','37.0'),cable
+ assert len(cable)==all_cable and cable[0]['firstLoad'] in ('37','37.0'),cable
  if case=='pulley-push-venue':
-  assert all(s['firstLoad'] in ('0','') for s in recall if s['slot']==4 and s['workStation']=='press')
-print('CH15 RETENTION',case,len(a),changed,other,retained)
+  fresh=[s['firstLoad'] for s in recall if s['slot']==4 and s['workStation']=='press']
+  assert fresh and all(s in ('0','') for s in fresh),fresh
+print('CH15 RETENTION',json.dumps({'case':case,'slots':len(a),'switched':changed,'neighborsSameHistory':neighbors,'held':held,'earned':earned,'independentHistory':drift}))
