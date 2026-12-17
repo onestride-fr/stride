@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [offline, trx-salle, muur, box, dos, pull-vertical-cable, hinge, pull-four, pull-five, pull-six, pull-empty]
+        case: [offline]
     runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:

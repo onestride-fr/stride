@@ -93,6 +93,15 @@ try:
                 }""")
                 page.locator('#pfreq').select_option('4')
                 page.get_by_role('button',name='Accepter mon programme').click()
+                # Model a genuinely persisted v1 snapshot. Current r265 creates
+                # v2 calendars, so native creation alone cannot be a v1 witness.
+                page.evaluate("""()=>{
+                  const p=d.program,stock=weekKinds({...p,stridePriorityCalendarV1:null});
+                  const order=stridePriorityCalendarOrder(stock,p.strideWeekdays,new Date(p.started).getDay(),priorityRegion(p.focus,[]),1);
+                  if(!order)throw Error('fixture: valid v1 calendar could not be reconstructed');
+                  p.stridePriorityCalendarV1={key:stridePriorityCalendarKey(p),stock,order};
+                  save();
+                }""")
                 assert page.evaluate("weekKinds(d.program)")==['recovery','upperA','lowerA','lowerB']
                 assert page.evaluate("d.program.stridePriorityCalendarV1.scheduleVersion===undefined")
                 page.evaluate("show('journey')")
