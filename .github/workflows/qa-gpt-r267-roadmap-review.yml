@@ -1,0 +1,81 @@
+name: GPT r267 roadmap historical truth
+on:
+  push:
+    branches: [qa/gpt-r267-roadmap-review]
+    paths: ['.github/workflows/qa-gpt-r267-roadmap-review.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          SRC=aea5e55fbc09b02f5470f7d44928e1b47f94f8e3
+          git fetch --no-tags --depth=1 origin "$SRC"
+          git archive "$SRC" ops/qa/r267-ux-lisibilite | tar -x
+          D=ops/qa/r267-ux-lisibilite
+          mkdir -p /tmp/gpt-roadmap
+          cp -a demo2 /tmp/gpt-roadmap/demo2
+          C=/tmp/gpt-roadmap/demo2
+          test "$(git hash-object "$C/index.html")" = eef04a8744548fad2f32b116e5619ffc07013ebc
+          python "$D/apply.py" "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = 961b3a50fa94c21477f733eefb4139a551e932fb
+          sha256sum "$C/index.html"
+          python ops/build-stride-demo-catalogue.py "$C"
+          sha256sum "$C/index.html"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$C/tests/$s.cjs" "$C"; done
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          cd "$D"
+          cat > gpt_history_witness.py <<'PY'
+          from pathlib import Path
+          import os,json,sys
+          os.environ['QA_LEVEL']='regular'
+          exec(Path('fixture.py').read_text().split('\ntry:\n with sync_playwright()',1)[0])
+          from playwright.sync_api import expect
+          with sync_playwright() as pw:
+           br=pw.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
+           ctx=br.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,timezone_id='UTC',service_workers='block')
+           p=ctx.new_page();prep(p)
+           def see():
+            p.evaluate("show('home')")
+            before=p.evaluate('JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])')
+            p.locator('[data-stride-program-roadmap]').tap()
+            dlg=p.locator('#strideProgramRoadmap[open]');expect(dlg).to_be_visible()
+            count=dlg.locator('[data-rm-done]').inner_text()
+            dlg.get_by_role('button',name='Plus de détails',exact=True).tap()
+            parts=[]
+            while True:
+             parts.append(dlg.locator('.os-rm-detail-display').inner_text())
+             nxt=dlg.get_by_role('button',name='Lire la suite',exact=True)
+             if not nxt.is_visible() or not nxt.is_enabled():break
+             nxt.tap()
+            dlg.get_by_role('button',name='Retour',exact=True).tap()
+            dlg.get_by_role('button',name='Retour',exact=True).tap()
+            assert before==p.evaluate('JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])')
+            return count,'\n'.join(parts)
+           # Actual strings emitted by the product, with the most recent record a fatigue adjustment.
+           p.evaluate("""()=>{Object.assign(d.program,{name:'Renforcement',weeks:8,frequency:3,total:24,completed:3,changes:['Fréquence ajustée à 3 séances par semaine. Séances déjà réalisées conservées.','Prochaine séance allégée : moins de séries.']});}""")
+           count,details=see();print('LATEST_ACTUAL_CHANGE',json.dumps({'actualLatest':p.evaluate('d.program.changes.at(-1)'),'details':details},ensure_ascii=False),flush=True)
+           stale='Dernier ajustement\nFréquence ajustée' in details
+           # Reclassification under a new schedule: a recorded, genuinely finished old training session
+           # is not an optional recovery just because its historical index is now a recovery slot.
+           witness=p.evaluate("""()=>{
+             const q=d.program;Object.assign(q,{focus:'upper',secondary:[],frequency:6,total:48,completed:4,method:'upperpriority',changes:[]});
+             const slots=Array.from({length:4},(_,i)=>({i,kind:sessionKind(q,i),rec:stridePlannedRecovery(q,i)}));
+             const slot=slots.find(x=>x.rec);if(!slot)return {slots};
+             d.history=[{programId:q.id,sessionNumber:slot.i+1,sessionKind:'upperA',start:100,end:200,logs:[{k:'press',feel:'normal'}],progressionAdvanced:true}];
+             return {slots,oldSession:d.history[0],status:sessionStatus(d.history[0])};
+           }""")
+           print('HISTORICAL_WITNESS',json.dumps(witness,ensure_ascii=False),flush=True)
+           count,details=see();print('HISTORICAL_DISPLAY',count,flush=True)
+           missing=bool(witness.get('oldSession')) and count.startswith('0 /')
+           print('AUDIT_FINDINGS',json.dumps({'staleLatest':stale,'historicalSessionOmitted':missing}),flush=True)
+           assert not stale and not missing,'Roadmap misrepresents recorded history'
+          PY
+          python gpt_history_witness.py "$C" 4 candidate
