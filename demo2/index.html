@@ -5908,7 +5908,7 @@ function strideUpcomingSession(i=d.program?.completed){
  dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(shortSummary?'<p data-stride-short-program>'+esc(shortSummary)+'</p>':'')+(normalOption?'<p data-stride-normal-program-choice>Séance habituelle · ≈ '+Math.round(strideEstimateTarget(normalOption,target).planned)+' min.</p>':'')+consolidationNote+(!future?strideNextProgression(p,spec):'')+(spec.plan?.some(k=>(spec.details[k]?.techniqueIntro||spec.details[k]?.techniqueGuidance))?'<p data-stride-technique-intro>Technique d’abord sur les mouvements moins familiers. La dose est ajustée par mouvement, pas selon ton niveau sportif seul.</p>':'')+
  (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
- (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
+ (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')||w.startsWith('Travail principal estimé : ')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
  (optional?'<p>La récupération active est facultative. Tu peux passer au créneau suivant sans enregistrer une séance réalisée.</p><button type="button" data-stride-pass-recovery>Passer cette récupération</button>':'')+
  (!future&&spec.confirmedRollingVolume?strideVolumeRecheckButton:'')+btn('Fermer','this.closest("dialog").close()');
  if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);
@@ -6677,6 +6677,34 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
     intensity:'Exercice repère pour la force. Utilise une charge que tu maîtrises, avec une marge de 2 à 3 répétitions. Pas de hausse imposée.'});
   }
  }
+ // In a split Maison, the global frequency is not the exposure count
+ // of an upper muscle. Keep the primary rows; consider only a different
+ // shoulders pattern in their spare time after they have been budgeted.
+ const isWork=k=>!['strideWarm','strideCool'].includes(k);
+ const mainMinutes=Object.entries(details).reduce((n,[k,x])=>n+(isWork(k)?x.minutes:0),0);
+ const longSplit=!!homeRole&&!homeRole.full&&!homeRole.single&&!homeRole.both&&kind==='strength'&&
+  mode==='classic'&&target>=45&&!ski&&!p.trial&&!p.onceKind&&!d.active;
+ const readySplit=longSplit&&['new','returning'].includes(d.strideResistanceExperience)&&!chooseTraining&&
+  ready.factor===1&&readinessState(now).factor===1&&!hardFatigue(now)&&
+  !externalExposure(now).muscles.size&&eventContext(p,now).stage==='none'&&
+  !d.movementRestrictions?.length&&!d.coachRestrictions?.length&&!d.painExcluded?.length;
+ if(readySplit&&homeRole.region==='upper'&&mainMinutes<=target/2&&plan.length<8&&
+    safeAvailable('dblateral')&&strideGearValues('dumbbells').length>0&&
+    ['dbpress','dbrow','dbshoulder'].every(k=>plan.includes(k))&&!plan.includes('dblateral')){
+  const upperExposures=Array.from({length:p.frequency},(_,i)=>strideHomeMuscleRole(p,i,mode))
+    .filter(x=>x?.region==='upper').length;
+  const maxDose=2,credits=muscleCredits('dblateral'),seen=weeklyCounts(now,true);
+  const local=m=>plan.reduce((sum,k)=>sum+(muscleCredits(k)[m]||0)*(details[k].sets||0),0);
+  const capacity=Object.entries(credits).every(([m,v])=>v*maxDose<=Math.min(
+    goalCap(p,m)-(seen[m]||0),Math.ceil(strideWeeklyTarget(p,m)/Math.max(1,upperExposures))+2)-local(m)+1e-8);
+  const reps='8–10',rest=strideCoachRestFor('dblateral',{home:true}),cost=strideSeriesMinutes(maxDose,rest,reps);
+  if(capacity&&cost<=remaining-reserve&&plannedSets(p,'dblateral',now)>=maxDose)
+   add('dblateral',cost,maxDose,reps);
+ }
+ if(longSplit&&mainMinutes<=target/2&&!tired&&readinessState(now).factor===1&&plan.some(isWork)){
+  const work=Object.entries(details).reduce((n,[k,x])=>n+(isWork(k)?x.minutes:0),0);
+  warnings.push('Travail principal estimé : '+Math.round(work)+' min sur '+target+' min disponibles. Tu peux conserver cette séance, ajuster la durée ou actualiser le matériel dont tu disposes. Le Coach ne répète pas les mêmes séries pour remplir le temps.');
+ }
  homeStrengthLimited=!!eligibleAnchor&&!Object.values(details).some(x=>x.homeStrengthAnchor);
  if(homeStrengthLimited)warnings.push(strideHomeStrengthLimitText);
  if(kind==='cardio'&&remaining-reserve>=1&&!plan.some(k=>!['strideWarm','strideCool'].includes(k))){for(const k of homeCardio){if(add(k,Math.min(remaining-reserve,5)))break}}
@@ -6714,7 +6742,7 @@ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
  if(actualHomeRole?.both&&!(high.some(m=>groups.has(m))&&low.some(m=>groups.has(m))))
   warnings.push('Ce créneau ne permet pas de travailler directement les deux zones demandées avec le matériel disponible.');
  if(actualHomeRole?.region==='upper'&&!groups.has('back')&&['upper','back'].includes(actualHomeRole.focus))
-  warnings.push('Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');
+  warnings.push(longSplit?'Pas de tirage compatible avec le matériel déclaré : pas de travail direct du dos.':'Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');
  if(actualHomeRole?.full&&!groups.has('back')&&hasUpper)
   warnings.push('Pas de tirage dans ce créneau avec ton inventaire et tes réglages : cette séance ne prévoit pas de travail direct du dos.');
  const roleName=actualHomeRole?.single?
