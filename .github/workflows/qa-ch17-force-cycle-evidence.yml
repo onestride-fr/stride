@@ -3,7 +3,7 @@ on:
   push:
     branches: [coach/ch17-force-cycle-native-r265]
     paths:
-      - 'ops/qa/force-cycle-evidence-r265/**'
+      - 'ops/qa/ch17-force-r265/*.cjs'
       - '.github/workflows/qa-ch17-force-cycle-evidence.yml'
 permissions:
   contents: read
@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: npm install --prefix /tmp/onestride-force-pw playwright@1.53.0 --ignore-scripts
       - run: |
           git worktree add --detach /tmp/ch17-r265 aa755d1f867e1552e5397082cbdd9b6f91a4ae11
           command -v google-chrome
@@ -32,7 +33,8 @@ jobs:
         run: |
           set -o pipefail
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          bench=ops/qa/force-cycle-evidence-r265/browser.cjs
+          export NODE_PATH="/tmp/onestride-force-pw/node_modules"
+          bench=ops/qa/ch17-force-r265/playwright.cjs
           node "$bench" /tmp/ch17-r265/demo2 "$WEEKS" stock | tee /tmp/ch17-stock.json
           node "$bench" demo2 "$WEEKS" candidate | tee /tmp/ch17-candidate.json
           node - <<'NODE'
