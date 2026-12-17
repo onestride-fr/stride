@@ -54,4 +54,6 @@ if all_cable:
  if case=='pulley-push-venue':
   fresh=[s['firstLoad'] for s in recall if s['slot']==4 and s['workStation']=='press']
   assert fresh and all(s in ('0','') for s in fresh),fresh
+  returned=[s['firstLoad'] for s in cable if s['slot']==7]
+  assert returned and all(s in ('20','20.0') for s in returned),returned
 print('CH15 RETENTION',json.dumps({'case':case,'slots':len(a),'switched':changed,'neighborsSameHistory':neighbors,'held':held,'earned':earned,'independentHistory':drift}))
