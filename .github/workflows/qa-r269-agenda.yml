@@ -12,7 +12,7 @@ jobs:
       - run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin bf1aa49eb75793c6011bfc7789081166e921efc2
-          git archive b93d48b989678c66358ef8390cef117892bed4a2 demo2 | tar -x -C "$RUNNER_TEMP"
+          git archive FETCH_HEAD demo2 | tar -x -C "$RUNNER_TEMP"
           B="$RUNNER_TEMP/demo2"
           test "$(git hash-object "$B/index.html")" = "6af2fe8f18df1542cd15fb94839c56226a4adf40"
           python ops/build-stride-demo-catalogue.py "$B"
