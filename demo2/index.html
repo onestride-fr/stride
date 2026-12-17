@@ -4737,6 +4737,7 @@ const spot=cardioChoice==='gymcardio'&&kind==='lowerA'&&mins>=40&&!tired&&!choos
 if(spot)reserve=Math.min(20,Math.floor(mins/4));
 let specificFinish=reserve&&kind==='combined'?coachCardio([],p,true,hikingSpecific):null;let warmup=specificFinish?coachCardio([specificFinish],p,false):spot?coachCardio([spot],p,false):aerobic;if(specificFinish&&['running','cycling','racket'].includes(sportType(p))&&exercisePresent(specificFinish)&&warmup&&!exercisePresent(warmup))warmup=null;
 const strideMixedWarmup=window.OneStrideSalleExerciseVariation?.warmup;
+const strideInitialWarmup=warmup;
 if(strideMixedWarmup&&p?.id&&!intro&&!p.onceKind&&!p.trial&&!p.closed&&!d.active&&!strideAtHome()&&!strideJunior()&&
    d.strideGymConfirmed&&!gyms[gymName()]?.archived&&(!p.gym||p.gym===gymName())&&
    !opts.forceCheck&&!opts.curlShadow&&!chooseTraining&&!tired&&!ext.hard&&factor===1&&ready.factor===1&&
@@ -4746,7 +4747,7 @@ if(strideMixedWarmup&&p?.id&&!intro&&!p.onceKind&&!p.trial&&!p.closed&&!d.active
  warmup=strideMixedWarmup({kind,index:p.completed,frequency:p.frequency,level:d.level,experience:d.strideResistanceExperience,
   eligible:k=>safeAvailable(k)&&exercisePresent(k)&&!!strideMannequinEntry(k)?.images?.length});
 }
-if(warmup)add(warmup,1,0,'',Math.min(6,Math.max(3,Math.floor(mins*.1))),easy);else {let warmupMinutes=Math.min(5,Math.max(3,Math.floor(mins*.1)));remaining-=warmupMinutes;warnings.push('Avant le renforcement, prévois '+warmupMinutes+' min d’échauffement progressif sans douleur, incluses dans le budget de durée.');}
+if(warmup)add(warmup,1,0,'',Math.min(6,Math.max(3,Math.floor(mins*.1))),easy);else {let warmupMinutes=Math.min(strideInitialWarmup?6:5,Math.max(3,Math.floor(mins*.1)));remaining-=warmupMinutes;warnings.push('Avant le renforcement, prévois '+warmupMinutes+' min d’échauffement progressif sans douleur, incluses dans le budget de durée.');}
 const canComplement=mins>=70&&!strideUsesBalancedFive(p)&&!tired&&!chooseTraining&&factor===1&&!ext.hard&&!(strideProgramLayout(p)==='anchors'&&d.level==='beginner');
 const extraPool=canComplement?resolveGymTemplate(strideDurationComplements(kind)):[];
 const qaColdVolume=!opts.forceCheck&&!opts.curlShadow&&!opts.chooseTraining&&factor===1&&!tired&&!ext.hard&&!protectRecent&&['fullA','fullB'].includes(kind)?strideQaColdFullBody(p,mins,now):'';

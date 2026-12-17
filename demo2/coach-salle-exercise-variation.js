@@ -83,15 +83,15 @@
   return options.find(eligible)||null;
  }
  const complementary=Object.freeze({
+  // These source stations have unambiguous support in the active catalogue.
   pec:['cableflylow','cablefly'],
-  lateral:['dblateral'],
-  curl:['hammercurl','cablecurl'],
-  tri:['cablebartri'],
-  cablecrunch:['crunch']
+  curl:['hammercurl','cablecurl']
  });
- const stationFamily=Object.freeze({pec:'machine',cableflylow:'pulley',cablefly:'pulley',lateral:'machine',
-   dblateral:'free',curl:'machine',hammercurl:'free',cablecurl:'pulley',tri:'machine',
-   cablebartri:'pulley',cablecrunch:'pulley',crunch:'body'});
+ const stationFamily=Object.freeze({pec:'machine',cableflylow:'pulley',cablefly:'pulley',lateral:'free',
+   dblateral:'free',curl:'machine',hammercurl:'free',cablecurl:'pulley',tri:'pulley',
+   cablebartri:'pulley',cablecrunch:'pulley',crunch:'machine',cablepress:'pulley',dbpress:'free',dbshoulder:'free',
+   barbench:'bar',overheadtri:'pulley',facepull:'pulley',cablebarcurl:'pulley',cableezcurl:'pulley',
+   cableflyhigh:'pulley',plank:'body',dead:'body',bird:'body',pal:'pulley'});
  function selectComplement({rows,pool,allocate,info,weights,history,programId,venue,frequency,index}){
   if(!Array.isArray(rows)||rows.length<3||!Array.isArray(history)||!Number.isInteger(index)||index<0||
      !Number.isInteger(frequency)||frequency<2||frequency>7||!programId||!venue)return null;
@@ -108,7 +108,7 @@
    (weights[info(b.k)?.muscle]||0)-(weights[info(a.k)?.muscle]||0))){
    const source=info(old.k);
    if(!source?.allowed||!source.confirmed||source.compound||source.timed||source.perSide||
-      (weights[source.muscle]||0)<3||!keys.some(k=>info(k)?.compound&&info(k)?.muscle===source.muscle)||
+      (weights[source.muscle]||0)<3||!keys.some(k=>info(k)?.compound&&Number(info(k)?.credits?.[source.muscle])>0)||
       !pool.includes(old.k)||old.strideForceRole||old.strengthPhase||old.techniqueIntro||old.techniqueGuidance||old.techniqueHandoff)continue;
    for(const k of complementary[old.k]){
     const target=info(k);

@@ -19,7 +19,7 @@ with sync_playwright() as w:
  const out=[],T=Date.parse('2026-01-05T17:00:00Z');
  const machines=['bike','walkmill','ergellip','ergrow','press','row','lat','leg','ham','pec','shoulder','curl','tri','hip','kick','abduct','legext','calf','highrow','lowrow'];
  const polyvalent=['cablelatbar','cablefly','cableflylow','cableflyhigh','hammercurl','cablecurl','cablebartri','dblateral','dbpress','dbrow','barbench','kbgoblet','kbdead','stepup','pushup','pushupknee','plank','pal','dead','eq_highpulley','eq_lowpulley','eq_singlepulley','eq_handle','eq_latbar','eq_straightbar','eq_barbell','eq_bench','eq_dumbbells','eq_kettlebell','eq_box'];
- const gear=k=>k==='bike'||isTimed(k)?'aerobic':(/^db|^kb/.test(k)?'free':/^bar/.test(k)?'bar':/^cable|^pal$/.test(k)?'pulley':/pushup|plank|dead|bird/.test(k)?'body':'machine');
+ const gear=k=>k==='bike'||isTimed(k)?'aerobic':(/^db|^kb|^hammercurl$/.test(k)?'free':/^bar/.test(k)?'bar':/^cable|^pal$/.test(k)?'pulley':/pushup|plank|dead|bird/.test(k)?'body':'machine');
  const known=Object.keys(E);
  for(const focus of ['upper','glutes'])for(const mixed of [false,true])for(const sets of [2,3])for(const restricted of [false,true])for(const recent of [false,true])for(const experience of ['new','familiar']){
  const gym='Fixture QA',present=[...machines,...(mixed?polyvalent:[])].filter(k=>known.includes(k)||k.startsWith('eq_'));

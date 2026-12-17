@@ -6,7 +6,7 @@ assert.equal(warm('pull',['ergrow']),null);
 assert.equal(warm('pull',['ergrow'],'familiar'),'ergrow');
 assert.equal(warm('lowerA',[]),null);
 const allowed={allowed:true,confirmed:true,media:true,muscle:'chest'};
-const info={press:{...allowed,compound:true},pec:{...allowed,pattern:'fly',credits:{chest:1}},
+const info={press:{...allowed,compound:true,credits:{chest:1}},pec:{...allowed,pattern:'fly',credits:{chest:1}},
  cableflylow:{...allowed,pattern:'fly',credits:{chest:1}},row:{...allowed,muscle:'back',compound:true}};
 const rows=['press','pec','row'].map(k=>({k,sets:2,reps:'10–12',rest:90,minutes:5}));
 const ctx={rows,pool:rows.map(r=>r.k),allocate:(from,to)=>rows.map(r=>r.k===from?{...r,k:to}:r),

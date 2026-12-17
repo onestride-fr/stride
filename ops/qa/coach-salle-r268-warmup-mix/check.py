@@ -15,10 +15,12 @@ for a,b in zip(s,c):
   if not x['valid']:continue
   xr,yr=x['rows'],y['rows']
   assert len(xr)==len(yr),(x,y)
-  assert [(r['k'],r['dose']) for r in xr if not r['timed']]==[(r['k'],r['dose']) for r in yr if not r['timed']] or (b['experience']=='familiar' and not b['restricted'] and not b['recent']), (x,y)
+  assert [(r['k'],r['dose']) for r in xr if not r['timed']]==[(r['k'],r['dose']) for r in yr if not r['timed']] or (b['experience']=='familiar' and not b['restricted']), (x,y)
+  assert sum(not u['timed'] and u['k']!=v['k'] for u,v in zip(xr,yr))<=1
   for u,v in zip(xr,yr):
    assert u['timed']==v['timed']
    if u['k']!=v['k']:
+    assert u['timed'] or (u['pattern']==v['pattern'] and u['family']!=v['family'] and u['pattern'] in ('fly','curl')), (u,v)
     assert v['confirmed'] and v['allowed']
     assert u['dose']==v['dose'] or (u['timed'] and u['plannedMinutes']==v['plannedMinutes']), (u,v)
     moves[('warm-up' if v['timed'] else 'accessory',u['k'],v['k'])]+=1

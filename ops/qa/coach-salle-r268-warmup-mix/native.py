@@ -46,6 +46,7 @@ with sync_playwright() as w:
     p.get_by_role('button',name='Annuler le démarrage de la séance',exact=True).click()
     p.wait_for_function('!d.active')
     assert p.evaluate("want=>JSON.stringify({p:d.program,h:d.history})===want", before),'RESET-001'
+    p.clock.set_fixed_time(base+timedelta(seconds=5))
     p.locator('#duration').select_option('60')
     p.get_by_role('button',name='C’est parti',exact=False).first.click()
     if p.locator('[data-stride-ordinary-launch]').count():p.locator('[data-stride-ordinary-launch]').click()
@@ -53,7 +54,7 @@ with sync_playwright() as w:
    first_rest=True
    initial=p.evaluate("()=>({plan:d.active.plan,doses:d.active.prescription,kind:d.active.sessionKind})")
 
-   # Returning to previous app shell does not reset an already open plan.
+   # A same-version reload must not replace an already open plan.
    keep=p.evaluate("JSON.stringify({p:d.active.plan,s:d.active.prescription})")
    p.reload(wait_until='domcontentloaded')
    assert p.evaluate("want=>JSON.stringify({p:d.active.plan,s:d.active.prescription})===want",keep)
