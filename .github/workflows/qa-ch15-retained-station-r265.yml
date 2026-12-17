@@ -1,4 +1,4 @@
-name: QA CH15 maintien du repère sans changement arbitraire de dose
+name: QA CH15 maintien du repère avec témoin du même historique
 on:
   push:
     branches: [qa/ch15-retained-station-r265]
