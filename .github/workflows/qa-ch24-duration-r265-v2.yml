@@ -1,0 +1,32 @@
+name: QA CH24 durée r265 avant après
+on:
+  push:
+    branches: [qa/coach-ch24-duration-parcours-r265-v2]
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - run: pip install playwright && playwright install chromium
+      - name: Exécuter les deux parcours
+        run: |
+          set -euo pipefail
+          git diff --check HEAD~2 HEAD~1
+          git diff --stat HEAD~2 HEAD~1
+          cp -r demo2 "$RUNNER_TEMP/ch24-before"
+          git show HEAD~2:demo2/index.html > "$RUNNER_TEMP/ch24-before/index.html"
+          CH24_VARIANT=baseline python demo2/tests/experiments/ch24-duration-r265.py "$RUNNER_TEMP/ch24-before" | tee before.jsonl
+          CH24_VARIANT=candidate python demo2/tests/experiments/ch24-duration-r265.py demo2 | tee candidate.jsonl
+          python -c 'import json; a,b=[[json.loads(l) for l in open(f)] for f in ["before.jsonl","candidate.jsonl"]]; assert len(a)==len(b)==3; assert all(y.pop("heading")==x.pop("heading")+" choisies" and x==y for x,y in zip(a,b)); print("3/3 passages : seul le libellé affiché diffère")'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch24-r265-before-and-after
+          path: |
+            before.jsonl
+            candidate.jsonl
