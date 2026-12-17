@@ -4,25 +4,36 @@ Le prototype exécutable est isolé dans ce dossier. Il part du [banc de référ
 
 ## Essai manuel
 
-Depuis ce dossier, exécuter `node serve.cjs`. Ouvrir l’URL locale affichée dans un profil de navigateur vierge. Le serveur utilise un port aléatoire sur la boucle locale. L’exemple Manuel reste entièrement fictif.
+Depuis ce dossier, exécuter `node serve.cjs`. Ouvrir l’URL locale affichée dans un profil de navigateur vierge. Le serveur utilise un port aléatoire sur la boucle locale. L’exemple manuel reste entièrement fictif.
 
 1. Préparer A1 et attendre l’installation. Recharger la page si le premier contrôleur vient de changer. Cliquer sur « Importer une fois ». Constater la révision 1 et la désactivation de B1.
-2. Entrer 2 dans le terminal du serveur puis recharger la page. Après changement de contrôleur, actualiser à nouveau si le lecteur le demande. Valider B1 à 6 kg et exporter la copie QA.
-3. Entrer 3 et recharger de la même façon. La série B reste acquise et la commande B1 est désactivée. Déplier l’ancien espace et relire les octets. Aucun réimport automatique.
+2. Entrer 5 dans le terminal du serveur puis recharger la page. Après changement de contrôleur, actualiser à nouveau si le lecteur le demande. Valider B1 à 6 kg et exporter la copie QA.
+3. Entrer 6 et recharger de la même façon. La série B reste acquise et la commande B1 est désactivée. Déplier l’ancien espace et relire les octets. Aucun réimport automatique.
 4. Arrêter le serveur avec Ctrl+C. Le [test de l’exemple manuel](manual-check.cjs) automatise ce chemin. [Résultat](manual.jsonl).
 
 ## Essais automatisés
 
-Depuis ce dossier, utiliser Node 24.22.3, Playwright 1.62.1, Chromium, Git, Python 3 et tar. Les objets Git 9f7057f4f6597e81bb0106a994381f3a43bf727c, 03a5e253e60f89e00e20ae01db5a5dcc4879682f et 121894ca7ab66c1a539ff76697113ebc8abd8d5a doivent être présents localement. Aucun téléchargement dans le banc.
+Depuis ce dossier, utiliser Node 24.22.3, Playwright 1.62.1, Chromium, Git, Python 3 et tar. Les objets Git 9f7057f4f6597e81bb0106a994381f3a43bf727c, 03a5e253e60f89e00e20ae01db5a5dcc4879682f et 121894ca7ab66c1a539ff76697113ebc8abd8d5a ainsi que b78ebd8060009a8d0b4c5883541e8609816643f7 et f3d5c67078747ceb110912ec2d200b033b0566e5 doivent être présents localement. Aucun téléchargement dans le banc.
 
 ```sh
 CHROME_BIN=/usr/bin/chromium node run.cjs
 CHROME_BIN=/usr/bin/chromium node manual-check.cjs
+node audit.cjs
 ```
 
 Le [banc Chromium](run.cjs) reprend les fixtures et les changements de service worker de aa6dc3ba. Il reconstitue r265 avec l’empreinte HTML 545a5745… et le candidat de revue dans des répertoires temporaires. Il utilise les commandes réelles r265 pour les trois écritures concurrentes. Le passage préalable candidat puis r265 du scénario pair sert uniquement à produire A1 et l’ancien onglet sur une copie fictive. Une fois la génération isolée créée, aucun repli ne relance r265.
 
-Le [worker](sw.js) installe les ressources locales, change l’époque d’écriture dans IndexedDB puis réclame les clients. Pour chaque changement de version du prototype, le banc exige controllerchange, coupe le réseau du contexte Chromium et rejette les requêtes du serveur, puis vérifie la navigation depuis le worker. Les lignes offlineShell enregistrent version HTML, version d’écriture, état en ligne, succès de la sonde réseau. Les deux derniers indicateurs sont faux. Les versions 1 et 3 désactivent les techniques. Seule la version 2 permet la commande de test B1.
+Le [worker](sw.js) installe les ressources locales, change l’époque d’écriture dans IndexedDB puis réclame les clients. Pour chaque changement de version du prototype, le banc exige controllerchange, coupe le réseau du contexte Chromium et rejette les requêtes du serveur, puis vérifie la navigation depuis le worker. Les lignes offlineShell enregistrent version HTML, version d’écriture, état en ligne, succès de la sonde réseau. Les deux derniers indicateurs sont faux. Les versions 4 et 6 désactivent les techniques. Seule la version 5 permet la commande de test B1. La version 1 du lot b78ebd8 est conservée dans un onglet pendant la migration vers 4. Les URL de store.js et reader.js portent le numéro du paquet dans le HTML et le précache. Chaque changement de code doit recevoir un nouveau numéro.
+
+## Garde commun et Personnalisation
+
+Le [contrat](GPT.md) suit la décision lecteur compatible avant activation. La [trace Chromium](chromium.jsonl) commence par un passage réel du prototype b78ebd8 au lecteur 4 sans réimport. Son ancien onglet reçoit STALE_JS. Les requêtes d’un autre propriétaire ou d’une autre tentative sont refusées. Une action KEEP ne peut plus acquitter une divergence du Journal, du profil voisin ou du registre externe de créations.
+
+Une écriture de favori et une série supplémentaire partent de deux onglets à la révision 1. Le favori passe à la révision 2 et la série reçoit CONFLICT sur cette exécution. Le banc relit la tête et réessaie explicitement. À la révision 3, la comparaison complète des deux profils ne trouve que les deux changements attendus. La série validée et les deux entrées du Journal sont intactes. Rejouer le même reçu de favori ne modifie aucune donnée.
+
+Le test charge le vrai module de composition CH8/CH9 dans une page Chromium distincte et utilise sa fonction snapshot avec un catalogue fictif vide et un modèle autonome. Le code de Codex 2 reste inchangé. La validation concerne la relecture des données et la commande QA de favori. Elle ne couvre pas le raccordement des écrans Codex 2, le lancement manuel ni le calendrier.
+
+La commande node audit.cjs contrôle les preuves déjà enregistrées sans lancer Chromium. Le banc complet effectue neuf navigations hors ligne du prototype et les trois essais adverses r265. Les 27 parcours historiques du produit n’ont pas été relancés. L’arbre demo2 reste inchangé.
 
 ## Preuves transactionnelles
 

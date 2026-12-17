@@ -2,7 +2,13 @@
 // Fictional test profile only. Never write a legacy key.
 const QA=(()=>{
  const keys=['stride-demo-web-v1-profiles','coach-pessac-demo2-web-v1-profiles'];
- const readLegacy=()=>keys.map(key=>localStorage.getItem(key));
+ // Preserve sidecars verbatim. Keep the two-slot shape for older heads without one.
+ const readLegacy=()=>{
+  const raw=keys.map(key=>localStorage.getItem(key));
+  const names=Object.keys(localStorage).filter(k=>k.startsWith('onestride.manual.templates.v1:')).sort();
+  if(names.length)raw.push(names.map(k=>[k,localStorage.getItem(k)]));
+  return raw;
+ };
  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const need=(v,code)=>{if(!v)throw Error(code)};
  const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -13,16 +19,17 @@ const QA=(()=>{
   r.onsuccess=()=>resolve(r.result);
  });
  // Read the writer fence, compare the revision and persist under one IDB lock.
- async function tx(fn,mode='readwrite'){
+ async function tx(fn,mode='readwrite',receiptKey){
   const db=await database;
   return new Promise((resolve,reject)=>{
    const t=db.transaction('state',mode,{durability:'strict'}),s=t.objectStore('state');
    let value,error;
    t.oncomplete=()=>resolve(value);
    t.onabort=()=>reject(error||t.error||Error('ABORT'));
+   const receipt=receiptKey?s.get(receiptKey):null;
    const fence=s.get('fence'),head=s.get('head');
    head.onsuccess=()=>{
-    try{value=fn(s,head.result,fence.result)}
+    try{value=fn(s,head.result,fence.result,receipt?.result)}
     catch(e){error=e;t.abort()}
    };
   });
@@ -62,14 +69,15 @@ const QA=(()=>{
  }
  async function importOnce(build){
   const raw=readLegacy();
-  need(raw.some(Boolean)&&(!raw[0]||!raw[1]||raw[0]===raw[1]),'SOURCE_CONFLICT');
+  need(raw.slice(0,2).some(Boolean)&&(!raw[0]||!raw[1]||raw[0]===raw[1]),'SOURCE_CONFLICT');
   const bytes=raw[0]||raw[1],profiles=source(bytes);
   const kind=classify(profiles.items.test.data.active);
   const proof={digest:await sha(bytes),length:new TextEncoder().encode(bytes).length,
    profiles:Object.keys(profiles.items).length,kind};
   return tx((s,h,f)=>{
-   need(f?.build===build,'STALE_JS');
+   need(f?.build===build&&build===BUILD,'STALE_JS');
    need(!h,'ALREADY_IMPORTED');
+   need(build===4,'IMPORT_PHASE');
    need(equal(raw,readLegacy()),'SOURCE_CHANGED');
    need(equal(source(bytes),profiles),'INCOMPLETE');
    const next={profiles,rev:1,proof,raw,accepted:raw};
@@ -116,12 +124,44 @@ const QA=(()=>{
   d.history.push({...a,end:Date.now(),closureKind:'finished'});
   d.program.completed++;d.active=null;
  }
- const commit=(token,cmd)=>tx((s,h,f)=>{
-  need(f&&f.build===token.build&&f.epoch===token.epoch,'STALE_JS');
-  need(h&&h.rev===token.rev,'CONFLICT');
+ const attempt=h=>data(h).active?.start??null;
+ const ticket=({h,f},build,seen=readLegacy())=>({
+  build,epoch:f?.epoch,rev:h?.rev,owner:h?.profiles.current,attempt:h?attempt(h):null,seen
+ });
+ function guard(h,f,t){
+  need(f&&f.build===t.build&&f.epoch===t.epoch&&t.build===BUILD,'STALE_JS');
+  need(h&&h.profiles.current==='test'&&t.owner===h.profiles.current,'OWNER');
+  need(h.rev===t.rev,'CONFLICT');
+  need(t.attempt===attempt(h),'ATTEMPT');
+ }
+ function persist(s,h){
+  h.rev++;
+  s.add(h,'revision:'+h.rev);s.put(h,'head');
+  return h.rev;
+ }
+ function outsideSession(raw){
+  const copy=source(raw);
+  const d=copy.items.test.data;
+  copy.items.test.data=Object.fromEntries(Object.entries(d).filter(([k])=>k.startsWith('manual')));
+  return copy;
+ }
+ function checkLegacyReview(h,current){
+  // A session decision cannot dismiss another profile or library change.
+  need(equal(current[2],h.accepted[2]),'LIBRARY_DIVERGED');
+  for(const i of [0,1]){
+   if(current[i]===h.accepted[i])continue;
+   need(current[i]&&h.accepted[i]&&equal(outsideSession(current[i]),outsideSession(h.accepted[i])),'OWNER_DIVERGED');
+   need(equal(source(current[i]).items.test.data.history,source(h.accepted[i]).items.test.data.history),'JOURNAL_DIVERGED');
+  }
+ }
+ const commit=(ticket,cmd)=>writeSession(structuredClone(ticket),cmd);
+ const writeSession=(token,cmd)=>tx((s,h,f)=>{
+  guard(h,f,token);
   const current=readLegacy();
   if(cmd==='KEEP'){
-   need(equal(current,token.seen),'SOURCE_CHANGED');h.accepted=current;
+   need(equal(current,token.seen),'SOURCE_CHANGED');
+   checkLegacyReview(h,current);
+   h.accepted=current;
   }else{
    need(equal(current,h.accepted),'LEGACY_CONFLICT');
    const d=data(h),prior=JSON.stringify(d.history);
@@ -130,10 +170,37 @@ const QA=(()=>{
    reduce(d,cmd,f.enabled);
    need(JSON.stringify(cmd==='CLOSE'?d.history.slice(0,-1):d.history)===prior,'JOURNAL');
   }
-  h.rev++;
-  s.add(h,'revision:'+h.rev);s.put(h,'head');
-  return h.rev;
+  return persist(s,h);
  });
+ // Codex 2 QA adapter. No caller-supplied profile, path or patch is accepted.
+ async function favorite(token,request){
+  const t=structuredClone(token),op=structuredClone(request);
+  const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,60}$/.test(x);
+  need(op&&equal(Object.keys(op).sort(),['id','operation','selected'])&&
+   id(op.id)&&id(op.operation)&&typeof op.selected==='boolean','SHAPE');
+  const key='favorite:'+op.operation;
+  const signature=[t.owner,t.epoch,t.rev,t.attempt,op.id,op.selected];
+  return tx((s,h,f,receipt)=>{
+   if(receipt){
+    need(f?.build===BUILD&&t.build===BUILD&&t.epoch===f.epoch,'STALE_JS');
+    need(equal(receipt.signature,signature),'OPERATION_REUSED');
+    return {rev:receipt.rev,replayed:true};
+   }
+   guard(h,f,t);
+   need(equal(readLegacy(),h.accepted),'LEGACY_CONFLICT');
+   const d=data(h),library=d.manualLibrary;
+   need(library&&library.owner===t.owner&&Array.isArray(library.models)&&
+    library.models.filter(m=>m.id===op.id).length===1&&!d.manualPlans?.some(p=>p.id===op.id),'MODEL');
+   need(d.manualFavorites===undefined||Array.isArray(d.manualFavorites),'LIBRARY');
+   const next=new Set(d.manualFavorites??[]);
+   need(next.size===(d.manualFavorites?.length??0)&&[...next].every(id),'LIBRARY');
+   if(op.selected)next.add(op.id);else next.delete(op.id);
+   d.manualFavorites=[...next];
+   const rev=persist(s,h);
+   s.add({signature,rev},key);
+   return {rev,replayed:false};
+  },'readwrite',key);
+ }
  async function backup(){
   const {h}=await read();
   need(h,'EMPTY');
@@ -158,9 +225,10 @@ const QA=(()=>{
   return {format:'legacy',profiles:source(text),readonly:true};
  }
  const activate=build=>tx((s,h,f)=>{
+  need(build===4||((build===5||build===6)&&f?.build>=4),'READER_FIRST');
   need(!f||build>f.build,"DOWNGRADE");
-  s.put({build,epoch:crypto.randomUUID(),enabled:build===2},"fence");
+  s.put({build,epoch:crypto.randomUUID(),enabled:build===5},"fence");
  });
  if(typeof document==="undefined")return {activate};
- return {read,importOnce,commit,backup,inspect,pair,sha,readLegacy,data,equal};
+ return {read,ticket,importOnce,commit,favorite,backup,inspect,pair,sha,readLegacy,data,equal};
 })();

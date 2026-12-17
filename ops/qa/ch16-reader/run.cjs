@@ -228,7 +228,7 @@ function release(build){
  const dir=root(build);
  fs.mkdirSync(dir,{recursive:true});
  for(const name of ['sw.js','store.js','index.html','reader.js','manifest.webmanifest']){
-  const src=fs.readFileSync(path.join(__dirname,name),'utf8');
+  const src=build===1?execFileSync('git',['show','b78ebd8060009a8d0b4c5883541e8609816643f7:ops/qa/ch16-reader/'+name],{cwd:__dirname,encoding:'utf8'}):fs.readFileSync(path.join(__dirname,name),'utf8');
   fs.writeFileSync(path.join(dir,name),src.replaceAll('__BUILD__',String(build)));
  }
 }
@@ -271,7 +271,7 @@ async function test(browser,name){
  const source=await disk(p);
  await watch(p);
  const q=await ctx.newPage();await navigate(q);
- await switchTo(q,1);await stillLegacy(p);
+ await switchTo(q,4);await stillLegacy(p);
  const before=await q.evaluate(()=>QA.readLegacy());
  if(name==='rest')await blockedImport(q,before);
  await clickRev(q,'import',1);
@@ -294,7 +294,7 @@ async function test(browser,name){
  if(name==='pair'){
   await provenance(q,imported);
   const frozen=await ctx.newPage();await navigate(frozen);
-  await switchTo(q,2);
+  await switchTo(q,5);
   await reject(frozen,'STALE_JS',old,'RESET');
   await frozen.close();
   await clickRev(q,'B1',2);
@@ -348,7 +348,7 @@ async function test(browser,name){
  const stale=await ctx.newPage();await navigate(stale);
  const staleToken=await stale.evaluate(async()=>{const {h,f}=await QA.read();return {rev:h.rev,epoch:f.epoch,build:BUILD}});
 
- await switchTo(q,3);
+ await switchTo(q,6);
  assert.deepEqual(await head(q),saved);
  await reject(q,'STALE_JS',priorToken,'RESET');
  await reject(stale,'STALE_JS',staleToken,'B1');
@@ -368,9 +368,11 @@ async function test(browser,name){
  assert.equal(await q.evaluate(()=>QA.importOnce(BUILD).catch(e=>e.message)),'ALREADY_IMPORTED');
  assert.deepEqual(await q.evaluate(()=>QA.readLegacy()),viewed.current);
  const d=kept.profiles.items.test.data;
+ assert.deepEqual(kept.profiles.items.neighbor,imported.profiles.items.neighbor);
+ assert.deepEqual(d.history.slice(0,source.history.length),source.history);
  record({name,legacyLogs:legacy.active.logs.length,activeLogs:d.active?.logs.length??null,
-  legacyJournal:legacy.history.length,activeJournal:d.history.length,isolatedDigest:hash(JSON.stringify(d)),
-  unchangedAfterLegacyWrite:true,readOnly:true,rollback:3,rev:kept.rev});
+  previousJournalIntact:true,neighbor:name==='pair'?'not seeded':'unchanged',legacyJournal:legacy.history.length,activeJournal:d.history.length,isolatedDigest:hash(JSON.stringify(d)),
+  unchangedAfterLegacyWrite:true,readOnly:true,rollback:6,rev:kept.rev});
  assert.deepEqual(errors,[]);
  await ctx.close();
 }
@@ -441,12 +443,14 @@ async function provenance(q,h){
 (async()=>{
  let browser;
  try{
-  extract('main');extract('candidate');[1,2,3].forEach(release);
+  extract('main');extract('candidate');[1,4,5,6].forEach(release);
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   origin='http://127.0.0.1:'+server.address().port+'/';
   browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/chromium'});
   record({chromium:browser.version(),node:process.version});
-  for(const name of (process.argv.length>2?process.argv.slice(2):['rest','bonus','pair']))await test(browser,name);
+  for(const name of (process.argv.length>2?process.argv.slice(2):['contract','rest','bonus','pair'])){
+   if(name==='contract')await contract(browser);else await test(browser,name);
+  }
   record({prototype:'verified locally',admission:'HOLD'});
  }finally{
   if(browser)await browser.close();
@@ -470,4 +474,92 @@ async function blockedImport(p,before){
  assert.equal(await head(p),undefined);
  assert.deepEqual(await p.evaluate(()=>QA.readLegacy()),before);
  record({injectedRefusal:error,emptyHead:true,legacyUnchanged:true});
+}
+
+// Exercise the exact previous QA writer and the independent Codex 2 decoder.
+async function contract(browser){
+ const ref='f3d5c67078747ceb110912ec2d200b033b0566e5';
+ const moduleText=execFileSync('git',['show',ref+':demo2/onestride-creations.js'],{cwd:__dirname,encoding:'utf8'});
+ const decoder=await browser.newPage();
+ await decoder.evaluate(()=>{window.E={}});
+ await decoder.addScriptTag({content:moduleText});
+ const manualLibrary={version:1,owner:'test',revision:7,models:[{
+  id:'qa-model',venueRef:'Salle test',draft:{version:1,title:'Tirage',venueId:'current',
+   exercises:[{occurrence:'row1',exercise:'dbrow',mode:'reps',restAfter:60,series:[{rest:60,reps:9,kg:8}]}]}
+ }]};
+ const decode=data=>decoder.evaluate(data=>StrideCreations.snapshot('test',data),data);
+ const fixture=await decode({manualLibrary,manualFavorites:[]});
+ assert.deepEqual(fixture.manualLibrary,manualLibrary);
+ const {ctx,p,errors}=await ordinary(browser,'rest');
+ await p.evaluate(f=>{Object.assign(d,f);save()},fixture);
+ const old=await ctx.newPage();await navigate(old);await switchTo(old,1);
+ await clickRev(old,'import',1);
+ const baseline=await head(old),oldToken=await old.evaluate(()=>token);
+ const a=await ctx.newPage();await navigate(a);
+ await switchTo(a,4);
+ await reject(old,'STALE_JS',oldToken,'EXTRA');
+ assert.deepEqual(await head(a),baseline);
+ assert.equal(await a.evaluate(()=>QA.importOnce(BUILD).catch(e=>e.message)),'ALREADY_IMPORTED');
+ const b=await ctx.newPage();await navigate(b);
+ const ticket=page=>page.evaluate(async()=>QA.ticket(await QA.read(),BUILD));
+ const initial=await ticket(a);
+ const req={operation:'qa-fav-1',selected:true,id:'qa-model'};
+ const favorite=(tab,t,op)=>tab.evaluate(([t,op])=>QA.favorite(t,op).catch(e=>e.message),[t,op]);
+ const extra=(tab,t)=>tab.evaluate(t=>QA.commit(t,'EXTRA').catch(e=>e.message),t);
+ for(const [t,op,code] of [
+  [{...initial,owner:'neighbor'},req,'OWNER'],
+  [{...initial,attempt:0},req,'ATTEMPT'],
+  [initial,{...req,history:[]},'SHAPE'],
+  [initial,{...req,active:null},'SHAPE'],
+  [initial,{...req,id:'absent'},'MODEL']
+ ])assert.equal(await favorite(b,t,op),code);
+ assert.deepEqual(await head(a),baseline);
+ const race=await Promise.all([favorite(b,initial,req),extra(a,initial)]);
+ assert.equal(race.filter(x=>x==='CONFLICT').length,1);
+ const second=await ticket(a);
+ const accepted=race[0]==='CONFLICT'?second:initial;
+ if(race[0]==='CONFLICT')assert.deepEqual(await favorite(b,second,req),{rev:3,replayed:false});
+ else assert.equal(await extra(a,second),3);
+ const saved=await head(a);
+ await reject(a,'ATTEMPT',{...await ticket(a),attempt:null},'RESET');
+ await reject(a,'OWNER',{...await ticket(a),owner:'neighbor'},'RESET');
+ const expected=structuredClone(baseline.profiles);
+ expected.items.test.data.manualFavorites=['qa-model'];
+ expected.items.test.data.active.prescription.dbpress.sets++;
+ assert.equal(saved.rev,3);
+ assert.deepEqual(saved.profiles,expected);
+ assert.deepEqual(await decode(saved.profiles.items.test.data),expected.items.test.data);
+ await decoder.close();
+ assert.deepEqual(await favorite(b,accepted,req),{rev:accepted.rev+1,replayed:true});
+ assert.equal(await favorite(b,accepted,{...req,selected:false}),'OPERATION_REUSED');
+ assert.deepEqual(await head(a),saved);
+ // A background legacy writer changes a sidecar, then a different profile.
+ await p.evaluate(()=>localStorage.setItem('onestride.manual.templates.v1:neighbor','{"revision":8}'));
+ const pending=await ticket(a);
+ await reject(a,'LEGACY_CONFLICT',pending,'RESET');
+ await reject(a,'LIBRARY_DIVERGED',pending,'KEEP');
+ await p.evaluate(()=>{
+  localStorage.removeItem('onestride.manual.templates.v1:neighbor');
+  const obj=JSON.parse(localStorage.getItem(profileKey));
+  obj.items.test.data.history.push({id:'legacy-entry'});
+  localStorage.setItem(profileKey,JSON.stringify(obj));
+ });
+ await reject(a,'JOURNAL_DIVERGED',await ticket(a),'KEEP');
+ await p.evaluate(()=>{
+  const obj=JSON.parse(localStorage.getItem(profileKey));
+  obj.items.neighbor.data.history.push({id:'outside'});
+  localStorage.setItem(profileKey,JSON.stringify(obj));
+ });
+ await reject(a,'SOURCE_CHANGED',pending,'KEEP');
+ const drift=await ticket(b);
+ await reject(a,'OWNER_DIVERGED',drift,'KEEP');
+ assert.equal(await favorite(b,drift,{...req,operation:'qa-fav-2',selected:false}),'LEGACY_CONFLICT');
+ await navigate(a);
+ assert.deepEqual(await head(a),saved);
+ record({contract:ref,decoderSHA256:hash(moduleText),oldWriter:'b78ebd8',race,rev:saved.rev,
+  replayWithoutWrite:true,ownerAttemptAndPayloadRejected:true,sidecarAndNeighborBlocked:true,
+  series:saved.profiles.items.test.data.active.logs.length,journal:saved.profiles.items.test.data.history.length,
+  exactProfilesExceptFavoriteAndExtra:true,decoderRoundTrip:true});
+ assert.deepEqual(errors,[]);
+ await ctx.close();
 }

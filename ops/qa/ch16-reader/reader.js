@@ -1,11 +1,11 @@
 'use strict';
 const el=id=>document.getElementById(id);
 let token,reviewed;
-const reasons={CONFLICT:'Séance modifiée dans un autre onglet. Relire avant de décider.',STALE_JS:'Version obsolète. Recharger cette page.',LEGACY_CONFLICT:'Écriture ancienne détectée. Comparer les copies avant de poursuivre.',QuotaExceededError:'Écriture refusée. Version précédente conservée.',ConstraintError:'Transaction annulée. Relire la dernière révision.'};
+const reasons={JOURNAL_DIVERGED:'Le Journal hérité a changé. Comparer les séances avant toute reprise.',OWNER_DIVERGED:'Autre profil ou bibliothèque modifié. Résolution séparée requise.',LIBRARY_DIVERGED:'Bibliothèque externe modifiée. Résolution séparée requise.',CONFLICT:'Séance modifiée dans un autre onglet. Relire avant de décider.',STALE_JS:'Version obsolète. Recharger cette page.',LEGACY_CONFLICT:'Écriture ancienne détectée. Comparer les copies avant de poursuivre.',QuotaExceededError:'Écriture refusée. Version précédente conservée.',ConstraintError:'Transaction annulée. Relire la dernière révision.'};
 async function refresh(){
  const {h,f}=await QA.read();
  const seen=QA.readLegacy(),current=f?.build===BUILD;
- token={build:BUILD,epoch:f?.epoch,rev:h?.rev,seen};
+ token=QA.ticket({h,f},BUILD,seen);
  const conflict=h&&!QA.equal(h.accepted,seen);
  el('status').textContent='Version '+BUILD+' · Techniques '+(current&&f.enabled?'actives en recette':'désactivées')+' · Révision '+(h?.rev||0);
  el('message').textContent=!current?reasons.STALE_JS:conflict?reasons.LEGACY_CONFLICT:'';

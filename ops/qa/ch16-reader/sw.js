@@ -1,9 +1,9 @@
 // The local QA server stamps an immutable build number into each shell.
-importScripts('./store.js');
+importScripts('./store.js?v=__BUILD__');
 const build=__BUILD__,cache='qa-transition-'+build;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cache);
- await c.addAll(['./','./store.js','./reader.js','./manifest.webmanifest']);
+ await c.addAll(['./','./store.js?v=__BUILD__','./reader.js?v=__BUILD__','./manifest.webmanifest']);
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
