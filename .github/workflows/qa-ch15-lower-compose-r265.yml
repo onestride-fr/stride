@@ -1,7 +1,6 @@
 name: QA CH15 lower body exact composition
 on:
-  push:
-    branches: [qa/ch15-lower-compose-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -9,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [hinge-with-room]
+        case: [squat-both, squat-unknown, squat-knee-restricted, squat-short, squat-legacy, home-squat, hinge-combined, hinge-with-room, regress, pwa]
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     steps:
