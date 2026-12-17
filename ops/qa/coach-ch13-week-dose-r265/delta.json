@@ -24,7 +24,7 @@
     "const shortSummary=strideProgramShortTrainingLabel(spec,target);\n const weekDose=strideGymWeekDose(current,[spec],i);\n const doseKind=weekDose?' <small data-stride-next-dose>'+(\n  weekDose.unavailable?'Créneau sans proposition compatible':weekDose.recovery?'Récupération facultative':weekDose.strength?'Séance avec musculation':'Séance sans musculation')+'</small>':'';\n const reduced="
   ],
   [
-    "mins choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent",
-    "mins choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+doseKind+strideSessionIntent"
+    "min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent",
+    "min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+doseKind+strideSessionIntent"
   ]
 ]
