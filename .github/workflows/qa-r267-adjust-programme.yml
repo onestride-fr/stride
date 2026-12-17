@@ -1,0 +1,22 @@
+name: QA Ajuster mon programme r267
+on:
+  push:
+    branches: [qa/r267-adjust-programme-ui]
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          set -e
+          test "$(git hash-object demo2/index.html)" = eef04a8744548fad2f32b116e5619ffc07013ebc
+          python3 -m venv .venv
+          .venv/bin/pip install playwright==1.51.0
+          .venv/bin/python ops/qa/r267-adjust-programme-ui/native.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ajuster-programme
+          path: /tmp/ajuster-*.png
