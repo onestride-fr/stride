@@ -99,6 +99,7 @@ def browsercase(page,c,native):
   print('NATIVE27',arm,c,launched['slot'],launched['plan'],flush=True)
  return {'cfg':c,'rows':rows,'native':launched}
 A='Salle fictive'; B='Salle provisoire fictive'
+check_phase_load=''; loaded_phase=[]
 rest='button[onclick="strideFinishExerciseRest(d.active)"]'
 def date(page,day):page.clock.set_fixed_time(t0+timedelta(days=day))
 def advance(page,ms):page.clock.set_fixed_time(datetime.fromtimestamp(ms/1000,timezone.utc))
@@ -123,7 +124,12 @@ def complete(page,idx,venue):
    r=recalls[k]
    if r['station'] and not r['same'] and r['any'] and venue==B:
     assert r['kg'] in ('','0') and not (r['dose'].get('cycleTarget') or {}).get('kg'),(idx,k,r)
-  kg.fill('33' if venue==A else '19')
+  if k==check_phase_load and st['s']==0 and not any(z['k']==k for z in loaded_phase):
+   read=kg.input_value()
+   assert read in ('','0','7'),(k,read)
+   loaded_phase.append({'k':k,'value':read})
+   print('ISOLATED_KG15',k,repr(read),flush=True)
+  kg.fill('7' if k in ('cableflylow','cablekick') else '33' if venue==A else '19')
   page.locator('#reps').fill('10');page.locator('#strideWorkSetAction').click()
   if idx in (3,12) and not resumed:
    before=page.evaluate("JSON.stringify([d.active.plan,d.active.prescription,d.active.logs])")
@@ -158,6 +164,7 @@ spec=r"""()=>{const p=d.program,t=strideRouteTarget(),s=strideRouteProgramAt(p,p
  const x=o?strideRouteOrdered(o,strideRouteProgramKey(p,t),strideRouteFull(o)):s;
  return {plan:x.plan,dose:x.details,kind:x.kind,warnings:x.warnings,minutes:strideEstimateTarget(x,t).planned};}"""
 def chain(page,c):
+ global check_phase_load,loaded_phase
  setup(page,c); n=c[2];trace=[]
  for i in range(2*n,6*n):
   date(page,(i//n)*7+(i%n)*2)
@@ -186,9 +193,27 @@ def chain(page,c):
   if normal.count():normal.click()
   page.wait_for_function('!!d.active')
   assert page.evaluate('d.active.plan')==x['plan'] and page.evaluate('d.active.prescription')==x['dose']
+  check_phase_load=target if marked else ''; loaded_phase=[]
   h=page.evaluate('d.history');complete(page,i,'Salle fictive')
+  if marked:
+   assert len(loaded_phase)==1,(c,i,loaded_phase)
+   assert all(z['kg']==7 for z in page.evaluate('d.history.at(-1).logs') if z['k']==target)
+   if any(z['marked'] for z in trace):assert loaded_phase[0]['value']=='7',(c,i,loaded_phase)
   assert page.evaluate('d.history')[:-1]==h and page.evaluate('d.program.completed')==i+1
-  trace.append({'i':i,'plan':x['plan'],'marked':bool(marked)})
+  trace.append({'i':i,'plan':x['plan'],'marked':bool(marked),'load':loaded_phase[:]})
+  if marked and sum(z['marked'] for z in trace)==1:
+   # In the same profile, remove only the target's confirmed station for the next comparable slot.
+   # Do not save this temporary inventory fixture or touch the Journal.
+   saved=page.evaluate("JSON.stringify([d.program,d.history])")
+   actual=page.evaluate(r"""([base,target,n])=>{
+    const inv=gyms[gymName()],old=inv.absent.slice(),p0=d.program.completed;
+    try{inv.absent.push(target);d.program.completed=p0+n-1;
+     const trial=strideRouteProgramAt(d.program,d.program.completed,strideRouteTarget());
+     return {contains:trial.plan.includes(target),safe:safeAvailable(target),base:trial.plan.includes(base)};
+    }finally{inv.absent=old;d.program.completed=p0}
+   }""",[source,target,n])
+   assert not actual['contains'] and not actual['safe'] and page.evaluate("JSON.stringify([d.program,d.history])")==saved
+   print('INVENTORY_HOLD15',c[0],actual,flush=True)
   print('PHASE15',arm,c[0],i,x['kind'],x['plan'],bool(marked),flush=True)
  return trace
 try:
