@@ -36,7 +36,7 @@ with sync_playwright() as w:
    row.wait_for()
    a.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
    fit=row.evaluate("""n=>{
-    const r=n.getBoundingClientRect(),card=n.closest('.os-rm-hero'),c=card.getBoundingClientRect(),s=getComputedStyle(n);
+    const r=n.getBoundingClientRect(),card=n.closest('.os-rm-hero,.os-rm-adjust-footer'),c=card.getBoundingClientRect(),s=getComputedStyle(n);
     return {height:r.height,full:Math.abs(r.width-c.width),bottom:Math.abs(r.bottom-c.bottom),
       visible:r.top>=0&&r.bottom<=innerHeight+1,color:s.color,border:s.borderTopWidth,
       svg:!!n.querySelector('svg'),chevron:n.textContent.trim()!=='Ajuster mon programme',
@@ -49,6 +49,7 @@ with sync_playwright() as w:
    fit['baselineScroll']=base_scroll
    print(theme,width,height,fit,flush=True)
    a.screenshot(path=f'evidence/{theme}-{width}x{height}.png')
+   assert row.evaluate("n=>n.classList.contains('os-rm-adjust-landscape')")== (width>height)
    assert fit['height']>=44 and fit['full']<=3 and fit['bottom']<=3 and fit['visible'] and fit['svg'] and fit['border']=='1px' and not fit['chevron'] and not fit['overlaps'] and fit['dialogScroll']<=base_scroll+1
    before=a.evaluate("JSON.stringify([d.program,d.history,d.active,localStorage.getItem(profileKey)])")
    a.screenshot(path=f'evidence/{theme}-{width}x{height}.png')
