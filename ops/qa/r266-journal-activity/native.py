@@ -18,7 +18,7 @@ def add(p,sport,minutes,twice=False):
 def browser_page(view):
  return bctx.new_page()
 with sync_playwright() as w:
- browser=w.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost'])
+ browser=w.chromium.launch(executable_path=os.environ['CHROME'],args=['--no-sandbox','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
  for wide in [False,True]:
   bctx=browser.new_context(viewport={'width':844 if wide else 390,'height':390 if wide else 844},timezone_id='UTC',has_touch=True)
   p=browser_page(wide);prep(p)
@@ -59,4 +59,19 @@ with sync_playwright() as w:
   cut=False
   print('JOURNAL_ACTIVITY',{'landscape':wide,'active':wide,'entries':2,'duplicate':False,'snapshotUnchanged':True,'genuineOriginRefusals':networkFailed},flush=True)
   bctx.close()
+ # Same-browser two-tab admission witness. Both tabs use native forms.
+ bctx=browser.new_context(timezone_id='UTC')
+ A=bctx.new_page();prep(A)
+ B=bctx.new_page(); B.goto(origin,wait_until='domcontentloaded')
+ date(B,0)
+ nav(A,'history');nav(B,'history')
+ A.get_by_role('button',name='Ajouter une activité',exact=True).click()
+ B.get_by_role('button',name='Ajouter une activité',exact=True).click()
+ add(B,'team',28)
+ assert B.evaluate('externalSportEvents().length')==1
+ add(A,'cycling',31)
+ B.reload(wait_until='domcontentloaded');nav(B,'history')
+ vals=B.evaluate('externalSportEvents().map(x=>x.type).sort()')
+ print('ADMISSION_MULTI_TAB',{'before':'team','after':vals,'verdict':'HOLD lost outing written in peer tab' if vals==['cycling'] else 'review'},flush=True)
+ assert vals==['cycling','team'],vals
  browser.close()
