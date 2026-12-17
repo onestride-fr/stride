@@ -1,0 +1,60 @@
+name: QA r268 Parcours and exercise fiche preflight
+on:
+  push:
+    branches: [qa/r268-parcours-fiche-preflight]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          root=ops/qa/r268-parcours-fiche-preflight
+          git fetch --no-tags --depth=1 origin 0b5a1a2745475c9b5da2cec14144ba2a102e7e34
+          A="$RUNNER_TEMP/stock"
+          B="$RUNNER_TEMP/composed"
+          mkdir -p "$A" "$B"
+          git archive 0b5a1a2745475c9b5da2cec14144ba2a102e7e34 demo2 | tar -x -C "$A"
+          cp -a "$A/demo2" "$B/demo2"
+          test "$(git hash-object "$A/demo2/index.html")" = "93cb172fc4a426d1ea4be9cb5fb16d4e04abbb39"
+          python "$root/apply.py" "$B/demo2/index.html"
+          test "$(git hash-object "$B/demo2/index.html")" = "26c6bd243c27016fac5443d88dc4d59c85abb98b"
+          BEFORE="$(sha256sum "$B/demo2/index.html" | cut -d ' ' -f1)"
+          python "$root/stage.py" "$B/demo2/index.html" --built "$BEFORE"
+          git hash-object "$B/demo2/index.html"
+          sha256sum "$B/demo2/index.html"
+          for p in "$A/demo2" "$B/demo2";do
+            rm -rf "$p/tests"
+            python ops/build-stride-demo-catalogue.py "$p"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$p/sw.js"
+          done
+          echo '43823317f6ac6df1d0be31c43d1f99dee22fcdd918f0bd98c753a54fa41eb74a  index.html' | (cd "$A/demo2";sha256sum -c)
+          sha256sum "$A/demo2/index.html" "$B/demo2/index.html" "$A/demo2/sw.js" "$B/demo2/sw.js"
+          python - "$A/demo2" "$B/demo2" <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          import sys
+          def inv(p):return {str(f.relative_to(p)):sha256(f.read_bytes()).digest() for f in p.rglob('*') if f.is_file()}
+          a,b=[inv(Path(x)) for x in sys.argv[1:]]
+          assert a.keys()==b.keys()
+          changed=[k for k in a if a[k]!=b[k]]
+          assert set(changed)=={'index.html','sw.js'},changed
+          PY
+          cd "$root"
+          pip install playwright==1.53.0
+          export CHROME="$(command -v google-chrome)"
+          export STRIDE_CHROMIUM="$CHROME"
+          export FICHE_OUTPUT="$PWD/screens"
+          python compare.py "$A/demo2" 4 candidate "$B/demo2"
+          python roadmap.py "$A/demo2" 4 candidate "$B/demo2"
+          FICHE_ARM=stock python native.py "$A/demo2" 4 fixture
+          FICHE_ARM=candidate python native.py "$B/demo2" 4 fixture
+          python pwa.py "$A/demo2" "$B/demo2"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r268-preflight-before-after
+          path: ops/qa/r268-parcours-fiche-preflight/screens/*.png

@@ -1,0 +1,3 @@
+# Préflight Parcours et fiche commune · r268
+
+Test de composition en branche QA uniquement. Source publique de référence : `0b5a1a2745475c9b5da2cec14144ba2a102e7e34` ; HTML construit SHA-256 `43823317f6ac6df1d0be31c43d1f99dee22fcdd918f0bd98c753a54fa41eb74a`. Parcours : `3c7fe1de`, fiche : `5dd0127a`. Appliquer `apply.py`, puis `stage.py` sur une copie. L’unique raccord fournit la prescription déjà figée à la fiche de consultation de l’itinéraire actif. Aucun ajout/Ajuster écrivain ni accès aux profils réels. Le workflow emploie le vrai builder Pages, vérifie le contenu de tous les fichiers, teste des profils fictifs en Chromium ; aucune mise en ligne.

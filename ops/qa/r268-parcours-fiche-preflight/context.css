@@ -1,0 +1,33 @@
+/* Footprint limited to the existing read-only consultation component. */
+#strideExerciseInfo.stride-exercise-consultation .stride-bike-pilot-media .stride-bike-pilot-side{background:none!important;border:0!important;border-radius:0;box-shadow:none!important}
+#strideExerciseInfo .stride-consult-context{display:grid;gap:2px;margin:0 0 5px;padding:5px 8px;font-size:.75rem;line-height:1.18;overflow-wrap:anywhere}
+#strideExerciseInfo .stride-consult-context>span{font-size:.66rem;color:var(--stride-muted,#b5c6bf)}
+#strideExerciseInfo .stride-consult-context>strong{font-weight:700}
+#strideExerciseInfo .stride-consult-context>small{font-size:.72rem}
+
+#strideExerciseInfo.stride-exercise-consultation .stride-consult-details{display:grid;gap:3px;min-width:0;align-content:center}
+@media (max-width:375px){
+ #strideExerciseInfo.stride-exercise-consultation .stride-mannequin-frame{height:clamp(92px,20dvh,138px)}
+ #strideExerciseInfo.stride-exercise-consultation .stride-bike-pilot-media .stride-bike-pilot-side{height:clamp(66px,18dvh,104px)}
+}
+@media (orientation:landscape) and (max-height:550px){
+ #strideExerciseInfo.stride-exercise-consultation .stride-mannequin-frame{height:clamp(88px,31dvh,144px)}
+ #strideExerciseInfo.stride-exercise-consultation .stride-bike-pilot-media .stride-bike-pilot-side{height:clamp(63px,26dvh,112px)}
+}
+
+/* The added context takes one row: keep all Guide sections reachable through tabs. */
+#strideExerciseInfo.stride-exercise-consultation[data-consult-compact] .stride-consult-instruction-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:4px;margin:0}
+#strideExerciseInfo.stride-exercise-consultation[data-consult-compact] .stride-consult-instruction-controls button{min-height:44px;font-size:.8rem;margin:0;padding:4px;line-height:1.15;overflow-wrap:anywhere}
+#strideExerciseInfo.stride-exercise-consultation[data-consult-compact] .stride-consult-guide[data-step-picker] section:not([data-consult-current]){display:none}
+@media (min-height:730px) and (orientation:portrait){
+ #strideExerciseInfo.stride-exercise-consultation:has([data-stride-consult-context]) .stride-mannequin-frame{height:clamp(175px,26dvh,242px)}
+}
+#strideExerciseInfo.stride-exercise-consultation .stride-mannequin-dots button::after{background:#697075}
+#strideExerciseInfo.stride-exercise-consultation .stride-mannequin-dots button[aria-current="true"]::after{background:#d1d5d7;width:8px;height:8px}
+
+/* Give the complete French labels enough room without shrinking the targets. */
+@media (orientation:landscape) and (max-height:550px){
+ #strideExerciseInfo.stride-exercise-consultation .stride-consult-layout{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+ #strideExerciseInfo.stride-exercise-consultation:has(.stride-consult-details) .stride-consult-instruction-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #strideExerciseInfo.stride-exercise-consultation:has(.stride-consult-details) .stride-consult-instruction-controls button{min-width:44px;min-height:44px;padding-inline:4px;font-size:14px;white-space:nowrap;overflow-wrap:normal}
+}
