@@ -31,7 +31,7 @@ case "$CASE" in
  legacy-pull-venue)
   "$P" "$D/pull-matrix.py" "$S" pull-old 2 | tee /tmp/p-stock.jsonl
   STRIDE_CH15_NEXT_ROOT="$C" "$P" "$D/pull-matrix.py" "$S" pull-old 2 | tee /tmp/p-cand.jsonl
-  grep -q '"oldProgrammeIntact": true' /tmp/p-cand.jsonl
+  grep -q '"previousVersionKept": true' /tmp/p-cand.jsonl
   "$P" "$D/pull-compare.py" pull-old ;;
  trx-salle)
   pair "$F/push.py" gym-press-presumed 0
