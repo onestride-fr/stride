@@ -85,7 +85,12 @@ try:
      if(story==='interrupted'){a.partial=true;a.closureKind='interrupted';a.logs.splice(1);}
      if(story==='one-off'){a.once={focus:'legs'};a.programId=null;}
      if(story==='legacy')delete a.originalPlan;
-     if(story!=='neutral')d.history=[a];
+     // Recent but well tolerated work naturally uses the rolling set budget.
+     d.history=[6,4].map(n=>({id:'routine'+n,start:now-n*day-28e5,end:now-n*day,gym,
+      programId:'preceding',closureKind:'finished',originalPlan:['hip','leg','ham'],
+      originalPrescription:{hip,leg:hip,ham:hip},feedback:{difficulty:'normal',fatigue:'medium'},
+      logs:['hip','leg','ham'].flatMap(k=>[1,2,3].map(setNumber=>({k,gym,setNumber,kg:18,reps:9,status:'complete',feel:'normal'})))}));
+     if(story!=='neutral')d.history.push(a);
      document.querySelector('nav').style.visibility='';show('home');save();
     }""",[story,age])
     before=page.evaluate("JSON.stringify([d.program,d.history])")
