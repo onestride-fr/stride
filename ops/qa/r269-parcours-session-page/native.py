@@ -125,7 +125,8 @@ with sync_playwright() as pw:
  ctx=br.new_context(viewport={'width':320,'height':568},timezone_id='UTC',has_touch=True,is_mobile=True,service_workers='block')
  p=ctx.new_page();p.set_default_timeout(12000);prep(p)
  route(p,'home');p.get_by_role('button',name='C’est parti',exact=False).first.tap();p.wait_for_function('!!d.active')
- route(p,'journey');before=state(p);launch=p.get_by_role('button',name='Voir l’itinéraire de la séance')
+ # Set the already-active fixture on Parcours; the primary nav is hidden while training.
+ p.evaluate("show('journey')");before=state(p);launch=p.get_by_role('button',name='Voir l’itinéraire de la séance')
  expect(launch).to_be_visible();launch.tap();active=p.locator('#strideJourneyItinerary[open]')
  expect(active.locator('.os-sheet-session small')).to_have_text('Séance en cours')
  assert active.locator('[data-route-handle]').count()==0
@@ -138,7 +139,9 @@ with sync_playwright() as pw:
   rest=p.locator('dialog[open]').last
   assert rest.locator('.os-sheet-session').count()==0
   rest.evaluate('d=>d.close()')
+  print('Native rest view unchanged',flush=True)
  p.evaluate("show('train')");batch(p);finish(p)
  route(p,'history');p.locator('#sessionpage button[onclick^="sessionDetail"]').first.tap()
  expect(p.locator('#sessionpage .sessiondetail')).to_be_visible();assert p.locator('.os-session-sheet').count()==0
+ print('Native Journal detail unchanged',flush=True)
  ctx.close();br.close()
