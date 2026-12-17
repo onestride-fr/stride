@@ -6007,6 +6007,45 @@ function strideUnilateralEntryPreview(spec,future){
  return keys.length?'<p data-stride-unilateral-entry>Pour '+esc(keys.map(strideExerciseTitle).join(', '))+
   ' : fais les répétitions des deux côtés avant de valider la série. Saisis le plus petit nombre de répétitions faites proprement sur un côté, sans les additionner. Le journal ne distingue pas les côtés.</p>':'';
 }
+// An invitation to review an existing choice, never a classification or a dose input.
+function strideExperienceReviewPreview(p,spec,future){
+ const now=Date.now(),gym=gymName();
+ if(future||!spec?.valid||spec.supplemental||spec.kind==='recovery'||spec.strideRecoveryNeedsChoice||
+  !p?.id||p.trial||p.onceKind||p.closed||d.active||!(strideAge()>=18)||strideAtHome()||
+  !['new','returning'].includes(d.strideResistanceExperience)||p.completed<p.frequency||
+  d.strideGymConfirmed!==true||(p.gym&&p.gym!==gym)||gyms[gym]?.archived||
+  !coachScreenAllows(d.coachScreen)||d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length||
+  strideRecentHealthSignal(now)||hardFatigue(now)||readinessState(now).factor!==1||
+  externalExposure(now).hard||eventContext(p,now).stage!=='none')return '';
+ const supported=new Set(['press','row','leg','hip','lat','shoulder','ham','lowrow','highrow']);
+ const patterns=new Set(), proven=[];
+ const since=Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0,now-28*86400000);
+ for(const k of spec.plan||[]){
+  const movement=movementPatterns[k],dose=spec.details?.[k];
+  if(!supported.has(k)||patterns.has(movement)||!dose||dose.sets<2||
+   !strideResistanceGuidanceSafe(k,now)||!exercisePresent(k)||strideDosePerSide(dose))continue;
+  const pair=strideRecentAttemptDays(k,now,2,{station:gym});
+  if(pair.length!==2)continue;
+  const accepted=pair.every(({h,logs,interrupted,hard})=>{
+   const goal=h.originalPrescription?.[k],range=/^([0-9]+)[–-]([0-9]+)$/.exec(goal?.reps||'');
+   return !interrupted&&!hard&&(h.end||h.start)>=since&&h.programId===p.id&&h.gym===gym&&
+    h.closureKind==='finished'&&strideComparableProgramSample(h)&&
+    Array.isArray(h.originalPlan)&&h.originalPlan.includes(k)&&!strideTechniqueWasSubstituted(h,k)&&
+    ['easy','normal'].includes(h.feedback?.difficulty)&&['low','medium'].includes(h.feedback?.fatigue)&&
+    range&&goal.reps===dose.reps&&goal.rest===dose.rest&&goal.sets===logs.length&&logs.length>=2&&
+    logs.every((z,i)=>z.gym===gym&&z.setNumber===i+1&&z.status==='complete'&&z.loadKind!=='assistance'&&
+     ['easy','normal'].includes(z.feel)&&Number.isFinite(z.kg)&&z.kg>0&&z.kg===logs[0].kg&&
+     Number.isInteger(z.reps)&&z.reps>=+range[1]&&z.reps<=+range[2]);
+  });
+  const a=pair[0],b=pair[1];
+  if(!accepted||a.logs.length!==b.logs.length||a.logs[0].kg!==b.logs[0].kg)continue;
+  patterns.add(movement);proven.push(k);
+  if(proven.length===2)break;
+ }
+ if(proven.length<2)return '';
+ return '<details data-stride-experience-review><summary>Faire le point sur mon expérience en musculation</summary><p>Tu as répété des séries comparables sur '+esc(proven.map(strideExerciseTitle).join(' et '))+'. Le journal ne peut pas évaluer ta technique. Si tu te sens autonome sur plusieurs mouvements, tu peux revoir ton expérience en musculation. Rien ne change sans ton choix.</p>'+
+  btn('Revoir mon expérience', "this.closest('dialog').close();profilePicker();editLocalProfile()")+'</details>';
+}
 function strideUpcomingSession(i=d.program?.completed){
  const current=d.program;if(!current||d.active||!Number.isInteger(i)||i<current.completed||i>=current.total)return;
  const future=i>current.completed,p=future?{...current,completed:i}:current;
@@ -6027,7 +6066,7 @@ function strideUpcomingSession(i=d.program?.completed){
  dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(shortSummary?'<p data-stride-short-program>'+esc(shortSummary)+'</p>':'')+(normalOption?'<p data-stride-normal-program-choice>Séance habituelle · ≈ '+Math.round(strideEstimateTarget(normalOption,target).planned)+' min.</p>':'')+consolidationNote+(!future?strideNextProgression(p,spec):'')+(spec.plan?.some(k=>(spec.details[k]?.techniqueIntro||spec.details[k]?.techniqueGuidance))?'<p data-stride-technique-intro>Technique d’abord sur les mouvements moins familiers. La dose est ajustée par mouvement, pas selon ton niveau sportif seul.</p>':'')+
  (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
- (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+strideUnilateralEntryPreview(spec,future)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
+ (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+strideUnilateralEntryPreview(spec,future)+strideExperienceReviewPreview(p,spec,future)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
  (optional?'<p>La récupération active est facultative. Tu peux passer au créneau suivant sans enregistrer une séance réalisée.</p><button type="button" data-stride-pass-recovery>Passer cette récupération</button>':'')+
  (!future&&spec.confirmedRollingVolume?strideVolumeRecheckButton:'')+btn('Fermer','this.closest("dialog").close()');
  if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);
