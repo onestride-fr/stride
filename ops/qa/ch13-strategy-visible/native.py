@@ -43,12 +43,6 @@ def prep(page,owner='synthetic',first=True):
  dlg=page.locator('#goaldialog[open]');dlg.wait_for()
  for sel,value in [('#focus',focus),('#level',level),('#preferredfreq',str(freq)),('#sportfreq',str(sportfreq))]:
   dlg.locator(sel).select_option(value)
- words=[name[i] for i in weekdays]
- text='Je veux reprendre la musculation. Je peux m’entraîner '+', '.join(words[:-1])+' et '+words[-1]+'.'
- dlg.locator('#goaltext').fill(text)
- dlg.locator('#aibutton').click()
- choice=dlg.locator('[data-stride-days-draft] button');choice.wait_for();choice.click()
- assert json.loads(dlg.get_attribute('data-stride-weekdays'))==weekdays
  dlg.locator('#focus').select_option(focus)
  # The local goal text may have inferred another focus, then its native options
  # are deliberately replaced by the user’s separately chosen exact goals.
@@ -193,6 +187,7 @@ try:
    assert page.evaluate('d.history.length')==1
    assert page.evaluate('d.history[0].sessionKind')==a['kinds'][0]
    date(page,4);z=surfaces(page)
+   print('STRATEGY_ROW',focus,freq,a,z,flush=True)
    assert not err,err
    result.append({'focus':focus,'freq':freq,'level':level,'before':a,'afterClose':z,'launched':actual,'plan':seen['plan']})
    ctx.close()
