@@ -730,7 +730,7 @@ function strideShortOnceGymPool(pool,q,mins,now){
 // Keep ordinary/long, locally-generated Salle sessions honest about equipment.
 function strideLongOnceGymFocus(q,mins){
  return !!q&&!q.sharedPlan&&!q.noArm&&['back','chest','glutes','legs','shoulders'].includes(q.focus)&&
-  Number(mins)>=35&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&d.strideGymConfirmed===true&&
+  (Number(mins)>=35||q.focus==='shoulders')&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&d.strideGymConfirmed===true&&
   Object.hasOwn(gyms,gymName())&&!gyms[gymName()]?.archived;
 }
 function strideLongOnceGymKnown(k,q){
@@ -739,7 +739,7 @@ function strideLongOnceGymKnown(k,q){
 function strideLongOnceGymPool(pool,q,mins,now,{extend=false}={}){
  if(!strideLongOnceGymFocus(q,mins))return pool;
  const known=pool.filter(k=>strideLongOnceGymKnown(k,q));
- if(!extend||strideOnceEffort(q)!=='normal'||d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length)return known;
+ if(!extend||Number(mins)<35||strideOnceEffort(q)!=='normal'||d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length)return known;
  const direct=k=>!isTimed(k)&&goalMuscles[q.focus].includes(muscleFor(k));
  const family=k=>movementPatterns[k]||'';
  const order=[...new Set([...known,...Object.keys(E)])].filter(k=>direct(k)&&family(k)&&strideLongOnceGymKnown(k,q));
