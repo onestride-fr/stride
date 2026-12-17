@@ -1,7 +1,7 @@
-name: QA Coach Salle r84 and r267 breadth
+name: QA Coach Salle native closures r84 and r267
 on:
   push:
-    branches: [qa/coach-salle-r84-r267-breadth]
+    branches: [qa/coach-salle-r84-r267-native-week]
 permissions:
   contents: read
 jobs:
@@ -372,9 +372,9 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           for arm in site demo2; do
-            .venv/bin/python ops/qa/coach-salle-r84-r267-breadth/calculated.py "$arm" >"$arm.json" || { cat "$arm.json"; exit 1; }
+            .venv/bin/python ops/qa/coach-salle-r84-r267-breadth/native.py "$arm" >"$arm.json" || { cat "$arm.json"; exit 1; }
           done
-          python3 ops/qa/coach-salle-r84-r267-breadth/report.py site.json demo2.json
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
