@@ -63,7 +63,7 @@ module.exports=async({ctx,url,ev,click,reopen,page,alerts})=>{
  await op('apply-phase');
  assert.deepEqual(await page().locator('[data-plan=phase]').evaluateAll(rows=>rows.map(x=>x.value)),['Initiation','Récupération','Récupération']);
  await page().locator('[data-week="1"] [data-plan=phase]').fill('Renforcement');
- await op('slot-edit');await fill('[data-key=kg]',25);await fill('[data-key=count]',2);await fill('[data-key=rest]',0);await submit();
+ await op('slot-edit');await fill('[data-key=kg]',25);await fill('[data-key=count]',3);await fill('[data-key=rest]',0);await submit();
  await page().locator('[data-week="1"]').evaluate(x=>x.scrollIntoView({block:'start'}));await capture('programme-paysage');
  // Two independent pages start on the same saved version.
  const peer=await ctx.newPage();await peer.goto(url);await open(peer);await op('edit-plan',0,peer);
@@ -75,9 +75,29 @@ module.exports=async({ctx,url,ev,click,reopen,page,alerts})=>{
  assert.equal(await ev('JSON.stringify(d.history)'),history);
  assert.deepEqual(await ev('d.manualPlans.map(x=>[x.version,x.versions[0].registry.models[1].draft.exercises[0].series[0].kg])'),[[2,22]]);
  console.log('landscape / future edit only, version 1 archived, concurrent stale save rejected');
- await op('continue');assert.equal(await page().inputValue('#kg'),'25');
+ await op('close');await page().waitForFunction('!history.state?.creations');
+ await page().keyboard.press('Escape');await reopen();
+ await page().click('[data-route=journey]');
+ const card='[data-manual-progress="0"]';
+ assert.match(await page().locator(card).innerText(),/1 \/ 3 séances validées/);
+ await page().locator(card+' button').click();assert.equal(await page().inputValue('#kg'),'25');
  assert.deepEqual(await ev('[d.active.manualDate,d.active.manualPhase,d.active.manualPlanVersion]'),['2030-04-03','Renforcement',2]);
  await page().click('#strideWorkSetAction');
+ await page().click('.stride-session-menu');
+ await click('Terminer la séance maintenant');
+ await click('Enregistrer mon bilan');
+ await page().waitForFunction('d.history.length===2&&!d.active');
+ const interrupted=await ev('JSON.stringify(d.history[1])');
+ assert.deepEqual(await ev('[d.history[1].partial,d.history[1].logs.length]'),[true,1]);
+ await reopen();await page().click('[data-route=journey]');
+ assert.match(await page().locator(card).innerText(),/1 \/ 3 séances validées/);
+ await page().locator(card).scrollIntoViewIfNeeded();
+ if(process.env.CAPTURES)await page().screenshot({path:path.join(process.env.CAPTURES,'parcours.png')});
+ await click('Reprendre les séries restantes');
+ await page().waitForSelector('#reps');
+ assert.deepEqual(await ev('[d.active.prescription.press.sets,d.active.logs.length,d.active.manualResumedFrom===d.history[1].start]'),[2,0,true]);
+ await page().click('#strideWorkSetAction');
+ console.log('Parcours 1/3, native stop and archived feedback, offline resumption of exactly 2 remaining sets');
  const during=await ev('localStorage.getItem(profileKey)');
  const second=await ctx.newPage();await second.goto(url);await second.evaluate("show('history')");
  const conflict=second.waitForEvent('dialog');
@@ -89,6 +109,10 @@ module.exports=async({ctx,url,ev,click,reopen,page,alerts})=>{
  await page().locator('[onclick="StrideCreations.resume()"]').click();assert.equal(await page().inputValue('#kg'),'25');
  assert.equal(await ev('d.active.logs.length'),1);await page().click('#strideWorkSetAction');await end();
  assert.equal(await ev('JSON.stringify(d.history.slice(0,1))'),history);
+ assert.equal(await ev('JSON.stringify(d.history[1])'),interrupted);
+ assert.equal(await ev('d.history[2].logs.length'),2);
+ await page().click('[data-route=journey]');
+ assert.match(await page().locator(card).innerText(),/2 \/ 3 séances validées/);
  console.log('offline / second reader refused, closed and reopened at set 2, original Journal unchanged');
  await open();const model=await ev('JSON.stringify(d.manualPlans)');
  await op('temporary');await page().waitForSelector('[data-replace]');
@@ -104,7 +128,7 @@ module.exports=async({ctx,url,ev,click,reopen,page,alerts})=>{
  await page().click('#strideWorkSetAction');await end();
  assert.equal(await ev('JSON.stringify(d.manualPlans)'),model);
  assert.equal(await ev(stable),original);
- assert.deepEqual(await ev('d.history.map(h=>h.manualPlanVersion)'),[1,2,2]);
+ assert.deepEqual(await ev('d.history.map(h=>h.manualPlanVersion)'),[1,2,2,2]);
  await open();await page().getByText('Programme terminé',{exact:true}).waitFor();
  await page().locator('[data-op=duplicate][data-type=program]').click();await settle(page());
  assert.equal(await ev('d.manualPlans[1].version'),1);
@@ -128,7 +152,7 @@ module.exports=async({ctx,url,ev,click,reopen,page,alerts})=>{
  assert.equal(saved.manualPlans[1].version,2);
  assert.equal(JSON.stringify([saved.manualPlans[0]]),model);
  assert.ok(['Version A','Version B'].includes(saved.manualPlans[1].schedule.goal));
- assert.equal(saved.history.length,3);
+ assert.equal(saved.history.length,4);
  assert.equal(await page().locator('#planGoal').count()+await rival.locator('#planGoal').count(),1);
  await rival.close();await reopen();
  assert.equal(await ev('JSON.stringify(d.manualPlans)'),JSON.stringify(saved.manualPlans));

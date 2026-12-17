@@ -216,6 +216,7 @@ function launch(owner,model,context={}){
   manualOwner:owner,manualRevision:model.revision,gym:model.venueRef,start:Date.now(),
   manualSteps:structuredClone(model.steps),plan:[...model.plan],prescription:structuredClone(model.details),manualRules:structuredClone(model.manualRules),
   i:0,s:0,rest:0,logs:[],skips:[],deferred:[],originalPrescription:structuredClone(model.details)};
+ if(active.manualResumedFrom)verify(active);
  // Same canonical profile transaction as strideCommitLoggedWorkSet.
  const data={...d,active},next={...profiles,items:{...profiles.items,[owner]:{...profiles.items[owner],data}}};
  localStorage.setItem(profileKey,JSON.stringify(next));
@@ -302,16 +303,84 @@ function nextSlot(plan){
  }
  return null;
 }
+ function planContext(plan,step){
+  return {manualPlanId:plan.id,manualSlot:step.slot,manualWeek:step.week+1,manualPlanName:plan.name,
+   manualPlanVersion:planVersion(plan),...planInfo(plan,step)};
+ }
+// Activities are immutable. An interrupted attempt can contribute only its
+// completed prefix. A new activity owns the remaining sets, never old logs.
+function latestAttempt(plan,step){
+ return step&&d.history.findLast(h=>h.manualPlanId===plan.id&&h.manualSlot===step.slot);
+}
+function canContinue(h){
+ return !!(h?.partial&&h.closureKind==='interrupted'&&['time','other'].includes(h.feedback?.stopReason)&&
+  h.manualOwner===profiles.current&&h.programId===null&&h.sessionKind==='manual'&&
+  h.manualSteps?.length===h.plan.length&&integer(h.i,0,h.plan.length-1)&&!h.skips?.length&&
+  !h.shortened&&!h.setAdjustments?.[h.plan[h.i]]&&!strideHasDurableReview(h)&&!strideSessionDistress(h)&&
+  !strideInterruptedForHealth(h)&&!strideFeedbackRequiresReview(h.feedback)&&
+  h.logs.every(z=>z.feel!=='pain'&&z.reason!=='pain'&&z.status==='complete'));
+}
+function remainder(plan,step,h){
+ if(!canContinue(h)||h!==latestAttempt(plan,step)||h.manualModelId!==step.model.id)fail('protected');
+ if(h.gym!==d.gym)fail('venue');
+ const steps=h.manualSteps.slice(h.i).map(x=>structuredClone(x)),first=steps[0];
+ if(!integer(h.s,0,first.dose.sets-1))fail('invalid');
+ for(let i=0;i<=h.i;i++){
+  const rows=h.logs.filter(z=>z.manualIndex===i);
+  if(rows.length!==(i===h.i?h.s:h.manualSteps[i].dose.sets)||rows.some(z=>z.k!==h.plan[i]))fail('invalid');
+ }
+ first.dose.sets-=h.s;
+ const details={},manualRules={};
+ for(const x of [...steps].reverse()){
+  if(!Object.hasOwn(E,x.k))fail('invalid');
+  details[x.k]=x.dose;manualRules[x.k]=x.rule;
+ }
+ const model={steps,plan:steps.map(s=>s.k),modelId:h.manualModelId,revision:h.manualRevision,
+  venueRef:h.gym,title:step.model.draft.title,details,manualRules};
+ return {model,context:{manualPlanId:plan.id,manualPlanName:h.manualPlanName,manualPlanVersion:h.manualPlanVersion||1,
+  manualSlot:h.manualSlot,manualWeek:h.manualWeek,manualDate:h.manualDate,manualMinutes:h.manualMinutes,
+  manualPhase:h.manualPhase,manualGoal:h.manualGoal,manualResumedFrom:h.start}};
+}
+function journey(){
+ if(!d.manualPlans?.length)return '';
+ return d.manualPlans.map((plan,index)=>{
+  const step=nextSlot(plan),total=plan.weeks.flat().length,done=step?.slot??total;
+  const active=d.active?.manualPlanId===plan.id,paused=!d.active&&canContinue(latestAttempt(plan,step));
+  const info=step?planInfo(plan,step):{};
+  const label=active?'En cours':paused?'Interrompue':step?'À venir':'Terminé';
+  return '<section class="journey-summary" data-manual-progress="'+index+'"><small>PROGRAMME PERSONNALISÉ · '+label+'</small>'+
+   '<h3>'+esc(plan.name)+'</h3><p>'+done+' / '+total+' séances validées</p>'+
+   '<progress max="'+total+'" value="'+done+'"></progress>'+
+   (step?'<p>Semaine '+(step.week+1)+' · '+esc(active?d.active.gym:step.model.venueRef)+' · '+esc(step.model.draft.title)+'</p>':'')+
+   (info.manualDate?'<small>'+esc(info.manualPhase)+' · '+esc(info.manualDate)+' · '+info.manualMinutes+' min</small>':'')+
+   (active?btn('Reprendre ma séance','StrideCreations.resume()',true):
+    !d.active&&step?btn(paused?'Reprendre les séries restantes':'Lancer cette étape','StrideCreations.fromJourney('+index+')',true):'')+
+   '</section>';
+ }).join('');
+}
+function fromJourney(index){
+ const owner=profiles.current;
+ return ownReader(owner,()=>{
+  check(owner);
+  const plan=d.manualPlans[index],step=nextSlot(plan),h=latestAttempt(plan,step);
+  if(!step)fail('conflict');
+  if(canContinue(h)){
+   const {model,context}=remainder(plan,step,h);
+   launch(owner,model,context);
+  }else launch(owner,inspect(plan.registry,step.model.id),planContext(plan,step));
+  show('train');
+ });
+}
 function plansMarkup(actions){
  return (d.manualPlans||[]).map((plan,i)=>{
   const pending=nextSlot(plan),count=plan.weeks.flat().length;
-  const info=pending?planInfo(plan,pending):{};
+  const info=pending?planInfo(plan,pending):{},paused=canContinue(latestAttempt(plan,pending));
   return '<section data-creation="'+plan.id+'"><small>Programme manuel · '+plan.weeks.length+' semaine(s) · v'+planVersion(plan)+'</small><h3>'+esc(plan.name)+'</h3>'+
    (plan.schedule?.goal?'<p>'+esc(plan.schedule.goal)+'</p>':'')+
    (info.manualDate?'<p>'+esc(info.manualPhase)+' · '+info.manualDate+' · '+info.manualMinutes+' min</p>':'')+
    '<progress max="'+count+'" value="'+(pending?.slot??count)+'"></progress>'+
    (pending?'<p>Semaine '+(pending.week+1)+' · '+esc(pending.model.draft.title)+' · '+esc(pending.model.venueRef)+'</p>'+
-    '<button data-op="continue" data-i="'+i+'">Lancer l’étape '+(pending.slot+1)+' / '+count+'</button><button data-op="temporary" data-i="'+i+'">Adapter pour cette fois</button><button data-op="edit-plan" data-i="'+i+'">Modifier la suite</button>':'<p>Programme terminé</p>')+
+    '<button data-op="continue" data-i="'+i+'">'+(paused?'Reprendre les séries restantes':'Lancer l’étape '+(pending.slot+1)+' / '+count)+'</button>'+(paused?'':'<button data-op="temporary" data-i="'+i+'">Adapter pour cette fois</button>')+'<button data-op="edit-plan" data-i="'+i+'">Modifier la suite</button>':'<p>Programme terminé</p>')+
    '<details><summary>Voir les semaines</summary>'+plan.weeks.map((week,n)=>'<p>S'+(n+1)+' · '+week.map((k,j)=>{
     const m=plan.registry.models.find(x=>x.id===k);const meta=planInfo(plan,{week:n,index:j});
     return (meta.manualDate?esc(meta.manualPhase)+' · '+meta.manualDate+' · '+meta.manualMinutes+' min · ':'')+esc(m.draft.title)+' ('+esc(m.venueRef)+')';
@@ -403,7 +472,8 @@ function open(){guard(()=>{
  function planEditor(plan){
   const calendar=plan?.schedule;
   const count=plan?.weeks.flat().length||0;
-  const completed=plan?(nextSlot(plan)?.slot??count):0;
+  const next=plan&&nextSlot(plan);
+  const completed=plan?(next?next.slot+Number(!!latestAttempt(plan,next)):count):0;
   let position=0;
   planner={source:plan,completed,name:plan?.name||'',goal:calendar?.goal||'',start:calendar?.start||localDay(Date.now()),
    weeks:plan?plan.weeks.map((week,w)=>({
@@ -442,7 +512,7 @@ function open(){guard(()=>{
   editing=null;draft=null;
   const p=planner;
   box.innerHTML='<h2>'+(p.source?'Modifier la suite':'Mon programme')+'</h2>'+
-   (p.completed?'<p>'+p.completed+' étape(s) terminée(s) · calendrier passé verrouillé</p>':'')+
+   (p.completed?'<p>'+p.completed+' étape(s) entamée(s) · calendrier verrouillé</p>':'')+
    '<label>Nom<input id="planName" maxlength="80" value="'+esc(p.name)+'"></label>'+
    '<label>Objectifs<textarea id="planGoal" maxlength="240" rows="2" placeholder="Ce que tu veux travailler">'+esc(p.goal)+'</textarea></label>'+
    '<div class="doses"><label>Début<input type="date" id="planStart" '+(p.completed?'disabled':'')+' value="'+esc(p.start)+'"></label>'+
@@ -568,10 +638,6 @@ function open(){guard(()=>{
   }else plans.push(updated);
   validatePlans(plans,owner);
   persist({...d,manualPlans:plans});db=library(owner,d);list();box.scrollTop=0;
- }
- function planContext(plan,step){
-  return {manualPlanId:plan.id,manualSlot:step.slot,manualWeek:step.week+1,manualPlanName:plan.name,
-   manualPlanVersion:planVersion(plan),...planInfo(plan,step)};
  }
  function temporary(plan){
   const step=nextSlot(plan);
@@ -796,6 +862,11 @@ function open(){guard(()=>{
   if(op==='continue'){
    const plan=d.manualPlans[i],step=nextSlot(plan);
    if(!step)fail('conflict');
+   const h=latestAttempt(plan,step);
+   if(canContinue(h)){
+    const {model,context}=remainder(plan,step,h);
+    return start(model,context);
+   }
    return start(inspect(plan.registry,step.model.id),planContext(plan,step));
   }
   if(op==='start'){
@@ -1050,5 +1121,5 @@ function rebind(data,owner){
  }
 }
 
-return {open,resume,options,ready,endRest,independentCopy,advance,finish,timer,journal,snapshot,rebind};
+return {open,journey,fromJourney,resume,options,ready,endRest,independentCopy,advance,finish,timer,journal,snapshot,rebind};
 })();
