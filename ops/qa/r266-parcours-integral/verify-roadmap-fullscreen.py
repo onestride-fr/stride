@@ -61,6 +61,12 @@ with sync_playwright() as pw:
    dlg.get_by_role('button',name='Voir mon parcours').tap()
    expect(p.locator('.ux266-journey')).to_be_visible()
    assert state(p)==before
+   p.evaluate("""()=>{d.active={plan:['press'],programId:d.program.id,sessionNumber:d.program.completed+1,i:0,s:1,logs:[],prescription:{}};show('home')}""")
+   active=state(p)
+   dlg=enter(p);expect(dlg.get_by_text('Ajustements après la séance en cours.')).to_be_visible()
+   print('active layout',w,h,theme,assert_fit(dlg),flush=True);p.screenshot(path=f'programme-{theme}-{w}-active.png')
+   dlg.get_by_role('button',name='Retour',exact=True).tap()
+   assert state(p)==active
    ctx.close()
  ctx=br.new_context(viewport={'width':320,'height':568},timezone_id='UTC',has_touch=True,is_mobile=True)
  p=ctx.new_page();p.set_default_timeout(12000);prep(p)
@@ -93,5 +99,17 @@ with sync_playwright() as pw:
  expect(p.get_by_role('button',name='Terminer',exact=True)).to_be_visible()
  p.evaluate("""()=>{d.active=null;d.program=null;show('home')}""");dlg=enter(p)
  expect(dlg.get_by_role('button',name='Définir mes objectifs')).to_be_visible();print('empty',assert_fit(dlg),flush=True)
- p.screenshot(path='programme-empty-320.png');ctx.close();br.close()
+ p.screenshot(path='programme-empty-320.png');ctx.close()
+ for w,h in [(320,568),(390,844),(430,932),(667,375)]:
+  for theme in ['green','purple']:
+   ctx=br.new_context(viewport={'width':w,'height':h},timezone_id='UTC',has_touch=True,is_mobile=True)
+   p=ctx.new_page();p.set_default_timeout(12000)
+   p.route(re.compile('^'+re.escape(origin)+'
+print('Mon programme : 8 overview and details combinations, optional/active/empty sentinels, no writes from navigation',flush=True)
+),lambda route:route.fulfill(path=str(root/'roadmap-layout-before.html'),content_type='text/html'))
+   prep(p);seed(p,theme,'long' if w==320 else 'ordinary')
+   dlg=enter(p)
+   expect(dlg.get_by_role('button',name='Vue d’ensemble')).to_be_visible()
+   p.screenshot(path=f'programme-{theme}-{w}-before.png');ctx.close()
+ br.close()
 print('Mon programme : 8 overview and details combinations, optional/active/empty sentinels, no writes from navigation',flush=True)
