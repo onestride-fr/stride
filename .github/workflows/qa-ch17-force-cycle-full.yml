@@ -1,0 +1,50 @@
+name: Coach 17 · cycles Force complets · QA
+on:
+  push:
+    branches: [coach/ch17-force-cycle-native-r265]
+    paths:
+      - '.github/workflows/qa-ch17-force-cycle-full.yml'
+permissions:
+  contents: read
+jobs:
+  rolling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        weeks: [8, 12]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 15
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix /tmp/onestride-force-pw playwright@1.53.0 --ignore-scripts
+      - env:
+          WEEKS: ${{ matrix.weeks }}
+        run: |
+          set -o pipefail
+          git worktree add --detach /tmp/ch17-r265 aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export NODE_PATH="/tmp/onestride-force-pw/node_modules"
+          node ops/qa/force-cycle-evidence-r265/logic.cjs /tmp/ch17-r265/demo2/stride-coach-force.js demo2/stride-coach-force.js
+          bench=ops/qa/force-cycle-evidence-r265/rolling.cjs
+          node "$bench" /tmp/ch17-r265/demo2 "$WEEKS" > /tmp/ch17-rolling-stock.json
+          node "$bench" demo2 "$WEEKS" > /tmp/ch17-rolling-candidate.json
+          node - <<'NODE'
+          const a=require('/tmp/ch17-rolling-stock.json'), b=require('/tmp/ch17-rolling-candidate.json'), s=require('node:assert/strict');
+          const normalized=r=>r.map(x=>({...x,steps:x.steps.map(({cue,...rest})=>rest)}));
+          s.deepEqual(normalized(a),normalized(b),'La prescription doit rester strictement égale');
+          const hits=r=>r.flatMap(x=>x.steps).filter(x=>x.cue).length;
+          s(b.some(x=>x.history==='progress'&&x.steps.some(y=>y.cue)),'Témoin progression jamais atteint');
+          s(b.every((x,i)=>x.steps.every((y,j)=>!y.cue||a[i].steps[j].cue)),'La restriction ne doit jamais créer un nouveau conseil');
+          console.log(JSON.stringify({cycles:a.length,slots:a.flatMap(x=>x.steps).length,adviceStock:hits(a),adviceCandidate:hits(b),comparedPrescriptions:'identical',scoped:b.map(x=>[x.id,x.steps.filter(y=>y.roles.length).length,x.steps.filter(y=>y.cue).length])}));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: force-cycles-${{ matrix.weeks }}
+          path: /tmp/ch17-rolling-*.json
