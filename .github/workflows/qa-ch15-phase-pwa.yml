@@ -1,0 +1,37 @@
+name: QA CH15 exact phase PWA rollback
+on:
+  push:
+    branches: [coach/qa-ch15-phase-pwa-r265]
+    paths: ['ops/qa/ch15-phase-pwa/**', '.github/workflows/qa-ch15-phase-pwa.yml']
+permissions:
+  contents: read
+jobs:
+  rollback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          bash ops/qa/ch15-release-index-r265/prepare.sh
+          Q=ops/qa/ch15-phase-pwa
+          C=/tmp/ch15-release
+          B=/tmp/ch15-offline-variant
+          S=/tmp/ch15-offline-stock
+          cp -a "$C" "$B"
+          python3 ops/qa/ch15-phase-complements/delta.py "$B"
+          test "$(git hash-object "$B/index.html")" = 76283bfaa1e2405531f98e0409b66984ca631777
+          test "$(git hash-object "$B/coach-salle-exercise-variation.js")" = 974397a336ad6e20d6b9aed72dfdaffe9929a91b
+          test "$(git hash-object "$B/sw.js")" = 979f56b939c8b13d81406709c11b9fc6fd8b55e2
+          mkdir "$S"
+          git archive e6a379c4593c5d20365b9171e067dd21e4151b86 demo2 | tar -x -C "$S"
+          test "$(git hash-object "$S/demo2/index.html")" = c0946665f3904760cc4aaa23e335083954ecc64b
+          python3 ops/build-stride-demo-catalogue.py "$S/demo2"
+          python3 "$Q/cache.py" "$B"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$B/tests/$s.cjs" "$B"; done
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          .venv/bin/python "$Q/native.py" "$S/demo2" "$B"
