@@ -1,0 +1,49 @@
+name: QA CH15 phase-specific complements
+on:
+  push:
+    branches: [coach/qa-ch15-phase-complements-r265]
+    paths: ['ops/qa/ch15-phase-complements/**', '.github/workflows/qa-ch15-phase-complements.yml']
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [panel, chain]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          bash ops/qa/ch15-release-index-r265/prepare.sh
+          Q=ops/qa/ch15-phase-complements
+          C=/tmp/ch15-release
+          B=/tmp/ch15-phase-only
+          cp -a "$C" "$B"
+          python3 "$Q/delta.py" "$B"
+          git hash-object "$B/index.html" "$B/coach-salle-exercise-variation.js" "$B/sw.js"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          if [[ "$SUITE" == panel ]]; then
+            for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$B/tests/$s.cjs" "$B"; done
+            .venv/bin/python ops/qa/ch27-variety-measure/native.py "$C" stock /tmp/ch15-phase-stock.json
+            .venv/bin/python ops/qa/ch27-variety-measure/native.py "$B" candidate /tmp/ch15-phase-cand.json
+            python3 ops/qa/ch27-variety-measure/compare.py /tmp/ch15-phase-stock.json /tmp/ch15-phase-cand.json
+          else
+            .venv/bin/python "$Q/chain.py" "$C" stock /tmp/ch15-base-chain.json
+            .venv/bin/python "$Q/chain.py" "$B" candidate /tmp/ch15-test-chain.json
+            python3 - <<'PY'
+          import json
+          for f in ('base','test'):
+           rows=json.load(open('/tmp/ch15-'+f+'-chain.json'))
+           print('COUNTS15',f,[(x['focus'],len(x.get('trace',[])),sum(r['marked'] for r in x.get('trace',[])),x.get('error')) for x in rows])
+           assert all(len(x.get('trace',[]))==12 for x in rows)
+          PY
+          fi
+        env:
+          SUITE: ${{ matrix.suite }}
