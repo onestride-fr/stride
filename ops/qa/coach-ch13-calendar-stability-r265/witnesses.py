@@ -148,6 +148,7 @@ with sync_playwright() as p:
   offer=dlg.locator('[data-stride-days-draft]').get_by_role('button')
   if variant.startswith('ambiguous'):
    assert offer.count()==0 and 'Aucun jour' in dlg.locator('[data-stride-days-draft]').inner_text()
+   assert dlg.evaluate("(node)=>!node.dataset.strideWeekdays")
    dlg.locator('#preferredfreq').select_option(str(wanted))
   else:offer.click()
   assert dlg.locator('#preferredfreq').input_value()==str(wanted)
