@@ -23,3 +23,7 @@ jobs:
           git archive aa755d1f867e1552e5397082cbdd9b6f91a4ae11 demo2 | tar -x -C /tmp/field-stock
           test "$(git hash-object /tmp/field-stock/demo2/index.html)" = c0946665f3904760cc4aaa23e335083954ecc64b
           node ops/qa/r265-backup-daily-activity-contract/contract.test.cjs /tmp/field-contract/v4.cjs /tmp/field-contract/model.cjs
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          .venv/bin/python ops/qa/r265-backup-daily-activity-contract/browser.py /tmp/field-stock/demo2 /tmp/field-contract
