@@ -1,0 +1,52 @@
+name: QA CH14 — preuve de répétitions et continuité PWA
+on:
+  push:
+    branches: [qa/ch14-salle-proven-anchors-levels-r265]
+    paths: ['.github/workflows/qa-ch14-salle-proven-anchors-proof-r265.yml']
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix: {scenario: [performance, controlled-level, pwa]}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - env:
+          CASE: ${{ matrix.scenario }}
+        run: |
+          set -euo pipefail
+          U=ops/qa/ch14-ch15-salle-union-r265
+          D=ops/qa/ch14-salle-proven-anchors-levels-r265
+          bash "$U/build.sh"
+          C=/tmp/ch15-release
+          python3 "$U/back-only.py" "$C/index.html"
+          python3 "$U/cable-only.py" "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = df603688867db8970bd4835ceefdc6e23a49c80c
+          A=/tmp/ch14-learning-stock
+          cp -a "$C" "$A"
+          python3 "$D/delta.py" "$C/index.html"
+          test "$(git hash-object "$C/index.html")" = 435242e8930b7287290ed009327f0328665e2433
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          P=.venv/bin/python
+          if test "$CASE" = pwa; then
+            sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-ch14-s2-old/' "$A/sw.js"
+            sed -i 's/coach-demo2-v1.0.212-r265/coach-demo2-qa-ch14-s2-new/' "$C/sw.js"
+            "$P" "$D/pwa.py" "$A" "$C" proof
+          elif test "$CASE" = controlled-level; then
+            for X in "$A" "$C"; do "$P" "$D/native.py" "$X" regular-new 3 regular new chest 2 35 | tee "$X.c"; done
+            "$P" "$D/compare.py" "$A.c" "$C.c"
+          else
+            "$P" "$D/native.py" "$A" beginner-new 3 beginner new glutes 4 50 | tee /tmp/stock
+            "$P" "$D/native.py" "$C" beginner-new 3 beginner new glutes 4 50 | tee /tmp/new
+            "$P" "$D/compare.py" /tmp/stock /tmp/new
+            LOW_PRESS=1 "$P" "$D/native.py" "$C" beginner-new 3 beginner new glutes 4 50 | tee /tmp/low
+            "$P" "$D/performance.py" /tmp/new /tmp/low
+          fi

@@ -120,7 +120,9 @@ with sync_playwright() as p:
     empty_value=kg.input_value();seen_alt=True
    kg.fill('20')
    rep=page.evaluate("()=>parseInt(d.active.originalPrescription[d.active.plan[d.active.i]]?.reps)||10")
-   page.locator('#reps').fill(str(rep))
+   low=os.environ.get('LOW_PRESS')=='1' and focus=='glutes' and j==5 and st['k']=='press'
+   if low:print('DECLARED PERFORMANCE PRESS 6 REPS instead of',rep,flush=True)
+   page.locator('#reps').fill('6' if low else str(rep))
    page.locator('#strideWorkSetAction').click()
   assert page.evaluate('d.active.i>=d.active.plan.length')
   page.locator('button[onclick="finish()"]').click()

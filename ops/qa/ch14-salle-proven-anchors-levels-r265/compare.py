@@ -12,6 +12,9 @@ else:
   assert len(x['dose'])==len(y['dose'])
   for u,v in zip(x['dose'],y['dose']):
    k,n,reps,rest=u
+   if a['focus']=='glutes' and i==9 and k=='press':
+    assert u==['press',2,'8–12',90] and v==['press',3,'8–12',90],(u,v)
+    continue
    assert [k,n,rest]==[v[0],v[1],v[3]],(x,y)
    if u!=v:
     assert D<=i<2*D and k in x['technique'] and reps=='8–12' and v[2]=='8–10'
