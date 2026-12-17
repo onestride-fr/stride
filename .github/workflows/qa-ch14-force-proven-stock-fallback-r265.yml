@@ -1,4 +1,4 @@
-name: QA CH14 — plafond responsable du Shoulder Press
+name: QA CH14 — allocation novice et repli exact pour le repère acquis
 on:
   push:
     branches: [qa/ch14-force-proven-stock-fallback-r265]
@@ -22,7 +22,8 @@ jobs:
           test "$(git hash-object "$C/index.html")" = 94f9f6a63d352a4d703e64d2bf66d478ad40a4ad
           python3 ops/qa/ch14-force-three-series-pwa-r265/retain.py "$C/index.html"
           test "$(git hash-object "$C/index.html")" = fe076cd9af8d4bb6d3030163f8d478556fb51b91
-          python3 ops/qa/ch14-force-proven-stock-fallback-r265/instrument.py "$C/index.html"
+          cp -a "$C" /tmp/ch14-no-fallback
+          python3 ops/qa/ch14-force-proven-stock-fallback-r265/fallback.py "$C/index.html"
           git hash-object "$C/index.html"
           sha256sum "$C/index.html"
           for s in coach-safety coach-reset-options coach-end-bonus-advisory coach-recovery-advisory; do node "$C/tests/$s.cjs"; done
@@ -31,5 +32,8 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip -q install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
-          python3 -m py_compile ops/qa/ch14-force-proven-stock-fallback-r265/pwa-diagnosis.py
-          .venv/bin/python ops/qa/ch14-force-proven-stock-fallback-r265/pwa-diagnosis.py "$S" "$C" three
+          python3 -m py_compile ops/qa/ch14-force-proven-stock-fallback-r265/pwa-fallback.py
+          .venv/bin/python ops/qa/ch14-force-proven-stock-fallback-r265/pwa-fallback.py "$S" "$C" three
+          ARM=baseline .venv/bin/python ops/qa/ch14-salle-force-level-matrix-r265/native.py /tmp/ch14-no-fallback regular-new 2 regular new strength 2 35 | tee /tmp/old-native
+          ARM=candidate .venv/bin/python ops/qa/ch14-salle-force-level-matrix-r265/native.py "$C" regular-new 2 regular new strength 2 35 | tee /tmp/new-native
+          python3 ops/qa/ch14-force-proven-stock-fallback-r265/compare-cold.py /tmp/old-native /tmp/new-native
