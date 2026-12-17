@@ -154,7 +154,7 @@ def batch(page,stop_after_set=False):
  }""",{'mode':mode,'stop':stop_after_set})
  advance(page,out['now'])
  return out
-def finish(page,feedback='medium')
+def finish(page,feedback='medium'):
  page.locator('button[onclick="finish()"]').click(force=True)
  page.locator('#fd').select_option('easy');page.locator('#ff').select_option(feedback)
  page.get_by_role('button',name='Enregistrer mon bilan').click(force=True)
