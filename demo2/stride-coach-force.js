@@ -126,10 +126,16 @@ function forceRoleAdvice({key,dose,history,program,gym,now,dayKey,comparable,hea
     !gym||!Number.isFinite(now)||!Array.isArray(history)||
     [dayKey,comparable,healthSignal].some(x=>typeof x!=='function'))return ref;
  const since=Math.max(program.started,Number(program.strideVolumeGoalChangedAt)||0,now-28*86400000);
- const rows=history.map(h=>({h,t:h?.end||h?.stoppedAt||h?.start,
-   logs:(Array.isArray(h?.logs)?h.logs:[]).filter(z=>z?.k===key),
-   skipped:h?.skipEvents?.some?.(z=>z?.k===key)||h?.skips?.includes?.(key)}))
-   .filter(x=>Number.isFinite(x.t)&&x.t>=since&&x.t<=now&&(x.logs.length||x.skipped))
+ const attempts=history.map(h=>({h,t:h?.end||h?.stoppedAt||h?.start,
+   logs:list(h?.logs).filter(z=>z?.k===key),
+   skipped:list(h?.skipEvents).some(z=>z?.k===key)||list(h?.skips).includes(key),
+   planned:list(h?.originalPlan).includes(key)||Object.hasOwn(h?.originalPrescription||{},key)}))
+   .filter(x=>x.logs.length||x.skipped||x.planned);
+ // An unclosed planned exposure can break the comparison without producing any sets.
+ // Do not skip it to find a more flattering history. A dated attempt from another
+ // program remains visible to the existing program/venue checks below.
+ if(attempts.some(({h,t})=>(!h?.programId||h.programId===program.id)&&(!Number.isFinite(t)||t>now)))return ref;
+ const rows=attempts.filter(x=>Number.isFinite(x.t)&&x.t>=since&&x.t<=now)
    .sort((a,b)=>b.t-a.t).slice(0,4);
  if(rows.some(({h,logs})=>healthSignal(h)||h.feedback?.fatigue==='high'||
    ['hard','extreme'].includes(h.feedback?.difficulty)||logs.some(z=>z.feel==='hard')))return {state:'recover'};
@@ -143,16 +149,22 @@ function forceRoleAdvice({key,dose,history,program,gym,now,dayKey,comparable,hea
   if(!['force','technique'].includes(prior?.strideForceRole)||prior.strideForceRole!==expectedRole||
      h.sessionKind!==(prior.strideForceRole==='force'?'upperA':'upperB')||
      !comparable(h)||skipped||prior.strideForceReset||prior.reps!==[low,high].join('–')||prior.sets!==3||
-     h.programId!==program.id||h.gym!==gym||h.resumeEvents?.some(z=>z.fromGym!==z.toGym)||
+     h.programId!==program.id||h.gym!==gym||!Number.isFinite(h.end)||h.end!==t||
+     (h.originalGym!==undefined&&h.originalGym!==gym)||
+     (h.resumeEvents!==undefined&&(!Array.isArray(h.resumeEvents)||venueChange(h.resumeEvents,gym)))||
      h.feedback.fatigue!=='normal'||!['normal','easy'].includes(h.feedback.difficulty)||
      logs.length!==3||!logs.every(z=>z.gym===gym&&z.status==='complete'&&
+       (!z.loadKind||z.loadKind==='external')&&
        Number.isInteger(z.reps)&&z.reps>=low&&z.reps<=high&&!z.durationSeconds&&
        Number.isFinite(z.kg)&&z.kg>0&&z.kg===logs[0].kg&&['normal','easy'].includes(z.feel))||
      ![1,2,3].every(n=>logs.some(z=>z.setNumber===n)))return ref;
-  if(same)ownRows.push({t,kg:logs[0].kg,min:Math.min(...logs.map(z=>z.reps)),easy:logs.every(z=>z.feel==='easy')});
+  if(same){
+   if(Number.isInteger(dose.rest)&&Number.isInteger(prior.rest)&&dose.rest!==prior.rest)return ref;
+   ownRows.push({t,kg:logs[0].kg,min:Math.min(...logs.map(z=>z.reps))});
+  }
  }
  const [last,first]=ownRows;
- if(!first||now-last.t>14*86400000||last.kg!==first.kg)return ref;
+ if(!first||now-last.t>14*86400000||last.t-first.t>14*86400000||last.kg!==first.kg)return ref;
  // Require an observed improvement. A flat pair of attempts cannot repeatedly
  // trigger another target. Technique never carries a load-increase suggestion.
  return last.min>first.min&&last.min<own[1]?{state:'reps',target:last.min+1}:hold;
