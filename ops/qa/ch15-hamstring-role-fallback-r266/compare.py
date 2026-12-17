@@ -28,7 +28,7 @@ for a,b in zip(ss,cc):
  if case=='gap-restore' and b['slot']>3:
   assert not extra and not b['hamNote']
  print(b['slot'],b['kind'],a['estimate']['planned'],b['estimate']['planned'],sorted(extra),b['hamNote'])
-expect={'gap-known2':1,'gap-known3':1,'gap-known4':1,'gap-restore':1}.get(case,0)
+expect={'gap-known3':1,'gap-known4':1,'gap-restore':1}.get(case,0)
 assert adds>=expect,(case,adds)
 if not expect: assert adds==0
 if case!='gap-restricted':assert notes>0,(case,notes)
