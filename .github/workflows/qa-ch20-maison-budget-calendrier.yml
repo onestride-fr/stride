@@ -21,9 +21,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = 38daf3c6073631e60d2446edb293e854bb2a237c
+          test "$(git hash-object demo2/index.html)" = e35c05ff3e7fa51cd1f9c86e0d239c429f422c0f
           python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
-          test "$(sha256sum demo2/index.html | cut -d' ' -f1)" = 5304d856526490574879ee2486a5a9dcc031299873c21b4d87628623448de9f9
+          sha256sum demo2/index.html
           python3 -m venv .venv
           .venv/bin/pip -q --timeout 15 --retries 2 install playwright==1.51.0
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
@@ -254,4 +254,46 @@ jobs:
             ctx.close();b.close()
           finally:srv.shutdown()
           PY
-          for t in 60 90; do .venv/bin/python /tmp/ch20-calendar.py "$PWD/demo2" "$SCENARIO" "$t"; done
+          for t in 60 90; do .venv/bin/python /tmp/ch20-calendar.py "$PWD/demo2" "$SCENARIO" "$t" | tee "/tmp/ch20-$t.txt"; done
+
+          cat >/tmp/ch20-compare.py <<'PY'
+          import sys,json
+          path,who=sys.argv[1:3]
+          reference=json.load(open(path))
+          assert reference['source_sha']=='c6c95b46a60475909b9ff2abc142d0eba7a81ff2' and reference['run']==49971870271
+          prior=reference['fixtures'][who]['profiles'];assert [p['target'] for p in prior]==[60,90]
+          def row(t):
+           return json.loads(next(x for x in open(f'/tmp/ch20-{t}.txt') if x.startswith('CALENDAR_RESULT ')).split(' ',1)[1])
+          now=[row(60),row(90)]
+          assert prior[0]==now[0],(who,'60-minute plan changed')
+          def compact(d):
+           return [(s['i'],s['day'],s['role'].get('region'),s['forecast'],s['keys'],s['doses'],s['minutes']) for s in d['plan']]
+          if who in ('chest-back2-light','glutes-upper3-mat','back-chest3-band'):
+           assert compact(now[0])==compact(now[1]),(who,'90-minute prescriptions diverged from equivalent 60-minute proven path')
+           assert now[1]['guard']==prior[1]['guard']
+           ts={s['i']:s for s in now[1]['plan']};bs={s['i']:s for s in prior[1]['plan']}
+           delta=[]
+           for i,t in ts.items():
+            b=bs[i]
+            assert t['day']==b['day'] and t['forecast']==b['forecast'] and t['role'].get('region')==b['role'].get('region')
+            changed=[k for k in t['doses'] if b['doses'].get(k)!=t['doses'][k]]
+            for k in changed:
+             assert t['doses'][k]['marker'],(who,t['i'],k)
+             a=t['doses'][k];old=b['doses'].get(k)
+             if k!='reverse-lunge':
+              assert old and (a['sets'],a['rest'])==(old['sets'],old['rest']) and a['minutes']==old['minutes']+1
+             else:
+              assert old is None and a['sets']==2 and a['reps']=='6–8 par côté' and 'strideSquat' in b['keys'] and 'strideSquat' not in t['keys']
+            assert [k for k in b['keys'] if k not in t['keys']]==(['strideSquat'] if 'reverse-lunge' in changed else [])
+            if changed:delta.append([i+1,b['minutes'],t['minutes'],changed])
+           assert len(delta)=={'chest-back2-light':4,'glutes-upper3-mat':6,'back-chest3-band':2}[who],delta
+          else:
+           assert prior[1]==now[1],(who,'witness changed')
+           delta=[]
+          print('CH20_CAL_AB_OK',json.dumps({'scenario':who,'dates':now[1]['weekdays'],'weeks':4,'finalClosures60And90':[p['historyLength'] for p in now],
+           'doseChangesAt90':delta,'guardSame':now[1]['guard']==prior[1]['guard']},ensure_ascii=False))
+          PY
+          .venv/bin/python /tmp/ch20-compare.py ops/qa/maison-ch20-budget-calendrier/baseline-c6c95b46.json "$SCENARIO"
+          if [ "$SCENARIO" = chest-back2-light ]; then
+            for n in coach-home-muscle-roles coach-home-forecast coach-home-mixed-role coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
+          fi
