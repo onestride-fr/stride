@@ -1,0 +1,63 @@
+name: Coach 20 · Maison exact duration PWA · QA
+on:
+  push:
+    branches: [qa/ch20-maison-duration-exact-pwa-r265]
+    paths:
+      - '.github/workflows/qa-ch20-maison-exact-pwa.yml'
+      - 'ops/qa/ch20-maison-duration-exact-pwa-r265/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {scenario: chest-back2-light, minutes: 90}
+          - {scenario: legs-upper2-body, minutes: 30}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          SCENARIO: ${{ matrix.scenario }}
+          MINUTES_QA: ${{ matrix.minutes }}
+        run: |
+          set -euo pipefail
+          S=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          C=72bf374acbd056e1759bf4caff77722fd52222f7
+          P=c6c95b46a60475909b9ff2abc142d0eba7a81ff2
+          git fetch --depth=1 --no-tags origin "$S" "$C" "$P"
+          test "$(git diff --name-only "$P" "$C")" = demo2/index.html
+          test "$(git rev-parse "$C:demo2/index.html")" = e35c05ff3e7fa51cd1f9c86e0d239c429f422c0f
+          mkdir -p /tmp/ch20-exact/{stock,candidate}
+          git archive "$S" demo2 | tar -xf - -C /tmp/ch20-exact/stock
+          git archive "$C" demo2 | tar -xf - -C /tmp/ch20-exact/candidate
+          export STOCK=/tmp/ch20-exact/stock/demo2
+          export CANDIDATE=/tmp/ch20-exact/candidate/demo2
+          python3 ops/build-stride-demo-catalogue.py "$CANDIDATE"
+          test "$(sha256sum "$STOCK/index.html" | cut -d' ' -f1)" = 2b5ecd98cf51b7fefcb53152f783cde53284d72a5466866564745a4e2151ba6a
+          test "$(sha256sum "$CANDIDATE/index.html" | cut -d' ' -f1)" = 5af7c4333f28871a57ecac07f96e5e0e4f2a091a4e79c9d612bc29554a20d8a9
+          python3 - "$CANDIDATE/sw.js" <<'PY'
+          from pathlib import Path
+          import sys,re
+          p=Path(sys.argv[1]); sw=p.read_bytes()
+          old=re.search(rb"^const C='([^']+)';",sw)[0]
+          new=b"const C='coach-demo2-qa-ch20-5af7c433';"
+          assert sw.count(old)==1
+          revised=sw.replace(old,new,1)
+          assert revised.replace(new,old,1)==sw
+          p.write_bytes(revised)
+          PY
+          for n in coach-home-muscle-roles coach-home-forecast coach-home-mixed-role coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$CANDIDATE/tests/$n.cjs"; done
+          python3 -m venv /tmp/ch20-exact/pw
+          /tmp/ch20-exact/pw/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          timeout -k 8s 5m /tmp/ch20-exact/pw/bin/python -u ops/qa/ch20-maison-duration-exact-pwa-r265/native.py "$STOCK" "$CANDIDATE" "$SCENARIO" "$MINUTES_QA" | tee /tmp/ch20-exact-pwa.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maison-pwa-${{ matrix.scenario }}
+          path: /tmp/ch20-exact-pwa.jsonl
