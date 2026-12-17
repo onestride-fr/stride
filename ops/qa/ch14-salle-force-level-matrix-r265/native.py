@@ -207,7 +207,7 @@ with sync_playwright() as p:
   page.locator('button[onclick="strideUpcomingSession()"]').click()
   offer=page.locator('#strideUpcomingSession[open]')
   assert 'Séance '+str(j+1) in offer.locator('h2').inner_text()
-  before=page.evaluate("""()=>{const p=d.program,s=strideRouteProgramAt(p,p.completed,strideRouteTarget());return {plan:s.plan,kind:s.kind,details:s.details,duration:s.duration}}""")
+  before=page.evaluate("""()=>{const p=d.program,target=strideRouteTarget(),advised=strideRouteProgramAt(p,p.completed,target),normal=strideQaOrdinaryChoice(advised,target,p),s=normal?strideRouteOrdered(normal,strideRouteProgramKey(p,target),strideRouteFull(normal)):advised;return {plan:s.plan,kind:s.kind,details:s.details,duration:s.duration}}""")
   print(json.dumps({'trial':j,'intro':offer.locator('[data-stride-technique-intro]').all_text_contents(),**before}),flush=True)
   offer.get_by_role('button',name='Retour au parcours').click()
   assert program()==state
