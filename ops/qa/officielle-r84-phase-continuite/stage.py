@@ -76,11 +76,17 @@ for(const row of phaseComplement?.rows||baselineRows"""
 s=s[:a]+replacement+s[b+1:]
 # The current preview and the actual launch share the same generator.
 a=s.index('function strideUpcomingSession(')
+raw="const spec=strideRouteProgramAt(current,i,target);"
+k=s.index(raw,a)
+s=s[:k]+s[k:].replace(raw,"""const stock=strideRouteProgramAt(current,i,target);
+ const ordinary=!future&&strideQaOrdinaryChoice(stock,target,p);
+ const spec=ordinary?.warnings?.some(w=>w.startsWith('Complément déjà pratiqué ici :'))?
+  strideRouteOrdered(ordinary,key,strideRouteFull(ordinary)):stock;""",1)
 mark="const entries=strideRouteRows(spec,editable);"; j=s.index(mark,a)
 s=s[:j]+s[j:].replace(mark,mark+"const phaseCue=(spec.warnings||[]).filter(w=>w.startsWith('Complément déjà pratiqué ici :')).map(w=>'<p data-stride-r84-phase>'+esc(w)+'</p>').join('');",1)
 j=s.index("dlg.innerHTML=",j)
-k=s.index("+entries",j)
-s=s[:k]+ "+phaseCue"+s[k:]
+k=s.index("(entries?",j)
+s=s[:k]+ "phaseCue+"+s[k:]
 html.write_text(s)
 # Temporary QA cache identity only; app, storage and worker logic unchanged.
 sw.write_text(sw.read_text().replace("const C='","const C='qa-r84-phase-",1))
