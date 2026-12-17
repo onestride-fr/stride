@@ -1,0 +1,122 @@
+name: Coach 17 · recette de la composition r265 · QA
+on:
+  push:
+    branches: [qa/ch17-unified-r265]
+    paths:
+      - '.github/workflows/qa-ch17-unified-r265.yml'
+      - 'ops/qa/ch17-unified-r265/stage.sh'
+permissions:
+  contents: read
+jobs:
+  continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: accessory, focus: arms, key: curl, case: switch, expect: 1}
+          - {kind: accessory, focus: shoulders, key: rear, case: switch, expect: 1}
+          - {kind: accessory, focus: shoulders, key: lateral, case: same, expect: 0}
+          - {kind: kb, focus: sport, key: kbdead, case: venue, expect: 1}
+          - {kind: kb, focus: legs, key: kbgoblet, case: standard-long, expect: 1}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash ops/qa/ch17-unified-r265/stage.sh | tee /tmp/ch17-hashes.txt
+      - name: A/B natif · cycles successifs, nouvelle salle et Journal
+        env:
+          KIND: ${{ matrix.kind }}
+          FOCUS: ${{ matrix.focus }}
+          KEY: ${{ matrix.key }}
+          SCENARIO: ${{ matrix.case }}
+          EXPECT: ${{ matrix.expect }}
+        run: |
+          set -euo pipefail
+          root=/tmp/ch17-unified
+          python3 -m venv /tmp/ch17-env
+          /tmp/ch17-env/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          if test "$KIND" = accessory; then
+            /tmp/ch17-env/bin/python -u "$root/banks/accessories.py" "$root/no-accessories/demo2" "$FOCUS" 0 4 "$KEY" "$SCENARIO" | tee /tmp/control.jsonl
+            /tmp/ch17-env/bin/python -u "$root/banks/accessories.py" "$root/full/demo2" "$FOCUS" "$EXPECT" 4 "$KEY" "$SCENARIO" | tee /tmp/combined.jsonl
+          else
+            /tmp/ch17-env/bin/python -u "$root/banks/kb.py" "$root/no-kb/demo2" "$FOCUS" 0 4 "$SCENARIO" "$KEY" | tee /tmp/control.jsonl
+            /tmp/ch17-env/bin/python -u "$root/banks/kb.py" "$root/full/demo2" "$FOCUS" "$EXPECT" 4 "$SCENARIO" "$KEY" | tee /tmp/combined.jsonl
+          fi
+          python3 "$root/banks/compare.py" "$KIND" "$KEY" "$EXPECT" "$SCENARIO" /tmp/control.jsonl /tmp/combined.jsonl | tee /tmp/comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continuity-${{ matrix.key }}
+          path: |
+            /tmp/ch17-hashes.txt
+            /tmp/control.jsonl
+            /tmp/combined.jsonl
+            /tmp/comparison.json
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        weeks: [8, 12]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          set -o pipefail
+          bash ops/qa/ch17-unified-r265/stage.sh | tee /tmp/ch17-hashes.txt
+          npm install --prefix /tmp/ch17-js playwright@1.53.0 --ignore-scripts
+      - name: Garde-fous et A/B natif avec réouverture hors ligne
+        env:
+          WEEKS: ${{ matrix.weeks }}
+        run: |
+          set -euo pipefail
+          root=/tmp/ch17-unified
+          old="$root/legacy/demo2"
+          full="$root/full/demo2"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          export NODE_PATH="/tmp/ch17-js/node_modules"
+          for package in "$old" "$full"; do
+            for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$package/tests/$s.cjs"; done
+          done
+          timeout -k 5s 110s node "$root/banks/force-online.cjs" "$old" "$WEEKS" stock > /tmp/force-old.json
+          timeout -k 5s 110s node "$root/banks/force-offline.cjs" "$full" "$WEEKS" candidate > /tmp/force-full.json
+          timeout -k 5s 110s node "$root/banks/consolidation.cjs" "$old" "$WEEKS" stock > /tmp/consolidation-old.json
+          timeout -k 5s 110s node "$root/banks/consolidation.cjs" "$full" "$WEEKS" candidate --offline > /tmp/consolidation-full.json
+          timeout -k 5s 110s node "$root/banks/force-rolling.cjs" "$old" "$WEEKS" > /tmp/force-rolling-old.json
+          timeout -k 5s 110s node "$root/banks/force-rolling.cjs" "$full" "$WEEKS" > /tmp/force-rolling-full.json
+          node - <<'NODE'
+          const s=require('node:assert/strict');
+          const a=require('/tmp/force-old.json'), b=require('/tmp/force-full.json');
+          const forcePlans=r=>r.scope.map(({cue,...p})=>p);
+          s.deepEqual(forcePlans(a),forcePlans(b));s.deepEqual(a.launch,b.launch);
+          const fCues=r=>r.scope.filter(x=>x.cue).length;
+          s.equal(fCues(a),5);s.equal(fCues(b),1);
+          const c=require('/tmp/consolidation-old.json'), d=require('/tmp/consolidation-full.json');
+          const stabilize=r=>r.out.map(x=>[x.name,x.states,x.plan,x.doseProjection]);
+          s.deepEqual(stabilize(c),stabilize(d));s.deepEqual(c.launched,d.launched);
+          const changed=d.out.filter((x,i)=>JSON.stringify(x.target)!==JSON.stringify(c.out[i].target)).map(x=>x.name);
+          s.deepEqual(changed,['repeated','two-held','hold-after-hold']);
+          s(b.offline.active&&d.offline.active&&b.offline.refusedAfterCut>0&&d.offline.refusedAfterCut>0);
+          const old=require('/tmp/force-rolling-old.json'), full=require('/tmp/force-rolling-full.json');
+          const clean=r=>r.map(x=>({...x,steps:x.steps.map(({cue,...z})=>z)}));
+          s.deepEqual(clean(old),clean(full));
+          const hits=r=>r.flatMap(x=>x.steps).filter(x=>x.cue).length;
+          s(hits(full)>0);s(full.every((x,i)=>x.steps.every((z,j)=>!z.cue||old[i].steps[j].cue)));
+          console.log(JSON.stringify({force:a.scope.length,forceBefore:fCues(a),forceAfter:fCues(b),repeated:d.out.length,repeatedChanged:changed,cycles:full.length,slots:full.flatMap(x=>x.steps).length,cycleCues:[hits(old),hits(full)],forceOffline:b.offline,stableOffline:d.offline,unchangedPrescription:true}));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-${{ matrix.weeks }}
+          path: |
+            /tmp/ch17-hashes.txt
+            /tmp/force-*.json
+            /tmp/consolidation-*.json
