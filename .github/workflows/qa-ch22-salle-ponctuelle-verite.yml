@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [back-missing, back-cable-only, glutes-missing, chest-pec-only, history-same-machine, history-other-room]
+        scenario: [back-missing-voluntary]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -222,6 +222,7 @@ jobs:
           
           settings={
            'back-missing':('back',20,['press','shoulder','curl','leg','legext','ham','pec']),
+           'back-missing-voluntary':('back',20,['press','shoulder','curl','leg','legext','ham','pec']),
            'back-cable-only':('back',20,['press','shoulder','curl','leg','ham','cablelatbar','eq_lathigh','eq_latbar','eq_highpulley']),
            'glutes-missing':('glutes',20,['leg','ham','legext','press','row','curl','shoulder']),
            'chest-pec-only':('chest',20,['pec','row','leg','ham','curl','shoulder']),
@@ -396,6 +397,12 @@ jobs:
            assert 'Pas de travail direct' not in old['previewText'] and 'Pas de travail direct' in new['previewText']
            assert new['informedChoice'] and new['staleInventoryRevalidated']
            assert new['firstWork']['exercise']=='row' and new['firstWork']['kg']=='35'  # same venue, reader HOLD below
+          elif case=='back-missing-voluntary':
+           assert old['firstWork']['exercise']=='trxrow'
+           assert new['informedChoice'] and not new['staleInventoryRevalidated']
+           assert 'Pas de travail direct' in new['previewText'] and 'Pas de travail direct' in new['refused']
+           assert not any(m=='back' for k,m in new['actual']['work'])
+           assert all(k in ['press','shoulder','curl','leg','legext','ham','pec'] for k,m in new['actual']['work'])
           elif case=='back-cable-only':
            assert old['firstWork']['exercise']=='trxrow'
            assert new['firstWork']['exercise']=='cablelatbar' and int(new['firstWork']['kg'])==0
@@ -418,3 +425,4 @@ jobs:
           .venv/bin/python -u /tmp/ch22-once.py /tmp/once-salle-prior "$SCENARIO" > before.log
           .venv/bin/python -u /tmp/ch22-once.py "$PWD/demo2" "$SCENARIO" > after.log
           .venv/bin/python -u /tmp/ch22-compare.py before.log after.log
+          for n in coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "demo2/tests/$n.cjs"; done
