@@ -48,11 +48,12 @@ const assert=require('node:assert/strict');
    }
    if(count===19){
     for(const [idx,marker] of [[5,'49945413030'],[6,'49945886804'],[9,'aucune charge'],[15,'49945296010']]){
-     const card=rows.nth(idx-1);
+     const card=rows.filter({has:page.getByText(new RegExp('^'+idx+'\\. '))});
+     assert.equal(await card.count(),1,'Chapitre '+idx);
      if(!await card.evaluate(e=>e.open))await card.locator('summary').click();
      assert(await card.getByText(new RegExp(marker,'i')).first().isVisible(),marker);
     }
-    assert(await rows.nth(5).getByText(/n.existe pas encore/i).isVisible());
+    assert(await rows.filter({has:page.getByText('6. Programme personnalisé',{exact:true})}).getByText(/n.existe pas encore/i).isVisible());
    }
    if(count===15){
     const protect=rows.filter({has:page.getByText('2. Protection contre les pertes de données',{exact:true})});
