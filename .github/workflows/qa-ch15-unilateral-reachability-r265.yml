@@ -1,7 +1,6 @@
 name: QA CH15 next coverage diagnosis, active unilateral cable row
 on:
-  push:
-    branches: [coach/salle-ch15-unilateral-complement-r265]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -9,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [unilateral-all]
+        case: [unilateral-all, unilateral-only, unilateral-short, unilateral-four, unilateral-handle-presumed, unilateral-restricted, unilateral-old]
     runs-on: ubuntu-24.04
     timeout-minutes: 7
     steps:
