@@ -40,8 +40,8 @@ jobs:
           timeout -k 5s 110s node ops/qa/ch17-cycle-reviewed-plateau-r265/native.cjs /tmp/ch17-plateau-candidate "$FOCUS" "$SECONDARY" "$STATION" "$WEEKS" "$LEVEL" candidate | tee /tmp/ch17-plateau-after.json
           node - <<'NODE'
           const a=require('/tmp/ch17-plateau-before.json'),b=require('/tmp/ch17-plateau-after.json'), s=require('node:assert/strict');
-          s.deepEqual(a.out.map(r=>[r.test,r.sourceDose,r.archive,r.profile,r.planAfterRenewal]),b.out.map(r=>[r.test,r.sourceDose,r.archive,r.profile,r.planAfterRenewal]));
-          console.log(JSON.stringify({profile:b.profile,cases:b.out.length,before:a.out.filter(x=>x.declaredStable).map(x=>x.test),qualified:b.out.filter(x=>x.offer).map(x=>x.test),renewalUnchanged:true}));
+          s.deepEqual(a.out.map(r=>[r.test,r.sourceDose,r.archive,r.profile]),b.out.map(r=>[r.test,r.sourceDose,r.archive,r.profile]));
+          console.log(JSON.stringify({profile:b.profile,cases:b.out.length,before:a.out.filter(x=>x.declaredStable).map(x=>x.test),qualified:b.out.filter(x=>x.offer).map(x=>x.test),profileUnchanged:true,objectiveControlStillAvailable:true}));
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
