@@ -179,11 +179,11 @@ with sync_playwright() as p:
  def native_add(target):
   button=target.get_by_role('button',name='Ajouter une série',exact=True).first
   button.click()
-  offer=target.get_by_role('button',name='Je me sens bien · Ajouter une série',exact=True)
+  offer=target.locator('#strideQuickModal button').filter(has_text='Je me sens bien · Ajouter une série')
   if offer.count():offer.click()
  base_sets=page.evaluate('k=>d.active.prescription[k].sets',k)
  native_add(page)
- assert page.evaluate('k=>d.active.prescription[k].sets',k)==base_sets+1
+ assert page.evaluate('k=>d.active.prescription[k].sets',k)==base_sets+1,(k,base_sets,page.evaluate('d.active.setAdjustments'))
  assert page.evaluate('k=>!!d.active.setAdjustments?.[k]',k)
  stock_state=digest_state()
  stock_week=week()
@@ -270,7 +270,7 @@ with sync_playwright() as p:
   stock_state=digest_state()
  prior_worker=activate(producer)
  assert digest_state()==stock_state and not page.evaluate("typeof strideBridgeOwnsFormat==='function'")
- page.clock.set_fixed_time(t0+timedelta(seconds=1))
+ page.clock.set_fixed_time(t0+timedelta(days=3))
  page.evaluate("goalEditor(false)")
  sec=page.locator('[data-stride-layout]')
  sec.locator('summary').click()
