@@ -22,7 +22,11 @@ jobs:
             git archive "$src" demo2 | tar -x -C "$tmp"
             if [ "$arm" = candidate ]; then python ops/qa/ch17-r269-progression-portfolio/stage.py "$tmp/demo2/index.html"; fi
             python ops/build-stride-demo-catalogue.py "$tmp/demo2"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$tmp/demo2/sw.js"
             sha256sum "$tmp/demo2/index.html"
+            for test in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do
+              node "$tmp/demo2/tests/$test.cjs"
+            done
           done
       - name: Progressive native trajectories and exclusions
         run: |
