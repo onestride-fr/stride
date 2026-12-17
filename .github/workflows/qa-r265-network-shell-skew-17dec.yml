@@ -1,7 +1,7 @@
 name: QA OneStride r265 network shell skew
 on:
   push:
-    branches: [qa/r265-network-shell-skew-17dec]
+    branches: [qa/r265-network-shell-skew-proof-17dec]
     paths: [.github/workflows/qa-r265-network-shell-skew-17dec.yml]
 permissions:
   contents: read
@@ -81,6 +81,16 @@ jobs:
             const c=await browser.newContext();
             await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
             const a=await c.newPage(), b=await c.newPage();
+            const cdp=await c.newCDPSession(a), versions=new Map();
+            cdp.on('ServiceWorker.workerVersionUpdated',({versions:rows})=>rows.forEach(x=>versions.set(x.versionId,{id:x.versionId,state:x.status,running:x.runningStatus,url:x.scriptURL,clients:x.controlledClients})));
+            await cdp.send('ServiceWorker.enable');
+            const version=p=>p.evaluate(async()=>{
+              const r=await navigator.serviceWorker.getRegistration();
+              const sw=x=>x&&{state:x.state,url:x.scriptURL};
+              return {controller:sw(navigator.serviceWorker.controller),active:sw(r.active),installing:sw(r.installing),waiting:sw(r.waiting),scope:r.scope};
+            });
+            const cacheSnapshot=p=>p.evaluate(async()=>Object.fromEntries(await Promise.all((await caches.keys()).filter(k=>k.startsWith('coach-demo2-')).map(async k=>[k,(await (await caches.open(k)).keys()).map(q=>q.url)]))));
+            const hash=b=>require('node:crypto').createHash('sha256').update(b).digest('hex');
             const readKeys=p=>p.evaluate(()=>caches.keys());
             const getVersion=p=>p.locator('script[src*="coach-salle-exercise-variation.js"]').first().getAttribute('src');
             await a.goto(launch,{waitUntil:'domcontentloaded'});
@@ -103,6 +113,7 @@ jobs:
             assert.equal(await nav.body().then(x=>x.equals(newIndex)),true);
             assert.match(await getVersion(b),/v=2$/);
             assert.equal(await a.evaluate(x=>x===navigator.serviceWorker.controller,controller),true);
+            console.log('PARTIAL WORKERS',JSON.stringify({incumbent:await version(a),newTab:await version(b),versions:[...versions.values()],cache:await cacheSnapshot(b)}));
             assert.equal(await a.evaluate(async key=>Boolean(await (await caches.open(key)).match('./coach-salle-exercise-variation.js?v=2')),nextKey),false);
             console.log('PARTIEL : HTML candidat exact reçu en ligne, module v2 HTTP 404, ancien contrôleur toujours actif, module v2 non précaché.');
             await b.close();
@@ -116,19 +127,45 @@ jobs:
             console.log('COUPURE ORIGINE : ancien HTML exact et module v1 reçus, malgré l’installation candidate ratée.');
           
             phase='healed';
-            await a.evaluate(async()=>{try{await (await navigator.serviceWorker.getRegistration()).update();}catch{}});
-            await a.waitForFunction(async key=>{
-             const keys=(await caches.keys()).filter(x=>x.startsWith('coach-demo2-'));
-             const reg=await navigator.serviceWorker.getRegistration(), controller=navigator.serviceWorker.controller;
-             return controller?.state==='activated'&&controller===reg?.active&&keys.length===1&&keys[0]===key;
-            },nextKey);
-            const cacheBefore=await a.evaluate(async ({key,scope})=>{const cache=await caches.open(key);return Promise.all(['','index.html','coach-salle-exercise-variation.js?v=2'].map(async path=>{const res=await cache.match(new URL(scope+path,location.origin));if(!res)return [path,null];const digest=await crypto.subtle.digest('SHA-256',await res.arrayBuffer());return [path,Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')];}));},{key:nextKey,scope});
-            console.log('CACHE BEFORE CUT',JSON.stringify(cacheBefore),JSON.stringify(requests.filter(x=>x[0]==='healed').slice(0,14)));
+            // The failed install already created the next named cache. The existing active
+            // worker alone is not evidence that the new assets finished downloading.
+            const wrongPredicate=async key=>{
+              const keys=(await caches.keys()).filter(x=>x.startsWith('coach-demo2-'));
+              const reg=await navigator.serviceWorker.getRegistration(),controller=navigator.serviceWorker.controller;
+              return controller?.state==='activated'&&controller===reg?.active&&keys.length===1&&keys[0]===key;
+            };
+            const oldOnDocument=await a.evaluateHandle(()=>navigator.serviceWorker.controller);
+            console.log('BEFORE HEAL',JSON.stringify({oldPredicate:await a.evaluate(wrongPredicate,nextKey),worker:await version(a),cache:await cacheSnapshot(a)}));
+            const update=await a.evaluate(async()=>{try{const r=await navigator.serviceWorker.getRegistration();await r.update();return 'update requested'}catch(e){return String(e)}});
+            console.log('REQUESTED HEAL',JSON.stringify({update,oldPredicate:await a.evaluate(wrongPredicate,nextKey),worker:await version(a),versions:[...versions.values()],cache:await cacheSnapshot(a),requests:requests.filter(x=>x[0]==='healed')}));
+            await a.waitForFunction(async({key,prev,paths})=>{
+              const keys=(await caches.keys()).filter(x=>x.startsWith('coach-demo2-'));
+              const reg=await navigator.serviceWorker.getRegistration(), controller=navigator.serviceWorker.controller;
+              if(!controller||controller===prev||controller.state!=='activated'||controller!==reg?.active||reg.installing||reg.waiting||keys.length!==1||keys[0]!==key)return false;
+              const cache=await caches.open(key);
+              const cached=new Set((await cache.keys()).map(x=>x.url));
+              return paths.every(path=>cached.has(path));
+            },{key:nextKey,prev:oldOnDocument,paths:[launch,launch+'index.html',launch+'coach-salle-exercise-variation.js?v=2']},{timeout:20000}).catch(async e=>{console.log('HEAL TIMEOUT',JSON.stringify({worker:await version(a),versions:[...versions.values()],cache:await cacheSnapshot(a),requests:requests.filter(x=>x[0]==='healed')}));throw e;});
+            const cacheBefore=await a.evaluate(async({key,paths})=>{
+             const cache=await caches.open(key);
+             return Promise.all(paths.map(async path=>{
+              const res=await cache.match(path);if(!res)return [path,null];
+              const digest=await crypto.subtle.digest('SHA-256',await res.arrayBuffer());
+              return [path,Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')];
+             }));
+            },{key:nextKey,paths:[launch,launch+'index.html',launch+'coach-salle-exercise-variation.js?v=2']});
+            assert.deepEqual(cacheBefore.map(r=>r[1]),[hash(newIndex),hash(newIndex),hash(var2)]);
+            console.log('PROVED CACHE',JSON.stringify({cacheBefore,worker:await version(a),versions:[...versions.values()],cache:await cacheSnapshot(a)}));
             phase='cut';
             const restored=await a.reload({waitUntil:'domcontentloaded'});
             const body=await restored.body();
            assert.equal(body.equals(newIndex),true,JSON.stringify({code:restored.status(),fromServiceWorker:restored.fromServiceWorker(),head:body.toString().slice(0,100),sha:require('node:crypto').createHash('sha256').update(body).digest('hex')}));
             assert.equal(await a.evaluate(async scope=>(await fetch(scope+'coach-salle-exercise-variation.js?v=2')).ok,scope),true);
+            const fresh=await c.newPage(), freshResponse=await fresh.goto(launch,{waitUntil:'domcontentloaded'});
+            assert.equal(hash(await freshResponse.body()),hash(newIndex));
+            assert.match(await getVersion(fresh),/v=2$/);
+            assert.equal((await fresh.evaluate(async scope=>fetch(scope+'coach-salle-exercise-variation.js?v=2').then(r=>r.ok),scope)),true);
+            console.log('OFFLINE CONTROLLERS',JSON.stringify({reload:await version(a),fresh:await version(fresh),versions:[...versions.values()]}));
             const counts=Object.fromEntries(['stock','partial','healed','cut'].map(k=>[k,requests.filter(v=>v[0]===k).length]));
             console.log('RÉTABLI puis COUPÉ : activation à clé distincte, HTML candidat et module v2 finalement disponibles hors ligne.',JSON.stringify(counts));
            } finally {await browser.close(); await new Promise(r=>server.close(r));}
