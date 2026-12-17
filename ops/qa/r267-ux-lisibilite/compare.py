@@ -80,7 +80,7 @@ with sync_playwright() as pw:
      shot(p,key+'-programme')
      if stage=='B':
       fit(dlg)
-      for attr,text,ctl in [('[data-rm-name]',TITLE,'Lire l’intitulé complet'),('.os-rm-why',REASON,'Lire la stratégie')]:
+      for attr,text,ctl in [('[data-rm-name]',TITLE,'Lire l’intitulé complet'),('.os-rm-why',REASON,'Lire la note du Coach')]:
        item=dlg.locator(attr)
        if item.is_visible():
         assert item.evaluate('e=>e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1')
@@ -94,7 +94,9 @@ with sync_playwright() as pw:
      dlg.get_by_role('button',name='Plus de détails' if stage=='B' else 'Plan détaillé',exact=True).tap()
      pieces,counts,lanes=read(p,dlg,key,stage,'detail')
      assert parse_by_words(TITLE) in parse_by_words(' '.join(pieces))
-     assert parse_by_words(REASON) in parse_by_words(' '.join(pieces))
+     text=parse_by_words(' '.join(pieces))
+     assert (parse_by_words(REASON) in text) == (stage=='A')
+     if stage=='B':assert 'cette semaine prévoit' in text
      got[stage]={'pages':len(counts),'counts':counts,'lanes':lanes}
      dlg.get_by_role('button',name='Retour',exact=True).tap()
      dlg.get_by_role('button',name='Voir mon parcours',exact=True).tap()
@@ -132,7 +134,7 @@ with sync_playwright() as pw:
   ctx=br.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,timezone_id='UTC',service_workers='block')
   p=ctx.new_page();seed(p,theme)
   p.evaluate("""()=>{
-   Object.assign(d.program,{name:'Renforcement haut du corps',reason:'Deux séances pour le haut du corps et une pour entretenir le bas du corps.',completed:7,changes:[]});
+   Object.assign(d.program,{name:'Renforcement haut du corps',focus:'upper',secondary:['core','chest'],reason:'Note ancienne : trois séances corps entier.',completed:7,changes:[]});
    const complete=i=>({start:100*i,end:100*i+50,programId:d.program.id,sessionNumber:i,logs:[{feel:'normal'}]});
    d.history=[complete(1),complete(1),{...complete(2),partial:true,progressionAdvanced:true},complete(3)];
    show('home');
@@ -147,6 +149,8 @@ with sync_playwright() as pw:
    fit(dlg);shot(p,f'programme-standard-{theme}-{w}-programme')
    dlg.get_by_role('button',name='Lire la suite',exact=True).tap()
    expect(dlg.get_by_text('Ta progression',exact=True)).to_be_visible()
+   strategy=dlg.locator('.os-rm-detail-display').inner_text()
+   assert 'cette semaine prévoit' in strategy and 'Note ancienne' not in strategy,strategy
    expect(dlg.locator('.os-rm-detail-display').get_by_text('Semaine 1',exact=True)).to_be_visible()
    expect(dlg.get_by_text('En cours',exact=True)).to_have_count(1)
    expect(dlg.get_by_text('Dernier ajustement',exact=True)).to_have_count(0)
