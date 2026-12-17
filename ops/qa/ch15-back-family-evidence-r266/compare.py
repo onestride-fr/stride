@@ -17,7 +17,8 @@ for x,y in zip(a,b):
  print(json.dumps({k:y[k] for k in ('slot','kind','viewBack','previewPresumed','evidence','evidenceCopy','estimate','surface','rowDefault')},ensure_ascii=False),flush=True)
 if case=='evidence-2-presumed':
  assert any(x.get('evidence')=='presumed' and x['previewPresumed']==['row'] for x in b[:2])
- assert any('row' in x.get('viewBack',[]) for x in b[2:]) and not any(x.get('evidence') for x in b[2:])
+ assert any('row' in x.get('viewBack',[]) for x in b[2:]) and not any(x.get('evidence')=='presumed' for x in b[2:])
+ assert any(x.get('evidence')=='not-planned' and not x.get('viewBack') for x in b[2:])
 if case=='evidence-2-tight':
  assert all(x.get('estimate',{}).get('planned',0)<=25 for x in b)
 if case=='evidence-3-vertical':
