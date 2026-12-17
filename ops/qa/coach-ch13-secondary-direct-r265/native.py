@@ -218,7 +218,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Mettre à jour mon programme actuel',exact=True).click()
     page.wait_for_function("!document.getElementById('goaldialog')")
     d1=program()
-    assert d1['duration']==45 and all(d1[k]==d0[k] for k in ('id','done','history','layout','role','days','frequency')),(d0,d1)
+    assert d1['duration']==int(os.environ.get('RHYTHM_MINS','45')) and all(d1[k]==d0[k] for k in ('id','done','history','layout','role','days','frequency')),(d0,d1)
 
    old=program()
    expected=page.evaluate('sessionKind(d.program,d.program.completed)')
