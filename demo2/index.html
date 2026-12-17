@@ -6575,7 +6575,12 @@ function strideHomeUseAthleteEvidence(p,role,target,now){
   ['build','progress'].includes(cyclePhase(p).phase)&&!strideRecentHealthSignal(now);
 }
 function strideHomeAthleteSamples(p,k,dose,now,loaded){
- const samples=strideRecentAttemptDays(k,now),gym=gymName();
+ const alternating=p.frequency===2&&p.strideHomePair==='pecs-dos-v1',gym=gymName();
+ const attempts=strideRecentAttemptDays(k,now,alternating?4:2);
+ if(attempts.slice(-2).some(x=>x.interrupted||x.hard))return null;
+ const slot=p.completed%p.frequency;
+ const samples=alternating?attempts.filter(({h})=>h.programId===p.id&&Number.isInteger(h.sessionNumber)&&
+   (h.sessionNumber-1)%p.frequency===slot).slice(-2):attempts;
  if(samples.length!==2)return null;
  const minDate=Math.max(Number(p.started)||0,Number(p.strideVolumeGoalChangedAt)||0,now-15*86400000);
  const marker=dose.reps,sets=dose.sets;
