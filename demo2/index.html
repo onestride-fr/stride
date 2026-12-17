@@ -5880,13 +5880,46 @@ function strideSessionIntent(p,spec){
   notes.map(([label,xs])=>'<p><b>'+esc(label)+' :</b> '+esc(list.format(xs))+'.</p>').join('')+
   '<p><b>Premier exercice de renforcement :</b> '+esc(strideExerciseTitle(lead))+'</p></section>';
 }
-function strideEquipmentPreviewNote(spec){
- if(!spec?.valid||strideAtHome()||strideJunior())return '';
- const planned=spec.plan.filter(k=>equipmentDeps[k]?.length||machinePhotos[k]||['bike','cardio','assistpull','assistdip','ham','kick','hip','belt','hack','legext','abduct','adduct'].includes(k));
- const uncertain=planned.filter(k=>!exercisePresent(k));
- if(!uncertain.length)return '';
- const precise=uncertain.length===1?'Un exercice utilise du matériel qui n’est pas confirmé dans l’inventaire.':uncertain.length+' exercices utilisent du matériel qui n’est pas confirmé dans l’inventaire.';
- return '<details data-stride-equipment-note><summary>Matériel à vérifier</summary><p>'+esc(precise)+' Le Coach le suppose disponible. Tu peux confirmer le matériel dans les réglages de ta salle ou demander un remplacement pendant la séance.</p></details>';
+function strideRouteGymEquipmentFacts(spec,p){
+ if(strideAtHome()||strideJunior()||p.trial||p.onceKind||d.active)return null;
+ const gym=gymName(), absent=gyms[gym]?.absent||[];
+ const inventoryAbsent=k=>absent.includes(k)||(equipmentDeps[k]||[]).some(e=>!equipmentAvailable(e));
+ const equipment=k=>Boolean(equipmentDeps[k]?.length||machinePhotos[k]||['bike','cardio','assistpull','assistdip','ham','kick','hip','belt','hack','legext','abduct','adduct'].includes(k));
+ const plan=spec?.valid?spec.plan:[], planned=plan.filter(equipment);
+ const uncertain=planned.filter(k=>!exercisePresent(k)||inventoryAbsent(k));
+ const backRole=p.focus==='back'&&['upperA','upperB','fullA','fullB','pull'].includes(spec?.kind);
+ const directBack=k=>muscleFor(k)==='back'&&!isTimed(k);
+ const back=backRole&&!plan.some(directBack);
+ const inventoryBlocksBack=back&&Object.keys(E).filter(directBack).every(inventoryAbsent);
+ // Only name a replacement already selected for this same upcoming prescription.
+ const wanted=spec?.valid?sessionTemplate(p,p.completed):[], resolved=resolveGymTemplate(wanted), substitutions=[];
+ for(const from of wanted.filter(k=>['lat','row'].includes(k)&&inventoryAbsent(k)&&!planned.includes(k))){
+  const options=from==='lat'?['cablelatbar']:['lowrow'];
+  const hit=options.find(k=>!wanted.includes(k)&&planned.includes(k)&&resolved.includes(k)&&exercisePresent(k)&&
+   !inventoryAbsent(k)&&safeAvailable(k)&&movementPatterns[k]===movementPatterns[from]);
+  if(hit)substitutions.push({from,hit});
+ }
+ return {gym,planned,uncertain,back,inventoryBlocksBack,substitutions,owner:profiles.current};
+}
+function strideEquipmentPreviewNote(facts){
+ if(!facts)return '';
+ const labels=ks=>ks.map(k=>strideRouteExerciseName(k)).join(', '), count=facts.uncertain.length;
+ return '<details data-stride-equipment-note><summary>'+ (count?'Matériel à vérifier':'Lieu et matériel')+'</summary>'+
+  (count?'<p data-stride-equipment-assumed>Disponibilité présumée, non confirmée : '+esc(labels(facts.uncertain))+'.</p>':'')+
+  facts.substitutions.map(({from,hit})=>'<p data-stride-equipment-substitution>'+esc(strideRouteExerciseName(from))+
+   ' : absent selon l’inventaire. L’aperçu prévoit '+esc(strideRouteExerciseName(hit))+
+   ', confirmé dans cette salle. Les charges des deux postes sont distinctes.</p>').join('')+
+  (facts.back?'<p data-stride-equipment-gap>Ce créneau ne travaille pas directement le dos.'+
+   (facts.inventoryBlocksBack?' L’inventaire déclare indisponibles les postes de tirage du catalogue.':' Aucun tirage direct n’est prévu dans cet aperçu.')+'</p>':'')+
+  '<p>Après un changement de lieu ou de matériel, rouvre l’aperçu pour vérifier la séance avant de la lancer.</p>'+
+  '<button type="button" data-stride-preview-venue>Gérer le lieu et le matériel</button></details>';
+}
+function strideUpcomingEquipmentGuide(k){
+ const dlg=document.getElementById('strideUpcomingSession'), f=dlg?.open&&dlg.strideGymEquipmentFacts;
+ if(!f||d.active||f.owner!==profiles.current||f.gym!==gymName()||!f.planned.includes(k))return '';
+ const status=f.uncertain.includes(k)?'Disponibilité présumée, non confirmée.':'Matériel confirmé dans cette salle.';
+ const exact=f.substitutions.some(x=>x.hit===k);
+ return '<p data-stride-guide-equipment>'+esc(status)+(exact?' Cette variante est celle de l’aperçu. Elle ne reprend pas la charge de l’autre poste.':'')+'</p>';
 }
 function strideUpcomingSession(i=d.program?.completed){
  const current=d.program;if(!current||d.active||!Number.isInteger(i)||i<current.completed||i>=current.total)return;
@@ -5902,16 +5935,21 @@ function strideUpcomingSession(i=d.program?.completed){
  const editable=spec.plan?.filter(k=>!strideRouteFixed(k)).length>1;
  const est=strideEstimateTarget(spec,target);
  const entries=strideRouteRows(spec,editable);
+ dlg.strideGymEquipmentFacts=strideRouteGymEquipmentFacts(spec,p);
  const shortSummary=strideProgramShortTrainingLabel(spec,target);
  const reduced=spec.valid&&spec.plan.find(k=>spec.details[k]?.strideLocalConsolidation);
  const consolidationNote=reduced?'<p data-stride-local-consolidation>Une série de moins sur '+esc(strideExerciseTitle(reduced))+' : tu as signalé une forte fatigue lors des deux dernières séances comparables, et plusieurs séries sont restées sous la cible. Tes autres exercices restent inchangés.</p>':'';
  dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(shortSummary?'<p data-stride-short-program>'+esc(shortSummary)+'</p>':'')+(normalOption?'<p data-stride-normal-program-choice>Séance habituelle · ≈ '+Math.round(strideEstimateTarget(normalOption,target).planned)+' min.</p>':'')+consolidationNote+(!future?strideNextProgression(p,spec):'')+(spec.plan?.some(k=>(spec.details[k]?.techniqueIntro||spec.details[k]?.techniqueGuidance))?'<p data-stride-technique-intro>Technique d’abord sur les mouvements moins familiers. La dose est ajustée par mouvement, pas selon ton niveau sportif seul.</p>':'')+
  (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
- (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
+ (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(dlg.strideGymEquipmentFacts)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
  (optional?'<p>La récupération active est facultative. Tu peux passer au créneau suivant sans enregistrer une séance réalisée.</p><button type="button" data-stride-pass-recovery>Passer cette récupération</button>':'')+
  (!future&&spec.confirmedRollingVolume?strideVolumeRecheckButton:'')+btn('Fermer','this.closest("dialog").close()');
  if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);
+ dlg.querySelector('[data-stride-preview-venue]')?.addEventListener('click',()=>{
+  if(!dlg.open||!dlg.isConnected||profiles.current!==owner||d.active)return;
+  dlg.close();dashboardSettings();
+ });
  if(optional)dlg.querySelector('[data-stride-pass-recovery]').addEventListener('click',()=>{if(dlg.isConnected)stridePassRecovery(current,i,owner);});
  dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();
 }
@@ -7132,7 +7170,7 @@ function strideMediaThumb(k){let m=strideMediaFor(k);if(!m)return '';return '<im
 function strideVideoLink(k){const m=strideMediaVideos[k];if(!m||strideAge()===null||strideJunior())return '';return '<a class="stride-video-ref" href="https://www.youtube.com/watch?v='+esc(m[0])+(m[2]?'&amp;t='+m[2]+'s':'')+'" target="_blank" rel="noopener noreferrer">▶ Démonstration YouTube</a><small>'+esc(m[1])+' · référence externe, pas une séance imposée</small>'}
 function strideMediaCard(k){if(k==='cardio')return '<details open><summary>Vélo assis</summary>'+strideMediaCard('bike')+'</details><details><summary>Elliptique</summary>'+strideMediaCard('ergellip')+'</details>';const m=strideMediaFor(k);if(!m)return '<div class="stride-media-missing"><small>Visuel exact pas encore disponible.</small><p>Si tu ne reconnais pas le matériel, demande à un encadrant ou utilise une variante connue.</p></div>'+strideVideoLink(k);return '<div class="machinephoto stride-media-card"><img tabindex="0" role="button" alt="'+esc(strideExerciseTitle(k))+'" src="'+esc(m[0])+'" referrerpolicy="no-referrer" onclick="viewMachine(this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();viewMachine(this)}" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Image inaccessible. Ouvre la source ci-dessous.</span><small>'+esc(m[2])+'</small>'+(m[3]?'<a class="stride-media-source" href="'+esc(m[3])+'" target="_blank" rel="noopener noreferrer">Licence de l’image</a>':'')+(m[4]?'<a class="stride-media-source" href="'+esc(m[4])+'" target="_blank" rel="noopener noreferrer">Auteur</a>':'')+'<a class="stride-media-source" href="'+esc(m[1])+'" target="_blank" rel="noopener noreferrer">Source / voir le modèle</a>'+strideVideoLink(k)+'</div>'}
 art=function(k){return strideMediaCard(k)+strideMediaSupplement(k)};
-function strideExerciseInfo(k){if(String(k).startsWith('strideVid_')){const i=strideVideos.findIndex(v=>strideVideoKeyFor(v.id)===k);if(i>=0)stridePreviewVideo(i);return}if(!Object.hasOwn(E,k))return;document.getElementById('strideExerciseInfo')?.remove();const dlg=document.createElement('dialog');dlg.id='strideExerciseInfo';const guide=techniqueGuides[k]||[E[k][3]];dlg.innerHTML='<div class="programheader stride-exercise-info-header"><button type="button" aria-label="Retour à la liste" onclick="this.closest(\'dialog\').close()">‹</button><h2 tabindex="-1" autofocus>'+esc(strideExerciseTitle(k))+'</h2></div><p>'+esc(E[k][1])+'</p><div class="stride-info-media">'+art(k)+'</div>'+guide.filter(Boolean).map((t,i)=>'<section><b>'+esc(guide.length===1?'Consignes':['Installation','Mouvement','À éviter'][i]||'Conseil')+'</b><p>'+esc(t)+'</p></section>').join('')+btn('Fermer','this.closest("dialog").close()',true);dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);dlg.showModal();dlg.querySelector('h2').focus({preventScroll:true})}
+function strideExerciseInfo(k){if(String(k).startsWith('strideVid_')){const i=strideVideos.findIndex(v=>strideVideoKeyFor(v.id)===k);if(i>=0)stridePreviewVideo(i);return}if(!Object.hasOwn(E,k))return;document.getElementById('strideExerciseInfo')?.remove();const dlg=document.createElement('dialog');dlg.id='strideExerciseInfo';const guide=techniqueGuides[k]||[E[k][3]];dlg.innerHTML='<div class="programheader stride-exercise-info-header"><button type="button" aria-label="Retour à la liste" onclick="this.closest(\'dialog\').close()">‹</button><h2 tabindex="-1" autofocus>'+esc(strideExerciseTitle(k))+'</h2></div><p>'+esc(E[k][1])+'</p>'+strideUpcomingEquipmentGuide(k)+'<div class="stride-info-media">'+art(k)+'</div>'+guide.filter(Boolean).map((t,i)=>'<section><b>'+esc(guide.length===1?'Consignes':['Installation','Mouvement','À éviter'][i]||'Conseil')+'</b><p>'+esc(t)+'</p></section>').join('')+btn('Fermer','this.closest("dialog").close()',true);dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.appendChild(dlg);dlg.showModal();dlg.querySelector('h2').focus({preventScroll:true})}
 function strideMuscleBadge(k){
  const name=E[k]?.[1];return name?'<small class="stride-muscle-label">'+esc(name)+'</small>':'';
 }
