@@ -274,8 +274,8 @@ jobs:
             await ctx.setOffline(false);
             const worker=await p.request.get(url+'sw.js');
             assert.equal(hash(await worker.body()),expected[which]['sw.js']);
-            await ev("async()=>{window.previousWorker=navigator.serviceWorker.controller; const reg=await navigator.serviceWorker.getRegistration(); await reg.update()}");
-            await p.waitForFunction("navigator.serviceWorker.controller!==window.previousWorker&&window.previousWorker.state==='redundant'",null,{timeout:45000});
+            assert.equal(await ev("(async()=>{window.previousWorker=navigator.serviceWorker.controller; if(!window.previousWorker)return false; const reg=await navigator.serviceWorker.getRegistration(); await reg.update();return true})()"),true);
+            await p.waitForFunction("navigator.serviceWorker.controller!==window.previousWorker&&window.previousWorker?.state==='redundant'",null,{timeout:45000});
             await assure(p,which);
             transitions.push({which,key:keys[which],old:'redundant',sw:expected[which]['sw.js']});
             await cut();
