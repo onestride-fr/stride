@@ -57,7 +57,7 @@ setup="""([kind,turn])=>{
  d.history=kind==='empty'?[]:kind==='multiple'?[h,{...h,start:h.start-day,end:h.end-day}]:
   kind==='mixed'?[h,{...h,start:h.start-day,end:h.end-day,gym:'Other',logs:h.logs.map(z=>({...z,gym:'Other'}))}]:
   kind==='same-day'?[h,{...h,start:h.start-1000,end:h.end-1000}]:[h];
- if(kind==='offline')save();
+ if(kind==='offline'){localStorage.setItem(gymKey,JSON.stringify(gyms));save();}
  show('journey');
  return {k,lead,dose};
 }"""
@@ -91,7 +91,7 @@ with sync_playwright() as pw:
     p.wait_for_function("typeof show==='function'&&typeof strideOpenMovementGuide==='function'")
     seed=p.evaluate(setup,[kind,turn]);before=snapshot(p)
     if kind=='offline':
-     p.evaluate("navigator.serviceWorker.ready")
+     p.wait_for_function("navigator.serviceWorker.ready.then(()=>true)",timeout=30000)
      p.wait_for_function('!!navigator.serviceWorker.controller')
      c.set_offline(True)
      p.reload(wait_until='domcontentloaded')
