@@ -56,7 +56,8 @@ function encode(profile){
  if(raw.length>RAW) tooLarge();
  const envelope={format:FORMAT,v:1,encoding:'gzip-base64',decodedBytes:raw.length,sha256:hash(raw),payload:gzipSync(raw,{level:9}).toString('base64')};
  const wire=JSON.stringify(envelope);
- if(Buffer.byteLength(wire)>CAP) tooLarge();
+ const wireBytes=Buffer.byteLength(wire);
+ if(wireBytes>CAP) {try{tooLarge()}catch(err){err.wireBytes=wireBytes;throw err}}
  return wire;
 }
 function decodedJson(raw){
@@ -105,7 +106,10 @@ if(require.main===module){
  let simulatedSaved=prev,simulatedRevision=backupRevision;
  // Represents high-entropy notes/imported IDs, not image payload. Deterministic.
  for(let i=0;i<468;i++)next.data.history[i].feedback.note=Array.from({length:11},(_,j)=>hash('qa-field-'+i+'-'+j)).join(' ');
- assert.throws(()=>{const candidate=encode(next);simulatedSaved=candidate;simulatedRevision++},e=>e.code==='SIZE');
+ let rejectedWireBytes;
+ assert.throws(()=>{const candidate=encode(next);simulatedSaved=candidate;simulatedRevision++},e=>{
+  rejectedWireBytes=e.wireBytes;return e.code==='SIZE'&&rejectedWireBytes>CAP;
+ });
  assert.equal(simulatedSaved,prev);assert.equal(simulatedRevision,9);
  const mutated=JSON.parse(prev);
  const envelopeWith=changes=>JSON.stringify({...mutated,...changes});
@@ -126,5 +130,5 @@ if(require.main===module){
  assert.equal(Buffer.byteLength(limitFixture),220000);
  assert.deepEqual(decode(limitFixture).snapshot,old);
  assert.throws(()=>decode(limitFixture+' '),e=>e.code==='SIZE');
- console.log(JSON.stringify({limit:CAP,decodedCap:RAW,rows,rejectLarge:true,noOverwrite:true,photosLocal:true,legacyReadOnly:true,negativeChecks:14},null,2));
+ console.log(JSON.stringify({limit:CAP,decodedCap:RAW,rows,rejectedWireBytes,rejectLarge:true,noOverwrite:true,photosLocal:true,legacyReadOnly:true,negativeChecks:14},null,2));
 }
