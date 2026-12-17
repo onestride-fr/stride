@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          fetch-depth: 8
+          fetch-depth: 24
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -35,8 +35,8 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           export NODE_PATH="/tmp/onestride-force-pw/node_modules"
           bench=ops/qa/ch17-force-r265/playwright.cjs
-          node "$bench" /tmp/ch17-r265/demo2 "$WEEKS" stock | tee /tmp/ch17-stock.json
-          node "$bench" demo2 "$WEEKS" candidate | tee /tmp/ch17-candidate.json
+          timeout 90s node "$bench" /tmp/ch17-r265/demo2 "$WEEKS" stock | tee /tmp/ch17-stock.json
+          timeout 90s node "$bench" demo2 "$WEEKS" candidate | tee /tmp/ch17-candidate.json
           node - <<'NODE'
           const a=require('/tmp/ch17-stock.json'), b=require('/tmp/ch17-candidate.json'), s=require('node:assert/strict');
           const normalized=r=>r.scope.map(({cue,...rest})=>rest);
