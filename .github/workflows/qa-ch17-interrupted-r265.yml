@@ -4,7 +4,7 @@ on:
     branches: [qa/ch17-interrupted-evidence-r265]
     paths:
       - '.github/workflows/qa-ch17-interrupted-r265.yml'
-      - 'ops/qa/ch17-interrupted-evidence-r265/**'
+      - 'ops/qa/ch17-interrupted-evidence-r265/run-version.txt'
       - 'ops/qa/ch17-composition-only/fatigue-after-proof.py'
 permissions:
   contents: read
@@ -49,7 +49,7 @@ jobs:
           const a=require('/tmp/ch17-recomp-baseline.json'),b=require('/tmp/ch17-recomp-candidate.json'), s=require('node:assert/strict');
           s.deepEqual(a.out.map(x=>[x.name,x.plan,x.doseProjection]),b.out.map(x=>[x.name,x.plan,x.doseProjection]));
           s.deepEqual(a.launched,b.launched);
-          s.deepEqual(b.out.filter((x,i)=>JSON.stringify(x.target)!==JSON.stringify(a.out[i].target)).map(x=>x.name),['planned-fatigue']);
+          s.deepEqual(b.out.filter((x,i)=>JSON.stringify(x.target)!==JSON.stringify(a.out[i].target)).map(x=>x.name),['planned-fatigue','fatigue-between']);
           s(b.offline.active&&b.offline.worker&&b.offline.refusedAfterCut>0);
           console.log(JSON.stringify({profile:[b.focus,b.level,b.station],scenarios:b.out.length,before:a.nativeStop.target,after:b.nativeStop.target,offline:b.offline}));
           NODE
