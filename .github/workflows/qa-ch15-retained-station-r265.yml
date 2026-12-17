@@ -1,4 +1,4 @@
-name: QA CH15 maintien du repère avec témoin du même historique
+name: QA CH15 maintien du repère avec témoin causal et douleur après acquisition
 on:
   push:
     branches: [qa/ch15-retained-station-r265]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [pulley-push, pulley-push-two, pulley-push-confirmed-return, pulley-push-equipment-lost, pulley-push-venue, pulley-push-foreign, pulley-push-local-press, pulley-push-missing-handle, pulley-push-restricted, pulley-push-chest, free-push-3]
+        case: [pulley-push, pulley-push-two, pulley-push-confirmed-return, pulley-push-equipment-lost, pulley-push-venue, pulley-push-foreign, pulley-push-local-press, pulley-push-missing-handle, pulley-push-restricted, pulley-push-chest, free-push-3, pulley-push-pain]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
