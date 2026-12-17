@@ -1,0 +1,77 @@
+name: GPT r265 — jointure Salle CH14/15 et CH17 (QA seulement)
+on:
+  push:
+    branches: [qa/gpt-r265-salle-ch17-junction]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Reconstituer uniquement les entrées exactes
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          UNION=70adad170422b9f73180eba3c708ed637c65d1c2
+          FORCE=1a1c96fbc5aad026ec23237b2c221aa6a94aa544
+          test "$(git rev-parse HEAD^)" = "$BASE" || git diff --exit-code "$BASE" HEAD -- demo2 animation-lab
+          git fetch --depth=1 --no-tags origin "$BASE" "$UNION" "$FORCE"
+          git show "$BASE:demo2/index.html" >/tmp/gpt-junction-stock.html
+          git worktree add --detach /tmp/gpt-junction-union "$UNION"
+          git worktree add --detach /tmp/gpt-junction-force "$FORCE"
+          (
+            cd /tmp/gpt-junction-union
+            bash ops/qa/ch14-ch15-salle-union-r265/build.sh
+            C=/tmp/ch15-release/index.html
+            test "$(git hash-object "$C")" = 8a521e0864c5cb374059547728985388b7d9091e
+            python3 ops/qa/ch14-ch15-salle-union-r265/back-only.py "$C"
+            python3 ops/qa/ch14-ch15-salle-union-r265/cable-only.py "$C"
+            test "$(git hash-object "$C")" = df603688867db8970bd4835ceefdc6e23a49c80c
+            echo "f1bca4b0bc4564052970eb97bb0fc5b9bdb066f5520a1dad4f80ebe93a30d69e  $C" | sha256sum -c
+          )
+          (
+            cd /tmp/gpt-junction-force
+            bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+            R=/tmp/ch17-compose-q/joint
+            python3 ops/qa/ch17-cycle-reviewed-plateau-r265/stage-plateau.py "$R/index.html"
+            python3 ops/qa/ch17-force-alternance-renewal-r265/force-return.py "$R/index.html"
+            python3 ops/qa/ch17-force-feedback/adapter.py "$R/stride-coach-force.js"
+            python3 ops/qa/ch17-force-prescription-contract/pathway.py "$R/index.html"
+            echo "c38c0df64d134f1eddd29cbe94308b1314ff06daf81ad44c2b0b7b933aae75ce  $R/index.html" | sha256sum -c
+            echo "cf91dc3dfa9a2dff823593b944a61f212a91494c60a807134c408941059204ac  $R/stride-coach-force.js" | sha256sum -c
+          )
+      - name: Comparaison indépendante sans résolution automatique
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          git merge-file --diff3 -L CH14-15 -L r265 -L CH17 -p /tmp/ch15-release/index.html /tmp/gpt-junction-stock.html /tmp/ch17-compose-q/joint/index.html >/tmp/gpt-junction.html
+          ret=$?
+          set -e
+          echo "GPT_JUNCTION_MERGE_EXIT=$ret"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, collections
+          lines=Path('/tmp/gpt-junction.html').read_text().splitlines()
+          n=0
+          for i,s in enumerate(lines):
+              if s.startswith('<<<<<<< CH14-15'):
+                  n+=1
+                  print('GPT_JUNCTION_CONFLICT',n,'line',i+1,flush=True)
+                  for k in range(max(0,i-2),min(i+12,len(lines))):
+                      print(lines[k][:450],flush=True)
+          print('GPT_JUNCTION_CONFLICTS',n,flush=True)
+          if n: raise SystemExit(1)
+          base=Path('/tmp/gpt-junction-stock.html').read_text()
+          final='\n'.join(lines)
+          before=collections.Counter(re.findall(r'(?m)^function (\w+)\(',base))
+          after=collections.Counter(re.findall(r'(?m)^function (\w+)\(',final))
+          duplicates={k:v for k,v in after.items() if v>max(1,before[k])}
+          print('GPT_JUNCTION_NEW_DUPLICATES',duplicates,flush=True)
+          assert not duplicates
+          PY
+          test "$ret" = 0
+          echo 'GPT_JUNCTION_STRUCTURAL_ONLY — semantic, live session and warm offline checks pending; no admission'
