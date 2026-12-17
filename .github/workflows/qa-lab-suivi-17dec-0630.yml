@@ -14,7 +14,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 1cdbcfe1191438c20316f5bab0fc91b97d24e8bb
+          ref: 0cec91379bca67353c583a6b62211985d55caf8a
           path: candidate
           fetch-depth: 5
           persist-credentials: false
@@ -25,7 +25,7 @@ jobs:
           import json,subprocess
           from pathlib import Path
           b='b4fd79ef2191c9304ab13336d4a409980a84f8b2'
-          c='1cdbcfe1191438c20316f5bab0fc91b97d24e8bb'
+          c='0cec91379bca67353c583a6b62211985d55caf8a'
           path='animation-lab/personalisation-partage/progress-v2.json'
           git=lambda *args:subprocess.check_output(['git',*args],text=True)
           coach='animation-lab/project-coach/progress.json'
@@ -131,7 +131,7 @@ jobs:
               assert(await root.getByRole('heading',{name:'Fonctions sportives prioritaires'}).isVisible());
              }
              if(count===19){
-              for(const [idx,marker] of [[5,'49945413030'],[6,'49945886804'],[8,'Lot complet bibliothèque'],[9,'49979757871'],[15,'49979757871']]){
+              for(const [idx,marker] of [[5,'49945413030'],[6,'49945886804'],[8,'Lot complet bibliothèque'],[9,'49979757871'],[15,'49983947280']]){
                const card=rows.filter({has:page.getByText(new RegExp('^'+idx+'\\. '))});
                assert.equal(await card.count(),1,'Chapitre '+idx);
                if(!await card.evaluate(e=>e.open))await card.locator('summary').click();
