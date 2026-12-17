@@ -1,0 +1,28 @@
+name: CH17 QA native Force feedback
+on:
+  push:
+    branches: ['qa/ch17-force-native-feedback-r265']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        weeks: [8, 12]
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          set -euo pipefail
+          npm install --prefix /tmp/ch17-force-pw playwright@1.53.0 --ignore-scripts
+          export NODE_PATH=/tmp/ch17-force-pw/node_modules
+          /tmp/ch17-force-pw/node_modules/.bin/playwright install chromium
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          root=/tmp/ch17-compose-q/joint
+          python3 ops/qa/ch17-cycle-reviewed-plateau-r265/stage-plateau.py "$root/index.html"
+          node ops/qa/ch17-force-feedback/native.cjs "$root" "${{ matrix.weeks }}" baseline pause
+          python3 ops/qa/ch17-force-feedback/adapter.py "$root/stride-coach-force.js"
+          QA_FORCE_ADAPTER=yes node ops/qa/ch17-force-feedback/native.cjs "$root" "${{ matrix.weeks }}" baseline pause
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$root/tests/$s.cjs"; done
