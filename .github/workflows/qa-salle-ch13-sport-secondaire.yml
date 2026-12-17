@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profiles: ['hike3 hike4 hike5', 'hike2 hike6 hike4-none hike5-legs', 'racket3 racket4 racket5 racket4-none', 'hike4-absent hike4-short hike4-zero hike5-primary']
+        profiles: ['hike3 hike4 hike5', 'hike2 hike6 hike4-none hike5-legs', 'racket3 racket4 racket5 racket4-none racket4-absent', 'hike4-absent hike4-short hike4-zero hike5-primary']
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
@@ -30,10 +30,15 @@ jobs:
           export STRIDE_CHROMIUM="$(command -v google-chrome)"
           for name in $PROFILES; do
             waves=2
-            case "$name" in hike4|racket3|racket4|racket5) waves=4;; esac
+            case "$name" in hike4|hike5-legs|racket3|racket4|racket5) waves=4;; esac
             for root in ../stock/demo2 demo2; do
               suffix=base; test "$root" != demo2 || suffix=candidate
               .venv/bin/python ops/qa/salle-ch13-sport-secondaire-r265/matrix.py "$root" "$name" "$waves" > "/tmp/$name-$suffix.jsonl"
             done
             python3 ops/qa/salle-ch13-sport-secondaire-r265/compare.py "/tmp/$name-base.jsonl" "/tmp/$name-candidate.jsonl" "$name" "$waves"
           done
+          if [[ "$PROFILES" == 'hike3 hike4 hike5' ]]; then
+            .venv/bin/python ops/qa/salle-ch13-sport-secondaire-r265/matrix.py ../stock/demo2 hike4 2 > /tmp/hike4-base-short.jsonl
+            STRIDE_CH13_NEXT_ROOT="$PWD/demo2" .venv/bin/python ops/qa/salle-ch13-sport-secondaire-r265/matrix.py ../stock/demo2 hike4 2 > /tmp/transition.jsonl
+            python3 ops/qa/salle-ch13-sport-secondaire-r265/compare.py /tmp/hike4-base-short.jsonl /tmp/transition.jsonl hike4-transition 2
+          fi

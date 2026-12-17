@@ -7,8 +7,9 @@ def load(path):
  return rows
 before,after=map(load,sys.argv[1:3])
 name=sys.argv[3]
-active={'hike4':'stepup','racket3':'pal','racket4':'pal','racket5':'pal'}
-desired=active.get(name)
+active={'hike4':'stepup','hike5-legs':'stepup','racket3':'pal','racket4':'pal','racket5':'pal'}
+desired=active.get(name) if not name.endswith('-transition') else None
+if name.endswith('-transition'):assert any(r.get('previousVersionKept') for r in after)
 matrix=[]
 def pick(rows,pred):return [r for r in rows if pred(r)]
 start=pick(before,lambda r:'draft' in r)

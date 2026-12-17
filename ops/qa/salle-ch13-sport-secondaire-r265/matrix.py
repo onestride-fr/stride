@@ -26,6 +26,7 @@ keys={
 "hike5-primary":("regular","sport",["strength"],5,[1,2,3,5,6],45,""),
 "hike5-legs":("regular","strength",["sport","legs"],5,[1,2,3,5,6],45,""),
 "racket4-none":("regular","glutes",["upper"],4,[1,2,4,6],45,""),
+"racket4-absent":("regular","glutes",["sport","upper"],4,[1,2,4,6],45,""),
 "racket4-phys":("advanced","glutes",["sport","upper"],4,[1,2,4,6],45,""),
 }
 level,focus,secondary,freq,days,lt,layout=keys[variant]
@@ -59,8 +60,9 @@ with sync_playwright() as p:
  }
  if(variant==='running-unconfirmed')d.strideGymConfirmed=false;
  if(variant.endsWith('-absent')){
-   gyms[gym].present=gyms[gym].present.filter(k=>!['stepup','eq_box'].includes(k));
-   gyms[gym].absent.push('stepup','eq_box');
+   const unavailable=variant.startsWith('racket')?['pal']:['stepup','eq_box'];
+   gyms[gym].present=gyms[gym].present.filter(k=>!unavailable.includes(k));
+   gyms[gym].absent.push(...unavailable);
  }
  if(variant==='dual3-no-leg'){
    const missing=['leg','ham','hip','abduct','kick','kbdead','stepup','legext','hack','belt','kbgoblet','lyingham','standingham','glutebridge','calf','seatedcalf','dbsquat'];
@@ -149,7 +151,7 @@ with sync_playwright() as p:
    root=Path(next_path).resolve()
    page.reload(wait_until='domcontentloaded')
    page.wait_for_function('!!d.program')
-   assert page.evaluate("sportTemplate.toString().includes('Two complementary strength exposures')")
+   assert page.evaluate("typeof strideSecondarySportSlot==='function'")
    assert prior==page.evaluate('JSON.stringify([d.program,d.history,d.active])')
    print(json.dumps({'previousVersionKept':True}),flush=True)
   day=i//freq*7+offsets[i%freq]
