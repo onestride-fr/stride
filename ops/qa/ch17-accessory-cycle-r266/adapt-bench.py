@@ -9,9 +9,13 @@ one("'strideResistanceExperience'", "'strideResistanceExperience'") if False els
 one(" show('home');save();programDialog();programSetup();",""" if(key==='hack')gyms[gym].present=gyms[gym].present.filter(k=>k!=='leg');
  show('home');save();programDialog();programSetup();""")
 one("==['reps_advisory']","==['reps_advisory']") if False else None
-s=s.replace("'reps_advisory'","'reps'")
 one("slot!=2 else min(high-1,low+1+int(local_index>=first_progress-2)+int(local_index>=first_progress+3))","slot<1 else min(high-1,low+int(local_index>=first_progress-3)+int(local_index>=first_progress+2)+int(local_index>=first_progress+5))")
 one("'easy' if slot==2 else 'normal'","'easy' if slot==1 else 'normal'")
+one("  dlg.evaluate('(x)=>x.close()')","""  optional=desired['details'].get(key,{}).get('cycleTarget',{}).get('action')=='reps_advisory'
+  if optional:
+   hint=dlg.locator('[data-stride-ch17-optional-anchor]')
+   assert hint.is_visible() and 'Rien n’est imposé' in hint.inner_text(),hint.all_inner_texts()
+  dlg.evaluate('(x)=>x.close()')""")
 start=s.index("  if positive and fatigue_at is None")
 end=s.index("  complete()",start)
 s=s[:start]+"""  if positive and not negatives_done:
@@ -35,8 +39,8 @@ s=s[:start]+"""  if positive and not negatives_done:
     const repeat=exclude((_,x)=>{for(const row of x.logs){if(row.k===k)row.reps=first.logs.find(z=>z.k===k&&z.setNumber===row.setNumber).reps}});
     return {positive,stopped,partial,bonus,doseChange,place,repeat,first:first.end,latest:latest.end,now};
    }''',key)
-   assert proof['positive']['action']=='reps' and all(proof[k]!='reps' for k in ('partial','bonus','doseChange','place','repeat')),proof
-   if proof['now']>proof['latest']+120000:assert proof['stopped']!='reps',proof
+   assert proof['positive']['action']=='reps_advisory' and all(proof[k]!='reps_advisory' for k in ('partial','bonus','doseChange','place','repeat')),proof
+   if proof['now']>proof['latest']+120000:assert proof['stopped']!='reps_advisory',proof
    print(json.dumps({'target_controls':proof,'key':key}),flush=True)
    negatives_done=True
 """+s[end:]
