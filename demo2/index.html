@@ -2704,11 +2704,11 @@ function goalCap(p,m){return Math.min(16,strideWeeklyTarget(p,m)+(p.focus==='mai
 function stridePrefersThreeSets(){return !strideJunior()&&(d.level==='regular'||d.level==='advanced'&&!strideAtHome());}
 // Extra series require recent, comparable records. A tolerated workout is
 // informative; partial or cross-venue logs are not permission to increase.
-function strideRecentAttemptDays(k,now,limit=2,{windowDays=28,station=null}={}){
+function strideRecentAttemptDays(k,now,limit=2,{windowDays=28,station=null,accept=null}={}){
  const days=new Map();
  for(const h of recordedSessions(true)){
   const at=h.end||h.start;
-  if(!Number.isFinite(at)||at>now||at<now-windowDays*86400000||(station&&h.gym!==station)||h.supplemental||h.once||h.isSharedWorkout)continue;
+  if(!Number.isFinite(at)||at>now||at<now-windowDays*86400000||(station&&h.gym!==station)||h.supplemental||h.once||h.isSharedWorkout||(accept&&!accept(h,k)))continue;
   const logs=h.logs.filter(z=>z?.k===k);
   const skipped=(Array.isArray(h.skipEvents)&&h.skipEvents.some(z=>z?.k===k))||(Array.isArray(h.skips)&&h.skips.includes(k));
   if(!logs.length&&!skipped)continue;
@@ -3091,6 +3091,13 @@ function strideTechniqueWasSubstituted(h,k){
     ['replacement','venue_adaptation','not_found','absent','still_occupied'].includes(z.reason)
   ));
 }
+// An exercise appended at the end has an originalPrescription entry but
+// no originalPlan membership. Do not equate bonus effort with Force familiarity.
+function strideForceTechniqueSource(h,k){
+ return Array.isArray(h?.originalPlan)&&h.originalPlan.includes(k)&&
+  !strideTechniqueWasSubstituted(h,k)&&h.originalPrescription?.[k]&&
+  (h.logs||[]).some(z=>z?.k===k);
+}
 function strideLiftTechniqueState(p,k,now,opts,perSide=false){
  if(opts.home||p.trial||p.onceKind||strideAtHome()||!(strideAge()>=18)||
     !['new','returning'].includes(d.strideResistanceExperience))return '';
@@ -3100,7 +3107,7 @@ function strideLiftTechniqueState(p,k,now,opts,perSide=false){
  const needsTechnique=sample=>checkTechnique({...sample,perSide});
  const station=exercisePresent(k)?gym:null;
  if(!opts.strength&&(!station||d.strideGymConfirmed!==true||!strideResistanceGuidanceSafe(k,now)))return '';
- const attempts=(opts.strength?(opts.futurePreview?[]:strideRecentAttemptDays(k,now)):strideRecentAttemptDays(k,now,Infinity,{windowDays:Infinity,station})).map(({h,logs,interrupted,hard})=>({
+ const attempts=(opts.strength?(opts.futurePreview?[]:strideRecentAttemptDays(k,now,2,{station,accept:strideForceTechniqueSource})):strideRecentAttemptDays(k,now,Infinity,{windowDays:Infinity,station})).map(({h,logs,interrupted,hard})=>({
   gym:h.gym,at:h.end||h.start,interrupted,hard,replaced:opts.strength?
    !!h.resumeEvents?.some(z=>z.fromGym!==z.toGym)||!!h.skipEvents?.some(z=>(z.k===k||z.replacement===k)&&['replacement','venue_adaptation'].includes(z.reason)):
    strideTechniqueWasSubstituted(h,k)||!Array.isArray(h.originalPlan)||!h.originalPlan.includes(k),
