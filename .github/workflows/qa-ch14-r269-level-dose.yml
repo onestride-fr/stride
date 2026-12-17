@@ -32,3 +32,9 @@ jobs:
         run: |
           python -m pip install playwright
           CHROME="$(command -v google-chrome)" python ops/qa/ch14-r269-level-dose/native.py "$RUNNER_TEMP/qa-ch14"
+      - name: Actual local Journal closures with no seeded performance
+        if: ${{ !cancelled() }}
+        run: |
+          git fetch --no-tags --depth=1 origin 06c8c46fb97f0e0f0af6e401839b5494a6414f18
+          git show 06c8c46fb97f0e0f0af6e401839b5494a6414f18:ops/qa/ux-parcours-programme-r267/fixture.py > ops/qa/ch14-r269-level-dose/fixture.py
+          CHROME="$(command -v google-chrome)" python ops/qa/ch14-r269-level-dose/closures.py "$RUNNER_TEMP/qa-ch14/candidate/demo2" 4 stock
