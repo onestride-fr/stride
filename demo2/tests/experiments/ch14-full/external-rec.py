@@ -64,7 +64,7 @@ try:
   out=[]
   for experience in ('new','familiar'):
    for freq in (2,3,4,5,6):
-    for effort in ('moderate','hard'):
+    for effort in ('neutral','moderate','hard','hard-light'):
      page.goto(origin,wait_until='domcontentloaded');date(page,20)
      page.evaluate(r"""([experience,freq])=>{
       localStorage.clear();const gym='Salle fictive',now=Date.now(),day=86400000;
@@ -82,17 +82,18 @@ try:
       document.querySelector('nav').style.visibility='';show('home');save();
      }""",[experience,freq])
      page.locator('nav button[onclick="show(\'journey\')"]').click()
-     page.get_by_role('button',name='Consulter le programme',exact=True).click()
-     page.locator('#programdialog[open]').get_by_role('button',name='Sport hors OneStride',exact=True).click()
-     dlg=page.locator('#activitydialog[open]')
-     dlg.locator('#exttype').select_option('cycling')
-     dlg.locator('#extminutes').fill('55')
-     dlg.locator('#exteffort').select_option(effort)
-     dlg.get_by_role('button',name='Enregistrer',exact=True).click()
-     assert page.evaluate("d.externalSports.length===1 && d.history.length===0")
-     assert page.evaluate("externalExposure(Date.now()).hard")==(effort=='hard')
-     dlg.get_by_role('button',name='Fermer',exact=True).click()
-     page.keyboard.press('Escape');page.locator('#programdialog[open]').wait_for(state='hidden')
+     if effort!='neutral':
+      page.get_by_role('button',name='Consulter le programme',exact=True).click()
+      page.locator('#programdialog[open]').get_by_role('button',name='Sport hors OneStride',exact=True).click()
+      dlg=page.locator('#activitydialog[open]')
+      dlg.locator('#exttype').select_option('cycling')
+      dlg.locator('#extminutes').fill('55')
+      dlg.locator('#exteffort').select_option('hard' if effort=='hard-light' else effort)
+      dlg.get_by_role('button',name='Enregistrer',exact=True).click()
+      assert page.evaluate("d.externalSports.length===1 && d.history.length===0")
+      assert page.evaluate("externalExposure(Date.now()).hard")==(effort in ('hard','hard-light'))
+      dlg.get_by_role('button',name='Fermer',exact=True).click()
+      page.keyboard.press('Escape');page.locator('#programdialog[open]').wait_for(state='hidden')
      before=page.evaluate("JSON.stringify([d.program,d.history])")
      page.locator('button[onclick="strideUpcomingSession()"]').click()
      preview=page.locator('#strideUpcomingSession[open]')
@@ -105,8 +106,9 @@ try:
      maintain=dlg.locator('[data-stride-ordinary-launch]')
      if maintain.count():
       assert 'activité sportive exigeante' in dlg.inner_text() and normal_preview
-      maintain.click()
-      selection='maintained'
+      short=dlg.locator('[data-stride-ordinary-short]')
+      if effort=='hard-light' and short.count():short.click();selection='light'
+      else:maintain.click();selection='maintained'
      else:selection='direct'
      page.wait_for_function('!!d.active')
      assert page.evaluate("!d.active.supplemental && d.active.plan.length && d.history.length===0")
@@ -114,7 +116,8 @@ try:
      result={'experience':experience,'frequency':freq,'effort':effort,'selection':selection,'normalPreview':bool(normal_preview),'plan':page.evaluate('d.active.plan'),'dose':page.evaluate('d.active.prescription')}
      out.append(result);print('SCENARIO',experience,freq,effort,selection,flush=True)
   assert any(r['selection']=='maintained' and r['effort']=='hard' for r in out),out
-  assert all(r['selection']=='direct' for r in out if r['effort']=='moderate'),out
+  assert all(r['selection']=='direct' for r in out if r['effort'] in ('neutral','moderate')),out
+  assert any(r['selection']=='light' and r['effort']=='hard-light' for r in out),out
   print('EXTERNAL_REC '+json.dumps(out,ensure_ascii=False),flush=True)
   ctx.close();b.close()
 finally:srv.shutdown()

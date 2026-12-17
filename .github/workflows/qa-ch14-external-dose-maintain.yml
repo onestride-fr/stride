@@ -1,7 +1,7 @@
 name: QA CH14 preserve inexperienced dose after REC choice
 on:
   push:
-    branches: [coach/qa-ch14-external-dose-maintain-r265]
+    branches: [coach/qa-ch14-external-dose-comparator-r265]
 permissions:
   contents: read
 jobs:
@@ -28,12 +28,12 @@ jobs:
           import json,sys
           read=lambda p: json.loads(next(l.split('EXTERNAL_REC ',1)[1] for l in open(p) if l.startswith('EXTERNAL_REC ')))
           a,b=map(read,sys.argv[1:])
-          assert len(a)==len(b)==20
+          assert len(a)==len(b)==40
           total=lambda x: sum(d['sets'] for d in x['dose'].values() if d['reps'])
           for x,y in zip(a,b):
             if x['experience']!='new' or x['effort']!='hard': assert x==y
             else:
-              normal=next(z for z in b if z['experience']=='new' and z['effort']=='moderate' and z['frequency']==y['frequency'])
+              normal=next(z for z in b if z['experience']=='new' and z['effort']=='neutral' and z['frequency']==y['frequency'])
               assert y['selection']=='maintained' and y['dose']['hip']['sets']<=normal['dose']['hip']['sets']
               assert total(y)<=total(normal),(y['frequency'],total(y),total(normal))
               print('Maintained',y['frequency'],'total',total(x),'to',total(y),'vs moderate',total(normal))
