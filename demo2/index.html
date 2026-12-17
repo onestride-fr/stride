@@ -727,8 +727,39 @@ function strideShortOnceGymPool(pool,q,mins,now){
  const explicit=original.filter(k=>confirmed(k)||strideShortOnceFloor.has(k));
  return explicit.length||picks.length?[...new Set([...picks,...explicit])]:original.filter(k=>!direct(k));
 }
+// Keep ordinary/long, locally-generated Salle sessions honest about equipment.
+function strideLongOnceGymFocus(q,mins){
+ return !!q&&!q.sharedPlan&&!q.noArm&&['back','chest','glutes','legs','shoulders'].includes(q.focus)&&
+  Number(mins)>=35&&!strideAtHome()&&!strideJunior()&&strideAge()>=18&&d.strideGymConfirmed===true&&
+  Object.hasOwn(gyms,gymName())&&!gyms[gymName()]?.archived;
+}
+function strideLongOnceGymKnown(k,q){
+ return strideOnceAllowed(k,q)&&safeAvailable(k)&&(exercisePresent(k)||strideShortOnceFloor.has(k));
+}
+function strideLongOnceGymPool(pool,q,mins,now,{extend=false}={}){
+ if(!strideLongOnceGymFocus(q,mins))return pool;
+ const known=pool.filter(k=>strideLongOnceGymKnown(k,q));
+ if(!extend||strideOnceEffort(q)!=='normal'||d.coachRestrictions?.length||d.movementRestrictions?.length||d.painExcluded?.length)return known;
+ const direct=k=>!isTimed(k)&&goalMuscles[q.focus].includes(muscleFor(k));
+ const family=k=>movementPatterns[k]||'';
+ const order=[...new Set([...known,...Object.keys(E)])].filter(k=>direct(k)&&family(k)&&strideLongOnceGymKnown(k,q));
+ const roles=new Map();
+ for(const k of order)if(!roles.has(family(k)))roles.set(family(k),k);
+ // Only make room for materially different work; do not reshuffle an
+ // already complementary template or manufacture extra series/minutes.
+ const have=new Set(known.filter(direct).map(family));
+ const missing=[...roles].filter(([role])=>!have.has(role)).map(([,k])=>k);
+ if(!missing.length)return known;
+ const established=known.filter(direct),used=new Set();
+ const useful=[...established,...missing].filter(k=>{const f=family(k);if(used.has(f))return false;used.add(f);return true;});
+ const overlap=known.filter(k=>!direct(k));
+ // Confirmed assisting work from the ordinary selection remains available
+ // after the objective. Repetitions, rest, per-muscle caps and budget remain
+ // under the original allocator. No private programme secondary is copied.
+ return [...new Set([...useful,...overlap])];
+}
 function strideShortOnceTargetNotice(q,mins,plan,now){
- if(!strideShortOnceGymFocus(q,mins)||readinessState(now).level==='stop'||
+ if((!strideShortOnceGymFocus(q,mins)&&!strideLongOnceGymFocus(q,mins))||readinessState(now).level==='stop'||
     !coachScreenAllows(d.coachScreen)||eventContext(d.program||{},now).stage==='event')return '';
  const groups=goalMuscles[q.focus],direct=k=>!isTimed(k)&&groups.includes(muscleFor(k));
  if(plan.some(k=>direct(k)&&(exercisePresent(k)||strideShortOnceFloor.has(k))))return '';
@@ -4575,7 +4606,10 @@ const pairedWeekTemplate=sportTemplate(p,p.completed,sessionTemplate(p,p.complet
 const template=pairedWeekTemplate.includes('hip')&&pairedWeekTemplate.includes('leg')&&stridePairedKneeFirst(p,kind,now,opts)?
  pairedWeekTemplate.map(k=>k==='hip'?'leg':k==='leg'?'hip':k):pairedWeekTemplate;
 let pool=resolveGymTemplate(template);
-if(p.onceKind&&strideOncePlanning)pool=strideShortOnceGymPool(pool,strideOncePlanning,mins,now);
+if(p.onceKind&&strideOncePlanning){
+ pool=strideShortOnceGymPool(pool,strideOncePlanning,mins,now);
+ pool=strideLongOnceGymPool(pool,strideOncePlanning,mins,now,{extend:!tired&&!chooseTraining&&factor===1&&ready.factor===1&&event.stage==='none'&&!ext.hard&&!ext.muscles.size&&!hardFatigue(now)});
+}
 if(intro&&mins<30){const at=p.completed%p.frequency,order=intro.slice(0,at+1).filter(k=>k!=='recovery').length-1;const choices=[['press','dbpress','barbench'],['row','lowrow','dbrow','lat'],['leg','hack','belt']][order];const first=choices?.find(k=>safeAvailable(k)&&exercisePresent(k));if(first)pool=[first,...pool.filter(k=>k!==first)];}
 const restrictedTemplate=!pool.length&&
  !!((d.coachRestrictions||[]).length||(d.movementRestrictions||[]).length||(d.painExcluded||[]).length||p.onceNoArm)&&
@@ -4598,7 +4632,8 @@ if(spot)reserve=Math.min(20,Math.floor(mins/4));
 let specificFinish=reserve&&kind==='combined'?coachCardio([],p,true,hikingSpecific):null;let warmup=specificFinish?coachCardio([specificFinish],p,false):spot?coachCardio([spot],p,false):aerobic;if(specificFinish&&['running','cycling','racket'].includes(sportType(p))&&exercisePresent(specificFinish)&&warmup&&!exercisePresent(warmup))warmup=null;
 if(warmup)add(warmup,1,0,'',Math.min(6,Math.max(3,Math.floor(mins*.1))),easy);else {let warmupMinutes=Math.min(5,Math.max(3,Math.floor(mins*.1)));remaining-=warmupMinutes;warnings.push('Avant le renforcement, prévois '+warmupMinutes+' min d’échauffement progressif sans douleur, incluses dans le budget de durée.');}
 const canComplement=mins>=70&&!strideUsesBalancedFive(p)&&!tired&&!chooseTraining&&factor===1&&!ext.hard&&!(strideProgramLayout(p)==='anchors'&&d.level==='beginner');
-const extraPool=canComplement?resolveGymTemplate(strideDurationComplements(kind)):[];
+const extraSource=canComplement?resolveGymTemplate(strideDurationComplements(kind)):[];
+const extraPool=p.onceKind&&strideOncePlanning?strideLongOnceGymPool(extraSource,strideOncePlanning,mins,now):extraSource;
 const qaColdVolume=!opts.forceCheck&&!opts.curlShadow&&!opts.chooseTraining&&factor===1&&!tired&&!ext.hard&&!protectRecent&&['fullA','fullB'].includes(kind)?strideQaColdFullBody(p,mins,now):'';
 const qaColdCeil=qaColdVolume?(kind==='fullA'?{press:2,row:2,leg:2,ham:2,curl:2,pal:2,calf:2}:{leg:2,shoulder:2,tri:2,pal:2,dead:2,hip:2}):null;
 const strideLowerOptions={strideOrdinaryVolume:ordinaryVolume?strideQaOrdinaryVolumeToken:null,qaColdCeil,counts,recent,factor,protectRecent,strength,chooseTraining,hikingSpecific,futurePreview:!!opts.futurePreview,eventNow:opts.eventNow,forceCheck:opts.forceCheck,forceDuration:mins,budget:remaining-reserve,maxExercises:factor<1?Math.max(1,Math.ceil(pool.length*factor)):pool.length,extraPool,optionalMax:mins>=105?3:2};
