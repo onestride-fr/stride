@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
-const path=require('node:path');
-const [mixed,joint]=process.argv.slice(2).map(p=>require(path.resolve(p)));
+const fs=require('node:fs'),vm=require('node:vm');
+const [mixed,joint]=process.argv.slice(2).map(p=>{const box={};vm.runInNewContext(fs.readFileSync(p,'utf8'),box);return box.forcePilot});
 const now=Date.UTC(2026,1,1,18), day=864e5, gym='Salle fictive', key='press';
 const program={id:'force-reviewed',started:now-70*day};
 const roles=['technique','force','technique','force'];
@@ -28,5 +28,5 @@ for(const [extra,expected] of [
  [{history:shifted},ref],
  [{now:now+18*day},ref],
  [{history:history.map(x=>({...x,logs:x.logs.map(y=>({...y,reps:y.reps-(x===history[3]?1:0)}))}))},{state:'maintain'}]
-])for(const edition of [mixed,joint])assert.deepEqual(edition.forceRoleAdvice({...args,...extra}),expected);
+])for(const edition of [mixed,joint])assert.deepEqual(JSON.parse(JSON.stringify(edition.forceRoleAdvice({...args,...extra}))),expected);
 console.log('Force : 5 cas positifs/négatifs identiques sur les modules exacts');
