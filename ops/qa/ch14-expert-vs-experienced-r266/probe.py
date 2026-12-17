@@ -31,7 +31,7 @@ def arm(page,url,case):
  if page.locator('#programdialog[open]').count():page.locator('#programdialog[open]').get_by_role('button',name='Retour',exact=True).click()
  page.clock.set_fixed_time(now)
  p=page.evaluate("""case=>{
- const p=d.program;p.completed=2*p.frequency;
+ const p=d.program;const progression=Array.from({length:p.total},(_,i)=>i).find(i=>cyclePhase(p,i).phase==='progress');p.completed=progression??2*p.frequency;
  const s=coachPrescription(75,p), key=s.plan.find(k=>s.details[k]?.sets===3&&s.details[k]?.reps==='6–8'&&strideStrengthPhaseAnchors.has(k));
  const typical=key?s.details[key]:null;
  if(!key||(case==='cold'||case==='hypertrophy')){save();return {key,phase:cyclePhase(p).phase,pref:d.level,stock:s.plan,dose:typical}}
