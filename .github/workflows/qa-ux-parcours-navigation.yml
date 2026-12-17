@@ -1,0 +1,33 @@
+name: QA native consultation navigation
+on:
+  push:
+    branches: [qa/ux-parcours-journal-back-r265]
+    paths: ['ops/qa/ux-nav/**','.github/workflows/qa-ux-parcours-navigation.yml']
+permissions:
+  contents: read
+jobs:
+  roundtrip:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [portrait, landscape]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          s=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          tmp=$(mktemp -d)
+          for id in stock candidate; do cp -a demo2 "$tmp/$id"; done
+          git show "$s:demo2/index.html" > "$tmp/stock/index.html"
+          for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$id"; done
+          q=ops/qa/ux-nav
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          .venv/bin/python "$q/native.py" "$tmp/stock" "$tmp/candidate"
+        env:
+          STRIDE_MODE: ${{ matrix.mode }}

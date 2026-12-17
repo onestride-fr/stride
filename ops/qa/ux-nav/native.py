@@ -1,0 +1,134 @@
+"""Native Chromium PWA. Both releases isolated on one loopback origin, with no real accounts."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from datetime import datetime,timezone
+import hashlib,threading,os,sys,socket,json,re
+stock,candidate=map(lambda x:Path(x).resolve(),sys.argv[1:3])
+version=stock; network_off=False; hits=[]; rejected=0
+def actual_cache(root):return re.search(r"const C='([^']+)'",(root/'sw.js').read_text())[1]
+OLD=actual_cache(stock);NEW=actual_cache(candidate)
+ASSET='stride-salle-daily-context.js?v=ch14-pwa-1'
+class Handler(SimpleHTTPRequestHandler):
+ def __init__(self,*a,**kw):super().__init__(*a,directory=str(version),**kw)
+ def log_message(self,*a):pass
+ def end_headers(self):
+  self.send_header('Cache-Control','no-store');super().end_headers()
+ def do_GET(self):
+  global rejected
+  if network_off:
+   rejected+=1;self.close_connection=True
+   try:self.connection.shutdown(socket.SHUT_RDWR)
+   except OSError:pass
+   return
+  hits.append([version.name,self.path]);super().do_GET()
+srv=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+threading.Thread(target=srv.serve_forever,daemon=True).start()
+origin=f'http://127.0.0.1:{srv.server_port}/'
+t0=datetime(2026,1,5,18,tzinfo=timezone.utc)
+def SHA(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def visit(page,expected):
+ page.goto(origin,wait_until='commit',timeout=35000)
+ page.wait_for_function("typeof strideUpcomingSession==='function' && !!document.querySelector('nav')",timeout=35000)
+ assert page.evaluate("typeof window.strideConsultationBack==='function'")==expected
+
+def worker(page,expected,previous=None):
+ page.evaluate("()=>{window.qaPriorController=navigator.serviceWorker.controller}")
+ page.evaluate("""async()=>{const r=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await r.update()}""")
+ page.wait_for_function("""async({expected,previous})=>{const k=await caches.keys();return !!navigator.serviceWorker.controller&&k.includes(expected)&&(!previous||!k.includes(previous)&&navigator.serviceWorker.controller!==window.qaPriorController);}""",arg={'expected':expected,'previous':previous})
+ assert page.evaluate("document.querySelector('meta[name=application-version]').content")== '1.0.212'
+def check_cache(page,name,root,asset=False):
+ async_hash="""async ({name,file})=>{const cache=await caches.open(name),r=await cache.match(file);if(!r)return null;const a=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());return Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join('');}"""
+ assert page.evaluate(async_hash,{'name':name,'file':'./index.html'})==SHA(root/'index.html')
+ if asset:assert page.evaluate(async_hash,{'name':name,'file':'./'+ASSET})==SHA(root/ASSET.split('?')[0])
+def switch_app(page,root,expected,previous):
+ global version
+ version=root
+ worker(page,expected,previous);visit(page,expected==NEW);check_cache(page,expected,root)
+def go_offline(ctx,page,expected):
+ global network_off
+ # Real test origin rejects all HTTP while Chromium network emulation is also offline.
+ network_off=True;c0=len(hits);ctx.set_offline(True);page.close()
+ page=ctx.new_page();page.set_default_timeout(15000);page.bring_to_front()
+ visit(page,expected==NEW)
+ assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+ assert page.evaluate("""async()=>{try{await fetch('./qa-unavailable',{method:'POST'});return false}catch{return true}}""")
+ assert len(hits)==c0,(hits[c0:],expected)
+ return page
+def reconnect(ctx,page):
+ global network_off
+ network_off=False;ctx.set_offline(False)
+ page.wait_for_function('navigator.onLine')
+
+def fixture(pg,mode):
+ pg.clock.set_fixed_time(datetime(2026,1,28,18,tzinfo=timezone.utc))
+ pg.evaluate(r"""mode=>{
+ const gym='Salle fictive A',now=Date.now(),p={id:'manual-proof-fictif',name:'Cycle fictif 8×3',focus:'glutes',secondary:['upper'],
+  weeks:8,frequency:3,total:24,completed:7,started:now-21*86400000,changes:[],sessions:[],gym};
+ d={name:'Fictif A',birthDate:'1984-07-01',gym,program:p,programHistory:[],health:[],photos:[],settings:{},focus:'glutes',secondary:['upper'],
+  history:[],readiness:[],active:null,lastDuration:60,preferredFrequency:3,strideGymConfirmed:true,strideGoalsConfirmed:true,level:'regular',
+  strideResistanceExperience:'familiar',coachScreen:'none'};
+ const work=(k,n,end,full)=>({id:'record-'+n,programId:p.id,sessionNumber:n,start:end-240000,end,gym,originalGym:gym,
+   originalPlan:[k],plan:[k],originalPrescription:{[k]:{sets:2,reps:'8–12',rest:90,minutes:6}},
+   prescription:{[k]:{sets:2,reps:'8–12',rest:90,minutes:6}},i:1,mins:60,targetMinutes:60,s:0,
+   closureKind:full?'finished':'interrupted',partial:!full,progressionAdvanced:true,
+   logs:Array.from({length:full?2:1},(_,i)=>({k,kg:12+i,reps:10,setNumber:i+1,date:end-500,gym,status:'complete',feel:'normal'})),
+   feedback:{difficulty:'normal',fatigue:'medium'},skips:[],skipEvents:[]});
+ d.history=[work('hip',6,now-3*86400000,false),work('hip',7,now-2*86400000,true)];
+ gyms={[gym]:{present:['bike','hip','row','press','lat','leg','ham','shoulder','eq_mat','eq_latbar'],absent:[]}};
+ profiles={current:'fixture',items:{fixture:{name:d.name,data:d},neighbor:{name:'Voisin fictif',data:{marker:'intact',history:[]}}}};
+ document.querySelector('nav').style.visibility='';show('home');save();
+ }""",mode)
+def open_program(pg):
+ existing=pg.locator('#programdialog[open]')
+ if existing.count():return existing
+ pg.locator('nav [data-route="home"]').click()
+ pg.locator('button[onclick="programDialog()"]').first.click()
+ return pg.locator('#programdialog[open]')
+def open_manual(pg):
+ dlg=open_program(pg)
+ dlg.get_by_role('button',name='Ajuster ou réévaluer mon programme').click()
+ dlg.get_by_role('button',name='Réglages manuels').click()
+ return dlg
+def state(pg):
+ return pg.evaluate("JSON.stringify([d.program,d.programHistory,d.history,d.active,profiles.items.neighbor,d.pendingGoalReview])")
+def shape(pg):
+ return pg.evaluate("()=>[d.program.weeks,d.program.frequency,d.program.completed,d.program.total]")
+
+def raw(pg):return pg.evaluate('localStorage.getItem(profileKey)')
+
+def button(pg,name):return pg.get_by_role('button',name=name,exact=True)
+def programme(pg):return pg.locator('#programdialog[open]')
+def entry(pg):return pg.locator('.sessiondetail')
+def back_app(pg):pg.locator('.sessionback').click()
+def native_read(pg,is_new):
+ baseline=raw(pg);before=state(pg)
+ pg.locator('nav [data-route="history"]').click()
+ group=pg.locator('.journalgroup').first
+ assert group.get_attribute('open') is not None
+ pg.locator('.sessiontile').last.click();entry(pg).wait_for()
+ back_app(pg)
+ assert group.count()
+ pg.locator('nav [data-route="home"]').click()
+ open_program(pg).get_by_role('button',name=re.compile('^S3')).click()
+ p=programme(pg);assert 'Semaine 3 / 8' in p.inner_text()
+ link=p.get_by_role('button',name='Voir le journal').last
+ link.click();entry(pg).wait_for();back_app(pg)
+ if not is_new:
+  assert programme(pg).count()==0 and pg.locator('.journalgroup').count()>0
+  print('STOCK: retour du détail mène au Journal générique et perd la semaine 3')
+ else:
+  assert 'Semaine 3 / 8' in programme(pg).inner_text()
+  programme(pg).get_by_role('button',name='Voir le journal').last.click()
+  entry(pg).wait_for();pg.go_back(wait_until='commit');programme(pg).wait_for()
+  assert 'Semaine 3 / 8' in programme(pg).inner_text()
+ assert raw(pg)==baseline and state(pg)==before
+try:
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch(executable_path=os.environ['STRIDE_CHROMIUM'],args=['--no-sandbox','--no-proxy-server','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
+  dims=(390,844) if os.environ['STRIDE_MODE']=='portrait' else (844,390)
+  ctx=browser.new_context(timezone_id='Europe/Paris',viewport={'width':dims[0],'height':dims[1]})
+  pg=ctx.new_page();pg.set_default_timeout(10000);visit(pg,False);fixture(pg,'qa')
+  native_read(pg,False)
+  browser.close()
+finally:srv.shutdown()
