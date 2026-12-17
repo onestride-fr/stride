@@ -1,0 +1,107 @@
+name: Coach 17 · expliquer la séance courte sans imposer · QA
+on:
+  push:
+    branches: [qa/ch17-adaptive-cycle-final-r265]
+    paths:
+      - '.github/workflows/qa-ch17-recovery-preview-r265.yml'
+      - 'ops/qa/ch17-adaptive-cycle-r265/recovery-preview.py'
+      - 'ops/qa/ch17-adaptive-cycle-r265/preview-native.py'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {weeks: 8, focus: chest, level: regular, mode: light}
+          - {weeks: 12, focus: glutes, level: advanced, mode: ordinary}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          bash ops/qa/ch17-adaptive-cycle-r265/stage.sh | tee /tmp/ch17-hashes.txt
+          mkdir /tmp/ch17-unified/copy
+          cp -a /tmp/ch17-unified/final/demo2 /tmp/ch17-unified/copy/
+          python3 ops/qa/ch17-adaptive-cycle-r265/recovery-preview.py /tmp/ch17-unified/copy/demo2/index.html
+          sha256sum /tmp/ch17-unified/copy/demo2/index.html
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "/tmp/ch17-unified/copy/demo2/tests/$s.cjs"; done
+          python3 -m venv /tmp/ch17-pw
+          /tmp/ch17-pw/bin/pip -q install playwright==1.51.0
+      - env:
+          WEEKS: ${{ matrix.weeks }}
+          FOCUS: ${{ matrix.focus }}
+          LEVEL: ${{ matrix.level }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          bench=ops/qa/ch17-adaptive-cycle-r265/preview-native.py
+          /tmp/ch17-pw/bin/python -u "$bench" /tmp/ch17-unified/final/demo2 "$WEEKS" "$MODE" "$FOCUS" "$LEVEL" | tee /tmp/ch17-display-before.jsonl
+          /tmp/ch17-pw/bin/python -u "$bench" /tmp/ch17-unified/copy/demo2 "$WEEKS" "$MODE" "$FOCUS" "$LEVEL" --copy | tee /tmp/ch17-display-after.jsonl
+          python3 - <<'PY'
+          import json,os
+          def read(name):return [json.loads(l) for l in open('/tmp/ch17-display-'+name+'.jsonl') if l.startswith('{')]
+          a,b=map(read,('before','after'))
+          assert len(a)==len(b)==int(os.environ['WEEKS'])*3+1
+          assert a[-1]==b[-1]
+          records=list(zip(a[:-1],b[:-1]))
+          for x,y in records:
+            assert {k:v for k,v in x.items() if k not in ('note','comparison')}=={k:v for k,v in y.items() if k not in ('note','comparison')},(x,y)
+          before_notes=sum(bool(x['note']) for x,y in records)
+          changed_notes=sum(x['note']!=y['note'] for x,y in records)
+          comparison=sum(bool(y['comparison']) and not x['comparison'] for x,y in records)
+          assert before_notes==changed_notes>0 and comparison>0
+          light_records=sum(bool(y['journalScreen']) and y['mode'] in ('short','light-button') for x,y in records)
+          if os.environ['MODE']=='light':assert light_records>=1
+          print(json.dumps(dict(profile=a[-1]['profile'],mode=a[-1]['mode'],closuresPerArm=len(records),updatedNotes=changed_notes,comparedChoices=comparison,actualLightJournalScreensPreserved=light_records,otherPlansAndJournalUnchanged=True)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-preview-${{ matrix.weeks }}
+          path: /tmp/ch17-display-*.jsonl
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          bash ops/qa/ch17-adaptive-cycle-r265/stage.sh | tee /tmp/ch17-hashes.txt
+          final=/tmp/ch17-unified/final/demo2
+          python3 ops/qa/ch17-adaptive-cycle-r265/recovery-preview.py "$final/index.html"
+          python3 - "$final" <<'PY'
+          from pathlib import Path
+          import re,sys
+          root=Path(sys.argv[1])
+          for file in ('index.html','sw.js'):
+              p=root/file
+              b=p.read_bytes()
+              assert b.count(b'./stride-coach-force.js?v=3')==1
+              b=b.replace(b'./stride-coach-force.js?v=3',b'./stride-coach-force.js?v=4')
+              if file=='sw.js':
+                  b,n=re.subn(rb"const C='[^']+'",b"const C='coach-demo2-qa-ch17-recovery-preview-r265'",b,count=1)
+                  assert n==1
+              p.write_bytes(b)
+          PY
+          sha256sum "$final"/{index.html,stride-coach-force.js,sw.js} | tee /tmp/ch17-copy-pwa-hashes.txt
+          python3 -m venv /tmp/ch17-pw
+          /tmp/ch17-pw/bin/pip -q install playwright==1.51.0
+      - run: |
+          set -euo pipefail
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          /tmp/ch17-pw/bin/python -u /tmp/ch17-rollback.py /tmp/ch17-unified/stock/demo2 /tmp/ch17-unified/final/demo2 | tee /tmp/ch17-copy-pwa.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-preview-pwa
+          path: |
+            /tmp/ch17-copy-pwa-hashes.txt
+            /tmp/ch17-copy-pwa.log
