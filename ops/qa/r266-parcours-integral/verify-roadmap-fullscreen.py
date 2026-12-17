@@ -42,6 +42,9 @@ with sync_playwright() as pw:
    expect(dlg.locator('progress')).to_have_attribute('max','24')
    expect(dlg.locator('progress')).to_have_attribute('value','7')
    expect(dlg.get_by_role('button',name='Détails du programme et calendrier')).to_have_count(0)
+   if h>=760:
+    expect(dlg.get_by_role('heading',name='Les phases du cycle')).to_be_visible()
+    expect(dlg.locator('.os-rm-now')).to_contain_text('Consolidation du volume')
    print('overview',w,h,theme,assert_fit(dlg),flush=True);p.screenshot(path=f'programme-{theme}-{w}-overview.png')
    dlg.get_by_role('button',name='Plan détaillé').tap()
    expect(dlg.locator('.os-rm-detail')).to_be_visible()
@@ -104,9 +107,7 @@ with sync_playwright() as pw:
   for theme in ['green','purple']:
    ctx=br.new_context(viewport={'width':w,'height':h},timezone_id='UTC',has_touch=True,is_mobile=True)
    p=ctx.new_page();p.set_default_timeout(12000)
-   p.route(re.compile('^'+re.escape(origin)+'
-print('Mon programme : 8 overview and details combinations, optional/active/empty sentinels, no writes from navigation',flush=True)
-),lambda route:route.fulfill(path=str(root/'roadmap-layout-before.html'),content_type='text/html'))
+   p.route(origin,lambda route:route.fulfill(path=str(root/'roadmap-layout-before.html'),content_type='text/html'))
    prep(p);seed(p,theme,'long' if w==320 else 'ordinary')
    dlg=enter(p)
    expect(dlg.get_by_role('button',name='Vue d’ensemble')).to_be_visible()
