@@ -1,0 +1,58 @@
+name: QA shared Programme / Parcours / Journal admission
+on:
+  push:
+    branches: [qa/ux-common-admission-r265]
+    paths: ['ops/qa/ux-common-admission/**','.github/workflows/qa-ux-common-admission.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - { case: common-portrait, mode: portrait, cold: '', manual: '1', reload: '1' }
+        - { case: common-landscape, mode: landscape, cold: '', manual: '1', reload: '0' }
+        - { case: cold-stock-touch-portrait, mode: portrait, cold: stock, manual: '0', reload: '0' }
+        - { case: cold-candidate-touch-portrait, mode: portrait, cold: candidate, manual: '0', reload: '0' }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          s=aa755d1f867e1552e5397082cbdd9b6f91a4ae11
+          u=d17971a916d0b84de111e87000e4dec0b71974ef
+          m=941b1d0d80b39073c14e6e2f791c118b88b8219b
+          tmp=$(mktemp -d)
+          q=ops/qa/ux-common-admission
+          for id in stock candidate; do cp -a demo2 "$tmp/$id"; done
+          git show "$s:demo2/index.html" > "$tmp/stock/index.html"
+          INPUT_SHA="$(cat "$q/candidate.sha" 2>/dev/null || true)"
+          if [ -n "$INPUT_SHA" ]; then
+            [[ "$INPUT_SHA" =~ ^[0-9a-f]{40}$ ]]
+            git show "$INPUT_SHA:demo2/index.html" > "$tmp/candidate/index.html"
+            printf 'Source under review: %s\n' "$INPUT_SHA"
+          elif [ "$STRIDE_REQUIRE_MANUAL" = 1 ]; then
+            git show "$m:demo2/index.html" > "$tmp/manual.html"
+            python3 "$q/project.py" "$tmp/manual.html" "$tmp/candidate/index.html"
+            echo '5f88dd5844c777bed069bbc6fb2865e5256e67d42ebeca6968e87704a45aabc9  '"$tmp/candidate/index.html" | sha256sum -c
+          else
+            git show "$u:demo2/index.html" > "$tmp/candidate/index.html"
+            echo 'b6e646a8a61309a1300483f9fdc91a8bc4da616c6a1ab500684310325f6474d4  '"$tmp/candidate/index.html" | sha256sum -c
+          fi
+          sha256sum "$tmp/"{stock,candidate}/index.html
+          for id in stock candidate; do python3 ops/build-stride-demo-catalogue.py "$tmp/$id"; done
+          python3 "$q/cache.py" "$tmp/candidate"
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.51.0
+          .venv/bin/python "$q/native.py" "$tmp/stock" "$tmp/candidate"
+        env:
+          STRIDE_MODE: ${{ matrix.mode }}
+          STRIDE_COLD: ${{ matrix.cold }}
+          STRIDE_REQUIRE_MANUAL: ${{ matrix.manual }}
+          STRIDE_RELOAD: ${{ matrix.reload }}
