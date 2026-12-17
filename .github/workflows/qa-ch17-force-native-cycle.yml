@@ -1,0 +1,32 @@
+name: CH17 QA complete Force cycle
+on:
+  push:
+    branches: ['qa/ch17-force-native-cycle-r265']
+    paths: ['ops/qa/ch17-force-native-cycle/native.py','.github/workflows/qa-ch17-force-native-cycle.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [control, adapter]
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          set -euo pipefail
+          python3 -m venv /tmp/ch17-native-cycle
+          /tmp/ch17-native-cycle/bin/pip install playwright==1.53.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          bash ops/qa/ch17-composed-recomp-interruption-r265/stage.sh
+          root=/tmp/ch17-compose-q/joint
+          python3 ops/qa/ch17-cycle-reviewed-plateau-r265/stage-plateau.py "$root/index.html"
+          python3 ops/qa/ch17-force-alternance-renewal-r265/force-return.py "$root/index.html"
+          if [ "${{ matrix.trial }}" = adapter ]; then
+            python3 ops/qa/ch17-force-feedback/adapter.py "$root/stride-coach-force.js"
+          fi
+          sha256sum "$root"/{index.html,stride-coach-force.js,sw.js}
+          /tmp/ch17-native-cycle/bin/python -u ops/qa/ch17-force-native-cycle/native.py "$root" 8 "${{ matrix.trial }}"
+          for s in coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do node "$root/tests/$s.cjs"; done
