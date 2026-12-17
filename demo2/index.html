@@ -4433,17 +4433,26 @@ function strideCycleSessionStrategy(phase,anchors,earned){
 // A forecast is not a recorded attempt. Only two safely completed, comparable
 // doses can show that the same proposed step has twice remained unattained.
 // This changes which suggestion is shown, never the programmed dose.
-function strideCycleRepeatedTargetUnmet(k,dose,p,now,gym){
+function strideCycleRepeatedTargetUnmet(k,dose,p,now,gym,includeConsolidation=false){
  const expected=dose.cycleTarget;
  if(expected?.action!=='reps')return false;
  const attempts=strideRecentAttemptDays(k,now);
+ let priorReps;
  return attempts.length===2&&attempts.every(attempt=>{
   const prior=attempt.h.originalPrescription?.[k]?.cycleTarget;
   const rows=strideCycleSample(attempt,k,dose,gym,p,false,false);
   const completed=rows?.[expected.slot-1];
-  return prior?.action==='reps'&&prior.slot===expected.slot&&
-   prior.target===expected.target&&prior.kg===expected.kg&&
-   !!completed&&completed.kg===expected.kg&&completed.reps<expected.target;
+  const comparableOffer=prior?.action==='reps'||includeConsolidation&&prior?.action==='hold'&&prior.reason==='cycle_repeated_unmet';
+  if(!comparableOffer||prior.slot!==expected.slot||prior.target!==expected.target||prior.kg!==expected.kg||
+    !completed||completed.kg!==expected.kg||completed.reps>=expected.target)return false;
+  if(!includeConsolidation)return true;
+  if(completed.reps!==expected.target-1||completed.feel!=='easy')return false;
+  // A gain on another series is still progress, even when the target slot
+  // has not moved. Compare the entire ordered series of repetitions.
+  const signature=rows.map(z=>z.reps).join('/');
+  if(priorReps!==undefined&&priorReps!==signature)return false;
+  priorReps=signature;
+  return true;
  });
 }
 function strideCycleOfferOrder(anchors,missed){
@@ -4461,11 +4470,17 @@ function strideCycleOfferOrder(anchors,missed){
 function strideApplyCycleStrategy(plan,details,p,phase,now){
  const anchors=plan.filter(k=>details[k]?.cycleTarget).map(k=>({k,action:details[k].cycleTarget.action}));
  const gym=gymName(), order=strideCycleOfferOrder(anchors,k=>strideCycleRepeatedTargetUnmet(k,details[k],p,now,gym));
- const strategy=strideCycleSessionStrategy(phase,order,k=>strideCycleEarnedTarget(k,details[k],p,now,gym));
+ // A suggestion stored with a completed set does not establish that the athlete
+ // intended to attempt it. Keep a neutral reference while the comparable outcome
+ // is unchanged; a new repetition, load or context breaks the exact signature.
+ const consolidate=new Set(anchors.filter(({k,action})=>action==='reps'&&
+  strideCycleRepeatedTargetUnmet(k,details[k],p,now,gym,true)).map(({k})=>k));
+ const strategy=strideCycleSessionStrategy(phase,order.filter(({k})=>!consolidate.has(k)),k=>strideCycleEarnedTarget(k,details[k],p,now,gym));
  for(const {k,action} of anchors){
-  if(['load','reps'].includes(action)&&!strategy.selected.has(k))
+  if(consolidate.has(k))details[k].cycleTarget={...details[k].cycleTarget,action:'hold',reason:'cycle_repeated_unmet'};
+  else if(['load','reps'].includes(action)&&!strategy.selected.has(k))
    details[k].cycleTarget={action:'hold',reason:strategy.restoring?'cycle_recovery':'cycle_consolidate'};
-  details[k].cycleIntent=strategy.restoring?'Récupération ciblée':({base:'Repères de départ',build:'Construction sur un repère',progress:strategy.selected.size>1?'Progression sur deux repères':'Progression ciblée',review:'Consolidation du cycle'})[phase];
+  details[k].cycleIntent=strategy.restoring?'Récupération ciblée':!strategy.selected.size&&consolidate.size?'Consolidation du repère':({base:'Repères de départ',build:'Construction sur un repère',progress:strategy.selected.size>1?'Progression sur deux repères':'Progression ciblée',review:'Consolidation du cycle'})[phase];
  }
 }
 function strideCycleTargetText(step){
@@ -4475,6 +4490,7 @@ function strideCycleTargetText(step){
  if(step.reason==='recover')return 'Difficulté ou récupération signalée : garde une marge et allège si nécessaire.';
  if(step.reason==='hold_external')return 'Une activité récente a sollicité cette zone. Garde une marge sur ce mouvement.';
  if(step.reason==='return_to_anchor')return 'Après cette interruption, retrouve un repère confortable sur le même poste.';
+ if(step.reason==='cycle_repeated_unmet')return 'Conserve ta plage et ta charge si elles restent confortables. Aucun nouveau palier n’est proposé sur ce repère aujourd’hui.';
  if(step.reason==='cycle_consolidate')return 'Conserve la plage et la charge sur ce mouvement. Cette séance concentre la progression sur un autre repère.';
  if(step.reason==='cycle_recovery')return 'Conserve tes repères. Cette séance privilégie la récupération après deux passages difficiles.';
  if(step.reason==='phase')return 'Prends ou consolide ton repère dans la plage prévue.';
