@@ -17,10 +17,10 @@ jobs:
           mkdir -p "$A" "$C"
           git archive HEAD demo2 | tar -x -C "$A"
           cp -a "$A/demo2" "$C/demo2"
-          for commit in 571c4e32b571bc6ec23b02a988a1cb6b89f40fc1 cb42b1218bb2e7d38639a04516f1521529276f92 00454791dd61a8a0264a82a685bfc7b771a8e400 9bd4dff3cca5487d187a9e619a0f6168c973ee14 2f89e6437b7173f734406e58d231a0a04787f694; do git fetch --no-tags --depth=1 origin "$commit"; done
+          for commit in 571c4e32b571bc6ec23b02a988a1cb6b89f40fc1 cb42b1218bb2e7d38639a04516f1521529276f92 8148969d0f2445a190ef85a183dccbfb85c279c0 9bd4dff3cca5487d187a9e619a0f6168c973ee14 2f89e6437b7173f734406e58d231a0a04787f694; do git fetch --no-tags --depth=1 origin "$commit"; done
           git show 571c4e32b571bc6ec23b02a988a1cb6b89f40fc1:demo2/index.html > "$P/agenda.html"
           git show cb42b1218bb2e7d38639a04516f1521529276f92:demo2/index.html > "$P/footer.html"
-          git archive 00454791dd61a8a0264a82a685bfc7b771a8e400 ops/qa/r269-parcours-session-page | tar -x -C "$RUNNER_TEMP"
+          git archive 8148969d0f2445a190ef85a183dccbfb85c279c0 ops/qa/r269-parcours-session-page | tar -x -C "$RUNNER_TEMP"
           git archive 9bd4dff3cca5487d187a9e619a0f6168c973ee14 ops/qa/agenda-r269 | tar -x -C "$RUNNER_TEMP"
           git archive 2f89e6437b7173f734406e58d231a0a04787f694 ops/qa/r268-parcours-fiche-preflight | tar -x -C "$RUNNER_TEMP"
           git show cb42b1218bb2e7d38639a04516f1521529276f92:ops/qa/r269-roadmap-adjust-footer/browser.py > "$P/footer.py"
@@ -55,6 +55,9 @@ jobs:
           python footer.py "$C/demo2" "$A/demo2"
           cp "$RUNNER_TEMP/ops/qa/agenda-r269/agenda.py" .
           python agenda.py "$C/demo2" 4 matrix
+          cd "$RUNNER_TEMP/ops/qa/r269-parcours-session-page"
+          python native.py "$C/demo2"
+          cd "$P"
           git fetch --no-tags --depth=1 origin b359654b227b53c1f68f7483841fa1398ce8b26d
           git show b359654b227b53c1f68f7483841fa1398ce8b26d:ops/qa/r268-parcours-fiche-preflight/sharing.py > sharing.py
           python sharing.py "$C/demo2" 4 r269
