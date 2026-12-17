@@ -33,6 +33,13 @@ try:
    for char,(_,status,sprite,w_img,h_img,opp,floor,seq) in files.items():
     p.goto(uri+'/animation-lab/?atelier=images',wait_until='domcontentloaded')
     expect(p.locator('#lab-tab-images')).to_have_attribute('aria-selected','true')
+    ver='1.92.330' if candidate else '1.92.329'
+    expect(p.locator('meta[name=application-version]')).to_have_attribute('content',ver)
+    expect(p.locator('#labVersion')).to_have_text('Lab V'+ver)
+    expected_suffix='1.92.330-baltan-stepup-side-r3' if candidate else '1.92.329-pyrr-stepup-r2'
+    resources=p.evaluate("performance.getEntriesByType('resource').map(e=>e.name)")
+    assert uri+'/animation-lab/lab-shell.js?v='+expected_suffix in resources,resources
+    assert uri+'/animation-lab/exercise-images/review.js?v='+expected_suffix in resources,resources
     p.get_by_role('button',name='Choisir',exact=True).click()
     p.locator('[data-pick=avatar]').select_option(char)
     p.locator('[data-pick=move]').select_option('stepup')

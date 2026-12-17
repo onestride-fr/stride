@@ -1,0 +1,33 @@
+name: QA Baltan exact versioned Lab candidate
+on:
+  push:
+    branches: [qa/lab-baltan-stepup-side-r3-admission]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        include:
+          - revision: stock
+            checkout: 2c75cbc93bd39088f0ba8bb6f61fb7e6686e8af8
+            r3: '0'
+          - revision: candidate
+            checkout: 974212e98c7ca998e138a0db345094d6a4d93995
+            r3: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.checkout }}
+          path: tested
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0
+      - run: mkdir -p tested/qa-lab/baltan-stepup-side-r3 && cp qa-lab/baltan-stepup-side-r3/check.py tested/qa-lab/baltan-stepup-side-r3/check.py
+      - run: python tested/qa-lab/baltan-stepup-side-r3/check.py
+        env:
+          BALTAN_R3: ${{ matrix.r3 }}
