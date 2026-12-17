@@ -103,10 +103,10 @@ jobs:
               return {version:document.querySelector('meta[name=application-version]')?.content,fields:[...dlg.querySelectorAll('textarea,input,select')].map(x=>x.id||x.name||x.dataset.strideWeekAt||'(sans id)'),
                sections:[...dlg.querySelectorAll('h3')].map(x=>x.textContent),pilot:!!dlg.querySelector('[data-stride-pilot-switch]'),
                deep:typeof stridePreviewDeepWeek==='function',choixPonctuel:typeof strideOnceDialog==='function',
-               sharing:[...document.scripts].some(x=>x.src.includes('local-sharing'))||document.documentElement.innerHTML.includes('strideShareOnce'),
+               sharingEntry:typeof strideSharedJournalKind==='function'&&typeof strideSharedHomeSet==='function',
                preview:!!dlg.querySelector('[data-stride-week-example]'),autonomy:typeof window.StrideCreations!=='undefined'};
              });
-             assert.equal(outputs[kind].choixPonctuel,true);
+             assert.equal(outputs[kind].choixPonctuel,true);assert.equal(outputs[kind].sharingEntry,true);
              assert(outputs[kind].fields.includes('focus'));await ctx.close();
             }
             assert.equal(outputs.demo.version,'1.0.212');assert.equal(outputs.official.version,'1.2.24');
@@ -139,6 +139,7 @@ jobs:
             assert.equal(await bytes(),snap);
             await p.keyboard.press('Escape');await p.reload();
             assert.equal(await bytes(),snap);
+            await p.addScriptTag({path:path.resolve('prototype.js')});
             await p.evaluate(()=>{
              const p=createProgram(5,3);p.completed=1;d.history=[{programId:p.id,ts:1000,logs:[],done:true}];save();show('home');
             });
