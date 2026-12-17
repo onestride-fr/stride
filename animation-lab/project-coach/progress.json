@@ -237,8 +237,8 @@
       "tests": "Branche `coach/advanced-techniques-cloud-ch16`, commit `121894ca` : 27 parcours Chromium rapportés depuis les écrans de création, dont les six techniques dans les quatre contextes Salle/Maison, programme/ponctuel. Deux remplacements et un témoin sans biset. Dossier et traces vérifiés sur GitHub, revue indépendante en attente.",
       "next": "Rejouer les tests en revue indépendante. Éprouver le changement réel de service worker, les sauvegardes venant d’un ancien lecteur et la reprise sur téléphone.",
       "owner": "Codex 1 · Techniques avancées",
-      "inProgress": "Codex 1 Cloud : candidat livré sur GitHub. Lot mise à jour PWA, deux onglets et retour arrière interrompu par la limite d’usage.",
-      "validation": "Estimation 84 % inchangée. Codex 1 Cloud, candidat 121894ca : correction de sauvegarde et 27 parcours Chromium livrés sur GitHub. Pas de validation GPT du nouveau candidat, pas d’activation publique.",
+      "inProgress": "Codex 1 Cloud : le candidat de techniques avancées reste sur branche et ne sera pas activé tant qu’un ancien onglet peut écraser des données. Prototype isolé de transition en cours, sans changement du lecteur commun.",
+      "validation": "Estimation 84 % inchangée. Codex 1 Cloud, candidat 121894ca : correction de sauvegarde et 27 parcours Chromium livrés sur GitHub. Pas de validation GPT du nouveau candidat, pas d’activation publique. Dossier aa6dc3ba : 24 changements réels de service worker en Chromium. Sur des profils fictifs, un ancien onglet peut effacer une série ou la clôture du Journal, ou rétablir une série après un redémarrage. Pas de test sur téléphone réel. Aucune intégration.",
       "demoStatus": "Non activé.",
       "officialStatus": "Non activé.",
       "blocker": "L’ancien lecteur peut encore effacer les indices s’il réécrit la sauvegarde. Aller-retour PWA réel et stratégie de transition à valider avant activation. Téléphone physique et synchronisation réelle non testés."
