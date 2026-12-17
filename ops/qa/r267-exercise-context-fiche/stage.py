@@ -16,10 +16,9 @@ anchor='function strideExerciseInfo(k,trigger=document.activeElement){'
 once(anchor,(folder/'context.js').read_text()+'\n'+anchor)
 anchor='/* Consultation only: real artwork between the two existing zone buttons. The player is not styled here. */'
 once(anchor,(folder/'context.css').read_text()+'\n'+anchor)
-anchor="""+'<div class="stride-consult-layout">"""
-# The context appears below the title; the gallery and the guide remain the same nodes.
-old="""+'</small></div></div><div class="stride-consult-layout"><div class="stride-info-media">'+art(k)"""
-new="""+'</small></div></div>'+strideConsultContextMarkup(trigger)+'<div class="stride-consult-layout"><div class="stride-info-media">'+art(k)"""
+# Put contextual data beside the gallery in landscape, above the unmodified guide content.
+old="""+art(k)+'</div>'+(instructions?'<div class="stride-consult-guide" aria-label="Consignes de l’exercice"'+(steps.length>1?' data-step-picker':'')+'>'+instructions+'</div>':'')+'</div>';"""
+new="""+art(k)+'</div><div class="stride-consult-details">'+strideConsultContextMarkup(trigger)+(instructions?'<div class="stride-consult-guide" aria-label="Consignes de l’exercice"'+(steps.length>1?' data-step-picker':'')+'>'+instructions+'</div>':'')+'</div></div>';"""
 once(old,new)
 old="stridePreviewExercise(k,strideRouteDose(k,spec))+"
 new="stridePreviewExercise(k,strideRouteDose(k,spec),'',strideConsultPlannedAttrs(k,spec,strideRouteDose(k,spec)))+"

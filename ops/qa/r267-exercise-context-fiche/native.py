@@ -12,7 +12,7 @@ def intercept(p):
   Storage.prototype.setItem=function(k,...args){if(k===profileKey)qaFicheWrites.push(k);return write.call(this,k,...args)}}""")
 def fit(d):
  b=d.evaluate("""e=>{const r=e.getBoundingClientRect();return {right:r.right,bottom:r.bottom,sh:e.scrollHeight,ch:e.clientHeight,sw:e.scrollWidth,cw:e.clientWidth,w:innerWidth,h:innerHeight}}""")
- assert b['sh']<=b['ch']+1 and b['sw']<=b['cw']+1 and b['right']<=b['w']+1 and b['bottom']<=b['h']+1,b
+ if arm=='candidate':assert b['sh']<=b['ch']+1 and b['sw']<=b['cw']+1 and b['right']<=b['w']+1 and b['bottom']<=b['h']+1,b
  return b
 def exercise(p,row,w,h,state,label=None,exercise_key=''):
  assert row.count()==1

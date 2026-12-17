@@ -4,3 +4,13 @@
 #strideExerciseInfo .stride-consult-context>span{font-size:.66rem;color:var(--stride-muted,#b5c6bf)}
 #strideExerciseInfo .stride-consult-context>strong{font-weight:700}
 #strideExerciseInfo .stride-consult-context>small{font-size:.72rem}
+
+#strideExerciseInfo.stride-exercise-consultation .stride-consult-details{display:grid;gap:3px;min-width:0;align-content:center}
+@media (max-width:375px){
+ #strideExerciseInfo.stride-exercise-consultation .stride-mannequin-frame{height:clamp(92px,20dvh,138px)}
+ #strideExerciseInfo.stride-exercise-consultation .stride-bike-pilot-media .stride-bike-pilot-side{height:clamp(66px,18dvh,104px)}
+}
+@media (orientation:landscape) and (max-height:550px){
+ #strideExerciseInfo.stride-exercise-consultation .stride-mannequin-frame{height:clamp(88px,31dvh,144px)}
+ #strideExerciseInfo.stride-exercise-consultation .stride-bike-pilot-media .stride-bike-pilot-side{height:clamp(63px,26dvh,112px)}
+}
