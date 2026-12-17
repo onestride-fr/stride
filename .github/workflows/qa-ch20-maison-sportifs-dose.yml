@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object demo2/index.html)" = 6efcdfe70d2ddd8d4a393c307e5f14d116632eb1
+          test "$(git hash-object demo2/index.html)" = c762e2f84d3dca41eb9b1cd39018fbf14b5d0ca6
           cp -a --reflink=auto demo2 /tmp/composed-athlete
           curl -fsSL "https://raw.githubusercontent.com/onestride-fr/stride/5960c3c89bfb945165a5a753e2491d63e8df237a/demo2/index.html" -o /tmp/composed-athlete/index.html
           test "$(git hash-object /tmp/composed-athlete/index.html)" = 6cbc453ec8b37bac34b7e408429c03a842fd9723
@@ -211,11 +211,14 @@ jobs:
             prep(page)
             anchor=identity(page)
             all_specs=[]
-            for i in range(freq*4):
+            weeks=5 if freq==2 else 4
+            for i in range(freq*weeks):
              day=7*(i//freq)+[0,2,4,6][i%freq] if freq==3 else 7*(i//freq)+[0,3][i%freq]
              date(page,day)
              # Observe evidence in the same generation call; never seed workouts or progression.
              evidence=page.evaluate("""()=>Object.fromEntries(['strideSquat','glutebridge','strideHinge','strideWallPush','dbpress','dbrow','trxrow','reverse-lunge'].map(k=>[k,strideRecentAttemptDays(k,Date.now()).map(x=>({interrupted:!!x.interrupted,reps:x.logs.map(z=>z.reps),feel:x.h.feedback.difficulty,sets:x.h.originalPrescription?.[k]?.sets,range:x.h.originalPrescription?.[k]?.reps,gym:x.h.gym}))]))""")
+             if scenario in ('glutes-upper-body','glutes-upper-band'):
+              print('LUNGE_SCOPE', i+1, page.evaluate("""()=>{const p=d.program;return {role:strideHomeMuscleRole(p,p.completed,'classic'),registered:!!E['reverse-lunge'],compatible:safeAvailable('reverse-lunge'),credits:muscleCredits('reverse-lunge'),weekly:weeklyCounts(Date.now(),true),caps:Object.fromEntries(Object.keys(muscleCredits('reverse-lunge')).map(x=>[x,goalCap(p,x)]))}}"""),flush=True)
              seen=planned(page,i)
              assert seen['preview']['exact']
              assert seen['gym']==('QA' if mode=='gym' else 'Maison')
@@ -228,7 +231,7 @@ jobs:
              assert page.evaluate('d.program.completed')==i+1 and identity(page)==anchor
              all_specs.append({'step':i+1,'work':work,'total':total,'doses':{k:sets[k] for k in work},'phases':[(k,sets[k]) for k in seen['plan'] if k not in work],'proof':proof,'warnings':seen['warnings'],'evidence':{k:rows for k,rows in evidence.items() if rows}})
             page.locator('nav [data-route="history"]').click()
-            assert page.locator('#sessionpage .journalstatus').all_inner_texts()==['Terminée']*(freq*4)
+            assert page.locator('#sessionpage .journalstatus').all_inner_texts()==['Terminée']*(freq*weeks)
             assert not errors,errors
             print('MATRIX_RESULT',json.dumps({'scenario':scenario,'journal':len(all_specs),'specs':all_specs},ensure_ascii=False),flush=True)
             ctx.close();b.close()
@@ -281,4 +284,5 @@ jobs:
           trap dump ERR
           .venv/bin/python -u /tmp/ch20-athlete-dose.py /tmp/composed-athlete "$SCENARIO" > stock.log
           .venv/bin/python -u /tmp/ch20-athlete-dose.py "$PWD/demo2" "$SCENARIO" > candidate.log
+          if [[ "$SCENARIO" = glutes-upper-* ]]; then grep '^LUNGE_SCOPE' candidate.log; fi
           .venv/bin/python -u /tmp/ch20-athlete-compare.py stock.log candidate.log
