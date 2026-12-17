@@ -1,0 +1,31 @@
+name: CH15 r266 hamstring role PWA rollback
+on:
+  push:
+    branches: [qa/ch15-hamstring-role-fallback-r266]
+    paths: ['.github/workflows/qa-ch15-hamstring-role-pwa-r266.yml','ops/qa/ch15-hamstring-role-fallback-r266/pwa.py']
+permissions:
+  contents: read
+jobs:
+  pwa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          python3 ops/build-stride-demo-catalogue.py "$PWD/demo2"
+          test "$(git hash-object demo2/index.html)" = 958f1cee5704c347086fcbf4c4f12b98d49aced3
+          mkdir -p /tmp/ham-r266
+          S=/tmp/ham-r266/stock; C=/tmp/ham-r266/candidate
+          cp -a demo2 "$S"; cp -a demo2 "$C"
+          D=ops/qa/ch15-hamstring-role-fallback-r266
+          python3 "$D/delta.py" "$C/index.html"
+          git hash-object "$S/index.html" "$C/index.html"
+          sed -i "1s/^const C='[^']*'/const C='stride-demo-current-qa-ham-base'/" "$S/sw.js"
+          sed -i "1s/^const C='[^']*'/const C='stride-demo-current-qa-ham-candidate'/" "$C/sw.js"
+          python3 -m venv /tmp/qa
+          /tmp/qa/bin/pip -q install playwright==1.51.0
+          export STRIDE_CHROMIUM="$(command -v google-chrome)"
+          /tmp/qa/bin/python "$D/pwa.py" "$S" "$C"
