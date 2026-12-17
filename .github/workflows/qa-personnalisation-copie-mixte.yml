@@ -70,10 +70,12 @@ jobs:
            const settle=()=>p.waitForFunction("!document.querySelector('#creations[data-pending]')");
            const op=async(a,i=0)=>{await p.locator('[data-op="'+a+'"]').nth(i).click();await settle()};
            const lib=async()=>{
-            await ev("show('home')");await click('◎ Objectifs');await click('Mes créations · Créer une séance');
+            if(await p.locator('#goaldialog[open]').count())await p.keyboard.press('Escape');
+           await p.waitForFunction('!document.querySelector("#goaldialog[open]")');
+           await ev("show('home')");await click('◎ Objectifs');await click('Mes créations · Créer une séance');
             await p.waitForSelector('#creations[open]');
            };
-           const closeLib=async()=>{if(await p.locator('#creations[open]').count()){await p.keyboard.press('Escape');await p.waitForFunction('!document.querySelector("#creations[open]")')}};
+           const closeLib=async()=>{if(await p.locator('#creations[open]').count()){await p.keyboard.press('Escape');await p.waitForFunction('!document.querySelector("#creations[open]")')}if(await p.locator('#goaldialog[open]').count())await p.keyboard.press('Escape')};;
            const submit=async()=>{await p.locator('#creations [type=submit]').click();await settle()};
            const fill=(sel,v)=>p.locator(sel).fill(String(v));
            const files={
@@ -118,9 +120,9 @@ jobs:
            await op('repeat',1);await p.locator('[data-week="2"] [data-plan=phase]').fill(phaseNames[2]);
            await p.locator('[data-week="2"] [data-plan=place]').selectOption('Maison');
            await slot(2,'bird','MODELE_PRIVE_ORIGINE_MAISON',0,10);
-           await op('save-plan');
+           await op('repeat',0);await op('save-plan');
            const calendar=await ev('d.manualPlans[0].schedule.weeks.map(w=>w.phase)');
-           assert.deepEqual(calendar,phaseNames);
+           assert.deepEqual(calendar,[...phaseNames,phaseNames[0]]);
            await op('continue');assert.equal(await p.inputValue('#kg'),'37.5');
            await p.click('#strideWorkSetAction');await end();
            const frozenSender=await baselineSource();
@@ -129,7 +131,7 @@ jobs:
            await p.locator('[data-op="copy"][data-type="program"]').click();
            const raw=fs.readFileSync(await (await download).path()),data=JSON.parse(raw);
            assert.deepEqual(Object.keys(data).sort(),['kind','sessions','type','version','weeks']);
-           assert.deepEqual(data.weeks,[[0],[1],[2]]);
+           assert.deepEqual(data.weeks,[[0],[1],[2],[0]]);
            assert.deepEqual(data.sessions.map(x=>x.place),['gym','gym','home']);
            for(const item of data.sessions){
             assert.deepEqual(Object.keys(item).sort(),['exercises','place','rounds']);
@@ -141,6 +143,7 @@ jobs:
            const notAllowed=[senderId,sourceGym,planGoal,planName,...phaseNames,'MODELE_PRIVE','SOURCE_SYNTHETIQUE_PRIVEE','VENTE_PRIVEE_MAISON_INTERDITE_QA','NOTES_SOURCE_CONFIDENTIELLES_QA','37.5','22.5','2030-03-25'];
            assert(notAllowed.every(x=>!raw.includes(x)));
            assert.equal(await baselineSource(),frozenSender);
+           console.log('source exported: four weeks, three models, public data only');
            await closeLib();await profile(receiverId);await lib();
            await p.getByText('Aucune création trouvée.',{exact:true}).waitFor();
            const invalidBefore=await disk();
@@ -153,6 +156,7 @@ jobs:
             assert.equal(await disk(),invalidBefore);
             assert.equal(await p.locator('#copyName').count(),0);
            }
+           console.log('receiver empty state and three unsupported copies rejected');
            await op('plan');await fill('#planName','Programme local déjà en cours');await fill('#planStart','2031-01-01');
            await slot(0,'press','Série du destinataire',5,8,2);await op('repeat');await op('save-plan');
            await op('continue');await p.click('#strideWorkSetAction');
@@ -173,6 +177,7 @@ jobs:
            await ev("show('history')");await p.locator('[onclick="StrideCreations.resume()"]').click();
            await p.click('.stride-session-menu');await click('Terminer la séance maintenant');await click('Enregistrer mon bilan');await p.waitForFunction('!d.active');
            assert.equal(await ev('JSON.stringify(d.history.slice(0,1))'),past);
+           console.log('active reader not overwritten; personal plan now has an actual interrupted slot');
            const ownHistory=await ev('JSON.stringify(d.history)');
            const coach=await ev('JSON.stringify(d.program)');
            await p.evaluate(g=>{gyms[g].present=gyms[g].present.filter(k=>k!=='row');gyms[g].absent=['row'];save()},destGym);
@@ -184,10 +189,10 @@ jobs:
            assert.equal(await disk(),withNoRow);
            if(wanted==='before')assert.equal(groups,0);
            if(wanted==='after'){
-            assert.equal(groups,3);
-            assert.deepEqual(await p.locator('[data-copy-week]').evaluateAll(xs=>xs.map(x=>x.getAttribute('data-copy-week'))),['1','2','3']);
+            assert.equal(groups,4);
+            assert.deepEqual(await p.locator('[data-copy-week]').evaluateAll(xs=>xs.map(x=>x.getAttribute('data-copy-week'))),['1','2','3','4']);
             const outline=await p.locator('[data-copy-week]').allInnerTexts();
-            assert(outline[0].includes(destGym)&&outline[1].includes(destGym)&&outline[2].includes('Maison'));
+            assert(outline[0].includes(destGym)&&outline[1].includes(destGym)&&outline[2].includes('Maison')&&outline[3].includes(destGym));
             assert(outline.every(x=>notAllowed.every(y=>!x.includes(y))));
            }
            await op('back');assert.equal(await disk(),withNoRow);
@@ -195,6 +200,7 @@ jobs:
            await op('accept-copy');assert.match(alerts.at(-1),/indisponible|compatible/);
            assert.equal(await disk(),withNoRow);assert.equal(await p.locator('#copyName').count(),1);
            await op('back');assert.equal(await disk(),withNoRow);
+           console.log('preview checked, cancel and missing equipment preflight wrote no profiles');
            await closeLib();
            await p.evaluate(g=>{gyms[g].present.push('row');gyms[g].absent=[];save()},destGym);
            await lib();const beforeImport=await disk();
