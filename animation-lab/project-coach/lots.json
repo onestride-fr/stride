@@ -279,7 +279,8 @@
           "id": "CH13-L5",
           "label": "Activation formats six jours et reprise compatible",
           "status": "blocked",
-          "evidence": "Dépend du lecteur et du garde des écritures anciennes"
+          "evidence": "Dépend du lecteur et du garde des écritures anciennes 18/12 — Restaurations de programmes de 5 et 6 séances sur 3 semaines : l’ordre et la progression sont conservés, mais pas les jours choisis ni une exception à la semaine. Le déplacement reste désactivé ; ne pas inventer de date. Contrat local distinct en revue, pas de raccordement. Contrôle natif 481b4810 : quatre retours du Journal au bon lien, même lors du changement d’heure, et rechargement hors ligne sans perte. À 7 séances, 7 lignes dans l’ordre ; sans jour fiable, la Démo ne remplit pas de faux repos. Aucun déplacement activé.",
+          "url": "https://github.com/onestride-fr/stride/commit/5850522e19fcb4a52dddf4f0bdd4758af8118678"
         },
         {
           "id": "CH13-L6",
@@ -325,8 +326,8 @@
           "id": "CH14-L5",
           "label": "Composition complète et recette mobile",
           "status": "todo",
-          "evidence": "Composition r269 50197430966 : troisième série justifiée aux ischios sans hausse simultanée de la cible ni transfert de charge. Reprise hors ligne et clôture unique. La suite calendrier 50200329913 vérifie les doses stables ; elle ne reproduit pas le déclenchement favorable par tolérance. Revue indépendante et téléphone à faire ; pas intégré. Curl machine : les profils Débutant et Régulier sportif, tous deux nouveaux en musculation, passent à 3 séries après deux passages comparables ; les 3 séries établies sont conservées. 48 clôtures fictives dans Chromium et 16 contrôles hors ligne. À 30 min, pas de complément forcé. Revue indépendante demandée, non intégré.",
-          "url": "https://github.com/onestride-fr/stride/commit/281dbad621947697a53c414491eec4405c553ceb"
+          "evidence": "Composition r269 50197430966 : troisième série justifiée aux ischios sans hausse simultanée de la cible ni transfert de charge. Reprise hors ligne et clôture unique. La suite calendrier 50200329913 vérifie les doses stables ; elle ne reproduit pas le déclenchement favorable par tolérance. Revue indépendante et téléphone à faire ; pas intégré. Curl machine : les profils Débutant et Régulier sportif, tous deux nouveaux en musculation, passent à 3 séries après deux passages comparables ; les 3 séries établies sont conservées. 48 clôtures fictives dans Chromium et 16 contrôles hors ligne. À 30 min, pas de complément forcé. Revue indépendante demandée, non intégré. 18/12 — Composition niveau et variété (f76ed2d9) : doses, durée et ordre choisi contrôlés sur 118 clôtures fictives dans Chromium. Retour arrière hors ligne vérifié à part (6304c9f9). Revue GPT et téléphone à faire ; non intégré.",
+          "url": "https://github.com/onestride-fr/stride/commit/f76ed2d97ce1e9a3cd9a02e574f3b8d2deac5c56"
         }
       ]
     },
@@ -364,8 +365,8 @@
           "id": "CH15-L5",
           "label": "Composition et recette mobile",
           "status": "todo",
-          "evidence": "Composition r269 50197430966 : variante kettlebell confirmée avec charge propre de 10 kg ; ordre choisi, repères, doses et Journal conservés. Refus si matériel présumé, lieu différent ou historique non comparable. Reprise hors ligne vérifiée ; recette complémentaire du calendrier 50200329913. Pas intégré.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50197430966"
+          "evidence": "Composition r269 50197430966 : variante kettlebell confirmée avec charge propre de 10 kg ; ordre choisi, repères, doses et Journal conservés. Refus si matériel présumé, lieu différent ou historique non comparable. Reprise hors ligne vérifiée ; recette complémentaire du calendrier 50200329913. Pas intégré. 18/12 — Retour arrière hors ligne (6304c9f9) : un ordre manuel saisi avant le départ et le Journal sont conservés. Si un fichier nécessaire manque, le retour arrière est d’abord refusé ; après restauration, la séance reprend et ne se clôture qu’une fois. Anomalie distincte après changement d’inventaire confirmée sur r269 (3746ce1b) ; le lecteur reste inchangé. Revue GPT et téléphone à faire ; non intégré.",
+          "url": "https://github.com/onestride-fr/stride/commit/6304c9f9096bb431cd44d39f59a079e2cfd394ea"
         }
       ]
     },
