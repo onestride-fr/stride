@@ -1,0 +1,62 @@
+baseline coach-safety
+Coach safety : 216 formulations et variantes, 4 cas limites, 5 vérifications d’intégration statique.
+{"total":26,"errors":[]}
+Coach bilan : 8 formulations, 3 cas historiques/explicites, 2 vérifications de branchement.
+{"total":33,"errors":[]}
+Coach mouvement : 16 formulations × 2 actions, deux parcours de reprise liés, notes anciennes inchangées.
+Coach remplacement : 17 paires vérifiées dans les deux sens, filtre unique de format et de sécurité.
+Coach historique : 11 cas de signal relus sans écrire, volume, charge et endurance raccordés.
+Coach rythme libre : 30 formulations et clic obsolète vérifiés.
+Coach repos : 13 cas avec historique comparable, effort difficile et plafond.
+Coach récupération passée : éligibilité, écriture limitée et compteur sans faux journal.
+Coach santé : 28 négations et exceptions locales plus 2 vérifications de priorité.
+Coach compatibilité : 128 révisions de séance reconnues, futures et états malformés refusés.
+18 formulations et 455 dates synthétiques, zone Europe/Paris
+22 formulations contrastées et 3 vérifications de priorité.
+50 échéances ou absences d’échéance vérifiées, Europe/Paris
+16 dossiers récents, 0 écarts ; zéro série inventée.
+Coach vigilance : 141 formulations utiles, 0 écarts sur mots, nuances ou orientation ; quatre garde-fous ciblés.
+Vigilance oppression et respiration : 112 contrôles, 0 écarts.
+Vigilance autour de minuit : 16 contrôles, y compris reprise de la même séance.
+Coach partage : 7 scénarios santé et matériel, vérification commune au lancement et à l’aperçu.
+Coach dérobement et blocage articulaire : 29 formulations contrastées et cache d’amorçage vérifié.
+Coach IA locale : délai, réponse périmée, édition, requête unique et erreur simulés.
+baseline coach-recovery-advisory
+141 REC-001 checks, 5 wiring checks
+baseline coach-reset-options
+45 reset option checks passed
+baseline coach-end-bonus-advisory
+BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK
+baseline coach-series-target
+16 contrôles de saisie : cible, mémoire et séances existantes.
+candidate coach-safety
+Coach safety : 216 formulations et variantes, 4 cas limites, 5 vérifications d’intégration statique.
+{"total":26,"errors":[]}
+Coach bilan : 8 formulations, 3 cas historiques/explicites, 2 vérifications de branchement.
+{"total":33,"errors":[]}
+Coach mouvement : 16 formulations × 2 actions, deux parcours de reprise liés, notes anciennes inchangées.
+Coach remplacement : 17 paires vérifiées dans les deux sens, filtre unique de format et de sécurité.
+Coach historique : 11 cas de signal relus sans écrire, volume, charge et endurance raccordés.
+Coach rythme libre : 30 formulations et clic obsolète vérifiés.
+Coach repos : 13 cas avec historique comparable, effort difficile et plafond.
+Coach récupération passée : éligibilité, écriture limitée et compteur sans faux journal.
+Coach santé : 28 négations et exceptions locales plus 2 vérifications de priorité.
+Coach compatibilité : 128 révisions de séance reconnues, futures et états malformés refusés.
+18 formulations et 455 dates synthétiques, zone Europe/Paris
+22 formulations contrastées et 3 vérifications de priorité.
+50 échéances ou absences d’échéance vérifiées, Europe/Paris
+16 dossiers récents, 0 écarts ; zéro série inventée.
+Coach vigilance : 141 formulations utiles, 0 écarts sur mots, nuances ou orientation ; quatre garde-fous ciblés.
+Vigilance oppression et respiration : 112 contrôles, 0 écarts.
+Vigilance autour de minuit : 16 contrôles, y compris reprise de la même séance.
+Coach partage : 7 scénarios santé et matériel, vérification commune au lancement et à l’aperçu.
+Coach dérobement et blocage articulaire : 29 formulations contrastées et cache d’amorçage vérifié.
+Coach IA locale : délai, réponse périmée, édition, requête unique et erreur simulés.
+candidate coach-recovery-advisory
+141 REC-001 checks, 5 wiring checks
+candidate coach-reset-options
+45 reset option checks passed
+candidate coach-end-bonus-advisory
+BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK
+candidate coach-series-target
+16 contrôles de saisie : cible, mémoire et séances existantes.
