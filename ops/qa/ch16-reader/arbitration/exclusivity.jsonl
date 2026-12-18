@@ -1,0 +1,1 @@
+{"model":"A","checks":["lock","enumerate","compare","worker","receipt"],"quietIntervalAtEnd":true,"orders":120,"assumptions":["suspended-r272","offline-r272","restored-old-image"],"observationallyEqualPairs":360,"premise":"dormant, unreported write capability outside the tested controls","browserRuns":0,"exclusiveAuthorityEstablished":false}
