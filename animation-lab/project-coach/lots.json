@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "scope": "Inventaire initial GPT, périmètres à confirmer avec José. Aucun total n’est une estimation du temps restant. Les lots sont des capacités distinctes, pas des commits.",
   "rows": {
     "1": {
@@ -325,8 +325,8 @@
           "id": "CH14-L5",
           "label": "Composition complète et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15/17 testée sur Force, Dos, matériel et cache hors ligne. La troisième série sur preuve comparable est un candidat distinct. Revue GPT et téléphone à faire. Composition isolée bas du corps vérifiée sur 8 cas et PWA ; le lot complet et le téléphone restent à valider.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50100513335"
+          "evidence": "Composition CH14/15/17 testée sur Force, Dos, matériel et cache hors ligne. La troisième série sur preuve comparable est un candidat distinct. Revue GPT et téléphone à faire. Composition isolée bas du corps vérifiée sur 8 cas et PWA ; le lot complet et le téléphone restent à valider. Candidat distinct 331ddae0 : 52 A/B, huit clôtures et deux reprises hors ligne ; recette verte, revue GPT et téléphone restent à faire.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50186959522"
         }
       ]
     },
@@ -439,8 +439,8 @@
           "id": "CH17-L4",
           "label": "Composition, recette mobile et terrain",
           "status": "todo",
-          "evidence": "Candidat composé CH14/15/17 : alternance Force/Technique et réouverture hors ligne testées. Écriture depuis une ancienne version, recette mobile et terrain non validés. Dernière preuve r269 sur branche : 40 comparaisons sur 4/8/12 semaines, quatre conseils visibles, quatre démarrages/reprises hors ligne et protections REC/RESET/BONUS. Mollets et adducteurs non attestés de bout en bout ; revue GPT à faire. Aucune nouvelle intégration.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50183930119"
+          "evidence": "Candidat composé CH14/15/17 : alternance Force/Technique et réouverture hors ligne testées. Écriture depuis une ancienne version, recette mobile et terrain non validés. Dernière preuve r269 sur branche : 40 comparaisons sur 4/8/12 semaines, quatre conseils visibles, quatre démarrages/reprises hors ligne et protections REC/RESET/BONUS. Nouveau cumulatif 6346ef4a : mollets debout et adducteurs attestés dans le Guide, 48 clôtures fictives et deux reprises hors ligne ; ordre, charges, doses et Journal inchangés. Revue GPT à faire. Aucune nouvelle intégration.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50188144729"
         }
       ]
     },
