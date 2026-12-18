@@ -1,0 +1,1082 @@
+{
+  "version": "HeadlessChrome/158.0.8127.0",
+  "hash": "c1847c59ceb805a35c49cf486daa70fa891bac6507084a435b7c99bb5828f0a8",
+  "sw": "29d5de5a8b2f5711bd51415e40c62ee547c0e7be099c34b031d7c9045fc82b51",
+  "drops": 176,
+  "result": [
+    {
+      "test": "online future",
+      "work": {
+        "cur": "press",
+        "future": "pec",
+        "currentInventory": "press",
+        "futureInventory": "pec",
+        "at": 1767636363000
+      },
+      "picker": {
+        "target": "pec",
+        "value": "absent",
+        "queued": true,
+        "local": true
+      },
+      "beforeReload": {
+        "safe": {
+          "press": true,
+          "pec": true
+        },
+        "inventory": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "reopened": {
+        "safe": {
+          "press": true,
+          "pec": false
+        },
+        "inventory": [
+          "pec"
+        ],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "final": {
+        "safe": {
+          "press": true,
+          "pec": false
+        },
+        "inventory": [
+          "pec"
+        ],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": true,
+        "stop": 1767636363000,
+        "skips": [
+          {
+            "k": "press",
+            "reason": "restriction",
+            "date": 1767636363000,
+            "completed": 1
+          }
+        ],
+        "medical": false,
+        "readiness": "unknown"
+      }
+    },
+    {
+      "test": "offline future",
+      "work": {
+        "cur": "press",
+        "future": "pec",
+        "currentInventory": "press",
+        "futureInventory": "pec",
+        "at": 1767636363000
+      },
+      "picker": {
+        "target": "pec",
+        "value": "absent",
+        "queued": true,
+        "local": true
+      },
+      "beforeReload": {
+        "safe": {
+          "press": true,
+          "pec": true
+        },
+        "inventory": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "reopened": {
+        "safe": {
+          "press": true,
+          "pec": false
+        },
+        "inventory": [
+          "pec"
+        ],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "final": {
+        "safe": {
+          "press": true,
+          "pec": false
+        },
+        "inventory": [
+          "pec"
+        ],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": true,
+        "stop": 1767636363000,
+        "skips": [
+          {
+            "k": "press",
+            "reason": "restriction",
+            "date": 1767636363000,
+            "completed": 1
+          }
+        ],
+        "medical": false,
+        "readiness": "unknown"
+      }
+    },
+    {
+      "test": "online current",
+      "work": {
+        "cur": "press",
+        "future": "pec",
+        "currentInventory": "press",
+        "futureInventory": "pec",
+        "at": 1767636363000
+      },
+      "picker": {
+        "target": "press",
+        "value": "absent",
+        "queued": true,
+        "local": true
+      },
+      "beforeReload": {
+        "safe": {
+          "press": true,
+          "pec": true
+        },
+        "inventory": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "reopened": {
+        "safe": {
+          "press": false,
+          "pec": true
+        },
+        "inventory": [
+          "press"
+        ],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "final": {
+        "safe": {
+          "press": false,
+          "pec": true
+        },
+        "inventory": [
+          "press"
+        ],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": true,
+        "stop": 1767636363000,
+        "skips": [
+          {
+            "k": "press",
+            "reason": "restriction",
+            "date": 1767636363000,
+            "completed": 1
+          }
+        ],
+        "medical": false,
+        "readiness": "unknown"
+      }
+    },
+    {
+      "test": "offline current",
+      "work": {
+        "cur": "press",
+        "future": "pec",
+        "currentInventory": "press",
+        "futureInventory": "pec",
+        "at": 1767636363000
+      },
+      "picker": {
+        "target": "press",
+        "value": "absent",
+        "queued": true,
+        "local": true
+      },
+      "beforeReload": {
+        "safe": {
+          "press": true,
+          "pec": true
+        },
+        "inventory": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "reopened": {
+        "safe": {
+          "press": false,
+          "pec": true
+        },
+        "inventory": [
+          "press"
+        ],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "final": {
+        "safe": {
+          "press": false,
+          "pec": true
+        },
+        "inventory": [
+          "press"
+        ],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": true,
+        "stop": 1767636363000,
+        "skips": [
+          {
+            "k": "press",
+            "reason": "restriction",
+            "date": 1767636363000,
+            "completed": 1
+          }
+        ],
+        "medical": false,
+        "readiness": "unknown"
+      }
+    },
+    {
+      "test": "offline inventory unchanged",
+      "work": {
+        "cur": "press",
+        "future": "pec",
+        "currentInventory": "press",
+        "futureInventory": "pec",
+        "at": 1767636363000
+      },
+      "picker": null,
+      "beforeReload": {
+        "safe": {
+          "press": true,
+          "pec": true
+        },
+        "inventory": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "reopened": {
+        "safe": {
+          "press": true,
+          "pec": true
+        },
+        "inventory": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "final": {
+        "safe": {
+          "press": true,
+          "pec": true
+        },
+        "inventory": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      }
+    },
+    {
+      "test": "offline pain",
+      "work": {
+        "cur": "press",
+        "future": "pec",
+        "currentInventory": "press",
+        "futureInventory": "pec",
+        "at": 1767636363000
+      },
+      "picker": null,
+      "beforeReload": {
+        "safe": {
+          "press": true,
+          "pec": true
+        },
+        "inventory": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "reopened": {
+        "safe": {
+          "press": true,
+          "pec": true
+        },
+        "inventory": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": false,
+        "stop": null,
+        "skips": [],
+        "medical": false,
+        "readiness": "unknown"
+      },
+      "final": {
+        "safe": {
+          "press": false,
+          "pec": true
+        },
+        "inventory": [],
+        "plan": [
+          "bike",
+          "press",
+          "pec",
+          "row",
+          "lat",
+          "shoulder",
+          "curl"
+        ],
+        "step": [
+          1,
+          1
+        ],
+        "completed": 0,
+        "logs": [
+          {
+            "k": "bike",
+            "kg": 0,
+            "reps": 0,
+            "feel": "normal",
+            "date": 1767636361000,
+            "gym": "QA",
+            "status": "complete",
+            "durationSeconds": 361,
+            "plannedSeconds": 360,
+            "reason": null
+          },
+          {
+            "k": "press",
+            "kg": 25,
+            "reps": 10,
+            "feel": "normal",
+            "date": 1767636363000,
+            "gym": "QA",
+            "setNumber": 1,
+            "status": "complete",
+            "reason": null
+          }
+        ],
+        "history": 0,
+        "partial": true,
+        "stop": 1767636363000,
+        "skips": [
+          {
+            "k": "press",
+            "reason": "pain",
+            "note": "Douleur ou inconfort",
+            "completed": 1,
+            "date": 1767636363000
+          }
+        ],
+        "medical": true,
+        "readiness": "unknown"
+      }
+    }
+  ]
+}
