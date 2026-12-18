@@ -1,0 +1,18 @@
+dialog.os-session-sheet.stride-planned-extras-sheet[open]{display:flex;flex-direction:column;height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)));overflow:hidden}
+dialog.os-session-sheet.stride-planned-extras-sheet>.os-sheet-head{flex:0 0 auto}
+dialog.os-session-sheet.stride-planned-extras-sheet>.os-sheet-layout{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+dialog.os-session-sheet.stride-planned-extras-sheet>.stride-planned-extras-footer{flex:0 0 auto;margin:3px 0 0;padding:2px 0 0}
+dialog.os-session-sheet.stride-planned-extras-sheet>.stride-planned-extras-footer .stride-planned-extras-button{width:100%;min-height:44px;font-size:13px;font-weight:700;margin:0}
+#stridePlannedExtraPicker{overflow:auto;max-height:calc(100dvh - 24px)}
+#stridePlannedExtraPicker .stride-end-bonus-list{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-width:0}
+#stridePlannedExtraPicker .stride-exercise-picker-row{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:6px;min-width:0;align-items:center}
+#stridePlannedExtraPicker .stride-exercise-picker-row>.stride-planned-extra-info{display:grid;justify-items:start;text-align:start;padding:2px 6px;min-width:0;overflow-wrap:anywhere;border:0;background:none;color:inherit;box-shadow:none}
+#stridePlannedExtraPicker .stride-muscle-label{font-size:.76em;opacity:.85}
+#stridePlannedExtraPicker .stride-planned-extra-check{display:grid;place-items:center;min-height:44px;padding:0}
+#stridePlannedExtraPicker .stride-planned-extra-check input{appearance:none;display:block;width:27px;height:27px;border:1px solid currentColor;border-radius:50%;margin:0;color:var(--accent,currentColor);cursor:pointer}
+#stridePlannedExtraPicker .stride-planned-extra-check input:checked{box-shadow:inset 0 0 0 5px var(--card,#18231d);background:currentColor}
+#stridePlannedExtraPicker .stride-end-bonus-footer{position:sticky;bottom:0;background:var(--card,#18231d);padding:3px 0}
+@media (min-width:600px) and (orientation:landscape){
+ #stridePlannedExtraPicker .stride-end-bonus-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+ #stridePlannedExtraPicker .stride-exercise-picker-row>.stride-picker-art,#stridePlannedExtraPicker .stride-exercise-picker-row>.stride-picker-no-art{width:60px;height:44px}
+}

@@ -1,0 +1,15 @@
+[320, 568] 7 partielles avancées 29% 29% 7 / 24 étapes du programme
+[320, 568] mixte et prochain créneau partiel 17% 17% 4 / 24 étapes du programme
+[320, 568] sans séance avancée 0% 0% 0 / 24 étapes du programme
+[320, 568] ancien journal incomplet 29% 29% 7 / 24 étapes du programme
+[320, 568] cycle arrivé au bout 100% 100% 24 / 24 étapes du programme
+[390, 844] 7 partielles avancées 29% 29% 7 / 24 étapes du programme
+[390, 844] mixte et prochain créneau partiel 17% 17% 4 / 24 étapes du programme
+[390, 844] sans séance avancée 0% 0% 0 / 24 étapes du programme
+[390, 844] ancien journal incomplet 29% 29% 7 / 24 étapes du programme
+[390, 844] cycle arrivé au bout 100% 100% 24 / 24 étapes du programme
+[667, 375] 7 partielles avancées 29% 29% 7 / 24 étapes du programme
+[667, 375] mixte et prochain créneau partiel 17% 17% 4 / 24 étapes du programme
+[667, 375] sans séance avancée 0% 0% 0 / 24 étapes du programme
+[667, 375] ancien journal incomplet 29% 29% 7 / 24 étapes du programme
+[667, 375] cycle arrivé au bout 100% 100% 24 / 24 étapes du programme

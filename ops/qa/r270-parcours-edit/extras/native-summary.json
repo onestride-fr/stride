@@ -1,0 +1,106 @@
+{
+  "candidate": "f2909cf4104d662c66361c1d72d527ce957370e980401ec4882a6863872e550f",
+  "evidence": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "chosen": "Dips assistés",
+      "compatibleChoices": 10,
+      "baseOrder": [
+        "Vélo assis",
+        "Seated Row · tirage horizontal",
+        "Chest Press",
+        "Biceps Curl · flexion des bras",
+        "Leg Press · presse à cuisses",
+        "Seated Leg Curl · ischio-jambiers",
+        "Pallof Press"
+      ],
+      "orderAfter": [
+        "Vélo assis",
+        "Seated Row · tirage horizontal",
+        "Chest Press",
+        "Biceps Curl · flexion des bras",
+        "Leg Press · presse à cuisses",
+        "Seated Leg Curl · ischio-jambiers",
+        "Pallof Press",
+        "Dips assistés"
+      ],
+      "active": [
+        "bike",
+        "row",
+        "press",
+        "curl",
+        "leg",
+        "ham",
+        "pal",
+        "assistdip"
+      ],
+      "dose": {
+        "sets": 3,
+        "reps": "10–15",
+        "rest": 75,
+        "minutes": 8,
+        "intensity": null
+      },
+      "offline": true,
+      "otherSessionPreserved": true,
+      "staleTabRefused": true,
+      "laterSlotAddCancelRemove": true,
+      "footerY": 785,
+      "buttonHeight": 44
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "chosen": "Dips assistés",
+      "compatibleChoices": 10,
+      "baseOrder": [
+        "Vélo assis",
+        "Seated Row · tirage horizontal",
+        "Chest Press",
+        "Biceps Curl · flexion des bras",
+        "Leg Press · presse à cuisses",
+        "Seated Leg Curl · ischio-jambiers",
+        "Pallof Press"
+      ],
+      "orderAfter": [
+        "Vélo assis",
+        "Seated Row · tirage horizontal",
+        "Chest Press",
+        "Biceps Curl · flexion des bras",
+        "Leg Press · presse à cuisses",
+        "Seated Leg Curl · ischio-jambiers",
+        "Pallof Press",
+        "Dips assistés"
+      ],
+      "active": [
+        "bike",
+        "row",
+        "press",
+        "curl",
+        "leg",
+        "ham",
+        "pal",
+        "assistdip"
+      ],
+      "dose": {
+        "sets": 3,
+        "reps": "10–15",
+        "rest": 75,
+        "minutes": 8,
+        "intensity": null
+      },
+      "offline": true,
+      "otherSessionPreserved": true,
+      "staleTabRefused": false,
+      "laterSlotAddCancelRemove": false,
+      "footerY": 316,
+      "buttonHeight": 44
+    }
+  ],
+  "tcpCuts": 66
+}
