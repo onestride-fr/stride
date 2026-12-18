@@ -1,0 +1,40 @@
+name: QA CH13 r269 PPL and Split native admission
+on:
+  push:
+    branches: [qa/ch13-r269-split-admission]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          mkdir stock candidate evidence
+          git archive be390d5e9b5de5eb9afde8d5d1847ebf3c4be8bf demo2 animation-lab ops | tar -xf - -C stock
+          git archive HEAD demo2 animation-lab | tar -xf - -C candidate
+          for d in stock candidate; do
+            python3 stock/ops/build-stride-demo-catalogue.py "$d/demo2"
+            python3 stock/ops/build-stride-lab-cards.py "$d/demo2" "$d/animation-lab"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$d/demo2/sw.js"
+          done
+          sha256sum stock/demo2/index.html stock/demo2/sw.js | tee evidence/stock.txt
+          grep -q '^c1847c59' evidence/stock.txt
+          grep -q '^29d5de5a' evidence/stock.txt
+          python3 -m pip install playwright==1.58.0
+          export STRIDE_CHROMIUM="$(which google-chrome)"
+          for case in five split5 split6 ppl6; do
+            python3 ops/qa/ch13-r269-calendar-admission/browser.py stock/demo2 "$case" before | tee "evidence/$case-before.jsonl"
+            python3 ops/qa/ch13-r269-calendar-admission/browser.py candidate/demo2 "$case" after | tee "evidence/$case-after.jsonl"
+            diff -u <(grep '^{"slot"' "evidence/$case-before.jsonl") <(grep '^{"slot"' "evidence/$case-after.jsonl")
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch13-r269-native-evidence
+          path: evidence

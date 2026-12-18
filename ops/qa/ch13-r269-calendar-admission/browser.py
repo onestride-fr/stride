@@ -7,6 +7,9 @@ root=Path(sys.argv[1]).resolve()
 scenario=sys.argv[2]
 version=sys.argv[3]
 data={
+ 'split6':('balanced',[],6,[1,2,3,4,5,6],60,[],[]),
+ 'split5':('muscle',['shoulders'],5,[1,2,4,5,6],60,[],[]),
+ 'ppl6':('strength',[],6,[1,2,3,4,5,6],60,[],[]),
  'four':('glutes',['upper'],4,[1,2,3,0],45,['recovery','upperA','lowerA','lowerB'],['upperA','recovery','lowerA','lowerB']),
  'five':('balanced',[],5,[1,2,4,5,6],60,['upperA','lowerA','recovery','upperB','lowerB'],['upperA','lowerA','recovery','upperB','lowerB']),
  'six':('glutes',['upper'],6,[1,2,4,5,6,0],60,['lowerA','recovery','upperA','lowerB','recovery','recovery'],['lowerA','recovery','lowerB','recovery','upperA','recovery']),
@@ -36,7 +39,7 @@ with sync_playwright() as p:
  page.clock.set_fixed_time(t0)
  page.evaluate("""({focus,secondary,lt,days,freq,scenario})=>{
  localStorage.setItem('onestride-goal-pilot:synthetic','on');
- const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,preferredFrequency:freq,stridePreferredWeekdays:days,lastDuration:lt,level:scenario==='five'?'advanced':'regular',strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+ const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,preferredFrequency:freq,stridePreferredWeekdays:days,lastDuration:lt,level:['five','split6','split5','ppl6'].includes(scenario)?'advanced':'regular',strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','pushup','pushupknee'],absent:[]}};
 
@@ -86,6 +89,7 @@ with sync_playwright() as p:
   editor.get_by_role('button',name='Mettre à jour mon programme actuel').click()
  else:
   assert option.count()==0
+  assert editor.locator('#strideLayoutOption option[value="split"],#strideLayoutOption option[value="ppl6"]').count()==0
   editor.get_by_role('button',name='Annuler',exact=True).click()
  editor.wait_for(state='detached')
  mark=page.evaluate("""()=>({roles:weekKinds(d.program),snapshot:d.program.stridePriorityCalendarV1||null,
