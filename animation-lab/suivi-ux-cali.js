@@ -175,8 +175,8 @@ const lots = [
   },
   {
     "id": "UX-10 · Recette et livraison",
-    "state": "Aperçu 4/4 en Chromium ; Démo non validée",
-    "proof": "Quatre parcours de référence puis quatre contre-tests d’aperçu, données intactes. Correctif testé dans le miroir local : 9/9 ressources disponibles hors ligne. GPT a validé la préparation d’un aperçu iPhone isolé ; confinement et recette du paquet final en cours. Aucun lien livré, aucun essai iPhone ni publication.",
+    "state": "Aperçu iPhone privé remis ; validation mobile en attente",
+    "proof": "Quatre parcours de référence puis quatre contre-tests d’aperçu, données intactes. Correctif testé dans le miroir local : 9/9 ressources disponibles hors ligne. Aperçu GitHub privé remis pour essai Safari, sur données fictives. Accès HTTPS authentifié vérifié et chargement refusé sans session. Les déplacements ne sont pas sauvegardés ; compte réel et synchronisation absents. Aucune validation iPhone ni publication Démo à ce stade.",
     "chapters": [
       [
         "24. Recette de bout en bout",
@@ -388,7 +388,7 @@ export function mount(panel) {
   }
   if(isPremium){
     add(root,'strong','Cahier des charges 1.0 · 10 maquettes et leurs sous-écrans · Démo uniquement');
-    add(root,'p','José coordonne la paire 5 et 6 après Profil, Objectifs et Parcours. Comparer d’abord l’accueil, puis chaque écran côte à côte avec sa référence. Les dernières maquettes Accueil et Récupération remplacent les versions de la planche générale. Inventaire de code réalisé par Codex 5 et 6 ; développement en pause pendant la préparation de l’aperçu iPhone de la refonte.');
+    add(root,'p','José coordonne la paire 5 et 6 après Profil, Objectifs et Parcours. Comparer d’abord l’accueil, puis chaque écran côte à côte avec sa référence. Les dernières maquettes Accueil et Récupération remplacent les versions de la planche générale. Inventaire de code réalisé par Codex 5 et 6 ; développement en pause pendant l’essai iPhone de la refonte.');
     add(root,'h3','Références · accès au compte requis');
     ['Cahier illustré PDF','Pack de cinq icônes SVG','Accueil et navigation','Cardio et musculation','Récupération à double aperçu','Fin de séance et bilan','Catalogue et options'].forEach((name,i)=>{
       const a=add(root,'a',name+' ↗');a.href=refs[i];a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:#9beaca;padding:8px 0';
@@ -413,7 +413,7 @@ export function mount(panel) {
     add(box,'strong',lots.length+' lots · '+lots.reduce((n,x)=>n+x.chapters.length,0)+' chapitres');
     add(box,'p','Lots validés sur preuves : '+lots.filter(l=>l.validated).length+' sur '+lots.length);
     add(box,'p','Démo : '+lots.filter(l=>l.demo).length+' lots confirmés · Officielle : '+lots.filter(l=>l.official).length+' confirmés');
-    add(root,'p','Cahier des charges 1.0 · État initial établi à partir de la revue r276. Un lot peut être partiellement développé sans être validé. Suivi mis à jour lors des revues. GPT a relu le candidat ; aperçu iPhone en préparation avec données fictives. Finitions testées en Chromium sur une copie. Aucun lien disponible, aucun déplacement enregistré et pas de mise à jour Démo.');
+    add(root,'p','Cahier des charges 1.0 · État initial établi à partir de la revue r276. Un lot peut être partiellement développé sans être validé. Suivi mis à jour lors des revues. GPT a relu le candidat ; aperçu privé remis pour essai iPhone, avec données fictives et origine distincte. Finitions testées en Chromium sur une copie. Aucun déplacement sauvegardé et pas de mise à jour Démo.');
   } else {
     add(box,'strong','En attente de la finalisation du Coach 2.0');
     add(box,'p',calisthenieChapters.length+' chapitres · Avancement non évalué');
