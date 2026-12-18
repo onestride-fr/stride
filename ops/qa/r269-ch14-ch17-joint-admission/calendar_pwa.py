@@ -27,9 +27,12 @@ def native(b,case,move,use_worker,control=False):
                  service_workers='allow' if use_worker else 'block')
  c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
  page=c.new_page();page.set_default_timeout(12000);page.on('dialog',lambda d:d.accept())
- srv.build=stock if control else candidate
+ srv.build=stock if control or use_worker else candidate
  page.goto(url,wait_until='domcontentloaded')
- if use_worker:sw(page,candkey)
+ if use_worker:
+  sw(page,stockkey)
+  srv.build=candidate;change_shell(page,candidate,candkey)
+  page.reload(wait_until='domcontentloaded')
  page.clock.set_fixed_time(base)
  page.evaluate(SETUP,{k:v for k,v in zip(('freq','days','minutes','level','focus','sports'),case)})
  page.locator('#pfreq').select_option(str(freq))
