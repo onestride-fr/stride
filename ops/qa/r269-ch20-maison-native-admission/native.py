@@ -3,10 +3,10 @@ import os,json,sys
 # The r265 fixture serves no page here; reuse its native controls with the
 # already proven r269 service-worker origin and exact offline assertions.
 exec(Path(__file__).with_name('fixture.py').read_text())
-saved_batch,saved_finish=batch,finish
+saved_batch,saved_finish,saved_mode=batch,finish,mode
 srv.shutdown()
 exec(Path(__file__).with_name('pwa.py').read_text())
-batch,finish=saved_batch,saved_finish
+batch,finish,mode=saved_batch,saved_finish,saved_mode
 # Bind the saved r265 fixture to the same loopback origin.
 origin=url
 with sync_playwright() as pw:
@@ -24,6 +24,8 @@ with sync_playwright() as pw:
    srv.build=candidate;change_shell(page,candidate,candkey);page.reload(wait_until='domcontentloaded')
   if use_worker and not candidate_arm:page.reload(wait_until='domcontentloaded')
   prep(page,first=False)
+  declared=page.evaluate("strideGetHomeGear().items")
+  assert (('bench' in declared and 'dumbbells' in declared) if mode=='light' else (declared==['mat','bands'])),declared
   programme=identity(page)
   rolls=[]
   candidate_entered=page.evaluate("typeof strideHomeUseAthleteEvidence==='function'")
