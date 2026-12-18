@@ -1,0 +1,10 @@
+{"ref": "505f87d13554fc15b4183d6463b7041cde8e47b0", "html": "cd3b61e07227a169e007e4592bca775829ccb35994c4d4883c6546b30cf5092d", "worker": "18446b4fc615d6647180e859ab53b60729c015763654c7f7f39a4a4fa1dffd4f"}
+{"ref": "38c84b6c4e43c64630a71598d5ab84562d2daf62", "html": "98ec547f921c1c67de04295e55ce24d2fc4f003a9c75261b7c0a66ed4cf3b9bc", "worker": "ad06b6620687400fd00c1d90af4aadd33aa71069ce3b5abe0201f35065ea9558"}
+{"ref": "505f87d13554fc15b4183d6463b7041cde8e47b0", "test": "recovery-advisory", "status": 0, "out": "141 REC-001 checks, 5 wiring checks", "error": ""}
+{"ref": "505f87d13554fc15b4183d6463b7041cde8e47b0", "test": "reset-options", "status": 0, "out": "45 reset option checks passed", "error": ""}
+{"ref": "505f87d13554fc15b4183d6463b7041cde8e47b0", "test": "end-bonus-advisory", "status": 0, "out": "BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK", "error": ""}
+{"ref": "505f87d13554fc15b4183d6463b7041cde8e47b0", "test": "extra-series", "status": 0, "out": "Coach s\u00e9rie suppl\u00e9mentaire : 6 dossiers sant\u00e9 sans modification, dur\u00e9e des deux c\u00f4t\u00e9s et prescription d\u2019origine pr\u00e9serv\u00e9e.", "error": ""}
+{"ref": "38c84b6c4e43c64630a71598d5ab84562d2daf62", "test": "recovery-advisory", "status": 0, "out": "141 REC-001 checks, 5 wiring checks", "error": ""}
+{"ref": "38c84b6c4e43c64630a71598d5ab84562d2daf62", "test": "reset-options", "status": 0, "out": "45 reset option checks passed", "error": ""}
+{"ref": "38c84b6c4e43c64630a71598d5ab84562d2daf62", "test": "end-bonus-advisory", "status": 0, "out": "BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK", "error": ""}
+{"ref": "38c84b6c4e43c64630a71598d5ab84562d2daf62", "test": "extra-series", "status": 0, "out": "Coach s\u00e9rie suppl\u00e9mentaire : 6 dossiers sant\u00e9 sans modification, dur\u00e9e des deux c\u00f4t\u00e9s et prescription d\u2019origine pr\u00e9serv\u00e9e.", "error": ""}
