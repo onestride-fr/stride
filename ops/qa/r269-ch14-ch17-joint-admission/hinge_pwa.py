@@ -120,6 +120,27 @@ with sync_playwright() as w:
       manual:!!d.strideSessionOrders?.[strideRouteProgramKey(d.program,60)]}
     }"""
     print(json.dumps({'step':'post-swap pre-launch','manual':manual,'state':p.evaluate(launchState)},ensure_ascii=False),flush=True)
+    if not manual:
+     negatives=p.evaluate("""()=>{
+      const p=d.program,g=gyms[gymName()],inventory=g.present,priorGym=p.gym,history=d.history;
+      const chosen=()=>coachPrescription(60,p).plan.includes('kbdead');
+      if(!chosen())throw Error('Missing positive witness');
+      try{
+       g.present=inventory.filter(x=>!['kbdead','eq_kettlebell'].includes(x));
+       const unconfirmed=chosen();g.present=inventory;
+       p.gym='Autre salle fictive';const mismatchedVenue=chosen();
+       if(priorGym===undefined)delete p.gym;else p.gym=priorGym;
+       d.history=[...history,{programId:p.id,sessionNumber:p.completed+1,originalPlan:['legext'],
+        gym:gymName(),closureKind:'finished',logs:[{k:'legext',kg:40,reps:15,status:'complete'}]}];
+       return {unconfirmed,mismatchedVenue,priorDifferentRepere:chosen()};
+      }finally{
+       g.present=inventory;d.history=history;
+       if(priorGym===undefined)delete p.gym;else p.gym=priorGym;
+      }
+     }""")
+     assert negatives=={'unconfirmed':False,'mismatchedVenue':False,'priorDifferentRepere':False},negatives
+     print(json.dumps({'negatives':negatives}),flush=True)
+     assert p.evaluate("JSON.stringify({journal:d.history,program:d.program})")==persisted
     # RESET-001: an abandoned empty attempt never reaches the journal.
     launch(p)
     p.evaluate("show('home')")
