@@ -312,9 +312,12 @@ function strideOpenExerciseGallery(sources,start=0,trigger=null){
  if(existing?.open)return;
  existing?.remove();
  const dlg=document.createElement('dialog');dlg.id='strideLargeViewer';dlg.setAttribute('aria-labelledby','strideLargeViewerTitle');
- dlg.innerHTML='<header class="slv-head"><strong id="strideLargeViewerTitle"></strong><button type="button" aria-label="Fermer">×</button></header><figure class="slv-stage"><img alt="" draggable="false"><span hidden>Image inaccessible</span></figure><footer class="slv-footer"><button type="button" aria-label="Image précédente">‹</button><span aria-live="off"></span><button type="button" aria-label="Image suivante">›</button></footer>';
+ dlg.innerHTML='<header class="slv-head"><strong id="strideLargeViewerTitle"></strong><button type="button" aria-label="Fermer">×</button></header><figure class="slv-stage"><img alt="" draggable="false"><span hidden>Image inaccessible</span></figure><footer class="slv-footer"><button type="button" aria-label="Image précédente">‹</button><div class="slv-caption"><span class="slv-phase" aria-live="off"></span><div class="os-quiet-indicators slv-position" aria-hidden="true"></div></div><button type="button" aria-label="Image suivante">›</button></footer>';
  const heading=dlg.querySelector('strong'),close=dlg.querySelector('.slv-head button'),stage=dlg.querySelector('figure'),photo=stage.firstElementChild,err=photo.nextElementSibling;
- const [prev,next]=dlg.querySelectorAll('footer button'),caption=dlg.querySelector('footer span');
+ const [prev,next]=dlg.querySelectorAll('footer button'),caption=dlg.querySelector('.slv-phase');
+ const positions=dlg.querySelector('.slv-position');
+ if(sources.length>1)positions.replaceChildren(...sources.map(()=>document.createElement('i')));
+ else positions.hidden=true;
  const sourceTrack=trigger?.closest('.stride-mannequin-track');
  stage.tabIndex=0; stage.setAttribute('aria-label','Aperçu de l’exercice');
  let index=start,touch=null,closed=false,suppressClickUntil=0,atlasPose=null;
@@ -336,7 +339,14 @@ function strideOpenExerciseGallery(sources,start=0,trigger=null){
    atlasPose?.remove();atlasPose=null;
    if(photo.getAttribute('src')!==x.src)photo.src=x.src;
   }
-  caption.textContent=(x.label?x.label+' · ':'')+(index+1)+' / '+sources.length;
+  const raw=String(x.label||'').trim(),title=String(x.title||heading.textContent||'').trim();
+  const phases=title?[title+' · ',title+' — ']:[];
+  const prefix=phases.find(x=>raw.startsWith(x));
+  const actual=prefix?raw.slice(prefix.length).trim():raw===title?'':raw;
+  caption.textContent=actual||(sources.length>1?'Position '+(index+1):'');
+  caption.hidden=!caption.textContent;
+  caption.setAttribute('aria-label',[caption.textContent,sources.length>1?'Image '+(index+1)+' sur '+sources.length:''].filter(Boolean).join(' · '));
+  [...positions.children].forEach((el,k)=>el.classList.toggle('is-current',k===index));
   prev.disabled=index===0;next.disabled=index===sources.length-1;
   prev.hidden=next.hidden=sources.length===1;
  }

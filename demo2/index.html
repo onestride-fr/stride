@@ -537,7 +537,7 @@ body dialog.stride-faq[open]{inset:max(12px,env(safe-area-inset-top)) max(12px,e
 .stride-google-launch{display:block;box-sizing:border-box;min-height:44px;width:100%;margin:12px 0;padding:10px 12px;border:1px solid currentColor;border-radius:20px;text-align:center;color:inherit;font-weight:700}
 .stride-account-preview .stride-faq-list button{display:block;width:100%;margin:7px 0;min-height:44px;text-align:center}.stride-account-banner{padding:9px 10px;border:1px solid #ffffff36;border-radius:10px;font-size:.88rem}.stride-account-preview .stride-account-secondary{opacity:.85}
 .stride-faq-list details p{margin:0;padding:0 10px 12px;line-height:1.44;font-size:.93rem;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="./stride-session-ui.css?v=bonus-layout-7"><link rel="stylesheet" href="./avatar-roster-v1.css?v=0.44.55"><link rel="stylesheet" href="./avatars-monochrome-themes.css?v=0.44.54"><link rel="stylesheet" href="./theme-spectrolite.css?v=0.44.55"><script src="./avatar-roster-v1.js?v=0.44.55"></script><script src="./stride-muscle-zone-data.js?v=2"></script><script src="./stride-muscle-zone-display.js?v=2"></script><script src="./stride-exercise-avatar-approved-pair.js?v=lab-192287"></script><script src="./stride-exercise-avatar-approved-lab290.js?v=lab-192290"></script><script src="./stride-exercise-avatar-approved-azura.js?v=lab-192295-azura"></script><script src="./stride-session-ui.js?v=atlas-native-5"></script><link rel="stylesheet" href="./stride-home-card.css?v=1.0.3"><script src="./stride-home-card-roster.js?v=1.0.3"></script><script src="./stride-home-card.js?v=1.0.3"></script><script src="./onestride-journal-swipe.js?v=3"></script><script src="./onestride-local-sharing.js?v=r176-safety"></script><style>
+</style><link rel="stylesheet" href="./stride-session-ui.css?v=bonus-layout-8-quiet-dots"><link rel="stylesheet" href="./avatar-roster-v1.css?v=0.44.55"><link rel="stylesheet" href="./avatars-monochrome-themes.css?v=0.44.54"><link rel="stylesheet" href="./theme-spectrolite.css?v=0.44.55"><script src="./avatar-roster-v1.js?v=0.44.55"></script><script src="./stride-muscle-zone-data.js?v=2"></script><script src="./stride-muscle-zone-display.js?v=2"></script><script src="./stride-exercise-avatar-approved-pair.js?v=lab-192287"></script><script src="./stride-exercise-avatar-approved-lab290.js?v=lab-192290"></script><script src="./stride-exercise-avatar-approved-azura.js?v=lab-192295-azura"></script><script src="./stride-session-ui.js?v=atlas-native-6-quiet-dots"></script><link rel="stylesheet" href="./stride-home-card.css?v=1.0.3"><script src="./stride-home-card-roster.js?v=1.0.3"></script><script src="./stride-home-card.js?v=1.0.3"></script><script src="./onestride-journal-swipe.js?v=3"></script><script src="./onestride-local-sharing.js?v=r176-safety"></script><style>
 .routefinish:has(.stride-end-actions){display:block;max-height:100%;overflow:auto;overscroll-behavior:contain}
 .stride-end-actions{text-align:left;max-width:31rem;margin:.5rem auto 1rem}
 .stride-end-actions section{margin:.65rem 0;padding:.75rem;border-radius:1rem}
@@ -793,7 +793,157 @@ html[data-theme] body[data-page=journey] #app .os-par .os-par-week{gap:4px}
  #app .os-par .os-par-tally small{display:none}
 }
 </style>
-</head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
+<style>
+/* Parcours agenda only — no changes to the Mon programme dialogue. */
+html[data-theme] body[data-page=journey] #app .os-par-main{gap:4px}
+#app .os-par-cycle,#app .os-par-session{padding:5px 8px;gap:2px}
+#app .os-par-cycle{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#app .os-par-cycle>small,#app .os-par-cycle>progress{grid-column:1/-1}
+#app .os-par-cycle h3,#app .os-par-session h3{font-size:15px}
+#app .os-par-tally{gap:4px}
+#app .os-par-tally strong{font-size:20px}
+#app .os-par-tally small,#app .os-par-tally b{font-size:11px}
+#app .os-par-session{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .os-par-session>:not(button),#app .os-par-session>button:only-of-type{grid-column:1/-1}
+html[data-theme] body[data-page=journey] #app .os-par-session>button{padding:4px!important;font-size:12px!important}
+#app .os-par-week{gap:3px}
+#app .os-par-week-head b{font-size:15px}
+#app .os-par [data-stride-journey-week-rows]{gap:1px}
+#app .os-ag-day{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:4px;min-width:0}
+#app .os-ag-day .os-par-row{width:100%;padding:2px 4px;gap:3px;grid-template-columns:13px minmax(0,1fr) auto}
+#app .os-ag-day .os-par-row b,#app .os-ag-day .os-par-row small{font-size:12px;line-height:1.04}
+#app .os-ag-name{font-size:12px;overflow-wrap:normal}
+#app .os-ag-rest{min-height:21px}
+#app .os-ag-rest-label,#app .os-ag-undated{font-size:12px;opacity:.76}
+@media (max-height:620px) and (orientation:portrait){
+ #app .os-par-week-head{position:relative}
+ #app .os-par-week-head b,#app .os-par-week-head small{font-size:12px}
+ #app .os-par-rail button{min-height:44px}
+ #app .os-par-rail button span{display:none}
+ #app .os-par-phase{font-size:11px}
+ #app [data-stride-journey-week-rows]:has(.os-ag-day:nth-child(7)):not(:has(.os-ag-rest)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app [data-stride-journey-week-rows]:not(:has(.os-ag-rest)) .os-ag-day{grid-template-columns:minmax(0,1fr)}
+}
+@media (orientation:landscape) and (max-height:515px){
+ #app .os-par [data-stride-journey-week-rows]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .os-ag-day{grid-template-columns:minmax(0,1fr);gap:0}
+ #app .os-ag-day .os-ag-name{font-size:11px}
+ #app .os-ag-undated{grid-column:1/-1}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #app .os-par-main:has(.os-par-cycle){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4px;align-items:start}
+ #app .os-par-cycle{grid-template-columns:minmax(0,1fr)}
+ #app .os-par-cycle h3,#app .os-par-session h3{font-size:14px}
+ #app .os-par-tally{flex-wrap:wrap}
+ #app .os-par-tally>div{margin:0;text-align:left}
+ #app .os-par-session-top{flex-wrap:wrap;gap:1px}
+ #app .os-par-week-head{display:block}
+ #app .os-par-week-head>button,#app .os-par-week-head [data-par-pivot]{display:none}
+ #app .os-par .os-par-adjust{position:absolute;inset:auto 0 auto auto;top:0}
+ #app .os-par-has-extras .os-par-adjust{display:none}
+ #app .os-ag-rest{min-height:17px}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #app .os-par-week{position:static;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #app .os-par-week-head{margin:0;padding:0;min-height:0;grid-column:1;grid-row:1;text-align:left}
+ #app .os-par-week-head b{line-height:1;font-size:12px}
+ #app .os-par-week .os-par-phase{grid-column:2;grid-row:1;text-align:right;overflow-wrap:anywhere;line-height:1}
+ #app .os-par-week .os-par-rail,#app .os-par-week [data-stride-journey-week-rows]{grid-column:1/-1}
+ #app .os-par-week:has(.os-par-adjust){min-width:0}
+ #app .os-par-main,#app .os-par-content{min-width:0;gap:3px}
+ #app .os-par-session>button{width:100%;margin:0}
+ #app .os-par .os-par-adjust{inset-inline-end:3px}
+ #app .os-ag-rest{min-height:13px;line-height:1}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #app .os-par-main>*{width:100%;max-width:100%;box-sizing:border-box}
+ #app .os-par .routehead{max-width:100%;min-width:0}
+ #app .os-par .routehead>:is(div,h2){min-width:0}
+ #app .os-par .os-par-session-top>span{padding-inline:3px;white-space:normal}
+ #app .os-par [data-stride-journey-week-rows]:has(.os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .os-par [data-stride-journey-week-rows]:has(.os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest)) .os-ag-day{grid-template-columns:minmax(0,1fr);gap:0}
+}
+#app .os-par-week .os-par-rail{max-inline-size:100%;min-inline-size:0;inline-size:100%;box-sizing:border-box;contain:paint}
+#app .os-ag-short-day{display:none}
+@media(max-height:700px) and (orientation:portrait){
+ #app .os-par-session>button{padding-inline:1px!important;white-space:normal!important;overflow-wrap:anywhere}
+}
+@media (orientation:landscape) and (max-height:515px),(max-height:700px) and (orientation:portrait){
+ #app .os-par [data-stride-journey-week-rows]:has(.os-ag-day:nth-child(7)) .os-ag-day{grid-template-columns:37px minmax(0,1fr);gap:2px;align-items:center}
+ #app .os-par .os-ag-short-day{display:inline}
+ #app .os-par .os-ag-long-day{display:none}
+ #app .os-ag-day .os-par-row{min-height:44px;height:44px;grid-template-columns:10px minmax(0,1fr) auto;padding:1px 3px}
+ #app .os-ag-day .os-par-row span:has(>b){min-width:0}
+ #app .os-ag-day .os-par-row b,#app .os-ag-day .os-par-row small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #app .os-ag-day .os-ag-title{display:inline}
+}
+@media (orientation:landscape) and (max-height:515px){
+ #app .os-par-week{position:static;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #app .os-par-week-head{grid-column:1;grid-row:1;display:block;text-align:left}
+ #app .os-par-week-head>button,#app .os-par-week-head [data-par-pivot]{display:none}
+ #app .os-par-week .os-par-phase{grid-column:2;grid-row:1;text-align:right}
+ #app .os-par-week .os-par-rail,#app .os-par-week [data-stride-journey-week-rows]{grid-column:1/-1}
+ #app .os-ag-rest{min-height:18px}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #app .os-par [data-stride-journey-week-rows]:has(.os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest) ~ .os-ag-day:not(.os-ag-rest)) .os-ag-day{grid-template-columns:37px minmax(0,1fr);gap:2px;align-items:center}
+}
+</style><style id="os-session-sheet-css">/* Scope: opened Parcours session itinerary only. Reader, rest and Journal untouched. */
+dialog.os-session-sheet[open]{inset:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));width:min(720px,calc(100vw - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right))));max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)));margin:auto;padding:7px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+dialog.os-session-sheet .os-sheet-head{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:stretch;gap:6px;margin:0 0 5px}
+dialog.os-session-sheet .os-sheet-head>button{width:44px;min-height:44px;height:100%;margin:0;padding:0;align-self:stretch}
+dialog.os-session-sheet .os-sheet-session{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;text-align:left;gap:7px;min-height:44px;border:1px solid var(--stride-border,#394641);background:var(--stride-surface,#1b2320);padding:4px 8px;border-radius:12px}
+dialog.os-session-sheet .os-sheet-session>i{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--accent,#79bba4);color:var(--accent,#79bba4);font-size:14px;font-style:normal}
+dialog.os-session-sheet .os-sheet-session h2{color:inherit;font-weight:780;font-size:15px;line-height:1.16;margin:0;overflow-wrap:anywhere}
+dialog.os-session-sheet .os-sheet-session small{display:block;color:inherit;opacity:.82;font-size:12px;line-height:1.1;margin-top:3px}
+dialog.os-session-sheet [data-stride-route-list]{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:3px;margin:0}
+dialog.os-session-sheet[data-os-two-cols] [data-stride-route-list]{grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog.os-session-sheet [data-stride-route-list] .stride-route-preview-row{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr);align-items:stretch;gap:3px;width:100%;min-width:0;margin:0;padding:0 2px;background:var(--stride-surface,#1b2320);border:1px solid var(--stride-border,#394641);border-radius:11px}
+dialog.os-session-sheet [data-stride-route-list] .stride-route-preview-row:has([data-route-handle]){grid-template-columns:16px minmax(0,1fr) 44px}
+dialog.os-session-sheet [data-stride-route-list] .stride-route-preview-row::before{content:var(--os-sheet-number);align-self:center;text-align:center;font-size:11px;opacity:.78;font-variant-numeric:tabular-nums}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise{display:flex;align-items:center;gap:5px;width:100%;min-width:0;min-height:44px;margin:0!important;padding:2px 3px!important;border:0!important;border-radius:8px;box-shadow:none;background:transparent!important;color:inherit!important;text-align:left}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise:focus-visible,dialog.os-session-sheet .stride-route-handle:focus-visible{outline:2px solid var(--accent,#79bba4);outline-offset:-2px}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise>div{min-width:0;flex:1}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise b{display:block;color:inherit;font-size:13px;font-weight:730;line-height:1.08;overflow-wrap:anywhere}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise small{display:inline;color:inherit;opacity:.84;font-size:11.5px;line-height:1.08;margin:0;white-space:normal;overflow-wrap:anywhere}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise small+small::before{content:" · "}
+dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise>span:last-child,dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise .stride-muscle-label{display:none!important}
+dialog.os-session-sheet [data-stride-route-list] .stride-exercise-thumb{width:27px;height:31px;flex:0 0 27px;object-fit:contain;object-position:center;border-radius:5px;margin:0}
+dialog.os-session-sheet .stride-route-handle{display:grid;place-items:center;min-height:44px;min-width:44px;width:44px;height:100%;margin:0;padding:0;color:var(--stride-muted,#a1b0aa)!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:9px;touch-action:none!important;cursor:grab}
+dialog.os-session-sheet .stride-route-handle svg{width:16px;height:24px;pointer-events:none}
+dialog.os-session-sheet .stride-route-dragging{z-index:3;opacity:.92}
+dialog.os-session-sheet .os-sheet-notes{margin:4px 0 0;border:1px solid var(--stride-border,#394641);border-radius:8px;padding:0 7px;font-size:13px}
+dialog.os-session-sheet .os-sheet-notes summary{padding:4px 0;cursor:pointer}
+dialog.os-session-sheet .os-sheet-layout>button[data-stride-pass-recovery]{min-height:44px;font-size:13px;margin:4px 0 0}
+dialog.os-session-sheet .os-sheet-notes :is(p,section,details){font-size:13px;margin:5px 0}
+dialog.os-session-sheet .os-sheet-notes [data-stride-route-status]{display:none}
+dialog.os-session-sheet:not([data-os-overflow]){overflow:hidden}
+@media(min-height:660px){dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise{min-height:48px}dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise b{font-size:14px}dialog.os-session-sheet [data-stride-route-list] .os-sheet-exercise small{font-size:12px}dialog.os-session-sheet .os-sheet-session h2{font-size:16px}}
+@media(min-width:560px) and (orientation:landscape){dialog.os-session-sheet{width:min(750px,calc(100vw - 16px));padding:6px}dialog.os-session-sheet .os-sheet-head{margin-bottom:4px}dialog.os-session-sheet [data-stride-route-list]{gap:3px 6px}}
+
+@media(max-width:365px) and (orientation:portrait){
+ dialog.os-session-sheet{padding:5px}
+ dialog.os-session-sheet .os-sheet-head{margin-bottom:4px}
+ dialog.os-session-sheet [data-stride-route-list]{gap:2px}
+ dialog.os-session-sheet [data-stride-route-list] .stride-route-preview-row{border:0;outline:1px solid var(--stride-border,#394641);outline-offset:-1px}
+}
+
+@media(max-width:379px){
+ dialog.os-session-sheet[data-os-two-cols] [data-stride-route-list] .stride-exercise-thumb{display:none!important}
+ dialog.os-session-sheet[data-os-two-cols] [data-stride-route-list] .os-sheet-exercise{padding-inline:1px!important}
+}
+
+dialog.os-session-sheet[data-os-dense] [data-stride-route-list] .stride-exercise-thumb{display:none!important}
+dialog.os-session-sheet[data-os-dense] [data-stride-route-list] .os-sheet-exercise{padding-block:0!important}
+dialog.os-session-sheet[data-os-dense] [data-stride-route-list] .os-sheet-exercise b{font-size:12.5px;line-height:1.04}
+
+@media(min-width:560px) and (orientation:landscape) and (max-height:420px){
+ dialog.os-session-sheet{padding-block:4px}
+ dialog.os-session-sheet .os-sheet-head{margin-bottom:3px}
+ dialog.os-session-sheet [data-stride-route-list]{gap:2px 6px}
+ dialog.os-session-sheet .os-sheet-notes summary{padding-block:2px}
+}
+</style></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
  const root=document.documentElement,portrait=matchMedia('(orientation:portrait)');
  const short=Math.min(screen.width,screen.height),long=Math.max(screen.width,screen.height);
@@ -5870,6 +6020,7 @@ function strideRouteBindEditor(dlg,initial,key,active=null){
  const list=dlg.querySelector('[data-stride-route-list]');if(!list)return;
  const profile=profiles.current,editable=()=>profiles.current===profile&&(active?active.valid():!d.active);
  let spec=initial,drag=null;
+ const isSheet=()=>dlg.classList.contains('os-session-sheet');
  function move(from,to,restoreFocus){
   if(!editable())return;
   const indices=slots(spec);
@@ -5888,11 +6039,17 @@ function strideRouteBindEditor(dlg,initial,key,active=null){
   if(restoreFocus)list.querySelector('[data-route-handle="'+to+'"]')?.focus({preventScroll:true});
   dlg.querySelector('[data-stride-route-status]').textContent='Ordre enregistré.';
  }
- function at(y){
+ function at(y,x){
   let nearest=null,distance=Infinity;
+  if(isSheet()){
+   const bounds=list.getBoundingClientRect();
+   if(x<bounds.left||x>bounds.right||y<bounds.top||y>bounds.bottom)return null;
+  }
   for(const row of list.querySelectorAll('[data-route-row]')){
    const r=row.getBoundingClientRect();
-   const center=(r.top+r.bottom)/2-(row===drag.row?drag.delta:0),diff=Math.abs(y-center);
+   const center=(r.top+r.bottom)/2-(row===drag.row?drag.delta:0);
+   const cx=(r.left+r.right)/2-(row===drag.row?(drag.deltaX||0):0);
+   const diff=isSheet()?Math.hypot(y-center,x-cx):Math.abs(y-center);
    if(diff<distance){nearest=row;distance=diff;}
   }
   return nearest;
@@ -5902,10 +6059,11 @@ function strideRouteBindEditor(dlg,initial,key,active=null){
   const bounds=dlg.getBoundingClientRect();
   const top=Math.max(bounds.top,0),bottom=Math.min(bounds.bottom,window.innerHeight);
   const speed=drag.clientY<top+45?-7:drag.clientY>bottom-45?7:0;
-  if(speed)dlg.scrollTop+=speed;
+  if(speed&&!isSheet())dlg.scrollTop+=speed;
   drag.delta=drag.clientY-drag.startY+dlg.scrollTop-drag.scrollTop;
-  drag.row.style.transform='translateY('+drag.delta+'px)';
-  const closest=at(drag.clientY);
+  drag.deltaX=isSheet()?drag.clientX-drag.startX:0;
+  drag.row.style.transform=isSheet()?'translate('+drag.deltaX+'px,'+drag.delta+'px)':'translateY('+drag.delta+'px)';
+  const closest=at(drag.clientY,drag.clientX);
   if(closest!==drag.target){
    drag.target?.classList.remove('stride-route-drop');
    if(closest!==drag.row)closest?.classList.add('stride-route-drop');
@@ -5925,11 +6083,11 @@ function strideRouteBindEditor(dlg,initial,key,active=null){
   const row=handle.closest('[data-route-row]');
   if(!row)return;
   e.preventDefault();handle.setPointerCapture(e.pointerId);
-  drag={row,from:Number(handle.dataset.routeHandle),pointer:e.pointerId,startY:e.clientY,clientY:e.clientY,scrollTop:dlg.scrollTop,delta:0,target:row};
+  drag={row,from:Number(handle.dataset.routeHandle),pointer:e.pointerId,startY:e.clientY,clientY:e.clientY,startX:e.clientX,clientX:e.clientX,deltaX:0,scrollTop:dlg.scrollTop,delta:0,target:row};
   row.classList.add('stride-route-dragging');paint();
  });
- list.addEventListener('pointermove',e=>{if(drag?.pointer===e.pointerId)drag.clientY=e.clientY});
- list.addEventListener('pointerup',e=>{if(drag?.pointer===e.pointerId){drag.clientY=e.clientY;drag.target=at(e.clientY);end(true)}});
+ list.addEventListener('pointermove',e=>{if(drag?.pointer===e.pointerId){drag.clientY=e.clientY;drag.clientX=e.clientX;}});
+ list.addEventListener('pointerup',e=>{if(drag?.pointer===e.pointerId){drag.clientY=e.clientY;drag.clientX=e.clientX;drag.target=at(e.clientY,e.clientX);end(true)}});
  for(const type of ['pointercancel','lostpointercapture'])list.addEventListener(type,e=>{if(drag?.pointer===e.pointerId)end(false)});
  list.addEventListener('keydown',e=>{
   const b=e.target.closest('[data-route-handle]'),delta=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;
@@ -6266,7 +6424,8 @@ function strideUpcomingSession(i=d.program?.completed,source=null){
  if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);
  if(optional)dlg.querySelector('[data-stride-pass-recovery]').addEventListener('click',()=>{if(dlg.isConnected)stridePassRecovery(current,i,owner);});
  dlg.addEventListener('close',()=>{dlg.remove();source?.focus({preventScroll:true})},{once:true});document.body.appendChild(dlg);if(editable)strideRouteBindEditor(dlg,spec,key);dlg.showModal();
- if(source)strideJourneyCompactPreview(dlg);
+ if(source)strideParcoursSessionSheet(dlg,{source,name:sessionName(current,i)||'Séance prévue',
+  ordinal:i+1,state:future?'future':'next',status:(future?'À venir':'Prochaine séance')+(stridePlannedRecovery(current,i)?' · Récupération facultative':'')});
 }
 function stridePreviewPreparedOnce(){
  const q=d.strideOnce;
@@ -6385,7 +6544,8 @@ function strideProgramRoadmap(trigger){
   rows.split=rows.findIndex(([h,,,kind],i)=>i>0&&kind!=='progress'&&/^(Semaines? \d|Pourquoi cette|Dernier ajustement)/.test(h));
   hero='<section class="os-rm-hero"><p class="os-rm-tag">'+esc(format||'Plan d’entraînement')+'</p>'+
    '<h3 data-rm-name>'+esc(name)+'</h3><div class="os-rm-overflow-title" hidden>'+button('Lire l’intitulé complet','data-rm-read-title')+'</div>'+
-   '<div class="os-rm-metrics">'+metric(String(weeks),weeks===1?'Semaine':'Semaines')+metric(String(planned),totalLabel)+metric(target?String(target)+' min':'—',ask?'Durée cible / séance':'Durée cible par défaut')+'</div>'+(storedNote?'<p class="os-rm-why"><strong>Note enregistrée par le Coach</strong> '+esc(storedNote)+'</p>'+button('Lire la note du Coach','data-rm-read-why hidden'):'')+'</section>';
+   '<div class="os-rm-metrics">'+metric(String(weeks),weeks===1?'Semaine':'Semaines')+metric(String(planned),totalLabel)+metric(target?String(target)+' min':'—',ask?'Durée cible / séance':'Durée cible par défaut')+'</div>'+(storedNote?'<p class="os-rm-why"><strong>Note enregistrée par le Coach</strong> '+esc(storedNote)+'</p>'+button('Lire la note du Coach','data-rm-read-why hidden'):'')+
+   '<button type="button" class="os-rm-adjust-row" data-rm-adjust><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5h5m5 0h6M4 12h10m5 0h1M4 19h2m5 0h9M9 3v4m5 3v4M6 17v4"/></svg><span>Ajuster mon programme</span></button></section>';
   const breakdown=[...weekly].map(([key,n])=>'<li><span>'+esc(key)+'</span><strong aria-label="'+esc(key+' : '+n)+'">'+n+'</strong></li>');
   const compact=breakdown.length<=3?breakdown:breakdown.slice(0,2).concat('<li><span>Autres séances</span><strong>'+(end-start-[...weekly.values()].slice(0,2).reduce((a,b)=>a+b,0))+'</strong></li>');
   const phaseDisplay=p.trial?'Cycle d’essai':phase.label;
@@ -6404,6 +6564,7 @@ function strideProgramRoadmap(trigger){
  '#strideProgramRoadmap[open]{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:0;border-radius:0;display:grid;grid-template-columns: minmax(0,620px);grid-template-rows:auto minmax(0,1fr) auto;justify-content:center;gap:12px;overflow:clip;box-shadow:none;font-family:inherit;-webkit-text-size-adjust:100%;text-size-adjust:100%}'+
  '#strideProgramRoadmap *{box-sizing:border-box} #strideProgramRoadmap :is(h2,h3,p,section,button){margin:0} #strideProgramRoadmap :is(p,span,small){color:inherit} #strideProgramRoadmap [hidden]{display:none!important}'+
  '#strideProgramRoadmap button{font-family:inherit;min-width:0;width:auto;min-height:44px;background:transparent;color:inherit;border:1px solid var(--stride-border,#394641);font-size:15px;line-height:1.15;padding:6px 8px;border-radius:13px;font-weight:650}'+
+ '#strideProgramRoadmap[open] .os-rm-hero:has(.os-rm-adjust-row){position:relative;padding-bottom:48px!important;align-content:start;min-height:0;grid-auto-rows:min-content} #strideProgramRoadmap[open] button.os-rm-adjust-row{position:absolute;inset:auto -1px -1px;display:flex;align-items:center;justify-content:center;gap:8px;width:auto;height:44px;min-height:44px;max-height:44px;margin:0;background:transparent!important;border:0!important;border-top:1px solid var(--stride-border,#394641)!important;border-radius:0 0 15px 15px;color:color-mix(in srgb,var(--accent,#79bba4) 78%,#e0e7e3)!important;font-weight:650} #strideProgramRoadmap[open] .os-rm-adjust-row :is(svg,span){color:inherit!important} #strideProgramRoadmap[open] .os-rm-adjust-row svg{flex:0 0 21px;width:21px!important;height:21px!important;max-width:21px;max-height:21px;position:static;margin:0;padding:0;display:block} #strideProgramRoadmap[open] .os-rm-adjust-row>span{display:inline;position:static;margin:0;padding:0;line-height:1.15} @media(orientation:landscape) and (max-height:515px){#strideProgramRoadmap[open] .os-rm-hero:has(.os-rm-adjust-row) .os-rm-metrics{padding-top:3px} #strideProgramRoadmap[open] .os-rm-hero:has(.os-rm-adjust-row) .os-rm-metrics strong{font-size:clamp(16px,2.7vw,21px);white-space:nowrap} #strideProgramRoadmap[open] .os-rm-hero:has(.os-rm-adjust-row) .os-rm-metrics span{font-size:12px} #strideProgramRoadmap[open] .os-rm-hero:has(.os-rm-adjust-row) h3{font-size:18px}}'+
  '#strideProgramRoadmap button:focus-visible{outline:2px solid var(--accent,#79bba4);outline-offset:-2px} #strideProgramRoadmap .os-rm-head{display:flex;gap:10px;align-items:center} #strideProgramRoadmap .os-rm-head button{width:44px;flex:none;font-size:26px;line-height:.75}'+
  '#strideProgramRoadmap .os-rm-head p{opacity:.79;font-size:14px;line-height:1.2} #strideProgramRoadmap .os-rm-head h2{color:inherit;font-size:23px;line-height:1.12;font-weight:800}'+
  '#strideProgramRoadmap .os-rm-main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;align-content:stretch}'+
@@ -6515,6 +6676,7 @@ function strideProgramRoadmap(trigger){
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-rm-back')){if(detail)toggleDetail(false);else dlg.close();}
   if(b.hasAttribute('data-rm-goals')){dlg.close();goalEditor(true);}
+  if(b.hasAttribute('data-rm-adjust')){strideParcoursAdjust(b);return;}
   if(b.hasAttribute('data-rm-journey')){dlg.close();show('journey');}
   if(b.hasAttribute('data-rm-read-title'))toggleDetail(true,'title',b);
   if(b.hasAttribute('data-rm-read-why'))toggleDetail(true,'why',b);
@@ -6565,9 +6727,21 @@ function strideParcoursTitle(name){
  const title=String(name||'');
  return /^(?:Upper Body [AB]|Lower Body [AB]|Push|Pull) · /.test(title)?title.split(' · ',2):[title];
 }
+// A day is the native JS weekday (0 Sunday), slot is the existing zero-based programme ordinal.
+function strideParcoursAgendaSlots(p,w){
+ const names=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+ const days=strideCheckedWeekdays(p.strideWeekdays,p.frequency);
+ const anchor=Number.isFinite(p.started)&&p.started>0?new Date(p.started).getDay():null;
+ const dated=days.length>0&&anchor!==null;
+ const slots=dated?days.slice().sort((x,y)=>(x-anchor+7)%7-(y-anchor+7)%7):[];
+ return {dated,slots:names.map((name,i)=>{
+  const day=(i+1)%7,index=slots.indexOf(day),slot=w*p.frequency+index;
+  return {day,name,slot:index>=0&&slot<p.total?slot:null};
+ })};
+}
 function strideParcoursWeekRows(p,a,h,w){
+ const agenda=strideParcoursAgendaSlots(p,w),entries=new Map();
  const by=strideParcoursRecords(p,h),passed=new Set(strideRecoveryPasses(p));
- let out='';
  for(let i=w*p.frequency;i<Math.min(p.total,(w+1)*p.frequency);i++){
   const rec=by.get(i),active=a&&!a.once&&!a.supplemental&&a.programId===p.id&&a.sessionNumber===i+1;
   const name=active?a.sessionName:rec?.x.sessionName||sessionName(p,i);
@@ -6579,11 +6753,13 @@ function strideParcoursWeekRows(p,a,h,w){
   else if(i<p.completed){status='Détail indisponible dans le Journal';badge='–';state='past';}
   else {status=(i===p.completed?'Prochaine séance':'À venir')+(stridePlannedRecovery(p,i)?' · Récupération facultative':'');badge=i===p.completed?'→':'○';state=i===p.completed?'next':'future';if(!a||i>p.completed)action='strideParcoursUpcoming('+i+',this)';}
   const title=strideParcoursTitle(name)[0];
-  const row='<i aria-hidden="true">'+badge+'</i><span><b>Séance '+(i+1)+(title?' · '+esc(title):'')+'</b><small>'+esc(status)+'</small></span>'+(action?'<span aria-hidden="true" class="os-par-chevron">›</span>':'');
+  const row='<i aria-hidden="true">'+badge+'</i><span><b>Séance '+(i+1)+(title?' <span class="os-ag-title">· '+esc(title)+'</span>':'')+'</b><small>'+esc(status)+'</small></span>'+(action?'<span aria-hidden="true" class="os-par-chevron">›</span>':'');
   const attr=' class="os-par-row os-par-'+state+'" data-par-slot="'+i+'"'+(rec?' data-par-record="'+rec.index+'"':'');
-  out+=action?'<button type="button"'+attr+' onclick="'+action+'">'+row+'</button>':'<div'+attr+'>'+row+'</div>';
+  entries.set(i,action?'<button type="button"'+attr+' onclick="'+action+'">'+row+'</button>':'<div'+attr+'>'+row+'</div>');
  }
- return out||'<p>Aucune séance prévue cette semaine.</p>';
+ if(!agenda.dated)return '<p class="os-ag-undated">Jours non renseignés · séances dans l’ordre du programme</p>'+([...entries.values()].join('')||'<p>Aucune séance prévue cette semaine.</p>');
+ return agenda.slots.map(({name,day,slot})=>'<div class="os-ag-day'+(slot===null?' os-ag-rest':'')+'" data-par-day="'+day+'"><span class="os-ag-name" aria-label="'+name+'"><span class="os-ag-long-day">'+name+'</span><span class="os-ag-short-day">'+name.slice(0,3)+'.</span></span>'+
+ (slot===null?'<span class="os-ag-rest-label">Repos</span>':entries.get(slot))+'</div>').join('');
 }
 function strideParcoursSchedule(p,a,h,w){
  const current=strideParcoursWeek(p,a),button=(i)=>{
@@ -6592,7 +6768,7 @@ function strideParcoursSchedule(p,a,h,w){
  };
  return '<div class="os-par-week-head"><button type="button" data-par-prev aria-label="Semaine précédente" onclick="strideParcoursMove(-1)">‹</button><div><b data-par-heading></b><small data-par-pivot></small></div><button type="button" data-par-next aria-label="Semaine suivante" onclick="strideParcoursMove(1)">›</button></div>'+
   '<div class="os-par-rail" role="group" aria-label="Semaines du programme">'+Array.from({length:p.weeks},(_,i)=>button(i)).join('')+'</div>'+
-  '<p class="os-par-phase" data-par-phase></p><div data-stride-journey-week-rows>'+strideParcoursWeekRows(p,a,h,w)+'</div>'+strideJourneyPager('weeks');
+  '<p class="os-par-phase" data-par-phase></p><div data-stride-journey-week-rows aria-label="Agenda de la semaine">'+strideParcoursWeekRows(p,a,h,w)+'</div>';
 }
 function strideParcoursSwitch(w,focus=false,record=-1){
  const root=app.querySelector('.os-par'),p=d.program,week=root?.querySelector('.os-par-week');
@@ -6606,9 +6782,8 @@ function strideParcoursSwitch(w,focus=false,record=-1){
  const rail=week.querySelector('.os-par-rail'),selected=rail.querySelector('[data-par-week="'+w+'"]');
  if(selected){const left=selected.offsetLeft-rail.offsetLeft;rail.scrollLeft=Math.max(0,left-(rail.clientWidth-selected.offsetWidth)/2);}
  const rows=week.querySelector('[data-stride-journey-week-rows]');delete rows.dataset.uxAnchor;rows.innerHTML=strideParcoursWeekRows(p,d.active,d.history,w);
- const idx=Array.from(rows.children).findIndex(x=>Number(x.dataset.parRecord)===record);
- strideJourneyPage(rows,0,idx);
- if(idx>=0)rows.children[idx].focus({preventScroll:true});else if(focus)selected?.focus({preventScroll:true});
+ const target=record>=0?rows.querySelector('[data-par-record="'+record+'"]'):null;
+ if(target)target.focus({preventScroll:true});else if(focus)selected?.focus({preventScroll:true});
 }
 function strideParcoursMove(delta){
  const week=app.querySelector('.os-par-week');if(week)strideParcoursSwitch(Number(week.dataset.parSelected)+delta);
@@ -6623,16 +6798,11 @@ function strideParcoursItinerary(source){
   return '<div class="stride-route-preview-row">'+stridePreviewExercise(k,strideRouteDose(k,spec),'<small>'+esc(status)+'</small>',strideConsultPlannedAttrs(k,spec,strideRouteDose(k,spec)))+'</div>'}).join('');
  dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" data-par-close>‹</button><div><h2 id="strideJourneyItineraryTitle">'+esc(a.sessionName||'Séance en cours')+'</h2><small>Itinéraire de la séance en cours</small></div></header><div data-stride-route-list>'+rows+'</div>';
  dlg.querySelector('[data-par-close]').onclick=()=>dlg.close();
- dlg.addEventListener('close',()=>{dlg.remove();source?.focus({preventScroll:true})},{once:true});document.body.append(dlg);dlg.showModal();dlg.classList.add('ux266-preview');
- const list=dlg.querySelector('[data-stride-route-list]');list.insertAdjacentHTML('afterend',strideJourneyPager('workout'));strideJourneyPage(list);
+ dlg.addEventListener('close',()=>{dlg.remove();source?.focus({preventScroll:true})},{once:true});document.body.append(dlg);dlg.showModal();
+ strideParcoursSessionSheet(dlg,{source,name:a.sessionName||'Séance en cours',status:a.partial?'Séance interrompue':'Séance en cours',
+  ordinal:a.once||a.supplemental?null:a.sessionNumber,state:a.partial?'part':'active',active:true});
 }
-function strideParcoursUpcoming(i,source){
- strideUpcomingSession(i,source);
- const dlg=document.getElementById('strideUpcomingSession');
- const organize=dlg?.querySelector('.ux266-preview-toolbar button:nth-child(3)');
- // Existing editor only; if stock refuses it, no new writer or action is mounted.
- organize?.click();
-}
+function strideParcoursUpcoming(i,source){strideUpcomingSession(i,source);}
 function strideParcoursExtras(source){
  const cards=strideDemoReadyCards(),notes=Array.isArray(d.active?.coachNotes)?d.active.coachNotes.filter(x=>typeof x==='string'&&x.trim()):[];
  if(!cards&&!notes.length)return;
@@ -6657,7 +6827,7 @@ function strideParcoursExtras(source){
 }
 function strideParcoursAdjust(source){
  const dlg=document.createElement('dialog');dlg.className='os-par-info';
- dlg.innerHTML='<h2>Ajuster mon programme</h2><p>'+(d.active?'La séance en cours reste intacte. ':'')+'La modification de la durée et du rythme n’est pas encore disponible ici. Aucun changement n’a été appliqué.</p><button type="button">Retour au parcours</button>';
+ dlg.innerHTML='<h2>Ajuster mon programme</h2><p>'+(d.active?'La séance en cours reste intacte. ':'')+'La modification de la durée et du rythme n’est pas encore disponible ici. Aucun changement n’a été appliqué.</p><button type="button">'+(source?.closest('#strideProgramRoadmap')?'Retour au programme':'Retour au parcours')+'</button>';
  dlg.querySelector('button').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{dlg.remove();source?.focus({preventScroll:true})},{once:true});document.body.append(dlg);dlg.showModal();
 }
 function strideParcoursMount(){
@@ -6719,42 +6889,114 @@ function strideJourneySetTab(name){
  for(const b of root.querySelectorAll('[data-ux-tab]'))b.setAttribute('aria-pressed',String(b.dataset.uxTab===name));
  for(const list of root.querySelectorAll('[data-stride-journey-week-rows],[data-ux-itinerary],[data-ux-options]'))strideJourneyPage(list);
 }
-function strideJourneyCompactPreview(dlg){
- const list=dlg.querySelector('[data-stride-route-list]');if(!list)return;
- dlg.classList.add('ux266-preview');
- list.insertAdjacentHTML('afterend',strideJourneyPager('exercise'));
- const commands=Array.from(dlg.children).filter(el=>el!==list&&el!==list.nextElementSibling&&!el.matches('header'));
- let index=0,toolbar=document.createElement('div');
- toolbar.className='ux266-preview-toolbar';
- const mayOrganize=!!list.querySelector('[data-route-handle]');
- toolbar.innerHTML='<button type="button" aria-pressed="true">Exercices</button><button type="button" aria-pressed="false">Consignes</button>'+(mayOrganize?'<button type="button" aria-pressed="false">Organiser</button>':'');
- const notes=document.createElement('div');notes.className='ux266-preview-notes';notes.hidden=true;
- const page=document.createElement('div');page.className='ux266-preview-note';notes.append(page);
- const update=()=>{commands.forEach((el,k)=>{if(!el.matches('[data-stride-route-status]'))el.hidden=k!==index;});notes.querySelector('output').textContent=(index+1)+' / '+commands.length;notes.querySelector('[data-ux-prev]').disabled=index===0;notes.querySelector('[data-ux-next]').disabled=index===commands.length-1;};
- for(const el of commands){if(el.matches('[data-stride-route-status]')){el.classList.add('ux266-only-sr');continue;}page.append(el);}
- notes.insertAdjacentHTML('beforeend',strideJourneyPager('notes'));
- notes.querySelector('[data-ux-prev]').onclick=()=>{if(index>0){index--;update()}};
- notes.querySelector('[data-ux-next]').onclick=()=>{if(index<commands.length-1){index++;update()}};
- const [ex,more,sort]=toolbar.children;
- const pick=mode=>{const isNotes=mode==='info',isSort=mode==='sort';notes.hidden=!isNotes;list.hidden=isNotes;list.nextElementSibling.hidden=isNotes;ex.setAttribute('aria-pressed',String(mode==='view'));more.setAttribute('aria-pressed',String(isNotes));sort?.setAttribute('aria-pressed',String(isSort));dlg.classList.toggle('ux266-sorting',isSort);if(!isNotes)strideJourneyPage(list);};
- ex.onclick=()=>pick('view');more.onclick=()=>pick('info');if(sort)sort.onclick=()=>pick('sort');
- dlg.querySelector('header').after(toolbar);dlg.append(notes);update();
- function addArrows(){
-  for(const handle of list.querySelectorAll('[data-route-handle]')){
-   if(handle.parentElement.querySelector('[data-ux-order]'))continue;
-   const box=document.createElement('span');box.className='ux266-order';box.dataset.uxOrder='';
-   for(const [key,mark,label] of [['ArrowUp','↑','Monter cet exercice'],['ArrowDown','↓','Descendre cet exercice']]){
-    const b=document.createElement('button');b.type='button';b.textContent=mark;b.setAttribute('aria-label',label);
-    b.onclick=()=>{const from=Number(handle.dataset.routeHandle);const to=from+(key==='ArrowUp'?-1:1);const next=list.querySelector('[data-route-handle="'+to+'"]');if(!next)return;handle.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));const repl=list.querySelector('[data-route-handle="'+to+'"]');if(repl){strideJourneyPage(list,0,Array.from(list.children).indexOf(repl.closest('.stride-route-preview-row')||repl.parentElement));repl.focus({preventScroll:true});}};
-    box.append(b);
-   }
-   handle.after(box);
-  }
-  strideJourneyPage(list);
+/* Parcours session sheet, not applied to recovery/Journal exercise cards. */
+function strideParcoursSessionSheet(dlg,{source=null,name='',status='',state='future',ordinal=null,active=false}={}){
+ const list=dlg.querySelector('[data-stride-route-list]'),head=dlg.querySelector('header');
+ if(!list||!head)return false; // Any blocked/safety-only screen keeps its original structure.
+ dlg.classList.remove('ux266-preview','ux266-sorting');dlg.classList.add('os-session-sheet');
+ if(active)dlg.dataset.osSheetActive='';
+ dlg.setAttribute('aria-labelledby','osSheetTitle');
+ head.classList.add('os-sheet-head');
+ const back=head.querySelector('button');if(!back)return false;
+ const smallLabel=source?.matches('.os-par-row')?source.querySelector('small')?.textContent.trim():null;
+ const sourceStatus=smallLabel||status;
+ const sourceState=source?.matches('.os-par-row')?['future','next','active','part','done','past'].find(s=>source.classList.contains('os-par-'+s)):null;
+ const stateClass=sourceState||state;
+ const sourceBadge=source?.matches('.os-par-row')?source.querySelector(':scope > i')?.textContent:null;
+ const cleanName=source?.matches('.os-par-row')?source.querySelector('b')?.textContent.trim():null;
+ const title=cleanName||((Number.isInteger(ordinal)&&ordinal>0?'Séance '+ordinal+' · ':'')+name);
+ const card=document.createElement('div');card.className='os-par-row os-par-'+stateClass+' os-sheet-session';
+ card.innerHTML='<i aria-hidden="true">'+esc(sourceBadge||({active:'▶',next:'→',part:'◐',future:'○'})[stateClass]||'○')+'</i>'+
+   '<div><h2 tabindex="-1" id="osSheetTitle">'+esc(title)+'</h2><small>'+esc(sourceStatus)+'</small></div>';
+ const sourceTitle=source?.matches('.os-par-row')?source.querySelector('b'):null;
+ if(sourceTitle){
+  const from=getComputedStyle(sourceTitle),to=card.querySelector('h2').style;
+  for(const name of ['fontFamily','fontSize','fontWeight','lineHeight'])to[name]=from[name];
  }
- const updates=new MutationObserver(entries=>{if(entries.some(x=>x.target===list))addArrows()});updates.observe(list,{childList:true});
- dlg.addEventListener('close',()=>updates.disconnect(),{once:true});addArrows();
+ head.replaceChildren(back,card);
+ // Some touch browsers suppress the click after an earlier captured drag. A fresh
+ // short tap on the original back button may still close this exact sheet.
+ let backTap=null;
+ back.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'&&e.isPrimary&&e.button===0)backTap={id:e.pointerId,x:e.clientX,y:e.clientY};
+ });
+ back.addEventListener('pointercancel',()=>{backTap=null});
+ back.addEventListener('pointerup',e=>{
+  const tap=backTap;backTap=null;
+  if(!tap||tap.id!==e.pointerId||e.pointerType!=='touch'||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8||
+    !back.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
+  // Wait for the normal native click first; this is a fallback, not a second route.
+  setTimeout(()=>{if(dlg.isConnected&&dlg.open&&back.isConnected)dlg.close()},100);
+ });
+ const notes=document.createElement('details');notes.className='os-sheet-notes';
+ const summary=document.createElement('summary');summary.textContent='Infos sur cette séance';notes.append(summary);
+ const protectedActions=[];
+ for(const node of [...dlg.children]){
+  if(node===head||node===list)continue;
+  if(node.hasAttribute('data-stride-route-status')){node.classList.add('ux266-only-sr');continue;}
+  if(node.matches('button')&&node.textContent.trim()==='Fermer'&&!node.hasAttribute('data-stride-pass-recovery')){node.remove();continue;}
+  if(node.matches('[data-stride-pass-recovery],[role="alert"]')){protectedActions.push(node);continue;}
+  // Existing contextual notices are still readable in the same page. Their handlers remain bound.
+  notes.append(node);
+ }
+ const body=document.createElement('div');body.className='os-sheet-layout';dlg.append(body);body.append(list);
+ for(const a of protectedActions)body.append(a);
+ if(notes.children.length>1)body.append(notes);
+ list.setAttribute('aria-label','Tous les exercices, dans l’ordre de la séance');
+ function decorate(){
+  for(const [i,row] of [...list.children].entries()){
+   row.style.setProperty('--os-sheet-number','"'+(i+1)+'"');
+   row.setAttribute('data-os-position',i+1);
+   const renderer=row.querySelector(':scope > .journey-step');
+   if(renderer){
+    renderer.classList.add('os-sheet-exercise');
+    const contents=renderer.querySelector(':scope > div');
+    const primary=contents?.querySelector('small:not(.stride-muscle-label)');
+    if(primary&&renderer.tagName==='BUTTON'){
+     const full=renderer.dataset.consultPrimary||primary.textContent.trim();
+     const [dose,...notes]=full.split(' · ');
+     if(notes.length&&dose){
+      // The exact prescription, including repère/cues, is intact in the common exercise sheet.
+      primary.textContent=dose;
+      primary.title=full;
+     }
+    }
+   }
+   const handle=row.querySelector('[data-route-handle]');
+   if(handle){
+    handle.setAttribute('aria-describedby','osSheetKeyHelp');
+    handle.innerHTML='<svg viewBox="0 0 16 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="6" r="1.15"/><circle cx="10" cy="6" r="1.15"/><circle cx="6" cy="12" r="1.15"/><circle cx="10" cy="12" r="1.15"/><circle cx="6" cy="18" r="1.15"/><circle cx="10" cy="18" r="1.15"/></svg>';
+   }
+  }
+  dlg.dataset.osCount=String(list.children.length);
+ }
+ const keyHelp=document.createElement('span');keyHelp.id='osSheetKeyHelp';keyHelp.className='ux266-only-sr';
+ keyHelp.textContent='Glisse avec la poignée. Au clavier : flèche haute rapproche du début, flèche basse rapproche de la fin.';
+ dlg.append(keyHelp);
+ function fit(){
+  if(!dlg.isConnected||!dlg.open)return;
+  dlg.removeAttribute('data-os-overflow');
+  dlg.toggleAttribute('data-os-dense',list.children.length>=9&&innerWidth<380);
+  dlg.toggleAttribute('data-os-two-cols',innerWidth>=560&&innerWidth>innerHeight);
+  const over=()=>dlg.scrollHeight>dlg.clientHeight+1||list.scrollWidth>list.clientWidth+1;
+  if(over()&&innerWidth>=310&&!dlg.hasAttribute('data-os-two-cols')){
+   const singleHeight=dlg.scrollHeight;dlg.setAttribute('data-os-two-cols','');
+   if(over()&&dlg.scrollHeight>=singleHeight)dlg.removeAttribute('data-os-two-cols');
+  }
+  if(over())dlg.setAttribute('data-os-overflow','');
+ }
+ decorate();fit();
+ const observer=new MutationObserver(records=>{
+  if(records.some(r=>r.target===list)){decorate();fit();}
+ });
+ observer.observe(list,{childList:true});
+ window.addEventListener('resize',fit);
+ notes.addEventListener('toggle',fit);
+ dlg.addEventListener('close',()=>{observer.disconnect();window.removeEventListener('resize',fit)},{once:true});
+ card.querySelector('h2').focus({preventScroll:true});
+ return true;
 }
+
 if(typeof window!=='undefined')window.addEventListener('resize',()=>{for(const list of document.querySelectorAll('.os-par [data-stride-journey-week-rows],.ux266-preview [data-stride-route-list]'))strideJourneyPage(list)});
 
 function journeyMarkup(p,a,h){

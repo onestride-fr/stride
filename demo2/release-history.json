@@ -1,6 +1,15 @@
 {
-  "currentVersion": "1.0.216",
+  "currentVersion": "1.0.217",
   "entries": [
+    {
+      "version": "1.0.217",
+      "displayVersion": "1.0.217",
+      "summary": [
+        "Mon parcours présente la semaine et l’ensemble de ses séances dans un agenda compact.",
+        "Les fiches de séance donnent accès aux exercices et à leurs images. Les indicateurs des illustrations sont plus discrets.",
+        "Le planning reste consultatif : aucun déplacement de séance ni changement automatique de programme."
+      ]
+    },
     {
       "version": "1.0.216",
       "displayVersion": "1.0.216",
