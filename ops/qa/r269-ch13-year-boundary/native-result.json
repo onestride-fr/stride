@@ -1,0 +1,282 @@
+{
+  "version": "158.0.8127.0",
+  "html": "c1847c59ceb805a35c49cf486daa70fa891bac6507084a435b7c99bb5828f0a8",
+  "sw": "29d5de5a8b2f5711bd51415e40c62ee547c0e7be099c34b031d7c9045fc82b51",
+  "drops": 84,
+  "results": [
+    {
+      "freq": 3,
+      "current": {
+        "selection": 2,
+        "rows": [
+          {
+            "i": 6,
+            "hidden": false,
+            "record": "0",
+            "text": "✓Séance 7 · Dernière séance 2026Terminée›"
+          },
+          {
+            "i": 7,
+            "hidden": false,
+            "record": "1",
+            "text": "✓Séance 8 · Première séance 2027Terminée›"
+          },
+          {
+            "i": 8,
+            "hidden": false,
+            "record": null,
+            "text": "▶Séance 9 · En coursSéance en cours›"
+          }
+        ],
+        "rest": 0
+      },
+      "middle": {
+        "selection": 1,
+        "rows": [
+          {
+            "i": 3,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 4 · Full Body ADétail indisponible dans le Journal"
+          },
+          {
+            "i": 4,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 5 · Full Body BDétail indisponible dans le Journal"
+          },
+          {
+            "i": 5,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 6 · Full Body ADétail indisponible dans le Journal"
+          }
+        ],
+        "rest": 0
+      },
+      "previous": {
+        "selection": 0,
+        "rows": [
+          {
+            "i": 0,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 1 · Full Body ADétail indisponible dans le Journal"
+          },
+          {
+            "i": 1,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 2 · Full Body BDétail indisponible dans le Journal"
+          },
+          {
+            "i": 2,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 3 · Full Body ADétail indisponible dans le Journal"
+          }
+        ],
+        "rest": 0
+      },
+      "offline": {
+        "selection": 2,
+        "rows": [
+          {
+            "i": 6,
+            "hidden": false,
+            "record": "0",
+            "text": "✓Séance 7 · Dernière séance 2026Terminée›"
+          },
+          {
+            "i": 7,
+            "hidden": false,
+            "record": "1",
+            "text": "✓Séance 8 · Première séance 2027Terminée›"
+          },
+          {
+            "i": 8,
+            "hidden": false,
+            "record": null,
+            "text": "▶Séance 9 · En coursSéance en cours›"
+          }
+        ],
+        "rest": 0
+      },
+      "backTests": [
+        {
+          "n": 0,
+          "returnedWeek": 3,
+          "focusedRecord": 0,
+          "detailDate": "31 décembre 2026"
+        },
+        {
+          "n": 1,
+          "returnedWeek": 3,
+          "focusedRecord": 1,
+          "detailDate": "1 janvier 2027"
+        }
+      ]
+    },
+    {
+      "freq": 7,
+      "current": {
+        "selection": 2,
+        "rows": [
+          {
+            "i": 14,
+            "hidden": false,
+            "record": "0",
+            "text": "✓Séance 15 · Dernière séance 2026Terminée›"
+          },
+          {
+            "i": 15,
+            "hidden": false,
+            "record": "1",
+            "text": "✓Séance 16 · Première séance 2027Terminée›"
+          },
+          {
+            "i": 16,
+            "hidden": false,
+            "record": null,
+            "text": "▶Séance 17 · En coursSéance en cours›"
+          }
+        ],
+        "rest": 0
+      },
+      "middle": {
+        "selection": 1,
+        "rows": [
+          {
+            "i": 7,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 8 · Full Body ADétail indisponible dans le Journal"
+          },
+          {
+            "i": 8,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 9 · Récupération activeDétail indisponible dans le Journal"
+          },
+          {
+            "i": 9,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 10 · Full Body BDétail indisponible dans le Journal"
+          },
+          {
+            "i": 10,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 11 · Récupération activeDétail indisponible dans le Journal"
+          },
+          {
+            "i": 11,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 12 · Full Body ADétail indisponible dans le Journal"
+          },
+          {
+            "i": 12,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 13 · Récupération activeDétail indisponible dans le Journal"
+          },
+          {
+            "i": 13,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 14 · Récupération activeDétail indisponible dans le Journal"
+          }
+        ],
+        "rest": 0
+      },
+      "previous": {
+        "selection": 0,
+        "rows": [
+          {
+            "i": 0,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 1 · Full Body ADétail indisponible dans le Journal"
+          },
+          {
+            "i": 1,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 2 · Récupération activeDétail indisponible dans le Journal"
+          },
+          {
+            "i": 2,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 3 · Full Body BDétail indisponible dans le Journal"
+          },
+          {
+            "i": 3,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 4 · Récupération activeDétail indisponible dans le Journal"
+          },
+          {
+            "i": 4,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 5 · Full Body ADétail indisponible dans le Journal"
+          },
+          {
+            "i": 5,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 6 · Récupération activeDétail indisponible dans le Journal"
+          },
+          {
+            "i": 6,
+            "hidden": false,
+            "record": null,
+            "text": "–Séance 7 · Récupération activeDétail indisponible dans le Journal"
+          }
+        ],
+        "rest": 0
+      },
+      "offline": {
+        "selection": 2,
+        "rows": [
+          {
+            "i": 14,
+            "hidden": false,
+            "record": "0",
+            "text": "✓Séance 15 · Dernière séance 2026Terminée›"
+          },
+          {
+            "i": 15,
+            "hidden": false,
+            "record": "1",
+            "text": "✓Séance 16 · Première séance 2027Terminée›"
+          },
+          {
+            "i": 16,
+            "hidden": false,
+            "record": null,
+            "text": "▶Séance 17 · En coursSéance en cours›"
+          }
+        ],
+        "rest": 0
+      },
+      "backTests": [
+        {
+          "n": 0,
+          "returnedWeek": 3,
+          "focusedRecord": 0,
+          "detailDate": "31 décembre 2026"
+        },
+        {
+          "n": 1,
+          "returnedWeek": 3,
+          "focusedRecord": 1,
+          "detailDate": "1 janvier 2027"
+        }
+      ]
+    }
+  ]
+}
