@@ -20,7 +20,7 @@ const lots = [
   {
     "id": "UX-02 · Compte",
     "state": "Compte connecté non vérifié sur r276",
-    "proof": "Préparer puis tester Google et e-mail avec reprise. La r276 vierge ouvre un profil local.",
+    "proof": "Codex 4 reprend la création et la restauration locale. Le compte connecté reste à raccorder et à vérifier séparément.",
     "chapters": [
       [
         "03. Identification et création de compte",
@@ -36,8 +36,8 @@ const lots = [
   },
   {
     "id": "UX-03 · Profil",
-    "state": "Champs et règles d’âge recensés",
-    "proof": "Tester la création puis la modification isolée via les mêmes composants.",
+    "state": "Assemblé et contre-testé en Chromium",
+    "proof": "Codex 4 : restauration locale, inventaire et isolation du profil voisin vérifiés sur trois formats. Pas de compte distant ni de test iPhone.",
     "chapters": [
       [
         "05. Création guidée du profil",
@@ -53,8 +53,8 @@ const lots = [
   },
   {
     "id": "UX-04 · Objectifs",
-    "state": "Parcours existant recensé",
-    "proof": "Vérifier Coach/Autonomie, les choix et la carte Callisthénie inactive, sans perdre les réglages.",
+    "state": "Assemblé ; contre-recette de l’aperçu réussie",
+    "proof": "Codex 3 : entrée et Organisation testées ; les trois actions existantes ont des preuves distinctes. Autonomie non raccordée.",
     "chapters": [
       [
         "07. Discipline",
@@ -95,8 +95,8 @@ const lots = [
   },
   {
     "id": "UX-06 · Parcours",
-    "state": "Partiel en r276",
-    "proof": "Dépôt tactile et sauvegarde après réouverture",
+    "state": "Prototype : premier tap corrigé, sauvegarde non validée",
+    "proof": "Huit premiers taps réussis en Chromium après glisser ; autres semaines inchangées. Safari et enregistrement restent à vérifier.",
     "chapters": [
       [
         "13. Arrivée dans Parcours",
@@ -116,8 +116,8 @@ const lots = [
   },
   {
     "id": "UX-07 · Séances",
-    "state": "Partiel en r276",
-    "proof": "Ordre, ajout et retour établis",
+    "state": "Fiches et catalogue assemblés, recette Chromium",
+    "proof": "Codex 3 : retours et ouverture du catalogue vérifiés, ajout multiple encore en aperçu. Non publié.",
     "chapters": [
       [
         "16. Détail et retour",
@@ -137,8 +137,8 @@ const lots = [
   },
   {
     "id": "UX-08 · Programme",
-    "state": "Ajuster non conforme en r276",
-    "proof": "Comparaison du plan avant et après",
+    "state": "Prototype Ajuster contrôlé, sans nouvel enregistrement",
+    "proof": "Sur deux formats compacts, pas de chevauchement ni écriture. L’ajustement des semaines, de la fréquence et des jours n’est pas activé.",
     "chapters": [
       [
         "19. Feuille de route",
@@ -175,8 +175,8 @@ const lots = [
   },
   {
     "id": "UX-10 · Recette et livraison",
-    "state": "À réaliser",
-    "proof": "Version testable et accord de Ben consigné",
+    "state": "Aperçu 4/4 en Chromium ; Démo non validée",
+    "proof": "Quatre parcours de référence puis quatre contre-tests d’aperçu, données intactes. Hors ligne incomplet ; paquets et revue en cours. Aucun essai iPhone.",
     "chapters": [
       [
         "24. Recette de bout en bout",
