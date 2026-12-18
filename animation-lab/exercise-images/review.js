@@ -125,7 +125,7 @@ const variants={
  'ruby-h:dblateral':{"file":"ruby-h-dblateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Élève les haltères sur le côté sans hausser les épaules, puis redescends avec contrôle."},
  'ruby-h:dbpress':{"file":"ruby-h-dbpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Sur un banc plat, garde les pieds au sol et pousse les deux haltères au-dessus de la poitrine."},
  'ruby-h:triext':{"file":"ruby-h-triext-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Garde les bras appuyés sur le coussin et tends les coudes sans élan."},
- 'ruby-h:cablecrunch':{"file":"ruby-h-cablecrunch-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"À genoux, enroule le buste en gardant les hanches stables et les mains près de la tête."},
+ 'ruby-h:cablecrunch':{"file":"ruby-h-cablecrunch-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"À genoux, garde les appuis fixes et enroule le buste, mains près de la tête. Seules les plaques sélectionnées montent.","sideAFile":"ruby-h-cablecrunch-finish-r2.webp"},
  'ruby-h:dbshoulder':{"file":"ruby-h-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Dos soutenu par le dossier, pousse les deux haltères au-dessus des épaules puis redescends avec contrôle."},
  'ruby-h:preacher':{"file":"ruby-h-preacher-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Bras sur le pupitre, remonte la barre EZ sans décoller les coudes."},
  'ruby-h:cablebarcurl':{"file":"ruby-h-cablebarcurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Ramène la barre droite de la poulie basse vers toi en gardant les bras près du buste."},
