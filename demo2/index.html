@@ -6704,7 +6704,7 @@ function strideProgramRoadmap(trigger){
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-rm-back')){if(detail)toggleDetail(false);else dlg.close();}
   if(b.hasAttribute('data-rm-goals')){dlg.close();goalEditor(true);}
-  if(b.hasAttribute('data-rm-adjust')){strideParcoursAdjust(b,()=>{dlg.close();requestAnimationFrame(()=>strideProgramRoadmap(trigger));});return;}
+  if(b.hasAttribute('data-rm-adjust')){strideParcoursAdjust(b,()=>{dlg.close();render();requestAnimationFrame(()=>strideProgramRoadmap(document.querySelector('[onclick*=strideProgramRoadmap]')));});return;}
   if(b.hasAttribute('data-rm-journey')){dlg.close();show('journey');}
   if(b.hasAttribute('data-rm-read-title'))toggleDetail(true,'title',b);
   if(b.hasAttribute('data-rm-read-why'))toggleDetail(true,'why',b);

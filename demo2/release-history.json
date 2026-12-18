@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.221",
+  "currentVersion": "1.0.222",
   "entries": [
+    {
+      "version": "1.0.222",
+      "displayVersion": "1.0.222",
+      "summary": [
+        "La durée cible réglée dans la feuille de route est reprise immédiatement par l’écran de départ."
+      ]
+    },
     {
       "version": "1.0.221",
       "displayVersion": "1.0.221",
