@@ -1,0 +1,23 @@
+{"id":"B01","flags":[],"rawSources":2,"observed":2,"common":1,"disputed":0,"single":0}
+{"id":"B02","flags":["ACTIVE","COMPETING_VERSIONS"],"rawSources":2,"observed":2,"common":0,"disputed":1,"single":0}
+{"id":"B03","flags":["COMPETING_VERSIONS","INTERRUPTED"],"rawSources":2,"observed":2,"common":0,"disputed":1,"single":0}
+{"id":"B04","flags":["COMPETING_VERSIONS","ONCE_SEPARATE","PROGRAM_DIFF"],"rawSources":2,"observed":2,"common":0,"disputed":1,"single":0}
+{"id":"B05","flags":["COMPETING_VERSIONS","SHARED_RIGHTS_UNKNOWN"],"rawSources":2,"observed":2,"common":0,"disputed":1,"single":0}
+{"id":"B06","flags":["COMPETING_VERSIONS","RESET_MARKER"],"rawSources":2,"observed":2,"common":0,"disputed":1,"single":0}
+{"id":"B07","flags":["COMPETING_VERSIONS","DUPLICATE_IN_SOURCE"],"rawSources":2,"observed":3,"common":0,"disputed":1,"single":0}
+{"id":"B08","flags":["COMPETING_VERSIONS"],"rawSources":2,"observed":2,"common":0,"disputed":1,"single":0}
+{"id":"B09","flags":["NEIGHBOR_DIFF"],"rawSources":2,"observed":2,"common":1,"disputed":0,"single":0}
+{"id":"B10","flags":["MISSING_RAW","QUOTA","SINGLE_OBSERVATION"],"rawSources":1,"observed":1,"common":0,"disputed":0,"single":1}
+{"id":"B11","flags":["CRASH","RAW_MISMATCH","SINGLE_OBSERVATION"],"rawSources":2,"observed":1,"common":0,"disputed":0,"single":1}
+{"id":"B12","flags":["ORIGIN_ALIAS","RESTORE"],"rawSources":2,"observed":2,"common":1,"disputed":0,"single":0}
+{"id":"B13","flags":["ROLLBACK","SINGLE_OBSERVATION"],"rawSources":2,"observed":1,"common":0,"disputed":0,"single":1}
+{"id":"B14","flags":["SINGLE_OBSERVATION"],"rawSources":2,"observed":2,"common":0,"disputed":0,"single":2}
+{"id":"B15","flags":["IDENTITY","SINGLE_OBSERVATION"],"rawSources":2,"observed":1,"common":0,"disputed":0,"single":1}
+{"id":"B16","flags":["SINGLE_OBSERVATION","UNREADABLE"],"rawSources":2,"observed":1,"common":0,"disputed":0,"single":1}
+{"id":"B17","flags":["RAW_MISMATCH","SINGLE_OBSERVATION"],"rawSources":2,"observed":1,"common":0,"disputed":0,"single":1}
+{"id":"B18","flags":["COMPETING_VERSIONS","INTERRUPTED","ONCE_SEPARATE"],"rawSources":2,"observed":2,"common":0,"disputed":1,"single":0}
+{"id":"B19","flags":["COMPETING_VERSIONS","UNKNOWN_STATE"],"rawSources":2,"observed":2,"common":0,"disputed":1,"single":0}
+{"id":"B20","flags":["ACTIVE","COMPETING_VERSIONS","SHARED_RIGHTS_UNKNOWN"],"rawSources":2,"observed":2,"common":0,"disputed":1,"single":0}
+{"id":"B21","flags":["ACTIVE","PROGRAM_DIFF","RESTORE","SINGLE_OBSERVATION"],"rawSources":2,"observed":2,"common":0,"disputed":0,"single":2}
+{"id":"B22","flags":["RESET_MARKER","ROLLBACK","SINGLE_OBSERVATION"],"rawSources":2,"observed":2,"common":0,"disputed":0,"single":2}
+{"cases":22,"forbiddenAccesses":0,"scope":"frozen synthetic inputs","authority":"UNPROVEN","verdict":"HOLD"}
