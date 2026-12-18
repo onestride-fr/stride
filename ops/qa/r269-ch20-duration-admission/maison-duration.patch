@@ -1,0 +1,112 @@
+--- a/demo2/index.html
++++ b/demo2/index.html
+@@ -3536,6 +3536,7 @@
+   let desired=Math.max(1,Math.floor(plannedSets(p,k,now,perSide,opts.strideOrdinaryVolume===strideQaOrdinaryVolumeToken)*factor));if(opts.qaColdCeil?.[k])desired=Math.min(desired,opts.qaColdCeil[k]);if(opts.restManualComplement)desired=1;
+   const seriesPreference=basePool.has(k)&&!perSide?strideGymSeriesPreference(p,k,now,opts):'';
+ 
++  if(opts.homeDoseLimit)desired=opts.homeDoseLimit(k,desired,perSide);
+   if((opts.protectRecent||opts.home&&opts.strideOrdinaryVolume!==strideQaOrdinaryVolumeToken)&&Object.keys(credits).some(m=>recent.has(m)))desired=Math.min(desired,opts.protectRecent?(opts.chooseTraining?1:0):2);if(opts.chooseTraining&&Object.keys(credits).some(m=>(counts[m]||0)>=goalCap(p,m)))desired=Math.min(desired,1);
+   if(!desired)continue;
+   let rest=strideJunior()?(opts.home?60:opts.strength&&compound?180:compound?120:90):strideCoachRestFor(k,experiencedSplit?{...opts,splitRest:true}:opts);
+@@ -6260,7 +6261,7 @@
+  dlg.innerHTML='<header class="programheader"><button type="button" aria-label="Retour au parcours" onclick="this.closest(\'dialog\').close()">‹</button><h2>Séance '+(p.completed+1)+' · Aperçu</h2></header><p>'+esc(strideGymLabel(gymName()))+' · '+target+' min choisies'+(est.planned?' · ≈ '+Math.round(est.planned)+' min prévues':'')+'</p>'+strideSessionIntent(p,spec)+(shortSummary?'<p data-stride-short-program>'+esc(shortSummary)+'</p>':'')+(normalOption?'<p data-stride-normal-program-choice>Séance habituelle · ≈ '+Math.round(strideEstimateTarget(normalOption,target).planned)+' min.</p>':'')+consolidationNote+(!future?strideNextProgression(p,spec):'')+(spec.plan?.some(k=>(spec.details[k]?.techniqueIntro||spec.details[k]?.techniqueGuidance))?'<p data-stride-technique-intro>Technique d’abord sur les mouvements moins familiers. La dose est ajustée par mouvement, pas selon ton niveau sportif seul.</p>':'')+
+  (spec.valid&&spec.name==='Endurance cardio'&&strideConcurrentBalance(p)&&spec.warnings?.length?'<p>'+esc(spec.warnings.join(' '))+'</p>':
+   spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Ce bloc entretient l’endurance, mais ne remplace pas ')).map(w=>'<p data-stride-sport-substitution>'+esc(w)+'</p>').join(''):'')+
+- (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
++ (spec.valid&&spec.warnings?.includes(strideExternalUpperPreserved)?'<p data-stride-external-region>'+esc(strideExternalUpperPreserved)+'</p>':'')+(spec.homeMuscleRole?(spec.warnings||[]).filter(w=>w.startsWith('Pas de tirage compatible')||w.startsWith('Ce créneau ne permet pas de travailler directement')||w.startsWith('Créneau choisi :')).map(w=>'<p data-stride-home-role-gap>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Mode mixte :')).map(w=>'<p data-stride-home-mix-note>'+esc(w)+'</p>').join(''):'')+(spec.valid?(spec.warnings||[]).filter(w=>w.startsWith('Après le leg curl assis')||w.startsWith('Le travail des mollets est prévu si')||w.startsWith('Cette séance ajoute un mouvement pour les mollets')||w.startsWith('La presse horizontale est déclarée absente ici.')).map(w=>'<p data-stride-week-complement>'+esc(w)+'</p>').join(''):'')+(spec.priorityAdvisory?'<p data-stride-priority-preview>'+esc(spec.priorityAdvisory.notice)+'</p>':'')+strideEquipmentPreviewNote(spec)+(spec.homeForecastDay?'<p data-stride-forecast-day>Date estimée : '+esc(new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(spec.homeForecastDay+'T12:00:00')))+'. Le Coach reverra la séance au moment de la faire.</p>':'')+(entries?'<p>'+(future?'Aperçu indicatif avec tes réglages actuels. La séance pourra évoluer d’ici là. ':'Le coach peut ajuster la séance au lancement. ')+'Touche un exercice pour voir ses consignes.</p>'+strideRouteList(entries,editable):'<p>'+esc(spec.warnings?.[0]||'Aucun exercice ne peut être confirmé avant le lancement.')+'</p>')+
+  (optional?'<p>La récupération active est facultative. Tu peux passer au créneau suivant sans enregistrer une séance réalisée.</p><button type="button" data-stride-pass-recovery>Passer cette récupération</button>':'')+
+  (!future&&spec.confirmedRollingVolume?strideVolumeRecheckButton:'')+btn('Fermer','this.closest("dialog").close()');
+  if(!future&&spec.confirmedRollingVolume)strideRecheckVolumeBinding(dlg,current,i,owner);
+@@ -7356,6 +7357,32 @@
+   Array.isArray(v.targets)&&(role.full?
+    v.targets.includes('upper')&&v.targets.includes('legs'):v.targets.includes(role.focus));
+ }
++// Comparability applies to actual completed home sessions, never to the fact
++// that the user selected a longer slot or practices another sport.
++function strideHomeSupportedDose(p,k,now,sets,reps,rest){
++ if(!p?.id||!Number.isFinite(p.started)||p.started<1||!Number.isInteger(sets)||sets<2||sets>4||
++    !Number.isFinite(rest)||gymName()!==strideHome)return false;
++ const pair=strideRecentAttemptDays(k,now);
++ if(pair.length!==2)return false;
++ const since=Math.max(p.started,Number(p.strideVolumeGoalChangedAt)||0);
++ let load=null;
++ for(const {h,logs,hard,interrupted} of pair){
++  const at=h.end||h.start,dose=h.originalPrescription?.[k];
++  if(hard||interrupted||h.programId!==p.id||at<since||h.gym!==strideHome||
++     (h.originalGym&&h.originalGym!==strideHome)||h.closureKind!=='finished'||
++     !['normal','easy'].includes(h.feedback?.difficulty)||
++     (h.resumeEvents||[]).some(e=>e.fromGym!==strideHome||e.toGym!==strideHome)||
++     !h.originalPlan?.includes(k)||!dose||dose.sets!==sets||dose.rest!==rest||
++     !reps.includes(dose.reps)||logs.length!==sets)return false;
++  if(logs.some((z,i)=>z.gym!==strideHome||z.status!=='complete'||
++     !['normal','easy'].includes(z.feel)||z.durationSeconds||z.setNumber!==i+1||
++     !Number.isInteger(z.reps)||z.reps<10||z.reps>16||
++     !Number.isFinite(z.kg)||z.kg<0||load!==null&&z.kg!==load))return false;
++  if(new Set(logs.map(z=>z.kg)).size!==1)return false;
++  load=logs[0].kg;
++ }
++ return true;
++}
+ function strideHomePrescription(mins,p,now=Date.now(),preview=false,opts={}){
+ 
+  const chooseTraining=!!opts.chooseTraining&&strideCanChooseTraining(p,now);
+@@ -7527,15 +7554,45 @@
+    homeHikingWalk=hiking;
+   }
+  }
+- for(const row of strideSeriesBudget(p,pool,now,{strideOrdinaryVolume:ordinaryVolume?strideQaOrdinaryVolumeToken:null,home:true,homeFull:!!homeRole?.full,homeSpecialization:homeRole?.single?homeRole.exposures:0,counts:homeRole?weeklyCounts(now,true):undefined,recent:homeRecent,factor:homeFactor,protectRecent:external.hard||tired,chooseTraining,homeStrengthAnchor,budget:remaining-reserve,maxExercises:Math.max(0,8-plan.length)})){
++ const homeDoseScope=mode==='classic'&&strengthContext&&homeRole&&kind==='strength'&&
++  ['regular','advanced'].includes(d.level)&&p?.id&&p.id===d.program?.id&&!p.closed&&!p.trial&&
++  !p.onceKind&&!d.active&&!opts.futurePreview&&p.completed===d.program.completed&&p.frequency>=2&&p.frequency<=3;
++ const homeDoseLimit=homeDoseScope?(k,desired,perSide)=>{
++  if(desired<4)return desired;
++  // Do not hand out four sets on a local repère based on a different program
++  // or interrupted session. Existing proved four-set doses are preserved.
++  const ranges=perSide?['8–10 par côté']:['8–10','9–12'];
++  return strideHomeSupportedDose(p,k,now,4,ranges,60)||
++   strideHomeSupportedDose(p,k,now,3,ranges,60)?desired:3;
++ }:null;
++ for(const row of strideSeriesBudget(p,pool,now,{homeDoseLimit,strideOrdinaryVolume:ordinaryVolume?strideQaOrdinaryVolumeToken:null,home:true,homeFull:!!homeRole?.full,homeSpecialization:homeRole?.single?homeRole.exposures:0,counts:homeRole?weeklyCounts(now,true):undefined,recent:homeRecent,factor:homeFactor,protectRecent:external.hard||tired,chooseTraining,homeStrengthAnchor,budget:remaining-reserve,maxExercises:Math.max(0,8-plan.length)})){
+   if(row.k==='plank'){
+    const seconds=d.level==='beginner'?20:25;
+    if(add(row.k,row.minutes,row.sets,'')&&details[row.k])details[row.k].holdSeconds=seconds;
+-  }else if(add(row.k,row.minutes,row.sets,row.reps)&&row.homeStrengthAnchor){
++  }else{
++   // Use a larger available slot to allow repetitions on one proven movement,
++   // not to inflate the workout. Four-set and per-side structures stay separate.
++   const extra=homeDoseScope&&target>=75&&d.strideResistanceExperience==='familiar'&&
++    ['dbpress','kbgoblet','kbdead'].includes(row.k)&&!row.homeStrengthAnchor&&
++    row.sets===3&&row.reps==='8–10'&&strideHomeSupportedDose(p,row.k,now,3,['8–10','9–12'],row.rest)&&
++    !Object.values(details).some(v=>v.homeRangeProgression);
++   // Reserve one minute for the possible six extra reps, without changing tempo.
++   // Defer this addition to after the usual allocation keeps its full budget.
++   if(add(row.k,row.minutes,row.sets,row.reps)&&extra)details[row.k].homeRangeCandidate=true;
++   if(!row.homeStrengthAnchor||!details[row.k])continue;
+    Object.assign(details[row.k],{homeStrengthAnchor:true,rest:row.rest,
+     intensity:'Exercice repère pour la force. Utilise une charge que tu maîtrises, avec une marge de 2 à 3 répétitions. Pas de hausse imposée.'});
+   }
+  }
++ const admitted=Object.entries(details).find(([,x])=>x.homeRangeCandidate);
++ for(const x of Object.values(details))delete x.homeRangeCandidate;
++ if(admitted&&remaining-reserve>=1){
++  const [key,dose]=admitted;
++  Object.assign(dose,{reps:'9–12',minutes:dose.minutes+1,homeRangeProgression:true,
++   intensity:'Tu peux essayer jusqu’à 12 répétitions avec la même charge si tu restes à l’aise. Rien n’est imposé.'});
++  remaining--;
++  warnings.push(strideExerciseTitle(key)+' : deux passages comparables permettent d’ouvrir la plage de répétitions, sans ajouter de série ni de charge.');
++ }
+  homeStrengthLimited=!!eligibleAnchor&&!Object.values(details).some(x=>x.homeStrengthAnchor);
+  if(homeStrengthLimited)warnings.push(strideHomeStrengthLimitText);
+  if(kind==='cardio'&&remaining-reserve>=1&&!plan.some(k=>!['strideWarm','strideCool'].includes(k))){for(const k of homeCardio){if(add(k,Math.min(remaining-reserve,5)))break}}
+@@ -7576,6 +7633,11 @@
+   warnings.push('Pas de tirage compatible : la séance du haut n’inclut pas de travail direct du dos.');
+  if(actualHomeRole?.full&&!groups.has('back')&&hasUpper)
+   warnings.push('Pas de tirage dans ce créneau avec ton inventaire et tes réglages : cette séance ne prévoit pas de travail direct du dos.');
++ if(actualHomeRole&&mode==='classic'&&target>=30&&remaining>=Math.max(10,target*.25)){
++  const estimate=Math.round(Object.values(details).reduce((n,x)=>n+x.minutes,0));
++  warnings.push('Créneau choisi : '+Math.round(target)+' min. Séance estimée : '+estimate+
++   ' min avec les mouvements compatibles et la dose prévue, sans exercice ajouté pour remplir le créneau.');
++ }
+  const roleName=actualHomeRole?.single?
+   ({legs:'Jambes',upper:'Haut du corps',glutes:'Fessiers',chest:'Pectoraux',back:'Dos',arms:'Bras',shoulders:'Épaules'}[actualHomeRole.focus]||'Renforcement')+' Maison':
+   actualHomeRole?.full?
