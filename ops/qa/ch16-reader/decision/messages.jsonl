@@ -1,0 +1,8 @@
+{"id":"ancien","title":"Ancien onglet","message":"Cet onglet peut encore enregistrer des changements. Les autres copies ne sont pas vérifiées ici.","condition":"information externe seulement"}
+{"id":"hors-ligne-vide","title":"Lecture seule hors ligne","message":"Aucune copie confirmée dans cet espace. La source historique est affichée séparément.","condition":"capture refusée"}
+{"id":"hors-ligne-deux","title":"Lecture seule hors ligne","message":"La source historique affiche une séance. La copie isolée en affiche deux. Aucune fusion effectuée.","condition":"deux vues lisibles"}
+{"id":"compatible","title":"Lecture seule","message":"Les deux versions diffèrent. Cet écran affiche la copie isolée.","condition":"divergence"}
+{"id":"compatible-egal","title":"Lecture seule","message":"La source correspond à la capture. Un ancien onglet peut encore la modifier.","condition":"comparaison limitée"}
+{"id":"collision","title":"Lecture seule","message":"Deux contenus différents portent le même identifiant. Aucun choix automatique.","condition":"conflit confirmé"}
+{"id":"illisible","title":"Lecture refusée","message":"La copie ne peut pas être vérifiée. Son contenu reste inconnu.","condition":"lecture impossible"}
+{"chromium":"156.0.8078.79","requests":0,"renderings":21,"product":false,"workers":"blocked"}
