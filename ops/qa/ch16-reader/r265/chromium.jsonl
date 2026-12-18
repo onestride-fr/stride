@@ -1,0 +1,60 @@
+{"browser":"156.0.8078.79","base":"9f7057f4f6597e81bb0106a994381f3a43bf727c","html":"545a5745e07eddf6997c84c11f811e6539e9d48b200bea4330adfcf77ab5b9fe"}
+{"testName":"recovery-advisory","out":"141 REC-001 checks, 5 wiring checks"}
+{"testName":"reset-options","out":"45 reset option checks passed"}
+{"testName":"end-bonus-advisory","out":"BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK"}
+{"testName":"extra-series","out":"Coach série supplémentaire : 6 dossiers santé sans modification, durée des deux côtés et prescription d’origine préservée."}
+{"offlineShell":[7,7,false,false]}
+{"rejected":"CONFLICT"}
+{"abort":"Version 7 · Key already exists in the object store. · Relire la dernière écriture confirmée","confirmed":2}
+{"beforeStop":3,"resumed":5,"kg":[8,10],"plan":["dbpress","dbrow"]}
+{"sameDocument_controllerChange_reader_online":[true,true,"undefined",false]}
+{"rejected":"LEGACY_CONFLICT"}
+{"offlineShell":[8,8,false,false]}
+{"offlineShell":[9,9,false,false]}
+{"name":"rest","rev":8,"event":"RESET","history":2,"kg":[10,10,10,10,10,10],"neighbor":true,"oldWriterIsolated":true,"obsolete":"STALE_JS","errors":[]}
+{"rejected":"CONFLICT"}
+{"rejected":"RESTORE_CONFLICT"}
+{"offlineRestore":9,"download":"0a0530d778396dbb2208c061f15351f3b0924c11cec4d955ad3144930ab785eb","duplicate":"IDENTICAL","tamper":"DIGEST","concurrentFavorite":10,"profilesPreserved":true}
+{"rejected":"LEGACY_CONFLICT"}
+{"rejected":"OWNER_DIVERGED"}
+{"neighborDuringConfirm":"preserved","isolatedRev":10}
+{"suite":"rest","complete":true,"admission":"HOLD"}
+{"browser":"156.0.8078.79","base":"9f7057f4f6597e81bb0106a994381f3a43bf727c","html":"545a5745e07eddf6997c84c11f811e6539e9d48b200bea4330adfcf77ab5b9fe"}
+{"testName":"recovery-advisory","out":"141 REC-001 checks, 5 wiring checks"}
+{"testName":"reset-options","out":"45 reset option checks passed"}
+{"testName":"end-bonus-advisory","out":"BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK"}
+{"testName":"extra-series","out":"Coach série supplémentaire : 6 dossiers santé sans modification, durée des deux côtés et prescription d’origine préservée."}
+{"offlineShell":[7,7,false,false]}
+{"duplicateClosure":"CONFLICT","entries":3}
+{"sameDocument_controllerChange_reader_online":[true,true,"undefined",false]}
+{"rejected":"LEGACY_CONFLICT"}
+{"offlineShell":[8,8,false,false]}
+{"offlineShell":[9,9,false,false]}
+{"name":"bonus","rev":12,"event":"CLOSE","history":3,"kg":[8,8,8,8,8,8,12,9,9,9],"neighbor":true,"oldWriterIsolated":true,"obsolete":"STALE_JS","errors":[]}
+{"rejected":"CONFLICT"}
+{"rejected":"RESTORE_CONFLICT"}
+{"offlineRestore":13,"download":"c380a8d6e7709b83231c4ef304bf2664362590d144ea4add585dcf54c15cdb15","duplicate":"IDENTICAL","tamper":"DIGEST","concurrentFavorite":14,"profilesPreserved":true}
+{"rejected":"LEGACY_CONFLICT"}
+{"rejected":"OWNER_DIVERGED"}
+{"neighborDuringConfirm":"preserved","isolatedRev":14}
+{"suite":"bonus","complete":true,"admission":"HOLD"}
+{"browser":"156.0.8078.79","base":"9f7057f4f6597e81bb0106a994381f3a43bf727c","html":"545a5745e07eddf6997c84c11f811e6539e9d48b200bea4330adfcf77ab5b9fe"}
+{"testName":"recovery-advisory","out":"141 REC-001 checks, 5 wiring checks"}
+{"testName":"reset-options","out":"45 reset option checks passed"}
+{"testName":"end-bonus-advisory","out":"BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK"}
+{"testName":"extra-series","out":"Coach série supplémentaire : 6 dossiers santé sans modification, durée des deux côtés et prescription d’origine préservée."}
+{"offlineShell":[7,7,false,false]}
+{"offlineShell":[8,8,false,false]}
+{"offlineShell":[9,9,false,false]}
+{"sameDocument_controllerChange_reader_online":[true,true,"undefined",false]}
+{"rejected":"LEGACY_CONFLICT"}
+{"legacyLostMove":true,"readOnly":["dbrow","dbpress","dblateral"],"move":2,"after":0,"kg":8,"checks":["review","review","review","review","review"]}
+{"suite":"pair","complete":true,"admission":"HOLD"}
+{"browser":"156.0.8078.79","base":"9f7057f4f6597e81bb0106a994381f3a43bf727c","html":"545a5745e07eddf6997c84c11f811e6539e9d48b200bea4330adfcf77ab5b9fe"}
+{"testName":"recovery-advisory","out":"141 REC-001 checks, 5 wiring checks"}
+{"testName":"reset-options","out":"45 reset option checks passed"}
+{"testName":"end-bonus-advisory","out":"BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK"}
+{"testName":"extra-series","out":"Coach série supplémentaire : 6 dossiers santé sans modification, durée des deux côtés et prescription d’origine préservée."}
+{"offlineShell":[7,7,false,false]}
+{"restInsert":"cablefly","plan":["dbpress","cablefly","dbrow"],"kg":8}
+{"suite":"insert","complete":true,"admission":"HOLD"}
