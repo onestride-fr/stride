@@ -1,0 +1,117 @@
+{
+  "version": "HeadlessChrome/158.0.8127.0",
+  "hash": "51f0a539bd8a2b8627bd2189a1355e1fbbdfe4e3db66fb96217551bec3092e42",
+  "scenario": "hand-edit fictional inventory then reload active session offline",
+  "original": {
+    "program": {
+      "id": "1767636000000",
+      "completed": 6
+    },
+    "journal": 6,
+    "gym": "QA",
+    "activeGym": "QA",
+    "inventory": {
+      "bike": true,
+      "hammercurl": true,
+      "absent": [
+        "hammercurl",
+        "cablecurl"
+      ],
+      "availableBike": true
+    },
+    "position": [
+      0,
+      0
+    ],
+    "plan": [
+      "bike",
+      "lat",
+      "row",
+      "press",
+      "rear",
+      "hammercurl",
+      "tri"
+    ],
+    "partial": false,
+    "stoppedAt": null,
+    "skipEvents": [],
+    "logs": 0
+  },
+  "reloaded": {
+    "program": {
+      "id": "1767636000000",
+      "completed": 6
+    },
+    "journal": 6,
+    "gym": "QA",
+    "activeGym": "QA",
+    "inventory": {
+      "bike": true,
+      "hammercurl": true,
+      "absent": [
+        "hammercurl",
+        "cablecurl"
+      ],
+      "availableBike": true
+    },
+    "position": [
+      0,
+      0
+    ],
+    "plan": [
+      "bike",
+      "lat",
+      "row",
+      "press",
+      "rear",
+      "hammercurl",
+      "tri"
+    ],
+    "partial": false,
+    "stoppedAt": null,
+    "skipEvents": [],
+    "logs": 0
+  },
+  "opened": {
+    "program": {
+      "id": "1767636000000",
+      "completed": 6
+    },
+    "journal": 6,
+    "gym": "QA",
+    "activeGym": "QA",
+    "inventory": {
+      "bike": true,
+      "hammercurl": true,
+      "absent": [
+        "hammercurl",
+        "cablecurl"
+      ],
+      "availableBike": true
+    },
+    "position": [
+      0,
+      0
+    ],
+    "plan": [
+      "bike",
+      "lat",
+      "row",
+      "press",
+      "rear",
+      "hammercurl",
+      "tri"
+    ],
+    "partial": true,
+    "stoppedAt": 1768509678000,
+    "skipEvents": [
+      {
+        "k": "bike",
+        "reason": "restriction",
+        "date": 1768509678000,
+        "completed": 0
+      }
+    ],
+    "logs": 0
+  }
+}
