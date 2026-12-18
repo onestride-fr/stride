@@ -943,7 +943,27 @@ dialog.os-session-sheet[data-os-dense] [data-stride-route-list] .os-sheet-exerci
  dialog.os-session-sheet [data-stride-route-list]{gap:2px 6px}
  dialog.os-session-sheet .os-sheet-notes summary{padding-block:2px}
 }
-</style></head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
+</style><style id="os-par-placement-css">
+.os-place-open{display:block;margin:4px auto;min-height:44px;background:transparent;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+#osPlacement{width:min(97vw,620px);max-width:620px;max-height:98dvh;padding:8px 10px 11px;box-sizing:border-box}
+#osPlacement::backdrop{background:#0009}
+#osPlacement header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:4px}
+#osPlacement header h2{margin:0;font-size:1rem}
+#osPlacement button{font:inherit;color:inherit;min-height:44px;border:1px solid currentColor;border-radius:8px;background:transparent}
+#osPlacement header button,#osPlacement footer button{font-size:.77rem}
+#osPlacement p{margin:4px 0;font-size:.74rem;line-height:1.2}
+#osPlacement .os-place-note{text-align:center}
+#osPlacement .os-place-day{display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(0,1fr);gap:4px;align-items:center;margin:1px 0}
+#osPlacement .os-place-day button{min-width:0;padding:2px 4px;touch-action:none;line-height:1.13;text-align:left;font-size:.7rem}
+#osPlacement .os-place-day button b,#osPlacement .os-place-day button small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#osPlacement .os-place-day button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px}
+#osPlacement .os-place-day button[aria-disabled=true]{opacity:.64}
+#osPlacement footer{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#osPlacement footer button{padding:0 6px}
+#osPlacement footer p{min-width:0}
+@media (max-height:450px) and (min-width:580px){#osPlacement .os-place-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7px}#osPlacement{padding:4px 8px}#osPlacement header button,#osPlacement footer button{padding-block:0;height:44px}}
+</style>
+</head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
  const root=document.documentElement,portrait=matchMedia('(orientation:portrait)');
  const short=Math.min(screen.width,screen.height),long=Math.max(screen.width,screen.height);
@@ -6762,7 +6782,7 @@ function strideParcoursSchedule(p,a,h,w){
  };
  return '<div class="os-par-week-head"><button type="button" data-par-prev aria-label="Semaine précédente" onclick="strideParcoursMove(-1)">‹</button><div><b data-par-heading></b><small data-par-pivot></small></div><button type="button" data-par-next aria-label="Semaine suivante" onclick="strideParcoursMove(1)">›</button></div>'+
   '<div class="os-par-rail" role="group" aria-label="Semaines du programme">'+Array.from({length:p.weeks},(_,i)=>button(i)).join('')+'</div>'+
-  '<p class="os-par-phase" data-par-phase></p><div data-stride-journey-week-rows aria-label="Agenda de la semaine">'+strideParcoursWeekRows(p,a,h,w)+'</div>';
+  '<p class="os-par-phase" data-par-phase></p><button type="button" class="os-place-open" onclick="strideOpenPlacementTrial(this)">Essayer le placement</button><div data-stride-journey-week-rows aria-label="Agenda de la semaine">'+strideParcoursWeekRows(p,a,h,w)+'</div>';
 }
 function strideParcoursSwitch(w,focus=false,record=-1){
  const root=app.querySelector('.os-par'),p=d.program,week=root?.querySelector('.os-par-week');
@@ -9474,4 +9494,91 @@ strideInstallExerciseGallery();if(typeof strideInstallHomeLunge==='function')str
  document.addEventListener('touchend',clear,{capture:true,passive:true});
  document.addEventListener('touchcancel',clear,{capture:true,passive:true});
 })();
-</script></body></html>
+</script><script id="os-par-placement-js">
+(()=>{'use strict';
+const names=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+window.strideOpenPlacementTrial=function(trigger){
+ const p=d.program, root=trigger.closest('.os-par-week'), start=Number(root?.dataset.parSelected);
+ if(!p||!Number.isInteger(start)||start<0||start>=p.weeks)return;
+ const drafts=new Map(), baseline=new Map(), dlg=document.createElement('dialog');
+ let week=start, pick=null, drag=null, ignoreClick=0;
+ dlg.id='osPlacement';dlg.setAttribute('aria-labelledby','osPlacementHeading');
+ dlg.innerHTML='<header><button type="button" data-place-prev aria-label="Semaine précédente">‹</button><h2 id="osPlacementHeading"></h2><button type="button" data-place-next aria-label="Semaine suivante">›</button></header><p class="os-place-note">Essai de placement · rien n’est enregistré, « C’est parti » ne change pas.</p><div class="os-place-rows"></div><footer><button type="button" data-place-reset>Réinitialiser</button><p role="status"></p><button type="button" data-place-close>Fermer</button></footer>';
+ const qs=s=>dlg.querySelector(s), rows=qs('.os-place-rows'), report=t=>{qs('[role=status]').textContent=t};
+ function get(){
+  if(drafts.has(week))return drafts.get(week);
+  const a=strideParcoursAgendaSlots(p,week), stock=document.createElement('template');
+  stock.innerHTML=strideParcoursWeekRows(p,d.active,d.history,week);
+  const info=new Map([...stock.content.querySelectorAll('[data-par-slot]')].map(e=>{
+   const id=Number(e.dataset.parSlot);
+   return [id,{id,title:e.querySelector('.os-ag-title')?.textContent?.replace(/^\s*·\s*/,'')||'',fixed:!e.matches('.os-par-next,.os-par-future')}];
+  }));
+  const days=a.slots.map(({slot})=>a.dated&&info.has(slot)?[info.get(slot)]:[]);
+  if(!a.dated)[...info.values()].forEach((item,i)=>{if(i<7)days[i].push(item);});
+  baseline.set(week,{days:days.map(x=>x.slice()),dated:a.dated});
+  drafts.set(week,days);return days;
+ }
+ function repaint(message=''){
+  const days=get(), ordered=days.flat();
+  qs('#osPlacementHeading').textContent='Essai · Semaine '+(week+1)+' / '+p.weeks;
+  qs('[data-place-prev]').disabled=week===0;qs('[data-place-next]').disabled=week===p.weeks-1;
+  rows.replaceChildren();
+  days.forEach((items,i)=>{
+   const row=document.createElement('div');row.className='os-place-day';
+   const label=document.createElement('span');label.textContent=names[i].slice(0,3)+'.';label.setAttribute('aria-label',names[i]);row.append(label);
+   for(let j=0;j<2;j++){
+    const item=items[j],b=document.createElement('button');b.type='button';b.dataset.placeDay=i;b.dataset.placeIndex=j;
+    b.setAttribute('aria-pressed',String(pick?.day===i&&pick.idx===j));b.setAttribute('aria-disabled',String(Boolean(item?.fixed)));
+    const rank=item?'Séance '+(week*p.frequency+ordered.indexOf(item)+1):!items.length&&j===0?'Repos':'+ Déposer';
+    const title=document.createElement('b');title.textContent=rank;b.append(title);
+    if(item?.title){const sub=document.createElement('small');sub.textContent=item.title;b.append(sub);}
+    b.setAttribute('aria-label',names[i]+', '+rank+(item?.title?', '+item.title:'')+(item?.fixed?', non déplaçable':''));
+    row.append(b);
+   }
+   rows.append(row);
+  });
+  report(message||(!baseline.get(week).dated?'Jours d’exemple : le programme n’a pas de jours renseignés.':'Glisse une séance ou sélectionne-la, puis choisis sa place.'));
+ }
+ function drop(start,to,idx){
+  const ds=get(), src=ds[start.day], dest=ds[to], item=src[start.idx];
+  pick=null;
+  if(!item||item.fixed||(to===start.day&&idx===start.idx)){repaint('Placement annulé.');return;}
+  if(to!==start.day&&dest.length>=2){repaint('Deux séances maximum par jour.');return;}
+  if(dest[idx]?.fixed){repaint('Cette séance ne peut pas être déplacée.');return;}
+  src.splice(start.idx,1);
+  dest.splice(Math.min(idx,dest.length),0,item);
+  const end=dest.indexOf(item);
+  repaint('Ordre d’essai modifié pour cette semaine seulement.');
+  rows.querySelector('[data-place-day="'+to+'"][data-place-index="'+end+'"]')?.focus({preventScroll:true});
+ }
+ function slot(n){return n?.closest?.('[data-place-day]');}
+ rows.addEventListener('click',e=>{
+  const b=slot(e.target);if(!b||(Date.now()<ignoreClick&&e.detail!==0))return;
+  const day=Number(b.dataset.placeDay),idx=Number(b.dataset.placeIndex);
+  if(pick){drop(pick,day,idx);return;}
+  const item=get()[day][idx];if(!item||item.fixed)return;
+  pick={day,idx};b.setAttribute('aria-pressed','true');report('Choisis la place de cette séance.');
+ });
+ rows.addEventListener('pointerdown',e=>{
+  const b=slot(e.target);if(!b||!e.isPrimary||e.button!==0)return;
+  const day=Number(b.dataset.placeDay),idx=Number(b.dataset.placeIndex),item=get()[day][idx];
+  if(item&&!item.fixed){drag={day,idx,id:e.pointerId,x:e.clientX,y:e.clientY};b.setPointerCapture(e.pointerId);}
+ });
+ rows.addEventListener('pointercancel',()=>{drag=null;});
+ rows.addEventListener('pointerup',e=>{
+  if(drag?.id!==e.pointerId)return;const from=drag;drag=null;
+  if(Math.hypot(e.clientX-from.x,e.clientY-from.y)<8)return;
+  ignoreClick=Date.now()+350;
+  const target=slot(document.elementFromPoint(e.clientX,e.clientY));
+  if(target&&rows.contains(target))drop(from,Number(target.dataset.placeDay),Number(target.dataset.placeIndex));
+ });
+ qs('[data-place-prev]').onclick=()=>{pick=null;week--;repaint();};
+ qs('[data-place-next]').onclick=()=>{pick=null;week++;repaint();};
+ qs('[data-place-reset]').onclick=()=>{pick=null;drafts.delete(week);repaint('Cette semaine est réinitialisée.');};
+ qs('[data-place-close]').onclick=()=>dlg.close();
+ dlg.addEventListener('close',()=>{dlg.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});},{once:true});
+ document.body.append(dlg);repaint();dlg.showModal();
+};
+})();
+</script>
+</body></html>
