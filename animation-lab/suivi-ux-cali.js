@@ -6,6 +6,10 @@ const lots = [
     "proof": "Comparer les captures avant/après sur téléphone ; Objectifs débordait en portrait.",
     "chapters": [
       [
+        "Composants et navigation",
+        "Accueil, Parcours, Stats, Journal et Santé. Maison, chemin, barres, carnet et cœur. SVG 24 px, cibles 44 px minimum et zone sûre. Marquer l’onglet actif par la couleur, le texte et un trait. Tester aussi les retours, la position, les filtres, les dialogues, le clavier et les erreurs."
+      ],
+      [
         "01. Charte mobile et inventaire initial",
         "- Avant développement, relever les champs, unités, valeurs possibles, conditions d’affichage, écrans et actions de la version de départ. Dans le compte rendu, associer chaque champ à son nouvel écran et à sa valeur sauvegardée. Toute suppression ou nouvelle question obligatoire demande un arbitrage.\n- Un écran de création traite un sujet. En haut, retour et repère de progression discret. Au centre, titre direct et choix lisibles. En bas, une action principale accessible au pouce. Un choix unique immédiat avance directement quand la maquette le prévoit.\n- Fond sombre OneStride, titres contrastés, texte secondaire lisible, espacements réguliers, séparateurs fins. Réserver la couleur du personnage à la sélection, la progression et l’action principale. Garder un repère de sélection visible sans dépendre de la couleur. Éviter les cadres imbriqués et les grands espaces vides.\n- Aucun défilement nécessaire à taille standard pour une étape, le choix du mode, les sept jours, Ajuster ou la fiche exercice. Si une étape est trop dense, la découper par sujet. Ne jamais cacher un champ, tronquer un bouton ou réduire la taille du texte pour faire tenir l’écran. Avec clavier ou texte agrandi, garder tout accessible. Les catalogues et listes longues peuvent défiler.\n- Conserver les couleurs du profil et les visuels de son personnage. Sans illustration adaptée, privilégier la typographie et les icônes. Ne pas ajouter de photo générique.\n\nContrôle. Présenter les mêmes écrans en Émeraude et Améthyste, avec une valeur longue et une valeur absente. La couleur de sélection suit le profil. Le logo Google garde ses couleurs. Les titres, jours et chiffres restent lisibles."
       ],
@@ -15,13 +19,19 @@ const lots = [
       ]
     ],
     "demo": null,
-    "official": null
+    "official": null,
+    "pages": "5–8",
+    "level": 1
   },
   {
     "id": "UX-02 · Compte",
     "state": "Compte connecté non vérifié sur r276",
     "proof": "Codex 4 reprend la création et la restauration locale. Le compte connecté reste à raccorder et à vérifier séparément.",
     "chapters": [
+      [
+        "Officielle uniquement",
+        "Continuer avec Google et Continuer avec mon e-mail. Boutons de même taille, G officiel et enveloppe. Conserver les mécanismes réels. Tester récupération, renvoi si disponible, annulation et retour au bon profil. La Démo isolée ne demande aucun accès réel."
+      ],
       [
         "03. Identification et création de compte",
         "Entrée. Afficher « Continuer avec Google » avec le G multicolore officiel et « Continuer avec mon e-mail » avec une enveloppe. Même largeur, même hauteur, alignement des icônes et des textes. Conserver l’accès au compte existant et la récupération d’accès. Respecter les règles graphiques Google.\n\nConnexion. Réutiliser les circuits existants. Pendant la requête, empêcher un second envoi. Au retour Google ou après vérification e-mail, retrouver le compte associé. Un compte complet rejoint son accueil. Un profil incomplet reprend à la première rubrique manquante. Annulation, lien expiré ou réseau indisponible doivent permettre de réessayer sans créer de doublon.\n\nÀ vérifier. Une adresse déjà associée à un compte ne doit pas engendrer un deuxième profil vide. Ne pas fusionner automatiquement deux comptes sur leur seul libellé. Conserver les protections et mécanismes d’authentification existants. Ne saisir aucun secret dans les preuves."
@@ -32,13 +42,19 @@ const lots = [
       ]
     ],
     "demo": null,
-    "official": null
+    "official": null,
+    "pages": "34",
+    "level": 0
   },
   {
     "id": "UX-03 · Profil",
     "state": "Assemblé et contre-testé en Chromium",
     "proof": "Codex 4 : restauration locale, inventaire et isolation du profil voisin vérifiés sur trois formats. Pas de compte distant ni de test iPhone.",
     "chapters": [
+      [
+        "Configuration",
+        "Profil, verrouillage, aide et FAQ, salles, inventaire privé, vidéos Maison et télévision, illustrations hors ligne, sauvegarde et restauration, version. Vérifier les sous-menus, y compris les équipements personnalisés et les poids sélectionnés."
+      ],
       [
         "05. Création guidée du profil",
         "Regrouper les champs existants par sujet, notamment identité, caractéristiques physiques, expérience et activité, personnage et couleur. Conserver le choix du lieu et le matériel au point pertinent du parcours, une seule fois. Ne jamais attribuer par défaut la salle d’un autre profil. Pour Maison, conserver l’inventaire personnel. Retour restitue les valeurs saisies.\n\nOrdre de référence proposé pour les champs déjà disponibles\n\nRubrique · Présentation et contrôle\n|---|---|\nIdentité · Nom affiché et informations personnelles existantes, indication claire des champs facultatifs\nMesures · Unités visibles, valeurs préremplies si connues, virgule décimale acceptée, absence distincte de zéro\nExpérience · Distinguer activité sportive générale et pratique de la musculation si les deux données existent\nPersonnage · Aperçu réel du personnage et de sa couleur, sélection identifiable\nLieu · Salle existante ou création selon les droits, Maison avec inventaire personnel modifiable\nVérification · Synthèse relisible et accès à chaque correction sans effacer la suite\n\nUn élément déjà saisi dans Profil ne doit pas être redemandé dans Objectifs. Si le lieu est actuellement saisi dans Objectifs, conserver une seule saisie et réutiliser sa valeur dans Profil."
@@ -49,7 +65,9 @@ const lots = [
       ]
     ],
     "demo": null,
-    "official": null
+    "official": null,
+    "pages": "11, 12, 28–29",
+    "level": 2
   },
   {
     "id": "UX-04 · Objectifs",
@@ -74,7 +92,9 @@ const lots = [
       ]
     ],
     "demo": null,
-    "official": null
+    "official": null,
+    "pages": "12–14",
+    "level": 2
   },
   {
     "id": "UX-05 · Organisation",
@@ -91,13 +111,19 @@ const lots = [
       ]
     ],
     "demo": null,
-    "official": null
+    "official": null,
+    "pages": "13–15",
+    "level": 1
   },
   {
     "id": "UX-06 · Parcours",
     "state": "Prototype : premier tap corrigé, sauvegarde non validée",
     "proof": "Huit premiers taps réussis en Chromium après glisser ; autres semaines inchangées. Safari et enregistrement restent à vérifier.",
     "chapters": [
+      [
+        "Ponctuelles et invitations",
+        "Afficher la séance confirmée chez son auteur puis chez les invités qui acceptent. Empiler les séances du même jour avec titres entiers. Conserver les anciens partages et les statuts. Ne pas avancer le programme pour une ponctuelle."
+      ],
       [
         "13. Arrivée dans Parcours",
         "Conserver la structure actuelle et la simplifier dans cet ordre. La carte « Mon programme » de l’accueil ouvre toujours la feuille de route du Coach. L’onglet « Parcours » sert à consulter et organiser les séances.\n\n1. Programme. Titre, progression globale, séances validées sur séances prévues et semaine réelle sur le nombre total. Compter séparément les récupérations facultatives. Distinguer une séance partiellement effectuée et validée d’une séance entièrement terminée.\n2. Séance. En cours, montrer nom, zone travaillée, exercices terminés sur total, jauge, « Reprendre ma séance » et « Voir l’itinéraire de la séance ». Sans séance active, présenter la prochaine et l’accès à sa préparation. Un seul bouton principal de reprise."
@@ -112,13 +138,19 @@ const lots = [
       ]
     ],
     "demo": null,
-    "official": null
+    "official": null,
+    "pages": "15–17",
+    "level": 1
   },
   {
     "id": "UX-07 · Séances",
     "state": "Fiches et catalogue assemblés, recette Chromium",
     "proof": "Codex 3 : retours et ouverture du catalogue vérifiés, ajout multiple encore en aperçu. Non publié.",
     "chapters": [
+      [
+        "Préparer, relire et partager",
+        "Objectif, durée, niveau et intensité propres à la séance. Deux restrictions indépendantes, sans appui ni charge sur les bras et sans sauts ni impacts. Précisions et analyse Coach. Tout doit tenir clavier fermé. Avant le départ ou l’envoi, afficher lieu, temps prévu et disponible, nombre, ordre, muscles, séries et répétitions. Modifier puis recalculer le résumé. Tester seul, à deux et à plusieurs. Conserver la sélection entre recherches et le bouton visible avec clavier."
+      ],
       [
         "16. Détail et retour",
         "- Séance passée → ouvrir son bilan. Retour → semaine consultée, même position. Depuis Journal → bilan → retour à la liste du Journal. Ne jamais renvoyer systématiquement à l’accueil.\n- Séance à venir → afficher la semaine, le numéro, le nom, le lieu, la durée et les exercices. Conserver miniature, groupe musculaire ajusté au texte, séries et répétitions ou temps. Réordonner au doigt et au clavier. Vérifier l’ordre après réouverture et au lancement."
@@ -133,7 +165,9 @@ const lots = [
       ]
     ],
     "demo": null,
-    "official": null
+    "official": null,
+    "pages": "15–17, 21–22",
+    "level": 2
   },
   {
     "id": "UX-08 · Programme",
@@ -154,13 +188,19 @@ const lots = [
       ]
     ],
     "demo": null,
-    "official": null
+    "official": null,
+    "pages": "15, 32",
+    "level": 1
   },
   {
     "id": "UX-09 · Protection des données",
     "state": "Bloqué : perte du Journal reproduite",
     "proof": "Reproduction indépendante r272 → r276 : 2 séances → 1. Ne pas activer l’écriture avant une recette à deux onglets et hors ligne.",
     "chapters": [
+      [
+        "Mise à jour sur place",
+        "Sur copie isolée de l’Officielle, tester mise à jour sans réinstallation et retour arrière. Conserver identité, origine, profils, réglages, programmes, séances, partages, mesures et Journal. Différer l’activation pendant une séance. Vérifier plusieurs onglets, hors ligne et reconnexion. Aucun transfert de données de test."
+      ],
       [
         "22. Sauvegarde et historique",
         "Conserver les identifiants des séances, les tentatives, les séries, les charges et les répétitions déjà enregistrées. Une donnée absente reste distincte d’un zéro. La restauration d’un ancien onglet ne peut pas écraser une séance clôturée plus récemment. En cas de conflit, relire la version récente et laisser l’utilisateur reprendre sa modification sans remplacement silencieux."
@@ -171,7 +211,9 @@ const lots = [
       ]
     ],
     "demo": null,
-    "official": null
+    "official": null,
+    "pages": "31",
+    "level": 0
   },
   {
     "id": "UX-10 · Recette et livraison",
@@ -179,12 +221,200 @@ const lots = [
     "proof": "Quatre parcours de référence puis quatre contre-tests d’aperçu, données intactes. Correctif testé dans le miroir local : 9/9 ressources disponibles hors ligne. Premier aperçu essayé sur Safari iPhone : pas-à-pas accepté, visuels refusés. Nouvelle copie assemblée, non publiée : validation d’un programme fictif puis accès à Parcours testés dans Chromium (320 × 568, 390 × 844 et 844 × 390). Les déplacements ne sont pas sauvegardés ; compte réel et synchronisation absents. Revue indépendante et essai iPhone du nouvel assemblage en attente.",
     "chapters": [
       [
+        "Dossier de preuve",
+        "Référence et capture côte à côte, scénario, appareil, version, résultat, écarts et lien vers la preuve. Tester 320 px, iPhone sous Safari et en application, Android, portrait et paysage, clavier et texte agrandi. Faire contrôler chaque sous-menu. Aucune publication officielle sans accord de Ben."
+      ],
+      [
         "24. Recette de bout en bout",
         "Vérifier les composants partagés ensemble. Pour chaque test, inscrire dans le Lab la version, le support, le résultat observé, la preuve et les écarts. Distinguer « réussi », « échoué », « bloqué » et « non testé ».\n\nTest · Manipulation · Résultat exigé\n|---|---|---|\n01 · Créer un profil neuf par e-mail puis tester Google sur un autre compte de test · Retour au bon profil, aucune duplication, reprise après interruption\n02 · Annuler Google, simuler un lien expiré et réessayer · Message utile, autre moyen de connexion accessible\n03 · Modifier une rubrique Profil puis une rubrique Objectifs · Écran de création prérempli, retour à la synthèse, autres valeurs intactes\n04 · Tester les deux modes · Le Coach décide des semaines à la création. L’utilisateur autonome garde la main\n05 · Choisir mardi, jeudi, dimanche puis rouvrir l’application · Séances placées sur ces jours, quatre lignes Repos\n06 · Déplacer jeudi vers mardi, tenter une troisième carte, puis séparer les deux · Deux demi-cartes, refus sans perte, retour en pleine largeur, positions sauvegardées\n07 · Changer de semaine, ouvrir le bilan, revenir puis recharger · Bonne semaine au retour, déplacements locaux à la semaine, aucune perte\n08 · Réordonner, ajouter deux exercices, consulter une fiche puis démarrer · Ordre et ajouts conservés, fiche lisible, aucun changement de séance involontaire\n09 · Modifier les jours seuls puis tester le passage de 4 × 3 à 6 × 4 · Comparer les exercices avant et après, justifier le recalcul, vérifier la cible de 60 min\n10 · Répéter avec un historique, une séance active, une erreur réseau et un double appui · Historique, séries et reprise préservés, aucune double écriture\n11 · Rejouer le défaut Journal avec deux onglets et une clôture hors ligne de 15 séries · Après écriture de l’ancien onglet et synchronisation, les deux séances et les 15 séries subsistent\n12 · Contrôler petit smartphone, iPhone, Android, portrait, paysage, clavier et texte agrandi · Aucun jour coupé, action masquée ou chevauchement. Séparer preuves simulées et essais physiques\n\nLivraison. Joindre les captures comparées aux deux références, une vidéo du glisser tactile avec réouverture, les résultats des tests, la branche, le commit et la version Démo vérifiable. Documenter tout écart avant de modifier le parcours convenu. Mettre à jour la Page commune et le Lab après vérification et publication. Le testeur doit pouvoir recréer un profil en Démo et tester de bout en bout. L’Officielle reste inchangée jusqu’à son accord explicite."
       ]
     ],
     "demo": null,
-    "official": null
+    "official": null,
+    "pages": "31–33",
+    "level": 1
+  },
+  {
+    "id": "PRE-01 · Accueil et navigation",
+    "chapters": [
+      [
+        "Écran et interactions",
+        "Reproduire la dernière maquette. Avant le démarrage, afficher le temps disponible, la durée estimée et « C’est parti ». Après démarrage, « Reprendre ma séance » en pleine largeur. « Annuler le démarrage » sur une ligne si autorisé, sinon progression, temps restant et « Voir ma séance ». Reprise au point enregistré. Vérifier la feuille de route, le détail de séance, Objectifs et Lieu. Version et actualisation accessibles dans le menu Démo."
+      ]
+    ],
+    "state": "À documenter",
+    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "8–10",
+    "level": 0
+  },
+  {
+    "id": "PRE-02 · Cardio",
+    "chapters": [
+      [
+        "Écran et interactions",
+        "Rang, temps restant, illustration, silhouettes sans fond et grand chrono circulaire. Afficher la cible, autoriser le dépassement et enregistrer le temps réel. Ressenti direct, conseil dépliable et alertes de sécurité conservées."
+      ]
+    ],
+    "state": "À documenter",
+    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "18",
+    "level": 0
+  },
+  {
+    "id": "PRE-03 · Musculation",
+    "chapters": [
+      [
+        "Écran et interactions",
+        "Conserver Guide, Réglages, zoom, carrousel à petits points, charge mémorisée, saisie directe et touches + et −. Distinguer série, cible et répétitions réalisées. Garder Occupé, Indisponible et Passer visibles en cardio et musculation."
+      ]
+    ],
+    "state": "À documenter",
+    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "18",
+    "level": 0
+  },
+  {
+    "id": "PRE-04 · Récupération",
+    "chapters": [
+      [
+        "Écran et interactions",
+        "Grand chrono et deux vignettes lisibles. « À la reprise » affiche la série immédiate. « Prochain exercice » permet de repérer la machine suivante, de zoomer et de signaler son occupation. Décaler les aperçus entre exercices. Masquer le second si la liste est épuisée. Corriger la série précédente sans doublon ni redémarrage du chrono. Préserver les ajouts, la vue séance, la reprise, les options et la fin."
+      ]
+    ],
+    "state": "À documenter",
+    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "19",
+    "level": 0
+  },
+  {
+    "id": "PRE-05 · Objectif atteint",
+    "chapters": [
+      [
+        "Écran et interactions",
+        "Personnage de fin de séance adapté au profil. Afficher durée, exercices et séries réellement effectués. Adapter le message aux séances partielles. Ajouter une série ouvre les exercices de la séance. Ajouter un exercice ouvre les suggestions et le catalogue. Terminer mène au bilan."
+      ]
+    ],
+    "state": "À documenter",
+    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "20",
+    "level": 0
+  },
+  {
+    "id": "PRE-06 · Suggestions du Coach",
+    "chapters": [
+      [
+        "Écran et interactions",
+        "Propositions pour cette séance avec image, nom et muscle. Espacement constant à partir du haut. Préserver les avertissements. Le bouton compte les exercices sélectionnés et reste inactif à vide."
+      ]
+    ],
+    "state": "À documenter",
+    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "20",
+    "level": 0
+  },
+  {
+    "id": "PRE-07 · Catalogue",
+    "chapters": [
+      [
+        "Écran et interactions",
+        "Recherche par nom et groupes musculaires illustrés par les silhouettes aux couleurs du profil. Donner accès à tous les exercices compatibles, même hors suggestions du Coach."
+      ]
+    ],
+    "state": "À documenter",
+    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "21–22",
+    "level": 0
+  },
+  {
+    "id": "PRE-08 · Sélection multiple",
+    "chapters": [
+      [
+        "Écran et interactions",
+        "Vignette, nom, matériel, coche. Conserver les choix entre groupes et onglets. Deux choix puis un troisième dans Dos donnent trois ajouts dans cette séance uniquement. Garder deux résultats groupés en haut. Sur liste longue, seuls les résultats défilent, bouton visible."
+      ]
+    ],
+    "state": "À documenter",
+    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "21–22",
+    "level": 0
+  },
+  {
+    "id": "PRE-09 · Options",
+    "chapters": [
+      [
+        "Écran et interactions",
+        "Panneau bas sur la séance. Distinguer recommencer un exercice et recommencer la séance entière. Confirmer le périmètre avant remise à zéro. Fermer sans modification."
+      ]
+    ],
+    "state": "À documenter",
+    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "21",
+    "level": 0
+  },
+  {
+    "id": "PRE-10 · Bilan",
+    "chapters": [
+      [
+        "Écran et interactions",
+        "Difficulté, fatigue et plaisir en sélection directe. Commentaire facultatif. Conserver les choix existants et la poursuite en cas de séance partielle. Vérifier qu’un double appui ne crée qu’une entrée dans le Journal."
+      ]
+    ],
+    "state": "À documenter",
+    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "20",
+    "level": 0
+  },
+  {
+    "id": "SJ-01 · Stats et indices",
+    "state": "Relais demandé · preuves à vérifier",
+    "proof": "Vérifier le compteur global à 1 sur 3 face aux indices déjà disponibles. Ne pas modifier le calcul sans diagnostic.",
+    "chapters": [
+      [
+        "Expérience attendue",
+        "Débloquer l’indice personnel après trois séances terminées, ponctuelles et partagées comprises. Chaque catégorie demande trois séances ciblées. Afficher le reste à faire, les silhouettes face et dos, la durée, le cardio, le volume et les charges par machine."
+      ]
+    ],
+    "pages": "23",
+    "level": 0
+  },
+  {
+    "id": "SJ-02 · Mensurations et Santé",
+    "state": "Relais demandé · preuves à vérifier",
+    "proof": "Vérifier les onze indicateurs, l’absence de données, la correction et la suppression ciblée. Garder la série hanches/fesses commune. La page 24 prévaut sur la page 23.",
+    "chapters": [
+      [
+        "Expérience attendue",
+        "Une entrée Mes mensurations depuis Stats. Courbe et historique par indicateur sur un mois, trois mois, un an ou toute la période. Saisie via Santé. Poids et masse musculaire en kg, masse grasse en %, pouls au repos en bpm. Ventre, taille, hanches/fesses, poitrine, bras, cuisse et mollet en cm. Photos datées."
+      ]
+    ],
+    "pages": "24, 27",
+    "level": 0
+  },
+  {
+    "id": "SJ-03 · Journal et programmes",
+    "state": "Relais demandé · preuves à vérifier",
+    "proof": "Une entrée par réalisation et profil. Vérifier les 1 597 minutes écoulées, les zéros explicites et les charges inconnues. Tester le défilement, le retour et les reprises. Correctif technique séparé en pause.",
+    "chapters": [
+      [
+        "Expérience attendue",
+        "Séances et Programmes. Filtrer la chronologie, conserver les participants et activités extérieures. Programme en cours puis autres programmes. Ouvrir les tentatives, date, exercice, séries, charge et ressenti. Distinguer étape validée, séance partielle, interruption et annulation. Retour au bon filtre ou à la bonne semaine."
+      ]
+    ],
+    "pages": "25–26",
+    "level": 0
+  },
+  {
+    "id": "SJ-04 · Illustrations et icône",
+    "state": "Relais demandé · preuves à vérifier",
+    "proof": "Tester tous les profils, les images manquantes, le masque iOS et le hors ligne. Aucun ancien portrait après changement de profil.",
+    "chapters": [
+      [
+        "Expérience attendue",
+        "Inventorier les poses des 20 personnages. Réutiliser les ressources validées selon le profil, le mouvement et la progression. Thème indépendant. Accueil, menus, Stats, Journal, programmes et mesures. Dragon en relief formant le O autour du S, sans numéro sur l’icône."
+      ]
+    ],
+    "pages": "5, 30",
+    "level": 0
   }
 ];
 const themes = [
@@ -321,40 +551,20 @@ const calisthenieChapters = [
 ];
 // À chaque revue, mettre à jour le niveau et la preuve du lot concerné.
 // 1 = aperçu vérifié, 2 = assemblage testé, 3 = recette Démo réussie, 4 = accord de Ben.
-const uxReview = {'UX-01':1,'UX-03':2,'UX-04':2,'UX-05':1,'UX-06':1,'UX-07':2,'UX-08':1,'UX-10':1};
-const premiumReview = {};
-const premium = [
- ['Accueil et navigation','Reproduire la dernière maquette. Avant le démarrage, afficher le temps disponible, la durée estimée et « C’est parti ». Après démarrage, « Reprendre ma séance » en pleine largeur. « Annuler le démarrage » sur une ligne si autorisé, sinon progression, temps restant et « Voir ma séance ». Reprise au point enregistré. Vérifier la feuille de route, le détail de séance, Objectifs et Lieu. Version et actualisation accessibles dans le menu Démo.'],
- ['Cardio','Rang, temps restant, illustration, silhouettes sans fond et grand chrono circulaire. Afficher la cible, autoriser le dépassement et enregistrer le temps réel. Ressenti direct, conseil dépliable et alertes de sécurité conservées.'],
- ['Musculation','Conserver Guide, Réglages, zoom, carrousel à petits points, charge mémorisée, saisie directe et touches + et −. Distinguer série, cible et répétitions réalisées. Garder Occupé, Indisponible et Passer visibles en cardio et musculation.'],
- ['Récupération','Grand chrono et deux vignettes lisibles. « À la reprise » affiche la série immédiate. « Prochain exercice » permet de repérer la machine suivante, de zoomer et de signaler son occupation. Décaler les aperçus entre exercices. Masquer le second si la liste est épuisée. Corriger la série précédente sans doublon ni redémarrage du chrono. Préserver les ajouts, la vue séance, la reprise, les options et la fin.'],
- ['Objectif atteint','Personnage de fin de séance adapté au profil. Afficher durée, exercices et séries réellement effectués. Adapter le message aux séances partielles. Ajouter une série ouvre les exercices de la séance. Ajouter un exercice ouvre les suggestions et le catalogue. Terminer mène au bilan.'],
- ['Suggestions du Coach','Propositions pour cette séance avec image, nom et muscle. Espacement constant à partir du haut. Préserver les avertissements. Le bouton compte les exercices sélectionnés et reste inactif à vide.'],
- ['Catalogue','Recherche par nom et groupes musculaires illustrés par les silhouettes aux couleurs du profil. Donner accès à tous les exercices compatibles, même hors suggestions du Coach.'],
- ['Sélection multiple','Vignette, nom, matériel, coche. Conserver les choix entre groupes et onglets. Deux choix puis un troisième dans Dos donnent trois ajouts dans cette séance uniquement. Garder deux résultats groupés en haut. Sur liste longue, seuls les résultats défilent, bouton visible.'],
- ['Options','Panneau bas sur la séance. Distinguer recommencer un exercice et recommencer la séance entière. Confirmer le périmètre avant remise à zéro. Fermer sans modification.'],
- ['Bilan','Difficulté, fatigue et plaisir en sélection directe. Commentaire facultatif. Conserver les choix existants et la poursuite en cas de séance partielle. Vérifier qu’un double appui ne crée qu’une entrée dans le Journal.']
-];
-const stages=['À documenter','Aperçu vérifié','Assemblage testé','Recette Démo réussie','Validé par Ben'];
-function score(ux,i){
-  const key=ux?lots[i].id.split(' ')[0]:'PRE-'+String(i+1).padStart(2,'0');
-  return ux?(uxReview[key]||0):(premiumReview[key]?.level||0);
-}
-export function meter(host,ux){
-  const data=ux?lots:premium, max=data.length*4;
-  const n=data.reduce((sum,_,i)=>sum+score(ux,i),0);
-  const title=ux?'Profil, Objectifs et Parcours':'OneStride Premium';
-  const label=document.createElement('strong');
-  label.textContent=(100*n/max).toLocaleString('fr-FR',{maximumFractionDigits:1})+' % · '+n+' / '+max+' jalons';
-  const bar=document.createElement('progress');bar.max=max;bar.value=n;
-  bar.setAttribute('aria-label',title);
-  bar.style.cssText='display:block;width:100%;height:13px;accent-color:#66dcb2;margin:6px 0';
-  host.append(label,bar);
+const stages=['À documenter','Aperçu vérifié','Assemblage testé','Recette réussie','Validé par Ben'];
+export function meter(host){
+ const max=lots.length*4,n=lots.reduce((a,l)=>a+l.level,0);
+ const label=document.createElement('strong');
+ label.textContent=(100*n/max).toLocaleString('fr-FR',{maximumFractionDigits:1})+' % · '+n+' / '+max+' jalons';
+ const bar=document.createElement('progress');bar.max=max;bar.value=n;
+ bar.setAttribute('aria-label','OneStride 2.0');
+ bar.style.cssText='display:block;width:100%;height:13px;accent-color:#66dcb2;margin:6px 0';
+ host.append(label,bar);
 }
 const refs=["https://chatgpt.com/library?file_id=libfile_24270cedad84819193865cddeda8aca0&account_id=personal","https://chatgpt.com/library?file_id=libfile_2bc56c37ce5c8191a030fcc46b917e32&account_id=personal","https://chatgpt.com/library?file_id=libfile_f932cb0941dc8191b309ae7cc9dd4e54&account_id=personal","https://chatgpt.com/library?file_id=libfile_8199c0ce97f48191952403349be2bd27&account_id=personal","https://chatgpt.com/library?file_id=libfile_c4697b72a6008191b2d08be6fd7025e0&account_id=personal","https://chatgpt.com/library?file_id=libfile_4dd243d3ff6c8191aba7ea387d897635&account_id=personal","https://chatgpt.com/library?file_id=libfile_ef7cc887592c8191b95a7752a5fe81b0&account_id=personal"];
 
 export function mount(panel) {
-  const isPremium=panel.id==='labPremium';
+
   const ux = panel.id === 'labParcoursProfil';
   const root = document.createElement('article');
   root.className = 'os-spec';
@@ -380,52 +590,32 @@ export function mount(panel) {
     .os-spec .status p{margin:4px 0}
   `);
   add(root,'div','SUIVI DU PROJET  ·  18 DÉC. 2026','kicker');
-  add(root,'h2',isPremium?'OneStride Premium':ux?'Inscription, Profil, Objectifs et Parcours':'Callisthénie & Street Workout');
+  add(root,'h2',ux?'OneStride 2.0':'Callisthénie & Street Workout');
   const box=add(root,'div','','status');
-  if(ux||isPremium){
-    meter(box,ux);
-    add(box,'small','4 jalons par lot · aperçu vérifié, assemblage testé, recette Démo réussie, validation de Ben. Suivi mis à jour à chaque revue, hors publication officielle.');
-  }
-  if(isPremium){
-    add(root,'strong','Cahier des charges 1.0 · 10 maquettes et leurs sous-écrans · Démo uniquement');
-    add(root,'p','José coordonne la paire 5 et 6 après Profil, Objectifs et Parcours. Comparer d’abord l’accueil, puis chaque écran côte à côte avec sa référence. Les dernières maquettes Accueil et Récupération remplacent les versions de la planche générale. Inventaire de code réalisé par Codex 5 et 6 ; Codex 5 et 6 ont démarré les nouveaux lots ci-dessous sur des copies isolées de la Démo fonctionnelle. Les dix lots historiques restent suivis séparément.');
-    add(root,'h3','Références · accès au compte requis');
-    ['Cahier illustré PDF','Pack de cinq icônes SVG','Accueil et navigation','Cardio et musculation','Récupération à double aperçu','Fin de séance et bilan','Catalogue et options'].forEach((name,i)=>{
-      const a=add(root,'a',name+' ↗');a.href=refs[i];a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:#9beaca;padding:8px 0';
-    });
-    add(root,'h3','Navigation commune · Codex 5');
-    add(root,'p','Accueil · maison. Parcours · chemin. Stats · trois barres. Journal · carnet à spirale. Santé · cœur et pulsation. Cinq colonnes, SVG de 24 px, cibles tactiles de 44 px minimum. Libellés sur une ligne, onglet actif en couleur du profil, texte renforcé et trait court au-dessus. Respecter la zone sûre.');
-    premium.forEach(([title,body],i)=>{
-      const id='PRE-'+String(i+1).padStart(2,'0');
-      const row=add(root,'details','');
-      const s=add(row,'summary',id+' · '+title);
-      add(s,'small','Codex '+(i<4?'5':'6')+' · '+(score(false,i)?stages[score(false,i)]:'À réaliser'));
-      add(row,'p',body);
-      if(premiumReview[id]?.proof)add(row,'small',premiumReview[id].proof);
-    });
-    add(root,'h3','Même style jusqu’au dernier choix');
-    add(root,'p','Les dix maquettes ne limitent pas le périmètre. Suivre chaque bouton et option, même sur plusieurs niveaux : menus, panneaux, choix, filtres, confirmations, annulations, états vides et erreurs. Réutiliser les composants communs et vérifier le rendu, l’action puis le retour. Conserver les protections et le comportement de la version actuelle.');
-    add(root,'h3','OneStride 2.0 · Stats et Journal');
-    add(root,'p','Nouvelle Démo prévue sur un lien distinct. Refaire le visuel, les menus et les retours à partir de la Démo fonctionnelle, sans changer les données, le moteur ou ses calculs. La Démo actuelle et l’Officielle restent inchangées.');
-    add(root,'p','SJ-01 Stats et SJ-02 Mensurations · Codex 5 en cours. Conserver les courbes, les unités et toutes les mesures disponibles, avec leur historique.');
-    add(root,'p','SJ-03 Journal et SJ-04 Illustrations · Codex 6 en cours. Onglets Séances et Programmes, détails et retour avec filtres conservés. Le correctif technique du Journal reste en pause.');
-    add(root,'p','Aucun lot SJ publié ni validé. La jauge historique PRE ne compte pas les nouveaux lots SJ. Avant une mise à jour de l’Officielle, vérifier la conservation des données et la connexion Google ou e-mail, sans réinstallation.');
-    add(root,'h3','Recette avant livraison');
-    add(root,'p','Même ordre, cadrage, proportions, contrastes et espacements que les références. Tester les sept énergies, les noms longs, iPhone et Android en portrait et paysage. Aucun défilement de page en séance, aucun texte coupé ni bouton masqué. Conserver les données, le Coach et les règles existantes. Signaler les écarts et illustrations manquantes à Ben. Officielle inchangée sans son accord.');
-    panel.replaceChildren(root);return {};
-  }
   if(ux){
-    add(box,'strong',lots.length+' lots · '+lots.reduce((n,x)=>n+x.chapters.length,0)+' chapitres');
-    add(box,'p','Lots validés sur preuves : '+lots.filter(l=>l.validated).length+' sur '+lots.length);
-    add(box,'p','Démo : '+lots.filter(l=>l.demo).length+' lots confirmés · Officielle : '+lots.filter(l=>l.official).length+' confirmés');
-    add(root,'p','Cahier des charges 1.0 · État initial établi à partir de la revue r276. Un lot peut être partiellement développé sans être validé. Suivi mis à jour lors des revues. GPT a relu le candidat ; aperçu privé remis pour essai iPhone, avec données fictives et origine distincte. Finitions testées en Chromium sur une copie. Aucun déplacement sauvegardé et pas de mise à jour Démo.');
+    meter(box);
+    add(box,'small','24 lots · '+lots.filter(l=>l.level===4).length+' validés par Ben. Les jalons déjà documentés sont conservés.');
+    for(const [key,name] of [['UX','Profil, objectifs et parcours'],['PRE','Interface et séance'],['SJ','Stats, Journal et illustrations']]){
+      const group=lots.filter(l=>l.id.startsWith(key));
+      add(box,'p',name+' · '+group.reduce((n,l)=>n+l.level,0)+' / '+group.length*4);
+    }
+    add(root,'h3','Cahier des charges · OneStride 2.0');
+    add(root,'p','José coordonne Codex 3 et 4 après relais de 5 et 6. Une seule paire active. Les affectations des revues antérieures servent à retracer les travaux.');
+    add(root,'p','Créer une Démo distincte à partir de la première. Refaire le visuel et la navigation, conserver les fonctions, le Coach, les calculs et les données. Isoler manifeste, cache, stockage et origine de test. Garder la Démo témoin et l’Officielle intactes.');
+    add(root,'p','Joindre une maquette pour chaque écran, menu, sous-menu et état avant intégration. Compléter les vues manquantes. La dernière référence visuelle prévaut. Les illustrations ne changent aucune règle métier.');
+    add(root,'small','Quatre jalons par lot · aperçu vérifié, assemblage testé, recette en environnement isolé, validation de Ben. Le score mesure les preuves, indépendamment de la publication.');
+    const ref=add(root,'details','');add(ref,'summary','Maquettes et documents de référence');
+    const urls=['https://chatgpt.com/library?file_id=libfile_331326e05880819180a2841b45f59592&account_id=personal','https://chatgpt.com/space/page_619c8c9adc3c8191918b8456a6abf671',...refs];
+    ['Présentation 2.0 · 34 pages','Cahier partagé et compléments','Premières planches Premium','Pack de cinq icônes SVG','Accueil et navigation','Cardio et musculation','Récupération','Fin de séance et bilan','Catalogue et options'].forEach((name,i)=>{
+      const a=add(ref,'a',name+' ↗');a.href=urls[i];a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:#9beaca;padding:10px 0';
+    });
   } else {
     add(box,'strong','En attente de la finalisation du Coach 2.0');
     add(box,'p',calisthenieChapters.length+' chapitres · Avancement non évalué');
     add(root,'p','Cahier des charges original du 15 décembre 2026. L’atelier sert à consulter le document : aucun développement de la discipline n’est lancé.');
   }
   const label=add(root,'label',ux?'Rechercher un lot ou un chapitre':'Rechercher un chapitre');
-  const input=add(label,'input','');input.type='search';input.placeholder=ux?'Ex. jours, Google, UX-06':'Ex. anneaux, Handstand';
+  const input=add(label,'input','');input.type='search';input.placeholder=ux?'Ex. Google, Journal, PRE-04':'Ex. anneaux, Handstand';
   const result=add(root,'small','');result.setAttribute('aria-live','polite');
   const list=add(root,'div','');
   const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -439,8 +629,8 @@ export function mount(panel) {
       const row=add(list,'details','');row.open=!!q;
       const summary=add(row,'summary',l.id);
       if(!ux){add(row,'p',l.text);continue;}
-      add(summary,'small',score(true,lots.indexOf(l))+'/4 · '+l.state+' · '+chapters.length+' chap.'); 
-      add(row,'p','Prochain contrôle — '+l.proof);
+      add(summary,'small',l.level+'/4 · '+stages[l.level]+' · Guide p. '+l.pages); 
+      add(row,'small',l.state);add(row,'p',l.proof);
       add(row,'small','Démo · '+(l.demo||'Livraison non confirmée')+' / Officielle · '+(l.official||'Livraison non confirmée'));
       for(const [title,body] of chapters){
         const ch=add(row,'details','');add(ch,'summary',title);add(ch,'p',body);
