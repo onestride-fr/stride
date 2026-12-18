@@ -1,0 +1,1 @@
+CH15 exact + produit composé CH14/17, sur be390d5e. Le CH15 définit le mouvement avant allocation finale, et CH14 n’admet que press/row/leg/hip/lat/ham avec preuve du même mouvement. CH17 n’applique pas la progression au nouveau mouvement kbdead. Aucun changement de programme actif/lecteur/backup, ni publication. Le lot échauffements et accessoires n'est pas compris.
