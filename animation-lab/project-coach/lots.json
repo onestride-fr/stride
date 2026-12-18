@@ -279,7 +279,7 @@
           "id": "CH13-L5",
           "label": "Activation formats six jours et reprise compatible",
           "status": "blocked",
-          "evidence": "Dépend du lecteur et du garde des écritures anciennes 18/12 — Restaurations de programmes de 5 et 6 séances sur 3 semaines : l’ordre et la progression sont conservés, mais pas les jours choisis ni une exception à la semaine. Le déplacement reste désactivé ; ne pas inventer de date. Contrat local distinct en revue, pas de raccordement. Contrôle natif 481b4810 : quatre retours du Journal au bon lien, même lors du changement d’heure, et rechargement hors ligne sans perte. À 7 séances, 7 lignes dans l’ordre ; sans jour fiable, la Démo ne remplit pas de faux repos. Aucun déplacement activé. 18/12 — Recette Chromium au passage du Nouvel An (82e0c162) : quatre retours du Journal vers la bonne semaine, même après coupure réseau. Dernière semaine partielle : trois séances, sans créneau fantôme. Agenda ordinal ; déplacement et sauvegarde des dates toujours non validés.",
+          "evidence": "Dépend du lecteur et du garde des écritures anciennes 18/12 — Restaurations de programmes de 5 et 6 séances sur 3 semaines : l’ordre et la progression sont conservés, mais pas les jours choisis ni une exception à la semaine. Le déplacement reste désactivé ; ne pas inventer de date. Contrat local distinct en revue, pas de raccordement. Contrôle natif 481b4810 : quatre retours du Journal au bon lien, même lors du changement d’heure, et rechargement hors ligne sans perte. À 7 séances, 7 lignes dans l’ordre ; sans jour fiable, la Démo ne remplit pas de faux repos. Aucun déplacement activé. 18/12 — Recette Chromium au passage du Nouvel An (82e0c162) : quatre retours du Journal vers la bonne semaine, même après coupure réseau. Dernière semaine partielle : trois séances, sans créneau fantôme. Agenda ordinal ; déplacement et sauvegarde des dates toujours non validés. Vérification r272 : cinq parcours Chromium hors ligne, aucun changement de données, mais le retour stock change quatre calendriers avancés. Activation toujours bloquée.",
           "url": "https://github.com/onestride-fr/stride/commit/82e0c16281a7c54cb09815a4eb8eac089ac1fcf4"
         },
         {
@@ -718,14 +718,14 @@
         {
           "id": "CH29-L2",
           "label": "Garde contre écritures obsolètes",
-          "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "status": "delivered",
+          "evidence": "Prototype de garde : trois parcours isolés sur r272. Annulation et redémarrage complet préservent Journal et charges ; pas d’intégration."
         },
         {
           "id": "CH29-L3",
           "label": "Cloud et multiappareils",
           "status": "unqualified",
-          "evidence": "Inventaire initial proposé à partir du suivi existant ; statut à rapprocher des critères et preuves."
+          "evidence": "Contrat isolé testé ; raccordement de l’app, second appareil et retour à une ancienne version pas encore validés."
         },
         {
           "id": "CH29-L4",
@@ -892,7 +892,7 @@
       {
         "label": "Séances personnalisées et circuits",
         "status": "delivered",
-        "evidence": "Candidat a1317de5 ; revue et composition restantes"
+        "evidence": "Lot livré en branche. Sur la base r272, bouton absent et une série prescrite à 18 kg est inscrite à 0 kg si la charge n’est pas retouchée. Non intégré."
       },
       {
         "label": "Programmes complets multi-semaines",
