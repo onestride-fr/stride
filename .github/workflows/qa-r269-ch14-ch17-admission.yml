@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - run: |
           set -euo pipefail
@@ -38,6 +38,7 @@ jobs:
           export CHROME="$(which google-chrome)"
           python3 ops/qa/r269-ch14-ch17-joint-admission/closures.py candidate/demo2 4 stock | tee evidence/closures.txt
           python3 ops/qa/r269-ch14-ch17-joint-admission/native.py "$PWD" | tee evidence/progression.txt
+          python3 ops/qa/r269-ch14-ch17-joint-admission/pwa.py stock/demo2 candidate/demo2 | tee evidence/pwa.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
