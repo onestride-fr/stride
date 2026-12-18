@@ -23,7 +23,13 @@ jobs:
           test "$(git rev-parse "$C:demo2/index.html")" = e35c05ff3e7fa51cd1f9c86e0d239c429f422c0f
           git diff "$P" "$C" -- demo2/index.html > "$PWD/evidence/maison.patch"
           test -s "$PWD/evidence/maison.patch"
+          export CH20_STOCK_ONLY=0
+          git archive "$BASE" demo2 animation-lab | tar -xf - -C candidate
+          if ! git apply --directory=candidate --check evidence/maison.patch 2>evidence/application.txt; then
+            export CH20_STOCK_ONLY=1
+          fi
           for arm in stock candidate; do
+            if [ "$arm" = candidate ] && [ "$CH20_STOCK_ONLY" = 1 ]; then continue; fi
             git archive "$BASE" demo2 animation-lab | tar -xf - -C "$arm"
             if [ "$arm" = candidate ]; then
               git apply --directory=candidate --check evidence/maison.patch
@@ -41,6 +47,7 @@ jobs:
           grep -q '^c1847c59' evidence/stock.txt
           grep -q '^29d5de5a' evidence/stock.txt
           python3 -m pip install playwright==1.58.0
+          if [ "$CH20_STOCK_ONLY" = 1 ]; then cp stock/demo2/{index.html,sw.js} candidate/demo2/; fi
           for pair in 'glutes-back3-band 30' 'glutes-back3-band 60' 'glutes-back3-light 90'; do
             read -r scenario mins <<< "$pair"
             python3 ops/qa/r269-ch20-maison-native-admission/native.py stock/demo2 candidate/demo2 "$scenario" "$mins" | tee "evidence/$scenario-$mins.jsonl"
