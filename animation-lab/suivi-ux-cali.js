@@ -1,0 +1,287 @@
+// Suivi éditorial du Lab. Une preuve de recette est distincte d’une publication.
+const lots = [
+  {
+    "id": "UX-01 · Interface et navigation",
+    "state": "À comparer",
+    "proof": "Captures avant et après sur téléphone",
+    "chapters": [
+      [
+        "01. Charte mobile et inventaire initial",
+        "- Avant développement, relever les champs, unités, valeurs possibles, conditions d’affichage, écrans et actions de la version de départ. Dans le compte rendu, associer chaque champ à son nouvel écran et à sa valeur sauvegardée. Toute suppression ou nouvelle question obligatoire demande un arbitrage.\n- Un écran de création traite un sujet. En haut, retour et repère de progression discret. Au centre, titre direct et choix lisibles. En bas, une action principale accessible au pouce. Un choix unique immédiat avance directement quand la maquette le prévoit.\n- Fond sombre OneStride, titres contrastés, texte secondaire lisible, espacements réguliers, séparateurs fins. Réserver la couleur du personnage à la sélection, la progression et l’action principale. Garder un repère de sélection visible sans dépendre de la couleur. Éviter les cadres imbriqués et les grands espaces vides.\n- Aucun défilement nécessaire à taille standard pour une étape, le choix du mode, les sept jours, Ajuster ou la fiche exercice. Si une étape est trop dense, la découper par sujet. Ne jamais cacher un champ, tronquer un bouton ou réduire la taille du texte pour faire tenir l’écran. Avec clavier ou texte agrandi, garder tout accessible. Les catalogues et listes longues peuvent défiler.\n- Conserver les couleurs du profil et les visuels de son personnage. Sans illustration adaptée, privilégier la typographie et les icônes. Ne pas ajouter de photo générique.\n\nContrôle. Présenter les mêmes écrans en Émeraude et Améthyste, avec une valeur longue et une valeur absente. La couleur de sélection suit le profil. Le logo Google garde ses couleurs. Les titres, jours et chiffres restent lisibles."
+      ],
+      [
+        "02. Navigation et reprise",
+        "Départ · Action · Destination attendue\n|---|---|---|\nPremière inscription · Continuer · Première rubrique qui reste à compléter\nCréation en cours · Retour puis Continuer · Réponses précédentes conservées\nProfil ou Objectifs existant · Toucher une rubrique · Même écran que pendant la création, valeurs préremplies\nModification · Enregistrer ou annuler · Synthèse d’origine, sans redémarrage du questionnaire\nAccueil · Carte Mon programme · Feuille de route et stratégie\nBarre principale · Parcours · Semaine actuelle et séances\nSéance · Ouvrir puis fermer un exercice · Même séance, même position\n\nLe bouton de retour, le geste système et la fermeture d’une fiche doivent préserver le même contexte. Ne pas empiler deux fois un écran après un double appui. Au changement de profil, ne reprendre aucun brouillon de l’utilisateur précédent."
+      ]
+    ],
+    "demo": null,
+    "official": null
+  },
+  {
+    "id": "UX-02 · Compte",
+    "state": "À vérifier",
+    "proof": "Connexion Google et e-mail avec reprise",
+    "chapters": [
+      [
+        "03. Identification et création de compte",
+        "Entrée. Afficher « Continuer avec Google » avec le G multicolore officiel et « Continuer avec mon e-mail » avec une enveloppe. Même largeur, même hauteur, alignement des icônes et des textes. Conserver l’accès au compte existant et la récupération d’accès. Respecter les règles graphiques Google.\n\nConnexion. Réutiliser les circuits existants. Pendant la requête, empêcher un second envoi. Au retour Google ou après vérification e-mail, retrouver le compte associé. Un compte complet rejoint son accueil. Un profil incomplet reprend à la première rubrique manquante. Annulation, lien expiré ou réseau indisponible doivent permettre de réessayer sans créer de doublon.\n\nÀ vérifier. Une adresse déjà associée à un compte ne doit pas engendrer un deuxième profil vide. Ne pas fusionner automatiquement deux comptes sur leur seul libellé. Conserver les protections et mécanismes d’authentification existants. Ne saisir aucun secret dans les preuves."
+      ],
+      [
+        "04. Interruption et erreurs de connexion",
+        "Situation · Comportement attendu\n|---|---|\nL’utilisateur ferme Google · Retour au choix de connexion, autres moyens toujours disponibles\nE-mail en attente de vérification · Expliquer la suite et proposer le renvoi si disponible\nLien expiré ou invalide · Permettre de demander un autre lien sans ressaisir le profil\nRéseau coupé pendant la validation · Garder les champs non sensibles, afficher Réessayer, vérifier l’état avant tout nouvel envoi\nSession existante valide · Reprendre le bon profil sans nouvel écran de connexion\n\nTester le retour dans le navigateur et dans la PWA installée. Distinguer une simulation du fournisseur d’une véritable connexion de test."
+      ]
+    ],
+    "demo": null,
+    "official": null
+  },
+  {
+    "id": "UX-03 · Profil",
+    "state": "À vérifier",
+    "proof": "Création puis modification isolée",
+    "chapters": [
+      [
+        "05. Création guidée du profil",
+        "Regrouper les champs existants par sujet, notamment identité, caractéristiques physiques, expérience et activité, personnage et couleur. Conserver le choix du lieu et le matériel au point pertinent du parcours, une seule fois. Ne jamais attribuer par défaut la salle d’un autre profil. Pour Maison, conserver l’inventaire personnel. Retour restitue les valeurs saisies.\n\nOrdre de référence proposé pour les champs déjà disponibles\n\nRubrique · Présentation et contrôle\n|---|---|\nIdentité · Nom affiché et informations personnelles existantes, indication claire des champs facultatifs\nMesures · Unités visibles, valeurs préremplies si connues, virgule décimale acceptée, absence distincte de zéro\nExpérience · Distinguer activité sportive générale et pratique de la musculation si les deux données existent\nPersonnage · Aperçu réel du personnage et de sa couleur, sélection identifiable\nLieu · Salle existante ou création selon les droits, Maison avec inventaire personnel modifiable\nVérification · Synthèse relisible et accès à chaque correction sans effacer la suite\n\nUn élément déjà saisi dans Profil ne doit pas être redemandé dans Objectifs. Si le lieu est actuellement saisi dans Objectifs, conserver une seule saisie et réutiliser sa valeur dans Profil."
+      ],
+      [
+        "06. Synthèse et modification du profil",
+        "Modification. « Modifier mon profil » ouvre une synthèse avec une ligne par rubrique, la valeur actuelle et un chevron. Une valeur facultative vide affiche « Non renseigné ». Toucher la ligne rouvre le composant de création prérempli. Enregistrer revient à la synthèse actualisée. Annuler conserve les données précédentes. Changer de personnage ne réinitialise ni le lieu ni l’objectif ni le Journal.\n\nRecette. Créer deux profils fictifs distincts. Modifier la couleur du premier, annuler un changement de poids, rouvrir le premier puis le second. Seule la couleur du premier change. Une annulation ne doit pas créer de mesure dans l’historique."
+      ]
+    ],
+    "demo": null,
+    "official": null
+  },
+  {
+    "id": "UX-04 · Objectifs",
+    "state": "À vérifier",
+    "proof": "Deux chemins complets, choix conservés",
+    "chapters": [
+      [
+        "07. Discipline",
+        "Après le choix de la discipline, afficher exactement cette référence. Conserver Musculation / Fitness et l’état réel de disponibilité de la callisthénie. Si elle reste en préparation, annoncer « Prochainement » sans démarrer de programme fictif.\n\nLa carte Calisthénie ouvre « La calisthénie arrive bientôt » avec retour à la discipline sans enregistrer de changement. Pour un profil disposant d’un programme, « Reprendre mon programme » reste directement accessible. Un simple passage dans Objectifs ne régénère rien."
+      ],
+      [
+        "08. Choix de l’accompagnement",
+        "Comment veux-tu t’entraîner ?\n\n- « Avec le Coach » — « Un entraînement adapté à tes objectifs. » Icône cerveau et chevron.\n- « En autonomie » — « Construis tes propres séances et programmes. » Icône haltère et chevron.\n\nDeux lignes de choix uniquement. Toute la surface est tactile. Aucun tableau comparatif, liste d’avantages, troisième choix ou bouton de validation supplémentaire. Retour permet de revoir le choix. Un changement de mode ne supprime aucune création."
+      ],
+      [
+        "09. Parcours avec le Coach",
+        "Avec le Coach. Conserver objectifs libres et guidés, priorités et éventuelle échéance. Recueillir la durée cible d’une séance en minutes, la fréquence et les jours habituels. Le Coach détermine la durée totale en semaines et la présente avec sa proposition. Ne jamais demander à l’utilisateur de choisir cette durée à la création dans ce mode.\n\nOrdre fonctionnel. Intention principale → priorités complémentaires → éventuelle échéance → lieu et matériel si manquants → temps disponible par séance → organisation hebdomadaire → synthèse et proposition. Réutiliser les valeurs connues. Afficher l’objectif interprété avant validation si la demande a été saisie en texte libre. Ne pas remplacer une demande ambiguë par un programme générique sans le signaler."
+      ],
+      [
+        "10. Autonomie et modification",
+        "En autonomie. Permettre de construire ses séances et programmes, choisir la durée totale pour un programme et organiser sa semaine. Une séance isolée ne demande aucune durée de programme. Aucun recalcul automatique d’une création manuelle.\n\nConserver les accès existants à Mes créations, à la séance ponctuelle et au partage. Ils restent accessibles dans leur contexte. Ne pas les transformer en modes supplémentaires au chapitre 08. Une séance ponctuelle ne fait pas avancer le programme principal.\n\nModifier mes objectifs. Même principe que Profil. Présenter les valeurs enregistrées par rubrique. Ouvrir seulement la rubrique touchée, préremplie. Si la modification affecte un programme existant, présenter ses conséquences avant confirmation. Annuler laisse ensemble les objectifs et le programme précédents."
+      ]
+    ],
+    "demo": null,
+    "official": null
+  },
+  {
+    "id": "UX-05 · Organisation",
+    "state": "À raccorder",
+    "proof": "Jours identiques dans les trois vues",
+    "chapters": [
+      [
+        "11. Fréquence et jours habituels",
+        "- Un seul sélecteur partagé. Afficher Lun, Mar, Mer, Jeu, Ven, Sam, Dim sur une ligne, sans balayage horizontal ni retour à la ligne. Préremplir les préférences du profil. Distinguer visuellement les jours choisis. Donner le nom complet et l’état aux lecteurs d’écran.\n- Pour trois séances, sélectionner par exemple mardi, jeudi et dimanche. Afficher « 3 jours choisis sur 3 ». Placer dans l’ordre les trois séances sur ces jours dès la première ouverture de Parcours. Ne jamais bloquer un entraînement un autre jour.\n- En passant à quatre séances, conserver les trois jours et demander le quatrième. En réduisant la fréquence, laisser choisir le jour à retirer. Ne jamais effacer silencieusement une préférence. Si un ancien profil n’a aucun jour renseigné, garder son programme accessible et proposer la sélection dans Ajuster sans lui attribuer les jours du responsable produit.\n- Les sept lignes acceptent quatorze cartes au maximum. Cette capacité ne change pas les fréquences proposées par le Coach. Si le produit prend déjà en charge plus de sept séances, préciser avant intégration comment affecter deux séances au même jour. Ne pas inventer de nouvelle fréquence sportive."
+      ],
+      [
+        "12. Règles de synchronisation",
+        "Action · Portée · Valeurs préservées\n|---|---|---|\nDéplacer dans Parcours · Une séance dans la semaine consultée · Autres semaines, habitudes, contenu sportif\nModifier uniquement les jours · Séances futures concernées · Ordre sportif, charges, séries et historique\nModifier le temps par séance · Durée cible en minutes · Durée totale en semaines sauf décision explicite\nModifier fréquence ou semaines · Nouvelle proposition pour la suite · Historique, séance active, créations personnelles\nAnnuler la proposition · Aucune écriture · Planning et préférences précédents\n\nLes jours suivent la date locale. Sauvegarder l’identité de chaque séance, indépendamment de sa position. Si une nouvelle répartition écrase un déplacement volontaire futur, signaler le conflit avant confirmation. Ce dernier comportement est une proposition de protection à vérifier sur la Démo."
+      ]
+    ],
+    "demo": null,
+    "official": null
+  },
+  {
+    "id": "UX-06 · Parcours",
+    "state": "Partiel en r276",
+    "proof": "Dépôt tactile et sauvegarde après réouverture",
+    "chapters": [
+      [
+        "13. Arrivée dans Parcours",
+        "Conserver la structure actuelle et la simplifier dans cet ordre. La carte « Mon programme » de l’accueil ouvre toujours la feuille de route du Coach. L’onglet « Parcours » sert à consulter et organiser les séances.\n\n1. Programme. Titre, progression globale, séances validées sur séances prévues et semaine réelle sur le nombre total. Compter séparément les récupérations facultatives. Distinguer une séance partiellement effectuée et validée d’une séance entièrement terminée.\n2. Séance. En cours, montrer nom, zone travaillée, exercices terminés sur total, jauge, « Reprendre ma séance » et « Voir l’itinéraire de la séance ». Sans séance active, présenter la prochaine et l’accès à sa préparation. Un seul bouton principal de reprise."
+      ],
+      [
+        "14. Sélection de semaine et sept lignes",
+        "1. Semaines. Ouvrir la semaine actuelle. Flèches, titre « Semaine 3 sur 8 » et boutons S1 à S8 selon la durée réelle. Distinguer la semaine consultée et la semaine actuelle. Sélectionner S4 change uniquement le planning affiché. Supprimer le menu déroulant et les onglets Aujourd’hui, Semaines, Exercices et Options.\n2. Planning. Exactement sept lignes, du lundi au dimanche, sous les semaines. Le jour reste visible. Aucun second calendrier. Une carte Repos occupe une ligne vide. Une séance occupe toute la largeur disponible. Deux séances se partagent cette largeur à égalité. Chaque carte indique numéro, nom et état, même en demi-largeur.\n3. Pied de page. « Ajuster mon programme » reste accessible en bas au-dessus de la navigation et de la zone de sécurité du téléphone. La ligne dimanche doit rester entièrement accessible.\n\nExemple de contrôle pour la semaine 3\n\nJour · Au départ · Après déplacement du jeudi au mardi\n|---|---|---|\nLundi · Repos · Repos\nMardi · Séance 7 · Séance 7 et séance 8 côte à côte\nMercredi · Repos · Repos\nJeudi · Séance 8 · Repos\nVendredi · Repos · Repos\nSamedi · Repos · Repos\nDimanche · Séance 9 · Séance 9"
+      ],
+      [
+        "15. Déplacement tactile",
+        "Déplacement. Tester cet exemple avec trois séances à venir. Une pression simple ouvre la séance. Glisser une carte déplaçable affiche la destination puis enregistre la nouvelle position dans cette semaine seulement. Une carte quittant une ligne double rend aussitôt toute la largeur à celle qui reste. Prévoir une action accessible équivalente au glisser. Un dépôt hors cible annule le geste. Pour une troisième carte, conserver l’ordre initial et afficher « Ce jour contient déjà deux séances. Choisis un autre jour. » Ne jamais remplacer une séance. En cas d’échec d’écriture, restaurer le dernier état confirmé et proposer de réessayer.\n\nCas limites. Tester la première et la dernière semaine, le passage de deux séances à une, de une à zéro, un dépôt sur la ligne de départ et une interruption du geste. Tester aussi les sept jours avec deux cartes chacun sur des données fictives. Garder les séances terminées et actives à l’abri de toute réécriture."
+      ]
+    ],
+    "demo": null,
+    "official": null
+  },
+  {
+    "id": "UX-07 · Séances",
+    "state": "Partiel en r276",
+    "proof": "Ordre, ajout et retour établis",
+    "chapters": [
+      [
+        "16. Détail et retour",
+        "- Séance passée → ouvrir son bilan. Retour → semaine consultée, même position. Depuis Journal → bilan → retour à la liste du Journal. Ne jamais renvoyer systématiquement à l’accueil.\n- Séance à venir → afficher la semaine, le numéro, le nom, le lieu, la durée et les exercices. Conserver miniature, groupe musculaire ajusté au texte, séries et répétitions ou temps. Réordonner au doigt et au clavier. Vérifier l’ordre après réouverture et au lancement."
+      ],
+      [
+        "17. Catalogue et ajouts",
+        "- « + Ajouter un exercice » en bas → groupe musculaire → catalogue compatible → sélection multiple → ajouter à la séance choisie. Permettre de recommencer. Respecter les filtres de matériel, expliquer les indisponibilités. Aligner une liste courte en haut avec un espacement constant. Conserver les séries déjà faites et la position active pendant une consultation.\n\nAfficher le nombre sélectionné avant ajout. Une annulation restaure la liste initiale. Un double appui ne doit pas insérer deux fois la sélection. Comparer les résultats d’un même groupe entre la préparation et la séance active en tenant compte du lieu et des exercices déjà présents."
+      ],
+      [
+        "18. Guide de l’exercice",
+        "- Une fiche commune montre le visuel du personnage entre les silhouettes transparentes de face et de dos, puis Installation, Mouvement et À éviter. Garder les consignes utiles sur un écran. Si plusieurs images existent, petits points discrets, sans compteur ni gros boutons. Supprimer les pages Consignes vides. Retour restitue exactement la liste ouverte.\n\nContrôler un exercice chronométré et un exercice en séries, puis un nom long. Le changement de photo ne doit pas déplacer les consignes. Consulter une fiche ne valide aucune série et ne décale pas la reprise."
+      ]
+    ],
+    "demo": null,
+    "official": null
+  },
+  {
+    "id": "UX-08 · Programme",
+    "state": "Ajuster non conforme en r276",
+    "proof": "Comparaison du plan avant et après",
+    "chapters": [
+      [
+        "19. Feuille de route",
+        "Le résumé explique l’objectif, la durée totale, la durée par séance et la progression. Écrire « Semaine 3 sur 8 · semaine en cours », puis une seule répartition indiquant « Haut du corps · 2 séances » et « Bas du corps · 1 séance ». Adapter le singulier et le pluriel. Utiliser les chiffres réels.\n\nDans le détail, regrouper objectifs et répartition sur la première vue, toutes les phases depuis la semaine 1 sur la suivante. Balayage dans les deux sens et petits points discrets. Expliquer le dernier ajustement seulement s’il existe. Exemple conditionnel — « Tu as choisi de passer à la séance suivante après une séance partielle. Le Coach a gardé le même niveau de difficulté. »"
+      ],
+      [
+        "20. Ajuster mon programme",
+        "Reproduire l’ordre et la sobriété de la maquette. Ajouter uniquement la rangée de jours entre la fréquence et le récapitulatif. Ne pas reprendre la mention « Maquette illustrative ».\n\n1. Titre et nom du programme actif.\n2. « Durée totale du programme » en semaines, préremplie avec la durée réelle. Modification volontaire possible même après proposition du Coach.\n3. « Séances par semaine » avec les valeurs prises en charge. La maquette illustre 2 à 6. Afficher la fréquence réelle sélectionnée.\n4. « Jours d’entraînement » sur une ligne. Reprendre le sélecteur d’Objectifs.\n5. « Nouveaux paramètres » actualisé immédiatement avec semaines, fréquence et jours. Préserver la durée par séance. Une cible de 60 min ne doit jamais revenir à 30 min.\n6. « Ajuster mon programme » applique les changements confirmés une seule fois. Retour sans validation annule les modifications. Aucun détour par Réglages manuels. Si une séance active interdit l’application immédiate, expliquer quand valider et protéger la séance."
+      ],
+      [
+        "21. Recalcul de la suite",
+        "- Jours seuls → redistribuer les séances futures en conservant exercices, volumes, ordre sportif et progression. Un déplacement ponctuel dans Parcours ne change jamais les jours habituels.\n- Durée ou fréquence → recalculer la suite avec le Coach selon objectifs, acquis, matériel, temps par séance, répartition de l’effort et progression. Pour un programme neuf de 4 semaines à 3 séances passant à 6 semaines à 4, vérifier 24 séances prévues si chaque semaine comporte quatre entraînements. Pour un programme commencé, conserver le passé et recalculer uniquement la partie restante. Ne jamais ajouter 24 séances au passé par défaut.\n- Si la durée demandée est incompatible avec l’historique, expliquer le conflit avant écriture. Si le moteur ne sait pas assurer le recalcul, conserver le programme précédent et documenter le blocage. Aucun succès simulé. Après validation, Accueil, Objectifs, feuille de route et Parcours doivent afficher des données cohérentes.\n\nComparer deux états avec le même profil. Relever le nombre de séances restantes, la répartition des groupes, les volumes, la durée prévue et les changements de progression. Un changement du seul compteur ne valide pas le lot."
+      ]
+    ],
+    "demo": null,
+    "official": null
+  },
+  {
+    "id": "UX-09 · Protection des données",
+    "state": "Anomalie Journal signalée",
+    "proof": "Test à deux onglets et reprise hors ligne",
+    "chapters": [
+      [
+        "22. Sauvegarde et historique",
+        "Conserver les identifiants des séances, les tentatives, les séries, les charges et les répétitions déjà enregistrées. Une donnée absente reste distincte d’un zéro. La restauration d’un ancien onglet ne peut pas écraser une séance clôturée plus récemment. En cas de conflit, relire la version récente et laisser l’utilisateur reprendre sa modification sans remplacement silencieux."
+      ],
+      [
+        "23. Contrôles de reprise",
+        "1. Dans la Démo isolée, ouvrir le même profil fictif dans deux onglets. Conserver un onglet sur l’état initial.\n2. Dans l’autre, clôturer hors ligne une deuxième séance de 15 séries. Rétablir la connexion, confirmer que les deux séances sont présentes.\n3. Depuis l’ancien onglet, tenter de modifier la répartition. Relancer l’application et contrôler les deux séances, les 15 séries et leurs valeurs.\n4. Si une donnée disparaît, maintenir le blocage. Un test qui reproduit la perte prouve le défaut. Pour lever le blocage, il faut une preuve de conservation."
+      ]
+    ],
+    "demo": null,
+    "official": null
+  },
+  {
+    "id": "UX-10 · Recette et livraison",
+    "state": "À réaliser",
+    "proof": "Version testable et accord de Ben consigné",
+    "chapters": [
+      [
+        "24. Recette de bout en bout",
+        "Vérifier les composants partagés ensemble. Pour chaque test, inscrire dans le Lab la version, le support, le résultat observé, la preuve et les écarts. Distinguer « réussi », « échoué », « bloqué » et « non testé ».\n\nTest · Manipulation · Résultat exigé\n|---|---|---|\n01 · Créer un profil neuf par e-mail puis tester Google sur un autre compte de test · Retour au bon profil, aucune duplication, reprise après interruption\n02 · Annuler Google, simuler un lien expiré et réessayer · Message utile, autre moyen de connexion accessible\n03 · Modifier une rubrique Profil puis une rubrique Objectifs · Écran de création prérempli, retour à la synthèse, autres valeurs intactes\n04 · Tester les deux modes · Le Coach décide des semaines à la création. L’utilisateur autonome garde la main\n05 · Choisir mardi, jeudi, dimanche puis rouvrir l’application · Séances placées sur ces jours, quatre lignes Repos\n06 · Déplacer jeudi vers mardi, tenter une troisième carte, puis séparer les deux · Deux demi-cartes, refus sans perte, retour en pleine largeur, positions sauvegardées\n07 · Changer de semaine, ouvrir le bilan, revenir puis recharger · Bonne semaine au retour, déplacements locaux à la semaine, aucune perte\n08 · Réordonner, ajouter deux exercices, consulter une fiche puis démarrer · Ordre et ajouts conservés, fiche lisible, aucun changement de séance involontaire\n09 · Modifier les jours seuls puis tester le passage de 4 × 3 à 6 × 4 · Comparer les exercices avant et après, justifier le recalcul, vérifier la cible de 60 min\n10 · Répéter avec un historique, une séance active, une erreur réseau et un double appui · Historique, séries et reprise préservés, aucune double écriture\n11 · Rejouer le défaut Journal avec deux onglets et une clôture hors ligne de 15 séries · Après écriture de l’ancien onglet et synchronisation, les deux séances et les 15 séries subsistent\n12 · Contrôler petit smartphone, iPhone, Android, portrait, paysage, clavier et texte agrandi · Aucun jour coupé, action masquée ou chevauchement. Séparer preuves simulées et essais physiques\n\nLivraison. Joindre les captures comparées aux deux références, une vidéo du glisser tactile avec réouverture, les résultats des tests, la branche, le commit et la version Démo vérifiable. Documenter tout écart avant de modifier le parcours convenu. Mettre à jour la Page commune et le Lab après vérification et publication. Le testeur doit pouvoir recréer un profil en Démo et tester de bout en bout. L’Officielle reste inchangée jusqu’à son accord explicite."
+      ]
+    ],
+    "demo": null,
+    "official": null
+  }
+];
+const themes = [
+  [
+    "Discipline et lieu",
+    "Choisir la discipline dans Objectifs, indépendamment du lieu. Conserver Musculation par défaut pour les profils existants. La page « Prochainement » permet de revenir sans changer le programme."
+  ],
+  [
+    "Parcs et matériel",
+    "Prévoir les parcs publics de Street Workout et leur inventaire. Distinguer les équipements d’un lieu partagé du matériel personnel à domicile."
+  ],
+  [
+    "Objectifs et progression",
+    "Prévoir des arbres de progression spécifiques aux figures, dont le Handstand. Conserver les prérequis et le suivi de la progression propres à la discipline."
+  ],
+  [
+    "Guidage en séance",
+    "Réutiliser le guidage de séance pour les répétitions, les maintiens chronométrés, les tentatives, les charges et les assistances."
+  ],
+  [
+    "Catalogue et personnages",
+    "Prévoir une bibliothèque dédiée et les illustrations correspondant au personnage sélectionné."
+  ],
+  [
+    "Journal et statistiques",
+    "Distinguer tentatives, maintiens et répétitions dans le Journal et les statistiques. Préserver les données de musculation."
+  ],
+  [
+    "Profils de recette",
+    "Essayer à domicile avec une barre de traction, des parallettes, des élastiques et le poids du corps. Comparer avec un profil disposant uniquement d’anneaux et du poids du corps."
+  ],
+  [
+    "Programmes hybrides",
+    "Évolution envisagée après la discipline dédiée. Ne pas lancer le développement sportif avant la finalisation du Coach 2.0."
+  ]
+];
+export function mount(panel) {
+  const ux = panel.id === 'labParcoursProfil';
+  const root = document.createElement('article');
+  root.className = 'os-spec';
+  function add(host,tag,label,cls='') {
+    const n=document.createElement(tag);
+    n.className=cls;
+    n.textContent=label;
+    host.append(n);
+    return n;
+  }
+  add(root,'style',`
+    .os-spec{max-width:860px;margin:auto;padding:14px 6px 50px;color:#e3efea;line-height:1.5;overflow-wrap:anywhere}
+    .os-spec h2{font-size:clamp(22px,5vw,32px);line-height:1.2;margin:8px 0}
+    .os-spec .kicker,.os-spec small{color:#95d8be;font-weight:650}
+    .os-spec small{display:block;font-size:14px;margin:6px 0}
+    .os-spec p{margin:8px 0 16px;white-space:pre-line}
+    .os-spec details{border-top:1px solid #46574f;padding:4px 0}
+    .os-spec summary{cursor:pointer;padding:12px 0;line-height:1.4;font-weight:700}
+    .os-spec summary::marker{color:#8bd5b2}
+    .os-spec details details{margin-left:10px;font-size:15px}
+    .os-spec input{width:100%;box-sizing:border-box;font:inherit;background:#18241f;color:inherit;padding:12px;border:1px solid #658276;border-radius:12px;margin:8px 0 14px}
+    .os-spec .status{background:#1b3029;border-radius:14px;padding:12px 16px;margin:16px 0}
+    .os-spec .status p{margin:4px 0}
+  `);
+  add(root,'div','SUIVI DU PROJET  ·  18 DÉC. 2026','kicker');
+  add(root,'h2',ux?'Inscription, Profil, Objectifs et Parcours':'Callisthénie & Street Workout');
+  const box=add(root,'div','','status');
+  if(ux){
+    add(box,'strong',lots.length+' lots · '+lots.reduce((n,x)=>n+x.chapters.length,0)+' chapitres');
+    add(box,'p','Lots validés sur preuves : '+lots.filter(l=>l.validated).length+' sur '+lots.length);
+    add(box,'p','Démo : '+lots.filter(l=>l.demo).length+' lots confirmés · Officielle : '+lots.filter(l=>l.official).length+' confirmés');
+    add(root,'p','Cahier des charges 1.0 · État initial établi à partir de la revue r276. Un lot peut être partiellement développé sans être validé. Suivi mis à jour lors des revues.');
+  } else {
+    add(box,'strong','En attente de la finalisation du Coach 2.0');
+    add(box,'p','24 chapitres annoncés · Avancement non évalué');
+    add(root,'p','Cadrage du 15 décembre 2026. Les thèmes retrouvés sont regroupés ici en attendant le texte intégral du cahier des charges. Ils ne reprennent pas sa numérotation.');
+  }
+  const label=add(root,'label',ux?'Rechercher un lot ou un chapitre':'Rechercher un thème');
+  const input=add(label,'input','');input.type='search';input.placeholder=ux?'Ex. jours, Google, UX-06':'Ex. anneaux, Handstand';
+  const result=add(root,'small','');result.setAttribute('aria-live','polite');
+  const list=add(root,'div','');
+  const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  function draw(){
+    const q=normal(input.value.trim());
+    list.replaceChildren();
+    for(const l of ux?lots:themes.map(([id,text])=>({id,text}))){
+      const match=s=>normal(s).includes(q);
+      const chapters=ux?l.chapters.filter(([title,body])=>match(l.id+' '+l.state+' '+l.proof+' '+title+' '+body)):[];
+      if(ux?!chapters.length:!match(l.id+' '+l.text))continue;
+      const row=add(list,'details','');row.open=!!q;
+      const summary=add(row,'summary',l.id);
+      if(!ux){add(row,'p',l.text);continue;}
+      add(summary,'small',l.state+' · '+chapters.length+' chap.'); 
+      add(row,'p','Prochain contrôle — '+l.proof);
+      add(row,'small','Démo · '+(l.demo||'Livraison non confirmée')+' / Officielle · '+(l.official||'Livraison non confirmée'));
+      for(const [title,body] of chapters){
+        const ch=add(row,'details','');add(ch,'summary',title);add(ch,'p',body);
+      }
+    }
+    result.textContent=list.childElementCount?(q?'Résultats · '+list.childElementCount:''):'Aucun résultat. Essaie un autre mot.';
+  }
+  input.addEventListener('input',draw);draw();panel.replaceChildren(root);return {};
+}
