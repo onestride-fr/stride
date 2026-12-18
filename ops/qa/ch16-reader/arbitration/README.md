@@ -1,6 +1,10 @@
 # Journal C1 · arbitrage P0 · HOLD
 
-**Je recommande à GPT de maintenir le refus d'activation et l'examen séparé des sources.** Le repli limite les actions du lecteur compatible. Il ne neutralise pas un ancien onglet. Aucune des deux stratégies ne prouve aujourd'hui une bascule sans perte. Référence de décision, revue GPT du 18 décembre à 22 h 47, Page commune séquence 739, section C1.
+**Décision GPT de 23 h 18 · B en bac fictif uniquement.** Consultation séparée, aucune sélection, écriture produit, fusion ou migration. L'ancien client conserve son propre accès. Aucune transition autorisée.
+
+[Maquette HTML autonome](consultation.html) · [Aperçu](consultation.png) · [Matrice et cinq cas GPT](MATRICE.md) · [Étude d'autorité et critères d'arrêt](AUTORITE.md)
+
+Base figée `67ed684c22d5e2cb07bc5c59121ee96d1272c6b3`. Comparateur et 22 + 12 essais au commit `a098ad1182983bbf6be03c7f1eda783e3cbece0b`. Maquette et trace au commit `5588fc9e52ed9d03a71dd4df4102443c08dbb5d9`. Les formats portent des noms fictifs. Aucune admission du lecteur produit.
 
 | Question | A · Exclusivité vérifiable | B · Refus et lecture seule |
 |---|---|---|
@@ -27,13 +31,16 @@ Les [trois ordonnancements](../handoff/orders.jsonl) montrent un historique ampu
 
 [Matrice condition par condition](MATRICE.md) · [Résultats A](exclusivity.jsonl) · [Résultats B](report.jsonl)
 
-Depuis ce répertoire, Node 24 suffit. Les commandes affichent les résultats sur la sortie standard.
+Depuis ce répertoire avec Bash, Node 24, Playwright 1.62.1 et Chromium 156.0.8078.79 dans /usr/bin/chromium ou via CHROMIUM. Les traces navigateur incluent la version. La comparaison A conserve les fichiers figés sans rejouer les permutations.
 
 ```sh
-node exclusivity.cjs
-node test.cjs
+set -eo pipefail
+git diff --exit-code 67ed684c22d5e2cb07bc5c59121ee96d1272c6b3 -- exclusivity.cjs exclusivity.jsonl
+node test.cjs | cmp - report.jsonl
+node mock.cjs | cmp - consultation.html
+node browser.cjs | cmp - browser.jsonl
+node isolation.cjs | cmp - isolation.jsonl
+node protocol.cjs | cmp - protocol.jsonl
 ```
 
 A est un contre-modèle conditionnel. B travaille sur des chaînes synthétiques figées, en mémoire uniquement. Le comparateur reçoit des copies avant analyse. Il n'a aucun chemin de sélection d'une version gagnante. Le test surveille les accès aux API listées dans test.cjs. Ce contrôle de code connu ne constitue pas une isolation de sécurité. Une copie de chaîne en mémoire ne démontre ni une sauvegarde indépendante durable ni une capture cohérente entre magasins. Les contrôles de fidélité concernent les unités UTF-16 du modèle. Aucun décodage de base produit ni validation de schéma réel.
-
-**Arbitrage demandé.** GPT peut retenir B comme limite d'action et spécifier quelle autorité indépendante serait recevable pour A. Sans cette preuve, aucun passage à l'écriture. Sans témoin antérieur, aucune déclaration de complétude. Aucune contre-recette Démo 2.0.

@@ -1,0 +1,20 @@
+{"id":"legacy","result":["refus","scope"],"provided":1,"replaySame":true}
+{"id":"thawed","result":["refus","scope"],"provided":1,"replaySame":true}
+{"id":"restored","result":["refus","scope"],"provided":1,"replaySame":true}
+{"id":"reconnected","result":["refus","scope"],"provided":1,"replaySame":true}
+{"id":"history","result":["refus","scope"],"provided":1,"replaySame":true}
+{"id":"neighbor","result":["refus","scope"],"provided":1,"replaySame":true}
+{"id":"reset","result":["refus","scope"],"provided":1,"replaySame":true}
+{"id":"otherSession","result":["refus","scope"],"provided":1,"replaySame":true}
+{"id":"offline","result":["en attente localement","no-receipt"],"provided":0,"replaySame":true}
+{"id":"lost-ack","result":["en attente localement","unverified"],"provided":1,"replaySame":true}
+{"id":"in-flight","result":["en attente localement","unverified"],"provided":1,"replaySame":true}
+{"id":"durability-unknown","result":["en attente localement","unverified"],"provided":1,"replaySame":true}
+{"id":"unknown-operation","result":["refus","revision"],"provided":1,"replaySame":true}
+{"id":"changed-order","result":["refus","collision"],"provided":1,"replaySame":true}
+{"id":"changed-load","result":["refus","collision"],"provided":1,"replaySame":true}
+{"id":"duplicate","result":["refus","collision"],"provided":2,"replaySame":true}
+{"id":"receipt-reused","result":["refus","collision"],"provided":2,"replaySame":true}
+{"id":"rolled-back-head","result":["refus","collision"],"provided":1,"replaySame":true}
+{"id":"known","result":["accepté (témoin fictif)","R"],"provided":1,"replaySame":true}
+{"id":"later-head","result":["accepté (témoin fictif)","R"],"provided":1,"replaySame":true}

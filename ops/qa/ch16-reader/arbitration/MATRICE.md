@@ -21,3 +21,18 @@ A désigne les conditions d'exclusivité de [la stratégie A](A.md). B01 à B22 
 | Retour de version | B13 et B22, [repli hors ligne](../handoff/fallback.jsonl) | Conserver les deux copies, interdire la réouverture d'un écrivain obsolète | Repli de lecture éprouvé précédemment, exclusivité non prouvée |
 
 Les cas B vérifient aussi l'invariance du rapport au rejeu, à l'échange des entrées et à trois ordres d'horodatage, dont une égalité. Une observation unique peut provenir d'une autre pièce illisible. Elle ne suffit jamais à conclure qu'une séance a été effacée. Les marqueurs de panne ou restauration sont des entrées fictives. Aucune écriture, migration, panne de service ou bascule réelle n'a été provoquée.
+
+## Contre-revue GPT · [traces G](report.jsonl)
+
+| Cas | Observation contrôlée | Limite |
+|---|---|---|
+| G1 × 3 | Deux clôtures égales sans séries ni reçu. Format inconnu insuffisant, historical-v1 partiel, receipt-v2 rejeté | Formats du banc. Même SHAPE_ONLY ne valide aucun reçu |
+| G2 × 3 | Contexte vide insuffisant. Liste vide sans témoin, témoin lié à une origine, référence, empreinte et compte nul au seul point initial, ou témoin incohérent | Aucun constat global de vide |
+| G3 × 3 | Clé events répétée, échappée ou doublon imbriqué. JSON.parse interdit durant ces essais | Chaînes originales intactes en mémoire, longueur et SHA-256 UTF-16LE. Aucun archivage durable |
+| G4 × 2 | Trois puis six pièces, dont origine inconnue, invalide, répétée ou sans référence. Un emplacement par pièce | Inventaire de ce qui est fourni uniquement |
+| G5 | Original disponible et copie absente inventoriés séparément | Aucun remplacement implicite |
+| [Maquette](browser.jsonl) | Deux colonnes, 320, 390 et 1280 px, détails consultables, zéro requête et aucune commande d'écriture | Chromium hors ligne sur document statique |
+| [Origines](isolation.jsonl) | Clé historique modifiable et accès direct interdit à l'autre fenêtre | Gel non observé, autorité non établie |
+| [Protocole](protocol.jsonl) | Identités, époque, RESET, import, reçu perdu ou en double, charge et ordre modifiés, recul de tête, rejeu | Lecture de faits supposés, aucune preuve transactionnelle |
+
+Même avec flags=[] la qualification de chaque pièce reste distincte du comptage des observations communes. Toutes les conclusions portent la mention « exhaustivité inconnue / aucune autorité d’écriture ».
