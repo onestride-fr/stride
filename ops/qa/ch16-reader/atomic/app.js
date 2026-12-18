@@ -1,5 +1,5 @@
 'use strict';
-let lease,pending=Promise.resolve();
+let checkedController,controllerReady=false,lease,pending=Promise.resolve();
 const main=document.querySelector('main'),el=id=>document.getElementById(id);
 function stop(msg){
  lease=null;main.replaceChildren();el('state').textContent=msg;
@@ -9,6 +9,7 @@ async function openReader(){
  await pending;
  stop('Lecture');
  const h=await Journal.read();
+ if(!controllerReady||navigator.serviceWorker.controller!==checkedController)return;
  el('seed').hidden=!!h;
  if(!h)return;
  if(!Journal.coherent(h)){
@@ -44,7 +45,31 @@ window.attachReader=w=>{
   return job;
  }};
 };
-el('seed').onclick=()=>Journal.seed().then(openReader).catch(fail);
-el('read').onclick=()=>openReader().catch(fail);
-window.addEventListener('storage',()=>openReader().catch(fail));
-navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(openReader).catch(fail);
+// An offline return already has a controller. Re-registering would require a network fetch.
+async function controlled(){
+ const sw=navigator.serviceWorker;
+ if(!sw.controller)await sw.register('./sw.js',{updateViaCache:'none'});
+ await sw.ready;
+ const controller=sw.controller;
+ if(!controller)throw Error('NO_CONTROLLER');
+ const channel=new MessageChannel();
+ const verified=await new Promise(resolve=>{
+  const timer=setTimeout(()=>resolve(false),3000);
+  channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data==='C1-ATOMIC-1')};
+  controller.postMessage('QA_READER',[channel.port2]);
+ });
+ channel.port1.close();
+ if(!verified||controller!==sw.controller)throw Error('WORKER_MISMATCH');
+ checkedController=controller;controllerReady=true;
+ sw.addEventListener('controllerchange',()=>{
+  controllerReady=false;
+  el('seed').hidden=true;
+  el('seed').onclick=el('read').onclick=null;
+  stop('Version modifiée · recharger');
+ });
+ el('seed').onclick=()=>Journal.seed().then(openReader).catch(fail);
+ el('read').onclick=()=>openReader().catch(fail);
+ window.addEventListener('storage',()=>{if(controllerReady)openReader().catch(fail)});
+ await openReader();
+}
+controlled().catch(fail);

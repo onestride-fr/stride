@@ -23,6 +23,8 @@ for file in ['index.html','bridge.js','app.js','store.js']:
 worker=candidate/'sw.js'
 key=candkey+'-c1-'+digest(''.join((candidate/f).read_text() for f in ['index.html','bridge.js','app.js','store.js','frame.html']).encode())[:12]
 worker.write_text(worker.read_text().replace(candkey,key).replace('const core=[',"const core=['./frame.html','./bridge.js','./store.js','./app.js',"))
+with worker.open('a') as stream:
+ stream.write("\nself.addEventListener('message',e=>{if(e.data==='QA_READER')e.ports[0]?.postMessage('C1-ATOMIC-1')});\n")
 candkey=key
 def out(**args):print(json.dumps(args,ensure_ascii=False),flush=True)
 out(cache=key,frame=digest(html.encode()),worker=digest(worker.read_bytes()))
@@ -188,10 +190,13 @@ def scenario(b,name):
  if name=='extra':
   # Real worker rollback, then return to the same reader. Never publish into legacy.
   srv.cut=False;srv.build=stock;change_shell(p,stock,stockkey)
+  p.wait_for_function("!controllerReady")
+  p.click('#read')
+  assert p.locator('iframe').count()==0 and p.locator('#seed').is_hidden()
   srv.cut=True;reload_offline(p,stock)
   assert p.evaluate('d.history.length')==1
   srv.cut=False;srv.build=candidate;change_shell(p,candidate,candkey)
-  srv.cut=True;offline(p);refuse(p,'LEGACY_DIVERGED')
+  srv.cut=True;offline(p);refuse(p,'LEGACY_DIVERGED');out(reentry=p.inner_text('#state'))
   assert inspect(p)==after
  out(case=name,rollbackCycle=name=='extra',resurrection='RESURRECTION',rev=after['rev'],event=after['event'],logs=len(data(before)['active']['logs']),
      faults=faults,rollbackExact=True,receiptCount=1,replayed=True,readsAfterOldWrite=2,

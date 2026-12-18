@@ -1,0 +1,8 @@
+{"ref": "505f87d13554fc15b4183d6463b7041cde8e47b0", "html": "cd3b61e07227a169e007e4592bca775829ccb35994c4d4883c6546b30cf5092d", "worker": "18446b4fc615d6647180e859ab53b60729c015763654c7f7f39a4a4fa1dffd4f"}
+{"ref": "38c84b6c4e43c64630a71598d5ab84562d2daf62", "html": "98ec547f921c1c67de04295e55ce24d2fc4f003a9c75261b7c0a66ed4cf3b9bc", "worker": "ad06b6620687400fd00c1d90af4aadd33aa71069ce3b5abe0201f35065ea9558"}
+{"offlineDocument": "98ec547f921c1c67de04295e55ce24d2fc4f003a9c75261b7c0a66ed4cf3b9bc", "expected": "98ec547f921c1c67de04295e55ce24d2fc4f003a9c75261b7c0a66ed4cf3b9bc", "serviceWorker": true}
+{"offlineDocument": "98ec547f921c1c67de04295e55ce24d2fc4f003a9c75261b7c0a66ed4cf3b9bc", "expected": "98ec547f921c1c67de04295e55ce24d2fc4f003a9c75261b7c0a66ed4cf3b9bc", "serviceWorker": true}
+{"stockOncePartial": false, "view": {"history": 2, "active": false, "dialog": false, "refused": 1}, "reopened": {"history": 1, "active": true, "logs": 15}}
+{"offlineDocument": "98ec547f921c1c67de04295e55ce24d2fc4f003a9c75261b7c0a66ed4cf3b9bc", "expected": "98ec547f921c1c67de04295e55ce24d2fc4f003a9c75261b7c0a66ed4cf3b9bc", "serviceWorker": true}
+{"offlineDocument": "98ec547f921c1c67de04295e55ce24d2fc4f003a9c75261b7c0a66ed4cf3b9bc", "expected": "98ec547f921c1c67de04295e55ce24d2fc4f003a9c75261b7c0a66ed4cf3b9bc", "serviceWorker": true}
+{"stockOncePartial": true, "view": {"history": 2, "active": false, "dialog": false, "refused": 1}, "reopened": {"history": 1, "active": true, "logs": 2}}
