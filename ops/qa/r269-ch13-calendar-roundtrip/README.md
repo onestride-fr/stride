@@ -1,0 +1,12 @@
+# CH13 – gate lecture/restauration r269, cinq et six séances
+HTML public SHA-256 c1847c59ceb805a35c49cf486daa70fa891bac6507084a435b7c99bb5828f0a8 ; codec public vérifié octet pour octet et extrait de be390d5e9b5de5eb9afde8d5d1847ebf3c4be8bf : 13ca7894f6d6574885a8c51daa7c20b3968ad4174983eb0447134b64cb4032ba.
+Rejouer : node check.cjs /chemin/index-r269-public.html /chemin/backup-core.cjs
+Chaque profil fictif teste 3 semaines, avec une séance ouverte au début de la seconde, un effort déjà enregistré et un plan parqué par le codec. Le lecteur et le restaurateur conservent les ordinaux, la fréquence, la position, les efforts et la progression. Une seconde sérialisation donne le même programme. Les jours et une exception candidate inconnue du lecteur ne sont pas sauvegardés ; changes est vidé. Aucun format persistant pour le glisser-déposer démontré.
+Décision : admissible en lecture seule sous forme de liste ordinale sans inventer de jours ; bloqué pour une exception de semaine écrite jusqu’à compatibilité réelle du codec et du lecteur. Test d’entrée des fonctions natives d’affichage, avec accès DOM simulant la lecture des attributs de lignes ; aucun navigateur, téléphone, test d’annulation/écriture interactive ni réseau de sauvegarde. Aucun code produit, déploiement, profil réel.
+
+## Recette native ajoutée
+`node native.cjs CHEMIN_STOCK/demo2 CHEMIN_NODE_MODULES` (Puppeteer Core et @sparticuz/chromium, paquet stock be390d5e bâti selon les scripts catalogue/illustrations des autres recettes). Le serveur refuse le réseau tiers ; les profils et les deux entrées du Journal sont fictifs.
+- Profils à 3 (jours inconnus) et 7 séances par semaine, semaine actuelle S2, clics sur S3 et S1 depuis la vraie entrée Parcours.
+- Les deux occurrences locales 02:25 du 25 octobre à Paris correspondent à deux instants séparés d’une heure et à deux numéros de séance distincts. Chaque fiche Journal renvoie à S2, avec le bon lien repris au focus. L’exercice actif reste distinct.
+- Réel rechargement hors ligne contrôlé par le service worker ; les cartes, le programme, le Journal et la séance active sont conservés.
+- Exact stock r269 n’affiche que les 3 lignes ordinales sans 4 cases « Repos » quand les jours fiables manquent. Ne pas inventer de jours : consulter sous forme ordinale, réserver la vue calendaire datée aux calendriers confirmés. Pas de replanification activée ni de preuve de transfert multiappareil. Aucun code produit, téléphone physique ou déploiement.
