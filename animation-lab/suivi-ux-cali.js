@@ -2,8 +2,8 @@
 const lots = [
   {
     "id": "UX-01 · Interface et navigation",
-    "state": "À comparer",
-    "proof": "Captures avant et après sur téléphone",
+    "state": "Inventaire r276 vérifié en Chromium",
+    "proof": "Comparer les captures avant/après sur téléphone ; Objectifs débordait en portrait.",
     "chapters": [
       [
         "01. Charte mobile et inventaire initial",
@@ -19,8 +19,8 @@ const lots = [
   },
   {
     "id": "UX-02 · Compte",
-    "state": "À vérifier",
-    "proof": "Connexion Google et e-mail avec reprise",
+    "state": "Compte connecté non vérifié sur r276",
+    "proof": "Préparer puis tester Google et e-mail avec reprise. La r276 vierge ouvre un profil local.",
     "chapters": [
       [
         "03. Identification et création de compte",
@@ -36,8 +36,8 @@ const lots = [
   },
   {
     "id": "UX-03 · Profil",
-    "state": "À vérifier",
-    "proof": "Création puis modification isolée",
+    "state": "Champs et règles d’âge recensés",
+    "proof": "Tester la création puis la modification isolée via les mêmes composants.",
     "chapters": [
       [
         "05. Création guidée du profil",
@@ -53,8 +53,8 @@ const lots = [
   },
   {
     "id": "UX-04 · Objectifs",
-    "state": "À vérifier",
-    "proof": "Deux chemins complets, choix conservés",
+    "state": "Parcours existant recensé",
+    "proof": "Vérifier Coach/Autonomie, les choix et la carte Callisthénie inactive, sans perdre les réglages.",
     "chapters": [
       [
         "07. Discipline",
@@ -78,8 +78,8 @@ const lots = [
   },
   {
     "id": "UX-05 · Organisation",
-    "state": "À raccorder",
-    "proof": "Jours identiques dans les trois vues",
+    "state": "Prototype testé, sans écriture",
+    "proof": "Sélecteur sur une ligne à partir de 320 px ; 16 configurations Chromium. Vérifier l’intégration des trois vues et Safari/iPhone avant validation.",
     "chapters": [
       [
         "11. Fréquence et jours habituels",
@@ -158,8 +158,8 @@ const lots = [
   },
   {
     "id": "UX-09 · Protection des données",
-    "state": "Anomalie Journal signalée",
-    "proof": "Test à deux onglets et reprise hors ligne",
+    "state": "Bloqué : perte du Journal reproduite",
+    "proof": "Reproduction indépendante r272 → r276 : 2 séances → 1. Ne pas activer l’écriture avant une recette à deux onglets et hors ligne.",
     "chapters": [
       [
         "22. Sauvegarde et historique",
@@ -221,6 +221,104 @@ const themes = [
     "Évolution envisagée après la discipline dédiée. Ne pas lancer le développement sportif avant la finalisation du Coach 2.0."
   ]
 ];
+const calisthenieChapters = [
+  [
+    "1. Objectif du projet",
+    "Intégrer la callisthénie et le Street Workout comme une véritable discipline sportive de OneStride, avec un Coach spécialisé capable de construire des programmes personnalisés d'apprentissage et de progression technique.\n\nNe pas transformer OneStride en application de suivi multisport généraliste.\n\nConserver son identité : un Coach intelligent associé à un GPS d'exercices."
+  ],
+  [
+    "2. Choix de la discipline",
+    "Intégrer le choix de la discipline au début de la page Objectifs :\n\n- Musculation & Fitness.\n- Callisthénie & Street Workout.\n\nMusculation & Fitness reste sélectionné par défaut pour les utilisateurs existants.\n\nLes objectifs, les réglages et les propositions du Coach s'adaptent ensuite à la discipline sélectionnée.\n\nLa page Objectifs doit rester simple et accessible."
+  ],
+  [
+    "3. Indépendance entre discipline et lieu",
+    "Les disciplines doivent pouvoir être pratiquées dans différents lieux :\n\n- Salle de sport.\n- Maison.\n- Parc de Street Workout.\n- Extérieur.\n\nUne même salle, comme ON AIR Pessac, peut proposer du matériel destiné aux deux disciplines.\n\nRéutiliser les inventaires existants et les enrichir lorsque nécessaire, sans dupliquer les lieux."
+  ],
+  [
+    "4. Objectifs spécifiques",
+    "Prévoir notamment :\n\n- Découvrir la callisthénie.\n- Renforcement au poids du corps.\n- Première traction.\n- Premiers dips.\n- Handstand.\n- Front Lever.\n- Back Lever.\n- Planche.\n- Muscle-up.\n- L-Sit.\n- Équilibre et contrôle du corps.\n- Mobilité et souplesse spécifiques.\n- Perfectionnement des figures.\n\nPermettre de sélectionner plusieurs compétences, de définir des priorités et d'exprimer librement ses objectifs.\n\nLe Coach choisit la stratégie adaptée."
+  ],
+  [
+    "5. Évaluation du niveau",
+    "Ne pas assimiler le niveau général en musculation au niveau en callisthénie.\n\nDistinguer :\n- Condition physique générale.\n- Expérience au poids du corps.\n- Force relative.\n- Mobilité.\n- Équilibre.\n- Maîtrise technique.\n- Compétences déjà acquises.\n- Restrictions physiques.\n\nUn utilisateur peut être expérimenté en musculation mais débutant en callisthénie, ou maîtriser certaines figures et débuter sur d'autres.\n\nPrévoir des évaluations facultatives et progressives, sans imposer systématiquement des tests maximaux."
+  ],
+  [
+    "6. Arbres de progression",
+    "Construire un véritable système de progression par compétence.\n\nChaque figure possède :\n- Des prérequis.\n- Des exercices préparatoires.\n- Des variantes intermédiaires.\n- Des alternatives adaptées au matériel.\n- Des critères de maîtrise.\n- Des possibilités de régression ou de progression.\n\nExemple pour le Front Lever : renforcement préparatoire, Tuck, Advanced Tuck, variantes intermédiaires, puis Full Front Lever.\n\nLes parcours ne doivent pas être considérés comme obligatoirement linéaires.\n\nNe jamais débloquer automatiquement une variante complexe uniquement parce qu'une durée ou un nombre de séances est atteint.\n\nLes critères techniques et sportifs devront être documentés et validés."
+  ],
+  [
+    "7. Bibliothèque d'exercices",
+    "Créer un catalogue spécifique comprenant notamment :\n- Pompes et variantes.\n- Tractions et variantes.\n- Dips et variantes.\n- Suspensions.\n- Travail scapulaire.\n- Gainage.\n- Exercices de mobilité.\n- Exercices d'équilibre.\n- Figures statiques.\n- Figures dynamiques.\n- Exercices assistés.\n- Variantes préparatoires.\n\nRéutiliser les exercices communs déjà présents dans OneStride.\n\nChaque exercice doit posséder ses groupes musculaires, son matériel nécessaire, son niveau technique, ses consignes, ses précautions et ses liens de progression.\n\nNe pas introduire automatiquement les figures spécifiques dans les programmes de musculation classiques."
+  ],
+  [
+    "8. Gestion du matériel",
+    "Enrichir les inventaires avec notamment :\n- Barre de traction.\n- Barres parallèles.\n- Parallettes.\n- Anneaux.\n- Élastiques.\n- Structures de Street Workout.\n- Mur et supports stables.\n- Tapis.\n- Matériel de lestage.\n\nLe Coach doit pouvoir adapter les séances au matériel réellement disponible.\n\nUn exercice nécessitant un équipement absent ne doit pas être proposé comme directement réalisable."
+  ],
+  [
+    "9. Moteur de programmation",
+    "Créer des stratégies spécifiques à la callisthénie permettant de combiner intelligemment :\n- Apprentissage technique.\n- Force.\n- Renforcement musculaire.\n- Équilibre.\n- Mobilité.\n- Récupération.\n- Exercices complémentaires.\n\nAdapter la programmation selon la fréquence, la durée disponible, le niveau et les compétences recherchées.\n\nNe pas simplement remplacer les exercices d'un programme de musculation par des exercices au poids du corps."
+  ],
+  [
+    "10. Progression et périodisation",
+    "Le Coach doit pouvoir gérer :\n- Augmentation des répétitions.\n- Augmentation du temps de maintien.\n- Amélioration technique.\n- Réduction progressive de l'assistance.\n- Changement de variante.\n- Progression de la difficulté mécanique.\n- Ajout éventuel de lest.\n- Adaptation du volume.\n- Semaines de récupération.\n- Reprise après interruption.\n\nS'appuyer sur les performances réellement enregistrées et les bilans utilisateur.\n\nNe pas confondre durée de maintien et maîtrise technique."
+  ],
+  [
+    "11. Adaptation du GPS d'exercices",
+    "Conserver l'interface actuelle de OneStride et l'adapter automatiquement au type d'exercice.\n\nPrévoir les modes suivants :\n- Séries et répétitions au poids du corps.\n- Séries et répétitions avec lest.\n- Séries et répétitions avec assistance.\n- Séries chronométrées avec temps de maintien.\n- Tentatives techniques.\n- Exercices de mobilité et de récupération chronométrés.\n- Exercices combinant plusieurs mesures.\n\nMasquer les champs inutiles selon l'exercice.\n\nConserver les gros affichages, les illustrations, le Guide, les zones musculaires, la barre de progression, les temps de récupération et les fonctionnalités actuelles de modification de séance.\n\nRespecter les modes portrait et paysage."
+  ],
+  [
+    "12. Chronomètres et validation",
+    "Permettre d'enregistrer :\n- La durée réellement tenue.\n- Les répétitions réellement effectuées.\n- Le nombre de tentatives.\n- L'assistance utilisée.\n- La difficulté ressentie.\n- La qualité technique déclarée.\n- La réussite complète ou partielle.\n\nPrévoir une manipulation simple du chronomètre, notamment lorsque les mains sont occupées.\n\nUne fin de chronomètre ne doit pas valider automatiquement la maîtrise d'une figure.\n\nLes résultats doivent alimenter la progression future du Coach."
+  ],
+  [
+    "13. Illustrations et personnages",
+    "Conserver l'identité graphique de OneStride.\n\nChaque nouvel exercice devra disposer d'illustrations adaptées à tous les avatars concernés.\n\n- Figures statiques : une pose correcte lorsque suffisante.\n- Mouvements dynamiques : plusieurs poses cohérentes.\n- Exercices asymétriques : positions opposées lorsque nécessaires.\n- Transitions techniques : poses intermédiaires pertinentes.\n- Silhouettes des zones musculaires correspondantes.\n\nUtiliser le Lab et son processus actuel de validation.\n\nNe pas commencer une production massive avant d'avoir défini et validé la bibliothèque des exercices et variantes.\n\nPrioriser les illustrations réutilisables et éviter les doublons."
+  ],
+  [
+    "14. Suivi des compétences",
+    "Créer une page de progression permettant de visualiser, pour chaque compétence :\n- La figure recherchée.\n- Les prérequis.\n- Les variantes déjà maîtrisées.\n- La variante actuellement travaillée.\n- Les prochaines étapes possibles.\n- Les performances et records.\n- L'historique de progression.\n\nRéutiliser les illustrations des avatars pour rendre le parcours compréhensible.\n\nUne compétence ne doit pas être déclarée maîtrisée sur la seule base d'une estimation du Coach."
+  ],
+  [
+    "15. Journal et statistiques",
+    "Conserver un Journal commun aux disciplines.\n\nIdentifier la discipline de chaque séance et conserver les mesures spécifiques aux exercices réalisés.\n\nPrévoir des statistiques adaptées :\n- Records de maintien.\n- Records de répétitions.\n- Progression par variante.\n- Évolution de l'assistance.\n- Compétences acquises.\n- Régularité.\n\nNe pas appliquer artificiellement les indicateurs de tonnage de la musculation aux figures statiques."
+  ],
+  [
+    "16. Échauffement et récupération",
+    "Adapter les recommandations aux mouvements et compétences travaillés.\n\nTenir compte des poignets, épaules, coudes et autres articulations sollicitées lorsque pertinent.\n\nPrévoir des préférences d'échauffement compatibles avec le socle commun : cardio, mobilité, activation ou mixte.\n\nRespecter les préférences utilisateur tout en conservant les alertes et garde-fous de sécurité nécessaires."
+  ],
+  [
+    "17. Séances et programmes personnalisés",
+    "Assurer la compatibilité avec OneStride — Personnalisation et partage 1.0 :\n- Séances personnalisées.\n- Programmes personnalisés.\n- Séances ponctuelles.\n- Bibliothèque personnelle.\n- Partage.\n- Binômes.\n- Défis et habitudes.\n\nUne séance ponctuelle dans une autre discipline ne doit pas faire avancer automatiquement le programme principal."
+  ],
+  [
+    "18. Programmes hybrides",
+    "Prévoir une architecture permettant à terme de combiner volontairement musculation et callisthénie.\n\nCette fonctionnalité n'est pas obligatoire pour la première version.\n\nAucun mélange de disciplines ne doit être imposé par défaut."
+  ],
+  [
+    "19. Sécurité et qualité sportive",
+    "Documenter les références et principes de programmation retenus.\n\nPrévoir une vigilance particulière pour les figures avancées, les mouvements inversés, les fortes contraintes articulaires et les mouvements à risque de chute.\n\nLe Coach doit savoir proposer une variante préparatoire ou plus accessible lorsque nécessaire.\n\nNe pas garantir l'acquisition d'une figure dans un délai prédéterminé.\n\nFaire vérifier les critères techniques par des personnes compétentes dans la discipline avant de considérer les parcours avancés comme validés."
+  ],
+  [
+    "20. Architecture et compatibilité",
+    "Réutiliser le moteur commun d'entraînement et créer des modules de coaching spécialisés.\n\nPréserver :\n- Les profils existants.\n- Les programmes existants.\n- Le Journal et les statistiques.\n- Les séances en cours.\n- Les sauvegardes.\n- Le fonctionnement hors ligne.\n- Les illustrations déjà validées.\n- Les fonctionnalités de la Démo et de l'Officielle.\n\nPrévoir une migration rétrocompatible des anciennes données.\n\nÉviter de dupliquer inutilement les moteurs, écrans et systèmes de stockage."
+  ],
+  [
+    "21. Tests et validation",
+    "Créer des profils fictifs représentatifs :\n- Débutant complet.\n- Sportif débutant en callisthénie.\n- Pratiquant intermédiaire.\n- Pratiquant avancé.\n- Utilisateur sans matériel.\n- Utilisateur disposant d'un parc complet.\n- Utilisateur pratiquant en salle.\n- Utilisateur ayant des restrictions.\n- Utilisateur visant plusieurs figures.\n\nTester les programmes sur plusieurs semaines, les progressions, les régressions, les interruptions, les changements de matériel et les parcours du GPS.\n\nVérifier également l'absence de régression sur les programmes de musculation.\n\nDistinguer les tests logiciels, les simulations sportives et les validations réelles sur le terrain."
+  ],
+  [
+    "22. Organisation du développement",
+    "Créer un chantier indépendant intitulé :\n\n**OneStride — Callisthénie & Street Workout 1.0**\n\nCréer son propre tableau de bord, distinct du Coach 2.0, de Qualité et de Personnalisation.\n\nDistinguer clairement les fonctionnalités :\n- À développer.\n- En développement.\n- En prototype.\n- Testées et validées.\n- Publiées en Démo.\n- Publiées en Officielle.\n\nJosé conserve la coordination, la revue fonctionnelle et les publications.\n\nCodex pourra prendre en charge les développements structurels.\n\nLe Lab conserve la production et la validation des illustrations."
+  ],
+  [
+    "23. Priorités et autorisations",
+    "La préparation architecturale peut être anticipée dans le Coach 2.0, sans ralentir ses développements prioritaires.\n\nLe développement complet de la callisthénie sera lancé après autorisation spécifique.\n\nAucune modification de l'Officielle sans validation préalable.\n\nAucun coût supplémentaire engagé.\n\nNe pas suspendre les chantiers existants ni les alertes planifiées.\n\nAucune intégration du running ou d'un suivi GPS géographique dans le périmètre actuel."
+  ],
+  [
+    "24. Critère final de réussite",
+    "Un utilisateur souhaitant apprendre une figure de callisthénie doit pouvoir renseigner ses objectifs, son niveau et son matériel, obtenir un programme cohérent, être guidé pendant chaque exercice et constater sa progression au fil des séances.\n\nUn utilisateur pratiquant uniquement la musculation doit continuer à bénéficier de OneStride sans complexité supplémentaire ni modification involontaire de son expérience."
+  ]
+];
 export function mount(panel) {
   const ux = panel.id === 'labParcoursProfil';
   const root = document.createElement('article');
@@ -256,10 +354,10 @@ export function mount(panel) {
     add(root,'p','Cahier des charges 1.0 · État initial établi à partir de la revue r276. Un lot peut être partiellement développé sans être validé. Suivi mis à jour lors des revues.');
   } else {
     add(box,'strong','En attente de la finalisation du Coach 2.0');
-    add(box,'p','24 chapitres annoncés · Avancement non évalué');
-    add(root,'p','Cadrage du 15 décembre 2026. Les thèmes retrouvés sont regroupés ici en attendant le texte intégral du cahier des charges. Ils ne reprennent pas sa numérotation.');
+    add(box,'p',calisthenieChapters.length+' chapitres · Avancement non évalué');
+    add(root,'p','Cahier des charges original du 15 décembre 2026. L’atelier sert à consulter le document : aucun développement de la discipline n’est lancé.');
   }
-  const label=add(root,'label',ux?'Rechercher un lot ou un chapitre':'Rechercher un thème');
+  const label=add(root,'label',ux?'Rechercher un lot ou un chapitre':'Rechercher un chapitre');
   const input=add(label,'input','');input.type='search';input.placeholder=ux?'Ex. jours, Google, UX-06':'Ex. anneaux, Handstand';
   const result=add(root,'small','');result.setAttribute('aria-live','polite');
   const list=add(root,'div','');
@@ -267,7 +365,7 @@ export function mount(panel) {
   function draw(){
     const q=normal(input.value.trim());
     list.replaceChildren();
-    for(const l of ux?lots:themes.map(([id,text])=>({id,text}))){
+    for(const l of ux?lots:calisthenieChapters.map(([id,text])=>({id,text}))){
       const match=s=>normal(s).includes(q);
       const chapters=ux?l.chapters.filter(([title,body])=>match(l.id+' '+l.state+' '+l.proof+' '+title+' '+body)):[];
       if(ux?!chapters.length:!match(l.id+' '+l.text))continue;
@@ -282,6 +380,11 @@ export function mount(panel) {
       }
     }
     result.textContent=list.childElementCount?(q?'Résultats · '+list.childElementCount:''):'Aucun résultat. Essaie un autre mot.';
+  }
+  if(!ux){
+    const notes=add(root,'details','');
+    add(notes,'summary','Compléments de cadrage (hors des 24 chapitres)');
+    for(const [title,body] of themes){add(notes,'h3',title);add(notes,'p',body);}
   }
   input.addEventListener('input',draw);draw();panel.replaceChildren(root);return {};
 }
