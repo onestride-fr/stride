@@ -1,0 +1,70 @@
+{
+  "version": "HeadlessChrome/158.0.8127.0",
+  "expected": [
+    "c1847c59ceb805a35c49cf486daa70fa891bac6507084a435b7c99bb5828f0a8",
+    "bec6054dde9790d08883c4a2c984cac9b775e85553f40be0b68e1c7f361f969e"
+  ],
+  "keys": [
+    "stride-demo-current-v1.0.216-r269-catalogue-5-c1847c59ceb805a3",
+    "stride-demo-current-v1.0.216-r269-catalogue-5-bec6054dde9790d0"
+  ],
+  "comparisons": [
+    {
+      "test": "earned",
+      "stock": "TON REPÈRE · Chest Press · pectorauxPrends ou consolide ton repère dans la plage prévue.",
+      "candidate": "TON REPÈRE · Chest Press · pectorauxCycle précédent, même poste et même dose : 25 kg était un repère maîtrisé. Reprends-le seulement si le geste reste confortable ; aucune hausse conseillée.",
+      "plan": [
+        "bike",
+        "press",
+        "pec",
+        "row",
+        "lat",
+        "shoulder",
+        "curl"
+      ],
+      "charge": {
+        "kg": "25",
+        "reps": "8"
+      }
+    },
+    {
+      "test": "plateau",
+      "stock": "TON REPÈRE · Chest Press · pectorauxPrends ou consolide ton repère dans la plage prévue.",
+      "candidate": "TON REPÈRE · Chest Press · pectorauxTon objectif de répétitions n’a pas encore été atteint sur ce poste. Retrouve d’abord une exécution stable ; aucune hausse conseillée au début du nouveau cycle.",
+      "plan": [
+        "bike",
+        "press",
+        "pec",
+        "row",
+        "lat",
+        "shoulder",
+        "curl"
+      ],
+      "charge": {
+        "kg": "25",
+        "reps": "8"
+      }
+    },
+    {
+      "test": "mismatch",
+      "stock": "TON REPÈRE · Chest Press · pectorauxPrends ou consolide ton repère dans la plage prévue.",
+      "candidate": "TON REPÈRE · Chest Press · pectorauxPrends ou consolide ton repère dans la plage prévue.",
+      "plan": [
+        "bike",
+        "press",
+        "pec",
+        "row",
+        "lat",
+        "shoulder",
+        "curl"
+      ],
+      "charge": {
+        "kg": "25",
+        "reps": "8"
+      }
+    }
+  ],
+  "drops": 582,
+  "fixtures": "two seeded historical exposures; actual accept/guide/start/reload",
+  "writesDuringGuide": 0
+}

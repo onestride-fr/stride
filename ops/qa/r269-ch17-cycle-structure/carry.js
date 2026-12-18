@@ -1,24 +1,19 @@
 // Read-only handoff. Previous-cycle evidence is descriptive, never an input
 // to the current cycle's load or dose decisions.
 function strideCycleCarryReference(p,k,dose,now,gym){
- if(p!==d.program||!p?.id||p.trial||p.onceKind||p.closed||
+ if(d.active||p!==d.program||!p?.id||p.trial||p.onceKind||p.closed||
     !Number.isInteger(p.completed)||p.completed<0||!Number.isInteger(p.frequency)||
     p.completed>=p.frequency||!Number.isFinite(p.started)||p.started>now||
-    p.gym!==gym||!d.strideGymConfirmed||!safeAvailable(k)||
+    p.gym&&p.gym!==gym||!d.strideGymConfirmed||!safeAvailable(k)||
     !gyms[gym]?.present?.includes(k)||gyms[gym]?.absent?.includes(k)||
     !['press','row','leg','lat','ham','shoulder','hip'].includes(k)||
     !Number.isInteger(dose?.sets)||dose.sets<2||!Number.isInteger(dose.rest)||dose.rest<1||
     !/^\d+\s*[-–]\s*\d+$/.test(dose.reps)||dose.strideForceRole||dose.strengthPhase||
-    dose.techniqueIntro||dose.techniqueGuidance||dose.techniqueHandoff||dose.replacementBaseline||
+    ['reps','load','ease'].includes(dose.cycleTarget?.action)||dose.techniqueIntro||dose.techniqueGuidance||dose.techniqueHandoff||dose.replacementBaseline||
     !coachScreenAllows(d.coachScreen)||d.coachRestrictions?.length||d.movementRestrictions?.length||
     d.painExcluded?.length||hardFatigue(now)||readinessState(now).factor!==1||
     eventContext(p,now).stage!=='none'||strideRecentHealthSignal(now)||
     strideExternalLocallyLoaded(Object.keys(muscleCredits(k)),now,externalSportEvents(now)))return null;
- const a=d.active;
- if(a&&(a.programId!==p.id||a.gym!==gym||a.originalGym&&a.originalGym!==gym||
-    a.partial||a.shortened||a.once||a.supplemental||a.isSharedWorkout||a.resumeEvents?.length||
-    a.strideRestInserted?.includes(k)||!a.originalPlan?.includes(k)||
-    a.logs?.some(z=>z.k===k)||a.skips?.includes(k)||a.skipEvents?.some(z=>z.k===k)))return null;
  const history=d.history||[];
  // A skipped or replaced exercise is an actual exposure, even with no
  // original-station series. Do not ignore it to recover older good samples.
@@ -30,7 +25,7 @@ function strideCycleCarryReference(p,k,dose,now,gym){
  const secondary=x=>Array.isArray(x)?[...new Set(x)].sort().join('|'):'';
  if(!prev?.id||prev.id===p.id||prev.trial||!Number.isFinite(prev.total)||prev.total<1||
     !Number.isInteger(prev.completed)||prev.completed<prev.total||!Number.isFinite(prev.closed)||
-    prev.closed>p.started||now-prev.closed>14*day||prev.gym!==gym||prev.focus!==p.focus||
+    prev.closed>p.started||now-prev.closed>14*day||prev.gym&&prev.gym!==gym||prev.focus!==p.focus||
     prev.frequency!==p.frequency||prev.method!==p.method||secondary(prev.secondary)!==secondary(p.secondary))return null;
  const actual=history.filter(h=>has(h)&&!h.once&&!h.supplemental&&!h.isSharedWorkout&&
    Number.isFinite(h.end||h.stoppedAt||h.start)&&(h.end||h.stoppedAt||h.start)<=now)
