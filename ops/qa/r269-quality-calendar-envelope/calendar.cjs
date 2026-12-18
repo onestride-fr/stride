@@ -16,16 +16,17 @@ function checked(e,p,prior){
  const s=e.program;
  if(!obj(s)||!p||s.id!==p.id||s.frequency!==p.frequency||s.weeks!==p.weeks||
     typeof s.id!=='string'||!s.id||!range(s.frequency,1,7)||!range(s.weeks,1,52)||
-    p.total!==s.weeks*s.frequency||!range(p.completed,0,p.total))fail();
+    !range(p.total,(s.weeks-1)*s.frequency+1,s.weeks*s.frequency)||!range(p.completed,0,p.total))fail();
  const base=s.baseDays;
  if(!distinct(base,day)||base.length!==s.frequency||!Array.isArray(s.overrides)||s.overrides.length>s.weeks)fail();
+ const usable=week=>Math.min(s.frequency,p.total-week*s.frequency);
  const used=new Set();
  const list=s.overrides.map(w=>{
    if(!obj(w)||!range(w.week,0,s.weeks-1)||used.has(w.week)||!Array.isArray(w.days)||w.days.length!==7)fail();
    used.add(w.week);
    const from=w.week*s.frequency;
    const picks=w.days.filter(x=>x!==null);
-   if(picks.length!==s.frequency||!distinct(picks,x=>range(x,from,from+s.frequency-1)))fail();
+   if(picks.length!==usable(w.week)||!distinct(picks,x=>range(x,from,from+usable(w.week)-1)))fail();
    return {week:w.week,days:w.days.slice()};
  }).sort((x,y)=>x.week-y.week);
  // Compare proposed and existing placement for every trusted week, including a removed override.
@@ -36,8 +37,8 @@ function checked(e,p,prior){
      if(!range(week,0,s.weeks-1)||!Array.isArray(old)||old.length!==7)fail();
      const from=week*s.frequency;
      const occupied=old.filter(x=>x!==null);
-     if(occupied.length!==s.frequency||!distinct(occupied,x=>range(x,from,from+s.frequency-1)))fail();
-     const next=replacement.get(week)??Array.from({length:7},(_,i)=>base.includes(i)?from+base.indexOf(i):null);
+     if(occupied.length!==usable(week)||!distinct(occupied,x=>range(x,from,from+usable(week)-1)))fail();
+     const next=replacement.get(week)??Array.from({length:7},(_,i)=>{const j=base.indexOf(i);return j>=0&&j<usable(week)?from+j:null;});
      for(const i of occupied)if((i<p.completed||i===prior.activeOrdinal)&&old.indexOf(i)!==next.indexOf(i))fail();
    }
  }

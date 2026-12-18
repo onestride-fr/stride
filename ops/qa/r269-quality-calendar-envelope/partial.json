@@ -1,0 +1,23 @@
+[
+  {
+    "weekly": 3,
+    "total": 8,
+    "lastWeekSlots": 2,
+    "oldRefuses": true,
+    "passed": 7
+  },
+  {
+    "weekly": 5,
+    "total": 12,
+    "lastWeekSlots": 2,
+    "oldRefuses": true,
+    "passed": 7
+  },
+  {
+    "weekly": 7,
+    "total": 16,
+    "lastWeekSlots": 2,
+    "oldRefuses": true,
+    "passed": 7
+  }
+]
