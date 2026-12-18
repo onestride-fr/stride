@@ -602,7 +602,13 @@ export function mount(panel) {
     add(root,'h3','Cahier des charges · OneStride 2.0');
     add(root,'p','José coordonne Codex 3 et 4 après relais de 5 et 6. Une seule paire active. Les affectations des revues antérieures servent à retracer les travaux.');
     add(root,'p','Créer une Démo distincte à partir de la première. Refaire le visuel et la navigation, conserver les fonctions, le Coach, les calculs et les données. Isoler manifeste, cache, stockage et origine de test. Garder la Démo témoin et l’Officielle intactes.');
-    add(root,'p','Joindre une maquette pour chaque écran, menu, sous-menu et état avant intégration. Compléter les vues manquantes. La dernière référence visuelle prévaut. Les illustrations ne changent aucune règle métier.');
+    add(root,'p','Joindre une maquette pour chaque écran, menu, sous-menu et état avant intégration. Compléter les vues manquantes. Seules les maquettes validées par Ben font référence. Les illustrations ne changent aucune règle métier.');
+    const latest=add(root,'div','','status');
+    add(latest,'strong','Premiers lots testés sur copie r276 · 18 décembre, 19 h 05');
+    add(latest,'p','Codex 3 : Objectifs et Parcours, création native et retour depuis Stats testés sous Chromium. Composition et recette PWA en cours.');
+    add(latest,'p','Codex 4 : Catalogue et séance ponctuelle testés en navigateur. Partage sans envoi réel. Raccord séance, bilan et lecture Journal testé en navigateur ; retour de focus en cours.');
+    add(latest,'p','Un personnage, un univers. Galerie et ouverture neutres jusqu’au choix confirmé ou à la restauration du profil. Démo accessible sans compte. Règle à vérifier, pas une fonctionnalité livrée.');
+    add(latest,'p','Les 72 vues Options et les nouvelles illustrations Améthyste de présentation sont écartées. Seules les captures validées font foi. Démo 2.0 non publiée ; Officielle intacte.');
     add(root,'small','Quatre jalons par lot · aperçu vérifié, assemblage testé, recette en environnement isolé, validation de Ben. Le score mesure les preuves, indépendamment de la publication.');
     const ref=add(root,'details','');add(ref,'summary','Maquettes et documents de référence');
     const urls=['https://chatgpt.com/library?file_id=libfile_331326e05880819180a2841b45f59592&account_id=personal','https://chatgpt.com/space/page_619c8c9adc3c8191918b8456a6abf671',...refs];
