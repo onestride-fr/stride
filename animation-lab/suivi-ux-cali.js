@@ -410,7 +410,7 @@ const lots = [
     "chapters": [
       [
         "Expérience attendue",
-        "Inventorier les poses des 20 personnages. Réutiliser les ressources validées selon le profil, le mouvement et la progression. Thème indépendant. Accueil, menus, Stats, Journal, programmes et mesures. Dragon en relief formant le O autour du S, sans numéro sur l’icône."
+        "Inventorier les poses des 20 personnages. Réutiliser les ressources validées selon le profil, le mouvement et la progression. Le personnage fixe son univers ; l’interface reste neutre jusqu’à sa confirmation ou à la restauration du profil. Accueil, menus, Stats, Journal, programmes et mesures. Dragon en relief formant le O autour du S, sans numéro sur l’icône."
       ]
     ],
     "pages": "5, 30",
@@ -604,11 +604,11 @@ export function mount(panel) {
     add(root,'p','Créer une Démo distincte à partir de la première. Refaire le visuel et la navigation, conserver les fonctions, le Coach, les calculs et les données. Isoler manifeste, cache, stockage et origine de test. Garder la Démo témoin et l’Officielle intactes.');
     add(root,'p','Joindre une maquette pour chaque écran, menu, sous-menu et état avant intégration. Compléter les vues manquantes. Seules les maquettes validées par Ben font référence. Les illustrations ne changent aucune règle métier.');
     const latest=add(root,'div','','status');
-    add(latest,'strong','Premiers lots testés sur copie r276 · 18 décembre, 19 h 05');
-    add(latest,'p','Codex 3 : Objectifs et Parcours, création native et retour depuis Stats testés sous Chromium. Composition et recette PWA en cours.');
-    add(latest,'p','Codex 4 : Catalogue et séance ponctuelle testés en navigateur. Partage sans envoi réel. Raccord séance, bilan et lecture Journal testé en navigateur ; retour de focus en cours.');
-    add(latest,'p','Un personnage, un univers. Galerie et ouverture neutres jusqu’au choix confirmé ou à la restauration du profil. Démo accessible sans compte. Règle à vérifier, pas une fonctionnalité livrée.');
-    add(latest,'p','Les 72 vues Options et les nouvelles illustrations Améthyste de présentation sont écartées. Seules les captures validées font foi. Démo 2.0 non publiée ; Officielle intacte.');
+    add(latest,'strong','Références visuelles approuvées · 18 décembre, 19 h 25');
+    add(latest,'p','Codex 3 : validation du programme, ouverture de Parcours et isolation de deux origines testées sous Chromium. Images hors ligne et confinement en cours.');
+    add(latest,'p','Codex 4 : séance et bilan rapprochés des maquettes sur une copie. Chronos, récupération, rotation, retour du focus et données fictives testés sous Chromium et WebKit.');
+    add(latest,'p','Un personnage, un univers : galerie neutre avant confirmation, univers du profil restauré à la relance. Testé sur copie ; la Démo reste accessible sans compte.');
+    add(latest,'p','Présentation TV v5 et planches Univers validées comme références visuelles. Les anciens doublons sont écartés. Sous-menus en cours d’inventaire depuis l’application avant une annexe dédiée. Pas de recette iPhone ni de publication Démo 2.0 ; Officielle intacte.');
     add(root,'small','Quatre jalons par lot · aperçu vérifié, assemblage testé, recette en environnement isolé, validation de Ben. Le score mesure les preuves, indépendamment de la publication.');
     const ref=add(root,'details','');add(ref,'summary','Maquettes et documents de référence');
     const urls=['https://chatgpt.com/library?file_id=libfile_331326e05880819180a2841b45f59592&account_id=personal','https://chatgpt.com/space/page_619c8c9adc3c8191918b8456a6abf671',...refs];
