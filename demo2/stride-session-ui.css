@@ -894,6 +894,12 @@ html[data-theme="opale"] :is(#strideRestInsert,#strideEndBonusDialog) .stride-ex
  }
 }
 .stride-exercise-picker-label>span{display:grid;min-width:0;padding:0;gap:.1rem;overflow-wrap:anywhere;}
+:is(#strideRestInsert,#strideEndBonusDialog) .stride-exercise-picker-label>span>.stride-muscle-label{
+ display:block;justify-self:start;inline-size:fit-content;max-inline-size:100%;min-inline-size:0;box-sizing:border-box;
+ border:1px solid currentColor;border-radius:20px;margin:1px 0 0;padding:.1rem .42rem;
+ font-size:.81rem;font-weight:700;line-height:1.28;overflow-wrap:anywhere;
+}
+
 .stride-exercise-picker-row>button{margin:0;min-height:44px;}
 .stride-exercise-picker-confirm:disabled{opacity:.55;}
 

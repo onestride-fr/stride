@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.218",
+  "currentVersion": "1.0.219",
   "entries": [
+    {
+      "version": "1.0.219",
+      "displayVersion": "1.0.219",
+      "summary": [
+        "Contours des étiquettes musculaires ajustés au texte dans le sélecteur d’exercices."
+      ]
+    },
     {
       "version": "1.0.218",
       "displayVersion": "1.0.218",
