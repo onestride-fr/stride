@@ -325,8 +325,8 @@
           "id": "CH14-L5",
           "label": "Composition complète et recette mobile",
           "status": "todo",
-          "evidence": "Composition r269 50197430966 : troisième série justifiée aux ischios sans hausse simultanée de la cible ni transfert de charge. Reprise hors ligne et clôture unique. La suite calendrier 50200329913 vérifie les doses stables ; elle ne reproduit pas le déclenchement favorable par tolérance. Revue indépendante et téléphone à faire ; pas intégré.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50197430966"
+          "evidence": "Composition r269 50197430966 : troisième série justifiée aux ischios sans hausse simultanée de la cible ni transfert de charge. Reprise hors ligne et clôture unique. La suite calendrier 50200329913 vérifie les doses stables ; elle ne reproduit pas le déclenchement favorable par tolérance. Revue indépendante et téléphone à faire ; pas intégré. Curl machine : les profils Débutant et Régulier sportif, tous deux nouveaux en musculation, passent à 3 séries après deux passages comparables ; les 3 séries établies sont conservées. 48 clôtures fictives dans Chromium et 16 contrôles hors ligne. À 30 min, pas de complément forcé. Revue indépendante demandée, non intégré.",
+          "url": "https://github.com/onestride-fr/stride/commit/281dbad621947697a53c414491eec4405c553ceb"
         }
       ]
     },
@@ -439,8 +439,8 @@
           "id": "CH17-L4",
           "label": "Composition, recette mobile et terrain",
           "status": "todo",
-          "evidence": "Composition r269 50197430966 : conseils facultatifs distincts des nouvelles doses ; 12 comparaisons 60/75 min, cycles 4/8/12 semaines. Recette calendrier 50200329913 : conseils conservés en semaine suivante après démarrage exceptionnel avancé, sans transfert de charge. Revue indépendante et téléphone à faire ; pas intégré.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50197430966"
+          "evidence": "Composition r269 50197430966 : conseils facultatifs distincts des nouvelles doses ; 12 comparaisons 60/75 min, cycles 4/8/12 semaines. Recette calendrier 50200329913 : conseils conservés en semaine suivante après démarrage exceptionnel avancé, sans transfert de charge. Revue indépendante et téléphone à faire ; pas intégré. Conseil de début de cycle : douze clôtures fictives dans Chromium, dont quatre hors ligne après le nouveau cycle. Ancien Journal identique et nouvelle entrée unique ; conseil réservé au même type d’appareil dans la même salle. Charge non transférée entre salles. Cas de consolidation et de repos différent vérifiés séparément dans c738a9c1. Revue indépendante demandée, non intégré.",
+          "url": "https://github.com/onestride-fr/stride/commit/3f9c0c32b4548714c3647645581b87405c1480d2"
         }
       ]
     },
@@ -518,8 +518,8 @@
           "id": "CH20-L4",
           "label": "Progression à 90 min et calendrier",
           "status": "reviewed",
-          "evidence": "Nouveau 90 min et témoin 30 min verts ; périmètre seul",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/49979336982"
+          "evidence": "Nouveau 90 min et témoin 30 min verts ; périmètre seul Nouveau candidat : 48 clôtures fictives dans Chromium et 12 contrôles hors ligne. À 30/60 min sans tirage compatible : durée expliquée, aucun exercice inventé. À 90 min équipé, squat gobelet 8–10 → 9–12 après deux passages comparables, même charge, mêmes séries et même repos. Revue indépendante demandée, non intégré.",
+          "url": "https://github.com/onestride-fr/stride/commit/66ce504a79ff1509c54564fd0bf7a73832c7b305"
         },
         {
           "id": "CH20-L5",
