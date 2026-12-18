@@ -23,7 +23,7 @@ const Journal=(()=>{
  const data=h=>h.doc.items[owner].data;
  const ticket=h=>({owner,line:h.line,rev:h.rev,attempt:h.attempt});
  const coherent=h=>json(h.raw)===json(legacy());
- const project=h=>({current:owner,items:{[owner]:h.doc.items[owner]}});
+ const project=h=>({current:owner,items:{[owner]:structuredClone(h.doc.items[owner])}});
  function seed(){
   const raw=legacy(),doc=JSON.parse(raw[0]);
   need(doc?.current===owner&&doc.items[owner].name==='Fictif'&&doc.items.neighbor.name==='Voisin'&&
@@ -42,8 +42,8 @@ const Journal=(()=>{
  function transition(h,next,kind){
   const d=data(h),a=d.active,b=next.active;
   const close=kind==='close',reset=kind==='reset';
-  const fields=['active','strideOnce'];
-  if(close)fields.push('history','program','coachLevel');
+  const fields=['active','strideOnce','history'];
+  if(close)fields.push('program','coachLevel');
   if(reset)fields.push('strideRestartedAttempts','strideDismissedStarts','strideBackupRecovery');
   if(!a)fields.push('program','lastDuration');
   sameExcept(d,next,fields);
