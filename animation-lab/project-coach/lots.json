@@ -285,8 +285,8 @@
           "id": "CH13-L6",
           "label": "Recette du paquet final et téléphone",
           "status": "todo",
-          "evidence": "Non validée Dernière preuve r269 sur branche : 34 clôtures Chromium, 10 récupérations facultatives sans Journal ni incrément, 8 reprises ; exercices et doses inchangés. PPL6 et Split5/6 restent hors lot. Revue GPT, cache et appareil physique non vérifiés. Aucune nouvelle intégration.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50183615491"
+          "evidence": "Recette complémentaire sur branche r269 : 44 clôtures, 8 reprises et 8 récupérations passées sans Journal. Les stratégies automatiques sont nommées selon la répartition réellement suivie ; exercices et doses inchangés. PPL6 et Split5/6 explicites restent hors lot. Recette finale, cache et appareil physique non validés.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50191048569"
         }
       ]
     },
