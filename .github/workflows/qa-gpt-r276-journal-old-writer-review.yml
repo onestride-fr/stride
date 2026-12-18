@@ -1,0 +1,90 @@
+name: GPT r276 old writer native Journal review
+on:
+  push:
+    branches: [qa/gpt-r276-journal-old-writer-review]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          mkdir stock candidate /tmp/gpt-qafiles
+          git archive cc1c6e9d29f407e89f418abf07dfd1a8c9a72998 ops/qa/r269-ch14-ch17-joint-admission/pwa.py | tar -xf - -C /tmp/gpt-qafiles --strip-components=3
+          for arm in stock candidate; do
+            if [ "$arm" = stock ]; then SHA=505f87d13554fc15b4183d6463b7041cde8e47b0; else SHA=38c84b6c4e43c64630a71598d5ab84562d2daf62; fi
+            git archive "$SHA" demo2 animation-lab | tar -xf - -C "$arm"
+            rm -rf "$arm/demo2/tests"
+            python3 ops/build-stride-demo-catalogue.py "$arm/demo2"
+            python3 ops/build-stride-lab-cards.py "$arm/demo2" "$arm/animation-lab"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$arm/demo2/sw.js"
+            sha256sum "$arm/demo2/index.html" "$arm/demo2/sw.js"
+            cat "$arm/demo2/VERSION" "$arm/demo2/BUILD_REVISION"
+          done
+          python3 -m pip install playwright==1.58.0
+          cat >/tmp/gpt-qafiles/gpt_native.py <<'PY'
+          from pathlib import Path
+          import sys,re
+          qa=Path('/tmp/gpt-qafiles')
+          exec((qa/'pwa.py').read_text().split('\nwith sync_playwright()',1)[0])
+          def cache_key(root):
+           return re.search(r"const C='([^']+)'",(root/'sw.js').read_text()).group(1)
+          stockkey=cache_key(stock);candkey=cache_key(candidate)
+          print('CACHE_KEYS',stockkey,candkey,flush=True)
+          assert stockkey!=candkey
+          with sync_playwright() as w:
+           b=w.chromium.launch(channel='chrome',args=['--no-sandbox','--disable-dev-shm-usage'])
+           c=b.new_context(viewport={'width':390,'height':844},timezone_id='UTC')
+           c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
+           old=c.new_page();old.on('dialog',lambda d:d.accept());old.goto(url,wait_until='domcontentloaded');sw(old,stockkey)
+           old.clock.set_fixed_time(base)
+           old.evaluate("""()=>{
+            const gym='QA';
+            d={gym,theme:'green',birthDate:'1994-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,
+             lastDuration:60,focus:'balanced',secondary:[],level:'beginner',strideResistanceExperience:'new',coachScreen:'none',
+             history:[],health:[],photos:[],readiness:[],settings:{},active:null};
+            profiles={current:'qa-actual',items:{'qa-actual':{name:'Fictif',data:d},'neighbor':{name:'Voisin',data:{gym,history:[],weight:73,settings:{qa:true}}}}};
+            gyms={QA:{present:Object.keys(E).filter(k=>!k.startsWith('strideVid_')),absent:[]}};
+            localStorage.setItem(gymKey,JSON.stringify(gyms));d.program=strideProgramDraft(8,3,undefined,Date.now(),'qa-cycle');
+            show('home');save();
+           }""")
+           def launch60(p):
+            p.evaluate("show('home')")
+            p.locator('#duration').select_option('60')
+            p.get_by_role('button',name='C’est parti',exact=False).first.click()
+            p.wait_for_function("!!d.active || !!document.querySelector('[data-stride-ordinary-launch]')")
+            if not p.evaluate('!!d.active'):p.locator('[data-stride-ordinary-launch]').first.click()
+            p.wait_for_function('!!d.active')
+           def snapshot(p):
+            return p.evaluate("""()=>{const doc=JSON.parse(localStorage.getItem(profileKey));const q=doc.items['qa-actual'].data;return {version:strideBuildVersion(),count:q.history.length,completed:q.program.completed,id:q.program.id,duration:q.lastDuration,active:!!q.active,history:q.history.map(h=>({start:h.start,end:h.end,logs:h.logs.map(z=>[z.k,z.kg,z.reps])})),neighbor:doc.items.neighbor}}""")
+           launch60(old);batch(old);finish(old,'low');old.evaluate("show('home')")
+           baseline=snapshot(old);assert baseline['version']=='1.0.219' and baseline['count']==1 and baseline['completed']==1
+           # Keep old JS instantiated when the latest stock worker claims it.
+           srv.build=candidate;change_shell(old,candidate,candkey)
+           assert old.evaluate('strideBuildVersion()')=='1.0.219'
+           fresh=c.new_page();fresh.on('dialog',lambda d:d.accept());fresh.goto(url,wait_until='domcontentloaded');sw(fresh,candkey)
+           assert fresh.evaluate('strideBuildVersion()')=='1.0.223'
+           fresh.clock.set_fixed_time(base+timedelta(days=2))
+           srv.cut=True;reload_offline(fresh,candidate)
+           launch60(fresh);batch(fresh);finish(fresh,'low')
+           new=snapshot(fresh);assert new['count']==2 and new['completed']==2 and new['history'][0]==baseline['history'][0] and new['neighbor']==baseline['neighbor']
+           after_before=snapshot(old);assert after_before['count']==2
+           assert old.evaluate('d.history.length')==1, 'old document memory must actually be stale'
+           old.locator('#duration').select_option('45')
+           old.wait_for_function("d.lastDuration===45")
+           after=snapshot(fresh)
+           # A freshly reloaded offline document must reflect persistent state, not just another in-memory view.
+           reload_offline(fresh,candidate); reloaded=snapshot(fresh)
+           assert after==reloaded
+           status='HOLD_OLD_WRITER_LOST_NATIVE_CLOSURE' if reloaded['count']==1 and reloaded['completed']==1 else 'PRESERVED_OR_OTHER_RESULT'
+           print(status,json.dumps({'oldVersion':baseline['version'],'newVersion':new['version'],'before':{'count':new['count'],'completed':new['completed'],'lastSessionSeries':len(new['history'][-1]['logs'])},'after':{'count':reloaded['count'],'completed':reloaded['completed'],'duration':reloaded['duration']},'firstHistoryExact':baseline['history'][0]==reloaded['history'][0],'neighborExact':new['neighbor']==reloaded['neighbor'],'closureStillPresent':new['history'][-1] in reloaded['history'],'cutConnections':srv.rejected}),flush=True)
+           assert reloaded['count']==1 or reloaded['count']==2
+           b.close()
+          srv.shutdown()
+          
+          PY
+          python3 /tmp/gpt-qafiles/gpt_native.py stock/demo2 candidate/demo2
