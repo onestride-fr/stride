@@ -1,0 +1,199 @@
+{
+  "ok": true,
+  "phase": "complete",
+  "matched": 38,
+  "deferred": 0,
+  "failures": [],
+  "resources": [
+    {
+      "path": "./",
+      "status": "pass",
+      "sha256": "c1847c59ceb805a35c49cf486daa70fa891bac6507084a435b7c99bb5828f0a8"
+    },
+    {
+      "path": "./index.html",
+      "status": "pass",
+      "sha256": "c1847c59ceb805a35c49cf486daa70fa891bac6507084a435b7c99bb5828f0a8"
+    },
+    {
+      "path": "./stride-coach-force.js?v=3",
+      "status": "pass",
+      "sha256": "21dcc3c9585214619689284864e62bfa71f9214f4781416e4245330d669dd352"
+    },
+    {
+      "path": "./stride-coach-consolidation.js?v=1",
+      "status": "pass",
+      "sha256": "2dfe615a0dd02df3967a7ada2cc1d2da1589e2235d4b20af616f2f303c12dbf1"
+    },
+    {
+      "path": "./stride-coach-resistance-experience.js?v=3",
+      "status": "pass",
+      "sha256": "491bddc0e81747cd82a0b0058fb93259fade2888c6889de858ef5a2938b86dfa"
+    },
+    {
+      "path": "./stride-coach-gym-intro.js?v=1",
+      "status": "pass",
+      "sha256": "72a24192692b7f00d03c4711a21291c2c329bde227ce6bc270983b9985c3522a"
+    },
+    {
+      "path": "./stride-coach-safety.js?v=12",
+      "status": "pass",
+      "sha256": "efde4c501f4dfcb68afc33b84db47e5af98b478028da8f574b45ee1c49c99dc2"
+    },
+    {
+      "path": "./stride-coach-weekdays.js?v=1",
+      "status": "pass",
+      "sha256": "e2cec2bfbcc932d3a9aa1cd3407b1f012fc26638b6f5c70f9b470e0877765038"
+    },
+    {
+      "path": "./stride-coach-aerobic.js?v=2",
+      "status": "pass",
+      "sha256": "e720feec75da2884b5a09e29ed9763a8c500616fe07a81b9047a1ac8d9ea4d81"
+    },
+    {
+      "path": "./coach-salle-exercise-variation.js?v=1",
+      "status": "pass",
+      "sha256": "8856a6b8a40d3f7113fadb077fbabfe89487937054fc8db65f6b1102630ed9a0"
+    },
+    {
+      "path": "./onestride-journal-swipe.js?v=3",
+      "status": "pass",
+      "sha256": "67b1bc7904e28884d14eca7fec6587a8e115a90bf6534d42f92418a03c0a7a32"
+    },
+    {
+      "path": "./onestride-local-sharing.js?v=r176-safety",
+      "status": "pass",
+      "sha256": "aa4c868449c1d155544e044d58a8f7ef60e65cd7b4884256256d965e8638d45b"
+    },
+    {
+      "path": "./avatars-validated.js?v=0.42.5",
+      "status": "pass",
+      "sha256": "bc0768ffc1dbf1b1627e03d3df9c3780b967a6e6b1a80567c26a123b4c21edb6"
+    },
+    {
+      "path": "./avatar-amethyste-v1.js",
+      "status": "pass",
+      "sha256": "c020ed6f81c0f42e916ec728e484df2c61a2271a09f89cdb8a89dab086083e2f"
+    },
+    {
+      "path": "./exercise-mannequins-v7.js",
+      "status": "pass",
+      "sha256": "adb6c9e0b7bc7dea11dde111411af4f9dc5e460889603ac8f684ee98913cb645"
+    },
+    {
+      "path": "./stride-session-ui.js?v=1.0.216-r269",
+      "status": "pass",
+      "sha256": "d71585b4e8823f487fb3c08375986319a113ee8c832bc039c7f1cc1c225d279a"
+    },
+    {
+      "path": "./stride-session-ui.css?v=1.0.216-r269",
+      "status": "pass",
+      "sha256": "b126781ae736420ab46c20ce7ade0387441cbd3c77df75a2c3d5d3e63455ffdb"
+    },
+    {
+      "path": "./stride-muscle-zone-data.js?v=2",
+      "status": "pass",
+      "sha256": "4ac11a2492773f9e40522a19ed4e5c3706035a1c8a2649b6c8d743dca1bfa80b"
+    },
+    {
+      "path": "./stride-muscle-zone-display.js?v=2",
+      "status": "pass",
+      "sha256": "911cbaaa696e31b4d01701207b0d5d18b598125c8c4d352147ef95ba14249074"
+    },
+    {
+      "path": "./stride-exercise-avatar-atlas.js?v=1.0.216-r269",
+      "status": "pass",
+      "sha256": "764471343429af732578eada6810337afb1fad59a6cdcff32d1c3f591a2608d2"
+    },
+    {
+      "path": "./stride-exercise-avatar-approved-pair.js?v=lab-192287",
+      "status": "pass",
+      "sha256": "127f33a10b6fa4f6c42557c46dd5529249a1713818cd4123e339cbdcc0ee2f8f"
+    },
+    {
+      "path": "./stride-exercise-avatar-approved-lab290.js?v=lab-192290",
+      "status": "pass",
+      "sha256": "a8c8a6c1384a132c8e27725b73ccc675a28fef548f74671bb3f6d2912a911c2a"
+    },
+    {
+      "path": "./stride-exercise-avatar-approved-azura.js?v=lab-192295-azura",
+      "status": "pass",
+      "sha256": "5c951012decf788a2778895d6df5a2e16d3b23b0b63b0fbcf3d2070a8395958b"
+    },
+    {
+      "path": "./stride-gym-expansion.js?v=1.0.216-r269",
+      "status": "pass",
+      "sha256": "dc93a7699a49c1d59425178e44d2a31f74d34882b9d8fc9d2472b7f8500c588b"
+    },
+    {
+      "path": "./stride-offline-media.js?v=lab-192290",
+      "status": "pass",
+      "sha256": "859602683c6d586bf08be5afa4300eb56ffa96a0e246e52357d91b0d7b09fba9"
+    },
+    {
+      "path": "./stride-home-card.css?v=1.0.3",
+      "status": "pass",
+      "sha256": "c406fde845ba3ff6a337c3762027588798ab7235d9d30aec11c5173ac9eed378"
+    },
+    {
+      "path": "./stride-home-card-roster.js?v=1.0.3",
+      "status": "pass",
+      "sha256": "b514363a59bd1e287433101ebc91dfb6399971d07ee35988add543b2b1d0304e"
+    },
+    {
+      "path": "./stride-home-card.js?v=1.0.3",
+      "status": "pass",
+      "sha256": "e19bfc8d1a191a79ebb7a79b170889160efb7a3440320c1935062f5bf05ec341"
+    },
+    {
+      "path": "./stride-gym-reports.js",
+      "status": "pass",
+      "sha256": "5d549e2c3e34a1082db50d721a6f56e767d12d8d45a116c7fdf23390a427c189"
+    },
+    {
+      "path": "./manifest.webmanifest",
+      "status": "pass",
+      "sha256": "62429e308afa14ba8e11a2aebe8a3c66a107c50a07b3ab7b08f9b043c8064520"
+    },
+    {
+      "path": "./release-history.json",
+      "status": "pass",
+      "sha256": "d7c597e785acc72d5620c07f01045070c15cdc08e3990f03f15b3b0a7cb71b87"
+    },
+    {
+      "path": "./release-history.js",
+      "status": "pass",
+      "sha256": "0001d76747e11f6b12440346db8bd902d08ef37a3c6c9fd676c96ae17a781b11"
+    },
+    {
+      "path": "./release-history.css",
+      "status": "pass",
+      "sha256": "ba06f2d97610ae04131ee8d3fd22d1ad3e0a19893fd45e26dc09b07e6217ef90"
+    },
+    {
+      "path": "./avatar-roster-v1.js?v=0.44.55",
+      "status": "pass",
+      "sha256": "f6e3d631873a4858a38ff8ae08bfce1b660769b76687ebae5dad39ae2f4f3b05"
+    },
+    {
+      "path": "./avatar-roster-v1.css?v=0.44.55",
+      "status": "pass",
+      "sha256": "2fa6d244b64d00929195f56c80da238231de29538c6752fa987402ecb703858f"
+    },
+    {
+      "path": "./avatars-monochrome-themes.css?v=0.44.54",
+      "status": "pass",
+      "sha256": "8b9880e395f58164907e108c404ff15ecd4d9ae1a276aad96accd9fcf1a69b07"
+    },
+    {
+      "path": "./theme-spectrolite.css?v=0.44.55",
+      "status": "pass",
+      "sha256": "c7873f2738266ae8d2f097124cfa967e732f4cc538b9f63666705d033669e73c"
+    },
+    {
+      "path": "./sw.js",
+      "status": "pass",
+      "sha256": "29d5de5a8b2f5711bd51415e40c62ee547c0e7be099c34b031d7c9045fc82b51"
+    }
+  ]
+}
