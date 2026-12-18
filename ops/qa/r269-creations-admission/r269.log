@@ -1,0 +1,43 @@
+ssiers
+Préparation sportive
+Perte de masse grasse
+Prise de muscle
+Développer la force
+Endurance cardio
+Pectoraux
+Dos
+Bras
+Épaules
+Abdominaux et gainage
+Cuisses et jambes
+Mobilité et reprise progressive
+Maintien de la condition physique
+Nouveau Coach · essai en Démo
+
+Essaie une page Objectifs plus claire et compare plusieurs semaines. Rien ne change avant que tu valides tes objectifs.
+
+Essayer la nouvelle page Objectifs
+Une semaine avec ces objectifs
+
+Voir la semaine type
+
+Quel programme veux-tu suivre ?
+
+Mettre à jour mon programme actuel
+Adapte les prochaines séances. Ta progression, ton journal et le rythme de ton programme sont conservés.
+Commencer un nouveau programme
+Repars à la séance 1 avec tes nouveaux objectifs. L’ancien programme et son historique restent dans le journal.
+Annuler [ 'goaldialog' ]
+locator.click: Timeout 2500ms exceeded.
+Call log:
+[2m  - waiting for getByText('Mes créations · Créer une séance', { exact: true }).first()[22m
+
+    at click (/tmp/pers-review-0555/stock/tests/creations-library.cjs:15:73)
+    at open (/tmp/pers-review-0555/stock/tests/creations-library.cjs:21:56)
+    at async create (/tmp/pers-review-0555/stock/tests/creations-library.cjs:26:3)
+    at async /tmp/pers-review-0555/stock/tests/creations-library.cjs:33:2 {
+  log: [
+    "  - waiting for getByText('Mes créations · Créer une séance', { exact: true }).first()"
+  ],
+  name: 'TimeoutError'
+}

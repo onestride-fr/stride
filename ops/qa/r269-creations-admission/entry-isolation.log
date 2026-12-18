@@ -1,0 +1,45 @@
+Lieu différent ou indisponible. Vérifie ton lieu puis modifie la séance.
+DOSE PROBE {"shown":"0","owner":"qa","status":"manual","rule":{"restBetween":120,"restAfter":120,"plannedKg":18},"step":{"k":"press","occurrence":"de4f8a39-d430-460e-af81-a77df5e34aca","dose":{"sets":1,"rest":120,"reps":"10"},"rule":{"restBetween":120,"restAfter":120,"plannedKg":18},"round":1}}
+‹
+ÉTAPE 1 / 1 · Parcours ›
+≈ 5 min restantes
+Face
+Dos
+Avant
+Pectoraux
+Chest Press
+ⓘ Guide
+⚙ Réglages
+SÉRIE
+−
+1 / 1
++
+RÉPÉTITIONS CIBLES
+10
+Charge kg
+−
++
+Répétitions
+−
++
+Ton ressenti
+Bien dosé
+Facile
+Difficile
+Douleur — arrêter
+Valider la série ✓
+Occupé
+Indisponible
+Passer []
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'0' !== '18'
+
+    at /tmp/pers-review-0555/stock/tests/entry-isolation.cjs:47:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '0',
+  expected: '18',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
