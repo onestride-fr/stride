@@ -285,8 +285,8 @@
           "id": "CH13-L6",
           "label": "Recette du paquet final et téléphone",
           "status": "todo",
-          "evidence": "Recette complémentaire sur branche r269 : 44 clôtures, 8 reprises et 8 récupérations passées sans Journal. Les stratégies automatiques sont nommées selon la répartition réellement suivie ; exercices et doses inchangés. PPL6 et Split5/6 explicites restent hors lot. Recette finale, cache et appareil physique non validés.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50191048569"
+          "evidence": "Recette cumulée r269 50200329913 (branche) : 48 clôtures fictives, 8 repos passés sans Journal ; rythmes 4/5/6 jours, créneaux 45/60/75 min. Démarrer ponctuellement plus tôt conserve le calendrier, les repères et les doses. Reprise hors ligne et retour à r269 vérifiés. Déplacement persistant et formats forcés exclus ; pas intégré.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50200329913"
         }
       ]
     },
@@ -325,8 +325,8 @@
           "id": "CH14-L5",
           "label": "Composition complète et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15/17 testée sur Force, Dos, matériel et cache hors ligne. La troisième série sur preuve comparable est un candidat distinct. Revue GPT et téléphone à faire. Composition isolée bas du corps vérifiée sur 8 cas et PWA ; le lot complet et le téléphone restent à valider. Candidat distinct 331ddae0 : 52 A/B, huit clôtures et deux reprises hors ligne ; recette verte, revue GPT et téléphone restent à faire.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50186959522"
+          "evidence": "Composition r269 50197430966 : troisième série justifiée aux ischios sans hausse simultanée de la cible ni transfert de charge. Reprise hors ligne et clôture unique. La suite calendrier 50200329913 vérifie les doses stables ; elle ne reproduit pas le déclenchement favorable par tolérance. Revue indépendante et téléphone à faire ; pas intégré.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50197430966"
         }
       ]
     },
@@ -364,8 +364,8 @@
           "id": "CH15-L5",
           "label": "Composition et recette mobile",
           "status": "todo",
-          "evidence": "Composition CH14/15/17 testée, preuves ciblées revues par GPT : repères, variantes compatibles, charges séparées. Pas d’intégration ni téléphone. Cas ischios/Leg Curl vérifiés en composition isolée ; pas en Démo. Lots échauffement / kettlebell testés séparément. Pas de preuve barre, d’admission, ni d’intégration de ces deux lots. Dernière preuve r269 sur branche : Sur la r269 exacte, deux parcours fictifs, six clôtures dont deux hors ligne, ordre personnalisé préservé et retour au stock sans perte ni doublon. Barre hors lot ; revue GPT et téléphone à faire. Aucune nouvelle intégration.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50181781570"
+          "evidence": "Composition r269 50197430966 : variante kettlebell confirmée avec charge propre de 10 kg ; ordre choisi, repères, doses et Journal conservés. Refus si matériel présumé, lieu différent ou historique non comparable. Reprise hors ligne vérifiée ; recette complémentaire du calendrier 50200329913. Pas intégré.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50197430966"
         }
       ]
     },
@@ -388,8 +388,8 @@
           "id": "CH16-L3",
           "label": "Stockage transactionnel et reprise",
           "status": "blocked",
-          "evidence": "Prototype a937f820 : anciens écrivains, révisions et commande favori vérifiés en QA. Raccordement produit / cloud encore bloqués. Gardes d’écriture et lecteur contrôlés en branches QA ; aucun raccordement produit admis pour Techniques avancées ni Personnalisation. Pas de reprise Codex démontrée après la limitation ni nouvelle activation.",
-          "url": "https://github.com/onestride-fr/stride/commit/a937f820e40fa582a717a949ceec66ffc25965ce"
+          "evidence": "Codex 1 : r269 publique reproduite à l’identique, dossier f6e4033f. Une validation depuis un ancien onglet a effacé deux entrées fictives du Journal, dont celle d’un profil voisin. Le candidat refuse l’activation et conserve cinq copies isolées. Interruption, reprise hors ligne, repli en lecture seule et contrôles REC/RESET/BONUS réussis ; bancs de repos réconciliés. Le pont r265 conserve movedFrom et afterIndex en lecture ; pas de migration produit, téléphone ni cloud.",
+          "url": "https://github.com/onestride-fr/stride/commit/f6e4033f28ea300474ce3e57d038b7f90eee7603"
         },
         {
           "id": "CH16-L4",
@@ -439,8 +439,8 @@
           "id": "CH17-L4",
           "label": "Composition, recette mobile et terrain",
           "status": "todo",
-          "evidence": "Candidat composé CH14/15/17 : alternance Force/Technique et réouverture hors ligne testées. Écriture depuis une ancienne version, recette mobile et terrain non validés. Dernière preuve r269 sur branche : 40 comparaisons sur 4/8/12 semaines, quatre conseils visibles, quatre démarrages/reprises hors ligne et protections REC/RESET/BONUS. Nouveau cumulatif 6346ef4a : mollets debout et adducteurs attestés dans le Guide, 48 clôtures fictives et deux reprises hors ligne ; ordre, charges, doses et Journal inchangés. Revue GPT à faire. Aucune nouvelle intégration.",
-          "url": "https://github.com/onestride-fr/stride/actions/runs/50188144729"
+          "evidence": "Composition r269 50197430966 : conseils facultatifs distincts des nouvelles doses ; 12 comparaisons 60/75 min, cycles 4/8/12 semaines. Recette calendrier 50200329913 : conseils conservés en semaine suivante après démarrage exceptionnel avancé, sans transfert de charge. Revue indépendante et téléphone à faire ; pas intégré.",
+          "url": "https://github.com/onestride-fr/stride/actions/runs/50197430966"
         }
       ]
     },
