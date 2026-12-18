@@ -625,6 +625,8 @@ export function mount(panel) {
     add(still,'p','Consulter ou choisir : une illustration statique du personnage actif dans Catalogue, Suggestions, Ajouter un exercice (même en séance), listes, Parcours et Journal.');
     add(still,'p','Exécuter ou ouvrir le guide : conserver les illustrations pédagogiques, le carrousel et les silhouettes existants. Cartes de progression, transformations, dragons et effets inchangés.');
     add(still,'p','Inventaire du Lab : 112 exercices actifs × 20 personnages, soit 2 240 couples. À ce stade : 0 illustration de présentation validée sur ce périmètre. Les références d’exécution ne comptent pas ici.');
+    add(still,'p','Critère éliminatoire validé par Ben : aucun arrêt sur image avant/après, aucune capture, aucun recadrage ou recoloration des animations. Artworks originaux distincts, style manga immersif TV v5, cadrage cinématographique, éclairage et énergie de l’univers, posture et matériel exacts. Validation du pilote par Ben avant production en masse.');
+    add(still,'p','Recette : ajouter pendant une séance → illustration statique → démarrer → animation pédagogique → retour à la liste statique. Sélection automatique selon le contexte.');
     add(still,'p','Lot pilote proposé : Viren et Vespera × Chest Press, Hip Thrust, Bird Dog et vélo assis. Huit illustrations à produire et comparer à TV v5 avant de déployer le style en série.');
     add(root,'small','Quatre jalons par lot · aperçu vérifié, assemblage testé, recette en environnement isolé, validation de Ben. Le score mesure les preuves, indépendamment de la publication.');
     const ref=add(root,'details','');root.insertBefore(ref,checks);ref.open=true;add(ref,'summary','Maquettes et documents de référence');
