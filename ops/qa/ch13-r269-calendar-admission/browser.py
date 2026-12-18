@@ -8,7 +8,7 @@ scenario=sys.argv[2]
 version=sys.argv[3]
 data={
  'split6':('balanced',[],6,[1,2,3,4,5,6],60,[],[]),
- 'split5':('muscle',['shoulders'],5,[1,2,4,5,6],60,[],[]),
+ 'split5':('muscle',[],5,[1,2,4,5,6],60,[],[]),
  'ppl6':('strength',[],6,[1,2,3,4,5,6],60,[],[]),
  'four':('glutes',['upper'],4,[1,2,3,0],45,['recovery','upperA','lowerA','lowerB'],['upperA','recovery','lowerA','lowerB']),
  'five':('balanced',[],5,[1,2,4,5,6],60,['upperA','lowerA','recovery','upperB','lowerB'],['upperA','lowerA','recovery','upperB','lowerB']),
@@ -39,7 +39,7 @@ with sync_playwright() as p:
  page.clock.set_fixed_time(t0)
  page.evaluate("""({focus,secondary,lt,days,freq,scenario})=>{
  localStorage.setItem('onestride-goal-pilot:synthetic','on');
- const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,preferredFrequency:freq,stridePreferredWeekdays:days,lastDuration:lt,level:['five','split6','split5','ppl6'].includes(scenario)?'advanced':'regular',strideResistanceExperience:'familiar',coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
+ const gym='Salle fictive';d={gym,birthDate:'1984-07-01',strideGymConfirmed:true,strideGoalsConfirmed:true,focus,secondary,preferredFrequency:freq,stridePreferredWeekdays:days,lastDuration:lt,level:['five','split6','split5','ppl6'].includes(scenario)?'advanced':'regular',strideResistanceExperience:'familiar',sports:scenario==='split5'?'Padel':'',sportFrequency:scenario==='split5'?1:0,coachScreen:'none',history:[],health:[],photos:[],readiness:[],settings:{}};
  profiles={current:'synthetic',items:{synthetic:{name:'Témoin fictif',data:d}}};
  gyms={[gym]:{present:['bike','press','incline','pec','row','lat','leg','ham','hip','shoulder','tri','curl','pal','dead','calf','cablefly','dbpress','pushup','pushupknee'],absent:[]}};
 
@@ -99,6 +99,8 @@ with sync_playwright() as p:
  assert len(expected)==freq
  assert page.evaluate("!strideValidProgramLayout({...d.program,frequency:6},'ppl') && !strideValidProgramLayout({...d.program,frequency:5},'split') && !strideValidProgramLayout({...d.program,frequency:6},'split')")
  if scenario=='five':assert expected==['upperA','lowerA','recovery','upperB','lowerB']
+ if scenario=='split5':assert expected==['push','pull','recovery','lowerA','upperA'],mark
+ if scenario in ('split6','ppl6'):assert expected==['push','pull','lowerA','recovery','upperA','lowerB'],mark
  if scenario=='ppl':assert expected==['push','pull','lowerSplit']
  if scenario=='four':assert expected[0]!='recovery'
  def guide():
