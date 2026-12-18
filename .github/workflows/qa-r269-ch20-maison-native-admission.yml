@@ -1,0 +1,52 @@
+name: QA r269 CH20 Maison native admission
+on:
+  push:
+    branches: [qa/r269-ch20-maison-native-admission]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 10
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          BASE=be390d5e9b5de5eb9afde8d5d1847ebf3c4be8bf
+          P=5960c3c89bfb945165a5a753e2491d63e8df237a
+          C=72bf374acbd056e1759bf4caff77722fd52222f7
+          mkdir stock candidate evidence
+          git fetch --depth=1 --no-tags origin "$P" "$C"
+          test "$(git rev-parse "$C:demo2/index.html")" = e35c05ff3e7fa51cd1f9c86e0d239c429f422c0f
+          git diff "$P" "$C" -- demo2/index.html > "$PWD/evidence/maison.patch"
+          test -s "$PWD/evidence/maison.patch"
+          for arm in stock candidate; do
+            git archive "$BASE" demo2 animation-lab | tar -xf - -C "$arm"
+            if [ "$arm" = candidate ]; then
+              git apply --directory=candidate --check evidence/maison.patch
+              git apply --directory=candidate evidence/maison.patch
+              sed -i "s|r269'|r269-qa-ch20'|" "$arm/demo2/sw.js"
+            fi
+            python3 ops/build-stride-demo-catalogue.py "$arm/demo2"
+            python3 ops/build-stride-lab-cards.py "$arm/demo2" "$arm/animation-lab"
+            sed -i 's|coach-demo2-|stride-demo-current-|g' "$arm/demo2/sw.js"
+            sha256sum "$arm/demo2/index.html" "$arm/demo2/sw.js" | tee "evidence/$arm.txt"
+            for guard in coach-home-muscle-roles coach-home-forecast coach-home-mixed-role coach-safety coach-recovery-advisory coach-reset-options coach-end-bonus-advisory; do
+              node "$arm/demo2/tests/$guard.cjs"
+            done
+          done
+          grep -q '^c1847c59' evidence/stock.txt
+          grep -q '^29d5de5a' evidence/stock.txt
+          python3 -m pip install playwright==1.58.0
+          for pair in 'glutes-back3-band 30' 'glutes-back3-band 60' 'glutes-back3-light 90'; do
+            read -r scenario mins <<< "$pair"
+            python3 ops/qa/r269-ch20-maison-native-admission/native.py stock/demo2 candidate/demo2 "$scenario" "$mins" | tee "evidence/$scenario-$mins.jsonl"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r269-ch20-maison-native-admission
+          path: evidence
