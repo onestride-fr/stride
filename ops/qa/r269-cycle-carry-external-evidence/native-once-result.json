@@ -1,0 +1,483 @@
+{
+  "version": "HeadlessChrome/158.0.8127.0",
+  "expected": [
+    "4cfadd3b412752510a2c11b6a0c45556a7699156258197f43a830f53a1fc60c0",
+    "e1ea1dfdbc9fdf19e0a6c735f9e80227b184f97762b434e6f69365c9eb6a60c9"
+  ],
+  "keys": [
+    "stride-demo-current-v1.0.216-r269-catalogue-5-4cfadd3b41275251",
+    "stride-demo-current-v1.0.216-r269-catalogue-5-e1ea1dfdbc9fdf19"
+  ],
+  "comparisons": [
+    {
+      "test": "no supplemental effort",
+      "stock": "TON REPÈRE · Chest Press · pectorauxPrends ou consolide ton repère dans la plage prévue.",
+      "candidate": "TON REPÈRE · Chest Press · pectorauxCycle précédent, même type d’appareil, même salle et même dose : 25 kg était un repère maîtrisé. Reprends-le seulement si le geste reste confortable ; aucune hausse conseillée.",
+      "previous": [
+        {
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve.",
+            "cycleTarget": {
+              "action": "hold",
+              "reason": "phase"
+            },
+            "cycleIntent": "Repères de départ"
+          },
+          "sets": [
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ]
+          ],
+          "rests": 17
+        },
+        {
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique.",
+            "cycleTarget": {
+              "action": "hold",
+              "reason": "reference"
+            },
+            "cycleIntent": "Construction sur un repère"
+          },
+          "sets": [
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ]
+          ],
+          "rests": 17
+        }
+      ],
+      "completed": {
+        "completedStrength": 18,
+        "rests": 17,
+        "first": {
+          "k": "press",
+          "kg": "25",
+          "reps": "8"
+        }
+      },
+      "history": 3,
+      "once": null
+    },
+    {
+      "test": "recent same movement",
+      "stock": "TON REPÈRE · Chest Press · pectorauxPrends ou consolide ton repère dans la plage prévue.",
+      "candidate": "TON REPÈRE · Chest Press · pectorauxPrends ou consolide ton repère dans la plage prévue.",
+      "previous": [
+        {
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve.",
+            "cycleTarget": {
+              "action": "hold",
+              "reason": "phase"
+            },
+            "cycleIntent": "Repères de départ"
+          },
+          "sets": [
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ]
+          ],
+          "rests": 17
+        },
+        {
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique.",
+            "cycleTarget": {
+              "action": "hold",
+              "reason": "reference"
+            },
+            "cycleIntent": "Construction sur un repère"
+          },
+          "sets": [
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ]
+          ],
+          "rests": 17
+        }
+      ],
+      "completed": {
+        "completedStrength": 18,
+        "rests": 17,
+        "first": {
+          "k": "press",
+          "kg": "32",
+          "reps": "8"
+        }
+      },
+      "history": 4,
+      "once": {
+        "focus": "chest",
+        "logs": [
+          [
+            "bike",
+            0,
+            0
+          ],
+          [
+            "press",
+            32,
+            8
+          ],
+          [
+            "press",
+            32,
+            8
+          ],
+          [
+            "press",
+            32,
+            8
+          ],
+          [
+            "pec",
+            25,
+            10
+          ],
+          [
+            "pec",
+            25,
+            10
+          ],
+          [
+            "pec",
+            25,
+            10
+          ],
+          [
+            "row",
+            25,
+            8
+          ],
+          [
+            "row",
+            25,
+            8
+          ],
+          [
+            "row",
+            25,
+            8
+          ],
+          [
+            "lat",
+            25,
+            8
+          ],
+          [
+            "lat",
+            25,
+            8
+          ],
+          [
+            "lat",
+            25,
+            8
+          ],
+          [
+            "shoulder",
+            25,
+            8
+          ],
+          [
+            "shoulder",
+            25,
+            8
+          ],
+          [
+            "shoulder",
+            25,
+            8
+          ],
+          [
+            "tri",
+            25,
+            10
+          ],
+          [
+            "tri",
+            25,
+            10
+          ],
+          [
+            "tri",
+            25,
+            10
+          ]
+        ],
+        "programme": 2
+      }
+    },
+    {
+      "test": "recent other movement",
+      "stock": "TON REPÈRE · Chest Press · pectorauxPrends ou consolide ton repère dans la plage prévue.",
+      "candidate": "TON REPÈRE · Chest Press · pectorauxCycle précédent, même type d’appareil, même salle et même dose : 25 kg était un repère maîtrisé. Reprends-le seulement si le geste reste confortable ; aucune hausse conseillée.",
+      "previous": [
+        {
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Apprends le mouvement : garde 3–4 répétitions en réserve.",
+            "cycleTarget": {
+              "action": "hold",
+              "reason": "phase"
+            },
+            "cycleIntent": "Repères de départ"
+          },
+          "sets": [
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ]
+          ],
+          "rests": 17
+        },
+        {
+          "plan": [
+            "bike",
+            "press",
+            "row",
+            "curl",
+            "leg",
+            "ham",
+            "pal"
+          ],
+          "dose": {
+            "sets": 3,
+            "rest": 90,
+            "reps": "8–12",
+            "minutes": 9,
+            "intensity": "Garde 2–3 répétitions en réserve, sans dégrader la technique.",
+            "cycleTarget": {
+              "action": "hold",
+              "reason": "reference"
+            },
+            "cycleIntent": "Construction sur un repère"
+          },
+          "sets": [
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ],
+            [
+              25,
+              8
+            ]
+          ],
+          "rests": 17
+        }
+      ],
+      "completed": {
+        "completedStrength": 18,
+        "rests": 17,
+        "first": {
+          "k": "press",
+          "kg": "25",
+          "reps": "8"
+        }
+      },
+      "history": 4,
+      "once": {
+        "focus": "legs",
+        "logs": [
+          [
+            "bike",
+            0,
+            0
+          ],
+          [
+            "leg",
+            25,
+            8
+          ],
+          [
+            "leg",
+            25,
+            8
+          ],
+          [
+            "leg",
+            25,
+            8
+          ],
+          [
+            "ham",
+            25,
+            10
+          ],
+          [
+            "ham",
+            25,
+            10
+          ],
+          [
+            "ham",
+            25,
+            10
+          ],
+          [
+            "hip",
+            25,
+            8
+          ],
+          [
+            "hip",
+            25,
+            8
+          ],
+          [
+            "hip",
+            25,
+            8
+          ],
+          [
+            "abduct",
+            25,
+            10
+          ],
+          [
+            "abduct",
+            25,
+            10
+          ],
+          [
+            "abduct",
+            25,
+            10
+          ],
+          [
+            "calf",
+            25,
+            10
+          ],
+          [
+            "calf",
+            25,
+            10
+          ],
+          [
+            "calf",
+            25,
+            10
+          ]
+        ],
+        "programme": 2
+      }
+    }
+  ],
+  "drops": 900,
+  "fixtures": "shortened old-cycle target; all program logs native, actual objectives review and program accept; one-off created in Objectifs and closed using ordinary UI",
+  "writesDuringGuide": 0
+}
