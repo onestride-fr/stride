@@ -5,7 +5,7 @@
   if (!nav) return;
 
   const fragment=document.createDocumentFragment();
-  for(const id of ['labDashboard','labSilhouettes','labFutureExercises','labProjectCoach','labQualityReliability','labPersonalisationPartage','labParcoursProfil','labCallisthenie']){
+  for(const id of ['labDashboard','labSilhouettes','labFutureExercises','labProjectCoach','labQualityReliability','labPersonalisationPartage','labParcoursProfil','labPremium','labCallisthenie']){
     const el=document.createElement('section');el.id=id;el.className='panel';el.hidden=true;fragment.append(el);
   }
   nav.after(fragment);
@@ -20,8 +20,9 @@
     { key:'projet-coach', label:'Projet Coach', panel:'labProjectCoach', load:()=>import('./project-coach/workshop.js?v=7') },
     { key:'qualite-fiabilite', label:'Qualité et fiabilité', panel:'labQualityReliability', load:()=>import('./quality-reliability/workshop.js?v=2') },
     { key:'personnalisation-partage', label:'Personnalisation et partage', panel:'labPersonalisationPartage', load:()=>import('./personalisation-partage/workshop.js?v=3') },
-    { key:'profil-parcours', label:'Profil, Objectifs et Parcours', panel:'labParcoursProfil', load:()=>import('./suivi-ux-cali.js?v=3') },
-    { key:'callisthenie', label:'Callisthénie & Street Workout', panel:'labCallisthenie', load:()=>import('./suivi-ux-cali.js?v=3') },
+    { key:'profil-parcours', label:'Profil, Objectifs et Parcours', panel:'labParcoursProfil', load:()=>import('./suivi-ux-cali.js?v=4') },
+    { key:'premium', label:'OneStride Premium', panel:'labPremium', load:()=>import('./suivi-ux-cali.js?v=4') },
+    { key:'callisthenie', label:'Callisthénie & Street Workout', panel:'labCallisthenie', load:()=>import('./suivi-ux-cali.js?v=4') },
     { key:'images', label:'Images d’exercices', panel:'labExerciseImages', load:loadExerciseImages },
     { key:'nouveaux-exercices', label:'Nouveaux exercices à vérifier', panel:'labFutureExercises', load:loadExerciseImages, future:true },
     { key:'silhouettes', label:'Silhouettes', panel:'labSilhouettes', load:loadSilhouettes },
@@ -146,7 +147,18 @@
     focus.append(focusHead,gauges);
     const navSection=el('section','lab-dash-section lab-dash-other');navSection.append(el('h3','','Autres ateliers'));
     const other=el('div','lab-dash-directory');navSection.append(other);
-    panel.replaceChildren(top,focus,navSection);
+    const overview=el('section','lab-dash-section');
+    overview.append(el('h3','','Avancement des ateliers'));
+    for(const key of ['profil-parcours','premium']){
+      const item=modules.find(m=>m.key===key);
+      const link=button('',()=>activate(key,null,true),'lab-dash-secondary');
+      link.style.cssText='display:block;width:100%;height:auto;white-space:normal;text-align:left;padding:12px;margin:6px 0';
+      link.append(el('span','',item.label+' ›'),el('br'));
+      overview.append(link);
+      item.load().then(file=>file.meter(link,key==='profil-parcours')).catch(()=>link.append('Suivi indisponible'));
+    }
+    overview.append(el('small','','Jalons documentés à la dernière revue · ouvrir pour le détail'));
+    panel.replaceChildren(top,overview,focus,navSection);
 
     function entry(key,title,status,toOpen){
       const section=foldable(key,'lab-dash-entry',false);
@@ -161,7 +173,7 @@
     const rosterContent=el('div','lab-dash-content lab-dash-roster');
     const zoneContent=el('div','lab-dash-content','Chargement des silhouettes…');
     const archived={};
-    for(const item of modules.filter(m=>m.key!=='accueil'&&m.key!==dashboardFocus)){
+    for(const item of modules.filter(m=>m.key!=='accueil'&&m.key!==dashboardFocus&&!['premium','profil-parcours'].includes(m.key))){
       const content=item.key==='images'?imgContent:item.key==='silhouettes'?zoneContent:null;
       const view=entry(item.key,item.label,workshopStates[item.key]||'À vérifier',()=>activate(item.key,item.key==='images'?{next:true}:null,true));
       if(content)view.section.append(content);

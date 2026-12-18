@@ -319,7 +319,42 @@ const calisthenieChapters = [
     "Un utilisateur souhaitant apprendre une figure de callisthénie doit pouvoir renseigner ses objectifs, son niveau et son matériel, obtenir un programme cohérent, être guidé pendant chaque exercice et constater sa progression au fil des séances.\n\nUn utilisateur pratiquant uniquement la musculation doit continuer à bénéficier de OneStride sans complexité supplémentaire ni modification involontaire de son expérience."
   ]
 ];
+// À chaque revue, mettre à jour le niveau et la preuve du lot concerné.
+// 1 = aperçu vérifié, 2 = assemblage testé, 3 = recette Démo réussie, 4 = accord de Ben.
+const uxReview = {'UX-01':1,'UX-03':2,'UX-04':2,'UX-05':1,'UX-06':1,'UX-07':2,'UX-08':1,'UX-10':1};
+const premiumReview = {};
+const premium = [
+ ['Accueil et navigation','Reproduire la dernière maquette. Avant le démarrage, afficher le temps disponible, la durée estimée et « C’est parti ». Après démarrage, « Reprendre ma séance » en pleine largeur. « Annuler le démarrage » sur une ligne si autorisé, sinon progression, temps restant et « Voir ma séance ». Reprise au point enregistré. Vérifier la feuille de route, le détail de séance, Objectifs et Lieu. Version et actualisation accessibles dans le menu Démo.'],
+ ['Cardio','Rang, temps restant, illustration, silhouettes sans fond et grand chrono circulaire. Afficher la cible, autoriser le dépassement et enregistrer le temps réel. Ressenti direct, conseil dépliable et alertes de sécurité conservées.'],
+ ['Musculation','Conserver Guide, Réglages, zoom, carrousel à petits points, charge mémorisée, saisie directe et touches + et −. Distinguer série, cible et répétitions réalisées. Garder Occupé, Indisponible et Passer visibles en cardio et musculation.'],
+ ['Récupération','Grand chrono et deux vignettes lisibles. « À la reprise » affiche la série immédiate. « Prochain exercice » permet de repérer la machine suivante, de zoomer et de signaler son occupation. Décaler les aperçus entre exercices. Masquer le second si la liste est épuisée. Corriger la série précédente sans doublon ni redémarrage du chrono. Préserver les ajouts, la vue séance, la reprise, les options et la fin.'],
+ ['Objectif atteint','Personnage de fin de séance adapté au profil. Afficher durée, exercices et séries réellement effectués. Adapter le message aux séances partielles. Ajouter une série ouvre les exercices de la séance. Ajouter un exercice ouvre les suggestions et le catalogue. Terminer mène au bilan.'],
+ ['Suggestions du Coach','Propositions pour cette séance avec image, nom et muscle. Espacement constant à partir du haut. Préserver les avertissements. Le bouton compte les exercices sélectionnés et reste inactif à vide.'],
+ ['Catalogue','Recherche par nom et groupes musculaires illustrés par les silhouettes aux couleurs du profil. Donner accès à tous les exercices compatibles, même hors suggestions du Coach.'],
+ ['Sélection multiple','Vignette, nom, matériel, coche. Conserver les choix entre groupes et onglets. Deux choix puis un troisième dans Dos donnent trois ajouts dans cette séance uniquement. Garder deux résultats groupés en haut. Sur liste longue, seuls les résultats défilent, bouton visible.'],
+ ['Options','Panneau bas sur la séance. Distinguer recommencer un exercice et recommencer la séance entière. Confirmer le périmètre avant remise à zéro. Fermer sans modification.'],
+ ['Bilan','Difficulté, fatigue et plaisir en sélection directe. Commentaire facultatif. Conserver les choix existants et la poursuite en cas de séance partielle. Vérifier qu’un double appui ne crée qu’une entrée dans le Journal.']
+];
+const stages=['À documenter','Aperçu vérifié','Assemblage testé','Recette Démo réussie','Validé par Ben'];
+function score(ux,i){
+  const key=ux?lots[i].id.split(' ')[0]:'PRE-'+String(i+1).padStart(2,'0');
+  return ux?(uxReview[key]||0):(premiumReview[key]?.level||0);
+}
+export function meter(host,ux){
+  const data=ux?lots:premium, max=data.length*4;
+  const n=data.reduce((sum,_,i)=>sum+score(ux,i),0);
+  const title=ux?'Profil, Objectifs et Parcours':'OneStride Premium';
+  const label=document.createElement('strong');
+  label.textContent=(100*n/max).toLocaleString('fr-FR',{maximumFractionDigits:1})+' % · '+n+' / '+max+' jalons';
+  const bar=document.createElement('progress');bar.max=max;bar.value=n;
+  bar.setAttribute('aria-label',title);
+  bar.style.cssText='display:block;width:100%;height:13px;accent-color:#66dcb2;margin:6px 0';
+  host.append(label,bar);
+}
+const refs=["https://chatgpt.com/library?file_id=libfile_24270cedad84819193865cddeda8aca0&account_id=personal","https://chatgpt.com/library?file_id=libfile_2bc56c37ce5c8191a030fcc46b917e32&account_id=personal","https://chatgpt.com/library?file_id=libfile_f932cb0941dc8191b309ae7cc9dd4e54&account_id=personal","https://chatgpt.com/library?file_id=libfile_8199c0ce97f48191952403349be2bd27&account_id=personal","https://chatgpt.com/library?file_id=libfile_c4697b72a6008191b2d08be6fd7025e0&account_id=personal","https://chatgpt.com/library?file_id=libfile_4dd243d3ff6c8191aba7ea387d897635&account_id=personal","https://chatgpt.com/library?file_id=libfile_ef7cc887592c8191b95a7752a5fe81b0&account_id=personal"];
+
 export function mount(panel) {
+  const isPremium=panel.id==='labPremium';
   const ux = panel.id === 'labParcoursProfil';
   const root = document.createElement('article');
   root.className = 'os-spec';
@@ -345,8 +380,33 @@ export function mount(panel) {
     .os-spec .status p{margin:4px 0}
   `);
   add(root,'div','SUIVI DU PROJET  ·  18 DÉC. 2026','kicker');
-  add(root,'h2',ux?'Inscription, Profil, Objectifs et Parcours':'Callisthénie & Street Workout');
+  add(root,'h2',isPremium?'OneStride Premium':ux?'Inscription, Profil, Objectifs et Parcours':'Callisthénie & Street Workout');
   const box=add(root,'div','','status');
+  if(ux||isPremium){
+    meter(box,ux);
+    add(box,'small','4 jalons par lot · aperçu vérifié, assemblage testé, recette Démo réussie, validation de Ben. Suivi mis à jour à chaque revue, hors publication officielle.');
+  }
+  if(isPremium){
+    add(root,'strong','Cahier des charges 1.0 · 10 écrans · Démo uniquement');
+    add(root,'p','José coordonne la paire 5 et 6 après Profil, Objectifs et Parcours. Comparer d’abord l’accueil, puis chaque écran côte à côte avec sa référence. Les dernières maquettes Accueil et Récupération remplacent les versions de la planche générale.');
+    add(root,'h3','Références · accès au compte requis');
+    ['Cahier illustré PDF','Pack de cinq icônes SVG','Accueil et navigation','Cardio et musculation','Récupération à double aperçu','Fin de séance et bilan','Catalogue et options'].forEach((name,i)=>{
+      const a=add(root,'a',name+' ↗');a.href=refs[i];a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:#9beaca;padding:8px 0';
+    });
+    add(root,'h3','Navigation commune · Codex 5');
+    add(root,'p','Accueil · maison. Parcours · chemin. Stats · trois barres. Journal · carnet à spirale. Santé · cœur et pulsation. Cinq colonnes, SVG de 24 px, cibles tactiles de 44 px minimum. Libellés sur une ligne, onglet actif en couleur du profil, texte renforcé et trait court au-dessus. Respecter la zone sûre.');
+    premium.forEach(([title,body],i)=>{
+      const id='PRE-'+String(i+1).padStart(2,'0');
+      const row=add(root,'details','');
+      const s=add(row,'summary',id+' · '+title);
+      add(s,'small','Codex '+(i<4?'5':'6')+' · '+(score(false,i)?stages[score(false,i)]:'À réaliser'));
+      add(row,'p',body);
+      if(premiumReview[id]?.proof)add(row,'small',premiumReview[id].proof);
+    });
+    add(root,'h3','Recette avant livraison');
+    add(root,'p','Même ordre, cadrage, proportions, contrastes et espacements que les références. Tester les sept énergies, les noms longs, iPhone et Android en portrait et paysage. Aucun défilement de page en séance, aucun texte coupé ni bouton masqué. Conserver les données, le Coach et les règles existantes. Signaler les écarts et illustrations manquantes à Ben. Officielle inchangée sans son accord.');
+    panel.replaceChildren(root);return {};
+  }
   if(ux){
     add(box,'strong',lots.length+' lots · '+lots.reduce((n,x)=>n+x.chapters.length,0)+' chapitres');
     add(box,'p','Lots validés sur preuves : '+lots.filter(l=>l.validated).length+' sur '+lots.length);
@@ -372,7 +432,7 @@ export function mount(panel) {
       const row=add(list,'details','');row.open=!!q;
       const summary=add(row,'summary',l.id);
       if(!ux){add(row,'p',l.text);continue;}
-      add(summary,'small',l.state+' · '+chapters.length+' chap.'); 
+      add(summary,'small',score(true,lots.indexOf(l))+'/4 · '+l.state+' · '+chapters.length+' chap.'); 
       add(row,'p','Prochain contrôle — '+l.proof);
       add(row,'small','Démo · '+(l.demo||'Livraison non confirmée')+' / Officielle · '+(l.official||'Livraison non confirmée'));
       for(const [title,body] of chapters){
