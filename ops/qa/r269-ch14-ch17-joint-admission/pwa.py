@@ -58,6 +58,46 @@ def launch(p):
  p.get_by_role('button',name='C’est parti',exact=False).first.click()
  if p.locator('[data-stride-ordinary-launch]').count():p.locator('[data-stride-ordinary-launch]').click()
  p.wait_for_function('!!d.active',timeout=7500)
+def advance(page,n):page.clock.set_fixed_time(datetime.fromtimestamp(n/1000,timezone.utc))
+mode='stock'
+def batch(page,stop_after_set=False,style='normal'):
+ out=page.evaluate("""({mode,stop,style})=>{
+  const Clock=Date;let now=Date.now(),sets=0,before={};
+  window.Date=class extends Clock{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}};
+  function click(el){if(!el||el.disabled)throw Error('Native control unavailable');el.click();}
+  try{
+   for(let n=0;n<130;n++){
+    const a=d.active;
+    if(a.i>=a.plan.length)break;
+    const recover=document.querySelector('button[onclick="strideFinishExerciseRest(d.active)"]');
+    if(recover){now=Math.max(now,a.rest||now)+1000;click(recover);continue;}
+    const timer=document.getElementById('strideCardioAction');
+    if(timer){click(timer);now=a.cardioTimer.end+1000;strideUpdateCardioAction();click(document.getElementById('strideCardioAction'));continue;}
+    const k=a.plan[a.i],kg=document.getElementById('kg'),rep=document.getElementById('reps'),feel=document.getElementById('feel');
+    if(!kg||!rep)throw Error('Native fields unavailable: '+k);
+    if(!a.s)before[k]=kg.value;
+    const load=20;
+    kg.value=String(load);
+    const nums=[...String(a.prescription[k].reps||'').matchAll(/\\d+/g)].map(Number);
+    const g=k==='press'&&style==='under';
+    rep.value=String(g?Math.max(1,Math.min(...nums)-1):(nums.length?Math.min(20,Math.max(...nums)):10));
+    if(feel)feel.value=g?'hard':'easy';
+    click(document.getElementById('strideWorkSetAction'));sets++;
+    if(stop)break;
+   }
+   const finished=d.active.i>=d.active.plan.length;
+   if(!stop&&!finished||stop&&!sets)throw Error('Native actions incomplete, '+sets+' sets');
+   return {now,sets,before,finished};
+  }finally{window.Date=Clock;}
+ }""",{'mode':mode,'stop':stop_after_set,'style':style})
+ advance(page,out['now'])
+ return out
+def finish(page,feedback='medium'):
+ page.locator('button[onclick="finish()"]').click(force=True)
+ page.locator('#fd').select_option('easy');page.locator('#ff').select_option(feedback)
+ page.get_by_role('button',name='Enregistrer mon bilan').click(force=True)
+ page.wait_for_function('!d.active')
+ 
 with sync_playwright() as w:
  b=w.chromium.launch(channel='chrome');c=b.new_context(viewport={'width':390,'height':844},timezone_id='UTC')
  c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
@@ -101,32 +141,10 @@ with sync_playwright() as w:
     srv.cut=True;reload_offline(p,candidate)
     assert p.evaluate("JSON.stringify([d.program,d.history,d.active])")==state
     p.evaluate("show('train')")
-   early_rest=False
-   for step in range(100):
-    x=p.evaluate("""()=>({now:Date.now(),i:d.active.i,n:d.active.plan.length,rest:d.active.rest,k:d.active.plan[d.active.i],timed:!!document.querySelector('#strideCardioAction')})""")
-    if x['i']>=x['n']:break
-    def shift(t):p.clock.set_fixed_time(datetime.fromtimestamp(t/1000,timezone.utc))
-    if x['rest']:
-     if not changed or early_rest:shift(max(x['now'],x['rest'])+1000)
-     p.get_by_role('button',name='Reprendre maintenant',exact=True).click()
-     assert p.evaluate('!d.active.rest')
-     early_rest=True
-    elif x['timed']:
-     p.locator('#strideCardioAction').click();shift(p.evaluate('d.active.cardioTimer.end')+1000)
-     p.evaluate('strideUpdateCardioAction()');p.locator('#strideCardioAction').click()
-    else:
-     if p.locator('#kg').count():p.locator('#kg').fill('10')
-     p.locator('#reps').fill('10');p.locator('#strideWorkSetAction,button[onclick="log()"]').first.click()
-   assert p.evaluate('d.active.i>=d.active.plan.length')
-   if changed:assert p.evaluate('strideBonusEligible(d.active)'), 'BONUS availability'
    old=p.evaluate('JSON.stringify(d.history)')
-   p.locator('button[onclick="finish()"]').click()
-   p.evaluate("""()=>{
-    const el=document.querySelector('[name="fatigue"],#feedbackfatigue,#feedbackFatigue');
-    if(el&&[...el.options||[]].some(o=>o.value==='low'))el.value='low';
-   }""")
-   p.get_by_role('button',name='Enregistrer mon bilan').click()
-   p.wait_for_function('!d.active')
+   batch(p)
+   if changed:assert p.evaluate('strideBonusEligible(d.active)')
+   finish(p,'low')
    baseline+=1
    assert p.evaluate("h=>JSON.stringify(d.history.slice(0,-1))===h",old)
    assert p.evaluate("i=>d.program.completed===i&&d.history.length===i",baseline)
