@@ -175,8 +175,8 @@ const lots = [
   },
   {
     "id": "UX-10 · Recette et livraison",
-    "state": "Aperçu iPhone privé remis ; validation mobile en attente",
-    "proof": "Quatre parcours de référence puis quatre contre-tests d’aperçu, données intactes. Correctif testé dans le miroir local : 9/9 ressources disponibles hors ligne. Aperçu GitHub privé remis pour essai Safari, sur données fictives. Accès HTTPS authentifié vérifié et chargement refusé sans session. Les déplacements ne sont pas sauvegardés ; compte réel et synchronisation absents. Aucune validation iPhone ni publication Démo à ce stade.",
+    "state": "Aperçu révisé assemblé ; validation mobile en attente",
+    "proof": "Quatre parcours de référence puis quatre contre-tests d’aperçu, données intactes. Correctif testé dans le miroir local : 9/9 ressources disponibles hors ligne. Premier aperçu essayé sur Safari iPhone : pas-à-pas accepté, visuels refusés. Nouvelle copie assemblée, non publiée : validation d’un programme fictif puis accès à Parcours testés dans Chromium (320 × 568, 390 × 844 et 844 × 390). Les déplacements ne sont pas sauvegardés ; compte réel et synchronisation absents. Revue indépendante et essai iPhone du nouvel assemblage en attente.",
     "chapters": [
       [
         "24. Recette de bout en bout",
@@ -388,7 +388,7 @@ export function mount(panel) {
   }
   if(isPremium){
     add(root,'strong','Cahier des charges 1.0 · 10 maquettes et leurs sous-écrans · Démo uniquement');
-    add(root,'p','José coordonne la paire 5 et 6 après Profil, Objectifs et Parcours. Comparer d’abord l’accueil, puis chaque écran côte à côte avec sa référence. Les dernières maquettes Accueil et Récupération remplacent les versions de la planche générale. Inventaire de code réalisé par Codex 5 et 6 ; développement en pause pendant l’essai iPhone de la refonte.');
+    add(root,'p','José coordonne la paire 5 et 6 après Profil, Objectifs et Parcours. Comparer d’abord l’accueil, puis chaque écran côte à côte avec sa référence. Les dernières maquettes Accueil et Récupération remplacent les versions de la planche générale. Inventaire de code réalisé par Codex 5 et 6 ; Codex 5 et 6 ont démarré les nouveaux lots ci-dessous sur des copies isolées de la Démo fonctionnelle. Les dix lots historiques restent suivis séparément.');
     add(root,'h3','Références · accès au compte requis');
     ['Cahier illustré PDF','Pack de cinq icônes SVG','Accueil et navigation','Cardio et musculation','Récupération à double aperçu','Fin de séance et bilan','Catalogue et options'].forEach((name,i)=>{
       const a=add(root,'a',name+' ↗');a.href=refs[i];a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:#9beaca;padding:8px 0';
@@ -405,6 +405,11 @@ export function mount(panel) {
     });
     add(root,'h3','Même style jusqu’au dernier choix');
     add(root,'p','Les dix maquettes ne limitent pas le périmètre. Suivre chaque bouton et option, même sur plusieurs niveaux : menus, panneaux, choix, filtres, confirmations, annulations, états vides et erreurs. Réutiliser les composants communs et vérifier le rendu, l’action puis le retour. Conserver les protections et le comportement de la version actuelle.');
+    add(root,'h3','OneStride 2.0 · Stats et Journal');
+    add(root,'p','Nouvelle Démo prévue sur un lien distinct. Refaire le visuel, les menus et les retours à partir de la Démo fonctionnelle, sans changer les données, le moteur ou ses calculs. La Démo actuelle et l’Officielle restent inchangées.');
+    add(root,'p','SJ-01 Stats et SJ-02 Mensurations · Codex 5 en cours. Conserver les courbes, les unités et toutes les mesures disponibles, avec leur historique.');
+    add(root,'p','SJ-03 Journal et SJ-04 Illustrations · Codex 6 en cours. Onglets Séances et Programmes, détails et retour avec filtres conservés. Le correctif technique du Journal reste en pause.');
+    add(root,'p','Aucun lot SJ publié ni validé. La jauge historique PRE ne compte pas les nouveaux lots SJ. Avant une mise à jour de l’Officielle, vérifier la conservation des données et la connexion Google ou e-mail, sans réinstallation.');
     add(root,'h3','Recette avant livraison');
     add(root,'p','Même ordre, cadrage, proportions, contrastes et espacements que les références. Tester les sept énergies, les noms longs, iPhone et Android en portrait et paysage. Aucun défilement de page en séance, aucun texte coupé ni bouton masqué. Conserver les données, le Coach et les règles existantes. Signaler les écarts et illustrations manquantes à Ben. Officielle inchangée sans son accord.');
     panel.replaceChildren(root);return {};
