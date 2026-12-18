@@ -1,0 +1,16 @@
+{"browser":"156.0.8078.79","base":"be390d5e9b5de5eb9afde8d5d1847ebf3c4be8bf","worker":"29d5de5a8b2f5711bd51415e40c62ee547c0e7be099c34b031d7c9045fc82b51","html":"c1847c59ceb805a35c49cf486daa70fa891bac6507084a435b7c99bb5828f0a8"}
+{"testName":"recovery-advisory","out":"141 REC-001 checks, 5 wiring checks"}
+{"testName":"reset-options","out":"45 reset option checks passed"}
+{"testName":"end-bonus-advisory","out":"BONUS-001: five selectable variants, exact category, repeated additions, material, programme fallback and safety OK"}
+{"testName":"extra-series","out":"Coach série supplémentaire : 6 dossiers santé sans modification, durée des deux côtés et prescription d’origine préservée."}
+{"name":"recovery-session-actions","baseline":"missing strideRestInsertSlots","adapted":0,"out":"Coach recovery session actions: 34 assertions passed with fictional active sessions.","error":""}
+{"name":"rest-complements","baseline":"missing strideRestInsertSlots","adapted":0,"out":"UI checked separately in Chromium","error":""}
+{"offlineShell":[10,true,false,false]}
+{"sameDocument_controllerChange_reader_online":[true,true,"undefined",false]}
+{"visible":"Activation refusée · HOLD","reason":"Version 10 · HOLD · WRITER_UNFENCED · activation refusée"}
+{"afterOldWrite":"Version 10 · HOLD · SOURCE_CHANGED · activation refusée"}
+{"offlineShell":[11,true,false,false]}
+{"rollback":"review-only 11","abort":"atomic","legacy":["b0f3e9f17e94540dd5c4bb539f0e0430d3df7cfcc7b88302a5f9026cc4f90398","6f69debbd40bdd692284fd8e8075f5a3022241c4789373914a39469ad59ce07c","6a621fed8437ad2130f81b5dc1892acd32d28dc621d01e84645cf29b8f3604e6","e484c3baaad557406107a4d99f274cefec1837dfd07ec6d5b08a031ab0b490e0"],"preserved":["b0f3e9f17e94540dd5c4bb539f0e0430d3df7cfcc7b88302a5f9026cc4f90398","b0f3e9f17e94540dd5c4bb539f0e0430d3df7cfcc7b88302a5f9026cc4f90398","6f69debbd40bdd692284fd8e8075f5a3022241c4789373914a39469ad59ce07c","6f69debbd40bdd692284fd8e8075f5a3022241c4789373914a39469ad59ce07c","6a621fed8437ad2130f81b5dc1892acd32d28dc621d01e84645cf29b8f3604e6"],"backup":"d65009c50058450238eb8467f614df712be20288d2df22c89c672ec6fa997dd9","plan":["dbrow","dbpress","dblateral"],"kg":8,"movedFrom":2,"afterIndex":0,"oldLost":["parallel-test","parallel-neighbor"],"restoredAutomatically":false,"activation":false}
+{"inter":false,"preview":true,"unavailable":"Les mouvements adaptés sont déjà prévus ou écartés.","choices":["cablefly","cableflyhigh","cableflylow","barbench","cablepress"],"plan":["dbpress","cablefly","dbrow"],"kg":[8],"timer":true,"duplicate":false,"errors":[]}
+{"inter":true,"preview":true,"unavailable":"Les mouvements adaptés sont déjà prévus ou écartés.","choices":["cablefly","cableflyhigh","cableflylow","barbench","cablepress"],"plan":["dbpress","cablefly","dbrow"],"kg":[8,9,10],"timer":true,"duplicate":false,"errors":[]}
+{"suite":"all","complete":true,"admission":"HOLD"}

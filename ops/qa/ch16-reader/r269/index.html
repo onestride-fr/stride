@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CH16 · examen local</title>
+<style>body{font:16px system-ui;margin:1em}button{padding:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:30vh;overflow:auto}</style>
+<h1>Activation refusée · HOLD</h1>
+<p>Un ancien onglet peut encore écrire. Les copies sont en lecture seule. Aucune séance ne sera remplacée.</p>
+<div id="status" role="alert"></div>
+<button id="import">Préparer une copie historique</button>
+<label>Examiner une sauvegarde QA <input id="file" type="file"></label>
+<button id="confirm" disabled>Vérifier la transition</button>
+<button id="read">Relire les espaces</button>
+<h2>Source historique actuelle</h2><pre id="legacy"></pre>
+<h2>Copies isolées et demandes interrompues</h2><div id="copies"></div>
+<script>const BUILD=__BUILD__</script><script src="./review.js?v=__BUILD__"></script></html>
