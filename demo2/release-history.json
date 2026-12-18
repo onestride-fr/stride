@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.217",
+  "currentVersion": "1.0.218",
   "entries": [
+    {
+      "version": "1.0.218",
+      "displayVersion": "1.0.218",
+      "summary": [
+        "Même avancement du programme dans Accueil et Parcours, sans modifier le Journal."
+      ]
+    },
     {
       "version": "1.0.217",
       "displayVersion": "1.0.217",
