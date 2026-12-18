@@ -1,0 +1,9 @@
+# Coach Salle r269 — repère entre cycles après une séance hors programme
+
+Candidat QA pour le chapitre 17. Le conseil de reprise dans le Guide n'utilise plus un repère de l'ancien cycle si le même mouvement a depuis été réalisé dans une autre séance, ou si un signal d'interruption pour douleur a été enregistré pour ce mouvement. Une séance annexe ne devient pas pour autant une séance du programme. Une autre zone, une simple planification ou un exercice sauté sans travail n'annulent pas le repère. Même règle si le mouvement a été réalisé sur un autre poste : ne pas déduire une charge transférable. Un enregistrement daté dans le futur n'est pas une preuve d'effort actuel.
+
+Le changement appartient uniquement au producteur du conseil, dans ce dossier. Le lecteur de séance, le calcul du programme, la charge préremplie, les sauvegardes et le Journal ne sont pas modifiés. Ce n'est pas un blocage de séance ni une recommandation de traitement.
+
+- `node contracts.cjs` : compare les fonctions avant/après sur dix contrats isolés (dont partage, douleur, séance ignorée, autre mouvement et date future).
+- `bash build.sh /chemin/de/stride /chemin/vers/build-nouveau` : reconstruit comme le lot 1654aa85 à partir de la Démo r269 exacte ; réexécute cinq suites sur chacun des trois builds. `native.cjs` vérifie le Guide et le renouvellement du programme en Chromium, puis le service worker et la clôture, vue et données de la variante avec le conseil comparées à la variante CH14/15 sans lui. Les séries et clôtures des programmes viennent des commandes de l'application ; la séance annexe est une donnée fictive injectée, pas un test de création d'une séance partagée ou ponctuelle.
+- Ce dossier ne prouve ni synchronisation, ni restauration à deux versions qui écrivent, ni fonctionnement sur téléphone réel. Le produit reste inchangé. Revue indépendante nécessaire avant intégration.

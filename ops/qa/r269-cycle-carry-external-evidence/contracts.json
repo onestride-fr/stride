@@ -1,0 +1,55 @@
+{
+  "contractCount": 10,
+  "cases": [
+    {
+      "caseName": "old cycle only",
+      "old": 25,
+      "candidate": 25
+    },
+    {
+      "caseName": "recent supplemental exercise",
+      "old": 25,
+      "candidate": null
+    },
+    {
+      "caseName": "recent shared exercise",
+      "old": 25,
+      "candidate": null
+    },
+    {
+      "caseName": "same movement on older extra session",
+      "old": 25,
+      "candidate": 25
+    },
+    {
+      "caseName": "recent unrelated exercise",
+      "old": 25,
+      "candidate": 25
+    },
+    {
+      "caseName": "recent declared but no completed effort",
+      "old": 25,
+      "candidate": 25
+    },
+    {
+      "caseName": "recent planned and skipped",
+      "old": 25,
+      "candidate": 25
+    },
+    {
+      "caseName": "recent interrupted by pain",
+      "old": 25,
+      "candidate": null
+    },
+    {
+      "caseName": "future imported record",
+      "old": 25,
+      "candidate": 25
+    },
+    {
+      "caseName": "same practice with ambiguous timestamp",
+      "old": 25,
+      "candidate": 25
+    }
+  ]
+}
