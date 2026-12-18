@@ -43,6 +43,12 @@ jobs:
           ref="$(git -C source rev-parse HEAD)"
           mkdir site
           git -C source archive --format=tar HEAD index.html STRIDE_Transformations.html demo2 animation-lab | tar -xf - -C site
+          # Publish the opt-in fictitious profile only if its separate source exists.
+          if git -C source cat-file -e HEAD:profil-essai/index.html 2>/dev/null; then
+            git -C source archive --format=tar HEAD profil-essai | tar -xf - -C site
+            test -f site/profil-essai/assets/entry.txt
+            test ! -e site/profil-essai/assets/index.html
+          fi
           rm -rf site/demo2/tests
           python3 source/ops/build-stride-demo-catalogue.py site/demo2
           python3 source/ops/build-stride-lab-cards.py site/demo2 site/animation-lab

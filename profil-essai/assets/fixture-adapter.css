@@ -1,0 +1,25 @@
+#app .os-par [data-par-day]:has(.qa-double-stack){grid-template-columns:37px minmax(0,1fr)!important;align-items:center;}
+#app .os-par [data-stride-journey-week-rows]:has(.qa-double-stack[data-count="2"]){grid-template-columns:minmax(0,1fr)!important;}
+#app .os-par .qa-double-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-width:0;}
+#app .os-par .qa-double-stack[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));}
+#app .os-par .qa-double-card{display:flex;align-items:stretch;min-width:0;}
+#app .os-par .qa-double-card .os-par-row{flex:1;min-width:0;width:100%;min-height:44px;}
+#app .os-par .qa-double-card .os-par-row span{min-width:0;}
+#app .os-par .qa-double-card .os-par-row :is(b, small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#app .os-par .qa-double-stack[data-count="2"] .os-par-row{grid-template-columns:minmax(0,1fr);padding-inline:4px!important;gap:0;}
+#app .os-par .qa-double-stack[data-count="2"] .os-par-row :is(i,.os-par-chevron){display:none;}
+#app .os-par button.qa-double-handle{min-height:44px!important;width:44px;min-width:44px;flex:0 0 44px;background:transparent!important;color:inherit!important;box-shadow:none!important;border:0!important;padding:0!important;touch-action:none!important;}
+#app .os-par .qa-double-status:empty{display:none;}
+#app .os-par .qa-double-status{position:fixed;inset:auto 10px 68px;margin:auto!important;max-width:28rem;z-index:20;background:#18312a;color:white;padding:8px;font-size:13px;border-radius:8px;pointer-events:none;}
+#app dialog.qa-double-overview{
+ position:fixed!important; inset:0!important; box-sizing:border-box!important; max-width:none!important;
+ max-height:none!important;margin:0!important;width:100dvw!important;height:100dvh!important;
+ padding:0 6px!important; border:0!important; border-radius:0!important;overflow:auto!important;
+}
+#app dialog.qa-double-overview>header{
+ display:flex;align-items:center;justify-content:space-between;gap:4px;box-sizing:border-box;min-height:44px;
+}
+#app dialog.qa-double-overview>header button{min-width:44px;min-height:44px;padding:0 3px!important;}
+#app dialog.qa-double-overview>.os-par-week{min-width:0;margin:0!important;padding:0!important;}
+#app dialog.qa-double-overview [data-stride-journey-week-rows]{display:grid;grid-template-columns:1fr!important;gap:1px!important;}
+#app dialog.qa-double-overview .qa-double-card>button.os-par-row{min-height:44px!important;}

@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OneStride · Profil d’essai</title><style>
+html,body{height:100%;margin:0;background:#17141c;color:#fff;font:1rem system-ui}main:not([hidden]){display:grid;place-content:center;height:100%;text-align:center;padding:1rem;box-sizing:border-box}button{background:#d6b3f5;border:0;border-radius:12px;padding:1em;font:inherit;color:#29143a}iframe{display:block;width:100%;height:100dvh;border:0}
+</style></head><body><main><h1>Profil d’essai</h1><p>Essaye Parcours avec un programme fictif. Rien ne sera enregistré sur ton compte.</p><p>Fermer ou recharger cet écran réinitialise l’essai.</p><button id="begin">Ouvrir Parcours</button><button id="density">Voir les 14 cartes (aperçu visuel)</button><p id="access-error" role="status"></p></main><script>
+async function openPreview(dense){
+ const error=document.getElementById('access-error');
+ try{
+  const required=['../demo2/stride-session-ui.js','../demo2/stride-muscle-zone-display.js','../demo2/stride-home-card.css','./assets/preview-lock.js','./assets/preview-seed.js'];
+  if(dense)required.push('./assets/fixture-contract.js','./assets/fixture-adapter.js','./assets/fixture-adapter.css');
+  const preflight=await Promise.all(required.map(async path=>{
+   const u=new URL(path,location.href);
+   const asset=await fetch(u,{method:'HEAD',credentials:'omit',redirect:'error'});
+   const type=asset.headers.get('Content-Type')||'';
+   return asset.ok&&(u.pathname.endsWith('.css')?type.startsWith('text/css'):/javascript|ecmascript/.test(type));
+  }));
+  if(preflight.some(x=>!x))throw new Error('Ressource indisponible.');
+  const response=await fetch('./assets/entry.txt',{credentials:'omit',redirect:'error'});
+  if(!response.ok||!response.headers.get('Content-Type')?.startsWith('text/plain'))throw new Error('Données d’essai indisponibles.');
+  const content=await response.text();
+  const app=document.createElement('iframe');app.title='OneStride Parcours — profil fictif';app.setAttribute('sandbox','allow-scripts allow-forms');app.referrerPolicy='no-referrer';
+  app.srcdoc=content.replace('<head>', '<head><meta name="stride-preview-dense" content="'+(dense?'yes':'no')+'">');
+  document.querySelector('main').hidden=true;document.body.append(app);
+ }catch(e){error.textContent='Impossible d’ouvrir le profil d’essai.';}
+}
+document.getElementById('begin').onclick=()=>openPreview(false);
+document.getElementById('density').onclick=()=>openPreview(true);
+</script></body></html>
