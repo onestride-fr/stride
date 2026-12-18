@@ -653,6 +653,12 @@ body.training #app:has(> :is(.routework:not(.stride-video-work),.routepause.stri
 }
 </style>
 <style id="stride-r267-roadmap-details">
+#strideProgramRoadmap[open] .os-rm-footer{min-width:0}
+#strideProgramRoadmap[open] .os-rm-main.os-rm-fit-scroll{overflow:auto;overscroll-behavior:contain}
+#strideProgramRoadmap[open] .os-rm-main.os-rm-fit-scroll:not(.os-rm-detail-mode){grid-template-rows:auto auto}
+#strideProgramRoadmap[open] .os-rm-main.os-rm-fit-phases .os-rm-cycle li{display:flex;flex-wrap:wrap;column-gap:7px;align-items:baseline;padding-block:2px}
+#strideProgramRoadmap[open] .os-rm-main.os-rm-fit-summary .os-rm-cycle{display:none}
+
 #strideProgramRoadmap[open] .os-rm-dots{display:flex;min-width:0;justify-content:center}
 #strideProgramRoadmap[open] .os-rm-dots button{width:44px;min-width:44px;padding:0;background:none!important;box-shadow:none!important;border:0!important;display:grid;place-items:center}
 #strideProgramRoadmap[open] .os-rm-dots button:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45}
@@ -944,24 +950,15 @@ dialog.os-session-sheet[data-os-dense] [data-stride-route-list] .os-sheet-exerci
  dialog.os-session-sheet .os-sheet-notes summary{padding-block:2px}
 }
 </style><style id="os-par-placement-css">
-.os-place-open{display:block;margin:4px auto;min-height:44px;background:transparent;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px}
-#osPlacement{width:min(97vw,620px);max-width:620px;max-height:98dvh;padding:8px 10px 11px;box-sizing:border-box}
-#osPlacement::backdrop{background:#0009}
-#osPlacement header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:4px}
-#osPlacement header h2{margin:0;font-size:1rem}
-#osPlacement button{font:inherit;color:inherit;min-height:44px;border:1px solid currentColor;border-radius:8px;background:transparent}
-#osPlacement header button,#osPlacement footer button{font-size:.77rem}
-#osPlacement p{margin:4px 0;font-size:.74rem;line-height:1.2}
-#osPlacement .os-place-note{text-align:center}
-#osPlacement .os-place-day{display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(0,1fr);gap:4px;align-items:center;margin:1px 0}
-#osPlacement .os-place-day button{min-width:0;padding:2px 4px;touch-action:none;line-height:1.13;text-align:left;font-size:.7rem}
-#osPlacement .os-place-day button b,#osPlacement .os-place-day button small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#osPlacement .os-place-day button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px}
-#osPlacement .os-place-day button[aria-disabled=true]{opacity:.64}
-#osPlacement footer{display:flex;align-items:center;justify-content:space-between;gap:4px}
-#osPlacement footer button{padding:0 6px}
-#osPlacement footer p{min-width:0}
-@media (max-height:450px) and (min-width:580px){#osPlacement .os-place-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7px}#osPlacement{padding:4px 8px}#osPlacement header button,#osPlacement footer button{padding-block:0;height:44px}}
+#app .os-inline-note{margin:0;color:inherit;opacity:.76;font-size:12px;line-height:1.2}
+#app .os-inline-slots{display:flex;align-items:stretch;gap:4px;min-width:0}
+#app .os-inline-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 28px;flex:1;min-width:0}
+#app .os-inline-card:not(:has(.os-inline-grip)){grid-template-columns:minmax(0,1fr)}
+#app .os-inline-grip{min-width:0;margin:0;padding:0;min-height:44px;align-items:center;justify-content:center;display:flex;background:transparent;border:0;box-shadow:none;color:inherit;opacity:.72;font-size:19px;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#app .os-inline-grip:active{cursor:grabbing}
+#app .os-ag-day.os-inline-target{outline:2px solid var(--accent,#79bba4);outline-offset:-2px;border-radius:8px}
+#app .os-inline-card.os-inline-moving{opacity:.55}
+@media (orientation:landscape) and (max-height:515px){#app .os-inline-note{grid-column:1/-1}}
 </style>
 </head><body><h1>OneStride Démo</h1><div class="tag">DÉMO · PERFORMANCE</div><main id="app"></main><nav><button data-route="home" onclick="show('home')">⌂<small>Accueil</small></button><button data-route="journey" onclick="show('journey')">➜<small>Parcours</small></button><button data-route="stats" onclick="show('stats')">▥<small>Stats</small></button><button data-route="history" onclick="show('history')">▤<small>Journal</small></button><button data-route="health" onclick="show('health')">♡<small>Santé</small></button></nav><script src="./avatars-validated.js?v=0.42.5"></script><script src="./avatar-amethyste-v1.js"></script><script src="./exercise-mannequins-v7.js"></script><script src="./stride-offline-media.js?v=lab-192290"></script><script src="./stride-gym-reports.js"></script><script>
 (()=>{if(navigator.standalone!==true||!/iPhone/.test(navigator.userAgent))return;
@@ -6565,7 +6562,8 @@ function strideProgramRoadmap(trigger){
   hero='<section class="os-rm-hero"><p class="os-rm-tag">'+esc(format||'Plan d’entraînement')+'</p>'+
    '<h3 data-rm-name>'+esc(name)+'</h3><div class="os-rm-overflow-title" hidden>'+button('Lire l’intitulé complet','data-rm-read-title')+'</div>'+
    '<div class="os-rm-metrics">'+metric(String(weeks),weeks===1?'Semaine':'Semaines')+metric(String(planned),totalLabel)+metric(target?String(target)+' min':'—',ask?'Durée cible / séance':'Durée cible par défaut')+'</div>'+(storedNote?'<p class="os-rm-why"><strong>Note enregistrée par le Coach</strong> '+esc(storedNote)+'</p>'+button('Lire la note du Coach','data-rm-read-why hidden'):'')+
-   '<button type="button" class="os-rm-adjust-row" data-rm-adjust><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5h5m5 0h6M4 12h10m5 0h1M4 19h2m5 0h9M9 3v4m5 3v4M6 17v4"/></svg><span>Ajuster mon programme</span></button></section>';
+   '</section>';
+  const adjust='<button type="button" class="os-rm-adjust-row" data-rm-adjust><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5h5m5 0h6M4 12h10m5 0h1M4 19h2m5 0h9M9 3v4m5 3v4M6 17v4"/></svg><span>Ajuster mon programme</span></button>';
   const breakdown=[...weekly].map(([key,n])=>'<li><span>'+esc(key)+'</span><strong aria-label="'+esc(key+' : '+n)+'">'+n+'</strong></li>');
   const compact=breakdown.length<=3?breakdown:breakdown.slice(0,2).concat('<li><span>Autres séances</span><strong>'+(end-start-[...weekly.values()].slice(0,2).reduce((a,b)=>a+b,0))+'</strong></li>');
   const phaseDisplay=p.trial?'Cycle d’essai':phase.label;
@@ -6573,8 +6571,7 @@ function strideProgramRoadmap(trigger){
   overview='<section class="os-rm-strategy"><div class="os-rm-progress-head"><h3 data-rm-week>Semaine '+current+' sur '+weeks+'</h3><span data-rm-done>'+esc(validationLabel)+'</span></div>'+
      (pastComplete?'<progress aria-label="Séances validées du programme" max="'+Math.max(1,planned)+'" value="'+validated+'"></progress>':'')+'<p class="os-rm-phase">'+esc(phaseDisplay)+'</p>'+
      '<h3 class="os-rm-split-title">Répartition cette semaine</h3>'+(compact.length?'<ul class="os-rm-split">'+compact.join('')+'</ul>':'<p>Aucune séance prévue cette semaine.</p>')+phasePlan+'</section>';
-  footer='<p class="os-rm-state">'+(d.active?'Ajustements après la séance en cours.':'Ajuster le programme : indisponible pour le moment.')+'</p>'+
-    '<div class="os-rm-actions">'+button('Plus de détails','data-rm-details aria-expanded="false"')+action+'</div>';
+  footer='<div class="os-rm-actions">'+button('Plus de détails','data-rm-details aria-expanded="false"')+action+'</div>'+adjust;
  }else{
   hero='<section class="os-rm-hero os-rm-empty"><h3>Ton prochain programme</h3><p>Choisis tes objectifs. Ton Coach te proposera un plan adapté à ton rythme, que tu retrouveras ici.</p></section>';
   overview='';
@@ -6584,7 +6581,7 @@ function strideProgramRoadmap(trigger){
  '#strideProgramRoadmap[open]{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:0;border-radius:0;display:grid;grid-template-columns: minmax(0,620px);grid-template-rows:auto minmax(0,1fr) auto;justify-content:center;gap:12px;overflow:clip;box-shadow:none;font-family:inherit;-webkit-text-size-adjust:100%;text-size-adjust:100%}'+
  '#strideProgramRoadmap *{box-sizing:border-box} #strideProgramRoadmap :is(h2,h3,p,section,button){margin:0} #strideProgramRoadmap :is(p,span,small){color:inherit} #strideProgramRoadmap [hidden]{display:none!important}'+
  '#strideProgramRoadmap button{font-family:inherit;min-width:0;width:auto;min-height:44px;background:transparent;color:inherit;border:1px solid var(--stride-border,#394641);font-size:15px;line-height:1.15;padding:6px 8px;border-radius:13px;font-weight:650}'+
- '#strideProgramRoadmap[open] .os-rm-hero:has(.os-rm-adjust-row){position:relative;padding-bottom:48px!important;align-content:start;min-height:0;grid-auto-rows:min-content} #strideProgramRoadmap[open] button.os-rm-adjust-row{position:absolute;inset:auto -1px -1px;display:flex;align-items:center;justify-content:center;gap:8px;width:auto;height:44px;min-height:44px;max-height:44px;margin:0;background:transparent!important;border:0!important;border-top:1px solid var(--stride-border,#394641)!important;border-radius:0 0 15px 15px;color:color-mix(in srgb,var(--accent,#79bba4) 78%,#e0e7e3)!important;font-weight:650} #strideProgramRoadmap[open] .os-rm-adjust-row :is(svg,span){color:inherit!important} #strideProgramRoadmap[open] .os-rm-adjust-row svg{flex:0 0 21px;width:21px!important;height:21px!important;max-width:21px;max-height:21px;position:static;margin:0;padding:0;display:block} #strideProgramRoadmap[open] .os-rm-adjust-row>span{display:inline;position:static;margin:0;padding:0;line-height:1.15} @media(orientation:landscape) and (max-height:515px){#strideProgramRoadmap[open] .os-rm-hero:has(.os-rm-adjust-row) .os-rm-metrics{padding-top:3px} #strideProgramRoadmap[open] .os-rm-hero:has(.os-rm-adjust-row) .os-rm-metrics strong{font-size:clamp(16px,2.7vw,21px);white-space:nowrap} #strideProgramRoadmap[open] .os-rm-hero:has(.os-rm-adjust-row) .os-rm-metrics span{font-size:12px} #strideProgramRoadmap[open] .os-rm-hero:has(.os-rm-adjust-row) h3{font-size:18px}}'+
+ '#strideProgramRoadmap[open] .os-rm-footer:has(.os-rm-adjust-row){display:grid;grid-template-columns:minmax(0,1fr);gap:4px} #strideProgramRoadmap[open] .os-rm-footer:has(.os-rm-adjust-row) .os-rm-actions{width:100%;margin:0} #strideProgramRoadmap[open] button.os-rm-adjust-row{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:auto;min-height:44px;aspect-ratio:auto;background:transparent!important;border:0!important;border-top:1px solid var(--stride-border,#394641)!important;border-radius:0;color:color-mix(in srgb,var(--accent,#79bba4) 78%,#e0e7e3)!important;font-weight:650} #strideProgramRoadmap[open] .os-rm-adjust-row :is(svg,span){color:inherit!important} #strideProgramRoadmap[open] .os-rm-adjust-row svg{flex:0 0 21px;width:21px!important;height:21px!important;max-width:21px!important;max-height:21px!important} #strideProgramRoadmap[open]:has(.os-rm-detail-mode) .os-rm-adjust-row{display:none} @media(orientation:landscape) and (max-height:515px){#strideProgramRoadmap[open] .os-rm-footer:has(.os-rm-adjust-row){display:flex;gap:8px} #strideProgramRoadmap[open] .os-rm-footer:has(.os-rm-adjust-row) .os-rm-actions{flex:1 1 auto} #strideProgramRoadmap[open] button.os-rm-adjust-row{width:auto;flex:0 0 auto;border-top:0!important}}'+
  '#strideProgramRoadmap button:focus-visible{outline:2px solid var(--accent,#79bba4);outline-offset:-2px} #strideProgramRoadmap .os-rm-head{display:flex;gap:10px;align-items:center} #strideProgramRoadmap .os-rm-head button{width:44px;flex:none;font-size:26px;line-height:.75}'+
  '#strideProgramRoadmap .os-rm-head p{opacity:.79;font-size:14px;line-height:1.2} #strideProgramRoadmap .os-rm-head h2{color:inherit;font-size:23px;line-height:1.12;font-weight:800}'+
  '#strideProgramRoadmap .os-rm-main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;align-content:stretch}'+
@@ -6609,18 +6606,28 @@ function strideProgramRoadmap(trigger){
  '@media(min-height:760px) and (orientation:portrait){#strideProgramRoadmap .os-rm-strategy{grid-template-rows:auto;align-self:start} #strideProgramRoadmap .os-rm-cycle{display:grid;gap:7px;margin-top:8px} #strideProgramRoadmap .os-rm-cycle h3{font-size:17px;color:inherit} #strideProgramRoadmap .os-rm-cycle ol{display:grid;gap:4px;padding:0;margin:0;list-style:none} #strideProgramRoadmap .os-rm-cycle li{border-inline-start:2px solid var(--stride-border,#394641);padding:4px 8px;display:grid;gap:2px;line-height:1.15} #strideProgramRoadmap .os-rm-cycle li.os-rm-now{border-inline-start-color:var(--accent,#79bba4);background:color-mix(in srgb,var(--accent,#79bba4) 9%,transparent)} #strideProgramRoadmap .os-rm-cycle li span{font-size:14px;opacity:.85} #strideProgramRoadmap .os-rm-cycle li strong{font-size:15px;color:inherit}}'+
  '@media(max-height:590px) and (orientation:portrait){#strideProgramRoadmap[open]{gap:7px} #strideProgramRoadmap .os-rm-main{gap:8px} #strideProgramRoadmap :is(.os-rm-hero,.os-rm-strategy){padding:9px} #strideProgramRoadmap .os-rm-strategy{gap:5px} #strideProgramRoadmap .os-rm-split-title{margin-top:2px} #strideProgramRoadmap .os-rm-split li{min-height:26px}}'+
  '</style><header class="os-rm-head">'+button('‹','aria-label="Retour" data-rm-back')+'<div><p>Feuille de route du Coach</p><h2 id="strideProgramRoadmapTitle" tabindex="-1">Mon programme</h2></div></header>'+
- '<div class="os-rm-main" role="region" aria-label="Stratégie du programme">'+hero+overview+(p?'<section class="os-rm-detail" hidden><h3 tabindex="-1">Plus de détails</h3><div class="os-rm-detail-display" aria-live="polite"></div><div class="os-rm-pager">'+button('‹','aria-label="Lire la page précédente" data-rm-prev')+'<div class="os-rm-dots" role="group" aria-label="Sections du programme"></div>'+button('›','aria-label="Lire la suite" data-rm-next')+'</div></section>':'')+ '</div><footer class="os-rm-footer">'+footer+'</footer>';
+ '<div class="os-rm-main" role="region" tabindex="0" aria-label="Stratégie du programme">'+hero+overview+(p?'<section class="os-rm-detail" hidden><h3 tabindex="-1">Plus de détails</h3><div class="os-rm-detail-display" aria-live="polite"></div><div class="os-rm-pager">'+button('‹','aria-label="Lire la page précédente" data-rm-prev')+'<div class="os-rm-dots" role="group" aria-label="Sections du programme"></div>'+button('›','aria-label="Lire la suite" data-rm-next')+'</div></section>':'')+ '</div><footer class="os-rm-footer">'+footer+'</footer>';
  let detail=false,cursor=0,pages=[],scope='all',returnTo=null;
  const main=dlg.querySelector('.os-rm-main'),heroNode=dlg.querySelector('.os-rm-hero'),strategy=dlg.querySelector('.os-rm-strategy');
  const detailNode=dlg.querySelector('.os-rm-detail'),display=dlg.querySelector('.os-rm-detail-display'),pager=dlg.querySelector('.os-rm-pager'),details=dlg.querySelector('[data-rm-details]');
  const titleLine=heroNode.querySelector('[data-rm-name]'),titleLink=heroNode.querySelector('.os-rm-overflow-title'),reason=heroNode.querySelector('.os-rm-why'),reasonLink=heroNode.querySelector('[data-rm-read-why]');
  function overviewFit(){
   if(!p||detail)return;
+  main.classList.remove('os-rm-fit-phases','os-rm-fit-summary','os-rm-fit-scroll');
+  main.tabIndex=-1;
   titleLine.hidden=false;titleLink.hidden=true;
   if(reason){reason.hidden=false;reasonLink.hidden=true;}
-  const fits=()=>[main,heroNode,strategy].every(x=>x.scrollHeight<=x.clientHeight+1&&x.scrollWidth<=x.clientWidth+1);
+  const fits=()=>{
+   const area=main.getBoundingClientRect(),footer=dlg.querySelector('.os-rm-footer').getBoundingClientRect();
+   const limit=Math.min(area.bottom,footer.top);
+   return [main,heroNode,strategy].every(x=>x.scrollHeight<=x.clientHeight+1&&x.scrollWidth<=x.clientWidth+1)&&
+    [heroNode,strategy].every(x=>x.getBoundingClientRect().bottom<=limit+1);
+  };
   if(!fits()&&reason){reason.hidden=true;reasonLink.hidden=false;}
   if(!fits()){titleLine.hidden=true;titleLink.hidden=false;}
+  if(!fits())main.classList.add('os-rm-fit-phases');
+  if(!fits())main.classList.add('os-rm-fit-summary');
+  if(!fits()){main.classList.add('os-rm-fit-scroll');main.tabIndex=0;}
  }
  const renderRows=(lane,items)=>{lane.replaceChildren(...items.map(({heading,text,continued,active,phaseRow,kind})=>{
   const item=document.createElement('div'),h=document.createElement('strong'),p=document.createElement('p');
@@ -6687,6 +6694,7 @@ function strideProgramRoadmap(trigger){
   detail=next;cursor=0;scope=which;if(next)returnTo=opener;
   detailNode.hidden=!next;
   main.classList.toggle('os-rm-detail-mode',next);
+  if(next){main.classList.remove('os-rm-fit-phases','os-rm-fit-summary','os-rm-fit-scroll');main.tabIndex=-1;}
   heroNode.hidden=next;strategy.hidden=next;
   details.textContent=next?'Résumé':'Plus de détails';details.setAttribute('aria-expanded',String(next));
   if(next){const heading=detailNode.querySelector('h3');heading.textContent=which==='title'?'Intitulé du programme':which==='why'?'Note enregistrée par le Coach':'Plus de détails';fit();heading.focus();}
@@ -6696,7 +6704,7 @@ function strideProgramRoadmap(trigger){
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-rm-back')){if(detail)toggleDetail(false);else dlg.close();}
   if(b.hasAttribute('data-rm-goals')){dlg.close();goalEditor(true);}
-  if(b.hasAttribute('data-rm-adjust')){strideParcoursAdjust(b);return;}
+  if(b.hasAttribute('data-rm-adjust')){strideParcoursAdjust(b,()=>{dlg.close();requestAnimationFrame(()=>strideProgramRoadmap(trigger));});return;}
   if(b.hasAttribute('data-rm-journey')){dlg.close();show('journey');}
   if(b.hasAttribute('data-rm-read-title'))toggleDetail(true,'title',b);
   if(b.hasAttribute('data-rm-read-why'))toggleDetail(true,'why',b);
@@ -6753,8 +6761,8 @@ function strideParcoursAgendaSlots(p,w){
   return {day,name,slot:index>=0&&slot<p.total?slot:null};
  })};
 }
-function strideParcoursWeekRows(p,a,h,w){
- const agenda=strideParcoursAgendaSlots(p,w),entries=new Map();
+function strideParcoursWeekRows(p,a,h,w,draft){
+ const agenda=strideParcoursAgendaSlots(p,w),entries=new Map(),movable=new Set();
  const by=strideParcoursRecords(p,h),passed=new Set(strideRecoveryPasses(p));
  for(let i=w*p.frequency;i<Math.min(p.total,(w+1)*p.frequency);i++){
   const rec=by.get(i),active=a&&!a.once&&!a.supplemental&&a.programId===p.id&&a.sessionNumber===i+1;
@@ -6766,14 +6774,20 @@ function strideParcoursWeekRows(p,a,h,w){
   else if(passed.has(i)){status='Récupération passée · non réalisée';badge='–';state='past';}
   else if(i<p.completed){status='Détail indisponible dans le Journal';badge='–';state='past';}
   else {status=(i===p.completed?'Prochaine séance':'À venir')+(stridePlannedRecovery(p,i)?' · Récupération facultative':'');badge=i===p.completed?'→':'○';state=i===p.completed?'next':'future';if(!a||i>p.completed)action='strideParcoursUpcoming('+i+',this)';}
+  if((state==='next'||state==='future')&&!p.trial)movable.add(i);
   const title=strideParcoursTitle(name)[0];
   const row='<i aria-hidden="true">'+badge+'</i><span><b>Séance '+(i+1)+(title?' <span class="os-ag-title">· '+esc(title)+'</span>':'')+'</b><small>'+esc(status)+'</small></span>'+(action?'<span aria-hidden="true" class="os-par-chevron">›</span>':'');
   const attr=' class="os-par-row os-par-'+state+'" data-par-slot="'+i+'"'+(rec?' data-par-record="'+rec.index+'"':'');
   entries.set(i,action?'<button type="button"'+attr+' onclick="'+action+'">'+row+'</button>':'<div'+attr+'>'+row+'</div>');
  }
  if(!agenda.dated)return '<p class="os-ag-undated">Jours non renseignés · séances dans l’ordre du programme</p>'+([...entries.values()].join('')||'<p>Aucune séance prévue cette semaine.</p>');
- return agenda.slots.map(({name,day,slot})=>'<div class="os-ag-day'+(slot===null?' os-ag-rest':'')+'" data-par-day="'+day+'"><span class="os-ag-name" aria-label="'+name+'"><span class="os-ag-long-day">'+name+'</span><span class="os-ag-short-day">'+name.slice(0,3)+'.</span></span>'+
- (slot===null?'<span class="os-ag-rest-label">Repos</span>':entries.get(slot))+'</div>').join('');
+ return agenda.slots.map(({name,day,slot})=>{
+  const list=draft?.[day]??(slot===null?[]:[slot]);
+  const cards=list.map(id=>'<div class="os-inline-card" data-inline-card="'+id+'">'+entries.get(id)+
+   (movable.has(id)?'<button type="button" class="os-inline-grip" data-inline-grip="'+id+'" aria-label="Déplacer la séance '+(id+1)+'" aria-describedby="osInlinePlacementNote">⠿</button>':'')+'</div>').join('');
+  return '<div class="os-ag-day'+(!cards?' os-ag-rest':'')+'" data-par-day="'+day+'"><span class="os-ag-name" aria-label="'+name+'"><span class="os-ag-long-day">'+name+'</span><span class="os-ag-short-day">'+name.slice(0,3)+'.</span></span>'+
+  (cards?'<div class="os-inline-slots">'+cards+'</div>':'<span class="os-ag-rest-label">Repos</span>')+'</div>';
+ }).join('');
 }
 function strideParcoursSchedule(p,a,h,w){
  const current=strideParcoursWeek(p,a),button=(i)=>{
@@ -6782,7 +6796,7 @@ function strideParcoursSchedule(p,a,h,w){
  };
  return '<div class="os-par-week-head"><button type="button" data-par-prev aria-label="Semaine précédente" onclick="strideParcoursMove(-1)">‹</button><div><b data-par-heading></b><small data-par-pivot></small></div><button type="button" data-par-next aria-label="Semaine suivante" onclick="strideParcoursMove(1)">›</button></div>'+
   '<div class="os-par-rail" role="group" aria-label="Semaines du programme">'+Array.from({length:p.weeks},(_,i)=>button(i)).join('')+'</div>'+
-  '<p class="os-par-phase" data-par-phase></p><button type="button" class="os-place-open" onclick="strideOpenPlacementTrial(this)">Essayer le placement</button><div data-stride-journey-week-rows aria-label="Agenda de la semaine">'+strideParcoursWeekRows(p,a,h,w)+'</div>';
+  '<p class="os-par-phase" data-par-phase></p><p id="osInlinePlacementNote" class="os-inline-note" data-inline-note role="status" hidden></p><div data-stride-journey-week-rows aria-label="Agenda de la semaine">'+strideParcoursWeekRows(p,a,h,w)+'</div>';
 }
 function strideParcoursSwitch(w,focus=false,record=-1){
  const root=app.querySelector('.os-par'),p=d.program,week=root?.querySelector('.os-par-week');
@@ -6795,7 +6809,8 @@ function strideParcoursSwitch(w,focus=false,record=-1){
  for(const b of week.querySelectorAll('[data-par-week]'))b.setAttribute('aria-pressed',String(Number(b.dataset.parWeek)===w));
  const rail=week.querySelector('.os-par-rail'),selected=rail.querySelector('[data-par-week="'+w+'"]');
  if(selected){const left=selected.offsetLeft-rail.offsetLeft;rail.scrollLeft=Math.max(0,left-(rail.clientWidth-selected.offsetWidth)/2);}
- const rows=week.querySelector('[data-stride-journey-week-rows]');delete rows.dataset.uxAnchor;rows.innerHTML=strideParcoursWeekRows(p,d.active,d.history,w);
+ const rows=week.querySelector('[data-stride-journey-week-rows]');delete rows.dataset.uxAnchor;
+ strideInlinePaint(week,rows,p,w);
  const target=record>=0?rows.querySelector('[data-par-record="'+record+'"]'):null;
  if(target)target.focus({preventScroll:true});else if(focus)selected?.focus({preventScroll:true});
 }
@@ -6839,10 +6854,40 @@ function strideParcoursExtras(source){
  dlg.addEventListener('close',()=>{dlg.remove();if(source?.isConnected)source.focus({preventScroll:true})},{once:true});
  document.body.append(dlg);dlg.showModal();
 }
-function strideParcoursAdjust(source){
- const dlg=document.createElement('dialog');dlg.className='os-par-info';
- dlg.innerHTML='<h2>Ajuster mon programme</h2><p>'+(d.active?'La séance en cours reste intacte. ':'')+'La modification de la durée et du rythme n’est pas encore disponible ici. Aucun changement n’a été appliqué.</p><button type="button">'+(source?.closest('#strideProgramRoadmap')?'Retour au programme':'Retour au parcours')+'</button>';
- dlg.querySelector('button').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{dlg.remove();source?.focus({preventScroll:true})},{once:true});document.body.append(dlg);dlg.showModal();
+function strideParcoursAdjust(source,onSaved){
+ const dlg=document.createElement('dialog');dlg.className='os-par-info';dlg.setAttribute('aria-labelledby','strideParcoursAdjustTitle');
+ const id=profiles.current,plan=d.program?.id,values=strideDurationChoices();
+ const allowed=Boolean(id&&plan&&!d.program?.trial&&values.length);
+ const target=Number(d.lastDuration)||strideDefaultDuration();
+ const current=values.reduce((best,n)=>Math.abs(n-target)<Math.abs(best-target)?n:best,values[0]);
+ const untouched=JSON.stringify([d.program,d.active,d.history,d.strideOnce]);
+ dlg.innerHTML='<h2 id="strideParcoursAdjustTitle">Ajuster mon programme</h2>'+
+ (allowed?'<p>Choisis la durée cible des prochaines séances. Ta séance en cours, ton rythme et ton Journal ne changent pas.</p><form><label>Durée cible par séance<select name="duration">'+values.map(x=>'<option value="'+x+'"'+(x===current?' selected':'')+'>'+x+' min</option>').join('')+'</select></label><p role="status" hidden></p><button type="submit">Enregistrer la durée</button><button type="button" data-adjust-cancel>Annuler</button></form>':'<p>Ce réglage est disponible pour un programme en cours, en dehors de la séance d’essai.</p><button type="button" data-adjust-cancel>Retour</button>');
+ const form=dlg.querySelector('form');
+ dlg.querySelector('[data-adjust-cancel]').onclick=()=>dlg.close();
+ dlg.addEventListener('close',()=>{dlg.remove();source?.focus({preventScroll:true})},{once:true});
+ if(form)form.onsubmit=e=>{
+  e.preventDefault();
+  const status=form.querySelector('[role=status]'),report=msg=>{status.hidden=false;status.textContent=msg;};
+  const duration=Number(form.elements.duration.value);
+  if(!values.includes(duration)||!strideDurationChoices().includes(duration))return;
+  try{
+   const raw=localStorage.getItem(profileKey),stored=JSON.parse(raw||'null'),data=stored?.items?.[id]?.data;
+   const fingerprint=x=>JSON.stringify([x?.program,x?.active,x?.history,x?.strideOnce]);
+   if(profiles.current!==id||d.program?.id!==plan||stored?.current!==id||data?.program?.id!==plan||
+      untouched!==fingerprint(d)||untouched!==fingerprint(data)||data.lastDuration!==d.lastDuration)
+    return report('Le programme a changé dans un autre écran. Rouvre le réglage avant d’enregistrer.');
+   // Change one field on the freshest saved copy. Never use a stale in-memory Journal as the writer.
+   if(data.lastDuration!==duration){
+    data.lastDuration=duration;
+    if(localStorage.getItem(profileKey)!==raw)return report('Les données viennent de changer. Rouvre ce réglage.');
+    localStorage.setItem(profileKey,JSON.stringify(stored));
+    d.lastDuration=duration;
+   }
+   dlg.close();if(onSaved)onSaved();else render();
+  }catch{return report('La durée n’a pas été enregistrée. Réessaie après avoir rouvert le réglage.');}
+ };
+ document.body.append(dlg);dlg.showModal();
 }
 function strideParcoursMount(){
  app.scrollTop=0;
@@ -9495,90 +9540,60 @@ strideInstallExerciseGallery();if(typeof strideInstallHomeLunge==='function')str
  document.addEventListener('touchcancel',clear,{capture:true,passive:true});
 })();
 </script><script id="os-par-placement-js">
-(()=>{'use strict';
-const names=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
-window.strideOpenPlacementTrial=function(trigger){
- const p=d.program, root=trigger.closest('.os-par-week'), start=Number(root?.dataset.parSelected);
- if(!p||!Number.isInteger(start)||start<0||start>=p.weeks)return;
- const drafts=new Map(), baseline=new Map(), dlg=document.createElement('dialog');
- let week=start, pick=null, drag=null, ignoreClick=0;
- dlg.id='osPlacement';dlg.setAttribute('aria-labelledby','osPlacementHeading');
- dlg.innerHTML='<header><button type="button" data-place-prev aria-label="Semaine précédente">‹</button><h2 id="osPlacementHeading"></h2><button type="button" data-place-next aria-label="Semaine suivante">›</button></header><p class="os-place-note">Essai de placement · rien n’est enregistré, « C’est parti » ne change pas.</p><div class="os-place-rows"></div><footer><button type="button" data-place-reset>Réinitialiser</button><p role="status"></p><button type="button" data-place-close>Fermer</button></footer>';
- const qs=s=>dlg.querySelector(s), rows=qs('.os-place-rows'), report=t=>{qs('[role=status]').textContent=t};
- function get(){
-  if(drafts.has(week))return drafts.get(week);
-  const a=strideParcoursAgendaSlots(p,week), stock=document.createElement('template');
-  stock.innerHTML=strideParcoursWeekRows(p,d.active,d.history,week);
-  const info=new Map([...stock.content.querySelectorAll('[data-par-slot]')].map(e=>{
-   const id=Number(e.dataset.parSlot);
-   return [id,{id,title:e.querySelector('.os-ag-title')?.textContent?.replace(/^\s*·\s*/,'')||'',fixed:!e.matches('.os-par-next,.os-par-future')}];
-  }));
-  const days=a.slots.map(({slot})=>a.dated&&info.has(slot)?[info.get(slot)]:[]);
-  if(!a.dated)[...info.values()].forEach((item,i)=>{if(i<7)days[i].push(item);});
-  baseline.set(week,{days:days.map(x=>x.slice()),dated:a.dated});
-  drafts.set(week,days);return days;
- }
- function repaint(message=''){
-  const days=get(), ordered=days.flat();
-  qs('#osPlacementHeading').textContent='Essai · Semaine '+(week+1)+' / '+p.weeks;
-  qs('[data-place-prev]').disabled=week===0;qs('[data-place-next]').disabled=week===p.weeks-1;
-  rows.replaceChildren();
-  days.forEach((items,i)=>{
-   const row=document.createElement('div');row.className='os-place-day';
-   const label=document.createElement('span');label.textContent=names[i].slice(0,3)+'.';label.setAttribute('aria-label',names[i]);row.append(label);
-   for(let j=0;j<2;j++){
-    const item=items[j],b=document.createElement('button');b.type='button';b.dataset.placeDay=i;b.dataset.placeIndex=j;
-    b.setAttribute('aria-pressed',String(pick?.day===i&&pick.idx===j));b.setAttribute('aria-disabled',String(Boolean(item?.fixed)));
-    const rank=item?'Séance '+(week*p.frequency+ordered.indexOf(item)+1):!items.length&&j===0?'Repos':'+ Déposer';
-    const title=document.createElement('b');title.textContent=rank;b.append(title);
-    if(item?.title){const sub=document.createElement('small');sub.textContent=item.title;b.append(sub);}
-    b.setAttribute('aria-label',names[i]+', '+rank+(item?.title?', '+item.title:'')+(item?.fixed?', non déplaçable':''));
-    row.append(b);
-   }
-   rows.append(row);
-  });
-  report(message||(!baseline.get(week).dated?'Jours d’exemple : le programme n’a pas de jours renseignés.':'Glisse une séance ou sélectionne-la, puis choisis sa place.'));
- }
- function drop(start,to,idx){
-  const ds=get(), src=ds[start.day], dest=ds[to], item=src[start.idx];
-  pick=null;
-  if(!item||item.fixed||(to===start.day&&idx===start.idx)){repaint('Placement annulé.');return;}
-  if(to!==start.day&&dest.length>=2){repaint('Deux séances maximum par jour.');return;}
-  if(dest[idx]?.fixed){repaint('Cette séance ne peut pas être déplacée.');return;}
-  src.splice(start.idx,1);
-  dest.splice(Math.min(idx,dest.length),0,item);
-  const end=dest.indexOf(item);
-  repaint('Ordre d’essai modifié pour cette semaine seulement.');
-  rows.querySelector('[data-place-day="'+to+'"][data-place-index="'+end+'"]')?.focus({preventScroll:true});
- }
- function slot(n){return n?.closest?.('[data-place-day]');}
- rows.addEventListener('click',e=>{
-  const b=slot(e.target);if(!b||(Date.now()<ignoreClick&&e.detail!==0))return;
-  const day=Number(b.dataset.placeDay),idx=Number(b.dataset.placeIndex);
-  if(pick){drop(pick,day,idx);return;}
-  const item=get()[day][idx];if(!item||item.fixed)return;
-  pick={day,idx};b.setAttribute('aria-pressed','true');report('Choisis la place de cette séance.');
- });
+const strideInlineDrafts=new WeakMap(),strideInlineBound=new WeakSet();
+function strideInlinePaint(week,rows,p,w){
+ let state=strideInlineDrafts.get(week);
+ if(!state||state.program!==p.id){state={program:p.id,drafts:new Map()};strideInlineDrafts.set(week,state);}
+ rows.innerHTML=strideParcoursWeekRows(p,d.active,d.history,w,state.drafts.get(w));
+ const note=week.querySelector('[data-inline-note]');
+ note.hidden=!rows.querySelector('[data-inline-grip]');
+ note.textContent=note.hidden?'':'Glisser-déposer · essai non enregistré';
+ if(strideInlineBound.has(rows))return;
+ strideInlineBound.add(rows);
+ let moving=null,target=null;
+ const cleanup=()=>{target?.classList.remove('os-inline-target');moving?.grip.closest('[data-inline-card]')?.classList.remove('os-inline-moving');target=null;moving=null;};
+ const land=(grip,day,over,after)=>{
+  const p=d.program,w=Number(week.dataset.parSelected),state=strideInlineDrafts.get(week);
+  const a=p&&strideParcoursAgendaSlots(p,w),id=Number(grip.dataset.inlineGrip),from=Number(grip.closest('[data-par-day]')?.dataset.parDay);
+  if(!a?.dated||state?.program!==p.id||!Number.isInteger(from)||!Number.isInteger(day)||!week.contains(grip))return;
+  const draft=(state.drafts.get(w)??Object.fromEntries(a.slots.map(x=>[x.day,x.slot===null?[]:[x.slot]])));
+  const dest=draft[day],src=draft[from];
+  if(!src?.includes(id)||!dest||over===id)return;
+  if(day!==from&&dest.length>=2){note.textContent='Deux séances maximum par jour, dans cet essai.';return;}
+  if(dest.some(n=>!rows.querySelector('[data-inline-grip="'+n+'"]'))){note.textContent='Une séance en cours ou passée reste à sa place.';return;}
+  const next=Object.fromEntries(Object.entries(draft).map(([k,v])=>[k,v.slice()]));
+  next[from].splice(next[from].indexOf(id),1);
+  const at=next[day].indexOf(over);next[day].splice(at<0?next[day].length:at+(after?1:0),0,id);
+  state.drafts.set(w,next);strideInlinePaint(week,rows,p,w);
+  note.textContent='Déplacement d’essai · cette semaine seulement, non enregistré';
+  rows.querySelector('[data-inline-grip="'+id+'"]')?.focus({preventScroll:true});
+ };
  rows.addEventListener('pointerdown',e=>{
-  const b=slot(e.target);if(!b||!e.isPrimary||e.button!==0)return;
-  const day=Number(b.dataset.placeDay),idx=Number(b.dataset.placeIndex),item=get()[day][idx];
-  if(item&&!item.fixed){drag={day,idx,id:e.pointerId,x:e.clientX,y:e.clientY};b.setPointerCapture(e.pointerId);}
+  const grip=e.target.closest('[data-inline-grip]');if(!grip||!e.isPrimary||e.button!==0)return;
+  moving={grip,id:e.pointerId,x:e.clientX,y:e.clientY};grip.setPointerCapture(e.pointerId);
  });
- rows.addEventListener('pointercancel',()=>{drag=null;});
+ rows.addEventListener('pointermove',e=>{
+  if(moving?.id!==e.pointerId||Math.hypot(e.clientX-moving.x,e.clientY-moving.y)<7)return;
+  moving.grip.closest('[data-inline-card]')?.classList.add('os-inline-moving');
+  target?.classList.remove('os-inline-target');
+  const next=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-par-day]');
+  target=rows.contains(next)?next:null;target?.classList.add('os-inline-target');
+ });
+ rows.addEventListener('pointercancel',cleanup);
  rows.addEventListener('pointerup',e=>{
-  if(drag?.id!==e.pointerId)return;const from=drag;drag=null;
-  if(Math.hypot(e.clientX-from.x,e.clientY-from.y)<8)return;
-  ignoreClick=Date.now()+350;
-  const target=slot(document.elementFromPoint(e.clientX,e.clientY));
-  if(target&&rows.contains(target))drop(from,Number(target.dataset.placeDay),Number(target.dataset.placeIndex));
+  if(moving?.id!==e.pointerId)return;const grip=moving.grip,wasDrag=Math.hypot(e.clientX-moving.x,e.clientY-moving.y)>=7;cleanup();
+  if(!wasDrag)return;
+  const elem=document.elementFromPoint(e.clientX,e.clientY),dest=elem?.closest('[data-par-day]'),over=elem?.closest('[data-inline-card]');
+  if(dest&&rows.contains(dest)){const box=over?.getBoundingClientRect();land(grip,Number(dest.dataset.parDay),Number(over?.dataset.inlineCard),!!box&&e.clientX>box.left+box.width/2);}
  });
- qs('[data-place-prev]').onclick=()=>{pick=null;week--;repaint();};
- qs('[data-place-next]').onclick=()=>{pick=null;week++;repaint();};
- qs('[data-place-reset]').onclick=()=>{pick=null;drafts.delete(week);repaint('Cette semaine est réinitialisée.');};
- qs('[data-place-close]').onclick=()=>dlg.close();
- dlg.addEventListener('close',()=>{dlg.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});},{once:true});
- document.body.append(dlg);repaint();dlg.showModal();
-};
-})();
+ rows.addEventListener('keydown',e=>{
+  const grip=e.target.closest('[data-inline-grip]');if(!grip||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();const node=grip.closest('[data-par-day]'),from=Number(node.dataset.parDay);
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   const adjacent=node.querySelector('[data-inline-card]:not([data-inline-card="'+grip.dataset.inlineGrip+'"])');
+   if(adjacent)land(grip,from,Number(adjacent.dataset.inlineCard),e.key==='ArrowRight');
+  }else land(grip,(from+(e.key==='ArrowUp'?6:1))%7,NaN,true);
+ });
+}
 </script>
 </body></html>

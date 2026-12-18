@@ -1,6 +1,14 @@
 {
-  "currentVersion": "1.0.220",
+  "currentVersion": "1.0.221",
   "entries": [
+    {
+      "version": "1.0.221",
+      "displayVersion": "1.0.221",
+      "summary": [
+        "Feuille de route : lisibilité sur écran compact et réglage de la durée cible des prochaines séances via « Ajuster mon programme », en bas de l’écran.",
+        "Déplacement d’essai directement sur les cartes de Mon parcours, sans écran séparé ni enregistrement."
+      ]
+    },
     {
       "version": "1.0.220",
       "displayVersion": "1.0.220",
