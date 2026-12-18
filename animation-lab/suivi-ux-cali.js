@@ -616,11 +616,11 @@ export function mount(panel) {
     const criteriaBox=add(root,'details','');add(criteriaBox,'summary','Comment vérifier chaque écran');
     criteria.forEach(line=>add(criteriaBox,'p',line));
     const latest=add(root,'div','','status');
-    add(latest,'strong','Historique technique · 18 décembre, 19 h 25');
-    add(latest,'p','Codex 3 : validation du programme, ouverture de Parcours et isolation de deux origines testées sous Chromium. Images hors ligne et confinement en cours.');
-    add(latest,'p','Codex 4 : séance et bilan rapprochés des maquettes sur une copie. Chronos, récupération, rotation, retour du focus et données fictives testés sous Chromium et WebKit.');
-    add(latest,'p','Un personnage, un univers : galerie neutre avant confirmation, univers du profil restauré à la relance. Testé sur copie ; la Démo reste accessible sans compte.');
-    add(latest,'p','Présentation TV v5 et planches Univers validées comme références visuelles. Les anciens doublons sont écartés. Sous-menus en cours d’inventaire depuis l’application avant une annexe dédiée. Pas de recette iPhone ni de publication Démo 2.0 ; Officielle intacte.');
+    add(latest,'strong','État des travaux · 18 décembre, 21 h 05');
+    add(latest,'p','Codex 3 · Univers, Profil et Lieu : portrait Viren à 100 % rétabli depuis la planche validée. Choix de salle et Mes salles testés sur copie ; l’inventaire défile encore. Objectifs est en cours de comparaison.');
+    add(latest,'p','Codex 4 · Catalogue, menus de séance et Bilan testés sur copie dans Chromium et WebKit. Le Bilan peut s’ouvrir sans défiler à 320 × 568 ; la scène de victoire et d’autres illustrations exactes manquent.');
+    add(latest,'p','Candidat assemblé · Ouverture de Parcours et six images hors ligne vérifiées sur copie. Pas de déplacement sauvegardé. Une erreur de stockage peut ouvrir la séance ponctuelle comme si elle était enregistrée : ce cas reste bloquant.');
+    add(latest,'p','Référence : TV v5 et planches Univers. Derniers correctifs séparés, encore à assembler et revoir. Pas de validation graphique du candidat ni de test iPhone physique. Démo 2.0 non publiée ; Officielle intacte.');
     add(root,'small','Quatre jalons par lot · aperçu vérifié, assemblage testé, recette en environnement isolé, validation de Ben. Le score mesure les preuves, indépendamment de la publication.');
     const ref=add(root,'details','');root.insertBefore(ref,checks);ref.open=true;add(ref,'summary','Maquettes et documents de référence');
     const urls=['https://chatgpt.com/library?file_id=libfile_23758c3efe2c8191bd27cd25fb937ebe&account_id=personal','https://chatgpt.com/library?file_id=libfile_3733b10494b481918c962ea8d64bb8c9&account_id=personal','https://chatgpt.com/space/page_b23674c0e178819195a62760fef79b23','https://chatgpt.com/space/page_619c8c9adc3c8191918b8456a6abf671',refs[1]];
