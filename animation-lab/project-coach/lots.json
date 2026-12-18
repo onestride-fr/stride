@@ -279,8 +279,8 @@
           "id": "CH13-L5",
           "label": "Activation formats six jours et reprise compatible",
           "status": "blocked",
-          "evidence": "Dépend du lecteur et du garde des écritures anciennes 18/12 — Restaurations de programmes de 5 et 6 séances sur 3 semaines : l’ordre et la progression sont conservés, mais pas les jours choisis ni une exception à la semaine. Le déplacement reste désactivé ; ne pas inventer de date. Contrat local distinct en revue, pas de raccordement. Contrôle natif 481b4810 : quatre retours du Journal au bon lien, même lors du changement d’heure, et rechargement hors ligne sans perte. À 7 séances, 7 lignes dans l’ordre ; sans jour fiable, la Démo ne remplit pas de faux repos. Aucun déplacement activé.",
-          "url": "https://github.com/onestride-fr/stride/commit/5850522e19fcb4a52dddf4f0bdd4758af8118678"
+          "evidence": "Dépend du lecteur et du garde des écritures anciennes 18/12 — Restaurations de programmes de 5 et 6 séances sur 3 semaines : l’ordre et la progression sont conservés, mais pas les jours choisis ni une exception à la semaine. Le déplacement reste désactivé ; ne pas inventer de date. Contrat local distinct en revue, pas de raccordement. Contrôle natif 481b4810 : quatre retours du Journal au bon lien, même lors du changement d’heure, et rechargement hors ligne sans perte. À 7 séances, 7 lignes dans l’ordre ; sans jour fiable, la Démo ne remplit pas de faux repos. Aucun déplacement activé. 18/12 — Recette Chromium au passage du Nouvel An (82e0c162) : quatre retours du Journal vers la bonne semaine, même après coupure réseau. Dernière semaine partielle : trois séances, sans créneau fantôme. Agenda ordinal ; déplacement et sauvegarde des dates toujours non validés.",
+          "url": "https://github.com/onestride-fr/stride/commit/82e0c16281a7c54cb09815a4eb8eac089ac1fcf4"
         },
         {
           "id": "CH13-L6",
@@ -440,8 +440,8 @@
           "id": "CH17-L4",
           "label": "Composition, recette mobile et terrain",
           "status": "todo",
-          "evidence": "Composition r269 50197430966 : conseils facultatifs distincts des nouvelles doses ; 12 comparaisons 60/75 min, cycles 4/8/12 semaines. Recette calendrier 50200329913 : conseils conservés en semaine suivante après démarrage exceptionnel avancé, sans transfert de charge. Revue indépendante et téléphone à faire ; pas intégré. Conseil de début de cycle : douze clôtures fictives dans Chromium, dont quatre hors ligne après le nouveau cycle. Ancien Journal identique et nouvelle entrée unique ; conseil réservé au même type d’appareil dans la même salle. Charge non transférée entre salles. Cas de consolidation et de repos différent vérifiés séparément dans c738a9c1. Revue indépendante demandée, non intégré.",
-          "url": "https://github.com/onestride-fr/stride/commit/3f9c0c32b4548714c3647645581b87405c1480d2"
+          "evidence": "Composition r269 50197430966 : conseils facultatifs distincts des nouvelles doses ; 12 comparaisons 60/75 min, cycles 4/8/12 semaines. Recette calendrier 50200329913 : conseils conservés en semaine suivante après démarrage exceptionnel avancé, sans transfert de charge. Revue indépendante et téléphone à faire ; pas intégré. Conseil de début de cycle : douze clôtures fictives dans Chromium, dont quatre hors ligne après le nouveau cycle. Ancien Journal identique et nouvelle entrée unique ; conseil réservé au même type d’appareil dans la même salle. Charge non transférée entre salles. Cas de consolidation et de repos différent vérifiés séparément dans c738a9c1. Revue indépendante demandée, non intégré. 18/12 — Recette du conseil de début de cycle, non intégré : sur 18 clôtures fictives dans Chromium, dont 6 hors ligne, le repère de 25 kg s’affiche avant 14 jours, pas au-delà, et n’apparaît pas si les deux charges de référence diffèrent. Les prescriptions et le Journal restent inchangés. Retour au cache r269 vérifié à part sur 2 séances fictives : ordre manuel et séries conservés, une seule clôture par parcours ; une ressource manquante bloque le retour plutôt que de perdre la séance. Revue GPT, téléphone réel et écritures concurrentes restent à vérifier.",
+          "url": "https://github.com/onestride-fr/stride/commit/01c75508239bdef3fd4978dac670967a05973178"
         }
       ]
     },
