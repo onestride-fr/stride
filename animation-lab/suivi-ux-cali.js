@@ -58,7 +58,7 @@ const lots = [
     "chapters": [
       [
         "07. Discipline",
-        "Après le choix de la discipline, afficher exactement cette référence. Conserver Musculation / Fitness et l’état réel de disponibilité de la callisthénie. Si elle reste en préparation, annoncer « Prochainement » sans démarrer de programme fictif.\n\nLa carte Calisthénie ouvre « La calisthénie arrive bientôt » avec retour à la discipline sans enregistrer de changement. Pour un profil disposant d’un programme, « Reprendre mon programme » reste directement accessible. Un simple passage dans Objectifs ne régénère rien."
+        "Dès la prochaine Démo, afficher « Musculation / Fitness » et « Callisthénie » sur le premier écran de choix de la discipline. Sous « Callisthénie », afficher « Prochainement » en texte secondaire lisible. Cette carte est inactive, sans chevron. Seule « Musculation / Fitness » ouvre le choix Coach ou autonomie. Cette décision remplace toute ancienne consigne de page d’attente.\n\nContrôle en création et en modification — toucher « Callisthénie » ne change ni l’écran, ni la sélection, ni le programme. Aucun dialogue ne s’ouvre. Annoncer la carte indisponible au lecteur d’écran. Pour un profil disposant d’un programme, « Reprendre mon programme » reste directement accessible. Un simple passage dans Objectifs ne régénère rien."
       ],
       [
         "08. Choix de l’accompagnement",
@@ -190,7 +190,7 @@ const lots = [
 const themes = [
   [
     "Discipline et lieu",
-    "Choisir la discipline dans Objectifs, indépendamment du lieu. Conserver Musculation par défaut pour les profils existants. La page « Prochainement » permet de revenir sans changer le programme."
+    "Choisir la discipline dans Objectifs, indépendamment du lieu. Conserver Musculation par défaut pour les profils existants. La carte « Callisthénie » affiche « Prochainement » juste en dessous du titre. Elle reste inactive, sans navigation."
   ],
   [
     "Parcs et matériel",
