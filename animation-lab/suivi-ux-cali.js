@@ -11,7 +11,7 @@ const lots = [
       ],
       [
         "01. Charte mobile et inventaire initial",
-        "- Avant développement, relever les champs, unités, valeurs possibles, conditions d’affichage, écrans et actions de la version de départ. Dans le compte rendu, associer chaque champ à son nouvel écran et à sa valeur sauvegardée. Toute suppression ou nouvelle question obligatoire demande un arbitrage.\n- Un écran de création traite un sujet. En haut, retour et repère de progression discret. Au centre, titre direct et choix lisibles. En bas, une action principale accessible au pouce. Un choix unique immédiat avance directement quand la maquette le prévoit.\n- Fond sombre OneStride, titres contrastés, texte secondaire lisible, espacements réguliers, séparateurs fins. Réserver la couleur du personnage à la sélection, la progression et l’action principale. Garder un repère de sélection visible sans dépendre de la couleur. Éviter les cadres imbriqués et les grands espaces vides.\n- Aucun défilement nécessaire à taille standard pour une étape, le choix du mode, les sept jours, Ajuster ou la fiche exercice. Si une étape est trop dense, la découper par sujet. Ne jamais cacher un champ, tronquer un bouton ou réduire la taille du texte pour faire tenir l’écran. Avec clavier ou texte agrandi, garder tout accessible. Les catalogues et listes longues peuvent défiler.\n- Conserver les couleurs du profil et les visuels de son personnage. Sans illustration adaptée, privilégier la typographie et les icônes. Ne pas ajouter de photo générique.\n\nContrôle. Présenter les mêmes écrans en Émeraude et Améthyste, avec une valeur longue et une valeur absente. La couleur de sélection suit le profil. Le logo Google garde ses couleurs. Les titres, jours et chiffres restent lisibles."
+        "- Avant développement, relever les champs, unités, valeurs possibles, conditions d’affichage, écrans et actions de la version de départ. Dans le compte rendu, associer chaque champ à son nouvel écran et à sa valeur sauvegardée. Toute suppression ou nouvelle question obligatoire demande un arbitrage.\n- Un écran de création traite un sujet. En haut, retour et repère de progression discret. Au centre, titre direct et choix lisibles. En bas, une action principale accessible au pouce. Un choix unique immédiat avance directement quand la maquette le prévoit.\n- Fond sombre OneStride, titres contrastés, texte secondaire lisible, espacements réguliers, séparateurs fins. Réserver la couleur du personnage à la sélection, la progression et l’action principale. Garder un repère de sélection visible sans dépendre de la couleur. Éviter les cadres imbriqués et les grands espaces vides.\n- Aucun défilement nécessaire à taille standard pour une étape, le choix du mode, les sept jours, Ajuster ou la fiche exercice. Si une étape est trop dense, la découper par sujet. Ne jamais cacher un champ, tronquer un bouton ou réduire la taille du texte pour faire tenir l’écran. Avec clavier ou texte agrandi, garder tout accessible. Les catalogues et listes longues peuvent défiler.\n- Conserver les couleurs du profil et les visuels de son personnage. Une illustration manquante bloque la validation graphique. Signaler le fichier, le personnage, la pose et la vue concernés.\n\nContrôle. Présenter les mêmes écrans en Émeraude et Améthyste, avec une valeur longue et une valeur absente. La couleur de sélection suit le profil. Le logo Google garde ses couleurs. Les titres, jours et chiffres restent lisibles."
       ],
       [
         "02. Navigation et reprise",
@@ -20,7 +20,7 @@ const lots = [
     ],
     "demo": null,
     "official": null,
-    "pages": "5–8",
+    "pages": "2, 7, 12, 18, 22, 26",
     "level": 1
   },
   {
@@ -43,7 +43,7 @@ const lots = [
     ],
     "demo": null,
     "official": null,
-    "pages": "34",
+    "pages": "2, 3",
     "level": 0
   },
   {
@@ -57,16 +57,16 @@ const lots = [
       ],
       [
         "05. Création guidée du profil",
-        "Regrouper les champs existants par sujet, notamment identité, caractéristiques physiques, expérience et activité, personnage et couleur. Conserver le choix du lieu et le matériel au point pertinent du parcours, une seule fois. Ne jamais attribuer par défaut la salle d’un autre profil. Pour Maison, conserver l’inventaire personnel. Retour restitue les valeurs saisies.\n\nOrdre de référence proposé pour les champs déjà disponibles\n\nRubrique · Présentation et contrôle\n|---|---|\nIdentité · Nom affiché et informations personnelles existantes, indication claire des champs facultatifs\nMesures · Unités visibles, valeurs préremplies si connues, virgule décimale acceptée, absence distincte de zéro\nExpérience · Distinguer activité sportive générale et pratique de la musculation si les deux données existent\nPersonnage · Aperçu réel du personnage et de sa couleur, sélection identifiable\nLieu · Salle existante ou création selon les droits, Maison avec inventaire personnel modifiable\nVérification · Synthèse relisible et accès à chaque correction sans effacer la suite\n\nUn élément déjà saisi dans Profil ne doit pas être redemandé dans Objectifs. Si le lieu est actuellement saisi dans Objectifs, conserver une seule saisie et réutiliser sa valeur dans Profil."
+        "Regrouper les champs existants par sujet, notamment identité, caractéristiques physiques, expérience et activité. Le personnage est confirmé avant l’inscription et impose son univers. Conserver le choix du lieu et le matériel au point pertinent du parcours, une seule fois. Ne jamais attribuer par défaut la salle d’un autre profil. Pour Maison, conserver l’inventaire personnel. Retour restitue les valeurs saisies.\n\nOrdre de référence proposé pour les champs déjà disponibles\n\nRubrique · Présentation et contrôle\n|---|---|\nIdentité · Nom affiché et informations personnelles existantes, indication claire des champs facultatifs\nMesures · Unités visibles, valeurs préremplies si connues, virgule décimale acceptée, absence distincte de zéro\nExpérience · Distinguer activité sportive générale et pratique de la musculation si les deux données existent\nPersonnage · Aperçu réel du personnage et de sa couleur, sélection identifiable\nLieu · Salle existante ou création selon les droits, Maison avec inventaire personnel modifiable\nVérification · Synthèse relisible et accès à chaque correction sans effacer la suite\n\nUn élément déjà saisi dans Profil ne doit pas être redemandé dans Objectifs. Si le lieu est actuellement saisi dans Objectifs, conserver une seule saisie et réutiliser sa valeur dans Profil."
       ],
       [
         "06. Synthèse et modification du profil",
-        "Modification. « Modifier mon profil » ouvre une synthèse avec une ligne par rubrique, la valeur actuelle et un chevron. Une valeur facultative vide affiche « Non renseigné ». Toucher la ligne rouvre le composant de création prérempli. Enregistrer revient à la synthèse actualisée. Annuler conserve les données précédentes. Changer de personnage ne réinitialise ni le lieu ni l’objectif ni le Journal.\n\nRecette. Créer deux profils fictifs distincts. Modifier la couleur du premier, annuler un changement de poids, rouvrir le premier puis le second. Seule la couleur du premier change. Une annulation ne doit pas créer de mesure dans l’historique."
+        "Modification. « Modifier mon profil » ouvre une synthèse avec une ligne par rubrique, la valeur actuelle et un chevron. Une valeur facultative vide affiche « Non renseigné ». Toucher la ligne rouvre le composant de création prérempli. Enregistrer revient à la synthèse actualisée. Annuler conserve les données précédentes. Changer de personnage ne réinitialise ni le lieu ni l’objectif ni le Journal.\n\nRecette. Créer deux profils fictifs distincts. Changer le personnage du premier, annuler un changement de poids, rouvrir le premier puis le second. Seul le premier profil change de personnage et d’univers. Une annulation ne doit pas créer de mesure dans l’historique."
       ]
     ],
     "demo": null,
     "official": null,
-    "pages": "11, 12, 28–29",
+    "pages": "2, 3, 4, 5",
     "level": 2
   },
   {
@@ -93,7 +93,7 @@ const lots = [
     ],
     "demo": null,
     "official": null,
-    "pages": "12–14",
+    "pages": "4, 6",
     "level": 2
   },
   {
@@ -112,7 +112,7 @@ const lots = [
     ],
     "demo": null,
     "official": null,
-    "pages": "13–15",
+    "pages": "6, 8, 11",
     "level": 1
   },
   {
@@ -126,7 +126,7 @@ const lots = [
       ],
       [
         "13. Arrivée dans Parcours",
-        "Conserver la structure actuelle et la simplifier dans cet ordre. La carte « Mon programme » de l’accueil ouvre toujours la feuille de route du Coach. L’onglet « Parcours » sert à consulter et organiser les séances.\n\n1. Programme. Titre, progression globale, séances validées sur séances prévues et semaine réelle sur le nombre total. Compter séparément les récupérations facultatives. Distinguer une séance partiellement effectuée et validée d’une séance entièrement terminée.\n2. Séance. En cours, montrer nom, zone travaillée, exercices terminés sur total, jauge, « Reprendre ma séance » et « Voir l’itinéraire de la séance ». Sans séance active, présenter la prochaine et l’accès à sa préparation. Un seul bouton principal de reprise."
+        "Suivre TV 08 et 11 pour la composition. La carte « Mon programme » de l’accueil ouvre toujours la feuille de route du Coach. L’onglet « Parcours » sert à consulter et organiser les séances.\n\n1. Programme. Titre, progression globale, séances validées sur séances prévues et semaine réelle sur le nombre total. Compter séparément les récupérations facultatives. Distinguer une séance partiellement effectuée et validée d’une séance entièrement terminée.\n2. Séance. En cours, montrer nom, zone travaillée, exercices terminés sur total, jauge, « Reprendre ma séance » et « Voir l’itinéraire de la séance ». Sans séance active, présenter la prochaine et l’accès à sa préparation. Un seul bouton principal de reprise."
       ],
       [
         "14. Sélection de semaine et sept lignes",
@@ -139,7 +139,7 @@ const lots = [
     ],
     "demo": null,
     "official": null,
-    "pages": "15–17",
+    "pages": "8, 11, 14",
     "level": 1
   },
   {
@@ -166,7 +166,7 @@ const lots = [
     ],
     "demo": null,
     "official": null,
-    "pages": "15–17, 21–22",
+    "pages": "9, 10, 11, 15, 16",
     "level": 2
   },
   {
@@ -189,7 +189,7 @@ const lots = [
     ],
     "demo": null,
     "official": null,
-    "pages": "15, 32",
+    "pages": "6, 7, 8, 11",
     "level": 1
   },
   {
@@ -212,7 +212,7 @@ const lots = [
     ],
     "demo": null,
     "official": null,
-    "pages": "31",
+    "pages": "17, 18, 19, 20, 21, 27",
     "level": 0
   },
   {
@@ -231,7 +231,7 @@ const lots = [
     ],
     "demo": null,
     "official": null,
-    "pages": "31–33",
+    "pages": "2, 7, 12, 17, 21, 27",
     "level": 1
   },
   {
@@ -242,9 +242,9 @@ const lots = [
         "Reproduire la dernière maquette. Avant le démarrage, afficher le temps disponible, la durée estimée et « C’est parti ». Après démarrage, « Reprendre ma séance » en pleine largeur. « Annuler le démarrage » sur une ligne si autorisé, sinon progression, temps restant et « Voir ma séance ». Reprise au point enregistré. Vérifier la feuille de route, le détail de séance, Objectifs et Lieu. Version et actualisation accessibles dans le menu Démo."
       ]
     ],
-    "state": "À documenter",
-    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
-    "pages": "8–10",
+    "state": "Reprise visuelle demandée",
+    "proof": "TV 07–11 et 14 • Revoir la hiérarchie de l’accueil et la place du personnage, prouver les deux états. Vérifier la visibilité du dimanche et des commandes basses, la sauvegarde du déplacement et le retour à la semaine consultée. Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "7, 14",
     "level": 0
   },
   {
@@ -257,7 +257,7 @@ const lots = [
     ],
     "state": "À documenter",
     "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
-    "pages": "18",
+    "pages": "12",
     "level": 0
   },
   {
@@ -270,7 +270,7 @@ const lots = [
     ],
     "state": "À documenter",
     "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
-    "pages": "18",
+    "pages": "12",
     "level": 0
   },
   {
@@ -283,7 +283,7 @@ const lots = [
     ],
     "state": "À documenter",
     "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
-    "pages": "19",
+    "pages": "13",
     "level": 0
   },
   {
@@ -294,9 +294,9 @@ const lots = [
         "Personnage de fin de séance adapté au profil. Afficher durée, exercices et séries réellement effectués. Adapter le message aux séances partielles. Ajouter une série ouvre les exercices de la séance. Ajouter un exercice ouvre les suggestions et le catalogue. Terminer mène au bilan."
       ]
     ],
-    "state": "À documenter",
-    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
-    "pages": "20",
+    "state": "Reprise visuelle demandée",
+    "proof": "TV 17 • Lot TV17-20 à reprendre. Le portrait ordinaire remplace la victoire. Rétablir les deux entrées, les métriques lisibles et le menu ⋯ en haut. Retirer les trois anciennes commandes de premier niveau. Refaire le bilan à trois choix par ligne et remonter le retour. Prouver séparément l’ajout et le menu ouvert. Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "17",
     "level": 0
   },
   {
@@ -309,7 +309,7 @@ const lots = [
     ],
     "state": "À documenter",
     "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
-    "pages": "20",
+    "pages": "15, 17",
     "level": 0
   },
   {
@@ -322,7 +322,7 @@ const lots = [
     ],
     "state": "À documenter",
     "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
-    "pages": "21–22",
+    "pages": "15, 16",
     "level": 0
   },
   {
@@ -335,7 +335,7 @@ const lots = [
     ],
     "state": "À documenter",
     "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
-    "pages": "21–22",
+    "pages": "15, 16, 17",
     "level": 0
   },
   {
@@ -348,7 +348,7 @@ const lots = [
     ],
     "state": "À documenter",
     "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
-    "pages": "21",
+    "pages": "12, 15, 17",
     "level": 0
   },
   {
@@ -359,9 +359,9 @@ const lots = [
         "Difficulté, fatigue et plaisir en sélection directe. Commentaire facultatif. Conserver les choix existants et la poursuite en cas de séance partielle. Vérifier qu’un double appui ne crée qu’une entrée dans le Journal."
       ]
     ],
-    "state": "À documenter",
-    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
-    "pages": "20",
+    "state": "Reprise visuelle demandée",
+    "proof": "TV 17 • Lot TV17-20 à reprendre. Le portrait ordinaire remplace la victoire. Rétablir les deux entrées, les métriques lisibles et le menu ⋯ en haut. Retirer les trois anciennes commandes de premier niveau. Refaire le bilan à trois choix par ligne et remonter le retour. Prouver séparément l’ajout et le menu ouvert. Comparer le rendu et le comportement à la référence sur téléphone.",
+    "pages": "17",
     "level": 0
   },
   {
@@ -374,46 +374,46 @@ const lots = [
         "Débloquer l’indice personnel après trois séances terminées, ponctuelles et partagées comprises. Chaque catégorie demande trois séances ciblées. Afficher le reste à faire, les silhouettes face et dos, la durée, le cardio, le volume et les charges par machine."
       ]
     ],
-    "pages": "23",
+    "pages": "22, 23, 24",
     "level": 0
   },
   {
     "id": "SJ-02 · Mensurations et Santé",
     "state": "Relais demandé · preuves à vérifier",
-    "proof": "Vérifier les onze indicateurs, l’absence de données, la correction et la suppression ciblée. Garder la série hanches/fesses commune. La page 24 prévaut sur la page 23.",
+    "proof": "TV 25 à 27. Vérifier les indicateurs, les données absentes et la suppression ciblée. TV 25 distingue Hanches et Fessiers. Préserver la série historique commune, sans dupliquer sa valeur. Faire arbitrer la correspondance avant toute migration.",
     "chapters": [
       [
         "Expérience attendue",
-        "Une entrée Mes mensurations depuis Stats. Courbe et historique par indicateur sur un mois, trois mois, un an ou toute la période. Saisie via Santé. Poids et masse musculaire en kg, masse grasse en %, pouls au repos en bpm. Ventre, taille, hanches/fesses, poitrine, bras, cuisse et mollet en cm. Photos datées."
+        "Une entrée Mes mensurations depuis Stats. Historique par indicateur sur un mois, trois mois, un an ou toute la période. Saisie via Santé. Poids et masse musculaire en kg, masse grasse en %, pouls au repos en bpm. Ventre, taille, hanches et fessiers, poitrine, bras, cuisse et mollet en cm. Préserver les fonctions existantes de courbe et photos datées sans les ajouter à la vue TV 25."
       ]
     ],
-    "pages": "24, 27",
+    "pages": "25, 26, 27",
     "level": 0
   },
   {
     "id": "SJ-03 · Journal et programmes",
-    "state": "Relais demandé · preuves à vérifier",
-    "proof": "Une entrée par réalisation et profil. Vérifier les 1 597 minutes écoulées, les zéros explicites et les charges inconnues. Tester le défilement, le retour et les reprises. Correctif technique séparé en pause.",
+    "state": "Reprise visuelle demandée",
+    "proof": "TV 18–21 • Rétablir l’illustration de groupe des partages et les icônes vectorielles. Vérifier le retour aux filtres, les trois tentatives et l’unicité de validation. Contrôler les ressources manquantes hors ligne sous WebKit. Maintenir la recette de conservation multi-onglets avant toute ouverture des écritures. Une entrée par réalisation et profil. Vérifier les 1 597 minutes écoulées, les zéros explicites et les charges inconnues. Tester le défilement, le retour et les reprises. Correctif technique séparé en pause.",
     "chapters": [
       [
         "Expérience attendue",
         "Séances et Programmes. Filtrer la chronologie, conserver les participants et activités extérieures. Programme en cours puis autres programmes. Ouvrir les tentatives, date, exercice, séries, charge et ressenti. Distinguer étape validée, séance partielle, interruption et annulation. Retour au bon filtre ou à la bonne semaine."
       ]
     ],
-    "pages": "25–26",
+    "pages": "18, 19, 20, 21",
     "level": 0
   },
   {
     "id": "SJ-04 · Illustrations et icône",
-    "state": "Relais demandé · preuves à vérifier",
-    "proof": "Tester tous les profils, les images manquantes, le masque iOS et le hors ligne. Aucun ancien portrait après changement de profil.",
+    "state": "Reprise visuelle demandée",
+    "proof": "TV 18–21 • Rétablir l’illustration de groupe des partages et les icônes vectorielles. Vérifier le retour aux filtres, les trois tentatives et l’unicité de validation. Contrôler les ressources manquantes hors ligne sous WebKit. Maintenir la recette de conservation multi-onglets avant toute ouverture des écritures. Tester tous les profils, les images manquantes, le masque iOS et le hors ligne. Aucun ancien portrait après changement de profil.",
     "chapters": [
       [
         "Expérience attendue",
         "Inventorier les poses des 20 personnages. Réutiliser les ressources validées selon le profil, le mouvement et la progression. Le personnage fixe son univers ; l’interface reste neutre jusqu’à sa confirmation ou à la restauration du profil. Accueil, menus, Stats, Journal, programmes et mesures. Dragon en relief formant le O autour du S, sans numéro sur l’icône."
       ]
     ],
-    "pages": "5, 30",
+    "pages": "2, 5, 7, 9, 12, 13, 17, 18, 19, 20, 22, 23, 25, 26, 27",
     "level": 0
   }
 ];
@@ -561,6 +561,13 @@ export function meter(host){
  bar.style.cssText='display:block;width:100%;height:13px;accent-color:#66dcb2;margin:6px 0';
  host.append(label,bar);
 }
+const tv=[["Univers","Galerie neutre, titre « Choisis ton univers », 20 personnages en grille de deux colonnes, noms, univers, pagination et « J’ai déjà un compte ». Aucun choix présélectionné.","Fiche en grand, retour à la galerie, nom, univers, bascule Départ / 100 %, explication et « Choisir [prénom] ». La prévisualisation reste neutre.","Après confirmation uniquement, afficher le logo, le personnage et son aura, « Bienvenue », la devise puis les moyens de connexion. Viren active Émeraude. Tester à froid et à la réouverture."],["Connexion et profils","Officielle uniquement. Portrait et logo au-dessus de « Connexion par e-mail », adresse, Continuer, Récupérer mon accès. Vérifier le lien reçu et reprendre le bon compte.","Mon profil, progression, « Faisons connaissance », ajout de photo facultatif, identifiant, naissance, aide et Continuer. Revenir conserve les valeurs.","« Qui s’entraîne ? » affiche les portraits en lignes, le profil actif coché, Ajouter un profil, Modifier mon profil, Retirer de cet appareil, puis Continuer avec le prénom choisi. Tester deux profils isolés."],["Lieu, discipline et mode","« Où t’entraînes-tu ? » avec progression, grande image du lieu, salle cochée ou À la maison, Créer ma salle et Continuer. Maison ouvre l’inventaire lors du premier choix.","« Quelle discipline ? » avec deux grandes scènes sportives. Musculation / Fitness ouvre le mode. Calisthénie reste visuellement distincte avec la disponibilité réelle.","« Comment veux-tu t’entraîner ? » affiche Avec le Coach puis En autonomie, chacun avec icône, explication et chevron. Le Coach mène aux objectifs. Vérifier chaque mode disponible."],["Configuration et équipements","Bandeau illustré puis Aide et FAQ, Profils, Verrouillage, Mes salles, Équipements, Vidéos à domicile, Illustrations hors ligne, Sauvegarde et restauration, À propos. Contrôler chaque destination et retour.","Mes salles présente des cartes illustrées Salle et Maison avec sélection, puis Ajouter une salle, Gérer les salles affichées, Voir les équipements. Conserver les droits existants.","Matériel à domicile avec personnage et vignettes du matériel. Ouvrir les haltères, cocher une charge, vérifier son contraste, enregistrer et rouvrir. Les poids disponibles dépendent du profil."],["Objectifs","Ta priorité présente des lignes avec icônes et sélection unique, puis « Avec tes mots », analyse facultative et Continuer. Conserver la saisie lors du retour.","Ton rythme place le nombre entre moins et plus, puis les sept jours, le compteur de jours choisis et la durée par séance. Vérifier la concordance entre fréquence, jours et durée.","Mes objectifs propose des lignes modifiables avec valeur et chevron pour priorité, complément, niveau, rythme, autres sports, échéance et précautions. « Créer mon programme » suit la synthèse. Tester une correction isolée."],["Accueil et entraînement","De haut en bas, menu à gauche, marque centrée avec Démo uniquement sur la Démo, profil à droite. « On bouge, [prénom] ? » puis lieu. Carte Mon programme avec titre, grand pourcentage, étapes validées et barre à gauche, personnage en puissance et aura à droite. La carte ouvre la feuille de route.","Sous la carte, « Prochaine séance », semaine et numéro, titre, nombre d’exercices et durée, chevron vers le détail. Objectifs et Lieu côte à côte, « C’est parti » pleine largeur, « Autres façons de s’entraîner », navigation. Tester 8/24 → 33 % et séance 9.","« S’entraîner » présente Séance ponctuelle, Créer une séance, Ma bibliothèque, Partages, Défis, chacune avec icône, sous-titre et chevron. Expliquer l’effet sur le Journal. Retour à Accueil."],["Mon parcours","Retour, semaine sur total, séances validées sur total, barre fine, sélecteur S1 à Sn, lundi à dimanche dans cet ordre. Afficher l’icône de repos ou le nom complet de chaque séance. Deux séances le même jour gardent chacune leur poignée et leur zone tactile.","« Ajuster mon programme » sous dimanche. Reproduire « Préparer mon programme » dans l’état illustré. Vérifier sa condition d’affichage avec TV 11. Tester sélection, déplacement, annulation et réouverture. Un déplacement provisoire doit rester identifié comme tel."],["Itinéraire et démonstration","Retour à la semaine consultée, nom, lieu et nombre d’exercices. Séparer temps disponible et estimation, par exemple 45 et 23 min. Lignes ordonnées avec vignette du mouvement, nom, groupe, durée ou séries × répétitions et poignée. Ajouter un exercice puis Démarrer ma séance.","Ouvrir Échauffement doux. Afficher durée et mobilité, personnage en mouvement au centre, repères du carrousel, nom de la phase, consigne et Retour à la séance. Restaurer l’ordre et la position. Aucun cadre image vide."],["Ponctuelle et invitation","Séance ponctuelle indique que le programme reste inchangé. Présenter objectif, durée, niveau, intensité, adaptations, texte facultatif, analyse, « Préparer pour moi » et « Préparer et partager ».","Après l’aperçu TV 11, Partager ma séance rappelle le contenu, la durée et les adaptations. Rechercher un identifiant. Afficher avatar, nom et identifiant, cocher plusieurs personnes, mettre le compteur à jour. Envoyer l’invitation reste accessible au clavier. Vérifier zéro sélection et double appui."],["Aperçu partagé et planning","Aperçu de la séance avec cible, nombre de mouvements et durée estimée. Chaque ligne affiche sa vignette, sa prescription, son menu et sa poignée. Ajouter un exercice précède « Choisir les participants ». Tous les invités reçoivent la même version vérifiée.","Après acceptation, retrouver dans Parcours la semaine navigable et le jour avec les deux cartes distinctes, programme et ponctuelle partagée. Afficher le partenaire et l’état. Ouvrir chaque carte et vérifier que la ponctuelle ne valide aucune étape du programme."],["Entraînement actif","Socle commun. Retour, exercice sur total, temps restant, menu ⋯ et barre segmentée. Silhouette face à gauche, illustration exacte au centre, dos à droite. Zones sollicitées, Guide et Réglages. En bas, ressenti, validation principale puis Occupé, Indisponible, Passer. Tester les trois issues séparément.","Vélo assis. Chrono circulaire central, temps réalisé, objectif, Conseil du Coach et « Valider le temps ». Tester le dépassement de cible et l’arrêt partiel.","Leg Press. Série en cours sur total, objectif de répétitions, charge en kg et répétitions réglables séparément par moins et plus. « Valider la série » enregistre une fois puis ouvre la récupération. Vérifier notamment une charge ramenée à zéro."],["Récupération","Titre et barre segmentée, grand anneau de décompte centré. « À la reprise » avec vignette, exercice, prochaine série et répétitions, « Corriger la série » avec le bon numéro. Puis « Prochain exercice » avec image distincte, groupe, séries et « Machine occupée ? ».","Aligner + Série, + Exercice, Voir la séance. Placer « Reprendre maintenant » au-dessus de Options et Terminer. Vérifier correction de la série 1, reprise sur la 2, expiration du chrono et absence de doublon après retour."],["Reprise","Reprendre le cadre TV 07 avec « On reprend, [prénom] ? », lieu et progression conservés. « Séance en cours » remplace la prochaine séance. Afficher semaine, numéro, titre, exercices, durée et avancement réel. « Reprendre ma séance » reprend la bonne série.","« Annuler le démarrage » est visible dans l’état sans série enregistré de la planche. Tester aussi le cas avec données, sans permettre une perte silencieuse. Vérifier fermeture, retour et relance hors ligne."],["Catalogue et options","Ajouter un exercice. Onglets Suggestions du Coach et Catalogue, recherche, lignes illustrées par zone musculaire avec chevron. Voir ma sélection affiche le compteur réel.","Dos. Compteur disponible, vignettes, noms, matériel, coches, Changer de groupe, rappel des autres sélections et Ajouter N exercices. Tester deux groupes puis désélection et retour.","Le menu ⋯ ouvre par-dessus la séance assombrie le panneau bas « Options de la séance ». Recommencer un exercice et Recommencer la séance sont distincts. Fermer conserve tout. Tester annulation et confirmation dans une copie isolée."],["Variantes et aucun résultat","Depuis Groupes, ouvrir Bras. Afficher lieu, filtres Tous / Biceps / Triceps, images, mouvement et matériel. Le plus devient coche. Le bouton d’ajout reflète la sélection.","Maison sans candidat. Illustration des haltères, « Aucun autre exercice compatible », explication du lieu, matériel et restrictions, Voir mes critères, Changer de groupe. Aucune action « Ajouter 0 ». Préserver les sélections des autres groupes."],["Fin de séance et bilan","Objectif atteint. Numéro en haut à gauche, menu ⋯ à droite ouvrant TV 15. Grande illustration de victoire, tête levée, mains sur le débardeur et aura du personnage. Puis coche, « Objectif atteint ! », nom, durée réelle, nombres d’exercices et de séries alignés. Sous « Envie de continuer ? », exactement deux lignes avec icônes et chevrons, « Ajouter une série » puis « Ajouter un exercice ». « Terminer la séance » pleine largeur en bas. Réserver la victoire au bon état.","Ajouter un exercice ouvre Suggestions du Coach avec Catalogue en second onglet. Afficher les suggestions illustrées, groupes et coches, avertissement de volume si pertinent, puis « Ajouter N exercices ». Revenir sans ajout conserve la séance. Garder l’accès aux exercices du programme et hors programme sans rétablir les deux anciens boutons.","Ton bilan. Retour en haut, coche, numéro et nom, mêmes trois totaux. Trois sélecteurs horizontaux. Difficulté → Facile / Bien dosée / Difficile. Fatigue → Faible / Modérée / Forte. Plaisir → Peu / Bien / Excellent. Commentaire facultatif puis « Enregistrer mon bilan ». Contrôler la correspondance avec les valeurs historiques avant modification. Un double appui ne crée pas deux bilans."],["Journal des séances","Mon journal et nombre d’entraînements à gauche, personnage en haut à droite et icône de filtre. Onglets Séances et Programmes, actif souligné. Sous Séances, Tout / Ponctuelles / Partagées / Autres. Le changement de filtre modifie la liste sans masquer les onglets.","Grouper par date décroissante. Vignette à gauche, titre, lieu ou partenaire, durée connue, état avec pictogramme et texte, chevron à droite. Illustration de groupe pour une séance partagée. Distinguer Partielle et Étape validée. Vérifier le retour au même filtre et à la même position."],["Détail et séries","Retour Journal, numéro sur total, date, horaires, lieu, portrait et statuts distincts. Trois colonnes pour minutes, exercices et séries. Lignes illustrées avec réalisé sur prévu, puis Voir les N exercices. Cas de référence, 42 min, 7 exercices, 12 séries, vélo 5 s sur 6 min, presse 3 sur 3.","Toucher Leg Press. Retour à la séance, nom, traduction, image de la presse en action, total validé et tableau Série / Charge / Rép. / Ressenti. Conserver un vrai 0 kg et distinguer une charge inconnue. Vérifier trois lignes de six répétitions puis Voir la fiche de l’exercice."],["Journal des programmes","Activer Programmes. Conserver l’en-tête du Journal. Séparer « En cours » et « Autres programmes ». Par programme, scène dédiée, numéro, titre, étapes validées sur total, barre et chevron. Ne pas développer tout l’historique dans la liste.","Ouvrir Programme 4. Retour Journal, titre et personnage à l’effort, 8/24 et 33 %, barre, tentatives datées avec statut, durée et chevron. « Voir dans Parcours » sous l’historique."],["Tentatives et validation","Rejouer les trois essais de l’étape 8. Les 16 et 17 décembre sont interrompus. Le 18 est partiel avec étape validée. Afficher trois entrées et compter une seule étape. Conserver la date de départ à cheval sur minuit. Distinguer durée écoulée et temps d’effort si les deux existent.","Chaque tentative ouvre ses propres données. Retour vers Programme 4 puis Voir dans Parcours ouvre le planning correspondant. Vérifier récupération des séries après relance. La lecture correcte de cet écran ne prouve pas la sûreté des écritures."],["Stats","Ma progression. Personnage à droite de la carte Indice personnel. Avant trois séances terminées, compteur et nombre restant, puis valeur réelle et Voir mes indices. Inclure les ponctuelles et partagées terminées. Tester les seuils 0, 1, 2 et 3.","Sous Entraînement, quatre lignes avec pictogramme et chevron, Muscles travaillés, Durée et cardio, Volume par séance, Charges par machine. Section Mensurations distincte avec Mes mensurations et sous-titre Poids et tours du corps. Tester les cinq ouvertures."],["Muscles travaillés","Retour Stats, titre, période, silhouettes du profil face et dos côte à côte avec zones colorées. Puis « Séries par muscle » avec libellé, total à droite et chevron, Voir tous les muscles. Changer la période met à jour simultanément silhouettes et nombres. Vérifier une période vide et le retour depuis un muscle."],["Indices","Retour Stats, Mes indices, explication courte. Lignes illustrées avec groupe, séances ciblées et indice sur dix. Sous « En évaluation », afficher la progression vers trois séances, par exemple épaules 2/3 et triceps 1/3. Le seuil est propre à chaque catégorie.","Comprendre mes indices explique l’usage des séances et du ressenti et les limites de l’indicateur. Contrôler l’indépendance des compteurs et vérifier toute divergence avec l’indice global sur les mêmes données."],["Mensurations","Retour Stats. Poids en kg, puis Haut du corps avec poitrine et bras, Tronc avec taille, ventre et hanches, Bas du corps avec fessiers, cuisses et mollets. Icône, valeur en cm et chevron par ligne. Conserver les autres mesures disponibles. Saisir dans Santé ouvre la saisie.","Tour de ventre. Dernière valeur et date à gauche, personnage mesurant son tour à droite. Périodes 1 mois / 3 mois / 1 an / Tout puis Historique daté décroissant et Voir dans Santé. Vérifier 93 → 91 cm et la virgule décimale. Revenir au même indicateur."],["Santé et saisie","Ma santé et portrait. Mes mesures avec date du dernier relevé, poids en kg, masse grasse en %, masse musculaire en kg et fréquence au repos en bpm. Toutes mes mesures, Historique puis Ajouter des mesures.","Composition corporelle, étape 1 sur 3, barre de progression, personnage écrivant dans son carnet, quatre champs avec unités à droite, aide et Suivant. Une saisie partielle laisse les inconnues vides. Préserver les tours en cm aux étapes suivantes. Contrôler leurs écrans séparément."],["Historique Santé","Retour Santé, Historique, mois et personnage avec gourde et serviette. Déplier le jour choisi avec chevron et crayon, afficher les mesures et unités puis Modifier et Supprimer. Les autres dates restent accessibles.","Tester le relevé à deux mesures. Modifier le ventre puis annuler une suppression. Confirmer ensuite la suppression de cette seule valeur sur profil fictif. Le poids reste intact. Vérifier après réouverture dans Santé et Stats, y compris les valeurs antérieures."]];
+const criteria=["Pour chaque vue, joindre la page et la position du téléphone dans TV v5, l’état testé, le chemin exact depuis l’accueil ou l’ouverture, les données fictives, la branche, le commit et la capture réelle. Les numéros ci-dessous indiquent les pages du PDF. Les paragraphes suivent la lecture de haut en bas ou de gauche à droite. Les chiffres, prénoms et dates sont des exemples dynamiques.","Comparer côte à côte à largeur de téléphone égale, sans étirer ni couper les images. Mesurer sur le téléphone de référence la position et la taille relatives de chaque zone, les marges, le rapport d’image, les alignements, le nombre de lignes et la place des boutons. Joindre une superposition et justifier chaque différence. Ne pas reproduire la légende de la diapositive dans l’application.","Vérifier sur chaque écran le titre, chaque donnée et unité, le texte intégral des actions, leur ordre, l’illustration et sa pose, les pictogrammes, les états sélectionnés et le retour. Toute omission, substitution de portrait, troncature, ancienne commande ou abréviation « exo » impose une reprise. Un écart métier ou une contradiction entre deux vues demande une décision explicite.","Les vues avec barre basse présentent Accueil, Parcours, Stats, Journal, Santé dans cet ordre. Utiliser des icônes vectorielles cohérentes, libellé et trait actif, cibles de 44 px minimum et zone sûre. Conserver le contexte de la section. Tester 320 × 568, 390 × 844 et 844 × 390, rotation aller-retour, clavier ouvert, texte long, relance et mode hors ligne. Distinguer simulation, Safari sur iPhone et PWA installée.","Pour chaque bouton, documenter état initial, toucher, écran ou panneau ouvert, valeurs possibles, sélection, effet sauvegardé, annulation et retour. Décrire les états vide, indisponible, erreur et reprise quand applicables. Joindre une capture du menu ouvert. Une commande visible ne prouve pas sa destination. Pour toute vue sans visuel validé, conserver son action existante et inscrire « référence à compléter ». Ne pas inventer une composition.","Distinguer maquette approuvée, développement, test fonctionnel, comparaison visuelle et validation de Ben. José vérifie les preuves avant présentation. Une réussite technique ne vaut pas validation graphique. Journal en lecture et sécurité d’écriture restent deux contrôles distincts. Aucune publication de la Démo ni de l’Officielle au titre de cette revue."];
+const gaps=["TV 07–11 et 14 • Revoir la hiérarchie de l’accueil et la place du personnage, prouver les deux états. Vérifier la visibilité du dimanche et des commandes basses, la sauvegarde du déplacement et le retour à la semaine consultée.","TV 12–16 • Joindre les panneaux effectivement ouverts pour Occupé, Indisponible, Passer, les confirmations de redémarrage, la correction et les retours. Contrôler images hors ligne et gestes sur appareil.","TV 17 • Lot TV17-20 à reprendre. Le portrait ordinaire remplace la victoire. Rétablir les deux entrées, les métriques lisibles et le menu ⋯ en haut. Retirer les trois anciennes commandes de premier niveau. Refaire le bilan à trois choix par ligne et remonter le retour. Prouver séparément l’ajout et le menu ouvert.","TV 18–21 • Rétablir l’illustration de groupe des partages et les icônes vectorielles. Vérifier le retour aux filtres, les trois tentatives et l’unicité de validation. Contrôler les ressources manquantes hors ligne sous WebKit. Maintenir la recette de conservation multi-onglets avant toute ouverture des écritures.","TV 22–27 • Prouver les destinations secondaires de Stats, les périodes et toutes les mesures, les étapes de saisie suivantes et la suppression ciblée. Les parcours de test identifient les manques. Ils ne constituent pas une validation des écrans."];
+for(const lot of lots) {
+ const views=lot.pages.split(', ').map(n=>['TV '+n.padStart(2,'0')+' · '+tv[n-2][0],tv[n-2].slice(1).join('\n\n')]);
+ lot.chapters.unshift(...views);
+}
 const refs=["https://chatgpt.com/library?file_id=libfile_24270cedad84819193865cddeda8aca0&account_id=personal","https://chatgpt.com/library?file_id=libfile_2bc56c37ce5c8191a030fcc46b917e32&account_id=personal","https://chatgpt.com/library?file_id=libfile_f932cb0941dc8191b309ae7cc9dd4e54&account_id=personal","https://chatgpt.com/library?file_id=libfile_8199c0ce97f48191952403349be2bd27&account_id=personal","https://chatgpt.com/library?file_id=libfile_c4697b72a6008191b2d08be6fd7025e0&account_id=personal","https://chatgpt.com/library?file_id=libfile_4dd243d3ff6c8191aba7ea387d897635&account_id=personal","https://chatgpt.com/library?file_id=libfile_ef7cc887592c8191b95a7752a5fe81b0&account_id=personal"];
 
 export function mount(panel) {
@@ -603,16 +610,21 @@ export function mount(panel) {
     add(root,'p','José coordonne Codex 3 et 4 après relais de 5 et 6. Une seule paire active. Les affectations des revues antérieures servent à retracer les travaux.');
     add(root,'p','Créer une Démo distincte à partir de la première. Refaire le visuel et la navigation, conserver les fonctions, le Coach, les calculs et les données. Isoler manifeste, cache, stockage et origine de test. Garder la Démo témoin et l’Officielle intactes.');
     add(root,'p','Joindre une maquette pour chaque écran, menu, sous-menu et état avant intégration. Compléter les vues manquantes. Seules les maquettes validées par Ben font référence. Les illustrations ne changent aucune règle métier.');
+    add(root,'small','TV v5 · 26 fiches de contrôle dans les 24 lots. Chercher TV 17 pour la fin de séance. Les indications visuelles de ces fiches priment sur les anciennes descriptions. Les fonctions et les protections du Journal restent en vigueur.');
+    const checks=add(root,'details','');add(checks,'summary','Reprises demandées · 18 décembre');
+    gaps.forEach(line=>add(checks,'p',line));
+    const criteriaBox=add(root,'details','');add(criteriaBox,'summary','Comment vérifier chaque écran');
+    criteria.forEach(line=>add(criteriaBox,'p',line));
     const latest=add(root,'div','','status');
-    add(latest,'strong','Références visuelles approuvées · 18 décembre, 19 h 25');
+    add(latest,'strong','Historique technique · 18 décembre, 19 h 25');
     add(latest,'p','Codex 3 : validation du programme, ouverture de Parcours et isolation de deux origines testées sous Chromium. Images hors ligne et confinement en cours.');
     add(latest,'p','Codex 4 : séance et bilan rapprochés des maquettes sur une copie. Chronos, récupération, rotation, retour du focus et données fictives testés sous Chromium et WebKit.');
     add(latest,'p','Un personnage, un univers : galerie neutre avant confirmation, univers du profil restauré à la relance. Testé sur copie ; la Démo reste accessible sans compte.');
     add(latest,'p','Présentation TV v5 et planches Univers validées comme références visuelles. Les anciens doublons sont écartés. Sous-menus en cours d’inventaire depuis l’application avant une annexe dédiée. Pas de recette iPhone ni de publication Démo 2.0 ; Officielle intacte.');
     add(root,'small','Quatre jalons par lot · aperçu vérifié, assemblage testé, recette en environnement isolé, validation de Ben. Le score mesure les preuves, indépendamment de la publication.');
-    const ref=add(root,'details','');add(ref,'summary','Maquettes et documents de référence');
-    const urls=['https://chatgpt.com/library?file_id=libfile_331326e05880819180a2841b45f59592&account_id=personal','https://chatgpt.com/space/page_619c8c9adc3c8191918b8456a6abf671',...refs];
-    ['Présentation 2.0 · 34 pages','Cahier partagé et compléments','Premières planches Premium','Pack de cinq icônes SVG','Accueil et navigation','Cardio et musculation','Récupération','Fin de séance et bilan','Catalogue et options'].forEach((name,i)=>{
+    const ref=add(root,'details','');root.insertBefore(ref,checks);ref.open=true;add(ref,'summary','Maquettes et documents de référence');
+    const urls=['https://chatgpt.com/library?file_id=libfile_23758c3efe2c8191bd27cd25fb937ebe&account_id=personal','https://chatgpt.com/library?file_id=libfile_3733b10494b481918c962ea8d64bb8c9&account_id=personal','https://chatgpt.com/space/page_b23674c0e178819195a62760fef79b23','https://chatgpt.com/space/page_619c8c9adc3c8191918b8456a6abf671',refs[1]];
+    ['OneStride-TV-v5.pdf','OneStride-Univers.pdf','Cahier des charges · section VI','Page commune · reprises','Ressources · icônes SVG'].forEach((name,i)=>{
       const a=add(ref,'a',name+' ↗');a.href=urls[i];a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:#9beaca;padding:10px 0';
     });
   } else {
@@ -635,11 +647,11 @@ export function mount(panel) {
       const row=add(list,'details','');row.open=!!q;
       const summary=add(row,'summary',l.id);
       if(!ux){add(row,'p',l.text);continue;}
-      add(summary,'small',l.level+'/4 · '+stages[l.level]+' · Guide p. '+l.pages); 
+      add(summary,'small',l.level+'/4 · '+stages[l.level]+' · TV v5 p. '+l.pages); 
       add(row,'small',l.state);add(row,'p',l.proof);
       add(row,'small','Démo · '+(l.demo||'Livraison non confirmée')+' / Officielle · '+(l.official||'Livraison non confirmée'));
       for(const [title,body] of chapters){
-        const ch=add(row,'details','');add(ch,'summary',title);add(ch,'p',body);
+        const ch=add(row,'details','');add(ch,'summary',title);add(ch,'p',body);if(q&&title.startsWith('TV ')&&match(title))ch.open=true;
       }
     }
     result.textContent=list.childElementCount?(q?'Résultats · '+list.childElementCount:''):'Aucun résultat. Essaie un autre mot.';
