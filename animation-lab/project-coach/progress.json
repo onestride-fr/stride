@@ -42,8 +42,8 @@
       "tests": "Données fictives, témoins, avant/après",
       "next": "Étendre les preuves sur appareil réel ; ni simulation ni test réussi ne valident la qualité terrain",
       "owner": "José · Pilotage du chapitre",
-      "inProgress": "Pas de chantier distinct confirmé dans le dernier relevé.",
-      "validation": "Données fictives, témoins, avant/après",
+      "inProgress": "Depuis le 19 décembre : contrat et cas limites avant développement, contrôle en situation par le producteur, puis une seule version cumulée par chantier. Seuls les lots prêts passent en recette indépendante. Défauts bloquants et écarts au contrat d’abord ; finitions regroupées ; demandes nouvelles au carnet. Après deux reprises significatives, analyser la cause.",
+      "validation": "Données fictives, témoins, avant/après Nouveau suivi : fonctionnalités intégrées et validées, puis lots acceptés au premier passage sur les lots présentés pour la période. Mesure démarrée le 19 décembre, aucun taux historique reconstruit. Les essais seuls ne comptent pas comme une livraison.",
       "demoStatus": "Voir le détail de disponibilité du chapitre. Aucun nouveau transfert attesté.",
       "officialStatus": "Pas de nouveau transfert attesté pour ce chapitre.",
       "blocker": "Aucun blocage distinct documenté. Voir le travail restant."
