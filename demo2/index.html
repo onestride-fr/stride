@@ -952,9 +952,24 @@ dialog.os-session-sheet[data-os-dense] [data-stride-route-list] .os-sheet-exerci
 </style><style id="os-par-placement-css">
 #app .os-inline-note{margin:0;color:inherit;opacity:.76;font-size:12px;line-height:1.2}
 #app .os-inline-slots{display:flex;align-items:stretch;gap:4px;min-width:0}
-#app .os-inline-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 28px;flex:1;min-width:0}
+#app .os-inline-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 38px;flex:1;min-width:0}
+#app .os-inline-pending{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:3px 6px}
+#app .os-inline-pending-label{grid-column:1/-1;font-size:12px;line-height:1.15;opacity:.86}
+#app .os-inline-undated{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;min-width:0}
+#app .os-par [data-stride-journey-week-rows] .os-inline-undated .os-ag-day{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;align-items:start;gap:2px;min-height:44px;padding:3px;border:1px solid var(--stride-border,#394641);border-radius:8px;text-align:center}
+#app .os-inline-undated .os-ag-long-day{display:none}
+#app .os-inline-undated .os-ag-short-day{display:inline}
+#app .os-inline-undated .os-inline-slots{display:grid;gap:3px}
+#app .os-inline-undated .os-inline-card{grid-template-columns:minmax(0,1fr)}
+#app .os-inline-undated .os-inline-grip{position:absolute;inset:auto 0 0 auto;width:32px;min-height:28px;aspect-ratio:auto}
+#app .os-inline-undated .os-inline-card:has(.os-inline-grip) .os-par-row{padding-inline-end:30px}
+#app .os-inline-undated .os-inline-card .os-par-chevron{display:none}
+#app .os-inline-undated .os-ag-day:has(.os-inline-slots){grid-column:span 2}
+#app .os-inline-grip svg{width:16px!important;height:20px!important;flex:none;pointer-events:none}
+@media(min-width:570px){#app .os-inline-undated{grid-template-columns:repeat(7,minmax(0,1fr))}}
+
 #app .os-inline-card:not(:has(.os-inline-grip)){grid-template-columns:minmax(0,1fr)}
-#app .os-inline-grip{min-width:0;margin:0;padding:0;min-height:44px;align-items:center;justify-content:center;display:flex;background:transparent;border:0;box-shadow:none;color:inherit;opacity:.72;font-size:19px;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#app .os-inline-grip{min-width:0;margin:0;padding:0;min-height:44px;align-items:center;justify-content:center;display:flex;background:transparent;border:0;box-shadow:none;color:inherit;opacity:1;font-size:19px;cursor:grab;touch-action:none!important;user-select:none;-webkit-touch-callout:none}
 #app .os-inline-grip:active{cursor:grabbing}
 #app .os-ag-day.os-inline-target{outline:2px solid var(--accent,#79bba4);outline-offset:-2px;border-radius:8px}
 #app .os-inline-card.os-inline-moving{opacity:.55}
@@ -6780,14 +6795,20 @@ function strideParcoursWeekRows(p,a,h,w,draft){
   const attr=' class="os-par-row os-par-'+state+'" data-par-slot="'+i+'"'+(rec?' data-par-record="'+rec.index+'"':'');
   entries.set(i,action?'<button type="button"'+attr+' onclick="'+action+'">'+row+'</button>':'<div'+attr+'>'+row+'</div>');
  }
- if(!agenda.dated)return '<p class="os-ag-undated">Jours non renseignés · séances dans l’ordre du programme</p>'+([...entries.values()].join('')||'<p>Aucune séance prévue cette semaine.</p>');
- return agenda.slots.map(({name,day,slot})=>{
+ const handle=id=>'<button type="button" class="os-inline-grip" data-inline-grip="'+id+'" aria-label="Déplacer la séance '+(id+1)+'" aria-describedby="osInlinePlacementNote"><svg viewBox="0 0 16 20" aria-hidden="true" fill="currentColor"><circle cx="5" cy="5" r="1.55"/><circle cx="11" cy="5" r="1.55"/><circle cx="5" cy="10" r="1.55"/><circle cx="11" cy="10" r="1.55"/><circle cx="5" cy="15" r="1.55"/><circle cx="11" cy="15" r="1.55"/></svg></button>';
+ const card=id=>'<div class="os-inline-card" data-inline-card="'+id+'">'+(entries.get(id)||'')+(movable.has(id)?handle(id):'')+'</div>';
+ const dayRows=agenda.slots.map(({name,day,slot})=>{
   const list=draft?.[day]??(slot===null?[]:[slot]);
-  const cards=list.map(id=>'<div class="os-inline-card" data-inline-card="'+id+'">'+entries.get(id)+
-   (movable.has(id)?'<button type="button" class="os-inline-grip" data-inline-grip="'+id+'" aria-label="Déplacer la séance '+(id+1)+'" aria-describedby="osInlinePlacementNote">⠿</button>':'')+'</div>').join('');
+  const cards=list.map(card).join('');
   return '<div class="os-ag-day'+(!cards?' os-ag-rest':'')+'" data-par-day="'+day+'"><span class="os-ag-name" aria-label="'+name+'"><span class="os-ag-long-day">'+name+'</span><span class="os-ag-short-day">'+name.slice(0,3)+'.</span></span>'+
-  (cards?'<div class="os-inline-slots">'+cards+'</div>':'<span class="os-ag-rest-label">Repos</span>')+'</div>';
+  (cards?'<div class="os-inline-slots">'+cards+'</div>':'<span class="os-ag-rest-label">'+(agenda.dated?'Repos':'Libre')+'</span>')+'</div>';
  }).join('');
+ if(agenda.dated)return dayRows;
+ if(!entries.size)return '<p>Aucune séance prévue cette semaine.</p>';
+ if(!movable.size)return '<p class="os-ag-undated">Jours non renseignés · séances dans l’ordre du programme</p>'+[...entries.values()].join('');
+ const pending=draft?.[-1]??[...entries.keys()];
+ return (pending.length?'<div class="os-inline-pending" data-par-day="-1"><span class="os-inline-pending-label">Sans jour attribué</span>'+pending.map(card).join('')+'</div>':'')+
+   '<div class="os-inline-undated" aria-label="Jours disponibles pour l’essai">'+dayRows+'</div>';
 }
 function strideParcoursSchedule(p,a,h,w){
  const current=strideParcoursWeek(p,a),button=(i)=>{
@@ -9547,7 +9568,7 @@ function strideInlinePaint(week,rows,p,w){
  rows.innerHTML=strideParcoursWeekRows(p,d.active,d.history,w,state.drafts.get(w));
  const note=week.querySelector('[data-inline-note]');
  note.hidden=!rows.querySelector('[data-inline-grip]');
- note.textContent=note.hidden?'':'Glisser-déposer · essai non enregistré';
+ note.textContent=note.hidden?'':strideParcoursAgendaSlots(p,w).dated?'Glisser-déposer · essai non enregistré':'Glisse une séance sur un jour · essai non enregistré';
  if(strideInlineBound.has(rows))return;
  strideInlineBound.add(rows);
  let moving=null,target=null;
@@ -9555,12 +9576,13 @@ function strideInlinePaint(week,rows,p,w){
  const land=(grip,day,over,after)=>{
   const p=d.program,w=Number(week.dataset.parSelected),state=strideInlineDrafts.get(week);
   const a=p&&strideParcoursAgendaSlots(p,w),id=Number(grip.dataset.inlineGrip),from=Number(grip.closest('[data-par-day]')?.dataset.parDay);
-  if(!a?.dated||state?.program!==p.id||!Number.isInteger(from)||!Number.isInteger(day)||!week.contains(grip))return;
-  const draft=(state.drafts.get(w)??Object.fromEntries(a.slots.map(x=>[x.day,x.slot===null?[]:[x.slot]])));
+  if(!a||state?.program!==p.id||!Number.isInteger(from)||!Number.isInteger(day)||!week.contains(grip))return;
+  const draft=state.drafts.get(w)??Object.fromEntries(a.slots.map(x=>[x.day,x.slot===null?[]:[x.slot]]));
+  if(!a.dated&&!(-1 in draft))draft[-1]=Array.from({length:Math.max(0,Math.min(p.total,(w+1)*p.frequency)-w*p.frequency)},(_,i)=>w*p.frequency+i);
   const dest=draft[day],src=draft[from];
   if(!src?.includes(id)||!dest||over===id)return;
-  if(day!==from&&dest.length>=2){note.textContent='Deux séances maximum par jour, dans cet essai.';return;}
-  if(dest.some(n=>!rows.querySelector('[data-inline-grip="'+n+'"]'))){note.textContent='Une séance en cours ou passée reste à sa place.';return;}
+  if(day>=0&&day!==from&&dest.length>=2){note.textContent='Deux séances maximum par jour, dans cet essai.';return;}
+  if(day>=0&&dest.some(n=>!rows.querySelector('[data-inline-grip="'+n+'"]'))){note.textContent='Une séance en cours ou passée reste à sa place.';return;}
   const next=Object.fromEntries(Object.entries(draft).map(([k,v])=>[k,v.slice()]));
   next[from].splice(next[from].indexOf(id),1);
   const at=next[day].indexOf(over);next[day].splice(at<0?next[day].length:at+(after?1:0),0,id);
@@ -9592,7 +9614,7 @@ function strideInlinePaint(week,rows,p,w){
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
    const adjacent=node.querySelector('[data-inline-card]:not([data-inline-card="'+grip.dataset.inlineGrip+'"])');
    if(adjacent)land(grip,from,Number(adjacent.dataset.inlineCard),e.key==='ArrowRight');
-  }else land(grip,(from+(e.key==='ArrowUp'?6:1))%7,NaN,true);
+  }else land(grip,from===-1?(e.key==='ArrowUp'?0:1):(from+(e.key==='ArrowUp'?6:1))%7,NaN,true);
  });
 }
 </script>

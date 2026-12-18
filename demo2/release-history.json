@@ -1,6 +1,13 @@
 {
-  "currentVersion": "1.0.222",
+  "currentVersion": "1.0.223",
   "entries": [
+    {
+      "version": "1.0.223",
+      "displayVersion": "1.0.223",
+      "summary": [
+        "Les programmes sans jours renseignés peuvent aussi essayer le glisser-déposer dans Mon parcours, sans modifier le calendrier réel."
+      ]
+    },
     {
       "version": "1.0.222",
       "displayVersion": "1.0.222",
