@@ -1059,7 +1059,7 @@ const variants={
  'sapphire-h:rdl':{"file":"sapphire-h-rdl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé roumain : charnière de hanches et mêmes appuis."},
  'sapphire-h:abduct':{"file":"sapphire-h-abduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Abduction assise : les cuisses repoussent les coussins vers l’extérieur."},
  'sapphire-h:hack':{"file":"sapphire-h-hack-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Hack squat : chariot sur les rails, pieds sur la plateforme."},
- 'sapphire-h:dbrow':{"file":"sapphire-h-dbrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un haltère : main et genou calés sur le banc."},
+ 'sapphire-h:dbrow':{"file":"sapphire-h-dbrow-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Tirage d’un haltère : main et genou calés sur le banc ; côté opposé disponible.","oppositeFile":"sapphire-h-dbrow-opposite-r2.webp","labels":["Départ côté A","Côté A","Côté B"]},
  'sapphire-h:dbshoulder':{"file":"sapphire-h-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules assis : deux haltères, même dossier."},
  'sapphire-h:barpullover':{"file":"sapphire-h-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la barre EZ : même banc, pieds au sol et tête soutenue."},
  'sapphire-h:sideplank':{"file":"sapphire-h-sideplank-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Planche latérale : avant-bras et pieds restent en appui sur les deux côtés.","oppositeFile":"sapphire-h-sideplank-opposite-r2.webp","labels":["Départ côté A","Côté A","Côté B"]},
