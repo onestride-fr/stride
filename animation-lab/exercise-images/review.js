@@ -976,7 +976,7 @@ const variants={
  'sapphire-f:leg':{"file":"sapphire-f-leg-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:press':{"file":"sapphire-f-press-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
  'sapphire-f:row':{"file":"sapphire-f-row-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Azura : poses et matériel contrôlés sur le gabarit Émeraude."},
- 'sapphire-h:reverse-lunge':{"file":"sapphire-h-reverse-lunge-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Fente arrière : le pied avant reste en place, l’autre recule.","oppositeFile":"sapphire-h-reverse-lunge-opposite-r2.webp","labels":["Centre","Côté A","Côté B"],"sideAFile":"sapphire-h-reverse-lunge-side-a-r2.webp"},
+ 'sapphire-h:reverse-lunge':{"file":"sapphire-h-reverse-lunge-r3.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Fente arrière : le pied avant reste en place, l’autre recule.","oppositeFile":"sapphire-h-reverse-lunge-opposite-r3.webp","labels":["Centre","Côté A","Côté B"],"sideAFile":"sapphire-h-reverse-lunge-side-a-r3.webp"},
  'sapphire-h:sandbaglift':{"file":"sapphire-h-sandbaglift-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Soulevé de sac : même écartement des pieds et même prise."},
  'sapphire-h:assistpull':{"file":"sapphire-h-assistpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Traction assistée : même châssis, le coussin coulisse sur son guide."},
  'sapphire-h:cableone':{"file":"sapphire-h-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : tour entière, poignée reliée et appuis fixes."},
