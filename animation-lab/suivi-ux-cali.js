@@ -2,8 +2,8 @@
 const lots = [
   {
     "id": "UX-01 · Interface et navigation",
-    "state": "Inventaire r276 vérifié en Chromium",
-    "proof": "Comparer les captures avant/après sur téléphone ; Objectifs débordait en portrait.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Barre commune corrigée sur 63ce0fb7. 756 touchers et 450 mesures à 320–390 px, jusqu’à 150 %. Retours ciblés sur 37094148. Reste à vérifier : Contrôler zones sûres et retours sur téléphone, y compris les dialogues.",
     "chapters": [
       [
         "Composants et navigation",
@@ -21,12 +21,12 @@ const lots = [
     "demo": null,
     "official": null,
     "pages": "2, 7, 12, 18, 22, 26",
-    "level": 1
+    "level": 2
   },
   {
     "id": "UX-02 · Compte",
-    "state": "Compte connecté non vérifié sur r276",
-    "proof": "Codex 4 reprend la création et la restauration locale. Le compte connecté reste à raccorder et à vérifier séparément.",
+    "state": "Compte connecté non testé",
+    "proof": "La notice précède le profil fictif. L’accès local et le refus d’origine ne testent aucun compte connecté. Reste à vérifier : Google, courriel, récupération et renvoi réservés à un environnement autorisé. Ne pas simuler de connexion.",
     "chapters": [
       [
         "Officielle uniquement",
@@ -48,8 +48,8 @@ const lots = [
   },
   {
     "id": "UX-03 · Profil",
-    "state": "Assemblé et contre-testé en Chromium",
-    "proof": "Codex 4 : restauration locale, inventaire et isolation du profil voisin vérifiés sur trois formats. Pas de compte distant ni de test iPhone.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Viren, inventaire, voisin et retours éprouvés. C6 sur a322f1a6, 13 scénarios complets sur 14. Annulation native du fichier établie dans Chromium. Reste à vérifier : Annulation système WebKit non démontrée. Import et photo volontairement coupés dans l’enveloppe.",
     "chapters": [
       [
         "Configuration",
@@ -71,8 +71,8 @@ const lots = [
   },
   {
     "id": "UX-04 · Objectifs",
-    "state": "Assemblé ; contre-recette de l’aperçu réussie",
-    "proof": "Codex 3 : entrée et Organisation testées ; les trois actions existantes ont des preuves distinctes. Autonomie non raccordée.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Création native puis Parcours, quatre passages sur 0356d51d. Programme de huit semaines retrouvé. Reprise locale confirmée sur enveloppe 58. Reste à vérifier : Autonomie indisponible. Ne pas extrapoler la première création aux trois chemins d’édition ni au téléphone.",
     "chapters": [
       [
         "07. Discipline",
@@ -98,8 +98,8 @@ const lots = [
   },
   {
     "id": "UX-05 · Organisation",
-    "state": "Prototype testé, sans écriture",
-    "proof": "Sélecteur sur une ligne à partir de 320 px ; 16 configurations Chromium. Vérifier l’intégration des trois vues et Safari/iPhone avant validation.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Trois jours, mardi, jeudi et dimanche, cible 60 min et incohérence refusée. Les jours sont conservés après validation. Sept séances contrôlées à 320 px. Reste à vérifier : Vérifier le sélecteur dans ses trois contextes, le texte agrandi et les rotations sur appareil.",
     "chapters": [
       [
         "11. Fréquence et jours habituels",
@@ -113,12 +113,12 @@ const lots = [
     "demo": null,
     "official": null,
     "pages": "6, 8, 11",
-    "level": 1
+    "level": 2
   },
   {
     "id": "UX-06 · Parcours",
-    "state": "Prototype : premier tap corrigé, sauvegarde non validée",
-    "proof": "Huit premiers taps réussis en Chromium après glisser ; autres semaines inchangées. Safari et enregistrement restent à vérifier.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Sur 37094148, C6 confirme 40 retours et 8 rejets Repos avec focus. Deux cartes possibles. Le programme est conservé après rechargement. Reste à vérifier : Glisser mardi vers jeudi temporaire en Démo 1 et 2. La persistance du déplacement est une évolution distincte. Cartes parfois partielles.",
     "chapters": [
       [
         "Ponctuelles et invitations",
@@ -140,12 +140,12 @@ const lots = [
     "demo": null,
     "official": null,
     "pages": "8, 11, 14",
-    "level": 1
+    "level": 2
   },
   {
     "id": "UX-07 · Séances",
-    "state": "Fiches et catalogue assemblés, recette Chromium",
-    "proof": "Codex 3 : retours et ouverture du catalogue vérifiés, ajout multiple encore en aperçu. Non publié.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Retours aux deux fiches, accès Catalogue, zoom et Guide testés sur les cumuls. 49 contrôles Guide rapportés sur 70eb9b6f. Reste à vérifier : Ajouts multiples sur fiche future en aperçu. Ponctuelle bloquée en cas d’échec d’écriture, voir P316.",
     "chapters": [
       [
         "Préparer, relire et partager",
@@ -171,8 +171,8 @@ const lots = [
   },
   {
     "id": "UX-08 · Programme",
-    "state": "Prototype Ajuster contrôlé, sans nouvel enregistrement",
-    "proof": "Sur deux formats compacts, pas de chevauchement ni écriture. L’ajustement des semaines, de la fréquence et des jours n’est pas activé.",
+    "state": "Ajuster testé en aperçu ; nouvel enregistrement non prouvé",
+    "proof": "Sur 696f850e, 24 ouvertures et annulations d’Ajuster. Défilement conservé sur petit écran. La création du programme est distincte. Reste à vérifier : Ne pas créditer la sauvegarde de semaines, fréquence ou jours dans Ajuster. La durée native seule ne suffit pas.",
     "chapters": [
       [
         "19. Feuille de route",
@@ -194,8 +194,8 @@ const lots = [
   },
   {
     "id": "UX-09 · Protection des données",
-    "state": "Bloqué : perte du Journal reproduite",
-    "proof": "Reproduction indépendante r272 → r276 : 2 séances → 1. Ne pas activer l’écriture avant une recette à deux onglets et hors ligne.",
+    "state": "Protection de l’historique non démontrée",
+    "proof": "QA59 préserve le cache actif et les profils fictifs. Le Lab documente néanmoins une perte du Journal de deux séances à une lors du passage r272 à r276. Reste à vérifier : HOLD écriture. Cas 11 non exécuté. Exiger deux onglets, hors ligne et preuve de conservation de deux séances et quinze séries.",
     "chapters": [
       [
         "Mise à jour sur place",
@@ -217,8 +217,8 @@ const lots = [
   },
   {
     "id": "UX-10 · Recette et livraison",
-    "state": "Aperçu révisé assemblé ; validation mobile en attente",
-    "proof": "Quatre parcours de référence puis quatre contre-tests d’aperçu, données intactes. Correctif testé dans le miroir local : 9/9 ressources disponibles hors ligne. Premier aperçu essayé sur Safari iPhone : pas-à-pas accepté, visuels refusés. Nouvelle copie assemblée, non publiée : validation d’un programme fictif puis accès à Parcours testés dans Chromium (320 × 568, 390 × 844 et 844 × 390). Les déplacements ne sont pas sauvegardés ; compte réel et synchronisation absents. Revue indépendante et essai iPhone du nouvel assemblage en attente.",
+    "state": "Copie locale testée ; aucun lien iPhone",
+    "proof": "QA59 passe les deux raccords de cache. C6 confirme séparément la reprise de l’enveloppe 58, sans accès distant. Reste à vérifier : L’enveloppe 58 ne contient pas CH15. Aucun lien iPhone, installation Safari/PWA ou essai Android physique qualifié.",
     "chapters": [
       [
         "Dossier de preuve",
@@ -232,7 +232,7 @@ const lots = [
     "demo": null,
     "official": null,
     "pages": "2, 7, 12, 17, 21, 27",
-    "level": 1
+    "level": 2
   },
   {
     "id": "PRE-01 · Accueil et navigation",
@@ -242,10 +242,10 @@ const lots = [
         "Reproduire la dernière maquette. Avant le démarrage, afficher le temps disponible, la durée estimée et « C’est parti ». Après démarrage, « Reprendre ma séance » en pleine largeur. « Annuler le démarrage » sur une ligne si autorisé, sinon progression, temps restant et « Voir ma séance ». Reprise au point enregistré. Vérifier la feuille de route, le détail de séance, Objectifs et Lieu. Version et actualisation accessibles dans le menu Démo."
       ]
     ],
-    "state": "Reprise visuelle demandée",
-    "proof": "TV 07–11 et 14 • Revoir la hiérarchie de l’accueil et la place du personnage, prouver les deux états. Vérifier la visibilité du dimanche et des commandes basses, la sauvegarde du déplacement et le retour à la semaine consultée. Comparer le rendu et le comportement à la référence sur téléphone.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Accueil 5295d50, durée unique et commandes Objectifs/Lieu alignées. Scénarios 60 et 45 min. Navigation commune testée en cumul. Reste à vérifier : Comparer les états avant séance et reprise TV 07/14. Hiérarchie et scène manga non acceptées.",
     "pages": "7, 14",
-    "level": 0
+    "level": 2
   },
   {
     "id": "PRE-02 · Cardio",
@@ -255,10 +255,10 @@ const lots = [
         "Rang, temps restant, illustration, silhouettes sans fond et grand chrono circulaire. Afficher la cible, autoriser le dépassement et enregistrer le temps réel. Ressenti direct, conseil dépliable et alertes de sécurité conservées."
       ]
     ],
-    "state": "À documenter",
-    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "state": "Aperçu partiel vérifié",
+    "proof": "Cardio et minuteurs testés sur 702e0082. Contrôles de présentation à 150 % sur une copie TV 12–13. Reste à vérifier : Manque une preuve de bout en bout du cardio en cumul, avec cible et chrono. Défilement secondaire à 320 px.",
     "pages": "12",
-    "level": 0
+    "level": 1
   },
   {
     "id": "PRE-03 · Musculation",
@@ -268,10 +268,10 @@ const lots = [
         "Conserver Guide, Réglages, zoom, carrousel à petits points, charge mémorisée, saisie directe et touches + et −. Distinguer série, cible et répétitions réalisées. Garder Occupé, Indisponible et Passer visibles en cardio et musculation."
       ]
     ],
-    "state": "À documenter",
-    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Presse et Guide éprouvés. CH15 vérifie les accès matériel crunch et backext. Les 102 paires C6 sont des lectures de fonctions. HTML exact servi par le worker QA59. Reste à vérifier : Pas de validation des charges ou écritures de séries. Extension RDL non activée. Gestes physiques à contrôler.",
     "pages": "12",
-    "level": 0
+    "level": 2
   },
   {
     "id": "PRE-04 · Récupération",
@@ -281,10 +281,10 @@ const lots = [
         "Grand chrono et deux vignettes lisibles. « À la reprise » affiche la série immédiate. « Prochain exercice » permet de repérer la machine suivante, de zoomer et de signaler son occupation. Décaler les aperçus entre exercices. Masquer le second si la liste est épuisée. Corriger la série précédente sans doublon ni redémarrage du chrono. Préserver les ajouts, la vue séance, la reprise, les options et la fin."
       ]
     ],
-    "state": "À documenter",
-    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Chrono de récupération et rotation contrôlés. Archive 57e8d62e, huit passages de seuil sans perte du plan sur le banc concerné. Reste à vérifier : Ne pas étendre aux anciennes révisions ni aux juniors. Prouver les deux vignettes et leur ordre.",
     "pages": "13",
-    "level": 0
+    "level": 2
   },
   {
     "id": "PRE-05 · Objectif atteint",
@@ -294,10 +294,10 @@ const lots = [
         "Personnage de fin de séance adapté au profil. Afficher durée, exercices et séries réellement effectués. Adapter le message aux séances partielles. Ajouter une série ouvre les exercices de la séance. Ajouter un exercice ouvre les suggestions et le catalogue. Terminer mène au bilan."
       ]
     ],
-    "state": "Reprise visuelle demandée",
-    "proof": "TV 17 • Lot TV17-20 à reprendre. Le portrait ordinaire remplace la victoire. Rétablir les deux entrées, les métriques lisibles et le menu ⋯ en haut. Retirer les trois anciennes commandes de premier niveau. Refaire le bilan à trois choix par ligne et remonter le retour. Prouver séparément l’ajout et le menu ouvert. Comparer le rendu et le comportement à la référence sur téléphone.",
+    "state": "Aperçu partiel vérifié",
+    "proof": "Ouverture et retour du panneau de fin testés. La présentation des métriques a progressé sur les versions de revue. Reste à vérifier : La pose Victoire manque. Revoir les deux entrées, les séries, les actions et la fidélité TV 17 avant crédit du lot assemblé.",
     "pages": "17",
-    "level": 0
+    "level": 1
   },
   {
     "id": "PRE-06 · Suggestions du Coach",
@@ -307,8 +307,8 @@ const lots = [
         "Propositions pour cette séance avec image, nom et muscle. Espacement constant à partir du haut. Préserver les avertissements. Le bouton compte les exercices sélectionnés et reste inactif à vide."
       ]
     ],
-    "state": "À documenter",
-    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "state": "Onglet présent, comportement non vérifié",
+    "proof": "Dans QA59, os2-catalogue.js relie Suggestions du Coach au programme. L’existence de l’onglet est établie. Reste à vérifier : Pas de preuve dédiée du contenu personnalisé, des avertissements, du compteur ni du bouton à vide. Ne pas déduire des tests Catalogue.",
     "pages": "15, 17",
     "level": 0
   },
@@ -320,10 +320,10 @@ const lots = [
         "Recherche par nom et groupes musculaires illustrés par les silhouettes aux couleurs du profil. Donner accès à tous les exercices compatibles, même hors suggestions du Coach."
       ]
     ],
-    "state": "À documenter",
-    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Dos et Abdos distingués. Groupe, recherche et retour en mémoire, remise à zéro selon le contexte. Filtre assemblé sur 63ce0fb7. Reste à vérifier : Ne pas créditer les illustrations fixes isolées. La recherche et l’admission du RDL restent à arbitrer.",
     "pages": "15, 16",
-    "level": 0
+    "level": 2
   },
   {
     "id": "PRE-08 · Sélection multiple",
@@ -333,10 +333,10 @@ const lots = [
         "Vignette, nom, matériel, coche. Conserver les choix entre groupes et onglets. Deux choix puis un troisième dans Dos donnent trois ajouts dans cette séance uniquement. Garder deux résultats groupés en haut. Sur liste longue, seuls les résultats défilent, bouton visible."
       ]
     ],
-    "state": "À documenter",
-    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "state": "Aperçu partiel vérifié",
+    "proof": "Sélection et retour sur copie. Deux ajouts observés sur Ponctuelle, contexte différent du Catalogue. QA59 affiche un rappel de sélection hors groupe. Reste à vérifier : Deux choix puis un troisième dans Dos, maintien entre onglets et portée à cette seule séance non démontrés.",
     "pages": "15, 16, 17",
-    "level": 0
+    "level": 1
   },
   {
     "id": "PRE-09 · Options",
@@ -346,10 +346,10 @@ const lots = [
         "Panneau bas sur la séance. Distinguer recommencer un exercice et recommencer la séance entière. Confirmer le périmètre avant remise à zéro. Fermer sans modification."
       ]
     ],
-    "state": "À documenter",
-    "proof": "Comparer le rendu et le comportement à la référence sur téléphone.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "32 annulations de redémarrage sur copie. Sur le HTML qualifié, Occupé et Indisponible ouverts et annulés pour deux postes, sans mutation. Reste à vérifier : Ne pas inférer la réussite d’un redémarrage confirmé. Contrôler les confirmations système et les autres sous-menus.",
     "pages": "12, 15, 17",
-    "level": 0
+    "level": 2
   },
   {
     "id": "PRE-10 · Bilan",
@@ -359,15 +359,15 @@ const lots = [
         "Difficulté, fatigue et plaisir en sélection directe. Commentaire facultatif. Conserver les choix existants et la poursuite en cas de séance partielle. Vérifier qu’un double appui ne crée qu’une entrée dans le Journal."
       ]
     ],
-    "state": "Reprise visuelle demandée",
-    "proof": "TV 17 • Lot TV17-20 à reprendre. Le portrait ordinaire remplace la victoire. Rétablir les deux entrées, les métriques lisibles et le menu ⋯ en haut. Retirer les trois anciennes commandes de premier niveau. Refaire le bilan à trois choix par ligne et remonter le retour. Prouver séparément l’ajout et le menu ouvert. Comparer le rendu et le comportement à la référence sur téléphone.",
+    "state": "Bilan testé sur copie ; visuel final et clôture à vérifier",
+    "proof": "Bilan, rotations, retours clavier et tactiles. Motif douleur puis temps conservant le signal. Fichiers exacts servis hors ligne dans l’enveloppe. Reste à vérifier : Plaisir, pose Victoire et conformité TV 17 restent ouverts. Aucune clôture, écriture Journal ou validation finale déduite.",
     "pages": "17",
-    "level": 0
+    "level": 2
   },
   {
     "id": "SJ-01 · Stats et indices",
-    "state": "Relais demandé · preuves à vérifier",
-    "proof": "Vérifier le compteur global à 1 sur 3 face aux indices déjà disponibles. Ne pas modifier le calcul sans diagnostic.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Seuils 0 à 3 et cinq destinations. Le comptage lignes/points concorde sur 108 sélections. Focus vérifié sur les cumuls. Reste à vérifier : Période vide, valeurs ex æquo 75/77 kg, mesure future et lecture du bandeau à arbitrer avant recette globale.",
     "chapters": [
       [
         "Expérience attendue",
@@ -375,12 +375,12 @@ const lots = [
       ]
     ],
     "pages": "22, 23, 24",
-    "level": 0
+    "level": 2
   },
   {
     "id": "SJ-02 · Mensurations et Santé",
-    "state": "Relais demandé · preuves à vérifier",
-    "proof": "TV 25 à 27. Vérifier les indicateurs, les données absentes et la suppression ciblée. TV 25 distingue Hanches et Fessiers. Préserver la série historique commune, sans dupliquer sa valeur. Faire arbitrer la correspondance avant toute migration.",
+    "state": "Assemblé et testé sur copie",
+    "proof": "Quatre périodes, saisie en trois étapes, suppression ciblée sur copie fictive. 40 contrôles Santé sur 70eb9b6f. Reste à vérifier : Conserver hips combiné sans dupliquer ni migrer. Arbitrer Hanches/Fessiers et cohérence avec Stats. Visuels incomplets.",
     "chapters": [
       [
         "Expérience attendue",
@@ -388,12 +388,12 @@ const lots = [
       ]
     ],
     "pages": "25, 26, 27",
-    "level": 0
+    "level": 2
   },
   {
     "id": "SJ-03 · Journal et programmes",
-    "state": "Reprise visuelle demandée",
-    "proof": "TV 18–21 • Rétablir l’illustration de groupe des partages et les icônes vectorielles. Vérifier le retour aux filtres, les trois tentatives et l’unicité de validation. Contrôler les ressources manquantes hors ligne sous WebKit. Maintenir la recette de conservation multi-onglets avant toute ouverture des écritures. Une entrée par réalisation et profil. Vérifier les 1 597 minutes écoulées, les zéros explicites et les charges inconnues. Tester le défilement, le retour et les reprises. Correctif technique séparé en pause.",
+    "state": "Consultation assemblée et testée ; écritures bloquées",
+    "proof": "Consultation, filtres et retours clavier. 40/40 retours sur 31d55d04. Ce crédit porte sur la lecture intégrée uniquement. Reste à vérifier : HOLD écriture distinct d’UX-09. Unicité, partage, conservation et illustration de groupe restent ouverts. Cas 11 non exécuté.",
     "chapters": [
       [
         "Expérience attendue",
@@ -401,12 +401,12 @@ const lots = [
       ]
     ],
     "pages": "18, 19, 20, 21",
-    "level": 0
+    "level": 2
   },
   {
     "id": "SJ-04 · Illustrations et icône",
-    "state": "Reprise visuelle demandée",
-    "proof": "TV 18–21 • Rétablir l’illustration de groupe des partages et les icônes vectorielles. Vérifier le retour aux filtres, les trois tentatives et l’unicité de validation. Contrôler les ressources manquantes hors ligne sous WebKit. Maintenir la recette de conservation multi-onglets avant toute ouverture des écritures. Tester tous les profils, les images manquantes, le masque iOS et le hors ligne. Aucun ancien portrait après changement de profil.",
+    "state": "Galerie vérifiée ; usage des images dans les écrans non prouvé",
+    "proof": "Univers associé au personnage et galerie de 20 portraits testés. Saphir absent sans substitution. La sélection interne de fichiers ne prouve pas leur usage dans QA59. Reste à vérifier : Inventorier les poses dans les écrans, vérifier l’icône installée et Victoire. Consultation fixe séparée de l’exécution et du Guide.",
     "chapters": [
       [
         "Expérience attendue",
@@ -414,7 +414,7 @@ const lots = [
       ]
     ],
     "pages": "2, 5, 7, 9, 12, 13, 17, 18, 19, 20, 22, 23, 25, 26, 27",
-    "level": 0
+    "level": 1
   }
 ];
 const themes = [
@@ -596,18 +596,19 @@ export function mount(panel) {
     .os-spec .status{background:#1b3029;border-radius:14px;padding:12px 16px;margin:16px 0}
     .os-spec .status p{margin:4px 0}
   `);
-  add(root,'div','SUIVI DU PROJET  ·  18 DÉC. 2026','kicker');
+  add(root,'div',ux?'SUIVI DU PROJET  ·  19 DÉC. 2026':'SUIVI DU PROJET  ·  18 DÉC. 2026','kicker');
   add(root,'h2',ux?'OneStride 2.0':'Callisthénie & Street Workout');
   const box=add(root,'div','','status');
   if(ux){
     meter(box);
+    add(box,'p','Hier soir : 11 / 96 jalons (11,5 %). Écart : 26 jalons. Ce suivi compte les preuves par lot, pas le pourcentage d’une Démo qui serait déjà livrée.');
     add(box,'small','24 lots · '+lots.filter(l=>l.level===4).length+' validés par Ben. Les jalons déjà documentés sont conservés.');
     for(const [key,name] of [['UX','Profil, objectifs et parcours'],['PRE','Interface et séance'],['SJ','Stats, Journal et illustrations']]){
       const group=lots.filter(l=>l.id.startsWith(key));
       add(box,'p',name+' · '+group.reduce((n,l)=>n+l.level,0)+' / '+group.length*4);
     }
     add(root,'h3','Cahier des charges · OneStride 2.0');
-    add(root,'p','José coordonne Codex 3 et 4 après relais de 5 et 6. Une seule paire active. Les affectations des revues antérieures servent à retracer les travaux.');
+    add(root,'p','Codex 3 assemble la Démo 2.0 ; Codex 4 prépare les correctifs, Codex 5 les illustrations fixes et Codex 6 vérifie les candidats. Le travail de suivi ne change pas la Démo publique.');
     add(root,'p','Créer une Démo distincte à partir de la première. Refaire le visuel et la navigation, conserver les fonctions, le Coach, les calculs et les données. Isoler manifeste, cache, stockage et origine de test. Garder la Démo témoin et l’Officielle intactes.');
     add(root,'p','Joindre une maquette pour chaque écran, menu, sous-menu et état avant intégration. Compléter les vues manquantes. Seules les maquettes validées par Ben font référence. Les illustrations ne changent aucune règle métier.');
     add(root,'small','TV v5 · 26 fiches de contrôle dans les 24 lots. Chercher TV 17 pour la fin de séance. Les indications visuelles de ces fiches priment sur les anciennes descriptions. Les fonctions et les protections du Journal restent en vigueur.');
@@ -616,15 +617,14 @@ export function mount(panel) {
     const criteriaBox=add(root,'details','');add(criteriaBox,'summary','Comment vérifier chaque écran');
     criteria.forEach(line=>add(criteriaBox,'p',line));
     const latest=add(root,'div','','status');
-    add(latest,'strong','État des travaux · 18 décembre, 21 h 05');
-    add(latest,'p','Codex 3 · Univers, Profil et Lieu : portrait Viren à 100 % rétabli depuis la planche validée. Choix de salle et Mes salles testés sur copie ; l’inventaire défile encore. Objectifs est en cours de comparaison.');
-    add(latest,'p','Codex 4 · Catalogue, menus de séance et Bilan testés sur copie dans Chromium et WebKit. Le Bilan peut s’ouvrir sans défiler à 320 × 568 ; la scène de victoire et d’autres illustrations exactes manquent.');
-    add(latest,'p','Candidat assemblé · Ouverture de Parcours et six images hors ligne vérifiées sur copie. Pas de déplacement sauvegardé. Une erreur de stockage peut ouvrir la séance ponctuelle comme si elle était enregistrée : ce cas reste bloquant.');
-    add(latest,'p','Référence : TV v5 et planches Univers. Derniers correctifs séparés, encore à assembler et revoir. Pas de validation graphique du candidat ni de test iPhone physique. Démo 2.0 non publiée ; Officielle intacte.');
+    add(latest,'strong','État des travaux · 19 décembre, matin');
+    add(latest,'p',"Démo 2.0 : nouveau candidat assemblé et testé sur ordinateur. Le programme peut être enregistré, puis rouvert dans Parcours. Le déplacement des séances ne reste pas enregistré après rechargement.");
+    add(latest,'p',"La correction des indications de matériel pour le crunch et les extensions du dos a été relue sur une copie de test. L’aperçu local a été testé hors ligne, pas sur un iPhone physique.");
+    add(latest,'p',"Pas encore de nouveau lien iPhone. Journal : la sauvegarde et la reprise de l’historique restent à vérifier avant publication. Démo actuelle et Officielle inchangées.");
     const still=add(root,'details','');still.open=true;add(still,'summary','Bibliothèque d’illustrations de présentation · 2.0');
     add(still,'p','Consulter ou choisir : une illustration statique du personnage actif dans Catalogue, Suggestions, Ajouter un exercice (même en séance), listes, Parcours et Journal.');
     add(still,'p','Exécuter ou ouvrir le guide : conserver les illustrations pédagogiques, le carrousel et les silhouettes existants. Cartes de progression, transformations, dragons et effets inchangés.');
-    add(still,'p','Inventaire du Lab : 112 exercices actifs × 20 personnages, soit 2 240 couples. À ce stade : 0 illustration de présentation validée sur ce périmètre. Les références d’exécution ne comptent pas ici.');
+    add(still,'p','Viren et Vespera : 82 exercices sur 94 ont chacun une illustration fixe retenue en revue interne, soit 164 images. Ce sous-ensemble ne représente pas les 20 personnages, ne compte pas les animations et n’est ni intégré ni validé par Ben.');
     add(still,'p','Critère éliminatoire validé par Ben : aucun arrêt sur image avant/après, aucune capture, aucun recadrage ou recoloration des animations. Artworks originaux distincts, style manga immersif TV v5, cadrage cinématographique, éclairage et énergie de l’univers, posture et matériel exacts. Validation du pilote par Ben avant production en masse.');
     add(still,'p','Recette : ajouter pendant une séance → illustration statique → démarrer → animation pédagogique → retour à la liste statique. Sélection automatique selon le contexte.');
     add(still,'p','Lot pilote proposé : Viren et Vespera × Chest Press, Hip Thrust, Bird Dog et vélo assis. Huit illustrations à produire et comparer à TV v5 avant de déployer le style en série.');
