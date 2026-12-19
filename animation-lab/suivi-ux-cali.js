@@ -621,14 +621,15 @@ export async function mount(panel) {
     const criteriaBox=add(root,'details','');add(criteriaBox,'summary','Comment vérifier chaque écran');
     criteria.forEach(line=>add(criteriaBox,'p',line));
     const latest=add(root,'div','','status');
-    add(latest,'strong','État des travaux · 19 décembre, 14 h 36');
+    add(latest,'strong','État des travaux · 19 décembre, 15 h');
     add(latest,'p',"Sur une ancienne copie locale, le programme a été retrouvé dans Parcours après rechargement. Le déplacement des séances n’y reste pas enregistré. Cette copie n’est pas le prochain aperçu à tester.");
     add(latest,'p',"La correction des indications de matériel pour le crunch et les extensions du dos a été relue sur une copie de test. L’aperçu local a été testé hors ligne, pas sur un iPhone physique.");
-    add(latest,'p',"Parcours consultatif vérifié sur ordinateur : 24 retours sur 24 à la bonne séance. En semaine 3, la carte du dimanche reste accessible sur un écran étroit. Une finition du contour de sélection au clavier reste à corriger. Journal suspendu ; Démo publique et Officielle inchangées.");
+    add(latest,'p',"Parcours fictif vérifié sur ordinateur : 24 retours sur 24 à la bonne séance, puis 2 sur 2 après correction du contour clavier. Le changement de navigation de la vraie Démo est en revue : retour au Profil après annulation, et accès à Parcours pour un programme déjà présent. Rien n’a été publié ; le Journal reste suspendu.");
     const still=add(root,'details','');still.open=true;add(still,'summary','Bibliothèque d’illustrations de présentation · 2.0');
     add(still,'p','Consulter ou choisir : une illustration statique du personnage actif dans Catalogue, Suggestions, Ajouter un exercice (même en séance), listes, Parcours et Journal.');
     add(still,'p','Exécuter ou ouvrir le guide : conserver les illustrations pédagogiques, le carrousel et les silhouettes existants. Cartes de progression, transformations, dragons et effets inchangés.');
     add(still,'p','Viren et Vespera : 82 exercices sur 94 ont chacun une illustration fixe retenue en revue interne, soit 164 images. Ce sous-ensemble ne représente pas les 20 personnages, ne compte pas les animations et n’est ni intégré ni validé par Ben.');
+    add(still,'p','Cobalt : 45 illustrations de présentation ont été réunies et vérifiées, hors elliptique et pont fessier. Une version plus légère est en cours de vérification. Rien n’a été ajouté à la Démo ni aux animations.');
     add(still,'p','Critère éliminatoire validé par Ben : aucun arrêt sur image avant/après, aucune capture, aucun recadrage ou recoloration des animations. Artworks originaux distincts, style manga immersif TV v5, cadrage cinématographique, éclairage et énergie de l’univers, posture et matériel exacts. Validation du pilote par Ben avant production en masse.');
     add(still,'p','Recette : ajouter pendant une séance → illustration statique → démarrer → animation pédagogique → retour à la liste statique. Sélection automatique selon le contexte.');
     add(still,'p','Lot pilote proposé : Viren et Vespera × Chest Press, Hip Thrust, Bird Dog et vélo assis. Huit illustrations à produire et comparer à TV v5 avant de déployer le style en série.');
@@ -653,7 +654,7 @@ export async function mount(panel) {
     demoView(root,lots,stages,input,result,list);
     const delivery=add(root,'div','','status');
     add(delivery,'strong','Démo 2.0 : pas encore de lien iPhone');
-    add(delivery,'p','Le parcours d’un programme fictif a été vérifié sur ordinateur. Ce n’est pas encore une Démo à tester sur iPhone.');
+    add(delivery,'p','L’aperçu fictif est vérifié sur ordinateur. Le premier changement de la vraie Démo est en revue et n’est pas encore testable.');
     root.insertBefore(delivery,root.querySelector('details'));
     panel.replaceChildren(root);return {};
   }
