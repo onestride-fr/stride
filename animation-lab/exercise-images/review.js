@@ -996,7 +996,7 @@ const variants={
  'sapphire-h:rear':{"file":"sapphire-h-rear-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:kbgoblet':{"file":"sapphire-h-kbgoblet-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:kbdead':{"file":"sapphire-h-kbdead-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
- 'sapphire-h:strideHinge':{"file":"sapphire-h-strideHinge-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Bascule des hanches : les pieds restent en place, le buste s’incline sans déplacer le cadrage."},
+ 'sapphire-h:strideHinge':{"file":"sapphire-h-strideHinge-r3.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Bascule des hanches : les pieds restent en place, le buste s’incline sans déplacer le cadrage."},
  'sapphire-h:cablebartri':{"file":"sapphire-h-cablebartri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:dblateral':{"file":"sapphire-h-dblateral-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:tri':{"file":"sapphire-h-tri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
