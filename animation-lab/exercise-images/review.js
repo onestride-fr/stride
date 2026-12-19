@@ -1000,7 +1000,7 @@ const variants={
  'sapphire-h:cablebartri':{"file":"sapphire-h-cablebartri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:dblateral':{"file":"sapphire-h-dblateral-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:tri':{"file":"sapphire-h-tri-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
- 'sapphire-h:hammercurl':{"file":"sapphire-h-hammercurl-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
+ 'sapphire-h:hammercurl':{"file":"sapphire-h-hammercurl-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:wallpress':{"file":"sapphire-h-wallpress-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:decline':{"file":"sapphire-h-decline-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:split-squat':{"file":"sapphire-h-split-squat-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude.","oppositeFile":"sapphire-h-split-squat-opposite-r2.webp","labels":["Départ côté A","Côté A","Côté B","Centre"],"centreFile":"sapphire-h-split-squat-centre-r2.webp"},
