@@ -1024,7 +1024,7 @@ const variants={
  'sapphire-h:strideRope':{"file":"sapphire-h-strideRope-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:strideBox':{"file":"sapphire-h-strideBox-r1.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude.","oppositeFile":"sapphire-h-strideBox-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
  'sapphire-h:ropewaves':{"file":"sapphire-h-ropewaves-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
- 'sapphire-h:strideCircuit-3':{"file":"sapphire-h-strideCircuit-3-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
+ 'sapphire-h:strideCircuit-3':{"file":"sapphire-h-strideCircuit-3-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:strideAgility':{"file":"sapphire-h-strideAgility-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:mobilityAnkle':{"file":"sapphire-h-mobilityAnkle-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:strideWarm-3':{"file":"sapphire-h-strideWarm-3-r1.webp","rev":1,"width":2172,"height":724,"columns":3,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
