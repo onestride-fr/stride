@@ -1063,7 +1063,7 @@ const variants={
  'sapphire-h:dbshoulder':{"file":"sapphire-h-dbshoulder-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Développé épaules assis : deux haltères, même dossier."},
  'sapphire-h:barpullover':{"file":"sapphire-h-barpullover-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Pull-over à la barre EZ : même banc, pieds au sol et tête soutenue."},
  'sapphire-h:sideplank':{"file":"sapphire-h-sideplank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Planche latérale : avant-bras et pieds restent en appui."},
- 'sapphire-h:farmcarry':{"file":"sapphire-h-farmcarry-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Marche du fermier : mêmes haltères, pas contrôlé."},
+ 'sapphire-h:farmcarry':{"file":"sapphire-h-farmcarry-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Marche du fermier : deux haltères, décor dégagé."},
  'sapphire-h:calf':{"file":"sapphire-h-calf-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Mollets debout : l’avant des pieds reste en contact pendant la montée des talons."},
  'sapphire-h:stepup':{"file":"sapphire-h-stepup-r1.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Pars face au step, les deux pieds au sol. Monte puis redescends du même côté avant d’alterner le pied d’appel.","oppositeFile":"sapphire-h-stepup-opposite-r2.webp","labels":["Appui côté A","Debout sur la marche","Appui côté B","Départ au sol"],"centreFile":"sapphire-h-stepup-floor-r3.webp","playSequence":[3,0,1,0,3,2,1,2]},
  'sapphire-h:adduct':{"file":"sapphire-h-adduct-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Adduction assise : les cuisses rapprochent les coussins intérieurs."},
