@@ -621,10 +621,10 @@ export async function mount(panel) {
     const criteriaBox=add(root,'details','');add(criteriaBox,'summary','Comment vérifier chaque écran');
     criteria.forEach(line=>add(criteriaBox,'p',line));
     const latest=add(root,'div','','status');
-    add(latest,'strong','État des travaux · 19 décembre, 14 h');
+    add(latest,'strong','État des travaux · 19 décembre, 14 h 36');
     add(latest,'p',"Sur une ancienne copie locale, le programme a été retrouvé dans Parcours après rechargement. Le déplacement des séances n’y reste pas enregistré. Cette copie n’est pas le prochain aperçu à tester.");
     add(latest,'p',"La correction des indications de matériel pour le crunch et les extensions du dos a été relue sur une copie de test. L’aperçu local a été testé hors ligne, pas sur un iPhone physique.");
-    add(latest,'p',"Parcours consultatif en préparation : Profil, Objectifs, programme fictif existant, Parcours et retour à la même séance. Aucun essai ni nouveau lien iPhone pour l’instant. Journal suspendu ; Démo publique et Officielle inchangées.");
+    add(latest,'p',"Parcours consultatif vérifié sur ordinateur : 24 retours sur 24 à la bonne séance. En semaine 3, la carte du dimanche reste accessible sur un écran étroit. Une finition du contour de sélection au clavier reste à corriger. Journal suspendu ; Démo publique et Officielle inchangées.");
     const still=add(root,'details','');still.open=true;add(still,'summary','Bibliothèque d’illustrations de présentation · 2.0');
     add(still,'p','Consulter ou choisir : une illustration statique du personnage actif dans Catalogue, Suggestions, Ajouter un exercice (même en séance), listes, Parcours et Journal.');
     add(still,'p','Exécuter ou ouvrir le guide : conserver les illustrations pédagogiques, le carrousel et les silhouettes existants. Cartes de progression, transformations, dragons et effets inchangés.');
@@ -653,7 +653,7 @@ export async function mount(panel) {
     demoView(root,lots,stages,input,result,list);
     const delivery=add(root,'div','','status');
     add(delivery,'strong','Démo 2.0 : pas encore de lien iPhone');
-    add(delivery,'p','Le parcours consultatif est en préparation. Aucun programme à créer et aucune séance à lancer.');
+    add(delivery,'p','Le parcours d’un programme fictif a été vérifié sur ordinateur. Ce n’est pas encore une Démo à tester sur iPhone.');
     root.insertBefore(delivery,root.querySelector('details'));
     panel.replaceChildren(root);return {};
   }
