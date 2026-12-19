@@ -1,3 +1,4 @@
+import {compact,dashboard} from '../suivi-compact.js?v=359';
 const make=(tag,label,cls)=>{
   const n=document.createElement(tag);if(label!==undefined)n.textContent=label;if(cls)n.className=cls;return n;
 };
@@ -7,14 +8,19 @@ const priorityGroups=[
  {title:'Ergonomie, performances et maintenance',ids:[7,10,13,15]}
 ];
 const fields=[['Réalisé','built'],['Déployé','live'],['Tests','tests'],['À faire','next'],['Blocage','blocker']];
-const trackingFields=[['Responsable','owner'],['En cours','inProgress'],['Réalisé','built'],['Reste à développer','next'],['Blocages','blocker'],['Validation et tests','validation'],['Démo','demoStatus'],['Officielle','officialStatus']];
 const chapterCount=priorityGroups.reduce((count,group)=>count+group.ids.length,0);
-const formatPercent=value=>value===null?'À estimer':value+' %';
 const stamp=new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Paris'});
 function valid(x){
  return x&&Array.isArray(x.rows)&&x.rows.length===chapterCount&&typeof x.date==='string'&&
   Number.isFinite(Date.parse(x.date))&&x.rows.every((r,i)=>r&&r.id===i+1&&typeof r.title==='string'&&
     (r.percent===null||(Number.isInteger(r.percent)&&r.percent>=0&&r.percent<=100))&&fields.every(([,k])=>typeof r[k]==='string'));
+}
+export async function meter(host){
+ const response=await fetch(new URL('./progress.json',import.meta.url),{cache:'no-cache'});
+ if(!response.ok)throw Error('Indisponible');
+ const data=await response.json();
+ if(!valid(data))throw Error('Données incomplètes');
+ dashboard(host,'qualite',data);
 }
 export async function mount(panel){
  const root=make('div',undefined,'quality-reliability');
@@ -26,14 +32,6 @@ export async function mount(panel){
   if(!response.ok)throw Error('Indisponible');
   const snapshot=await response.json();if(!valid(snapshot))throw Error('Données incomplètes');
   state.textContent='Instantané du '+stamp.format(new Date(snapshot.date))+' (Paris)';
-  const estimated=snapshot.rows.filter(row=>row.percent!==null).length;
-  const overallPercent=estimated===chapterCount?Math.round(snapshot.rows.reduce((sum,row)=>sum+row.percent,0)/chapterCount):null;
-  const overall=make('section',undefined,'quality-reliability-overall');overall.setAttribute('aria-labelledby','quality-reliability-overall-title');
-  const label=make('h3','Avancement global · Qualité et fiabilité');label.id='quality-reliability-overall-title';
-  const display=make('strong',formatPercent(overallPercent),'quality-reliability-overall-value');
-  const meter=make('progress');meter.max=100;if(overallPercent!==null)meter.value=overallPercent;else meter.hidden=true;meter.setAttribute('aria-labelledby',label.id);
-  const method=make('p',overallPercent===null?estimated+' sur '+chapterCount+' chapitres estimés. La jauge s’affichera quand tous seront chiffrés.':'Moyenne des 15 chapitres à parts égales.','quality-reliability-count');
-  overall.append(label,display,meter,method);
   const caveat=make('p','Les pourcentages estiment le travail réalisé. Ils ne garantissent pas l’absence de bugs.','quality-reliability-note');
   const controls=make('div',undefined,'quality-reliability-filters');controls.setAttribute('aria-label','Filtrer les chapitres');
   const all=make('button','Tous les chapitres');const priority=make('button','Priorités critiques');
@@ -51,23 +49,11 @@ export async function mount(panel){
    for(const id of g.ids){
     const r=byId.get(id);
    const card=make('details',undefined,'quality-reliability-card');
-   const summary=make('summary'),label=make('strong',r.id+'. '+r.title),pct=make('span',formatPercent(r.percent),'quality-reliability-pct');
-   const bar=make('progress');bar.max=100;if(r.percent!==null)bar.value=r.percent;else bar.hidden=true;bar.setAttribute('aria-label','Avancement estimé : '+r.title);
-   summary.append(label,pct,bar);
-   const detail=make('dl');
-   for(const [caption,key] of (r.owner?trackingFields:fields))detail.append(make('dt',caption),make('dd',r[key]||'Non documenté'));
-    card.append(summary,detail);list.append(card);cards.push([index,card]);
+   list.append(card);cards.push([index,card,r]);
    }
    return section;
   });
-  const filter=(only)=>{
-    all.setAttribute('aria-pressed',String(!only));priority.setAttribute('aria-pressed',String(only));
-    sections.forEach((section,index)=>{section.hidden=only&&index!==0});
-    let n=0;for(const [index,card] of cards){card.hidden=only&&index!==0;if(!card.hidden)n++;}
-    count.textContent=n+' sur '+chapterCount+' chapitres';
-  };
-  all.addEventListener('click',()=>filter(false));priority.addEventListener('click',()=>filter(true));
-  root.append(overall,caveat,controls,count,content);filter(false);
+  compact({root,snapshot,controls,count,content,sections,cards,key:'qualite',notes:[caveat]});
  }catch{
   state.textContent='Le suivi n’a pas pu se charger. Les autres ateliers restent accessibles.';
   const retry=make('button','Réessayer');retry.type='button';retry.addEventListener('click',()=>mount(panel));root.append(retry);

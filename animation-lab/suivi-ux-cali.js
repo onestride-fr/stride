@@ -552,7 +552,11 @@ const calisthenieChapters = [
 // À chaque revue, mettre à jour le niveau et la preuve du lot concerné.
 // 1 = aperçu vérifié, 2 = assemblage testé, 3 = recette Démo réussie, 4 = accord de Ben.
 const stages=['À documenter','Aperçu vérifié','Assemblage testé','Recette réussie','Validé par Ben'];
-export function meter(host){
+export async function meter(host){
+ const {dashboard}=await import('./suivi-compact.js?v=359');
+ dashboard(host,'demo',lots);
+}
+function originalMeter(host){
  const max=lots.length*4,n=lots.reduce((a,l)=>a+l.level,0);
  const label=document.createElement('strong');
  label.textContent=(100*n/max).toLocaleString('fr-FR',{maximumFractionDigits:1})+' % · '+n+' / '+max+' jalons';
@@ -570,7 +574,7 @@ for(const lot of lots) {
 }
 const refs=["https://chatgpt.com/library?file_id=libfile_24270cedad84819193865cddeda8aca0&account_id=personal","https://chatgpt.com/library?file_id=libfile_2bc56c37ce5c8191a030fcc46b917e32&account_id=personal","https://chatgpt.com/library?file_id=libfile_f932cb0941dc8191b309ae7cc9dd4e54&account_id=personal","https://chatgpt.com/library?file_id=libfile_8199c0ce97f48191952403349be2bd27&account_id=personal","https://chatgpt.com/library?file_id=libfile_c4697b72a6008191b2d08be6fd7025e0&account_id=personal","https://chatgpt.com/library?file_id=libfile_4dd243d3ff6c8191aba7ea387d897635&account_id=personal","https://chatgpt.com/library?file_id=libfile_ef7cc887592c8191b95a7752a5fe81b0&account_id=personal"];
 
-export function mount(panel) {
+export async function mount(panel) {
 
   const ux = panel.id === 'labParcoursProfil';
   const root = document.createElement('article');
@@ -600,8 +604,8 @@ export function mount(panel) {
   add(root,'h2',ux?'OneStride 2.0':'Callisthénie & Street Workout');
   const box=add(root,'div','','status');
   if(ux){
-    meter(box);
-    add(box,'p','Hier soir : 11 / 96 jalons (11,5 %). Écart : 26 jalons. Ce suivi compte les preuves par lot, pas le pourcentage d’une Démo qui serait déjà livrée.');
+    originalMeter(box);
+    add(box,'p','18 décembre 2026 au soir · 11 / 96 jalons (11,5 %). Écart au 19 décembre · 26 jalons. Ce suivi compte les preuves par lot, pas le pourcentage d’une Démo qui serait déjà livrée.');
     add(box,'small','24 lots · '+lots.filter(l=>l.level===4).length+' validés par Ben. Les jalons déjà documentés sont conservés.');
     for(const [key,name] of [['UX','Profil, objectifs et parcours'],['PRE','Interface et séance'],['SJ','Stats, Journal et illustrations']]){
       const group=lots.filter(l=>l.id.startsWith(key));
@@ -644,22 +648,18 @@ export function mount(panel) {
   const result=add(root,'small','');result.setAttribute('aria-live','polite');
   const list=add(root,'div','');
   const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  if(ux){
+    const {demoView}=await import('./suivi-compact.js?v=359');
+    demoView(root,lots,stages,input,result,list);
+    panel.replaceChildren(root);return {};
+  }
   function draw(){
     const q=normal(input.value.trim());
     list.replaceChildren();
-    for(const l of ux?lots:calisthenieChapters.map(([id,text])=>({id,text}))){
-      const match=s=>normal(s).includes(q);
-      const chapters=ux?l.chapters.filter(([title,body])=>match(l.id+' '+l.state+' '+l.proof+' '+title+' '+body)):[];
-      if(ux?!chapters.length:!match(l.id+' '+l.text))continue;
+    for(const [id,text] of calisthenieChapters){
+      if(!normal(id+' '+text).includes(q))continue;
       const row=add(list,'details','');row.open=!!q;
-      const summary=add(row,'summary',l.id);
-      if(!ux){add(row,'p',l.text);continue;}
-      add(summary,'small',l.level+'/4 · '+stages[l.level]+' · TV v5 p. '+l.pages); 
-      add(row,'small',l.state);add(row,'p',l.proof);
-      add(row,'small','Démo · '+(l.demo||'Livraison non confirmée')+' / Officielle · '+(l.official||'Livraison non confirmée'));
-      for(const [title,body] of chapters){
-        const ch=add(row,'details','');add(ch,'summary',title);add(ch,'p',body);if(q&&title.startsWith('TV ')&&match(title))ch.open=true;
-      }
+      add(row,'summary',id);add(row,'p',text);
     }
     result.textContent=list.childElementCount?(q?'Résultats · '+list.childElementCount:''):'Aucun résultat. Essaie un autre mot.';
   }

@@ -17,10 +17,10 @@
   };
   const modules = [
     { key:'accueil', label:'Accueil du Lab', panel:'labDashboard' },
-    { key:'projet-coach', label:'Projet Coach', panel:'labProjectCoach', load:()=>import('./project-coach/workshop.js?v=7') },
-    { key:'qualite-fiabilite', label:'Qualité et fiabilité', panel:'labQualityReliability', load:()=>import('./quality-reliability/workshop.js?v=2') },
-    { key:'personnalisation-partage', label:'Personnalisation et partage', panel:'labPersonalisationPartage', load:()=>import('./personalisation-partage/workshop.js?v=3') },
-    { key:'onestride-2', label:'OneStride 2.0', panel:'labParcoursProfil', load:()=>import('./suivi-ux-cali.js?v=14') },
+    { key:'projet-coach', label:'Projet Coach', panel:'labProjectCoach', load:()=>import('./project-coach/workshop.js?v=359') },
+    { key:'qualite-fiabilite', label:'Qualité et fiabilité', panel:'labQualityReliability', load:()=>import('./quality-reliability/workshop.js?v=359') },
+    { key:'personnalisation-partage', label:'Personnalisation et partage', panel:'labPersonalisationPartage', load:()=>import('./personalisation-partage/workshop.js?v=359') },
+    { key:'onestride-2', label:'OneStride 2.0', panel:'labParcoursProfil', load:()=>import('./suivi-ux-cali.js?v=359') },
     { key:'callisthenie', label:'Callisthénie & Street Workout', panel:'labCallisthenie', load:()=>import('./suivi-ux-cali.js?v=14') },
     { key:'images', label:'Images d’exercices', panel:'labExerciseImages', load:loadExerciseImages },
     { key:'nouveaux-exercices', label:'Nouveaux exercices à vérifier', panel:'labFutureExercises', load:loadExerciseImages, future:true },
@@ -85,6 +85,7 @@
     const module=modules.find(m=>m.key===key);if(!module)return;
     document.documentElement.classList.toggle('lab-image-deck',key==='images'||key==='nouveaux-exercices');
     document.documentElement.classList.toggle('lab-dashboard-mode',key==='accueil');
+    document.documentElement.classList.toggle('lab-tracking', ['projet-coach','qualite-fiabilite','personnalisation-partage','onestride-2'].includes(key));
     for(const item of modules){
       const on=item===module;item.button.tabIndex=on?0:-1;item.button.setAttribute('aria-selected',String(on));item.element.hidden=!on;
     }
@@ -149,15 +150,15 @@
     const other=el('div','lab-dash-directory');navSection.append(other);
     const overview=el('section','lab-dash-section');
     overview.append(el('h3','','Avancement des ateliers'));
-    for(const key of ['onestride-2']){
+    for(const key of ['projet-coach','qualite-fiabilite','personnalisation-partage','onestride-2']){
       const item=modules.find(m=>m.key===key);
       const link=button('',()=>activate(key,null,true),'lab-dash-secondary');
       link.style.cssText='display:block;width:100%;height:auto;white-space:normal;text-align:left;padding:12px;margin:6px 0';
-      link.append(el('span','',item.label+' ›'),el('br'));
+      link.append(el('strong','',item.label+' ›'));link.classList.add('sc-link');
       overview.append(link);
       item.load().then(file=>file.meter(link)).catch(()=>link.append('Suivi indisponible'));
     }
-    overview.append(el('small','','Jalons documentés à la dernière revue · ouvrir pour le détail'));
+    overview.append(el('small','','Ouvrir un atelier pour consulter les chapitres et les relevés.'));
     panel.replaceChildren(top,overview,focus,navSection);
 
     function entry(key,title,status,toOpen){
