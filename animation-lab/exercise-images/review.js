@@ -981,7 +981,7 @@ const variants={
  'sapphire-h:assistpull':{"file":"sapphire-h-assistpull-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Traction assistée : même châssis, le coussin coulisse sur son guide."},
  'sapphire-h:cableone':{"file":"sapphire-h-cableone-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Tirage d’un bras : tour entière, poignée reliée et appuis fixes."},
  'sapphire-h:strideCorePlay-2':{"file":"sapphire-h-strideCorePlay-2-r1.webp","rev":3,"width":1536,"height":768,"columns":2,"note":"Bird dog de gainage : extension bras-jambe opposés.","sideAFile":"sapphire-h-strideCorePlay-2-side-a-r3.webp","oppositeFile":"sapphire-h-strideCorePlay-2-opposite-r2.webp","labels":["Centre","Côté A","Côté B"]},
- 'sapphire-h:plank':{"file":"sapphire-h-plank-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
+ 'sapphire-h:plank':{"file":"sapphire-h-plank-r2.webp","rev":2,"width":1536,"height":768,"columns":2,"note":"Planche sur les avant-bras : posture maintenue, sans équipement autre que le tapis."},
  'sapphire-h:strideCorePlay-3':{"file":"sapphire-h-strideCorePlay-3-r1.webp","rev":1,"width":960,"height":960,"columns":1,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:highrow':{"file":"sapphire-h-highrow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
  'sapphire-h:cableflylow':{"file":"sapphire-h-cableflylow-r1.webp","rev":1,"width":1536,"height":768,"columns":2,"note":"Cobalt : poses contrôlées sur le gabarit Émeraude."},
